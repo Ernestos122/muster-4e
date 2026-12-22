@@ -1,0 +1,40 @@
+# Salamanders Troops (Codex Armageddon, p. 27). Numbers read from the page image at 190 dpi.
+# Parent unit used: scout-squad (Initiative -1 for Sturdy, see profile_modifiers in faction.yaml).
+units:
+  - id: salamanders-tactical-squad
+    name: Salamanders Tactical Squad
+    slot: Troops
+    page: 27
+    replaces_parent_unit: tactical-squad
+    unit_type: infantry
+    profiles:
+      - {name: Salamander, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+15", upgrade_cost: 15, upgrade_only: true, upgrade_of: Sergeant, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 3, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Salamanders Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 10}, {item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: multi-melta, points: 15}]
+        note: "The flamer at 10 points is as printed and is not a misprint for a heavy flamer (Q&A): the heavy weapon slot may be spent on a second flamer."
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 15, unlocks: armoury}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+      - {unit: razorback, points: 70, requires: {size_max: 6}}
+    rules: [usr.and-they-shall-know-no-fear, sal.sturdy, sal.self-reliant, sal.never-give-up, sm3.veteran-sergeants, sm3.squad-weapons, sm3.transporting-troops, sm3.drop-pods]
+    notes:
+      - The Sergeant uses the Salamander profile and price until upgraded.
+      - Two different models carry the two weapon upgrades, so a squad may field two flamers (10 + 6 points).
+      - No lascannon is available; the multi-melta takes its place.
+      - A Razorback needs a squad of 6 or fewer; the Rhino limit of 10 is the vehicle's capacity. Upgrades for both are in the parent list.
+      - A Veteran Sergeant may buy artificer armour for 15 points (sal.artificers).

@@ -1,0 +1,47 @@
+# Codex Blood Angels (2007 PDF) has NO armoury: every choice is priced inside a unit's own army list
+# entry. This file gathers the prices that recur, so the builder and the unit-skeleton work have one
+# place to look. All costs read from the army list page images (pp. 16-25).
+page: null
+rules:
+  armoury: none                    # no model has general armoury access
+  wargear_points_cap: null
+  must_be_modelled: true           # p. 14
+common_prices:
+  character_and_sergeant_weapons:
+    - {id: plasma-pistol, points: 15, replaces: bolt-pistol}
+    - {id: storm-bolter, points: 5}
+    - {id: combi-flamer, points: 10}
+    - {id: combi-plasma-gun, points: 10}
+    - {id: combi-meltagun, points: 10}
+    - {id: power-weapon, points: 15}
+    - {id: power-fist, points: 25}
+    - {id: lightning-claw, points: 25}
+    - {id: lightning-claws-pair, points: 30}
+    - {id: thunder-hammer, points: 30}
+    - {id: melta-bombs, points: 5}
+  special_weapons:                 # Honour Guard, Veteran Assault Squad, Tactical Squad, Bike Squadron
+    - {id: flamer, points: 5}
+    - {id: meltagun, points: 10}
+    - {id: plasma-gun, points: 15}
+  heavy_weapons:
+    - {id: heavy-bolter, tactical: 10, devastator: 15, scout: 15}
+    - {id: multi-melta, tactical: 10, devastator: 15}
+    - {id: missile-launcher, tactical: 10, devastator: 20, scout: 20}
+    - {id: plasma-cannon, tactical: 15, devastator: 25, servitor: 10}
+    - {id: lascannon, tactical: 20, devastator: 35}
+  character_upgrades:
+    - {id: jump-pack, points: 20, who: "Chaplain, Company Captain"}
+    - {id: space-marine-bike, points: 30, who: "Chaplain, Librarian"}
+    - {id: terminator-armour, points: 25, who: "Chaplain, Librarian, Company Captain", note: "Replaces all other wargear and comes with a fixed weapon set."}
+  squad_upgrades:
+    - {id: jump-pack, honour_guard: "25 for the squad", death_company: "5 per model"}
+    - {id: combat-shield, veteran: 5, assault_sergeant: 10}
+    - {id: storm-shield, veteran: 10}
+    - {id: chainfist, terminator: 5}
+  vehicle_upgrades:
+    - {id: pintle-storm-bolter, points: 5, exception: "10 on the Baal Predator"}
+    - {id: hunter-killer-missile, points: 15}
+    - {id: dozer-blade, points: 5, not_for: "Land Raiders, Baal Predator, Dreadnoughts, Drop Pod"}
+    - {id: extra-armour, points: 15}
+    - {id: smoke-launchers, points: 0, note: "Standard on every vehicle except the Land Speeder and Drop Pod"}
+    - {id: searchlight, points: 0, note: "Standard on every vehicle except the Land Speeder and Drop Pod"}

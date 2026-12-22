@@ -1,0 +1,187 @@
+# Chaos Space Marines: period army list, from Codex Chaos Space Marines (2007, late 4th edition).
+# Third version of the list in the BOK; the 2002 codex is in factions/chaos-space-marines/ and the
+# 1999 codex in factions/chaos-space-marines-3e/ (same family). This is a different list: every number
+# here was read from this scan's page images (army list pp. 90-102) and checked against the p. 104 Summary.
+faction:
+  id: chaos-space-marines-4e
+  name: Chaos Space Marines
+  family: chaos-space-marines
+  source_label: "Codex Chaos Space Marines 4th ed."
+  kind: period
+  source:
+    book: codex-chaos-space-marines-4e
+    pdf_page_offset: 0            # PDF page = printed page (104 pages, none missing)
+  strategy_rating: 2              # "Chaos Space Marines" in battle.strategy-ratings; the codex prints no rating
+  usage: "Stand-alone army. Built for the rulebook's Standard Missions (500 points or more) and Combat Patrol (400 points) (p. 89)."
+  status: needs_central_check
+
+# The book has no armoury: every choice is priced inside a unit's army list entry. Profiles and special
+# rules are on the unit's page in "Forces of Chaos" (pp. 25-63); points, wargear and options are in the
+# army list (pp. 90-102); shared wargear is described on pp. 81-88.
+page_map:
+  scan: "104 PDF pages, PDF page = printed page. No pages missing, none out of order, no double-page spreads."
+  background: "4-24"
+  forces_intro_and_marks_of_chaos: 25
+  unit_pages: "26-44"
+  special_characters: "46-57"
+  summoned_daemons: "61-63"
+  hobby_and_painting: "64-80"       # skipped; no game rules
+  wargear: {heavy_weapons_and_icons: "81-82", ranged_weapons: 83, close_combat_weapons: 84, special_equipment: 85, armour_and_daemonic_steeds: 86, vehicle_armoury: 87, psychic_powers: 88}
+  army_list_intro_and_force_organisation: 89
+  army_list: {special_characters: "90-91", hq: "92-93", daemon_weapons: 93, elites: "94-95", troops: "96-98", transport: 96, fast_attack: 99, heavy_support: "100-101", summoned_daemons: 102}
+  summary: 104
+  art_only_pages: [1, 5, 16, 47, 60, 78, 79, 103]
+
+force_organisation:
+  chart: battle.force-organisation      # Standard Missions chart printed on p. 89
+  outside_the_chart:
+    - {unit: chaos-rhino, note: "Dedicated transport bought with a squad."}
+    - {unit: chaos-spawn, note: "Any number of units; uses no selection, otherwise treated as Fast Attack (p. 99)."}
+    - {unit: summoned-greater-daemon, limit: "0-1", note: "Uses no selection, otherwise treated as an HQ unit (p. 102)."}
+    - {unit: summoned-lesser-daemons, note: "Uses no selection, otherwise treated as a Troops unit (p. 102)."}
+
+army_rules:
+  - id: csm4.marks-of-chaos
+    title: Marks of Chaos
+    page: 25
+    summary: A model may be claimed by one of the four gods and gains that god's bonus. Characters buy a Mark in their own entry; a squad gains one through its Icon; the cult troops have theirs built in.
+    points:
+      - "Mark of Khorne: +1 Attack."
+      - "Mark of Tzeentch: +1 to an invulnerable save (never better than 2+); a model with no invulnerable save gains one of 5+."
+      - "Mark of Nurgle: +1 Toughness. Like a bike's bonus, it is ignored when working out Instant Death."
+      - "Mark of Slaanesh: +1 Initiative."
+      - A model has at most one Mark (each entry offers "one of the following").
+      - "A Mark is needed for a god's own psychic power, Daemon Weapon and Daemonic Steed, and a psyker with the Mark of Tzeentch may use two powers a turn (p. 88)."
+      - Prices are per entry; see marks_for_characters and squad_icons in armoury.yaml.
+    see_also: [shooting.instant-death, shooting.invulnerable-saves]
+
+  - id: csm4.mark-of-khorne
+    kind: mark
+    title: Mark of Khorne
+    page: 25
+    summary: The model has +1 Attack.
+    points:
+      - "Daemon Prince 10, Chaos Lord 10 (also in Terminator armour). A Sorcerer cannot take it, and a Daemon Prince with it cannot be a psyker."
+      - "Squads gain it from an Icon of Khorne. Khorne Berzerkers and Khârn have it in their profiles."
+
+  - id: csm4.mark-of-tzeentch
+    kind: mark
+    title: Mark of Tzeentch
+    page: 25
+    summary: The model's invulnerable save improves by one (2+ at best); with no invulnerable save it gains a 5+.
+    points:
+      - "Daemon Prince 20, Chaos Lord 15, Sorcerer 30."
+      - "A psyker with it may attempt two psychic powers per player turn, but not two that both count as firing a weapon (p. 88), and may buy one more power than normal."
+      - "Squads gain it from an Icon of Tzeentch. Thousand Sons and Ahriman have it included (4+ invulnerable)."
+    see_also: [shooting.invulnerable-saves]
+
+  - id: csm4.mark-of-nurgle
+    kind: mark
+    title: Mark of Nurgle
+    page: 25
+    summary: The model has +1 Toughness, which does not count for Instant Death (the same way a bike's bonus is treated).
+    points:
+      - "Daemon Prince 20, Chaos Lord 20, Sorcerer 20."
+      - "Squads gain it from an Icon of Nurgle. Plague Marines and Typhus have it in their profiles, printed 4(5)."
+    see_also: [shooting.instant-death]
+
+  - id: csm4.mark-of-slaanesh
+    kind: mark
+    title: Mark of Slaanesh
+    page: 25
+    summary: The model has +1 Initiative.
+    points:
+      - "Daemon Prince 5, Chaos Lord 5, Sorcerer 5."
+      - "Squads gain it from an Icon of Slaanesh. Noise Marines and Lucius have it in their profiles."
+
+  - id: csm4.icons-and-deep-strike
+    title: Icons of Chaos
+    page: 81
+    summary: An Icon is a beacon. Terminator-armoured models and Obliterators that Deep Strike within 6" of an Icon bearer do not scatter, and Summoned Lesser Daemons can only arrive within 6" of one.
+    points:
+      - If the bearer is in a transport the 6" is measured from the vehicle.
+      - The Icon must already be on the table at the start of the turn it is used.
+      - It helps only Terminator armour, Obliterators and Lesser Daemons; not jump packs or any other way of arriving.
+      - "Personal Icon: this beacon effect only."
+      - "Squad Icons add a second effect, lost if the bearer is killed: Chaos Glory lets the unit re-roll failed Morale checks; the Icons of Khorne, Nurgle, Slaanesh and Tzeentch give that god's Mark to every model in the unit except independent characters who have joined it."
+      - A squad may be given one Icon, carried by one model. Prices differ by unit; see squad_icons in armoury.yaml.
+    see_also: [battle.mission-special-rules, morale.morale-check, csm4.marks-of-chaos, csm4.summoning-daemons]
+
+  - id: csm4.summoning-daemons
+    title: Summoned Daemons
+    page: 61
+    summary: Daemon units are bought outside the Force Organisation chart and always start in Reserve, even in missions that do not use Reserves. They appear by possession (Greater Daemon) or next to an Icon (Lesser Daemons).
+    points:
+      - On the turn they arrive they do nothing more in the Movement phase but may otherwise act normally, and may assault that same turn.
+      - "Greater Daemon: when it becomes available the player picks one of his own Champions (any squad champion), Aspiring Sorcerers, Sorcerers or Chaos Lords on the table, removes that model and puts the Greater Daemon in its place."
+      - If no suitable model is on the table the Greater Daemon is destroyed. A model that arrived from Reserve this turn cannot be the host.
+      - "Host inside a transport: the Daemon is placed within 2\" of an access point. Host in close combat: the Daemon is placed as near as possible to where it stood, but at least 1\" from enemy models."
+      - "Lesser Daemons: arrive as a Deep Striking unit, first model within 6\" of an Icon of Chaos (or of the vehicle carrying it), with no scatter roll."
+      - If no Icon is on the table when the unit becomes available it is destroyed. Icons of units that arrived from Reserve this turn cannot be used.
+      - Summoned Daemons can never ride in a Chaos Rhino or Chaos Land Raider (pp. 42, 44).
+    edition_note: "Lets a unit assault on the turn it Deep Strikes, which the 4th edition Deep Strike rule forbids; recorded as printed (a codex exception)."
+    see_also: [battle.mission-special-rules, csm4.icons-and-deep-strike]
+
+  - id: csm4.daemon-weapons
+    title: Daemon Weapons
+    page: 93
+    summary: A two-handed power weapon that adds D6 Attacks, rolled each time the bearer is about to attack. On a 1 the Daemon rebels - no attacks this round and the bearer takes one wound with no armour save. A further power depends on the bearer's Mark.
+    points:
+      - "Only a Chaos Lord may buy one: 40 points in power armour, 25 in Terminator armour (replacing his power weapon)."
+      - "No Mark - Daemon Weapon: +1 Strength in close combat."
+      - "Khorne - Bloodfeeder: 2D6 extra Attacks instead of D6; if either dice is a 1 he does not attack and takes one wound (one wound only, even on a double 1)."
+      - "Nurgle - Plaguebringer: his attacks are Poisoned and wound on 4+."
+      - "Tzeentch - Deathscreamer: may also be fired in the Shooting phase, 24\" S4 AP3 Assault D6; if the number of shots rolled is 1 no shots are fired and he takes a wound with no armour save."
+      - "Slaanesh - Blissgiver: any wound it causes inflicts Instant Death whatever the target's Toughness."
+      - "Abaddon's Drach'nyen and Typhus's Manreaper are Daemon Weapons with their own extra rules (pp. 46, 55)."
+    edition_note: "Plaguebringer points to 'Poisoned Attacks' in the rulebook; the BOK's 4th edition core rules have no entry of that name, so the printed effect (wounds on 4+ whatever the Toughness) is all there is to go on."
+    see_also: [assault.special-attacks, assault.two-weapons, shooting.instant-death]
+
+  - id: csm4.daemonic-steeds
+    title: Daemonic Steeds
+    page: 86
+    summary: A Chaos Lord or Sorcerer may ride his god's steed for 30 points, but only if he has that god's Mark. Every steed gives +1 Attack and one further effect.
+    points:
+      - "Mount of Slaanesh: the rider's unit type changes from Infantry to Cavalry."
+      - "Disc of Tzeentch: the rider's unit type changes from Infantry to Jump Infantry."
+      - "Juggernaut of Khorne: also +1 Strength; cannot be carried in transports, as if it were Cavalry."
+      - "Palanquin of Nurgle: also +1 Wound; may not ride in a Chaos Rhino, and counts as two models in a Chaos Land Raider."
+      - A Sorcerer cannot take the Mark of Khorne, so the Juggernaut is in practice for Chaos Lords only.
+      - Not available in Terminator armour (pp. 92-93).
+    see_also: [unit-types.beasts-cavalry, unit-types.jump-infantry, csm4.marks-of-chaos]
+
+  - id: csm4.eternal-warrior
+    title: Eternal Warrior
+    page: 32
+    summary: The model is immune to the Instant Death rule.
+    points:
+      - Printed for the Daemon Prince. Abaddon's Mark of Chaos Ascendant gives the same immunity (p. 46).
+    edition_note: "The name later became a universal special rule (5th edition); here the codex defines it itself, so nothing outside the 4th edition rules is needed."
+    see_also: [shooting.instant-death]
+
+  - id: csm4.individual-characters
+    title: Individual Characters
+    page: 91
+    summary: Abaddon, Fabius Bile, Huron Blackheart, Typhus, Khârn, Ahriman and Lucius are unique; an army may include each of them only once.
+    points:
+      - Each takes an HQ choice. The book sets no points minimum and asks no permission from the opponent.
+
+  - id: csm4.psykers
+    title: Chaos psykers
+    page: 88
+    summary: A psyker may attempt one psychic power per turn. One with the Mark of Tzeentch may attempt two per player turn, but not two that both count as firing a weapon.
+    points:
+      - "Psykers in this list: Sorcerers, Aspiring Sorcerers of the Thousand Sons, Daemon Princes that buy a power (never with the Mark of Khorne), Ahriman, Typhus and Huron Blackheart."
+      - Powers and prices are in psychic.yaml.
+    see_also: [characters.psychic-powers, characters.perils]
+
+  - id: csm4.using-the-list
+    title: Using the army list
+    page: 89
+    summary: Pick the army to an agreed points total using the Force Organisation chart of the mission. Every upgrade taken must be shown on the model.
+    points:
+      - "Standard Missions chart: 1 HQ and 2 Troops compulsory; up to 1 more HQ, 4 more Troops, 3 Elites, 3 Fast Attack and 3 Heavy Support."
+      - A model or vehicle that is not part of a squad or squadron is a single choice.
+      - A Summoned Greater Daemon and Summoned Lesser Daemons are chosen on top of the chart's minimums and maximums.
+      - "Combat Patrol armies are always 400 points; Standard Missions are 500 points or more. The list may be used with other missions but was balanced for these two."
+    see_also: [battle.force-organisation, battle.choose-forces]

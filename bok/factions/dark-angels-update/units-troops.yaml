@@ -1,0 +1,13 @@
+# Dark Angels Troops as amended (Chapter Approved 2004, printed p. 114). Parent entry: ../dark-angels/units-troops.yaml.
+units:
+  - id: tactical-squad
+    name: Dark Angels Tactical Squad
+    title: "Dark Angels Tactical Squad (Chapter Approved update)"
+    slot: Troops
+    page: 114
+    inherits: tactical-squad
+    replaces_parent: true
+    changes:
+      options_added:
+        - {id: plasma-cannon-for-lascannon, kind: swap, who: {models: 1}, gives_up: [lascannon], takes: [plasma-cannon], points: 0, note: "The squad may take a plasma cannon in place of its lascannon at no extra cost, that is, at the lascannon's price."}
+      rules_added: [dau.intractable]

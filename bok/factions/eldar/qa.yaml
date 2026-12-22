@@ -1,0 +1,99 @@
+# Chapter Approved Codex: Eldar Q&A v2.0 (text layer, 4 pages). Written under 3rd edition.
+# superseded_by = the 4th edition core rule that replaces the ruling; see_also = core rule it agrees with.
+# Three rulings concern material from Codex Craftworld Eldar (Seer Council, Augment); they are kept here
+# with book: codex-craftworld-eldar so the later task can pick them up.
+- applies_to: wraithlord
+  question: Does the Wraithlord get cover saves?
+  ruling: Yes, if the cover is at least half the model's height.
+  see_also: [shooting.cover-saves]
+- applies_to: wraithlord
+  question: Can krak grenades or melta bombs be used on a Wraithlord?
+  ruling: No. They only work against vehicles and immobilised Dreadnoughts.
+  see_also: [vehicles.grenades]
+- applies_to: guide
+  question: Does Guide affect vehicles?
+  ruling: "Yes."
+- applies_to: warlock-bodyguard
+  question: Is a Warlock on a jetbike 36 points (bodyguard entry) or 41 (Guardian Jetbike Squadron entry)?
+  ruling: 36 points is correct.
+  note: Applied in units-fast-attack.yaml (printed_points 41 kept for reference).
+- applies_to: fortune
+  question: Does Fortune affect vehicles, such as VDR designs with a 4+ invulnerable save?
+  ruling: "No."
+- applies_to: eld.exarch-powers
+  question: Are Exarch powers such as Burning Fist special weapons?
+  ruling: Yes, so they only help when the Exarch is in base contact with the enemy.
+  superseded_by: assault.who-fights
+  note: Still special weapons, but 4th edition lets every engaged model (base contact, or within 2" of a squad mate who is) attack with its special weapons.
+- applies_to: wraithlord
+  question: Does a Wraithlord strike last because it has Dreadnought close combat weapons?
+  ruling: No; it strikes at its own Initiative like a Dreadnought.
+  see_also: [vehicles.dreadnought-ccw, unit-types.monstrous-creatures]
+  note: The answer is cut short in the source file after "They do not".
+- applies_to: enhance
+  question: Is Enhance cumulative when several Warlocks have it?
+  ruling: No, it does not stack.
+- applies_to: crystal-targeting-matrix
+  question: Can a crystal targeting matrix and star engines be used in the same turn?
+  ruling: No. A vehicle that uses its star engines may not fire that turn.
+  also_applies_to: [star-engines]
+- applies_to: support-weapon-battery
+  question: Is the 20 points per crewman or per gun?
+  ruling: 20 points buys one support weapon with its two crew; the weapon's own cost is added on top.
+  note: Applied in units-heavy-support.yaml.
+- applies_to: warlock-bodyguard
+  question: Are Warlocks a separate HQ choice?
+  ruling: No. Treat them as a bodyguard that comes with the Farseer.
+  see_also: [characters.retinues]
+- applies_to: eld.warlocks
+  question: Do Warlocks assigned to other units count as HQ models for mission victory conditions (Planet Fall)?
+  ruling: No. They become part of the unit they join, like a veteran sergeant, and count toward its strength.
+  see_also: [characters.types]
+- applies_to: mind-war
+  question: Can the target model be chosen, and can Mind War be used in close combat?
+  ruling: It is used instead of shooting, so not by a Farseer in close combat. The Farseer picks the model, but needs line of sight to it; close combats block line of sight and models inside transports cannot be picked.
+  see_also: [characters.psychic-powers, shooting.line-of-sight]
+- applies_to: mind-war
+  question: With an invulnerable save, is there one save against the whole effect or one per wound?
+  ruling: One save per wound.
+  see_also: [shooting.invulnerable-saves]
+- applies_to: seer-council
+  book: codex-craftworld-eldar
+  question: When a mission targets the HQ leader, who is it in a Seer Council?
+  ruling: The Farseers; all of them must be killed.
+- applies_to: eld.withdraw
+  question: When can Warp Spiders use Withdraw?
+  ruling: Only at the end of an Assault phase in which neither side is falling back from the combat - after a draw, or after either side lost but passed its Morale check.
+  see_also: [assault.loser-morale, usr.hit-and-run]
+  note: The power's reference to crossfire is a 3rd edition rule; 4th edition has no crossfire (see morale.trapped for its nearest equivalent).
+- applies_to: eld.fleet-of-foot
+  question: Can a Fleet of Foot move be used to embark, or follow a disembarkation before an assault?
+  ruling: Embarking and disembarking happen only in the Movement phase unless a rule says otherwise, so a run cannot be used to board.
+  see_also: [vehicles.embarking, usr.fleet]
+- applies_to: fortune
+  question: Does Fortune let invulnerable saves (rune armour) be re-rolled?
+  ruling: Yes. Fortune applies to invulnerable saves as well as armour and cover saves.
+- applies_to: psychic.yaml
+  question: How does a Space Marine psychic hood work against Warlock powers?
+  ruling: Against Enhance, Embolden or Conceal the Librarian uses the hood at the start of the Space Marine turn against one Warlock; if he wins, that power does nothing for the rest of that turn. Against Destructor it works as normal, announced when the power is declared, since the Warlock takes no Psychic test.
+  also_applies_to: [conceal, destructor, embolden, enhance]
+  note: Check against the 4th edition Space Marine psychic hood wording (space-marines wargear.yaml) when both armies are on the table.
+- applies_to: wraithcannon
+  question: Can a wraithcannon score a penetrating hit on a skimmer that moved more than 6"?
+  ruling: No. All its hits on such a skimmer are glancing.
+  see_also: [vehicles.skimmers]
+- applies_to: executioner
+  question: Does an Executioner count as an additional close combat weapon?
+  ruling: No. It is two-handed and never gives the extra Attack.
+  see_also: [assault.two-weapons]
+- applies_to: eld.support-weapon-platform
+  question: Where are line of sight and range taken from for a support weapon or heavy weapon platform?
+  ruling: Line of sight is needed from a crewman and from the weapon; range is measured from the weapon. D-cannons and Shadow Weavers need no line of sight.
+  also_applies_to: [eld.heavy-weapon-platform]
+  see_also: [shooting.line-of-sight, weapons.barrage]
+  note: The 4th edition rulebook says the same about guns with separate crew.
+- applies_to: runes-of-witnessing
+  book: codex-craftworld-eldar
+  question: Can a Warlock take runes of witnessing to help with powers such as Augment?
+  ruling: "Yes."
+  note: Augment is a Codex Craftworld Eldar power. In Codex Eldar the armoury gives the Wargear list to Farseers only.

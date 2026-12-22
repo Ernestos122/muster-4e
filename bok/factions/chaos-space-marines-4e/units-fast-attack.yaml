@@ -1,0 +1,93 @@
+# Chaos Space Marines Fast Attack (Codex Chaos Space Marines 4th ed., army list p. 99; unit pages 27, 33-34).
+# All numbers read from the page images and checked against the p. 104 Summary.
+# Extra fields: `upgrade_cost` on a champion profile; `T_modified` for a Toughness printed 4(5);
+# `force_organisation: none` (Chaos Spawn).
+_squad_icons: &squad_icons [{item: icon-of-chaos-glory, points: 10}, {item: icon-of-slaanesh, points: 20}, {item: icon-of-khorne, points: 30}, {item: icon-of-nurgle, points: 50}, {item: icon-of-tzeentch, points: 40}]
+_champion_ccw: &champion_ccw [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]
+units:
+  - id: chaos-bikers
+    name: Chaos Bikers
+    slot: Fast Attack
+    page: 99
+    rules_page: 27
+    unit_type: bike
+    profiles:
+      - {name: Chaos Biker, points: 33, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+", T_modified: 5}
+      - {name: Biker Champion, points: "+15", upgrade_cost: 15, upgrade_of: Chaos Biker, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+", T_modified: 5}
+    printed_profile_note: "Toughness is printed 4(5): the bike's +1 is included."
+    size: {min: 3, max: 10}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, close-combat-weapon, chaos-bike, twin-linked-bolter]
+    options:
+      - {id: icon, kind: add, who: {models: 1}, text: One model may carry one Icon, choices: *squad_icons}
+      - id: special-weapons
+        kind: swap
+        who: {models: 2}
+        gives_up: [close-combat-weapon]
+        text: "Up to two Chaos Bikers may swap the close combat weapon for a special weapon."
+        choices: [{item: plasma-gun, points: 15}, {item: meltagun, points: 10}, {item: flamer, points: 5}]
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Biker Champion, points: 15}
+      - {id: champion-ccw, kind: swap, who: {named: Biker Champion}, requires: {option: champion}, gives_up: [close-combat-weapon], choices: *champion_ccw}
+      - {id: champion-plasma-pistol, kind: swap, who: {named: Biker Champion}, requires: {option: champion}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: champion-meltabombs, kind: add, who: {named: Biker Champion}, requires: {option: champion}, takes: [meltabombs], points: 5}
+    rules: [unit-types.bikes, csm4.icons-and-deep-strike]
+    notes:
+      - Each bike mounts a twin-linked bolter.
+      - A squad with an Icon of Nurgle is Toughness 4(6) by the Mark's wording; neither bonus counts for Instant Death.
+
+  - id: chaos-raptors
+    name: Chaos Raptors
+    title: "Chaos Raptors (Codex Chaos Space Marines 4th ed.)"
+    slot: Fast Attack
+    page: 99
+    rules_page: 34
+    unit_type: jump-infantry
+    profiles:
+      - {name: Raptor, points: 20, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, upgrade_of: Raptor, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 20}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, close-combat-weapon]
+    options:
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15}
+      - {id: champion-plasma-pistol, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: champion-meltabombs, kind: add, who: {named: Aspiring Champion}, requires: {option: champion}, takes: [meltabombs], points: 5}
+      - {id: champion-ccw, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, gives_up: [close-combat-weapon], choices: *champion_ccw}
+      - {id: champion-lightning-claws, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, excludes: {option: [champion-plasma-pistol, champion-ccw]}, gives_up: [bolt-pistol, close-combat-weapon], takes: [lightning-claws-pair], points: 25}
+      - {id: icon, kind: add, who: {models: 1}, text: One model may carry one Icon, choices: *squad_icons}
+      - id: special-weapons
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolt-pistol]
+        text: "Up to two Raptors may swap the pistol for a plasma pistol, or take a special weapon."
+        choices: [{item: plasma-pistol, points: 15}, {item: plasma-gun, points: 15}, {item: meltagun, points: 10}, {item: flamer, points: 5}]
+        unclear: true
+        note: "The entry says the plasma pistol replaces the pistol but that the Raptor may 'take' a plasma gun, meltagun or flamer, without saying what it replaces. Recorded as replacing the bolt pistol, like the plasma pistol."
+    rules: [unit-types.jump-infantry, csm4.icons-and-deep-strike]
+    notes:
+      - "Deep Strike is their only printed special rule (p. 34): they may be held in Reserve and Deep Strike."
+      - "The wargear list does not name a jump pack; the unit type (Jump Infantry) carries it."
+
+  - id: chaos-spawn
+    name: Chaos Spawn
+    title: "Chaos Spawn (Codex Chaos Space Marines 4th ed.)"
+    slot: Fast Attack
+    force_organisation: none
+    page: 99
+    rules_page: 33
+    unit_type: beasts-cavalry
+    printed_unit_type: Beast
+    profiles:
+      - {name: Chaos Spawn, points: 40, WS: 3, BS: 0, S: 5, T: 5, W: 3, I: 3, A: D6, Ld: 10, Sv: "-"}
+    size: {min: 1, max: 3}
+    equipment: []
+    options: []
+    rules: [unit-types.beasts-cavalry, usr.fearless, usr.slow-and-purposeful, csm4.mindless]
+    unit_rules:
+      - id: csm4.mindless
+        title: Mindless
+        page: 33
+        summary: A unit of Spawn must always move as far as it can towards the closest enemy and must try to assault it. Each Spawn rolls D6 for its Attacks every time it is about to attack. Spawn units never count as scoring.
+        see_also: [battle.scoring-units]
+    notes:
+      - Any number of units. They use no Force Organisation selection but are otherwise treated as Fast Attack.
+      - All the Spawn in the army must be split into as few units as possible (units of three, with at most one smaller unit).
+      - "A Spawn created by Gift of Chaos is a separate free model worth 40 Victory Points (p. 88)."

@@ -1,0 +1,52 @@
+# Chaos Space Marine ranged weapons (Codex Chaos Space Marines 1999).
+# This printing has no weapon summary in the scan. Only the profiles under `ranged` that carry a
+# `page` are printed in the book (read from page images). Every standard weapon is a placeholder:
+# its provisional profile is copied from another period list in the BOK, never from memory.
+page: null
+ranged:
+  # ---- printed in this book
+  - {id: sonic-blaster, name: Sonic blaster, page: 29, modes: [{name: Assault, range: 24, S: 4, AP: 5, type: Assault 2}, {name: Heavy, range: 24, S: 4, AP: 5, type: Heavy 3}], printed: "24\", S4, AP5, Assault 2 or Heavy 3"}
+  - {id: blastmaster, name: Blastmaster, page: 28, range: 48, S: "D6+4", AP: 5, type: Heavy 1, traits: [weapons.blast], note: "Strength is rolled for each shot"}
+  - {id: doom-siren, name: Doom Siren, page: 28, range: Template, S: "D6+4", AP: 6, type: Assault 1, traits: [weapons.template], note: "Roll Strength once each time it is used"}
+  - {id: havoc-launcher, name: Havoc launcher, printed_name: Havoc missile launcher, page: 21, range: 48, S: 4, AP: 6, type: Heavy 2, traits: [weapons.blast], note: "Destroyed on a to-hit roll of 1"}
+  - {id: daemonic-fire, name: Daemon Fire, printed_name: magical flames, page: 13, range: 12, S: 4, AP: 6, type: Assault 2, note: "Hits on 4+; no Psychic test. Tzeentch Daemon packs (p. 13) and Tzeentch Beast packs (p. 14)"}
+  - {id: inferno-bolts, name: Inferno bolts, page: 24, range: 12, S: 4, AP: X, type: Pistol, note: "Ahriman's bolt pistol. AP X: armour saves are ignored; invulnerable saves and saves against psychic attacks may be taken"}
+  - {id: xyclos-needler, name: Xyclos Needler, page: 27, range: 12, S: "n/a", AP: 6, type: Assault 1, note: "Always wounds on 2+; Strength 1 against vehicles; a victim it kills explodes (see Fabius Bile)"}
+  # ---- psychic shooting attacks (cost and rules in psychic.yaml)
+  - {id: doombolt, name: Doombolt, printed_name: Doom Bolt, page: 29, range: 18, S: 5, AP: 4, type: Assault 3, psychic: true}
+  - {id: flame-of-tzeentch, name: Flame of Tzeentch, page: 29, range: 48, S: 9, AP: 2, type: Heavy 1, psychic: true}
+  # ---- used by this list, no profile in the scan (provisional values from other BOK period lists)
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot], source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: bolter, name: Bolter, range: 24, S: 4, AP: 5, type: Rapid Fire, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: combi-bolter, name: Combi-bolter, range: 24, S: 4, AP: 5, type: Rapid Fire, traits: [weapons.twin-linked], source: "bolter profile from the 3rd edition rulebook weapons table, p. 59; twin-linked per this book p. 20", note: "The book (p. 20) says only that it is treated as a twin-linked bolter"}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot], source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: missile-launcher, name: Missile launcher, modes: [{name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}, {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}], source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta], source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot], source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2, source: "3rd edition rulebook weapons table, p. 59", note: "Chaos Rhino (p. 14), Obliterators (p. 17) and the Talon of Horus (p. 22)"}
+  - {id: assault-cannon, name: Assault cannon, range: 24, S: 6, AP: 4, type: Heavy 3, source: "3rd edition rulebook weapons table, p. 59", note: "Obliterator body weapon (p. 17)"}
+twin_linked_variants: [twin-linked-bolter, twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-autocannon, twin-linked-meltagun, twin-linked-storm-bolter]   # base profile plus weapons.twin-linked
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks) unless a note says otherwise
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: chainfist, core: "Power fist or claw", note: "Extra effect listed in wargear.yaml"}
+  - {id: lightning-claw, core: "Lightning claw"}
+  - {id: lightning-claws-pair, core: "Lightning claw"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}
+  - {id: sorcerers-staff, core: "Close combat weapon", note: "Also extends psychic power range; see wargear.yaml"}
+  - {id: axe-of-khorne, core: null, note: "Gift of Khorne; see wargear.yaml"}
+  - {id: plague-knife, core: null, note: "Gift of Nurgle; see wargear.yaml"}
+  - {id: plague-sword, core: null, note: "Gift of Nurgle; see wargear.yaml"}
+  - {id: ctan-phase-knife, core: "Power weapon", note: "Cypher"}
+  - {id: gorechild, core: "Power weapon", note: "Kharn; always hits on 2+"}
+  - {id: rod-of-torment, core: "Close combat weapon", note: "Fabius Bile; any wound removes the victim"}
+  - {id: talon-of-horus, core: "Lightning claw", note: "Abaddon; includes a storm bolter"}
+  - {id: drachnyen, core: null, note: "Abaddon; see units-special-characters.yaml"}

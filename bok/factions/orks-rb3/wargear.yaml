@@ -1,0 +1,19 @@
+# Items named in the wargear lists and unit entries of the 3rd edition rulebook Ork list (printed pp. 246-254).
+# The list has no wargear section; each line records what the list or entry itself says.
+items:
+  - {id: choppa, name: Choppa, page: 247, summary: "Whatever an Ork fights with in hand-to-hand. An ordinary close combat weapon in this list."}
+  - {id: close-combat-weapon, name: Close combat weapon, page: 247, summary: "Covers choppas, the Mad Dok's rusty medical instruments and the Slaver's whip or grot-prod."}
+  - {id: frag-stikkbombz, name: Frag stikkbombz, summary: "Core rules frag grenades.", see_also: [assault.grenades]}
+  - {id: krak-stikkbombz, name: Krak stikkbombz, summary: "Core rules krak grenades.", see_also: [assault.grenades]}
+  - {id: eavy-armour, name: "'Eavy armour", page: 246, summary: "4+ armour save."}
+  - {id: mega-armour, name: Mega armour, page: 246, summary: "2+ armour save and comes with a shoota and power claw. The wearer always moves as if in difficult terrain.", see_also: [movement.difficult-terrain]}
+  - {id: kustom-force-field, name: Kustom force field, page: 246, summary: "Every model within 6 inches gets a 5+ Invulnerable save; vehicles within 6 inches count as hull down.", see_also: [shooting.invulnerable-saves, vehicles.obscured]}
+  - {id: waaagh-banner, name: Waaagh! banner, printed_name: Waaagh banner, page: 248, summary: "See orr.waaagh-banner."}
+  - {id: jump-pack, name: Jump pack (rokkit pack), printed_name: Jump pack, page: 249, summary: "The mob moves as jump infantry.", see_also: [unit-types.jump-infantry]}
+  - {id: warbike, name: Warbike, page: 252, summary: "Rider's Toughness is the bracketed 5. Carries a twin-linked big shoota unless stripped.", see_also: [unit-types.bikes]}
+  - {id: warboar, name: Warboar, page: 254, summary: "Appendix mount. Boarboyz count as Cavalry.", see_also: [unit-types.beasts-cavalry]}
+  - {id: big-gun, name: Big gun, page: 253, summary: "A lobba or a Zzap weapon with its Gretchin krew. See orr.big-gunz-enemy-fire."}
+  - {id: twin-linked-big-shoota, name: Twin-linked big shoota, see_also: [weapons.twin-linked]}
+  - {id: twin-linked-rokkit-launcha, name: Twin-linked rokkit launcha, printed_name: Twin-linked rokkit launcher, see_also: [weapons.twin-linked]}
+psychic:
+  - {id: stomp, name: Stomp, page: 254, summary: "Weirdboy only. Needs a Psychic test; if it fails the Weirdboy may make a mob size check instead. Fired as a Guess weapon: Guess 24 inches, Strength 5, AP 3, Assault 1 Blast.", see_also: [characters.psychic-powers, weapons.barrage]}

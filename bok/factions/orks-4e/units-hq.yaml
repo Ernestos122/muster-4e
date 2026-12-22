@@ -1,0 +1,93 @@
+# Ork HQ (Codex Orks 2008, army list p. 97; unit pages 32, 34-37). All numbers read from the page
+# images; profiles agree between the unit page and the army list entry. No summary page in the scan.
+# The four named HQ characters (p. 96) are in units-special-characters.yaml.
+units:
+  - id: warboss
+    name: Warboss
+    title: "Warboss (Codex Orks 4th ed.)"
+    slot: HQ
+    page: 97
+    rules_page: 32
+    unit_type: infantry
+    profiles:
+      - {name: Warboss, points: 60, WS: 5, BS: 2, S: 5, T: 5, W: 3, I: 4, A: 4, Ld: 9, Sv: "6+"}
+    size: {min: 1, max: 1, text: "1 Warboss"}
+    equipment: [slugga, choppa, frag-stikkbombz]
+    options:
+      - {id: shoota, kind: swap, gives_up: [slugga], takes: [shoota], points: 0, text: "Printed wargear is 'slugga or shoota'"}
+      - {id: choppa-swap, kind: swap, gives_up: [choppa], choices: [{item: big-choppa, points: 5}, {item: power-claw, points: 25}], excludes: {option: mega-armour}}
+      - {id: slugga-swap, kind: swap, gives_up: [slugga], choices: [{item: kombi-shoota-rokkit, points: 5}, {item: kombi-shoota-skorcha, points: 5}, {item: twin-linked-shoota, points: 5}], excludes: {option: [mega-armour, shoota]}}
+      - {id: mega-armour, kind: swap, gives_up: [slugga, choppa], takes: [mega-armour], points: 40, excludes: {option: warbike}}
+      - {id: warbike, kind: add, takes: [warbike], points: 40, excludes: {option: mega-armour}}
+      - {id: ammo-runt, kind: add, takes: [ammo-runt], points: 3}
+      - {id: attack-squig, kind: add, takes: [attack-squig], points: 15}
+      - {id: cybork-body, kind: add, takes: [cybork-body], points: 10}
+      - {id: bosspole, kind: add, takes: [bosspole], points: 5}
+      - {id: eavy-armour, kind: add, takes: [eavy-armour], points: 5}
+    rules: [characters.types, usr.furious-charge, ork4.mob-rule, ork4.waaagh, ork4.da-big-boss]
+    notes:
+      - "Da Big Boss: each Warboss lets one Nobz or Meganobz mob be taken as a Troops choice."
+      - He may not have both mega armour and a warbike (printed footnote).
+      - On a warbike he becomes a Bike with Toughness 5(6) and a 4+ save (warbike rules, p. 46).
+      - "The slugga options are written as replacing the slugga; whether a Warboss who chose a shoota may take them instead is not stated (encoded as slugga only)."
+
+  - id: big-mek
+    name: Big Mek
+    title: "Big Mek (Codex Orks 4th ed.)"
+    slot: HQ
+    page: 97
+    rules_page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Big Mek, points: 35, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 8, Sv: "6+"}
+    size: {min: 1, max: 1, text: "1 Big Mek"}
+    equipment: [slugga, choppa, mekboys-tools]
+    options:
+      - {id: shoota, kind: swap, gives_up: [slugga], takes: [shoota], points: 0, text: "Printed wargear is 'slugga or shoota'"}
+      - {id: choppa-swap, kind: swap, gives_up: [choppa], choices: [{item: burna, points: 20}, {item: power-claw, points: 25}]}
+      - {id: slugga-swap, kind: swap, gives_up: [slugga], choices: [{item: kombi-shoota-rokkit, points: 5}, {item: kombi-shoota-skorcha, points: 5}, {item: kustom-mega-blasta, points: 15}]}
+      - id: big-kit
+        kind: swap
+        gives_up: [slugga]
+        choices: [{item: mega-armour, points: 40}, {item: shokk-attack-gun, points: 60}, {item: kustom-force-field, points: 50}, {item: warbike, points: 40}]
+        unclear: true
+        note: "The entry prints the heading 'Replace slugga with one of the following' twice. The second list (mega armour, shokk attack gun, kustom force field, warbike) is recorded as printed: one of the four, in exchange for the slugga. Whether it can be combined with a choice from the first slugga list is not stated."
+      - {id: ammo-runt, kind: add, takes: [ammo-runt], points: 3}
+      - {id: cybork-body, kind: add, takes: [cybork-body], points: 10}
+      - {id: eavy-armour, kind: add, takes: [eavy-armour], points: 5}
+      - {id: bosspole, kind: add, takes: [bosspole], points: 5}
+      - {id: attack-squig, kind: add, takes: [attack-squig], points: 15}
+      - {id: grot-oilers, kind: add, takes: [grot-oiler], max: 3, points_each: 5, text: "May be accompanied by up to three Grot oilers"}
+    rules: [characters.types, usr.furious-charge, ork4.mob-rule, ork4.waaagh, ork4.da-big-mek]
+    notes:
+      - "Da Big Mek: each Big Mek lets one Deff Dread be taken as a Troops choice."
+      - The shokk attack gun's 2D6 Strength and mishap chart are in wargear.yaml (p. 35).
+      - Only the Big Mek is an Independent Character; Meks in Burna Boyz and Lootas mobs are not (p. 34).
+
+  - id: weirdboy
+    name: Weirdboy
+    title: "Weirdboy (Codex Orks 4th ed.)"
+    slot: HQ
+    page: 97
+    rules_page: 36
+    unit_type: infantry
+    psyker: true
+    profiles:
+      - {name: Weirdboy, points: 55, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 1, max: 1, text: "1 Weirdboy"}
+    equipment: []
+    options:
+      - {id: warphead, kind: skill, points: 30, rule: ork4.warphead, text: "Upgrade to Warphead"}
+    rules: [characters.types, usr.furious-charge, ork4.mob-rule, ork4.waaagh, ork4.weirdboy-powers]
+    unit_rules:
+      - id: ork4.weirdboy-powers
+        title: Weirdboy psychic powers
+        page: 37
+        summary: A Weirdboy is a psyker who cannot choose his power. At the start of each Ork Shooting phase he must take a Psychic test and, if he passes, roll a D6 on the six-power table in psychic.yaml.
+        see_also: [characters.psychic-powers, characters.perils]
+      - id: ork4.warphead
+        title: Warphead
+        page: 36
+        summary: Each turn a Warphead may re-roll the D6 that decides which psychic power he uses.
+    notes:
+      - The entry lists no wargear at all for a Weirdboy (no slugga or choppa) and no options other than Warphead.

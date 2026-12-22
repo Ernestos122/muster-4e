@@ -1,0 +1,35 @@
+# Chaos Space Marines dedicated transports (Codex Chaos Space Marines 4th ed., army list p. 96; unit page 42).
+# Numbers read from the page images and checked against the p. 104 Summary.
+# A dedicated transport uses no Force Organisation selection but otherwise acts as a separate unit.
+# The Chaos Land Raider (units-heavy-support.yaml) is the dedicated transport of Chaos Terminators.
+units:
+  - id: chaos-rhino
+    name: Chaos Rhino
+    title: "Chaos Rhino (Codex Chaos Space Marines 4th ed.)"
+    slot: Transport
+    page: 96
+    rules_page: 42
+    unit_type: vehicle
+    vehicle: {points: 35, front: 11, side: 11, rear: 10, BS: 4, type: [tank], transport: 10, fire_points: 1, access_points: "3: two side hatches and a rear ramp"}
+    equipment: [twin-linked-bolter, smoke-launchers, searchlight]
+    options:
+      - {id: dozer-blade, kind: add, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+      - {id: daemonic-possession, kind: add, takes: [daemonic-possession], points: 20}
+      - id: pintle-weapon
+        kind: add
+        text: One pintle-mounted weapon
+        choices: [{item: pintle-twin-linked-bolter, points: 5}, {item: pintle-combi-weapon, points: 10}, {item: havoc-launcher, points: 15}]
+    rules: [vehicles.transports, csm4.rhino-repair]
+    unit_rules:
+      - id: csm4.rhino-repair
+        title: Repair
+        page: 42
+        summary: An immobilised Chaos Rhino may attempt a repair in its Shooting phase instead of shooting. On a D6 roll of 6 the immobilised result is repaired and it may move again in later turns.
+        see_also: [vehicles.damage-results]
+    available_to: [chosen, possessed, chaos-space-marines, plague-marines, noise-marines, khorne-berzerkers, thousand-sons, chaos-havocs]
+    notes:
+      - Carries up to ten models. Models in Terminator armour, Obliterators and Summoned Daemons cannot be carried.
+      - "One fire point: the top hatch; using it does not make the Rhino open-topped."
+      - Khorne Berzerkers may take one only if the squad is ten models or fewer.
+      - "No Dirge Caster option is printed for the Rhino."

@@ -1,0 +1,9 @@
+# Codex Eye of Terror prints no special characters for the Ulthwe Strike Force.
+# It gives two Codex Eldar characters (../eldar/characters.yaml) a place in the list:
+#   eldrad-ulthran  an HQ choice as normal, but he must join the Seer Council and stay with it (p. 47);
+#   maugan-ra       may be taken without the opponent's consent (p. 46).
+# Their profiles, points and rules are the parent's and are not repeated here.
+units: []
+parent_characters:
+  - {unit: eldrad-ulthran, from: eldar, file: characters.yaml, page: 47, slot: HQ, conditions: "Must join the Seer Council and remain with it for the whole game, so a Seer Council must be taken. The parent's own conditions (2,000 points or more) are not lifted."}
+  - {unit: maugan-ra, from: eldar, file: characters.yaml, page: 46, slot: HQ, conditions: "No opponent's consent needed."}

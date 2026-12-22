@@ -1,0 +1,84 @@
+# Chaos Daemons Elites (Codex Chaos Daemons, army list pp. 82-83; unit pages 37-40). All numbers read from the
+# page images and checked against the p. 88 Summary. Sv is an invulnerable save (cd4.invulnerable).
+units:
+  - id: fiends-of-slaanesh
+    name: Fiends of Slaanesh
+    slot: Elites
+    page: 82
+    rules_page: 37
+    chaos_god: slaanesh
+    unit_type: beasts-cavalry
+    unit_type_printed: Beasts
+    profiles:
+      - {name: Fiend, points: 30, WS: 4, BS: 0, S: 5, T: 4, W: 2, I: 5, A: 5, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 1, max: 6}
+    equipment: [soporific-musk, rending-claws]
+    options:
+      - {id: unholy-might, kind: add, who: {models: 1}, takes: [unholy-might], points: 10}
+    rules: [cd4.daemon, unit-types.beasts-cavalry, usr.hit-and-run]
+    notes:
+      - Hit & Run comes from the Soporific Musk gift.
+
+  - id: flamers-of-tzeentch
+    name: Flamers of Tzeentch
+    slot: Elites
+    page: 82
+    rules_page: 39
+    chaos_god: tzeentch
+    unit_type: jump-infantry
+    profiles:
+      - {name: Flamer, points: 35, WS: 2, BS: 4, S: 4, T: 4, W: 1, I: 3, A: 2, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 3, max: 12}
+    equipment: [warpfire, breath-of-chaos]
+    options:
+      - {id: bolt-of-tzeentch, kind: add, who: {models: 1}, takes: [bolt-of-tzeentch], points: 30}
+    rules: [cd4.daemon, unit-types.jump-infantry]
+    notes:
+      - Each Flamer has two ranged gifts (Warpfire and Breath of Chaos) but, without Master of Sorcery, fires one of them a turn.
+
+  - id: bloodcrushers-of-khorne
+    name: Bloodcrushers of Khorne
+    slot: Elites
+    page: 83
+    rules_page: 40
+    chaos_god: khorne
+    unit_type: infantry
+    unit_type_note: "Printed as Infantry 'as they are too slow to be treated as cavalry'."
+    profiles:
+      - {name: Bloodcrusher, points: 40, WS: 5, BS: 0, S: 5, T: 5, W: 2, I: 4, A: 3, Ld: 10, Sv: "5+", invulnerable: "5+", armour: "3+"}
+    size: {min: 1, max: 8}
+    equipment: [hellblade, iron-hide]
+    options:
+      - {id: fury-of-khorne, kind: add, who: {models: 1}, takes: [fury-of-khorne], points: 10}
+      - {id: chaos-icon, kind: add, who: {models: 1}, takes: [chaos-icon], points: 25, different_model: true}
+      - {id: instrument-of-chaos, kind: add, who: {models: 1}, takes: [instrument-of-chaos], points: 5, different_model: true}
+    rules: [cd4.daemon, usr.furious-charge]
+    notes:
+      - Bloodletters riding Juggernauts; the profile already includes the mount.
+
+  - id: beasts-of-nurgle
+    name: Beasts of Nurgle
+    slot: Elites
+    page: 83
+    rules_page: 38
+    chaos_god: nurgle
+    unit_type: infantry
+    profiles:
+      - {name: Beast, points: 35, WS: 3, BS: 0, S: 4, T: 5, W: 2, I: 2, A: D6, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 1, max: 7}
+    equipment: []
+    options:
+      - {id: noxious-touch, kind: add, who: {models: 1}, takes: [noxious-touch], points: 10}
+    rules: [cd4.daemon, cd4.random-poisoned-attacks, usr.feel-no-pain, usr.slow-and-purposeful]
+    unit_rules:
+      - id: cd4.random-poisoned-attacks
+        title: Random Poisoned Attacks
+        page: 38
+        summary: Each Beast has D6 Attacks in close combat, rolled afresh every time it is about to attack. Those attacks are poisoned and wound on 4+.
+        points:
+          - A Beast given Noxious Touch wounds on 2+ instead.
+          - The Chaos Spawn created by Boon of Mutation uses the 'Random Attacks' part of this rule (p. 73).
+        see_also: [assault.special-attacks, assault.attacks]
+    notes:
+      - No Daemonic Gifts are included; the unit page lists none.
+      - Unit type is Infantry as printed, despite the name.

@@ -1,0 +1,11 @@
+# Items named in the unit entries of the 3rd edition rulebook Tyranid list (printed pp. 188-194).
+# The list has no wargear section; each line records what the entry itself says.
+items:
+  - {id: tyranid-close-combat-weapons, name: Tyranid close combat weapons, page: 188, summary: "Bone swords, lash whips or spine fists: plain close combat weapons in this list. See tyr.hand-weapons."}
+  - {id: bone-sword, name: Bone sword, page: 188, summary: "A close combat weapon."}
+  - {id: lash-whips, name: Lash whips, printed_name: Lash Whip, page: 188, summary: "A close combat weapon in this list."}
+  - {id: spinefists, name: Spinefists, printed_name: Spine Fist, page: 188, summary: "A close combat weapon in this list, not a ranged weapon as in the codex."}
+  - {id: flesh-hooks, name: Flesh hooks, page: 188, summary: "Same effect as frag grenades. See tyr.flesh-hooks.", see_also: [assault.grenades]}
+  - {id: claws, name: Claws, summary: "The creature's own claws, teeth or jaws, as its entry words it. No special rules."}
+  - {id: razor-sharp-claws, name: Razor-sharp claws, page: 191, summary: "Genestealer 'teeth and claws': no armour save against wounds they cause. See tyr.razor-sharp-claws."}
+  - {id: wings, name: Wings, page: 193, summary: "Gargoyles move as if equipped with jump packs.", see_also: [unit-types.jump-infantry]}

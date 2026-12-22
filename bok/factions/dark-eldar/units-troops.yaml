@@ -1,0 +1,72 @@
+# Dark Eldar Troops (Codex Dark Eldar, 1998 first printing, p. 10). All numbers read from page images and checked against the p. 13 summary.
+# See units-hq.yaml for the extra fields used (points_is_upgrade, not_for, gives_up_inferred, unlocks).
+# The Raider transport printed on this page is in transports.yaml.
+units:
+  - id: warrior-squad
+    name: Warrior Squad
+    title: "Warrior Squad (Codex Dark Eldar 1st printing)"
+    epithet: "Warrior Squad (Codex Dark Eldar 3rd ed.)"
+    slot: Troops
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Warrior, points: 8, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Sybarite, points: 6, points_is_upgrade: true, upgrade_of: Warrior, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 10, max: 20, text: "10-20 Dark Eldar Warriors"}
+    equipment: [splinter-rifle]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        not_for: character
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: shredder, points: 10}, {item: blaster, points: 5}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 2}
+        not_for: character
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: dark-lance, points: 10}, {item: splinter-cannon, points: 10}]
+      - {id: sybarite, kind: upgrade, who: {models: 1}, becomes: Sybarite, points: 6, unlocks: armoury}
+      - {id: sybarite-pistol-and-ccw, kind: swap, who: {named: Sybarite}, requires: {option: sybarite}, gives_up: [splinter-rifle], takes: [splinter-pistol, close-combat-weapon], points: 0}
+    rules: [de.fleet-of-foot, de.squad-upgrades]
+    notes:
+      - The two special weapons and the two heavy weapons are separate allowances, so a squad may have up to four upgraded models.
+      - This squad has no Raider option; Warriors who want one are bought as a Raider Squad.
+
+  - id: raider-squad
+    name: Raider Squad
+    title: "Raider Squad (Codex Dark Eldar 1st printing)"
+    epithet: "Raider Squad (Codex Dark Eldar 3rd ed.)"
+    slot: Troops
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Warrior, points: 8, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Sybarite, points: 6, points_is_upgrade: true, upgrade_of: Warrior, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5-10 Dark Eldar Warriors mounted on a Raider"}
+    equipment: [splinter-rifle]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        not_for: character
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: shredder, points: 10}, {item: blaster, points: 5}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        not_for: character
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: dark-lance, points: 10}, {item: splinter-cannon, points: 10}]
+      - {id: sybarite, kind: upgrade, who: {models: 1}, becomes: Sybarite, points: 6, unlocks: armoury}
+      - {id: sybarite-pistol-and-ccw, kind: swap, who: {named: Sybarite}, requires: {option: sybarite}, gives_up: [splinter-rifle], takes: [splinter-pistol, close-combat-weapon], points: 0}
+    transport:
+      - {unit: raider, points: 55, required: true}
+    rules: [de.fleet-of-foot, de.squad-upgrades]
+    notes:
+      - The Raider is compulsory - the squad must be bought with one at +55 points.

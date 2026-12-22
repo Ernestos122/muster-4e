@@ -1,0 +1,89 @@
+# Codex Dark Angels (4th edition) has NO armoury: every choice is priced inside a unit's own army list
+# entry (pp. 79-87). This file gathers the prices that recur across entries so the builder has one
+# place to look them up, and records where the same item costs different amounts for different units.
+# All costs read from the army list page images.
+page: null
+rules:
+  armoury: none                    # no model has general armoury access
+  wargear_points_cap: null
+  must_be_modelled: true           # p. 77: upgrades must be shown on the model
+  terminator_armour_wargear: [lightning-claw, pair-of-lightning-claws, thunder-hammer, power-fist, power-weapon, storm-shield, combi-flamer, combi-plasma-gun, combi-meltagun, storm-bolter, cyclone-missile-launcher, assault-cannon, heavy-flamer]   # p. 53, unless an entry says otherwise
+
+# Independent characters (Company Master, Chaplain, Interrogator-Chaplain, Librarian), pp. 80-81.
+character_options:
+  - {id: plasma-pistol, name: Plasma pistol, points: 15, replaces: bolt-pistol}
+  - {id: power-fist, name: Power fist, points: 25, replaces: "bolt pistol (Chaplain, Interrogator-Chaplain) or chainsword (Company Master)", not_for: [librarian]}
+  - {id: storm-bolter, name: Storm bolter, points: 5}
+  - {id: combi-flamer, name: Combi-flamer, points: 10, points_in_terminator_armour: 5}
+  - {id: combi-plasma-gun, name: Combi-plasma gun, points: 10, points_in_terminator_armour: 5}
+  - {id: combi-meltagun, name: Combi-meltagun, points: 10, points_in_terminator_armour: 5}
+  - {id: melta-bombs, name: Meltabombs, points: 5}
+  - {id: jump-pack, name: Jump pack, points: 20}
+  - {id: space-marine-bike, name: Space Marine bike, points: 30, only: [chaplain, interrogator-chaplain, librarian]}
+  - {id: terminator-armour, name: Terminator armour (with storm bolter), points: 25, only: [interrogator-chaplain, librarian]}
+company_master_close_combat_weapons:      # each replaces his chainsword
+  - {id: power-weapon, name: Power weapon, points: 15}
+  - {id: power-fist, name: Power fist, points: 25}
+  - {id: lightning-claw, name: Single lightning claw, points: 25}
+  - {id: pair-of-lightning-claws, name: Pair of lightning claws, points: 30}
+  - {id: thunder-hammer, name: Thunder hammer, points: 30}
+
+# Sergeants (Tactical, Assault, Devastator, Scout, Ravenwing), pp. 83-86.
+sergeant_options:
+  - {id: plasma-pistol, name: Plasma pistol, points: 15}
+  - {id: chainsword, name: Chainsword, points: 0, only: [tactical-squad, devastator-squad]}
+  - {id: power-weapon, name: Power weapon, points: 15}
+  - {id: power-fist, name: Power fist, points: 25}
+  - {id: melta-bombs, name: Meltabombs, points: 5}
+  - {id: combat-shield, name: Combat shield, points: 10, only: [assault-squad]}
+
+# Veterans (Company Veterans Squad p. 83; Command Squad p. 81 offers only the lines marked).
+veteran_weapons:
+  - {id: storm-bolter, name: Storm bolter, points: 5}
+  - {id: combi-flamer, name: Combi-flamer, points: 10}
+  - {id: combi-plasma-gun, name: Combi-plasma gun, points: 10}
+  - {id: combi-meltagun, name: Combi-meltagun, points: 10}
+  - {id: power-weapon, name: Power weapon, points: 15, command_squad: true}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15, command_squad: true}
+  - {id: power-fist, name: Power fist, points: 25, command_squad: true}
+  - {id: lightning-claw, name: Single lightning claw, points: 25}
+  - {id: pair-of-lightning-claws, name: Pair of lightning claws, points: 30}
+  - {id: thunder-hammer, name: Thunder hammer, points: 30}
+  - {id: combat-shield, name: Combat shield, points: 5}
+  - {id: storm-shield, name: Storm shield, points: 10}
+  - {id: melta-bombs, name: Meltabombs, points: 5, command_squad: true}
+
+# Special and heavy weapons: the price depends on the unit.
+special_weapons:
+  - {id: flamer, name: Flamer, points: 5}
+  - {id: meltagun, name: Meltagun, points: 10}
+  - {id: plasma-gun, name: Plasma gun, points: 15}
+heavy_weapons_by_unit:
+  tactical-squad: [{id: heavy-bolter, points: 10}, {id: multi-melta, points: 10}, {id: missile-launcher, points: 10}, {id: plasma-cannon, points: 15}, {id: lascannon, points: 20}]
+  company-veterans-squad: [{id: heavy-bolter, points: 10}, {id: missile-launcher, points: 10}, {id: multi-melta, points: 10}, {id: plasma-cannon, points: 20}, {id: lascannon, points: 20}]
+  devastator-squad: [{id: heavy-bolter, points: 15}, {id: multi-melta, points: 15}, {id: missile-launcher, points: 20}, {id: plasma-cannon, points: 25}, {id: lascannon, points: 35}]
+  scout-squad: [{id: heavy-bolter, points: 15}, {id: missile-launcher, points: 20}, {id: sniper-rifle, points: 5}]
+  techmarine-servitor: [{id: heavy-bolter, points: 0}, {id: multi-melta, points: 0}, {id: plasma-cannon, points: 10}]
+  deathwing-terminator-squad: [{id: heavy-flamer, points: 5}, {id: cyclone-missile-launcher, points: 20}, {id: assault-cannon, points: 30}, {id: chainfist, points: 5}]
+
+# Specialists.
+specialists:
+  - {id: narthecium-reductor, name: Apothecary, points: 20, unit: command-squad}
+  - {id: narthecium-reductor, name: Apothecary, points: 30, unit: deathwing-terminator-squad, requires: belial}
+  - {id: narthecium-reductor, name: Apothecary, points: 15, unit: ravenwing-attack-squadron, requires: sammael}
+  - {id: company-standard, name: Standard Bearer with Company Standard, points: 10, unit: command-squad}
+  - {id: sacred-standard, name: Sacred Standard, points: 5, unit: command-squad, requires: interrogator-chaplain}
+  - {id: chapter-banner, name: Dark Angels Chapter Banner, points: 15, unit: command-squad, requires: azrael}
+  - {id: deathwing-company-banner, name: Standard Bearer with Deathwing Company Banner, points: 25, unit: deathwing-terminator-squad, requires: belial}
+  - {id: ravenwing-company-banner, name: Standard Bearer with Ravenwing Company Banner, points: 25, unit: ravenwing-attack-squadron, requires: sammael}
+  - {id: combat-shield, name: Company Champion (power weapon and combat shield), points: 25, unit: command-squad, requires: company-master}
+  - {id: servo-harness, name: Servo-harness, points: 25, unit: techmarine}
+
+# Vehicle upgrades (rules p. 55). The same price on every vehicle that may take the item.
+vehicle_upgrades:
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, points: 5, vehicles: [land-raider, land-raider-crusader, predator, whirlwind, vindicator, rhino, razorback]}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, points: 15, vehicles: [land-raider, land-raider-crusader, predator, whirlwind, vindicator, rhino, razorback]}
+  - {id: dozer-blade, name: Dozer blade, points: 5, vehicles: [predator, whirlwind, vindicator, rhino, razorback]}
+  - {id: extra-armour, name: Extra armour, points: 15, vehicles: [dreadnought, land-raider, land-raider-crusader, predator, whirlwind, vindicator, rhino, razorback]}
+  - {id: smoke-launchers, name: Smoke launchers, points: 0, included: true, vehicles: [dreadnought, land-raider, land-raider-crusader, predator, whirlwind, vindicator, rhino, razorback]}
+  - {id: searchlight, name: Searchlight, points: 0, included: true, vehicles: [dreadnought, land-raider, land-raider-crusader, predator, whirlwind, vindicator, rhino, razorback]}

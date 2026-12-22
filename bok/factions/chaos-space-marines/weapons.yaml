@@ -1,0 +1,70 @@
+# Chaos Space Marine ranged weapons (Codex Chaos Space Marines 2002, summary p. 64, plus profiles printed
+# in wargear and character entries). Read from the page images.
+page: 64
+ranged:
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot]}
+  - {id: bolter, name: Bolter, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: combi-bolter, name: Combi-bolter, range: 24, S: 4, AP: 5, type: Rapid Fire, traits: [weapons.twin-linked]}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, note: "No cover save"}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot]}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], note: "+D6 armour penetration within 6\""}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, note: "No cover save"}
+  - {id: missile-launcher, name: Missile launcher, modes: [{name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}, {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}]}
+  - {id: missile-launcher-frag-only, name: Missile launcher (frag only), range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast], note: "Obliterator body weapon"}
+  - {id: reaper-autocannon, name: Reaper autocannon, range: 36, S: 7, AP: 4, type: Heavy 2, traits: [weapons.twin-linked]}
+  # sonic weapons (p. 56 and summary)
+  - {id: doom-siren, name: Doom Siren, range: Template, S: 4, AP: 5, type: Assault 1, page: 56, note: "No cover save"}
+  - {id: sonic-blaster, name: Sonic blaster, page: 56, modes: [{name: Burst, range: 24, S: 4, AP: 5, type: Assault 2}, {name: Sustained, range: 24, S: 4, AP: 5, type: Heavy 3}]}
+  - {id: blastmaster, name: Blastmaster, page: 56, modes: [{name: Varied frequency, range: 36, S: 5, AP: 5, type: Assault 2, traits: [weapons.pinning]}, {name: Single frequency, range: 36, S: 8, AP: 4, type: Heavy 1, traits: [weapons.blast]}]}
+  # gifts, daemon weapons and character weapons with a shooting profile
+  - {id: daemonic-fire, name: Daemon Fire, range: 12, S: 4, AP: 6, type: Assault 2, page: 17}
+  - {id: ether-lance, name: Ether Lance, range: Template, S: 4, AP: 3, type: Assault 1, page: 19}
+  - {id: kai-gun, name: Kai Gun, range: 24, S: 6, AP: 3, type: Assault 2, page: 20}
+  - {id: havoc-launcher, name: Havoc launcher, range: 48, S: 4, AP: 6, type: Heavy 2, traits: [weapons.blast], page: 20, note: "Two hits on one unit: place the marker once and double the models hit"}
+  - {id: living-vehicle-attack, name: Living Vehicle attack, range: 3, S: 4, AP: "-", type: "D6 attacks at BS 4", page: 20}
+  - {id: xyclos-needler, name: Xyclos Needler, range: 12, S: X, AP: 6, type: Assault 3, page: 39, note: "Always wounds on 2+; Strength 1 against vehicles"}
+  - {id: pandemic-staff-shooting, name: Pandemic Staff (shooting), range: 12, S: 3, AP: "-", type: Special, page: 51, note: "Every model in the target unit is hit on 4+; normal saves"}
+  # psychic shooting attacks (cost and rules in psychic.yaml)
+  - {id: doombolt, name: Doombolt, range: 18, S: 5, AP: 4, type: Assault 3, page: 18, psychic: true}
+  - {id: bolt-of-change, name: Bolt of Change, range: 24, S: 8, AP: 2, type: Assault 1, page: 60, psychic: true}
+  # used by units in this list but with no profile printed anywhere in this book
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta], source: "3rd edition rulebook weapons table, p. 59", note: "Not printed in this codex"}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot], source: "3rd edition rulebook weapons table, p. 59", note: "Not printed in this codex"}
+  - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: autopistol, name: Autopistol, range: 12, S: 3, AP: "-", type: Pistol, source: "3rd edition rulebook weapons table, p. 59"}
+ordnance:
+  - id: battle-cannon
+    name: Battle cannon
+    page: 64
+    modes:
+      - {name: Direct, range: 72, S: 8, AP: 3, type: "Ordnance 1/Blast"}
+      - {name: Indirect, range: "G36-72", S: 8, AP: 3, type: Barrage, traits: [weapons.barrage, weapons.pinning], requires_option: indirect-fire}
+    note: "The Defiler entry (p. 37) prints the indirect range as 36-60\"; the summary and the Q&A give 36-72\". Move-or-fire even on the Defiler (Q&A)."
+twin_linked_variants: [twin-linked-bolter, twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-autocannon, twin-linked-plasma-gun, twin-linked-meltagun, twin-linked-sonic-blaster]   # base profile plus weapons.twin-linked
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks) unless a note says otherwise
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: chainfist, core: "Power fist or claw", note: "Extra effect listed in wargear.yaml"}
+  - {id: lightning-claw, core: "Lightning claw"}
+  - {id: lightning-claws-pair, core: "Lightning claw"}
+  - {id: great-weapon, core: null, note: "+1 Strength, two-handed; see wargear.yaml"}
+  - {id: hellblade, core: "Power weapon"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}
+  - {id: khornate-chainaxe, core: "Heavy close combat weapon", note: "Gift of Khorne: best armour save against it is 4+"}
+  - {id: axe-of-khorne, core: null, note: "Gift of Khorne; see wargear.yaml"}
+  - {id: plague-sword, core: null, note: "Gift of Nurgle; see wargear.yaml"}
+  - {id: dark-blade, core: "Power weapon", note: "Daemon weapon; see wargear.yaml"}
+  - {id: dreadaxe, core: null, note: "Daemon weapon; see wargear.yaml"}
+  - {id: berserker-glaive, core: "Power weapon", note: "Daemon weapon, two-handed; see wargear.yaml"}
+  - {id: manreaper, core: "Power weapon", note: "Daemon weapon, two-handed; see wargear.yaml"}
+  - {id: lash-of-torment, core: "Power weapon", note: "Daemon weapon; see wargear.yaml"}
+  - {id: needle-of-desire, core: null, note: "Daemon weapon; see wargear.yaml"}
+  - {id: bedlam-staff, core: "Power weapon", note: "Daemon weapon; see wargear.yaml"}
+  - {id: warp-blade, core: "Power weapon", note: "Daemon weapon; see wargear.yaml"}
+  - {id: accursed-crozius, core: "Power weapon", note: "Word Bearers Daemon weapon; see wargear.yaml"}
+  - {id: pandemic-staff, core: "Close combat weapon", note: "Daemon weapon with a shooting attack; see wargear.yaml"}

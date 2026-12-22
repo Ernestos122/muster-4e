@@ -1,0 +1,14 @@
+# Steel Legion weapons (Codex Armageddon). Every weapon uses the parent profile in
+# ../imperial-guard-3e/weapons.yaml, including the Sentinel's lascannon. The one new weapon is the Hive Gang
+# Militia's heavy stubber (p. 30), defined there by comparison with the heavy bolter.
+ranged:
+  - id: heavy-stubber
+    name: Heavy stubber
+    page: 30
+    range: 36
+    S: 4
+    AP: 6
+    type: Heavy 3
+    note: "Printed as 'as heavy bolter, but with Strength 4 and AP 6'; range and type are the heavy bolter's. The Q&A confirms AP 6."
+    only: Hive Gang Militia
+close_combat: []

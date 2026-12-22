@@ -1,0 +1,135 @@
+# Orks Troops (Codex Orks, pp. 11-13). All numbers read from page images.
+# See units-hq.yaml for the extra fields used (upgrade_cost, composition, groups, required, not_for).
+# The book does not say what a model gives up for a big shoota, rokkit launcha or burna.
+_special: &special {id: special-weapon, kind: swap, who: {models: 3}, not_for: character, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}, {item: burna, points: 6}]}
+_mob: &mob [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+units:
+  - id: slugga-boyz
+    name: Slugga Boyz
+    title: "Slugga Boyz (Codex Orks 3rd ed.)"
+    slot: Troops
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 10, max: 30, text: "10-30 Boyz"}
+    equipment: [slugga, choppa]
+    options:
+      - *special
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: *mob
+
+  - id: shoota-boyz
+    name: Shoota Boyz
+    title: "Shoota Boyz (Codex Orks 3rd ed.)"
+    slot: Troops
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 8, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+12", upgrade_cost: 12, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 10, max: 30, text: "10-30 Shoota Boyz"}
+    equipment: [shoota]
+    options:
+      - *special
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 12, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: *mob
+
+  - id: stikk-bommas
+    name: Stikk Bommas
+    title: "Stikk Bommas (Codex Orks 3rd ed.)"
+    slot: Troops
+    limit: "0-2"
+    page: 12
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 10, max: 30, text: "10-30 Stikk Bommas"}
+    equipment: [slugga, close-combat-weapon, frag-stikkbombz, krak-stikkbombz]
+    options:
+      - *special
+      - {id: tankbusta-bombz, kind: add, who: all, takes: [tankbusta-bombz], points_per_model: 2}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: *mob
+
+  - id: burna-boyz
+    name: Burna Boyz
+    title: "Burna Boyz (Codex Orks 3rd ed.)"
+    slot: Troops
+    limit: "0-2"
+    page: 12
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Mekboy, points: 9, points_as_printed: "+9", WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Burna Boyz, plus an optional Mekboy"}
+    composition:
+      - {profile: Boyz, min: 5, max: 10}
+      - {profile: Mekboy, min: 0, max: 1}
+    equipment: [slugga, choppa]
+    options:
+      - {id: burna, kind: swap, who: {models: 4}, not_for: character, choices: [{item: burna, points: 6}]}
+      - {id: frag-stikkbombz, kind: add, who: all, takes: [frag-stikkbombz], points_per_model: 1}
+      - {id: krak-stikkbombz, kind: add, who: all, takes: [krak-stikkbombz], points_per_model: 2}
+      - {id: mekboy, kind: add, adds_model: true, who: {models: 1}, becomes: Mekboy, points: 9, unlocks: armoury, groups: [Mekboy]}
+    rules: *mob
+    notes:
+      - The Mekboy leads the mob as an extra model rather than replacing a Boy, so the mob may number 11 (Q&A). The book prints his cost as +9 points.
+
+  - id: tankbustas
+    name: Tankbustas
+    title: "Tankbustas (Codex Orks 3rd ed.)"
+    slot: Troops
+    limit: "0-2"
+    page: 12
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 11, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Tankbusta Boyz"}
+    equipment: [slugga, close-combat-weapon, frag-stikkbombz, tankbusta-bombz]
+    options:
+      - {id: rokkit-launcha, kind: swap, who: {models: 3}, not_for: character, choices: [{item: rokkit-launcha, points: 7}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: [usr.tank-hunters, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+    notes:
+      - "The codex Tank Hunters rule (always passes Tank Shock tests, +1 to all armour penetration rolls) matches the universal special rule."
+
+  - id: gretchin-mob
+    name: Gretchin Mobz
+    title: "Gretchin Mobz (Codex Orks 3rd ed.)"
+    slot: Troops
+    page: 13
+    unit_type: infantry
+    profiles:
+      - {name: Gretchin, points: 3, WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
+      - {name: Slaver, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 3, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 11, max: 31, text: "One Slaver and 10-30 Gretchin"}
+    composition:
+      - {profile: Slaver, min: 1, max: 1}
+      - {profile: Gretchin, min: 10, max: 30}
+    equipment: [grot-blasta]
+    equipment_exceptions: [{who: Slaver, equipment: []}]
+    options:
+      - {id: slaver-armoury, kind: armoury, who: {named: Slaver}, groups: [Slaver]}
+    rules: [ork.gretchin-mobs, ork.living-shield, ork.better-footing, ork.mine-clearance]
+    notes:
+      - The Slaver is listed with no weapons of his own; anything he carries comes from the Armoury.
+      - The Slaver's Initiative is printed as 3 here, but the Slaver/Mek line of the Big Gunz Battery (p. 14) has Initiative 2. Both are recorded as printed.
+      - The Mob Rule, Mobbing Up and the Power of the Waaagh! do not apply to Gretchin.
+    unit_rules:
+      - id: ork.living-shield
+        title: Living Shield
+        summary: An Ork mob that is shot at through a Grot mob has a 5+ cover save. Each save the Orks pass this way removes one Grot as a casualty.
+        points:
+          - The save applies whenever the shot passes the Grots, whether over, under or between them (Q&A).
+        see_also: [shooting.cover-saves]
+      - id: ork.better-footing
+        title: Better Footing
+        summary: While a Grot mob is in a piece of difficult ground, Ork mobs moving through the same ground may re-roll the dice for how far they move. Orks in mega armour get no benefit.
+        see_also: [movement.difficult-terrain]
+      - id: ork.mine-clearance
+        title: Mine Clearance
+        summary: A Grot mob that moves into a minefield loses 3D6 Grots and the minefield marker is removed. If the mob has too few Grots, it is wiped out and the minefield stays.

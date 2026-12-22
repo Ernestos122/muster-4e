@@ -1,0 +1,53 @@
+# Ulthwe Strike Force Elites (Codex Eye of Terror, p. 47). The book prints no Elites entries of its own:
+# the list box names five Codex Eldar units. Dire Avengers and Rangers are Troops in the parent and Elites here.
+# Only one Aspect Warrior squad may be taken in the whole army (faction.yaml, count_limits); Rangers are not Aspect Warriors.
+units:
+  - id: dire-avengers
+    name: Dire Avengers
+    title: "Dire Avengers (Codex Eye of Terror)"
+    slot: Elites
+    page: 47
+    inherits: dire-avengers
+    replaces_parent: true
+    changes: {slot: Elites, transport_removed: [wave-serpent], rules_added: [ul.guardians-of-ulthwe]}
+    notes: ["Troops in Codex Eldar, Elites here. Counts as the army's one Aspect Warrior squad. No Wave Serpent."]
+
+  - id: howling-banshees
+    name: Howling Banshees
+    title: "Howling Banshees (Codex Eye of Terror)"
+    slot: Elites
+    page: 47
+    inherits: howling-banshees
+    replaces_parent: true
+    changes: {transport_removed: [wave-serpent], rules_added: [ul.guardians-of-ulthwe]}
+    notes: ["Counts as the army's one Aspect Warrior squad. No Wave Serpent."]
+
+  - id: fire-dragons
+    name: Fire Dragons
+    title: "Fire Dragons (Codex Eye of Terror)"
+    slot: Elites
+    page: 47
+    inherits: fire-dragons
+    replaces_parent: true
+    changes: {transport_removed: [wave-serpent], rules_added: [ul.guardians-of-ulthwe]}
+    notes: ["Counts as the army's one Aspect Warrior squad. No Wave Serpent."]
+
+  - id: striking-scorpions
+    name: Striking Scorpions
+    title: "Striking Scorpions (Codex Eye of Terror)"
+    slot: Elites
+    page: 47
+    inherits: striking-scorpions
+    replaces_parent: true
+    changes: {transport_removed: [wave-serpent], rules_added: [ul.guardians-of-ulthwe]}
+    notes: ["Counts as the army's one Aspect Warrior squad. No Wave Serpent."]
+
+  - id: rangers
+    name: Rangers
+    title: "Rangers (Codex Eye of Terror)"
+    slot: Elites
+    page: 47
+    inherits: rangers
+    replaces_parent: true
+    changes: {slot: Elites}
+    notes: ["Troops in Codex Eldar, Elites here. Not Aspect Warriors, so not limited to one squad."]

@@ -1,0 +1,128 @@
+# Index of Chapter Approved 2002 ("the first annual": a compilation of White Dwarf Chapter Approved
+# articles from WD 227 onward, written for 3rd edition). One entry per article.
+# Built from the contents page (PDF p. 5), the OCR text and the page images. The army lists and
+# everything in additions.yaml were read from rendered page images; pages that are index-only
+# (Q&A, design rules, essays, advertisements) were classified from the OCR text and small page views.
+# `status_label` is the banner printed on the article's first page where there is one
+# ("Recommended Optional" / "Optional"); the book does not explain the banners.
+source:
+  book: chapter-approved-2002
+  pdf: Warhammer_40k_-_Codex_-_Chapter_Approved_2002.pdf
+  pdf_pages: 132
+  pdf_page_offset: 2            # PDF page = printed page + 2 (checked on printed pp. 3, 9, 30, 46, 77, 105, 127)
+  scan_is_complete: true
+  unreadable_pages: []
+
+articles:
+  - {title: Cover and inside cover photograph, pdf_pages: "1-2", printed_pages: null, kind: hobby, armies: [], status: "not-extracted -> no rules"}
+  - {title: Introduction and credits, pdf_pages: "3-4", printed_pages: "1-2", kind: essay, armies: [], status: "not-extracted -> editorial"}
+  - {title: Contents, pdf_pages: "5", printed_pages: "3", kind: essay, armies: [], status: "not-extracted -> contents page, used for this index"}
+
+  # ARMY LISTS
+  - {title: Sisters of Battle, pdf_pages: "6-17", printed_pages: "4-15", kind: army-list, armies: [sisters-of-battle], status: "extracted -> factions/sisters-of-battle-ca2002/"}
+  - {title: Codex advertisements, pdf_pages: "18-19", printed_pages: "16-17", kind: hobby, armies: [], status: "not-extracted -> advertising"}
+  - {title: Necrons, pdf_pages: "20-25", printed_pages: "18-23", kind: army-list, armies: [necrons], status: "extracted -> factions/necrons-ca2002/", note: "Printed p. 21 (PDF 23) is a story page."}
+  - {title: Field a Death Company Army!, author: Gav Thorpe, pdf_pages: "26", printed_pages: "24", kind: variant-list, armies: [blood-angels], status_label: Recommended Optional, status: "extracted -> additions.yaml (death-company-army); its mission is army-of-death"}
+  - {title: "Blood Angels Captain Tycho (Brother Captain Tycho at Tempestora Hive)", pdf_pages: "27", printed_pages: "25", kind: characters, armies: [blood-angels], status_label: Optional, status: "extracted -> additions.yaml (tycho-at-tempestora-hive)"}
+  - {title: Photograph, pdf_pages: "28", printed_pages: "26", kind: hobby, armies: [], status: "not-extracted -> no rules"}
+  - {title: Imperial Guard Armoured Company, author: Jervis Johnson, pdf_pages: "29-41", printed_pages: "27-39", kind: variant-list, armies: [imperial-guard], status_label: Recommended Optional, status: "extracted -> factions/armoured-company-ca2002/ (list, armoury, vehicle inventory, mission table and two scenarios)"}
+  - {title: Advertisements (mail order, Forge World), pdf_pages: "42-43", printed_pages: "40-41", kind: hobby, armies: [], status: "not-extracted -> advertising"}
+
+  # QUESTIONS & ANSWERS
+  - {title: Questions & Answers (general rules and codexes), pdf_pages: "44-46", printed_pages: "42-44", kind: qa, armies: [any, space-marines], status: "not-extracted -> Q&A, index only as assigned"}
+  - {title: Putting the Tzap into Tzeentch, pdf_pages: "47", printed_pages: "45", kind: codex-update, armies: [chaos-space-marines], status: "extracted -> additions.yaml (csm-codex-corrections)"}
+  - {title: Close Combat Notes, pdf_pages: "48-49", printed_pages: "46-47", kind: qa, armies: [any], status: "not-extracted -> clarifications of the 3rd edition assault rules, superseded by the 4th edition rulebook"}
+  - {title: "Codex: Eldar Q&A", pdf_pages: "50-51", printed_pages: "48-49", kind: qa, armies: [eldar], status: "not-extracted -> Q&A, index only as assigned"}
+  - {title: "Codex: Orks Q&A", pdf_pages: "52-54", printed_pages: "50-52", kind: qa, armies: [orks], status: "not-extracted -> Q&A, index only as assigned"}
+  - {title: "Codex: Armageddon Q&A", pdf_pages: "55-56", printed_pages: "53-54", kind: qa, armies: [speed-freeks, steel-legion, black-templars, salamanders], status: "not-extracted -> Q&A, index only as assigned", note: "Sections for Speed Freeks, Steel Legion, Planetary Defence Force, Black Templars and Salamanders. The BOK's steel-legion folder already has a qa.yaml."}
+
+  # MISCELLANEOUS RULES
+  - {title: Crux Terminatus, author: Andy Chambers, pdf_pages: "57", printed_pages: "55", kind: codex-update, armies: [space-marines, chaos-space-marines, any], status: "extracted -> additions.yaml (crux-terminatus)"}
+  - {title: Space Marine Command Groups, author: Anibal Rodriguez-Villar, pdf_pages: "58", printed_pages: "56", kind: codex-update, armies: [space-marines], status_label: Recommended Optional, status: "extracted -> additions.yaml (space-marine-command-groups)"}
+  - {title: Grey Knights, author: Adam Beany and Andrew Denner, pdf_pages: "59", printed_pages: "57", kind: units, armies: [imperial], status_label: Optional, status: "extracted -> additions.yaml (grey-knight-terminator-squad)"}
+  - {title: Cult Terminators, author: Pete Haines, pdf_pages: "60-61", printed_pages: "58-59", kind: units, armies: [chaos-space-marines], status: "extracted -> additions.yaml (cult-terminator-squad, csm-spiky-bits-correction)"}
+  - {title: Smoke & Blind Grenades, author: Gav Thorpe, pdf_pages: "62", printed_pages: "60", kind: codex-update, armies: [space-marines, blood-angels, imperial-guard, orks, eldar], status_label: Recommended Optional, status: "extracted -> additions.yaml (smoke-and-blind-grenades)"}
+  - {title: "Night Fighting: Expanded Rules", author: Jeff Wright (with Gav Thorpe), pdf_pages: "63", printed_pages: "61", kind: missions, armies: [any], status_label: Optional, status: "extracted -> additions.yaml (night-fighting-expanded)"}
+  - {title: "Of Roads, Craters & Other Things", author: Jervis Johnson with Andy Chambers, pdf_pages: "64-65", printed_pages: "62-63", kind: trial-rules, armies: [any], status_label: Optional, status: "extracted -> additions.yaml (roads-craters-force-marching)"}
+  - {title: Chaos Cultists, author: Andy Chambers, pdf_pages: "66-68", printed_pages: "64-66", kind: units, armies: [chaos-space-marines], status: "extracted -> additions.yaml (chaos-cultists)", note: "Rules on printed p. 64 only; pp. 65-66 are photographs and a story."}
+  - {title: Dark Lords of Chaos, author: Matt Sprange and Pete Haines, pdf_pages: "69-71", printed_pages: "67-69", kind: codex-update, armies: [chaos-space-marines], status: "extracted -> additions.yaml (daemon-prince-dark-lords): a replacement Daemon Prince entry and eleven Daemonic Gifts"}
+
+  # VEHICLE RULES
+  - title: Transport Vehicles
+    author: Pete Haines
+    pdf_pages: "72-81"
+    printed_pages: "70-79"
+    kind: trial-rules
+    armies: [space-marines, sisters-of-battle, eldar, imperial-guard, any]
+    status: "not-extracted -> vehicle pattern article, index only as assigned; fire points and access points are printed in the 4th edition codexes"
+    contents:
+      - {printed: "70-71", what: "Why the rules exist; general rulings: no partial embarkation, embarking after combat, no embarking while falling back, leaving a wrecked vehicle through its access points"}
+      - {printed: "72", what: "Rhino APC: 1 fire point (two passengers), 3 access points, driver repair on a 6"}
+      - {printed: "73", what: "Razorback"}
+      - {printed: "74", what: "Falcon"}
+      - {printed: "75", what: "Wave Serpent"}
+      - {printed: "76", what: "Chimera"}
+      - {printed: "77", what: "Immolator: 1 fire point (two passengers), 3 access points, open-topped while the hatch is used"}
+      - {printed: "78", what: "Land Raider"}
+      - {printed: "79", what: "Open-topped transports"}
+    note: "Optional: to be used when all players know of them. The Rhino and Immolator values are quoted in factions/sisters-of-battle-ca2002/, whose entries refer to these pages."
+  - title: Vehicle Design Rules
+    author: Jervis Johnson
+    pdf_pages: "82-98"
+    printed_pages: "80-96"
+    kind: design-rules
+    armies: [any]
+    status: "not-extracted -> vehicle design rules, index only as assigned"
+    contents:
+      - {printed: "80-89", what: "Design steps: type, size, armour, open-topped, speed, weapons and their costs, crew characteristics, upgrades, points and vehicle category; using a design needs the opponent to be told in advance"}
+      - {printed: "90-91", what: "Vehicle design summary sheet and blank datafax"}
+      - {printed: "92-93", what: "Appendix One: war machines (structure points, war machine damage table)"}
+      - {printed: "94-95", what: "Appendix Two: flyers"}
+      - {printed: "96", what: "Example datafaxes: Lightning Imperial fighter and Baneblade super-heavy tank (Forge World models)"}
+  - {title: Dark Eldar Vehicle Upgrades, author: Gav Thorpe, pdf_pages: "99", printed_pages: "97", kind: codex-update, armies: [dark-eldar], status: "extracted -> additions.yaml (dark-eldar-vehicle-upgrades)"}
+  - title: "Tyranid Monstrosities: A Guide to Spawning"
+    author: Pete Haines
+    pdf_pages: "100-105"
+    printed_pages: "98-103"
+    kind: design-rules
+    armies: [tyranids]
+    status_label: Optional
+    status: "not-extracted -> creature design rules, index only as assigned"
+    contents:
+      - {printed: "98-101", what: "Design steps: profile and mass points, wound severity table, base cost table, movement type, ranged bio-weapons, additional features; designs are Heavy Support and need the opponent's consent"}
+      - {printed: "102", what: "Force Organisation use; Appendix 1 flyers"}
+      - {printed: "102-103", what: "Appendix 2 Tyranid bestiary, six worked examples with profiles and points: Harridan 523, Malefactor 225, Exocrine 130, Dactylis 119, Trygon 484, Haruspex 105 (points from a 112 dpi view, not verified)"}
+
+  # SCENARIOS
+  - {title: Advanced Mission Selection, author: Jervis Johnson, pdf_pages: "106", printed_pages: "104", kind: missions, armies: [any], status: "extracted -> additions.yaml (advanced-mission-selection)"}
+  - {title: Army of Death, pdf_pages: "107", printed_pages: "105", kind: missions, armies: [blood-angels], status: "extracted -> additions.yaml (army-of-death)"}
+  - {title: Assassins, pdf_pages: "108", printed_pages: "106", kind: missions, armies: [any], status: "extracted -> additions.yaml (assassins-mission)"}
+  - {title: Battle at the Camp, pdf_pages: "109", printed_pages: "107", kind: missions, armies: [any], status: "extracted -> additions.yaml (battle-at-the-camp)"}
+  - {title: Capture the Hulk, pdf_pages: "110", printed_pages: "108", kind: missions, armies: [any], status: "extracted -> additions.yaml (capture-the-hulk)"}
+  - {title: Carnage, pdf_pages: "111", printed_pages: "109", kind: missions, armies: [any], status: "extracted -> additions.yaml (carnage)"}
+  - {title: Dawn Assault, author: Jervis Johnson, pdf_pages: "112", printed_pages: "110", kind: missions, armies: [any], status: "extracted -> additions.yaml (dawn-assault)"}
+  - {title: Art plate, pdf_pages: "113", printed_pages: "111", kind: hobby, armies: [], status: "not-extracted -> no rules"}
+
+  # APPENDIX
+  - {title: "Unlucky For Some (Colonel Schaeffer's Last Chancers)", author: Jervis Johnson, pdf_pages: "114-118", printed_pages: "112-116", kind: units, armies: [imperial-guard], status: "extracted -> additions.yaml (last-chancers-expanded)", note: "Rules on printed pp. 113-115; p. 112 is the designer's introduction and p. 116 a story."}
+  - {title: It's All in the Name, author: Gav Thorpe, pdf_pages: "119", printed_pages: "117", kind: essay, armies: [space-marines], status: "not-extracted -> a list of Space Marine Chapter names, no rules"}
+  - {title: "Xeno Report: Lictors", pdf_pages: "120-121", printed_pages: "118-119", kind: essay, armies: [tyranids], status: "not-extracted -> background report, no rules"}
+  - {title: Ultramarines Special Characters, author: Andy Chambers, pdf_pages: "122-125", printed_pages: "120-123", kind: characters, armies: [space-marines], status: "extracted -> additions.yaml (ancient-helveticus, chaplain-cassius, captain-invictus)", note: "Printed p. 121 is a story page."}
+
+  # LETTERS
+  - title: Letters
+    pdf_pages: "126-129"
+    printed_pages: "124-127"
+    kind: essay
+    armies: [any]
+    status: "not-extracted -> readers' letters, index only as assigned; the one exception is the Inquisitors letter -> additions.yaml (inquisitors-letter)"
+    contents:
+      - {printed: "124", what: "Ragnar needs a Frostblade!; Give the Guard respect! (opinion)"}
+      - {printed: "124-125", what: "The Deadly Game: a reader's Breakthrough scenario with closing walls (Unstoppable Wall: moves D6+2 inches a turn). Reader's rules, not extracted"}
+      - {printed: "125", what: "Land Speeder lifts: a reader's rules for carrying one model on a Land Speeder (a Dark Angels player's letter; not a codex update). Not extracted"}
+      - {printed: "125", what: "Resistance is Futile: a 300-point battle report against the Necron list"}
+      - {printed: "126", what: "Nasty Necrons: comments on the Necron list; Allies in Warhammer 40,000 (opinion)"}
+      - {printed: "126-127", what: "New Improved Inquisitors: a reader's Inquisitor and Grand Inquisitor rules -> additions.yaml"}
+      - {printed: "127", what: "Safer plasma guns: a reader's low-power plasma setting (24 inches, Strength 5, AP 4, Rapid Fire, no overheat). Not extracted"}
+  - {title: Battle Statistics, author: Benjamin Asmussen, pdf_pages: "130", printed_pages: "128", kind: essay, armies: [any], status: "not-extracted -> win-rate tables from players' reported games, no rules"}
+  - {title: Closing humour piece and back cover, pdf_pages: "131-132", printed_pages: null, kind: essay, armies: [], status: "not-extracted -> no rules"}

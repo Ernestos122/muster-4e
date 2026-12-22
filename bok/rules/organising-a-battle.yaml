@@ -1,0 +1,172 @@
+# BOK rules reference: Organising a Battle (Warhammer 40,000 4th edition)
+# Army selection, the Force Organisation chart, the five standard missions,
+# mission special rules and Victory Points. The army builder validates lists
+# against battle.force-organisation.
+
+chapter:
+  id: battle
+  title: Organising a Battle
+  source: {book: core-rulebook-4e, pages: "77-86"}
+  sequence:
+    - {step: 1, rule: battle.choose-forces}
+    - {step: 2, rule: battle.terrain}
+    - {step: 3, rule: battle.missions}
+    - {step: 4, rule: battle.deployment}
+
+rules:
+  - id: battle.choose-forces
+    title: Choose forces
+    page: 77
+    summary: Both players pick armies from their codex army lists up to an agreed points limit; 1,500 points is the standard game.
+    points:
+      - A model has a basic cost, increased by upgrades to its equipment or abilities.
+      - "Every unit entry belongs to one of five categories: HQ, Elites, Troops, Fast Attack, Heavy Support."
+    see_also: [battle.force-organisation, core.points-values]
+
+  - id: battle.force-organisation
+    title: Force Organisation chart
+    page: 78
+    summary: The chart sets the minimum and maximum number of selections from each category. Standard missions all use the same chart.
+    chart:
+      name: Standard Missions
+      slots:
+        - {category: HQ, compulsory: 1, maximum: 2}
+        - {category: Troops, compulsory: 2, maximum: 6}
+        - {category: Elites, compulsory: 0, maximum: 3}
+        - {category: Fast Attack, compulsory: 0, maximum: 3}
+        - {category: Heavy Support, compulsory: 0, maximum: 3}
+    points:
+      - One box is one selection from that part of the army list. A codex may let one selection contain several units.
+      - Dedicated transports come with their unit and use no slot of their own.
+      - "Above 2,500 points the game is meant to use several detachments, each a separate army with its own chart; agree a maximum number."
+    see_also: [vehicles.transports, battle.chart-choices]
+
+  - id: battle.terrain
+    title: Prepare the battlefield
+    page: "78-79"
+    summary: About a quarter of the table should carry terrain, set up by mutual agreement, with a mix of types.
+    points:
+      - A good mix is equal parts terrain that blocks line of sight and gives cover, terrain that only gives cover, and terrain that only blocks line of sight.
+      - On a 6' x 4' table that is roughly six features of about 12" x 12".
+      - When one player sets up the terrain, the other chooses table edge or quarter.
+    see_also: [movement.terrain, movement.area-terrain]
+
+  - id: battle.missions
+    title: Standard missions
+    page: "80-83"
+    summary: Five standard missions, chosen by agreement or by a D6 roll, each playable at Alpha, Gamma or Omega level.
+    table:
+      columns: [d6, mission, objective, alpha_win_condition, deployment]
+      rows:
+        - [1, Cleanse, "Table quarters", "Control most quarters: own scoring unit present, no enemy scoring unit", "Opposite table quarters; not within 18\" of the enemy or 6\" of the table centre; lowest roller deploys first"]
+        - [2, Secure and Control, "D3+2 Loot counters", "Control most counters: own scoring unit within 6\", no enemy scoring unit within 6\"", "Opposite long edges, within 12\" of own edge; highest roller deploys first"]
+        - [3, Seek and Destroy, "Annihilation", "Most scoring units left", "Opposite long edges, within 15\" of own edge and not within 24\" of the enemy; lowest roller deploys first"]
+        - [4, Recon, "Enemy lines", "Most scoring units entirely in the enemy deployment zone (15\" deep)", "As Seek and Destroy"]
+        - [5, Take and Hold, "Field of battle", "Most scoring units within 12\" of the table centre", "As Secure and Control"]
+        - [6, "Winner of the Strategy roll chooses", "", "", ""]
+    points:
+      - "Level: agree it, or roll a D6. 1-2 Alpha, 3-4 Gamma, 5-6 Omega."
+      - "Alpha uses no special rules. Gamma adds Infiltrate, Deep Strike, Dusk & Dawn and Victory Points. Omega adds those plus Escalation, Concealment and Random Game Length."
+      - All five last 6 turns; Omega games may run longer.
+      - Loot counters are placed alternately, not in impassable terrain and not within 12" of a table edge or another counter.
+      - A unit spread across two table quarters is placed in one of them at random.
+      - Reserves arrive from the owning player's own deployment edge.
+    see_also: [battle.scoring-units, battle.mission-special-rules, battle.victory-points, battle.strategy-ratings]
+
+  - id: battle.deployment
+    title: Deploying forces
+    page: "81-83"
+    summary: Players alternate deploying one unit at a time in a fixed order - Heavy Support, Troops, Elites, HQ, then Fast Attack - and then roll a D6 for the choice of first turn.
+    points:
+      - Infiltrators are deployed after everything else. Any units entitled to a pre-game move then make it.
+      - A unit or character may be deployed inside a transport it is allowed to ride in.
+      - An independent character may be deployed already joined to a unit.
+      - Army rosters are secret by default, including what each transport carries.
+    see_also: [usr.infiltrate, usr.scouts, battle.chart-choices]
+
+  - id: battle.chart-choices
+    title: Chart choices with several units
+    page: 81
+    summary: Everything bought as one Force Organisation selection is rolled for together, but its units may deploy or arrive separately.
+    points:
+      - A squad need not start in, or arrive in, its transport.
+
+  - id: battle.scoring-units
+    title: Scoring units
+    page: "80, 85"
+    summary: Only scoring units can hold objectives. Whether a unit scores depends on its type and its state at the end of the game.
+    table:
+      columns: [unit, scores_if, half_points_to_enemy_if, full_points_to_enemy_if]
+      rows:
+        - [Non-vehicle unit, "At least 50% strength", "Below 50% strength", "Destroyed, off the table or falling back"]
+        - [Vehicle, "Mobile", "Immobilised", "Wrecked, exploded or annihilated"]
+        - [Dedicated transport, "Never scores", "Immobilised", "Wrecked, exploded or annihilated"]
+        - [Vehicle squadron, "At least 50% mobile", "Less than 50% mobile", "All wrecked, exploded or annihilated"]
+        - [Independent character, "Never scores", "Wounded", "Dead, off the table or falling back"]
+        - [Artillery unit, "At least 50% strength", "Below 50% strength or all guns destroyed", "Destroyed, off the table or falling back"]
+    points:
+      - For units of multi-Wound models, count wounds rather than models.
+      - An independent character always uses the character line, whatever his unit type.
+      - A squad, its transport and an attached character are each counted separately.
+
+  - id: battle.victory-points
+    title: Victory Points
+    page: "85-86"
+    summary: At Gamma and Omega level the winner is decided by Victory Points, scored for enemy units damaged or destroyed and for the mission objective.
+    points:
+      - A destroyed unit is worth its full points cost; a damaged one may be worth half (see battle.scoring-units).
+      - "Table quarters: each quarter next to your deployment quarter is worth 25% of the points limit, the enemy's quarter 50%, your own nothing."
+      - "Loot: each counter is worth the points limit divided by the number of counters."
+      - "Enemy lines: the points cost of each of your scoring units entirely in the enemy deployment zone."
+      - "Field of battle: the points cost of each of your scoring units entirely within 12\" of the centre."
+      - "Annihilation: the points cost of each scoring unit you have left."
+    table:
+      columns: [vp_difference_as_share_of_points_limit, result]
+      rows:
+        - ["Up to 10%", "Draw"]
+        - ["More than 10%, up to 50%", "Solid Victory"]
+        - ["More than 50%, up to 80%", "Crushing Victory"]
+        - ["More than 80%", "Victorious Slaughter"]
+
+  - id: battle.strategy-ratings
+    title: Strategy Ratings
+    page: 80
+    summary: For a Strategy roll each player rolls D6s equal to his army's Strategy Rating and keeps the highest; the winner chooses the mission.
+    table:
+      columns: [army, rating]
+      rows:
+        - [Space Marines, 3]
+        - [Witch Hunters, 3]
+        - [Alien Hunters, 3]
+        - [Daemonhunters, 3]
+        - [Craftworld Eldar, 3]
+        - [Necrons, 3]
+        - [Chaos Space Marines, 2]
+        - [Dark Eldar, 2]
+        - [Imperial Guard, 1]
+        - [Tyranids, 1]
+        - [Orks, 1]
+        - [Tau, 1]
+        - [Other armies, 1]
+    note: Armies converted from later editions need a rating assigned; the conversion guide will set one per faction.
+
+  - id: battle.mission-special-rules
+    title: Mission special rules
+    page: "84-85"
+    summary: Optional rules that missions switch on by level.
+    table:
+      columns: [rule, effect]
+      rows:
+        - [Concealment, "On the first turn, non-vehicle units deployed at the start can only be shot at if the firer passes the Night Fighting visibility check. Lost when the unit moves, shoots or uses a psychic power. Ignored on a turn that already uses Night Fighting"]
+        - [Deep Strike, "Units allowed to do so start in reserve. On arrival place one model, roll the Scatter dice (arrow = scatter 2D6\"), then place the rest in circles around it. They may not move or assault that turn, and shoot counting as moved"]
+        - [Dusk & Dawn, "After deployment roll a D6: on a 1 Night Fighting applies on turn 1; on a 6 it applies on turn 6 and any later turns"]
+        - [Escalation, "Always used with Reserves. Only basic infantry without dedicated transports deploy at the start; everything else is in reserve"]
+        - [Infiltrate, "Infiltrators deploy last, anywhere more than 12\" from the enemy and out of line of sight, or more than 18\" away if they can be seen"]
+        - [Night Fighting, "After choosing a target, roll 2D6 x 3 once per unit: that is the maximum range in inches at which it can fire. A unit whose target is beyond that range does not fire"]
+        - [Random Game Length, "After the last scheduled turn roll a D6; on 4+ play another turn. Repeat each turn until the roll fails or three extra turns have been played"]
+        - [Reserves, "Units held off the table. Roll for each Force Organisation selection at the start of each of your turns from turn 2: it arrives on 4+ on turn 2, 3+ on turn 3, 2+ from turn 4"]
+    points:
+      - A Deep Striking unit is destroyed if its first model scatters off the table. Models that cannot be placed 1" from the enemy, out of impassable terrain and on the table are destroyed.
+      - Barrage weapons may fire at targets they cannot see under Night Fighting or Concealment, adding an extra D6 to the scatter distance.
+      - Reserves must be rolled for and brought on as soon as they are available. A unit and its transport are rolled for together.
+    see_also: [usr.infiltrate, usr.scouts, usr.night-vision, weapons.barrage]

@@ -1,0 +1,57 @@
+# Daemonhunters transport vehicles (Codex Daemonhunters, p. 30). Numbers read from page images.
+# A transport is an upgrade for one unit, uses no Force Organisation slot and may carry only that unit
+# plus independent characters who join it. Grey Knight squads cannot buy any of these.
+_transport_upgrades: &transport_upgrades [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]
+units:
+  - id: chimera
+    name: Chimera
+    title: "Chimera (Codex Daemonhunters)"
+    slot: Transport
+    page: 30
+    unit_type: vehicle
+    vehicle: {points: 70, front: 12, side: 10, rear: 10, BS: 3, type: [tank], crew: Imperial Guard, transport: 12, fire_points: 2, access_points: 1}
+    equipment: []
+    options:
+      - id: turret-weapon
+        kind: add
+        required: true
+        choices: [{item: multi-laser, points: 10}, {item: heavy-flamer, points: 10}, {item: heavy-bolter, points: 10}]
+      - id: hull-weapon
+        kind: add
+        choices: [{item: heavy-bolter, points: 5}, {item: heavy-flamer, points: 5}]
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *transport_upgrades}
+    rules: [dh.transports, vehicles.transports]
+    notes:
+      - Carries up to twelve models.
+      - Unit entries quote the Chimera at +70 points, but its own entry says it must then take a turret weapon at +10, so the least a Chimera can cost is 80. Recorded as printed.
+      - The hull-side lasguns mentioned in the background text are part of the vehicle, not passengers' weapons (Q&A); the entry gives them no profile or count.
+
+  - id: rhino
+    name: Rhino
+    title: "Rhino (Codex Daemonhunters)"
+    slot: Transport
+    page: 30
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Inquisitorial Stormtroopers, transport: 10, fire_points: 1, access_points: 3}
+    equipment: [storm-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *transport_upgrades}
+    rules: [dh.transports, vehicles.transports]
+    notes:
+      - Carries up to ten models; none may wear Terminator armour.
+
+  - id: land-raider
+    name: Land Raider (transport)
+    title: "Land Raider (transport) (Codex Daemonhunters)"
+    slot: Transport
+    page: 30
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Space Marines, transport: 10, fire_points: 0, access_points: 3}
+    equipment: [twin-linked-lascannon, twin-linked-lascannon, twin-linked-heavy-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *transport_upgrades}
+    rules: [dh.transports, vehicles.transports]
+    notes:
+      - Only an Inquisitor or Inquisitor Lord with a retinue may buy it, when he and the retinue number ten models or fewer.
+      - Carries up to ten models. An Inquisitor in Terminator armour takes two places.
+      - One twin-linked lascannon in each side sponson and forward-firing twin-linked heavy bolters in the hull.

@@ -1,0 +1,562 @@
+# BOK source index. One entry per uploaded file.
+# text: how the page text was obtained. status: text extraction progress.
+sources:
+  - id: core-rulebook-4e
+    file: "Warhammer_40k_-_Core_Rule_Book_4E.pdf"
+    pages: 290
+    role: core
+    text: ocr
+    status: done
+    note: "4th edition rulebook (c) 2004; rules pp.2-90 = PDF pp.21-109 (offset +19)"
+  - id: codex-blood-angels
+    file: "4b70576b-Warhammer_40k_-_Codex_-_Blood_Angels.pdf"
+    pages: 24
+    role: codex-supplement
+    text: ocr
+    status: done
+    note: "needs Codex Space Marines"
+  - id: codex-dark-angels
+    file: "6fb2dba8-Warhammer_40k_-_Codex_-_Dark_Angels.pdf"
+    pages: 24
+    role: codex-supplement
+    text: ocr
+    status: done
+    note: "(c) 1999; needs Codex Space Marines"
+  - id: codex-catachans
+    file: "86e450a5-Warhammer_40k_-_Codex_-_Catachan.pdf"
+    pages: 24
+    role: codex-supplement
+    text: ocr
+    status: done
+    note: "needs Codex Imperial Guard"
+  - id: codex-assassins
+    file: "ee272ed5-Warhammer_40k_-_Codex_-_Assassins.pdf"
+    pages: 12
+    role: codex-supplement
+    text: ocr
+    status: done
+  - id: codex-armageddon
+    file: "f750e4d3-WarHammer_40k_-_Codex_-_Armageddon.pdf"
+    pages: 30
+    role: codex-supplement
+    text: ocr
+    status: done
+    note: "Black Templars, Salamanders, Steel Legion, Speed Freeks"
+  - id: codex-daemonhunters
+    file: "f491f528-Warhammer_40k_-_Codex_-_Daemon_Hunters.pdf"
+    pages: 66
+    role: codex
+    text: ocr
+    status: done
+  - id: codex-dark-eldar
+    file: "Warhammer_40k_-_Codex_-_Dark_Eldar.pdf"
+    pages: 44
+    role: codex-version
+    text: ocr
+    status: done
+    note: "(c) 1998 first printing, list dark-eldar; printed pp. 36-39 missing from the scan"
+  - id: codex-eldar
+    file: "Warhammer_40k_-_Codex_-_Eldar.pdf"
+    pages: 46
+    role: codex-version
+    text: ocr
+    status: done
+    note: "3rd edition codex, kept as its own list (eldar)"
+  - id: codex-imperial-guard-3e
+    file: "Warhammer_40k_-_Codex_-_Imperial_Guard__3E_.pdf"
+    pages: 49
+    role: codex-version
+    text: ocr
+    status: done
+    note: "1999 codex, kept as its own list (imperial-guard-3e); parent book for Catachans"
+  - id: codex-orks
+    file: "Warhammer_40k_-_Codex_-_Orks.pdf"
+    pages: 48
+    role: codex
+    text: ocr
+    status: done
+  - id: codex-tyranids
+    file: "Warhammer_40k_-_Codex_-_Tyranids.pdf"
+    pages: 48
+    role: codex
+    text: ocr
+    status: done
+  - id: index-astartes-2
+    file: "Warhammer_40k_-_Codex_-_Index_Astartes_II.pdf"
+    pages: 68
+    role: articles
+    text: ocr
+    status: done
+    note: "Index Astartes compilation"
+  - id: battlezone-cityfight
+    file: "Warhammer_40k_-_Codex_-_Battlezone_Cityfight.pdf"
+    pages: 80
+    role: expansion
+    text: ocr
+    status: done
+    note: "3rd-edition Cityfight"
+  - id: chapter-approved-2004
+    file: "Warhammer_40k_-_Codex_-_Chapter_Approved_2004.pdf"
+    pages: 164
+    role: annual
+    text: ocr
+    status: done
+    note: "Chapter Approved compilation"
+  - id: chapter-approved-2002
+    file: "Warhammer_40k_-_Codex_-_Chapter_Approved_2002.pdf"
+    pages: 132
+    role: annual
+    text: ocr
+    status: done
+    note: "Chapter Approved compilation"
+  - id: imperial-armour-1
+    file: "Warhammer_40k_-_Codex_-_Imperial_Armour_I.pdf"
+    pages: 280
+    role: vehicles
+    text: ocr
+    status: done
+    note: "Imperial Armour book"
+  - id: codex-space-marines-4e
+    file: "Space_Marines_4th.pdf"
+    pages: 84
+    role: codex
+    text: ocr
+    status: done
+    note: "4th edition codex; primary Space Marine source"
+  - id: codex-chaos-space-marines-b
+    file: "2d3c111e-Warhammer_40k_-_Codex_-_Chaos_Space_Marines_4E.pdf"
+    pages: 84
+    role: codex
+    text: ocr
+    status: done
+    note: "84-page codex, (c) 2002"
+  - id: codex-imperial-guard-4e
+    file: "Warhammer_40k_-_Codex_-_Imperial_Guard__4E_.pdf"
+    pages: 68
+    role: codex
+    text: ocr
+    status: done
+    note: "2003 Imperial Guard codex (doctrines)"
+  - id: codex-necrons
+    file: "Warhammer_40k_-_Codex_-_Necrons.pdf"
+    pages: 68
+    role: codex
+    text: ocr
+    status: done
+  - id: codex-eye-of-terror
+    file: "Warhammer_40k_-_Codex_-_Eye_Of_Terror.pdf"
+    pages: 52
+    role: codex-supplement
+    text: ocr
+    status: done
+    note: "(c) 2003; Lost and the Damned, 13th Company, Cadians, Ulthwe"
+  - id: codex-craftworld-eldar
+    file: "Warhammer_40k_-_Codex_-_Craftworld_Eldar.pdf"
+    pages: 24
+    role: codex-supplement
+    text: ocr
+    status: done
+    note: "(c) 2000; needs Codex Eldar"
+  - id: codex-space-marines-3e
+    file: "Warhammer_40k_-_Codex_-_Space_Marines__3E_.pdf"
+    pages: 46
+    role: codex-version
+    text: ocr
+    status: done
+    note: "3rd edition codex, kept as its own list (space-marines-3e); the book the Blood Angels, Dark Angels, Space Wolves and Armageddon supplements were written for"
+  - id: codex-chaos-space-marines-a
+    file: "Warhammer_40k_-_Codex_-_Chaos_Space_Marines.pdf"
+    pages: 47
+    role: codex-version
+    text: ocr
+    status: done
+    note: "1999 codex, kept as its own list (chaos-space-marines-3e)"
+  - id: codex-space-marines-4e-partial
+    file: "Warhammer_40k_-_Codex_-_Space_Marines__4E_page_20-52_only_.pdf"
+    pages: 32
+    role: duplicate
+    text: ocr
+    status: done
+    note: "pages 20-52 only, blurrier scan of the same book"
+  - id: grey-knights-deathwatch
+    file: "dd8a19de-Warhammer_40k_-_Codex_-_Grey_Knights__Deathwatch.pdf"
+    pages: 4
+    role: article
+    text: ocr
+    status: done
+    note: "Index Astartes article"
+  - id: genestealer-cult
+    file: "df080d29-Warhammer_40k_-_Codex_-_Geanstealer_Cult.pdf"
+    pages: 15
+    role: army-list
+    text: ocr
+    status: done
+    note: "magazine army list"
+  - id: harlequins
+    file: "a08d0725-Warhammer_40k_-_Codex_-_Harlequins.pdf"
+    pages: 10
+    role: army-list
+    text: text-layer
+    status: done
+    note: "magazine army list"
+  - id: adeptus-titanicus
+    file: "08e14c82-Warhammer_40k_-_Codex_-_Adeptus_Titanicus.pdf"
+    pages: 17
+    role: army-list
+    text: text-layer
+    status: done
+    note: "Titan rules"
+  - id: emperor-titans
+    file: "5c3e48f6-Warhammer_40k_-_Codex_-_Emperor_Titans.pdf"
+    pages: 4
+    role: army-list
+    text: text-layer
+    status: done
+    note: "Titan rules"
+  - id: errata-heroes-villains
+    file: "44eb4ada-Warhammer_40k_-_Codex_-_Errata_-_Heros__Villains.pdf"
+    pages: 20
+    role: article
+    text: ocr
+    status: done
+    note: "White Dwarf character article"
+  - id: chapter-approved-2003
+    file: "Warhammer_40k_-_Codex_-_Chapter_Approved_2003.pdf"
+    pages: 132
+    role: annual
+    text: ocr
+    status: done
+    note: "Chapter Approved compilation"
+  - id: index-astartes-1
+    file: "0c468e51-Warhammer_40k_-_Codex_-_Index_Astartes_I.pdf"
+    pages: 68
+    role: articles
+    text: ocr
+    status: done
+    note: "Index Astartes compilation"
+  - id: imperial-armour-orig
+    file: "ef97aedc-Warhammer_40k_-_Codex_-_Imperial_Armour.pdf"
+    pages: 84
+    role: vehicles
+    text: ocr
+    status: done
+    note: "Imperial Armour book"
+  - id: imperial-armour-2
+    file: "596d7631-Warhammer_40k_-_Codex_-_Imperial_Armour_II.pdf"
+    pages: 52
+    role: vehicles
+    text: ocr
+    status: done
+    note: "Imperial Armour book"
+  - id: imperial-armour-update
+    file: "Warhammer_40k_-_Codex_-_Imperial_Armour_Update.pdf"
+    pages: 52
+    role: vehicles
+    text: ocr
+    status: done
+    note: "Imperial Armour book"
+  - id: codex-witch-hunters
+    file: "3091c0cf-Warhammer_40k_-_Codex_-_Witch_Hunters.pdf"
+    pages: 68
+    role: codex
+    text: ocr
+    status: done
+  - id: trial-assault-rules-v7
+    file: "c128ed0d-Warhammer_40k_-_Codex_-_Errata_-_Trial_Assault_Rules_v7.pdf"
+    pages: 12
+    role: superseded
+    text: text-layer
+    status: done
+    note: "3rd-edition trial rules, folded into the 4th edition rulebook"
+  - id: trial-vehicle-rules
+    file: "7725ac66-Warhammer_40k_-_Codex_-_Errata_-_Trial_Vehicle_Rules.pdf"
+    pages: 10
+    role: superseded
+    text: text-layer
+    status: done
+    note: "3rd-edition trial rules, folded into the 4th edition rulebook"
+  - id: feral-orks-list
+    file: "9802db54-Warhammer_40k_-_Codex_-_Errata_-_Chapter_Approved_Feral_Orks_Army_List.pdf"
+    pages: 7
+    role: army-list
+    text: ocr
+    status: done
+    note: "Chapter Approved army list"
+  - id: errata-carnage
+    file: "34102dc4-Warhammer_40k_-_Codex_-_Errata_-_Carnage.pdf"
+    pages: 1
+    role: scenario
+    text: ocr
+    status: done
+    note: "single-page scenario"
+  - id: qa-tau-v2
+    file: "550d1ee6-Warhammer_40k_-_Codex_-_Errata_-_Tau_QA_v2.0.pdf"
+    pages: 3
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-armageddon-v2
+    file: "30615762-Warhammer_40k_-_Codex_-_Errata_-_Armageddon_QA_v2.0.pdf"
+    pages: 4
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-assassins-v2
+    file: "747186a8-Warhammer_40k_-_Codex_-_Errata_-_Assassins_QA_v2.0.pdf"
+    pages: 1
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-blood-angels-v1
+    file: "e2bd4fb3-Warhammer_40k_-_Codex_-_Errata_-_Blood_Angels_QA_v1.0.pdf"
+    pages: 4
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-catachan-v1
+    file: "b9eca77e-Warhammer_40k_-_Codex_-_Errata_-_Catachan_QA_v1.0.pdf"
+    pages: 1
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-chaos-space-marines-v3
+    file: "52e9b96c-Warhammer_40k_-_Codex_-_Errata_-_Chaos_Space_Marines_QA_v3.0.pdf"
+    pages: 13
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-chapter-approved-v3
+    file: "9578ff8a-Warhammer_40k_-_Codex_-_Errata_-_Chapter_Approved_QA_v3.0.pdf"
+    pages: 11
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-daemonhunters-v1
+    file: "a12e07e6-Warhammer_40k_-_Codex_-_Errata_-_Daemon_Hunters_QA_v1.0.pdf"
+    pages: 8
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-dark-angels-v2
+    file: "db370d5d-Warhammer_40k_-_Codex_-_Errata_-_Dark_Angels_QA_v2.0.pdf"
+    pages: 2
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-dark-eldar-v2
+    file: "e4038971-Warhammer_40k_-_Codex_-_Errata_-_Dark_Eldar_QA_v2.0.pdf"
+    pages: 4
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-eldar-v2
+    file: "61f10750-Warhammer_40k_-_Codex_-_Errata_-_Eldar_QA_v2.0.pdf"
+    pages: 4
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-imperial-guard-v1
+    file: "3a51b64a-Warhammer_40k_-_Codex_-_Errata_-_Imperial_Guard_QA_v1.0.pdf"
+    pages: 8
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-necron-v2
+    file: "0ea3542f-Warhammer_40k_-_Codex_-_Errata_-_Necron_QA_v2.0.pdf"
+    pages: 8
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-ork-v1
+    file: "c60c9d25-Warhammer_40k_-_Codex_-_Errata_-_Ork_QA_v1.0.pdf"
+    pages: 9
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-space-marines-v3
+    file: "e913476e-Warhammer_40k_-_Codex_-_Errata_-_Space_Marines_QA_v3.0.pdf"
+    pages: 3
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-space-wolves-v1
+    file: "2e87d5ed-Warhammer_40k_-_Codex_-_Errata_-_Space_Wolves_QA_v1.0.pdf"
+    pages: 2
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: qa-tyranid-v2
+    file: "e1192ad3-Warhammer_40k_-_Codex_-_Errata_-_Tyranid_QA_v2.0.pdf"
+    pages: 7
+    role: qa
+    text: text-layer
+    status: done
+    note: "Chapter Approved Q&A compilation"
+  - id: codex-daemonhunters-alt
+    file: "codex_daemonhunters_3rd.pdf"
+    pages: 67
+    role: second-scan
+    text: ocr
+    status: done
+    note: "low-resolution second scan of Codex Daemonhunters; supplies printed p. 16 (armoury), missing from the main scan"
+  - id: codex-space-wolves
+    file: "6c3e2207-Space_Wolves_3rd.pdf"
+    pages: 32
+    role: codex-supplement
+    text: ocr
+    status: done
+    note: "needs Codex Space Marines"
+  - id: codex-tau-empire
+    file: "Codex_-_Tau_Empire_-_2005_-_4th_Edition.pdf"
+    pages: 68
+    role: codex
+    text: ocr
+    status: done
+    note: "4th edition codex (2005)"
+  - id: codex-eldar-4e
+    file: "Eldar_4th.pdf"
+    pages: 68
+    role: codex
+    text: ocr
+    status: done
+    note: "4th edition codex (2006), list eldar-4e"
+  - id: core-rulebook-3e
+    file: "Warhammer_40k_-_Core_Rule_Book_3E.pdf"
+    pages: 163
+    role: reference
+    text: ocr
+    status: done
+    note: "3rd edition rulebook, pp. 1-163 only (rules and scenarios; the army lists at the back are not in the scan). Used for weapon profiles the codexes do not print"
+  - id: codex-dark-eldar-rev
+    file: "e4c28414-Dard_Eldar_3_5.pdf"
+    pages: 53
+    role: codex
+    text: ocr
+    status: done
+    note: "second printing, (c) 1998, 2001 (file name says 3.5); a different list from the first printing (changed points, Wych army); not yet extracted. Supplies pp. 36-39 for the 1998 list"
+  - id: core-rulebook-3e-complete
+    file: "Warhammer_40_000_3rd_Edition_Rulebook_Complete.pdf"
+    pages: 292
+    role: reference
+    text: ocr
+    status: 133/292 pages
+    note: "complete 3rd edition rulebook, 292 pages, including the army lists the first scan lacks. Lists are bound out of printed order (Space Marines PDF 170-182, Dark Eldar 183-189, Tyranids 190-196, Eldar 197-209, Chaos 211-221, Imperial Guard 222-231, Orks 232-240, Sisters of Battle 241-245, Heroes of the Imperium 246-249). Only PDF pp. 160-292 are in the text cache"
+  - id: codex-armageddon-complete
+    file: "bc2aa96a-40k_3e_-_Expansion_-_Armageddon.pdf"
+    pages: 36
+    role: codex
+    text: ocr
+    status: done
+    note: "complete scan of Codex Armageddon, covers included (36 pages; PDF page = printed page + 2). Supplies printed pp. 30-31, which the first scan lacks; use this file as the full book"
+  - id: white-dwarf-266
+    file: "White_Dwarf__266.pdf"
+    pages: 90
+    role: magazine
+    text: ocr
+    status: done
+    note: "White Dwarf 266, US edition, March 2002, 90 pages. It does NOT hold the Dark Angels amendments the Q&A cites (those are in the UK edition, February 2002). 40k content: Index Astartes Thousand Sons (PDF pp. 39-46), Chapter Approved psychic powers preview (PDF pp. 55-58), a battle report"
+  - id: citadel-journal-41
+    file: "0b75ac70-Citadel_Journal_41.pdf"
+    pages: 52
+    role: magazine
+    text: ocr
+    status: done
+    note: "Citadel Journal 41, 52 pages. Genestealer Cults part two on printed pp. 2-13 (PDF pp. 4-15): errata to part one, Invasion Force variant list, modelling guide, two missions, special characters Janos Armistadt and Manos the Mad. Extracted 2026-12-22"
+  - id: white-dwarf-270-uk
+    file: "White_Dwarf__270_UK__2002_06__118pag.pdf"
+    pages: 118
+    role: magazine
+    text: ocr
+    status: done
+    note: "White Dwarf 270, UK edition, June 2002, 118 pages (PDF page = printed page + 4). Chapter Approved on printed pp. 86-93: Dark Eldar revisions (the changes of the second printing), Kult of Speed Warboss on a warbike (p. 89, extracted), Space Wolves Q&A (pp. 90-91), Q&A introduction and Emperor's Champion (pp. 92-93), not yet extracted"
+  - id: codex-blood-angels-4e
+    file: "9e3230a3-Blood_Angels_4th.pdf"
+    pages: 28
+    role: codex
+    text: text-layer
+    status: done
+    note: "Codex Blood Angels, White Dwarf June-July 2007, official PDF marked as revised for 5th edition; list blood-angels-4e. Born-digital text layer"
+  - id: codex-black-templars-4e
+    file: "Black_Templars_4th.pdf"
+    pages: 68
+    role: codex
+    text: text-layer
+    status: done
+    note: "Codex Black Templars (2005); list black-templars-4e. 300 dpi with a scanner text layer"
+  - id: codex-orks-4e
+    file: "Orks_4th__1_.pdf"
+    pages: 73
+    role: codex
+    text: ocr
+    status: done
+    note: "Codex Orks 4th edition (2008); list orks-4e. 73 PDF pages, no cover"
+  - id: codex-dark-angels-4e
+    file: "f654d02c-Dark_Angels_4th.pdf"
+    pages: 92
+    role: codex
+    text: text-layer
+    status: done
+    note: "Codex Dark Angels 4th edition (2007); list dark-angels-4e"
+  - id: codex-chaos-space-marines-4e
+    file: "Chaos_Space_Marines_4e.pdf"
+    pages: 104
+    role: codex
+    text: ocr
+    status: done
+    note: "Codex Chaos Space Marines 4th edition (2007); list chaos-space-marines-4e"
+  - id: codex-chaos-daemons-4e
+    file: "Chaos_Daemons_4th.pdf"
+    pages: 92
+    role: codex
+    text: ocr
+    status: done
+    note: "Codex Chaos Daemons (2008); list chaos-daemons"
+  - id: codex-tyranids-4e
+    file: "Tyranid_4th.pdf"
+    pages: 66
+    role: codex
+    text: ocr
+    status: done
+    note: "Codex Tyranids 4th edition (2005); list tyranids-4e. Low-resolution scan, pages out of printed order"
+  - id: imperial-armour-4
+    file: "IA4_OCR.pdf"
+    pages: 177
+    role: imperial-armour
+    text: text-layer
+    status: done
+    note: "Imperial Armour Volume Four: The Anphelion Project (177 PDF pages, with a text layer). Not yet extracted"
+  - id: imperial-armour-3
+    file: "IA3_Taros.pdf"
+    pages: 313
+    role: imperial-armour
+    text: ocr
+    status: done
+    note: "Imperial Armour Volume Three: The Taros Campaign (313 PDF pages, scan). Not yet extracted"
+duplicates_ignored:
+  - "24cf5815-Warhammer_40k_-_Codex_-_Errata_-_Heros__Villains_1.pdf  # byte-identical to errata-heroes-villains"
+  - "688a1956-Witch_Hunters_3rd.pdf  # byte-identical to codex-witch-hunters"
+  - "Warhammer_40k_-_Codex_-_Dark_Eldar_1.pdf  # byte-identical to codex-dark-eldar"
+  - "Dark_Eldar__3ed_.pdf  # same scan as codex-dark-eldar, re-saved (identical page images)"
+  - "Download_-_MEGA_Dark_eldar.pdf  # second scan of codex-dark-eldar-rev (second printing), 150 dpi: use this one for page images"
+  - "ea97cd9c-image.png, 0bdfb860-image.png  # owner's photographs of Codex Eldar 3rd ed. printed pp. 36 and 37 (missing from the scan)"
+collated_copies:   # built by scripts/collate.py from the owner's scans; pages copied unchanged; kept outside this archive
+  - {file: "Codex Eldar 3rd ed complete.pdf", pages: 48, from: "codex-eldar PDF pp. 1-35, the two photographs (printed pp. 36-37), codex-eldar PDF pp. 36-46"}
+  - {file: "Codex Daemonhunters complete.pdf", pages: 67, from: "codex-daemonhunters PDF pp. 1-16, codex-daemonhunters-alt PDF p. 17 (printed p. 16), codex-daemonhunters PDF pp. 17-66"}
+  - {file: "Codex Dark Eldar 1998 with pp 36-39 from 2nd printing.pdf", pages: 48, from: "codex-dark-eldar PDF pp. 1-35, Download_-_MEGA_Dark_eldar.pdf PDF pp. 39-42 (printed pp. 36-39, second printing), codex-dark-eldar PDF pp. 36-44", note: "Mixed printings: the four inserted pages are the 2001 text"}
+  - {file: "bc2aa96a-40k_3e_-_Expansion_-_Armageddon.pdf", pages: 36, from: "codex-armageddon-complete as uploaded; already complete, nothing to collate"}

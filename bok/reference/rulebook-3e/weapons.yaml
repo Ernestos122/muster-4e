@@ -1,0 +1,107 @@
+# Every weapon profile printed in the scanned part of the 3rd edition rulebook (pp. 1-163).
+# All values were read from page images: the Weapons Table (p. 59) at 220 dpi, the Ordnance
+# Table (p. 83) at 200 dpi. The army lists (p. 166 onwards) are not in the scan, so their
+# weapon tables and armouries are absent: see `not_printed_in_scan` at the end.
+#
+# Conventions: range in inches as a number; "Template" as printed; "G48" = guess range 48.
+# AP "-" = no armour piercing value. `type` is as printed. `notes` are in our own words.
+# These are 3rd edition profiles: where a 4th edition source gives a different profile for
+# the same weapon (for example the assault cannon), the 4th edition source wins.
+source: {book: core-rulebook-3e, pdf_page_offset: 0}
+
+armies:
+  # Left-hand column of the Weapons Table. The book prints no army heading over it: these
+  # are the common Imperial-pattern weapons (plus the rippa gun, which is listed among them).
+  general:
+    - {id: bolt-pistol, name: Bolt Pistol, range: 12, S: 4, AP: 5, type: Pistol, notes: null, page: 59}
+    - {id: boltgun, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire, notes: "BOK id elsewhere: bolter", page: 59}
+    - {id: storm-bolter, name: Storm Bolter, range: 24, S: 4, AP: 5, type: Assault 2, notes: null, page: 59}
+    - {id: heavy-bolter, name: Heavy Bolter, range: 36, S: 5, AP: 4, type: Heavy 3, notes: null, page: 59}
+    - {id: autopistol, name: Autopistol, range: 12, S: 3, AP: "-", type: Pistol, notes: null, page: 59}
+    - {id: autogun, name: Autogun, range: 24, S: 3, AP: "-", type: Rapid Fire, notes: null, page: 59}
+    - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2, notes: null, page: 59}
+    - {id: assault-cannon, name: Assault Cannon, range: 24, S: 6, AP: 4, type: Heavy 3, notes: "Footnote 1 (jam): if all three to-hit dice come up 1 the gun jams and is destroyed. Described as a Terminator weapon, not man-portable. 3rd edition profile; 4th edition sources differ.", page: 59}
+    - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2, notes: null, page: 59}
+    - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol, notes: null, page: 59}
+    - {id: lasgun, name: Lasgun, range: 24, S: 3, AP: "-", type: Rapid Fire, notes: null, page: 59}
+    - {id: multilaser, name: Multilaser, range: 36, S: 6, AP: 6, type: Heavy 3, notes: "Spelled 'Multilaser' in the table and 'multi-laser' in the notes", page: 59}
+    - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1, notes: null, page: 59}
+    - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, notes: null, page: 59}
+    - {id: heavy-flamer, name: Heavy Flamer, range: Template, S: 5, AP: 4, type: Assault 1, notes: null, page: 59}
+    - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, notes: "Footnote 2 (melta): one extra D6 of armour penetration against vehicles at half range or less, which is 6 inches for this gun.", page: 59}
+    - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, notes: "Footnote 2 (melta): one extra D6 of armour penetration against vehicles at half range or less, which is 12 inches for this gun.", page: 59}
+    - {id: sniper-rifle, name: Sniper Rifle, range: 36, S: X, AP: 6, type: Heavy 1, notes: "Footnote 3: hits on 2+; wounds on 4+ whatever the Toughness; a unit taking casualties tests for pinning as from a barrage; armour penetration against vehicles is only a D6.", page: 59}
+    - {id: rippa-gun, name: Rippa Gun, range: 12, S: 4, AP: 6, type: Assault 2, notes: "Listed in the unheaded column; the table does not say which army uses it.", page: 59}
+    - {id: missile-launcher-krak, name: Missile Launcher (Krak), range: 48, S: 8, AP: 3, type: Heavy 1, notes: "Footnote 4: one launcher, two rounds; choose frag or krak before rolling to hit.", page: 59}
+    - {id: missile-launcher-frag, name: Missile Launcher (Frag), range: 48, S: 4, AP: 6, type: Heavy 1 Blast, notes: "Footnote 4: one launcher, two rounds; choose frag or krak before rolling to hit.", page: 59}
+    - {id: grenade-launcher-krak, name: Grenade Launcher (Krak), range: 24, S: 6, AP: 4, type: Assault 1, notes: "Printed as 'Grnd. Launcher'. Footnote 4: choose frag or krak before rolling to hit.", page: 59}
+    - {id: grenade-launcher-frag, name: Grenade Launcher (Frag), range: 24, S: 3, AP: 6, type: Assault 1 Blast, notes: "Printed as 'Grnd. Launcher'. Footnote 4: choose frag or krak before rolling to hit.", page: 59}
+    - {id: mortar, name: Mortar, range: G48, S: 4, AP: 6, type: Heavy 1 Blast, notes: "Guess-range (barrage) weapon.", page: 59}
+    - {id: plasma-pistol, name: Plasma Pistol, range: 12, S: 7, AP: 2, type: Pistol, notes: "Footnote 5 (gets hot): on a to-hit roll of 1 the firer must pass an armour save or take a wound; vehicle-mounted plasma weapons are exempt.", page: 59}
+    - {id: plasma-gun, name: Plasma Gun, range: 24, S: 7, AP: 2, type: Rapid Fire, notes: "Footnote 5 (gets hot): on a to-hit roll of 1 the firer must pass an armour save or take a wound; vehicle-mounted plasma weapons are exempt.", page: 59}
+    - {id: plasma-cannon, name: Plasma Cannon, range: 36, S: 7, AP: 2, type: Heavy 1 Blast, notes: "Footnote 5 (gets hot): on a to-hit roll of 1 the firer must pass an armour save or take a wound; vehicle-mounted plasma weapons are exempt.", page: 59}
+
+  orks:
+    - {id: grot-blasta, name: Gretchin Blasta, range: 12, S: 3, AP: "-", type: Assault 1, notes: "Printed name is 'Gretchin Blasta'; this is the grot blasta of Codex Orks.", page: 59}
+    - {id: slugga, name: Slugga, range: 12, S: 4, AP: 6, type: Pistol, notes: null, page: 59}
+    - {id: shoota, name: Shoota, range: 24, S: 4, AP: 6, type: Rapid Fire, notes: null, page: 59}
+    - {id: big-shoota, name: Big Shoota, range: 36, S: 5, AP: 5, type: Assault 3, notes: null, page: 59}
+    - {id: rokkit-launcha, name: Rokkit Launcha, range: 24, S: 8, AP: 3, type: Assault 1, notes: null, page: 59}
+
+  eldar:
+    - {id: shuriken-pistol, name: Shuriken Pistol, range: 12, S: 4, AP: 5, type: Pistol, notes: null, page: 59}
+    - {id: shuriken-catapult, name: Shuriken Catapult, range: 12, S: 4, AP: 5, type: Assault 2, notes: null, page: 59}
+    - {id: shuriken-cannon, name: Shuriken Cannon, range: 24, S: 6, AP: 5, type: Heavy 3, notes: null, page: 59}
+    - {id: death-spinner, name: Death Spinner, range: 12, S: 6, AP: "-", type: Rapid Fire, notes: null, page: 59}
+    - {id: fusion-gun, name: Fusion Gun, range: 12, S: 6, AP: 2, type: Assault 1, notes: "Footnote 6: behaves as a meltagun against vehicles (extra D6 penetration at half range or less). Strength 6 and AP 2 are as printed here.", page: 59}
+    - {id: lasblaster, name: Lasblaster, range: 24, S: 3, AP: 6, type: Assault 1, notes: null, page: 59}
+    - {id: reaper-launcher, name: Reaper Launcher, range: 48, S: 5, AP: 3, type: Heavy 2, notes: null, page: 59}
+    - {id: scatter-laser, name: Scatter Laser, range: 36, S: 6, AP: 6, type: Heavy D6, notes: "Footnote 7: roll a D6 for the number of shots each time it fires.", page: 59}
+    - {id: d-cannon, name: D-cannon, range: G24, S: 10, AP: 2, type: Heavy 1 Blast, notes: "Guess-range (barrage) weapon.", page: 59}
+
+  dark-eldar:
+    - {id: splinter-pistol, name: Splinter Pistol, range: 12, S: 3, AP: 5, type: Pistol, notes: null, page: 59}
+    - {id: splinter-rifle, name: Splinter Rifle, range: 24, S: 3, AP: 5, type: Rapid Fire, notes: null, page: 59}
+    - {id: splinter-cannon, name: Splinter Cannon, range: 24, S: 4, AP: 5, type: Assault 4, notes: null, page: 59}
+    - {id: shredder, name: Shredder, range: 12, S: 6, AP: "-", type: Assault 1 Blast, notes: null, page: 59}
+
+  tyranids:
+    - {id: venom-cannon, name: Venom Cannon, range: 36, S: 8, AP: 4, type: Assault 2, notes: null, page: 59}
+    - {id: barbed-strangler, name: Barbed Strangler, range: 24, S: 4, AP: 5, type: 'Assault 5" Blast', notes: "Type is printed with a 5 inch mark and no shot count: read as one shot using the 5 inch (ordnance) template.", page: 59}
+    - {id: warp-blast, name: Warp Blast, range: 24, S: 6, AP: 2, type: Blast, notes: "Type is printed as 'Blast' alone, with no Assault/Heavy class or shot count.", page: 59}
+    - {id: death-spitter, name: Death Spitter, range: 18, S: 6, AP: 5, type: Assault 1 Blast, notes: null, page: 59}
+    - {id: devourer, name: Devourer, range: 12, S: 4, AP: 5, type: Assault 4, notes: null, page: 59}
+    - {id: fleshborer, name: Fleshborer, range: 12, S: 4, AP: "-", type: Assault 1, notes: null, page: 59}
+
+  # Ordnance Table (p. 83). No army headings are printed. The page text names the Whirlwind
+  # as a Space Marine weapon and the Battle Cannon as the Leman Russ gun, and says ordnance
+  # is mostly an Imperial Guard matter. All five use the 5 inch ordnance template.
+  ordnance:
+    - {id: battle-cannon, name: Battle Cannon, range: 72, S: 8, AP: 3, type: Ordnance 1/Blast, notes: "Carried by the Leman Russ (p. 83 example).", page: 83}
+    - {id: demolisher, name: Demolisher, range: 24, S: 10, AP: 2, type: Ordnance 1/Blast, notes: null, page: 83}
+    - {id: griffon-mortar, name: Griffon Mortar, range: G12-48, S: 6, AP: 4, type: Ordnance 1/Blast, notes: "Printed range '12-48 Guess': guess range with a 12 inch minimum.", page: 83}
+    - {id: earthshaker, name: Earthshaker, range: 120, S: 9, AP: 3, type: Ordnance 1/Blast, notes: "No 'Guess' is printed against this range. Page 78 names it as the Basilisk's gun.", page: 83}
+    - {id: whirlwind, name: Whirlwind, range: G48, S: 5, AP: 4, type: Ordnance 1/Blast, notes: "Printed range '48 inch Guess'. Space Marine rocket launcher, called the lightest ordnance weapon.", page: 83}
+
+  # Not weapons: fixed hits dealt by scenario devices (Battles Book). Recorded because they
+  # are the only other Strength/AP values printed in the scan.
+  scenario-hazards:
+    - {id: booby-trap, name: Booby Trap, range: null, S: 8, AP: 2, type: null, notes: "Hidden set-up device. Owner may set it off when an enemy is within 6 inches of the marker; one hit on one model, then the marker is removed.", page: 134}
+    - {id: minefield, name: Minefield, range: null, S: 6, AP: "-", type: null, notes: "8 by 4 inch area. Each enemy model crossing sets off a mine on 4+. Vehicles are hit on rear armour and a penetrating result counts as glancing. Skimmers and jump troops are not exempt.", page: 134}
+
+# Footnotes of the Weapons Table (p. 59), summarised. Numbers match the superscripts.
+footnotes:
+  - {n: 1, applies_to: [assault-cannon], summary: "Jam: three 1s to hit destroys the gun."}
+  - {n: 2, applies_to: [meltagun, multi-melta], summary: "Extra D6 penetration against vehicles at half range or less (6 inches meltagun, 12 inches multi-melta)."}
+  - {n: 3, applies_to: [sniper-rifle], summary: "Hits on 2+, wounds on 4+, causes a pinning test, penetration of only D6 against vehicles."}
+  - {n: 4, applies_to: [missile-launcher-krak, missile-launcher-frag, grenade-launcher-krak, grenade-launcher-frag], summary: "Choose frag or krak before rolling to hit."}
+  - {n: 5, applies_to: [plasma-pistol, plasma-gun, plasma-cannon], summary: "Gets hot on a to-hit roll of 1: armour save or one wound. Not applied to vehicle-mounted plasma weapons."}
+  - {n: 6, applies_to: [fusion-gun], summary: "Works as a meltagun against vehicles."}
+  - {n: 7, applies_to: [scatter-laser], summary: "D6 shots, rolled each time it fires."}
+
+# Weapons the project asked about that are NOT printed anywhere in the scanned pages.
+not_printed_in_scan:
+  - {id: mega-blasta, name: Mega blasta, army: orks, range: null, S: null, AP: null, type: null, placeholder: true, needs: "3rd edition rulebook Ork army list (printed pp. 246-254), not in this scan"}
+  - {id: army-list-weapon-tables, name: "Army list weapon tables and armoury weapons (all armies)", range: null, S: null, AP: null, type: null, placeholder: true, needs: "3rd edition rulebook army lists (printed p. 166 onwards), not in this scan"}
+
+counts: {general: 27, orks: 5, eldar: 9, dark-eldar: 4, tyranids: 6, ordnance: 5, scenario-hazards: 2, total_weapon_profiles: 56}

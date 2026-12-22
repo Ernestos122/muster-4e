@@ -1,0 +1,26 @@
+# Battle Honours tables, 3rd edition rulebook p. 163 (read from the page image, summarised in our own words).
+# A unit that earns an honour rolls a D6 on the table for its type. Codex Imperial Guard (1999) gives some
+# units fixed honours from the Infantry table and lets a Veteran Vanquisher crew roll on the Vehicle table.
+source: {book: core-rulebook-3e, page: 163}
+tables:
+  infantry:
+    - {roll: 1, id: street-fighters, name: Street Fighters, summary: "Cover saves are one point better while the unit is in cover."}
+    - {roll: 2, id: hardened-fighters, name: Hardened Fighters, summary: "Ignores negative modifiers to Morale checks and regrouping tests; always tests on its normal Leadership."}
+    - {roll: 3, id: steadfast, name: Steadfast, summary: "May try to regroup even when below half strength.", note: "Space Marines re-roll this result."}
+    - {roll: 4, id: guerrillas, name: Guerrillas, summary: "Rolls one extra D6 for difficult terrain and picks the highest.", note: "Jump pack units re-roll this result."}
+    - {roll: 5, id: tank-hunters, name: Tank Hunters, summary: "Automatically passes tank shock tests and adds +1 to all armour penetration rolls."}
+    - {roll: 6, id: counter-attack, name: Counter-attack, summary: "Wins a drawn close combat automatically; if both sides have the skill, roll off as normal."}
+  bike_cavalry:
+    - {roll: 1, id: skilled-riders, name: Skilled Riders, summary: "Re-rolls any 1 on difficult terrain tests; the second roll stands."}
+    - {roll: 2, id: rapid-deployment, name: Rapid Deployment, summary: "After deployment the unit may make a free 6-inch move; if in Reserve, adds +1 to its rolls to arrive."}
+    - {roll: 3, id: hardened-fighters, name: Hardened Fighters, summary: "As the infantry honour."}
+    - {roll: 4, id: resolute, name: Resolute, summary: "May re-roll a failed Morale check; the second roll stands."}
+    - {roll: 5, id: counter-attack, name: Counter-attack, summary: "As the infantry honour."}
+    - {roll: 6, id: lightning-charge, name: Lightning Charge, summary: "If it assaults and wins, the enemy takes a further -1 on the Morale check that follows."}
+  vehicle:
+    - {roll: 1, id: terrifying, name: Terrifying, summary: "Tanks: units tank-shocked by it test at a further -1 Leadership. Other vehicles: cause tank shock like a tank when they move through the enemy."}
+    - {roll: 2, id: fast, name: Fast, summary: "Counts as a Fast vehicle, but must still be stationary to fire ordnance.", note: "Vehicles that are already Fast re-roll."}
+    - {roll: 3, id: reinforced-armour, name: Reinforced armour, summary: "-1 to rolls on the Glancing Hits table against it (below 1 counts as 1). On an open-topped vehicle this cancels the +1 for glancing hits; penetrating hits still get +1."}
+    - {roll: 4, id: tank-hunters, name: Tank Hunters, summary: "+1 to all its armour penetration rolls."}
+    - {roll: 5, id: hardened-crew, name: Hardened Crew, summary: "Treats Crew Stunned results as Crew Shaken."}
+    - {roll: 6, id: skilled-gunnery, name: Skilled Gunnery, summary: "Each Shooting phase, pick one weapon and re-roll its misses (ordnance re-rolls the scatter dice once). No benefit for linked weapons."}

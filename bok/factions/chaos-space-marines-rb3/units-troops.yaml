@@ -1,0 +1,65 @@
+# Chaos Space Marines Troops (3rd edition rulebook list, printed p. 232). Read from the page image, checked against the summary on p. 226.
+# Unlike the codex lists, this list has ONE Daemon pack entry for every kind of Daemon ("treated as being identical"),
+# so it is one unit here (daemon-packs) and not one unit per Chaos god.
+units:
+  - id: chaos-space-marines
+    name: Chaos Space Marines
+    title: "Chaos Space Marines (3rd ed. rulebook list)"
+    printed_name: Chaos Space Marine Squad
+    slot: Troops
+    page: 232
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Space Marine, printed_name: Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0, unclear: true, note: 'Printed "Bolter or bolt pistol and close combat weapon". Reading used: a bolter, or a bolt pistol with a close combat weapon.'}
+      - id: squad-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: missile-launcher, points: 10}, {item: autocannon, points: 10}, {item: heavy-bolter, points: 5}, {item: lascannon, points: 15}, {item: meltagun, points: 10}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury, max_items: 1}
+    transport:
+      - {unit: chaos-rhino, points: 50}
+    rules: [csr.champions-wargear-list, csr.transports]
+    notes:
+      - Only one model in the squad may take a weapon from the list, heavy or special.
+      - The book does not say which weapon it replaces.
+
+  - id: daemon-packs
+    name: Daemon Packs
+    slot: Troops
+    page: 232
+    unit_type: infantry
+    summoned: true
+    profiles:
+      - {name: Daemon, points: 12, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, unclear: true, note: "The entry (p. 232) prints Sv 5+; the summary (p. 226) prints 4+ for 'Daemon Pack'. The entry's 5+ is used."}
+    size: {min: 5, max: 10, text: "5-10 Daemons"}
+    equipment: []
+    options: []
+    rules: [csr.summoned, csr.summoning, csr.infighting, csr.invulnerable]
+    notes:
+      - "Covers every kind of lesser Daemon (the entry names Bloodletters, Daemonettes, Plague Bearers and Pink Horrors); all use this one profile."
+      - A pack is of one kind only; Pink and Blue Horrors may share a pack.
+
+  - id: nurglings
+    name: Nurglings
+    title: "Nurglings (3rd ed. rulebook list)"
+    slot: Troops
+    page: 232
+    unit_type: infantry
+    god: nurgle
+    points_basis: base
+    profiles:
+      - {name: Nurgling base, printed_name: Nurgling, points: 9, WS: 3, BS: 0, S: 3, T: 3, W: 3, I: 3, A: 3, Ld: 7, Sv: "5+", Inv: "5+", save_is_invulnerable: true, unclear: true, note: "The entry (p. 232) prints Sv 5+; the summary (p. 226) prints 4+ for 'Nurgling base'. The entry's 5+ is used."}
+    size: {min: 3, max: 10, text: "3-10 Nurgling bases"}
+    equipment: []
+    options: []
+    rules: [csr.invulnerable]
+    notes:
+      - Costed per base (the table is headed Points/Base).
+      - The entry prints no Summoned rule (see judgement_calls in faction.yaml); read as deploying with the army.

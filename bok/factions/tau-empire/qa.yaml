@@ -1,0 +1,100 @@
+# Chapter Approved - Codex: Tau Q&A (v2.0). Rulings summarised in plain words.
+# Source: qa-tau-v2 (3 pages, text layer).
+# IMPORTANT: this Q&A was written under 3rd edition for the OLDER Codex Tau, not for Codex Tau Empire.
+# Each ruling was checked against this book:
+#   not_in_this_printing: true   the rule or mechanic the ruling is about is not in this book
+#   now_in_codex: true           this book's own text now says the same thing, so the ruling is redundant
+#   superseded_by: <core id>     the 4th edition core rules replace the ruling
+#   consistent_with: <core id>   the 4th edition core rules reach the same answer
+# Rulings with none of these marks still add something to this book.
+# --- Markerlights ---
+- applies_to: tau.markerlight
+  question: Can cover saves be taken against markerlight hits?
+  ruling: No.
+  note: In this book a markerlight hit only places a counter and causes no wound, so no save of any kind arises.
+- applies_to: tau.markerlight
+  question: Do markerlights work like searchlights at night?
+  ruling: No. A markerlight has no special value at night.
+  note: Still true of the markerlight itself. What is new in this book is that a counter can be spent to let a firing unit ignore Night Fighting against the marked unit.
+- applies_to: tau.markerlight
+  question: Once a target has been hit by a markerlight, can any friendly unit fire on it without seeing it?
+  ruling: No. A unit using the markerlight hit still needs its own line of sight, including under Night Fighting, unless it is firing seeker missiles or smart missiles.
+  note: Fits this book - a counter is kept if the firing unit turns out to be unable to see the marked unit, and a counter may be spent to ignore Night Fighting.
+- applies_to: tau.markerlight
+  question: What does a markerlight hit give the firing unit?
+  ruling: One weapon may be fired hitting on 2+ for each markerlight hit.
+  not_in_this_printing: true
+  note: This is the older codex's markerlight. This book replaces it with counters that each buy one of six effects (p. 29), none of which is an automatic 2+ to hit.
+- applies_to: stealth-team
+  question: Can a model with a markerlight and a Tau jet pack move and fire the markerlight?
+  ruling: A Stealth team leader with a markerlight fires it if he stayed still in the Movement phase, and may then make his jet pack move in the Assault phase.
+  consistent_with: unit-types.jet-packs
+  note: The markerlight is Heavy 1 in this book too, and the Stealth team leader can still buy one.
+- applies_to: fire-warrior-team
+  question: Must a Fire Warrior team leader with a markerlight fire it at the same target as his unit?
+  ruling: Yes, unless he also has a target lock.
+  note: Both items are still available to the Shas'ui (markerlight in the entry, hard-wired target lock in the Infantry Armoury).
+# --- Pathfinders ---
+- applies_to: pathfinder-team
+  question: Can the Pathfinders' Devilfish make the pre-game free move with them, and can they ride in it?
+  ruling: Yes. The move may include the Devilfish, is made as a normal move and may include embarking or disembarking.
+  note: In this book the free move is the Scouts universal special rule (usr.scouts). The core rule does not mention the transport, so the ruling still adds something.
+# --- Stealth teams ---
+- applies_to: stealth-field-generator
+  question: Does a searchlight have any effect on a Stealth team?
+  ruling: A Stealth team lit by a vehicle's searchlight under Night Fighting is then spotted for the rest of that player turn as if it were daylight.
+  note: "'As if daylight' still means the stealth field's own 2D6x3 spotting roll in this book (p. 27)."
+- applies_to: stealth-field-generator
+  question: Can other Tau hide behind a Stealth team, or a character shelter by standing near it or joining it?
+  ruling: No. Stealth teams never block line of sight to other Tau units, and an independent character gains no immunity from enemy fire by being within 6" of them or joining them.
+  superseded_by: shooting.line-of-sight
+  note: In 4th edition ordinary infantry do not block line of sight at all, and this book lets a firer ignore a stealth-field unit and shoot the next closest target without a Target Priority test. Character protection now follows characters.shooting.
+# --- Weapons ---
+- applies_to: pulse-rifle
+  question: Can pulse rifles rapid fire at up to half their full range?
+  ruling: No. Close range for every rapid fire weapon is 12".
+  consistent_with: weapons.rapid-fire
+- applies_to: armoury.battlesuit_weapon_systems
+  question: Where a single and a twin-linked cost are given, does the twin-linked cost buy one weapon or both?
+  ruling: Both.
+  now_in_codex: true
+  note: Printed in this book's Battlesuit Armoury rules (p. 25).
+- applies_to: smart-missile-system
+  question: Is the range of smart missiles limited under Night Fighting?
+  ruling: No. Smart missiles need no line of sight.
+  now_in_codex: true
+  note: The smart missile system entry (p. 27) says it is not affected by Night Fighting.
+- applies_to: seeker-missile
+  question: If a Devilfish moves 6" and fires its burst cannon, can its seeker missiles still be launched?
+  ruling: Yes. Seeker missiles are fired on top of the vehicle's other weapons, even if it moved more than 6".
+  now_in_codex: true
+  note: The seeker missile entry (p. 31) says the same and adds that they can be launched while the crew is stunned.
+- applies_to: disruption-pod
+  question: Is a vehicle with a disruption pod harder to see at night?
+  ruling: No. The pod does not affect visibility. Check visibility first, then range.
+  note: The pod works differently in this book (the vehicle counts as obscured to fire from more than 12" away) but it still does nothing to Night Fighting visibility.
+# --- Battlesuits and drones ---
+- applies_to: crisis-team
+  question: Does a one-model Crisis team always take 'All on your own' tests?
+  ruling: No. The test only applies to a unit reduced to one model by casualties. One-model Crisis and Broadside teams never take it.
+  consistent_with: morale.last-man-standing
+  note: The 4th edition test is called Last Man Standing and exempts units that started as a single model.
+- applies_to: tau.xv8-crisis-battlesuit
+  question: Can a Crisis team that arrives by Deep Strike move in the Assault phase?
+  ruling: No. Jet pack models do not get their 6" Assault phase move on the turn they Deep Strike.
+  now_in_codex: true
+  note: Printed in the XV8 and Stealth armour rules (p. 27).
+- applies_to: tau.drones
+  question: Can enemy characters who allocate their close combat hits ignore drones and strike other Tau models they are touching?
+  ruling: No. An enemy in contact with drones and other Tau models must attack the drones if able.
+  superseded_by: assault.casualties
+  note: The 3rd edition mechanic of characters allocating hits is gone. In 4th edition attacks hit the unit and the Tau player removes casualties from the engaged models, so a drone can be chosen. An independent character with drones is handled by characters.assault.
+- applies_to: commander
+  question: Can a Commander accompanied by drones be targeted as a separate unit?
+  ruling: Yes. He and his drones are a unit that can be shot at normally, so he should join another unit for protection.
+  note: Matches this book (p. 31) - character and drones form a unit and may still join another unit.
+- applies_to: tau.drones
+  question: Do Fire Warriors or Kroot block line of sight to Crisis and Broadside battlesuits? Do Gun Drones?
+  ruling: Fire Warriors and Kroot standing base-to-base block it, being more than half the suits' height. Separate Gun Drone units do not, since the flying base's height is ignored.
+  superseded_by: shooting.line-of-sight
+  note: 4th edition line of sight does not use the half-height test. Ordinary infantry of either side do not block line of sight; screening is handled by Target Priority.

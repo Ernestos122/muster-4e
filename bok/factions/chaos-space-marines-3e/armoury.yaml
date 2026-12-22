@@ -1,0 +1,135 @@
+# Chaos Armoury (Codex Chaos Space Marines 1999, p. 6). Every price read from 170 dpi crops of the page.
+# One price per item: this printing has no separate champion prices.
+# terminator: true marks the items printed with an asterisk, the only weapons and wargear a model in
+# Terminator armour may use. Gifts carry no asterisks because Terminators may be given any Gift.
+# printed_name is given where this book spells an item differently from the later printing.
+page: 6
+rules:
+  max_weapons: 2                 # two single-handed, or one single-handed and one two-handed
+  max_two_handed: 1
+  one_mark_per_character: true
+  wargear_points_cap: 100        # per character, Wargear and Gifts lists together
+  counts_toward_cap:
+    marks_of_chaos: false
+    weapons: false
+    wargear: true
+    gifts: true                  # includes psychic powers, which are sold in the Gifts lists
+  no_duplicate_items: true
+  terminator_armour_only_marked_items: true
+  terminator_armour_any_gifts: true
+  must_be_modelled: true
+  notes:
+    - A Gifts list is open only to models with that power's Mark.
+    - Master-crafting counts only its own 15 points toward the cap, not the price of the weapon.
+    - '"Standard bearer only" items are for the Icon Bearer of a Chaos Lord''s Retinue, the only standard bearer in the list.'
+    - '"Sorcerers only" items are for a Chaos Sorcerer or Chaos Sorcerer Lord. A Daemon Prince may also buy the psychic powers (p. 8).'
+    - The book does not say whether a weapon bought as a Gift (Axe of Khorne, Plague Sword, Plague Knife) uses one of the two weapon choices.
+
+marks:
+  - {id: mark-of-chaos-undivided, name: Mark of Chaos Undivided, points: 0, rule: csm3.mark.undivided, printed: free}
+  - {id: mark-of-khorne, name: Mark of Khorne, points: 5, rule: csm3.mark.khorne}
+  - {id: mark-of-nurgle, name: Mark of Nurgle, points: 10, rule: csm3.mark.nurgle}
+  - {id: mark-of-slaanesh, name: Mark of Slaanesh, points: 5, rule: csm3.mark.slaanesh}
+  - {id: mark-of-tzeentch, name: Mark of Tzeentch, points: 5, rule: csm3.mark.tzeentch}
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 1}
+  - {id: chainfist, name: Chainfist, points: 30, terminator: true, requires: terminator-armour, only: Chaos Terminators}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: lightning-claw, name: Lightning claw, points: 25, terminator: true, printed_name: Lightning claw (single)}
+  - {id: lightning-claws-pair, name: Pair of lightning claws, points: 30, terminator: true, counts_as_weapons: 2, printed_name: "Lightning claw (pair, count as two choices)"}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15}
+  - {id: power-fist, name: Power fist, points: 25, terminator: true}
+  - {id: power-weapon, name: Power weapon, points: 15, terminator: true}
+  - {id: sorcerers-staff, name: Sorcerer's staff, points: 10, only: Sorcerers}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: combi-flamer, name: Combi-flamer, points: 10, terminator: true, printed_name: "Combi-weapon: bolter-flamer"}
+  - {id: combi-bolter, name: Combi-bolter, points: 3, terminator: true, printed_name: "Combi-weapon: twin bolter"}
+  - {id: combi-melta, name: Combi-melta, points: 15, terminator: true, printed_name: "Combi-weapon: bolter-meltagun"}
+
+wargear:
+  - {id: bionics, name: Bionics, points: 10}
+  - {id: chaos-armour, name: Chaos Armour, points: 20}
+  - {id: chaos-space-marine-bike, name: Chaos Space Marine bike, points: 45, only: independent characters, movement_mode: bike}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: jump-pack, name: Jump pack, points: 20, only: independent characters, movement_mode: jump}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 15, terminator: true}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: sorcerers-scroll, name: Sorcerer's scroll, points: 5, only: Sorcerers, printed_name: Sorcerer's scrolls}
+  - {id: spiky-bits, name: Spiky bits, points: 5}
+  - {id: teleport-homer, name: Teleport homer, points: 5, terminator: true}
+  - {id: terminator-armour, name: Terminator armour, points: 25, only: independent characters, note: No weapons included}
+
+# Gifts: only for models with that power's Mark. power: true = psychic power (details in psychic.yaml).
+chaos_undivided_gifts:
+  mark: csm3.mark.undivided
+  items:
+    - {id: chaos-icon, name: Chaos Icon, points: 20, only: standard bearer, standard: true}
+    - {id: doombolt, name: Doombolt, points: 20, only: Sorcerers, power: true, printed_name: "Psychic Power - Doom bolt"}
+
+khorne_gifts:
+  mark: csm3.mark.khorne
+  items:
+    - {id: axe-of-khorne, name: Axe of Khorne, points: 20, weapon: true}
+    - {id: banner-of-rage, name: Banner of Rage, points: 20, only: standard bearer, standard: true}
+    - {id: collar-of-khorne, name: Collar of Khorne, points: 30}
+    - {id: juggernaut-of-khorne, name: Juggernaut of Khorne, points: 50, steed: true}
+
+nurgle_gifts:
+  mark: csm3.mark.nurgle
+  items:
+    - {id: beast-of-nurgle, name: Beast of Nurgle, points: 15, follower: true}
+    - {id: blight-grenades, name: Blight grenades, points: 15}
+    - {id: nurgles-rot, name: Nurgle's Rot, points: 10}
+    - {id: plague-banner, name: Plague Banner, points: 55, only: standard bearer, standard: true}
+    - {id: plague-knife, name: Plague Knife, points: 5, weapon: true}
+    - {id: plague-sword, name: Plague Sword, points: 25, weapon: true}
+    - {id: stream-of-corruption, name: Stream of Corruption, points: 15, only: Sorcerers, power: true}
+
+slaanesh_gifts:
+  mark: csm3.mark.slaanesh
+  items:
+    - {id: doom-siren, name: Doom Siren, points: 15}
+    - {id: fleshy-curse, name: Fleshy Curse, points: 20, only: Sorcerers, power: true}
+    - {id: rapturous-standard, name: Rapturous Standard, points: 40, only: standard bearer, standard: true}
+    - {id: steed-of-slaanesh, name: Steed of Slaanesh, points: 20, steed: true, movement_mode: cavalry}
+
+tzeentch_gifts:
+  mark: csm3.mark.tzeentch
+  items:
+    - {id: blasted-standard, name: Blasted Standard, points: 50, only: standard bearer, standard: true}
+    - {id: disc-of-tzeentch, name: Disc of Tzeentch, points: 10, steed: true, movement_mode: jump}
+    - {id: talisman-of-tzeentch, name: Talisman of Tzeentch, points: 5, only: Sorcerers}
+    - {id: flame-of-tzeentch, name: Flame of Tzeentch, points: 30, only: Sorcerers, power: true, printed_name: "Psychic Power - Flames of Tzeentch", note: "The Armoury prints 'Flames', the description on p. 29 'Flame'"}
+
+upgrades_bought_in_unit_entries:        # not Armoury purchases; listed so their ids resolve
+  - {id: sorcerer, name: Sorcerer ability, points: {chaos-lord: 10}, page: 7, note: "Turns the Chaos Lord into a Chaos Sorcerer Lord. The Chaos Sorcerer entry has it built in."}
+  - {id: wings, name: Wings, points: {daemon-prince: 10}, page: 8, rule: csm3.wings}
+
+# Vehicle upgrades. The list heading offers them to "all Chaos vehicles, apart from bikes and Dreadnoughts".
+vehicle_upgrades:
+  - {id: dozer-blade, name: Dozer blade, points: 5}
+  - {id: extra-armour, name: Extra armour, points: 5}
+  - id: havoc-launcher
+    name: Havoc launcher
+    printed_name: Havoc missile launcher
+    points: 25
+    unclear: true
+    note: "The book contradicts itself: the price list is for vehicles other than Dreadnoughts, the Rhino entry (p. 14) lists it, and the description (p. 21) says only Dreadnoughts may take it. Reading used: any vehicle, Dreadnoughts included."
+  - {id: pintle-combi-bolter, name: Pintle combi-bolter, points: 10, printed_name: Pintle-mounted combi-bolter}
+  - {id: searchlight, name: Searchlight, points: 1}
+  - {id: smoke-launchers, name: Smoke launcher, points: 3, printed_name: Smoke launchers}
+
+# Vehicle gifts: any vehicle in the army, one gift per vehicle. The power in brackets is printed beside each.
+vehicle_gifts:
+  limit_text: Each vehicle can be given only one Chaos gift
+  max_per_vehicle: 1
+  items:
+    - {id: daemonic-possession, name: Daemonic Possession, points: 50, dedication: undivided, excludes_type: open-topped}
+    - {id: destroyer, name: Destroyer, points: 10, dedication: khorne, only_for: [chaos-land-raider, chaos-predator, chaos-rhino]}
+    - {id: nurgle-infestation, name: Nurgle Infestation, points: 35, dedication: nurgle}
+    - {id: coruscating-warp-flame, name: Coruscating Warp Flame, points: 5, dedication: tzeentch}
+    - {id: warp-amp, name: Warp Amp, points: 20, dedication: slaanesh, only_for: [chaos-land-raider, chaos-predator, chaos-rhino, chaos-dreadnought], army_requires: {unit: noise-marines, min: 1}}

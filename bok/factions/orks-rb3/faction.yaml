@@ -1,0 +1,113 @@
+# Orks: the army list printed in the 3rd edition rulebook (1998), printed pp. 246-254.
+# Second version of the Ork list in the BOK (after the 1999 codex).
+# Every number was read from the page images of the complete rulebook scan. In that scan the lists are
+# bound out of printed order: these pages are PDF pp. 232-240 (PDF page = printed page - 14).
+# The list has no armoury: characters pick from two short wargear lists (armoury.yaml).
+faction:
+  id: orks-rb3
+  name: Orks
+  kind: period
+  family: orks
+  source_label: "3rd ed. rulebook list"
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: -14}
+  strategy_rating: 1            # battle.strategy-ratings; the list prints none
+  pages: {wargear_lists: 246, summary_and_special_rules: 247, hq: 248, elites: "249-250", troops: "250-251", fast_attack: 252, heavy_support: 253, appendix: 254}
+
+army_rules:
+  - id: orr.one-boss
+    title: Only one boss
+    page: 246
+    summary: An Ork army may never have more than one HQ choice, the Warboss, whatever the Force Organisation chart of the mission allows.
+    see_also: [battle.force-organisation]
+  - id: orr.ork-mobs
+    title: Ork Mobs (checking size)
+    page: 247
+    summary: An Ork mob that fails a Morale check at once rolls 2D6. If the roll is no higher than the number of Orks left in the mob, the mob carries on as if it had passed.
+    points:
+      - Gretchin in the mob are not counted.
+      - A mob with twelve or more Orks left therefore never falls back.
+      - Mobs that do fall back may regroup under the normal rules.
+    see_also: [morale.morale-check, morale.regroup]
+  - id: orr.mobbing-up
+    title: Mobbing up
+    page: 247
+    summary: Orks who are falling back may head for any Ork mob behind their own position. If, after moving, any of them are within 6 inches of that mob, they roll 2D6 against their own Leadership; on a pass the two mobs merge into one and the newcomers may at once move up to 6 inches into formation.
+    points:
+      - A falling back unit of any size may try this.
+      - Foot troops only. Bikes, Boarboyz and Stormboyz never mob up.
+    see_also: [morale.fall-back]
+  - id: orr.gretchin
+    title: Gretchin
+    page: 247
+    summary: A Gretchin unit led by an Ork Slaver takes its Morale checks on the Slaver's Leadership. Gretchin never use the mob size check and are never counted in one.
+  - id: orr.nobz-wargear-list
+    title: Ork Nobz Wargear List
+    page: 246
+    summary: Models allowed "choices from the Ork Nobz Wargear List" buy them at the prices in armoury.yaml. Frag and krak stikkbombz may be taken on top of the model's normal allowance.
+  - id: orr.mekboyz-wargear-list
+    title: Ork Mekboyz Wargear List
+    page: 246
+    summary: A bodyguard Mekboy may take one item from this two-item list (kustom force field or kustom blasta) instead of his one choice from the Nobz list.
+  - id: orr.warboss-bodyguard
+    title: Warboss's Bodyguard
+    page: 248
+    summary: The Warboss may buy a retinue of Nobz with optional Mekboyz, Mad Doks and Gretchin. While they accompany him he is not an independent character. Boss and bodyguard are one HQ choice.
+    see_also: [characters.retinues]
+  - id: orr.mad-dok
+    title: Mad Dok
+    page: 248
+    summary: A Mad Dok lets the Warboss's bodyguard ignore the first armour save it fails each turn.
+  - id: orr.waaagh-banner
+    title: Waaagh banner
+    page: 248
+    summary: Any mob with at least one model within 6 inches of the banner adds +1 to its Initiative in close combat.
+    see_also: [assault.initiative]
+  - id: orr.jump-packs
+    title: Jump packs (Stormboyz)
+    page: 249
+    summary: Every model in a Stormboyz mob has a jump pack, the Nob included.
+    see_also: [unit-types.jump-infantry]
+  - id: orr.infiltrators
+    title: Infiltrators (Kommandos)
+    page: 249
+    summary: Kommandos may set up using the Infiltrators rule when the mission allows it. Otherwise they deploy normally with the rest of the army.
+    see_also: [usr.infiltrate]
+  - id: orr.wartrukk-transport
+    title: Wartrukk transport
+    page: 248
+    summary: The Warboss with a bodyguard of up to nine models may ride in a wartrukk for +30 points. Wartrukk mobs (Fast Attack) always ride in one, paid for on top of the mob.
+    see_also: [vehicles.transports, vehicles.open-topped]
+  - id: orr.big-gunz-enemy-fire
+    title: Enemy fire at big gunz
+    page: 253
+    summary: "Each hit on a battery is randomised with a D6: 1-4 hits the krew, 5-6 hits a gun. Krew hits are resolved normally. A gun counts as a vehicle with armour 10 and is destroyed by any glancing or penetrating hit."
+    see_also: [unit-types.artillery]
+  - id: orr.zzap
+    title: Zzap weapons
+    page: 253
+    summary: A Zzap weapon needs no roll to hit. Pick a target within 24 inches and roll 2D6 for the Strength of each hit, to a maximum of 10.
+  - id: orr.dreadnought-arms
+    title: Dreadnought arm swaps
+    page: 253
+    summary: An Ork Dreadnought may give up one or both close combat weapons for further guns at the listed prices; the entry says to count the weapons as linked in that case. Losing one close combat weapon drops it to its basic 2 Attacks, and losing both drops it to its basic Strength of 5.
+    see_also: [vehicles.walkers, vehicles.dreadnought-ccw, weapons.twin-linked]
+  - id: orr.appendix
+    title: Orks appendix (Boarboyz, Weirdboyz, Kults of Speed, Feral Orks)
+    page: 254
+    summary: Two extra entries and two variant armies. The appendix sets no condition of opponent's consent; it simply offers them to players who want them.
+    points:
+      - "Boarboyz (Fast Attack): cavalry mob, 16 points per model. Full entry in units-fast-attack.yaml."
+      - "Weirdboy (0-2, Troops): 40-point psyker character who must join a Boyz mob. Full entry in units-troops.yaml."
+      - "Kult of Speed: every Troops choice on the chart must be filled from Fast Attack instead. The Warboss must ride in a wartrukk. No Heavy Support or Elites."
+      - "Feral Ork Horde: may include Boarboyz and Weirdboyz. May not include mega armour, Mekboyz, Stormboyz, warbikes, warbuggies and wartraks, wartrukks, Zzap guns or Dreadnoughts."
+
+judgement_calls:
+  - {page: 251, unclear: true, note: "Stikk Bommas Nob: the profile table prints +10 but the Character paragraph says +11. The table value (10) is used in the data; every other 9-11 point mob in the list pays +11 or less."}
+  - {page: 253, unclear: true, note: "Big Gunz: the cost column is headed Points/Model with 30 on the Krew line. Read as 30 points per big gun including its two Gretchin krew, since extra krew cost +3 each."}
+  - {page: 253, unclear: true, note: "Big Gunz: the Slaver or Mek takes a choice from the 'Ork Nobz Weapons List'; no list has that name, read as the Ork Nobz Wargear List."}
+  - {page: 253, unclear: true, note: "Big Gunz character: 'a Slaver or a Mek' at +9 points, read as at most one such model per battery."}
+  - {page: 248, unclear: true, note: "Bodyguard Grots: 'up to one Gretchin for every Ork in the mob' at +3 points each; read as one per Nob, Mekboy and Mad Dok."}
+  - {page: 248, unclear: true, note: "The wartrukk 'may be armed with' a rokkit launcha or a big shoota; read as optional in this list (the later codex makes one of the two compulsory)."}
+  - {page: 252, unclear: true, note: "Warbuggies/Wartraks 'may be armed with one of' three weapons; read as optional, one per vehicle."}
+  - {page: 253, unclear: true, note: "Dreadnought extra weapons 'count as linked'; read as twin-linked with the matching gun, as the later codex spells out."}
+  - {page: 254, unclear: true, note: "Boarboyz are costed at 16 points per model with a +22 Nob; both read from the image. The entry gives no cavalry movement rules of its own beyond 'count as Cavalry'."}

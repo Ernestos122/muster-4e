@@ -1,0 +1,48 @@
+# Dark Eldar Armoury (Codex Dark Eldar, 1998 first printing, p. 6). All costs read from the page image.
+# This printing has no vehicle upgrade list and no two-cost (2+ Wounds / 1 Wound) prices.
+page: 6
+rules:
+  who: [Archon, Dracon, Haemonculus, Incubi Master, Sybarite, Wych Succubus, Reaver Succubus, Hellion Succubus]
+  max_weapons: 2                   # two single-handed, or one single-handed and one two-handed
+  max_two_handed: 1
+  wargear_points_cap: 100          # per character; weapons are outside the cap
+  no_duplicate_items: true         # no model may have the same wargear item twice
+  must_be_modelled: true
+  restrictions:
+    - {who: Haemonculus, text: "May take wargear freely, but from the weapon lists only the three 'Haemonculi only' weapons (p. 7)."}
+    - {who: Incubi Master, text: "Keeps his tormentor helm and punisher; the entry gives him access to additional wargear (p. 7)."}
+    - {item: reaver-jetbike, text: "A character on a Reaver jetbike may carry single-handed weapons only and use one at a time; no webway portal or Crucible of Malediction (p. 15)."}
+    - {item: hellglaive, text: "A character with a hellglaive must also buy a Hellion skyboard (p. 14)."}
+
+single_handed_weapons:
+  - {id: agoniser, name: Agoniser, points: 20}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: destructor, name: Destructor, points: 15, only: Haemonculus}
+  - {id: poisoned-blades, name: Poisoned blades, points: 5}
+  - {id: power-weapon, name: Power weapon, points: 15}
+  - {id: scissorhand, name: Scissorhand, points: 5, only: Haemonculus}
+  - {id: splinter-pistol, name: Splinter pistol, points: 1}
+  - {id: stinger, name: Stinger, points: 5, only: Haemonculus}
+
+two_handed_weapons:
+  - {id: hellglaive, name: Hellglaive, points: 5, exclusive: true, requires: hellion-skyboard, note: "No other weapons may be used"}
+  - {id: punisher, name: Punisher, points: 20, exclusive: true, note: "No other weapons may be used"}
+  - {id: splinter-rifle, name: Splinter rifle, points: 2}
+
+wargear:
+  - {id: crucible-of-malediction, name: Crucible of Malediction, points: 20, army_limit: 1}
+  - {id: combat-drugs, name: Combat drugs, points: 25}
+  - {id: gruesome-talisman, name: Gruesome talisman, points: 2}
+  - {id: haywire-grenades, name: Haywire grenades, points: 4}
+  - {id: hell-mask, name: Hell mask, points: 5}
+  - {id: hellion-skyboard, name: Hellion skyboard, points: 15}
+  - {id: reaver-jetbike, name: Reaver jetbike, points: 35}
+  - {id: plasma-grenades, name: Plasma grenades, points: 2}
+  - {id: shadow-field, name: Shadow field, points: 25, army_limit: 1}
+  - {id: soul-seeker-ammunition, name: Soul seeker ammunition, points: 10, requires_any: [splinter-rifle, splinter-pistol, tormentor-helm, hellglaive]}
+  - {id: terrorfex, name: Terrorfex, points: 15}
+  - {id: tormentor-helm, name: Tormentor helm, points: 5}
+  - {id: trophy-rack, name: Trophy rack, points: 5}
+  - {id: webway-portal, name: Webway portal, points: 50}
+
+vehicle_upgrades: []               # none in this printing; the Raider and Ravager only have the disintegrator swap

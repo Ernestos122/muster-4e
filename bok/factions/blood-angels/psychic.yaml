@@ -1,0 +1,27 @@
+# Blood Angels psychic powers (Codex Blood Angels, pp. 5 and 20). Read from the page images.
+# The supplement prints no costs: Quickening is simply the Blood Angels Librarian's power.
+page: 5
+rules:
+  - A Blood Angels Librarian has Quickening in place of the normal Librarian power (called Smite in the supplement, Storm of the Emperor's Wrath in the parent list).
+  - Each use needs a Psychic test as normal. Joining the Death Company does not let a Librarian pass it automatically (Q&A).
+powers:
+  - id: quickening
+    name: Quickening
+    page: 5
+    cost: [0, null]
+    phase: assault
+    summary: "Attempted at the start of any Assault phase. If it works, one model in the Librarian's unit, which may be himself, gains +D3 Attacks for that phase."
+    note: Same effect as the parent power Might of Heroes.
+    see_also: [characters.psychic-powers]
+
+  - id: smite
+    name: Smite
+    page: 20
+    cost: null
+    only: Mephiston
+    phase: shooting
+    summary: Used in the Shooting phase. Counts as a weapon and hits automatically.
+    profile: {range: 12, S: 4, AP: 2, type: "Assault, Blast"}
+    same_as_parent: storm-of-the-emperors-wrath
+    note: Printed as "Assault/Blast" with no number of shots; the parent version is Assault 1, Blast. Unlike the parent version the book says it hits automatically.
+    see_also: [characters.psychic-powers, weapons.blast]

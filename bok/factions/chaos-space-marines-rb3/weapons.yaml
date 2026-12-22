@@ -1,0 +1,34 @@
+# Chaos weapon summary (3rd edition rulebook list, printed p. 226). Read from the page image.
+# starred: true = marked * in the summary ("additional special rules, see the Weapons section of the rules").
+page: 226
+ranged:
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: bolter, name: Bolter, printed_name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template]}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, starred: true, traits: [weapons.melta]}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, starred: false, traits: [weapons.melta], note: "No * printed against the multi-melta in this summary, unlike the meltagun"}
+  - id: missile-launcher
+    name: Missile launcher
+    starred: true
+    modes:
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+      - {name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, starred: true, traits: [weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, starred: true, traits: [weapons.gets-hot]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, starred: true, traits: [weapons.blast, weapons.gets-hot]}
+  # Noise Marine weapons: the summary gives no profiles, only "count as" lines. The profile shown is the counted-as weapon's line above.
+  - {id: sonic-blaster, name: Sonic blaster, counts_as: storm-bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+  - {id: blastmaster, name: Blastmaster, counts_as: plasma-cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: doom-siren, name: Doom Siren, counts_as: heavy-flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], unclear: true, note: "The unit entry (p. 234) says it counts as a heavy flamer, the summary (p. 226) says flamers. The entry's reading is used."}
+  - {id: flame-of-tzeentch, name: Flame of Tzeentch, range: 48, S: 9, AP: 2, type: Heavy 1, psychic: true, page: 227}
+twin_linked_variants: [twin-linked-bolter, twin-linked-autocannon, twin-linked-lascannon, twin-linked-heavy-bolter]   # base profile plus weapons.twin-linked
+close_combat:
+  - {id: close-combat-weapon, name: Close combat weapon, summary: "Wounds at the user's Strength; armour saves as normal."}
+  - {id: power-weapon, name: Power weapon, summary: "Wounds at the user's Strength; no armour save."}
+  - {id: power-fist, name: Power fist, printed_name: "Power Fist/Claw/Chaos Terminator Close Combat Weapons/Chainfist", summary: "Doubles the user's Strength (maximum 10); no armour save; a model with a power fist or claw always strikes last.", also: [chainfist]}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, summary: "Doubles the Dreadnought's Strength (maximum 10); no armour save; the Dreadnought does not strike last.", see_also: [vehicles.dreadnought-ccw]}

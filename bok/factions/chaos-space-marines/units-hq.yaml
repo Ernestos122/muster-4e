@@ -1,0 +1,118 @@
+# Chaos Space Marines HQ (Codex Chaos Space Marines 2002, pp. 22-23). All numbers read from page images
+# and checked against the summary on p. 64.
+#
+# Extra fields used in this faction (not in the base schema):
+#   kind: mark (option)        choice of one Mark of Chaos; costs and effects are in faction.yaml army_rules (csm.mark.*)
+#   kind: skill + list         purchase from the Veteran Skills list in armoury.yaml, under rule csm.veteran-skills
+#   armoury_caps               per-model points limits for an `armoury` option (wargear + gifts, and gifts alone)
+#   profile_choice: one        the unit is a single model using exactly one of the listed profiles
+#   mark (on a unit/profile)   the Mark or god a Daemon is permanently aligned with
+#   summoned: true             enters play by csm.daemon-summoning, never deployed normally
+_marks_character: &marks_character
+  - {rule: csm.mark.undivided, points: 5}
+  - {rule: csm.mark.khorne, points: 10}
+  - {rule: csm.mark.nurgle, points: 10}
+  - {rule: csm.mark.slaanesh, points: 10}
+  - {rule: csm.mark.tzeentch, points: 10}
+units:
+  - id: chaos-lord
+    name: Chaos Lord
+    title: "Chaos Lord (Codex Chaos Space Marines 2002)"
+    also_called: [Chaos Sorcerer Lord, Daemon Prince]
+    slot: HQ
+    limit: "0-1"
+    page: 22
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Lord, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_character}
+      - {id: armoury, kind: armoury, who: all, armoury_caps: {total: 150, daemonic_gifts: 100}}
+      - {id: veteran-skills, kind: skill, who: all, list: veteran_skills, max: {unmarked: any, marked: 1}, costs: independent-character column}
+      - {id: sorcerer, kind: add, who: all, takes: [sorcerer], points: 10, becomes: Chaos Sorcerer Lord, unlocks: psychic_abilities_and_equipment, excludes: {mark: csm.mark.khorne}}
+      - {id: retinue, kind: retinue, choices: [{unit: chosen, size: {min: 4, max: 19}}]}
+    rules: [characters.types, characters.retinues, csm.marks, csm.veteran-skills, csm.chaos-psychic-powers]
+    notes:
+      - He has no weapons until he buys them from the Armoury.
+      - With a retinue he must stay in coherency with it while any member survives.
+      - A Lord with more than 50 points of daemonic abilities may be called a Daemon Prince and should be modelled as one; the entry is the same.
+      - He is the army's commander for csm.ancient-enemies and csm.marks-and-force-organisation.
+      - With the Mark of Tzeentch he is a Sorcerer automatically and does not pay the +10.
+
+  - id: chaos-lieutenant
+    name: Chaos Lieutenant
+    also_called: [Chaos Sorcerer]
+    slot: HQ
+    page: 22
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Lieutenant, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_character}
+      - {id: armoury, kind: armoury, who: all, armoury_caps: {total: 75, daemonic_gifts: 50}}
+      - {id: veteran-skills, kind: skill, who: all, list: veteran_skills, max: {unmarked: any, marked: 1}, costs: independent-character column}
+      - {id: sorcerer, kind: add, who: all, takes: [sorcerer], points: 10, becomes: Chaos Sorcerer, unlocks: psychic_abilities_and_equipment, excludes: {mark: csm.mark.khorne}}
+      - {id: retinue, kind: retinue, choices: [{unit: chosen, size: {min: 4, max: 19}}]}
+    rules: [characters.types, characters.retinues, csm.marks, csm.veteran-skills, csm.chaos-psychic-powers]
+    notes:
+      - He has no weapons until he buys them from the Armoury. The Weapons line of the entry calls him a Chaos Champion, as does the summary.
+      - With a retinue he must stay in coherency with it while any member survives.
+      - Daemonic Stature is for the Chaos Lord only. His Armoury limits are 75 points in all, of which 50 may be Daemonic Gifts.
+      - With the Mark of Tzeentch he is a Sorcerer automatically and does not pay the +10.
+
+  - id: greater-daemon
+    name: Greater Daemon
+    title: "Greater Daemon (Codex Chaos Space Marines 2002)"
+    slot: HQ
+    limit: "0-1"
+    page: 23
+    unit_type: monstrous-creature
+    profile_choice: one
+    profiles:
+      - {name: Bloodthirster, points: 205, WS: 9, BS: 0, S: 8, T: 6, W: 4, I: 4, A: 5, Ld: 10, Sv: "3+/4+", Inv: "4+", mark: khorne}
+      - {name: Great Unclean One, points: 150, WS: 5, BS: 3, S: 7, T: 6, W: 6, I: 2, A: 3, Ld: 10, Sv: "-/4+", Inv: "4+", mark: nurgle}
+      - {name: Lord of Change, points: 160, WS: 8, BS: 4, S: 6, T: 6, W: 4, I: 6, A: 3, Ld: 10, Sv: "-/4+", Inv: "4+", mark: tzeentch}
+      - {name: Keeper of Secrets, points: 160, WS: 7, BS: 3, S: 7, T: 6, W: 4, I: 4, A: 5, Ld: 10, Sv: "-/4+", Inv: "4+", mark: slaanesh}
+    size: {min: 1, max: 1}
+    equipment: [daemonic-visage]
+    equipment_exceptions:
+      - {who: Great Unclean One, equipment: [daemonic-visage, nurgling-infestation, nurgles-rot]}
+      - {who: Bloodthirster, equipment: [daemonic-visage, daemonic-flight]}
+      - {who: Lord of Change, equipment: [daemonic-visage, daemonic-flight]}
+    options:
+      - id: free-power
+        kind: psychic
+        who: all
+        not_for: Bloodthirster
+        points: 0
+        text: "One psychic power from the Chaos Armoury at no cost. A Lord of Change, Great Unclean One or Keeper of Secrets may pick one reserved for Sorcerers with its own god's Mark."
+      - {id: minor-powers, kind: psychic, who: all, not_for: Bloodthirster, points: 10, per: roll, text: "Additional Minor Psychic Powers at the normal price."}
+    rules: [characters.types, unit-types.monstrous-creatures, usr.fearless, csm.daemons, csm.greater-daemon-possession, csm.greater-daemon, csm.living-icon]
+    unit_rules:
+      - id: csm.greater-daemon
+        title: Greater Daemon
+        page: 23
+        summary: A Fearless monstrous creature with a 4+ invulnerable save and Daemonic Visage. It is an independent character but can always be chosen as a target, even when with a unit or within 6" of another target.
+        points:
+          - It reaches the table only by possessing the army's Daemonvessel; it is never deployed or summoned.
+          - Its attacks are exactly as the profile shows, whatever weapons the model carries, and it takes nothing from the Armoury except psychic powers.
+          - It may not ride in a transport.
+          - The invulnerable save may be taken against wounds that allow no armour save. Weapons that cancel invulnerable saves still cancel it (Q&A).
+          - The Bloodthirster also has a 3+ armour save and chooses which save to use. It must always assault and sweeping advance when it can, and has no psychic powers.
+          - The Bloodthirster and Lord of Change have wings (Daemonic Flight) and take no test for landing in difficult terrain.
+          - The Keeper of Secrets has Warp Scream. The Great Unclean One has Nurgling Infestation and Nurgle's Rot.
+          - A Lord of Change uses its powers without a Psychic test.
+        see_also: [csm.greater-daemon-possession, csm.warp-scream, usr.fearless]
+      - id: csm.living-icon
+        title: Living Icons
+        page: 23
+        summary: Each Greater Daemon counts as an Icon of its own god, so lesser Daemons of that god can be summoned next to it.
+        see_also: [csm.daemon-summoning]
+    notes:
+      - One Greater Daemon per army, of any of the four types.
+      - Requires an Aspiring Champion in the army to act as the vessel, Marked for Chaos Undivided or for the Daemon's own god.
+      - The Keeper of Secrets' Warp Scream is not listed under `equipment` because it is a rule, not an item.

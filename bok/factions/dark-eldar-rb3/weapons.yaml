@@ -1,0 +1,16 @@
+# Dark Eldar weapons summary (3rd edition rulebook list, printed p. 182). Read from the page image.
+# starred: true = marked * in the summary ("additional special rules, see the Weapons section of the rules").
+page: 182
+ranged:
+  - {id: splinter-pistol, name: Splinter pistol, range: 12, S: 3, AP: 5, type: Pistol}
+  - {id: splinter-rifle, name: Splinter rifle, range: 24, S: 3, AP: 5, type: Rapid Fire}
+  - {id: splinter-cannon, name: Splinter cannon, range: 24, S: 4, AP: 5, type: Assault 4}
+  - {id: shredder, name: Shredder, range: 12, S: 6, AP: "-", type: Assault 1, traits: [weapons.blast]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, starred: true, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: haemonculus-flamer, name: Haemonculus flamer, printed_name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], rule: der.haemonculus-flamer}
+ordnance: []
+close_combat:
+  - {id: close-combat-weapon, name: Close combat weapon, summary: "Wounds at the user's Strength; armour saves as normal."}
+  - {id: power-weapon, name: Power weapon, summary: "Wounds at the user's Strength; no armour save."}
+  - {id: poisoned-blades, name: Poisoned blades, printed_name: Haemonculus Poisoned Blades, summary: "Always wounds on 2+; armour saves as normal.", rule: der.haemonculi-blades}

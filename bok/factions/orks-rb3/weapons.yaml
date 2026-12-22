@@ -1,0 +1,19 @@
+# Ork weapon summary (3rd edition rulebook list, printed p. 247). Read from the page image.
+# Lobba and Zzap profiles are printed in the Big Gunz entry (p. 253).
+page: 247
+ranged:
+  - {id: grot-blasta, name: Grot blasta, range: 12, S: 3, AP: "-", type: Assault 1, note: "The AP column is blank in the summary."}
+  - {id: slugga, name: Slugga, range: 12, S: 4, AP: 6, type: Pistol}
+  - {id: shoota, name: Shoota, range: 24, S: 4, AP: 6, type: Rapid Fire}
+  - {id: big-shoota, name: Big shoota, range: 36, S: 5, AP: 5, type: Assault 3}
+  - {id: rokkit-launcha, name: Rokkit launcha, range: 24, S: 8, AP: 3, type: Assault 1}
+  - {id: kustom-blasta, name: Kustom blasta, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast], note: "The Mekboyz list says it counts as a plasma cannon."}
+  - {id: lobba, name: Lobba, printed_name: Lobbas, range: "Guess 48", S: 5, AP: 5, type: Heavy 1, traits: [weapons.blast], page: 253}
+  - {id: zzap-gun, name: Zzap gun, printed_name: Zzap, range: 24, S: "2D6", AP: 2, type: Heavy 1, page: 253, rule: orr.zzap}
+  - {id: skorcha, name: Skorcha, printed_name: Scorcher, counts_as: heavy-flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], page: 252, source: "counts as a heavy flamer; heavy flamer profile read from the Space Marine and Sisters of Battle weapon summaries of the same book (printed pp. 169 and 255); not in this list's summary"}
+twin_linked_variants: [twin-linked-big-shoota, twin-linked-rokkit-launcha]   # base profile plus weapons.twin-linked
+close_combat:
+  - {id: close-combat-weapon, name: Close combat weapon, summary: "Wounds at the user's Strength; armour saves as normal.", also: [choppa, slugga-and-choppa]}
+  - {id: big-choppa, name: Big choppa, summary: "Wounds at the user's Strength; no armour save (a power weapon)."}
+  - {id: power-claw, name: Power claw, summary: "Doubles the user's Strength (maximum 10); no armour save; always strikes last."}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, summary: "Doubles the user's Strength (maximum 10); no armour save; the Dreadnought does not strike last.", see_also: [vehicles.dreadnought-ccw]}

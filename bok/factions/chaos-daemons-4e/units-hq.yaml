@@ -1,0 +1,225 @@
+# Chaos Daemons HQ (Codex Chaos Daemons, army list pp. 79 and 81; unit pages 28-35). All numbers read from the
+# page images and checked against the p. 88 Summary. Named Daemons (Ku'gath, Fateweaver, Skarbrand, The Masque,
+# Epidemius, The Blue Scribes, Skulltaker) are in units-special-characters.yaml.
+# Sv on every profile is the printed value and is an INVULNERABLE save (cd4.invulnerable); `armour` is a separate
+# armour save. Daemons have no wargear: `equipment` lists the Daemonic Gifts included in the points cost.
+# Heralds: up to two models from the Heralds pages fill one HQ choice (`hq_slot_share: 2`, cd4.heralds-share-hq).
+units:
+  # ---------------- Greater Daemons (p. 79): one HQ choice each ----------------
+  - id: keeper-of-secrets
+    name: Keeper of Secrets
+    slot: HQ
+    page: 79
+    rules_page: 29
+    chaos_god: slaanesh
+    greater_daemon: true
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Keeper of Secrets, points: 200, WS: 8, BS: 4, S: 6, T: 6, W: 4, I: 10, A: 6, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [aura-of-acquiescence]
+    options:
+      - id: gifts
+        kind: add
+        who: all
+        multiple: true
+        text: May have any of the following
+        choices: [{item: transfixing-gaze, points: 10}, {item: soporific-musk, points: 20}, {item: pavane-of-slaanesh, points: 25}, {item: daemonic-gaze, points: 15}, {item: unholy-might, points: 15}, {item: instrument-of-chaos, points: 5}]
+    rules: [cd4.daemon, usr.fleet, unit-types.monstrous-creatures]
+    notes:
+      - Not an independent character; the entry lists none of the Greater Daemons as one.
+
+  - id: great-unclean-one
+    name: Great Unclean One
+    slot: HQ
+    page: 79
+    rules_page: 30
+    chaos_god: nurgle
+    greater_daemon: true
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Great Unclean One, points: 160, WS: 6, BS: 4, S: 6, T: 6, W: 5, I: 2, A: 4, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [noxious-touch]
+    options:
+      - id: gifts
+        kind: add
+        who: all
+        multiple: true
+        text: May have any of the following
+        choices: [{item: cloud-of-flies, points: 5}, {item: aura-of-decay, points: 20}, {item: breath-of-chaos, points: 30}, {item: unholy-might, points: 15}, {item: instrument-of-chaos, points: 5}]
+    rules: [cd4.daemon, usr.feel-no-pain, usr.slow-and-purposeful, unit-types.monstrous-creatures]
+
+  - id: bloodthirster
+    name: Bloodthirster
+    slot: HQ
+    page: 79
+    rules_page: 28
+    chaos_god: khorne
+    greater_daemon: true
+    unit_type: monstrous-creature
+    unit_type_note: Moves as jump infantry (Daemonic Flight).
+    profiles:
+      - {name: Bloodthirster, points: 250, WS: 10, BS: 4, S: 7, T: 6, W: 4, I: 5, A: 5, Ld: 10, Sv: "4+", invulnerable: "4+", armour: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [iron-hide, daemonic-flight]
+    options:
+      - id: gifts
+        kind: add
+        who: all
+        multiple: true
+        text: May have any of the following
+        choices: [{item: death-strike, points: 20}, {item: blessing-of-the-blood-god, points: 5}, {item: unholy-might, points: 20}, {item: instrument-of-chaos, points: 5}]
+    rules: [cd4.daemon, usr.furious-charge, unit-types.monstrous-creatures]
+
+  - id: lord-of-change
+    name: Lord of Change
+    slot: HQ
+    page: 79
+    rules_page: 31
+    chaos_god: tzeentch
+    greater_daemon: true
+    unit_type: monstrous-creature
+    unit_type_note: Moves as jump infantry (Daemonic Flight).
+    profiles:
+      - {name: Lord of Change, points: 250, WS: 5, BS: 5, S: 6, T: 6, W: 4, I: 5, A: 3, Ld: 10, Sv: "3+", invulnerable: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [soul-devourer, daemonic-gaze, bolt-of-tzeentch, daemonic-flight]
+    options:
+      - id: gifts
+        kind: add
+        who: all
+        multiple: true
+        text: May have any of the following
+        choices: [{item: we-are-legion, points: 40}, {item: master-of-sorcery, points: 10}, {item: breath-of-chaos, points: 30}, {item: boon-of-mutation, points: 30}, {item: instrument-of-chaos, points: 5}]
+    rules: [cd4.daemon, unit-types.monstrous-creatures]
+    notes:
+      - Without Master of Sorcery it fires one ranged gift a turn, like any model; the gift adds a second.
+      - The sample army on p. 56 prices it at 240 points; the army list's 250 is used.
+
+  # ---------------- Daemonic Heralds (p. 81): up to two per HQ choice ----------------
+  - id: herald-of-khorne
+    name: Herald of Khorne
+    slot: HQ
+    hq_slot_share: 2
+    page: 81
+    rules_page: 32
+    chaos_god: khorne
+    unit_type: infantry
+    profiles:
+      - {name: Herald of Khorne, points: 70, WS: 6, BS: 3, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    mounted_profiles:
+      - {name: Herald on Juggernaut, steed: juggernaut-of-khorne, page: 76, WS: 6, BS: 3, S: 5, T: 5, W: 3, I: 5, A: 4, Ld: 10, Sv: "5+", invulnerable: "5+", armour: "3+"}
+      - {name: Chariot of Khorne, steed: chariot-of-khorne, page: 76, WS: 6, BS: 3, S: 5, T: 5, W: 4, I: 5, A: 4, Ld: 10, Sv: "5+", invulnerable: "5+", armour: "3+", independent_character: false}
+    size: {min: 1, max: 1}
+    equipment: [hellblade]
+    options:
+      - id: steed
+        kind: add
+        who: all
+        text: May have one of the following
+        choices: [{item: juggernaut-of-khorne, points: 35}, {item: chariot-of-khorne, points: 15}]
+      - id: gifts
+        kind: add
+        who: all
+        max_choices: 3
+        text: May have three of the following
+        choices: [{item: fury-of-khorne, points: 10}, {item: death-strike, points: 15}, {item: blessing-of-the-blood-god, points: 5}, {item: iron-hide, points: 15}, {item: chaos-icon, points: 25}, {item: unholy-might, points: 15}]
+    rules: [cd4.daemon, characters.types, usr.furious-charge, cd4.daemonic-rivalry, cd4.heralds-share-hq]
+    notes:
+      - An independent character, unless he rides a Chariot of Khorne (the chariot removes the rule).
+      - A steed already gives Iron Hide, so buying Iron Hide as well gains nothing.
+      - "'May have three of the following' is read as up to three different gifts."
+
+  - id: herald-of-tzeentch
+    name: Herald of Tzeentch
+    slot: HQ
+    hq_slot_share: 2
+    page: 81
+    rules_page: 35
+    chaos_god: tzeentch
+    unit_type: infantry
+    unit_type_note: Jump infantry on a Disc of Tzeentch; jetbike on a Chariot of Tzeentch.
+    profiles:
+      - {name: Herald of Tzeentch, points: 50, WS: 2, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    mounted_profiles:
+      - {name: Herald on Disc of Tzeentch, steed: disc-of-tzeentch, page: 76, unit_type: jump-infantry, WS: 2, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 10, Sv: "4+", invulnerable: "4+"}
+      - {name: Chariot of Tzeentch, steed: chariot-of-tzeentch, page: 76, unit_type: jetbike, WS: 2, BS: 4, S: 3, T: 4, W: 5, I: 4, A: 4, Ld: 10, Sv: "4+", invulnerable: "4+", independent_character: false, adds_rules: [usr.furious-charge]}
+    size: {min: 1, max: 1}
+    equipment: [daemonic-gaze]
+    options:
+      - id: steed
+        kind: add
+        who: all
+        text: May have one of the following
+        choices: [{item: disc-of-tzeentch, points: 15}, {item: chariot-of-tzeentch, points: 15}]
+      - id: gifts
+        kind: add
+        who: all
+        max_choices: 3
+        text: May have three of the following
+        choices: [{item: we-are-legion, points: 10}, {item: master-of-sorcery, points: 5}, {item: soul-devourer, points: 20}, {item: bolt-of-tzeentch, points: 30}, {item: breath-of-chaos, points: 30}, {item: chaos-icon, points: 25}, {item: boon-of-mutation, points: 30}]
+    rules: [cd4.daemon, characters.types, cd4.daemonic-rivalry, cd4.heralds-share-hq]
+    notes:
+      - An independent character, unless he rides a Chariot of Tzeentch (which swaps that rule for Furious Charge).
+      - Heralds have Daemonic Gaze where Pink Horrors have Warpfire (p. 35).
+
+  - id: herald-of-nurgle
+    name: Herald of Nurgle
+    slot: HQ
+    hq_slot_share: 2
+    page: 81
+    rules_page: 34
+    chaos_god: nurgle
+    unit_type: infantry
+    profiles:
+      - {name: Herald of Nurgle, points: 50, WS: 4, BS: 3, S: 4, T: 5, W: 2, I: 3, A: 2, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    mounted_profiles:
+      - {name: Herald on Palanquin of Nurgle, steed: palanquin-of-nurgle, page: 76, WS: 4, BS: 3, S: 4, T: 5, W: 3, I: 3, A: 3, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [plaguesword]
+    options:
+      - {id: steed, kind: add, who: all, takes: [palanquin-of-nurgle], points: 15, text: May ride a Palanquin of Nurgle}
+      - id: gifts
+        kind: add
+        who: all
+        max_choices: 3
+        text: May have three of the following
+        choices: [{item: noxious-touch, points: 10}, {item: chaos-icon, points: 25}, {item: cloud-of-flies, points: 5}, {item: aura-of-decay, points: 15}, {item: breath-of-chaos, points: 30}, {item: unholy-might, points: 10}]
+    rules: [cd4.daemon, characters.types, usr.feel-no-pain, usr.slow-and-purposeful, cd4.daemonic-rivalry, cd4.heralds-share-hq]
+    notes:
+      - An independent character, with or without the palanquin.
+      - Noxious Touch (poisoned 2+) on a model with a Plaguesword (poisoned 4+) - the book does not say which applies; the better one is the natural reading.
+
+  - id: herald-of-slaanesh
+    name: Herald of Slaanesh
+    slot: HQ
+    hq_slot_share: 2
+    page: 81
+    rules_page: 33
+    chaos_god: slaanesh
+    unit_type: infantry
+    unit_type_note: Cavalry on a Mount of Slaanesh or a Chariot of Slaanesh.
+    profiles:
+      - {name: Herald of Slaanesh, points: 50, WS: 5, BS: 3, S: 3, T: 3, W: 2, I: 7, A: 4, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    mounted_profiles:
+      - {name: Herald on Mount of Slaanesh, steed: mount-of-slaanesh, page: 76, unit_type: beasts-cavalry, WS: 5, BS: 3, S: 3, T: 3, W: 2, I: 7, A: 5, Ld: 10, Sv: "5+", invulnerable: "5+"}
+      - {name: Chariot of Slaanesh, steed: chariot-of-slaanesh, page: 76, unit_type: beasts-cavalry, WS: 5, BS: 3, S: 3, T: 4, W: 5, I: 7, A: 6, Ld: 10, Sv: "5+", invulnerable: "5+", armour: "4+", independent_character: false, adds_rules: [usr.furious-charge]}
+    size: {min: 1, max: 1}
+    equipment: [rending-claws, aura-of-acquiescence]
+    options:
+      - id: steed
+        kind: add
+        who: all
+        text: May have one of the following
+        choices: [{item: mount-of-slaanesh, points: 15}, {item: chariot-of-slaanesh, points: 15}]
+      - id: gifts
+        kind: add
+        who: all
+        max_choices: 3
+        text: May have three of the following
+        choices: [{item: transfixing-gaze, points: 5}, {item: soporific-musk, points: 15}, {item: chaos-icon, points: 25}, {item: pavane-of-slaanesh, points: 20}, {item: daemonic-gaze, points: 15}, {item: unholy-might, points: 10}]
+    rules: [cd4.daemon, characters.types, usr.fleet, cd4.daemonic-rivalry, cd4.heralds-share-hq]
+    notes:
+      - An independent character, unless she rides a Chariot of Slaanesh (which swaps that rule for Furious Charge).
+      - The Chariot of Slaanesh gives a 4+ armour save on top of the 5+ invulnerable save.

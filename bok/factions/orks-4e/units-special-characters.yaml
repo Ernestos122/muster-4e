@@ -1,0 +1,195 @@
+# Ork special characters (Codex Orks 2008, character pages 57-63; army list pp. 96, 99, 101, 103).
+# All profiles and points read from the page images; each profile agrees between the character
+# page and the army list. No summary page in the scan.
+#
+# Extra fields used here (not in the base schema):
+#   special_character: true   a named individual
+#   unique: true              printed "1 (Unique)": one per army (p. 95)
+#   leads_unit                the character is bought through an option of that unit's entry and
+#                             uses no Force Organisation slot of his own; `slot` is the host unit's
+#   extra_profiles            a profile that is not a member of the unit (Zogwort's Squig)
+# The book sets no points minimum and no opponent's-permission rule for any of them.
+units:
+  - id: ghazghkull
+    name: Ghazghkull Thraka
+    slot: HQ
+    page: 96
+    rules_page: 58
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Ghazghkull, points: 225, WS: 6, BS: 2, S: 5, T: 5, W: 4, I: 4, A: 5, Ld: 9, Sv: "2+"}
+    size: {min: 1, max: 1, text: "1 (Unique)"}
+    equipment: [cybork-body, bosspole, mega-armour, frag-stikkbombz, big-shoota, adamantium-skull]
+    options:
+      - {id: ammo-runt, kind: add, takes: [ammo-runt], points: 3}
+    rules: [characters.types, usr.furious-charge, ork4.mob-rule, ork4.prophet-of-the-waaagh, ork4.da-big-boss, usr.slow-and-purposeful]
+    unit_rules:
+      - id: ork4.prophet-of-the-waaagh
+        title: Prophet of the Waaagh!
+        page: 58
+        summary: Ghazghkull's Waaagh! replaces the army's normal one. It may be called at any time, once per game and not on the first turn, and lasts for the rest of that player turn and the whole of the following player turn.
+        points:
+          - While it lasts, every Ork infantry unit counts as having rolled a 6 for its Waaagh! move.
+          - While it lasts, all friendly units that are not falling back are Fearless.
+          - While it lasts, Ghazghkull's saving throw is invulnerable.
+          - "There can never be more than one Waaagh! in a turn, so it cannot be combined with a Weirdboy's."
+        see_also: [usr.fleet, usr.fearless, shooting.invulnerable-saves]
+    notes:
+      - His big shoota replaces the twin-linked shoota built into the mega armour; the suit's power klaw remains.
+      - "Adamantium skull: +2 Attacks on the charge instead of +1, and immunity to Instant Death."
+      - "Da Big Boss: allows one Nobz or Meganobz mob as a Troops choice, like a Warboss."
+      - Slow and Purposeful comes with the mega armour (p. 39); the entry does not list it separately.
+
+  - id: grotsnik
+    name: Mad Dok Grotsnik
+    slot: HQ
+    page: 96
+    rules_page: 59
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Dok Grotsnik, points: 160, WS: 5, BS: 2, S: 4, T: 5, W: 3, I: 3, A: 4, Ld: 9, Sv: "4+"}
+    size: {min: 1, max: 1, text: "1 (Unique)"}
+    equipment: [power-claw, slugga, urty-syringe, doks-tools, cybork-body]
+    options: []
+    rules: [characters.types, usr.furious-charge, usr.fearless, ork4.waaagh, ork4.one-scalpel-short, ork4.da-big-dok]
+    unit_rules:
+      - id: ork4.one-scalpel-short
+        title: One Scalpel Short of a Medpack
+        page: 59
+        summary: Grotsnik is Fearless and so is any unit he joins. He, and any unit he is with, must always move as fast as possible towards the nearest enemy and assault it if able. Once he has joined a unit he cannot leave it unless he is its last surviving member.
+        see_also: [usr.fearless, characters.joining]
+    notes:
+      - "The army list entry lists Fearless as a special rule; the character page gives it as part of One Scalpel Short of a Medpack. Neither lists Mob Rule."
+      - "Da Big Dok: any unit in his army may buy cybork bodies at +5 points per model."
+      - His dok's tools give Feel No Pain to the unit he is with.
+
+  - id: wazdakka
+    name: Wazdakka Gutsmek
+    slot: HQ
+    page: 96
+    rules_page: 60
+    special_character: true
+    unique: true
+    unit_type: bike
+    profiles:
+      - {name: Wazdakka, points: 180, WS: 5, BS: 2, S: 4, T: "5(6)", W: 3, I: 3, A: 4, Ld: 9, Sv: "4+"}
+    size: {min: 1, max: 1, text: "1 (Unique)"}
+    equipment: [bike-of-the-aporkalypse, dakkakannon, kustom-mega-blasta, power-claw, slugga, mekboys-tools, frag-stikkbombz, bosspole]
+    options: []
+    rules: [characters.types, usr.furious-charge, ork4.mob-rule, ork4.waaagh, ork4.da-bike-boss, unit-types.bikes]
+    notes:
+      - "The Bike of the Aporkalypse follows all the warbike rules (p. 46: Toughness bonus, 4+ save, Exhaust Cloud cover save) and lets him fire in a turn in which he turbo-boosts."
+      - "The dakkakannon (24\", S8, AP 4, Assault 4) is mounted on the bike; the wargear lists name only the bike."
+      - "Da Bike Boss: Warbiker mobs may be taken as Troops choices."
+
+  - id: zogwort
+    name: Old Zogwort
+    slot: HQ
+    page: 96
+    rules_page: 61
+    special_character: true
+    unique: true
+    unit_type: infantry
+    psyker: true
+    profiles:
+      - {name: Old Zogwort, points: 145, WS: 4, BS: 0, S: 3, T: 5, W: 3, I: 2, A: 2, Ld: 8, Sv: "6+"}
+    extra_profiles:
+      - {name: Squig, page: 61, WS: 4, BS: 0, S: 3, T: 2, W: 1, I: 3, A: 1, Ld: 5, Sv: "-", note: "What a victim of Zogwort's Curse becomes; an Independent Character that counts as Infantry, under its original owner's control."}
+    size: {min: 1, max: 1, text: "1 (Unique)"}
+    equipment: [nest-of-vipers]
+    options: []
+    rules: [characters.types, usr.furious-charge, ork4.mob-rule, ork4.waaagh, ork4.weirdboy-powers, ork4.warphead, ork4.zogworts-curse]
+    unit_rules:
+      - id: ork4.zogworts-curse
+        title: Zogwort's Curse
+        page: 61
+        summary: A psychic power Zogwort may use instead of rolling on the Weirdboy table. He picks an Independent Character in line of sight; if it is within 18" both players roll a D6, and if the Ork player rolls higher the target is replaced by a Squig. Full entry in psychic.yaml.
+        see_also: [characters.psychic-powers]
+    notes:
+      - "Nest of Vipers: D6 extra Attacks at Initiative 4, and all his attacks are poisoned (wound on 2+)."
+      - He is a Warphead, so he may re-roll the D6 for his Weirdboy power each turn.
+      - Ballistic Skill 0 as printed on both pages.
+
+  - id: badrukk
+    name: Kaptin Badrukk
+    slot: Heavy Support
+    page: 103
+    rules_page: 57
+    special_character: true
+    leads_unit: flash-gitz
+    unit_type: infantry
+    profiles:
+      - {name: Kaptin Badrukk, points: 135, points_is_upgrade: true, WS: 5, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 4, Ld: 9, Sv: "3+", Inv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [goldtoof-armour, da-rippa, powder-grotz, bosspole, slugga, choppa, gitfinda, frag-stikkbombz]
+    options: []
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh]
+    notes:
+      - "Bought through the Flash Gitz entry: one Flash Gitz mob in the army may be led by him for +135 points. He is not an Independent Character and uses no slot of his own."
+      - "Goldtoof armour: 3+ save and a 5+ invulnerable save. Da Rippa: 24\", S7, AP 2, Assault 3, Gets Hot!."
+      - Da Powder Grotz are three ammo runts of his own, in addition to any the mob buys.
+      - The book does not print '(Unique)' for him, but only one mob may take him.
+
+  - id: snikrot
+    name: Boss Snikrot
+    slot: Elites
+    page: 99
+    rules_page: 62
+    special_character: true
+    leads_unit: kommandos
+    unit_type: infantry
+    profiles:
+      - {name: Boss Snikrot, points: 85, points_is_upgrade: true, WS: 5, BS: 2, S: 5, T: 4, W: 2, I: 3, A: 4, Ld: 8, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: [frag-stikkbombz, morks-teeth]
+    options: []
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh, usr.infiltrate, usr.move-through-cover, ork4.ambush, ork4.killa-reputation]
+    unit_rules:
+      - id: ork4.ambush
+        title: Ambush
+        page: 62
+        summary: Snikrot and his mob may be held in Reserve, and when they become available they may move on from any table edge.
+        see_also: [battle.mission-special-rules]
+      - id: ork4.killa-reputation
+        title: Killa Reputation
+        page: 62
+        summary: When Snikrot and his mob win a close combat, the losing enemy takes a further -1 to its Leadership.
+        see_also: [assault.loser-morale]
+    notes:
+      - "Bought through the Kommandos entry instead of a Nob: one Kommando mob in the army may be led by him for 85 points. He is not an Independent Character and uses no slot of his own."
+      - "Mork's Teeth count as an additional close combat weapon and let him re-roll all failed to-hit rolls in an assault."
+
+  - id: zagstruk
+    name: Boss Zagstruk
+    slot: Fast Attack
+    page: 101
+    rules_page: 63
+    special_character: true
+    leads_unit: stormboyz
+    unit_type: jump-infantry
+    profiles:
+      - {name: Boss Zagstruk, points: 85, points_is_upgrade: true, WS: 5, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 4, Ld: 9, Sv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [rokkit-pack, frag-stikkbombz, cybork-body, choppa, slugga, vulchas-klaws]
+    options: []
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh, ork4.swoop-attack, ork4.violent-temper]
+    unit_rules:
+      - id: ork4.swoop-attack
+        title: Swoop Attack
+        page: 63
+        summary: Zagstruk and his Stormboyz (Da Vulcha Boyz) must arrive by Deep Strike. They may not shoot on the turn they arrive but may assault. If they do assault that turn, remove D3 Stormboyz at the start of the combat as crash-landing casualties.
+        edition_note: "The rulebook's Deep Strike does not allow an assault on the turn of arrival; this rule overrides that. The book does not say what happens in a mission that does not use Deep Strike."
+        see_also: [battle.mission-special-rules]
+      - id: ork4.violent-temper
+        title: Violent Temper
+        page: 63
+        summary: Whenever his unit fails a Morale check it counts as having passed, but one Stormboy is removed as a casualty. This does not apply once Zagstruk is on his own.
+        see_also: [morale.morale-check]
+    notes:
+      - "Bought through the Stormboyz entry instead of a Nob: one Stormboyz mob in the army may be led by him for 85 points. He is not an Independent Character and uses no slot of his own."
+      - "Da Vulcha's Klaws: on a turn he charges he counts as having a power klaw that strikes at normal Initiative (4 with Furious Charge)."
+      - "Cybork body gives a 5+ invulnerable save. The 4+ armour save is printed on his profile; no 'eavy armour is listed in his wargear."

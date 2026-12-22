@@ -1,0 +1,221 @@
+# Blood Angels special characters (Codex Blood Angels, pp. 18-21). All profiles and points read from page images.
+#
+# Extra fields, as in the parent's special characters file:
+#   special_character: true   a named individual
+#   unique: true              one per army; implied by being a named individual
+#   restrictions              machine-readable limits (army_points_min, armoury_access, needs_opponent_consent)
+#   unique_equipment          links a unit to the unit rules describing its one-off equipment
+#   counts_as (on a unit rule) existing item ids the unique equipment also behaves as
+# Common to all six (ba.special-characters): used exactly as printed, no extra equipment, one Force
+# Organisation choice each, and only when both players agree to special characters.
+units:
+  - id: dante
+    name: Commander Dante
+    slot: HQ
+    page: 18
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 2001, armoury_access: false, needs_opponent_consent: true}
+    unit_type: jump-infantry
+    profiles:
+      - {name: Dante, points: 205, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [power-weapon, inferno-pistol, frag-grenades, krak-grenades, terminator-honours, jump-pack, artificer-armour, purity-seals, iron-halo]
+    unique_equipment: [{rule: ba.death-mask-of-sanguinius}]
+    options:
+      - {id: honour-guard, kind: retinue, choices: [{unit: honour-guard}]}
+    rules: [characters.types, ba.special-characters, ba.honour-guard, ba.death-mask-of-sanguinius, unit-types.jump-infantry]
+    unit_rules:
+      - id: ba.death-mask-of-sanguinius
+        title: Death Mask of Sanguinius
+        page: 18
+        kind: unique_wargear
+        counts_as: [death-mask]
+        summary: Works as a Death Mask. In addition, every enemy squad with a model within 6" of Dante at the start of its own side's turn must pass a Morale check or fall back at once.
+        points:
+          - The check takes the -1 modifier for being below half strength where it applies.
+        see_also: [morale.morale-check, morale.fall-back]
+    notes:
+      - Blood Angels armies of more than 2,000 points only (recorded as a minimum of 2,001).
+      - The Terminator Honours bonus Attack is already in his profile.
+      - The inferno pistol's profile is in weapons.yaml.
+      - An independent character unless accompanied by an Honour Guard; with one, they are a single HQ choice.
+      - His jump pack lets him Deep Strike where the mission allows it. An Honour Guard needs jump packs of its own to keep up.
+
+  - id: corbulo
+    name: Brother Corbulo
+    title: "Brother Corbulo (Codex Blood Angels)"
+    slot: HQ
+    page: 19
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true}
+    unit_type: infantry
+    profiles:
+      - {name: Corbulo, points: 156, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, close-combat-weapon, exsanguinator, reductor, frag-grenades, krak-grenades]
+    unique_equipment: [{rule: ba.red-grail}]
+    options:
+      - {id: honour-guard, kind: retinue, choices: [{unit: honour-guard}]}
+    rules: [characters.types, ba.special-characters, ba.sanguinius-chosen, ba.red-grail, ba.honour-guard]
+    high_priest_limit:
+      title: Corbulo and the 0-1 Sanguinary High Priest limit
+      unclear: true
+      note: Corbulo is a Sanguinary High Priest, but the book does not say whether he uses up the 0-1 limit on that entry. Reading used - he has his own entry and does not.
+    unit_rules:
+      - id: ba.red-grail
+        title: The Red Grail
+        page: 19
+        kind: unique_wargear
+        counts_as: [grail]
+        summary: Works as a Grail. In addition, Blood Angels models within 2D6" of Corbulo have +1 Attack; roll the distance at the start of every Assault phase.
+    notes:
+      - Has the Sanguinius' Chosen rule from the Sanguinary High Priest entry.
+      - An independent character unless accompanied by an Honour Guard; with one, they are a single HQ choice.
+      - The Red Grail is the army's one Grail.
+
+  - id: lemartes
+    name: Chaplain Lemartes
+    slot: HQ
+    page: 19
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true}
+    unit_type: infantry
+    profiles:
+      - {name: Lemartes, points: 94, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: "D3 (+3)", Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, crozius-arcanum, frag-grenades, krak-grenades, rosarius, purity-seals, death-mask]
+    options:
+      - {id: death-company, kind: retinue, points: 120, choices: [{unit: death-company}], models: "D3+3"}
+      - {id: jump-pack, kind: add, takes: [jump-pack], points: 20, effect: "Unit type becomes jump-infantry"}
+    rules: [characters.types, ba.special-characters, ba.iron-willed, ba.rigid-discipline, ba.lemartes-death-company]
+    unit_rules:
+      - id: ba.iron-willed
+        title: Iron-willed
+        page: 19
+        summary: As soon as he is in close combat Lemartes takes a Leadership test. If he passes he has D3+3 Attacks that phase; if he fails he has D3.
+        points:
+          - The totals already include the bonus for two close combat weapons.
+          - He still gains +1 Attack for charging.
+      - id: ba.rigid-discipline
+        title: Rigid Discipline
+        page: 19
+        summary: A Blood Angels unit with a model within 6" of Lemartes may re-roll its Black Rage D6 at the start of the turn. A second 1 stands and the unit surges forward as normal.
+        see_also: [ba.black-rage]
+      - id: ba.lemartes-death-company
+        title: Death Company
+        page: 19
+        summary: Lemartes may be joined by D3+3 Death Company Space Marines for +120 points. They may ride in a Rhino or wear jump packs; with jump packs Lemartes must buy his own for +20 points.
+        see_also: [ba.death-company]
+    notes:
+      - Unlike an ordinary Blood Angels Chaplain his Death Company is optional and paid for separately. Without it he is an independent character (Q&A).
+      - Any Death Company generated before the battle join his.
+      - The entry does not print the parent Chaplain's Honour of the Chapter or Litanies of Hate rules for him.
+      - The jump pack is needed whenever his Death Company wear them.
+
+  - id: mephiston
+    name: Chief Librarian Mephiston
+    slot: HQ
+    page: 20
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true}
+    unit_type: infantry
+    profiles:
+      - {name: Mephiston, points: 217, WS: 6, BS: 5, S: 4, T: 5, W: 3, I: 5, A: 4, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [plasma-pistol, master-crafted-weapon, force-weapon, frag-grenades, krak-grenades, terminator-honours, artificer-armour, psychic-hood]
+    psychic_powers: [quickening, smite]
+    options:
+      - {id: honour-guard, kind: retinue, choices: [{unit: honour-guard}]}
+    rules: [characters.types, characters.psychic-powers, ba.special-characters, ba.transfixing-glare, ba.blood-fever, ba.honour-guard]
+    unit_rules:
+      - id: ba.transfixing-glare
+        title: Transfixing Glare
+        page: 20
+        summary: Each model in base contact with Mephiston in close combat takes a Leadership test on its own unmodified Leadership. A model that fails fights at Weapon Skill 1 for the rest of that round.
+        points:
+          - Tested every turn, for every model in contact.
+      - id: ba.blood-fever
+        title: Blood Fever
+        page: 20
+        summary: When his close combat opponents break, Mephiston takes a Leadership test. If he passes he advances as normal; if he fails he stays where he is and does not move at all.
+        see_also: [assault.sweeping-advance, assault.consolidation]
+    notes:
+      - The master-crafted weapon is his plasma pistol. The force weapon is a force sword.
+      - The Terminator Honours bonus Attack is already in his profile.
+      - Has both Quickening and Smite; see psychic.yaml.
+      - An independent character unless accompanied by an Honour Guard; with one, they are a single HQ choice.
+
+  - id: tycho
+    name: Brother Captain Tycho
+    slot: HQ
+    page: 20
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true}
+    unit_type: infantry
+    profiles:
+      - {name: Tycho, points: 109, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [combi-meltagun, bolt-pistol, frag-grenades, krak-grenades, digi-lasers, artificer-armour, bionics, purity-seals]
+    options:
+      - {id: honour-guard, kind: retinue, choices: [{unit: honour-guard}]}
+    rules: [characters.types, ba.special-characters, ba.digi-lasers, ba.embittered, ba.hates-orks, ba.honour-guard]
+    unit_rules:
+      - id: ba.digi-lasers
+        title: Digi-laser
+        page: 20
+        kind: unique_wargear
+        summary: At the start of each round of close combat, before any attacks, one enemy model in base contact chosen by the Blood Angels player takes a wound on a D6 roll of 4+. Normal saves apply.
+        points:
+          - Also counts as an extra close combat weapon, giving Tycho 4 Attacks in all.
+        see_also: [assault.two-weapons]
+      - id: ba.embittered
+        title: Embittered
+        page: 20
+        summary: A squad led by Tycho always makes the D6" Black Rage surge towards the enemy at the start of the turn, as if it had rolled a 1.
+        see_also: [ba.black-rage]
+      - id: ba.hates-orks
+        title: Hates Orks
+        page: 20
+        summary: Against an Ork army, Tycho and any squad he leads pass every Morale check automatically, and in close combat Tycho always hits Orks on 3+.
+        see_also: [usr.preferred-enemy, morale.morale-check]
+    notes:
+      - The profile shows 3 Attacks; the fourth comes from the digi-lasers counting as a second close combat weapon.
+      - An independent character unless accompanied by an Honour Guard; with one, they are a single HQ choice.
+
+  - id: moriar
+    name: Moriar the Chosen
+    slot: Elites
+    page: 21
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true}
+    unit_type: vehicle
+    vehicle: {points: 144, front: 12, side: 12, rear: 10, WS: 5, BS: 4, S: "6 (10)", I: 4, A: "D6+2", type: [walker], crew: Brother Moriar}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon, heavy-flamer, meltagun, searchlight, smoke-launchers]
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, ba.special-characters, ba.tear-attack, ba.moriar-black-rage, ba.battle-frenzied, ba.rampage]
+    unit_rules:
+      - id: ba.moriar-black-rage
+        title: Black Rage (Moriar)
+        page: 21
+        summary: Moriar must always move towards the enemy as fast as he can and must assault any enemy within range in the Assault phase.
+      - id: ba.battle-frenzied
+        title: Battle-frenzied
+        page: 21
+        summary: Roll D6+2 for Moriar's Attacks in each round of combat he fights.
+        points:
+          - The roll already includes the bonus for two Dreadnought close combat weapons.
+          - He still gains +1 Attack for charging, making D6+3.
+      - id: ba.rampage
+        title: Rampage
+        page: 21
+        summary: Moriar ignores Crew Shaken and Crew Stunned results on the damage tables.
+        see_also: [vehicles.damage-results]
+    notes:
+      - Counts as an Elites choice.
+      - A Furioso Dreadnought, so he has the Tear Attack rule. The searchlight and smoke launchers are included in his cost.

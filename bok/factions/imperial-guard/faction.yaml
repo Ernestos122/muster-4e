@@ -1,0 +1,146 @@
+# Imperial Guard: period army list, from Codex Imperial Guard (2003 printing with Regimental Doctrines).
+# Rules are summarised in plain words; `page` is the printed page. PDF page = printed page + 2.
+faction:
+  id: imperial-guard
+  name: Imperial Guard
+  kind: period
+  source: {book: codex-imperial-guard-4e, pdf_page_offset: 2}
+  strategy_rating: 1
+  status: extracted            # needs central check
+  qa: {book: qa-imperial-guard-v1, file: qa.yaml, note: "The Q&A states it applies to this (2003) printing."}
+
+# How the list fills the Force Organisation chart (pp. 17, 37). The chart itself is the
+# standard one (battle.force-organisation); what differs is what one slot buys.
+force_organisation:
+  chart: battle.force-organisation
+  slot_contents:
+    HQ: "One Command Platoon is compulsory (command-platoon). The other HQ slot may hold a special character. Advisors use no slot."
+    Elites: "Hardened Veterans, Ogryns, Storm Troopers, Ratlings, Techpriest Enginseers (one or two Enginseers are one choice)."
+    Troops: "Infantry Platoon (Command squad plus 2-5 Infantry squads), Conscript Platoon, Armoured Fist squad."
+    Fast Attack: "Hellhound, Rough Rider squadron, Sentinel squadron."
+    Heavy Support: "Heavy Weapons Platoon (Command squad plus 1-3 Support squads), Leman Russ, Demolisher, Basilisk."
+  see: [ig.formations, ig.platoons]
+
+army_rules:
+  - id: ig.formations
+    title: Formations fill slots
+    page: 17
+    summary: Unlike most armies, one Force Organisation slot is filled by a formation, which may be several squads and vehicles bought together.
+    points:
+      - A minimum army is one Command Platoon and two Troops choices.
+      - Platoon entries in the unit files carry a `platoon` block listing the squads that come with them.
+    see_also: [battle.force-organisation, ig.platoons]
+
+  - id: ig.platoons
+    title: Platoons
+    page: "39, 44, 48"
+    summary: A Command Platoon, Infantry Platoon or Heavy Weapons Platoon is a single choice on the chart, deployed at the same time and rolled for once when in reserve, but each of its squads is a separate unit on the table.
+    points:
+      - Each squad may be set up, or arrive from reserve, in a different place and acts on its own afterwards.
+      - A Conscript Platoon is different. It is one large unit (see conscript-platoon).
+    see_also: [battle.deployment, battle.mission-special-rules]
+
+  - id: ig.officer-and-squad
+    title: Officers and their Command squads
+    page: 38
+    summary: An Officer is an independent character, but he must stay within 2" of his Command squad and may not leave it. If the squad is wiped out he acts as a normal independent character.
+    see_also: [characters.types, characters.retinues]
+
+  - id: ig.officer-leadership
+    title: Leadership
+    page: 39
+    summary: Any Imperial Guard unit within 12" of an Officer may use his Leadership for Morale checks and Leadership tests, unless he is in close combat, falling back or pinned.
+    points:
+      - Vox-casters and the master-vox extend this beyond 12" (wargear.yaml).
+      - Kell's entry calls this the Command special rule.
+    see_also: [core.leadership-test, morale.morale-check]
+
+  - id: ig.advisors
+    title: Advisors
+    page: 40
+    summary: Commissars, Priests and Sanctioned Psykers are Advisors. Up to five of each may be bought, they use no HQ slot, and every one must be attached to a unit. An Advisor with no unit to join may not be fielded.
+    points:
+      - The first Advisor of each type goes to the Command Platoon's Command squad.
+      - Further ones of that type go to Platoon Command squads (Infantry and Heavy Weapons Platoons).
+      - Only when every Command squad has one of that type do the rest go, one per squad, to Infantry squads, Armoured Fist squads or Storm Trooper squads.
+      - Each Advisor joins a separate unit; a unit may hold one Advisor of each type.
+    allocation:                      # machine-readable form of the points above
+      per_unit_max_of_each_type: 1
+      order:
+        - {step: 1, units: [command-platoon], must_fill_first: true}
+        - {step: 2, units: [infantry-platoon, heavy-weapons-platoon], note: "Their Command squads"}
+        - {step: 3, units: [infantry-squad, remnant-squad, armoured-fist-squad, storm-troopers], requires: every Command squad already has an Advisor of that type}
+    see_also: [characters.joining]
+
+  - id: ig.its-for-your-own-good
+    title: "It's For Your Own Good!"
+    page: "40-41"
+    summary: If a Sanctioned Psyker suffers Perils of the Warp while in a unit that also contains a Commissar, the Commissar shoots him. The Psyker is removed and the power does not work.
+    see_also: [characters.perils]
+
+  - id: ig.heavy-weapon-crew
+    title: Heavy weapon crews
+    page: 38
+    summary: Heavy weapons are bought for a crew of two models from the squad. The printed price is for the crew, not per model.
+    points:
+      - Special weapons, vox-casters and Veteran upgrades go to models that are not part of a crew.
+      - The Q&A treats the two crew as separate models that share a base only for convenience, so the second man keeps and may fire his own weapon.
+
+  - id: ig.upgrades-go-to-troopers
+    title: Upgrades go to ordinary squad members
+    page: 37
+    summary: Where a squad may give some models upgraded weapons or equipment, those go to ordinary members of the squad, not to its character.
+
+  - id: ig.doctrines
+    title: Regimental Doctrines
+    page: "55-57"
+    summary: Optional system. A regiment built with doctrines has five doctrine points to spend, loses access to ten 'restricted' entries unless it buys them back, and may buy organisations, drills and equipment instead. An army using the plain list is always legal.
+    points:
+      - Full data is in doctrines.yaml.
+      - Allied Guard (for example those inducted into an Inquisition army) may never use doctrines.
+
+# Places where the book contradicts itself or leaves a choice open. The reading used
+# in the data is given in `note`. Collected into MISSING.md.
+judgement_calls:
+  - id: ig.call.junior-officer-profile
+    title: Junior Officer profile
+    page: "38, 63"
+    unclear: true
+    note: "The army list entry gives the Junior Officer WS 3 BS 3; the summary gives WS 4 BS 4 and adds a 'Platoon Commander' line (WS 3 BS 3) that appears nowhere else. The entry is used, as the Q&A says the list entry wins for the other two summary errors."
+  - id: ig.call.frag-or-krak
+    title: Frag 'or' krak grenades
+    page: "42, 44, 45"
+    unclear: true
+    note: "Hardened Veterans, Infantry squads and Armoured Fist squads may take frag 'or' krak grenades; the Command squad says 'and/or'. Encoded as two separate options, so a squad may buy both."
+  - id: ig.call.support-squad-limits
+    title: Support squad limits in a Heavy Weapons Platoon
+    page: "38-39, 48"
+    unclear: true
+    note: "Support squads are headed 0-2 each and the Command Platoon box repeats that limit. The Heavy Weapons Platoon only says 1-3 squads chosen from the three types. Read here as: the 0-2 limit is per Command Platoon, and a Heavy Weapons Platoon may take any mix of 1-3."
+  - id: ig.call.weapons-given-up
+    title: What a model gives up for a special or heavy weapon
+    page: "38-45"
+    unclear: true
+    note: "Most entries say a model 'may be armed with' a special or heavy weapon without saying what it replaces. Special weapons are encoded as replacing the model's basic gun where that gun is fixed (the Q&A speaks of lasguns being upgraded). Heavy weapon crews are encoded as an addition, because the Q&A lets the second crewman fire his own weapon."
+  - id: ig.call.remnant-price
+    title: Remnant squad price
+    page: 44
+    unclear: true
+    note: "'A Sergeant and between four and eight Guardsmen at +6 pts each' is read as 6 points for every model, Sergeant included."
+  - id: ig.call.senior-officer-cap
+    title: Wargear limit of a Heroic Senior Officer
+    page: 34
+    unclear: true
+    note: "The 100-point wargear limit is given for 'each Senior Officer'. Read as covering the Heroic Senior Officer too."
+  - id: ig.call.cadian-army
+    title: What counts as a Cadian army
+    page: 50
+    unclear: true
+    note: "Creed may lead 'any Cadian army' of 1,500 points or more. The book never defines a Cadian army, so only the points minimum is encoded."
+
+# Misprints in the book that are settled, so they are not judgement calls.
+book_corrections:
+  - {id: ig.fix.priest-profile, title: Priest profile, page: "41, 63", settled_by: qa, note: "Entry WS 3 BS 3, summary WS 4 BS 4. The Q&A says the list entry is right."}
+  - {id: ig.fix.hellhound-armour, title: Hellhound front armour, page: "46, 63", settled_by: qa, note: "Entry front armour 12, summary 13. The Q&A says the list entry is right."}
+  - {id: ig.fix.last-chancers-chimera-page, title: Last Chancers Chimera reference, page: 54, settled_by: the book itself, note: "The entry points to the Chimera 'on page 49'; the Chimera is on page 45."}
+  - {id: ig.fix.hardened-fighters-wording, title: Hardened Fighters wording, page: "56, 63", settled_by: qa, note: "Doctrine text says Guard Infantry 'squad', summary says 'units'. The Q&A applies the whole Guard Infantry group, bought squad by squad."}

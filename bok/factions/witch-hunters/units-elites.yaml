@@ -1,0 +1,248 @@
+# Witch Hunters Elites (Codex Witch Hunters, pp. 28-32). All numbers read from page images
+# and cross-checked against the reference page (p. 48).
+units:
+  - id: inquisitor
+    name: Ordo Hereticus Inquisitor
+    slot: Elites
+    page: 28
+    unit_type: infantry
+    profiles:
+      - {name: Inquisitor, points: 20, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 8, Sv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: retinue, kind: retinue, choices: [{unit: inquisitorial-retinue, size: {min: 0, max: 6}}]}
+      - {id: psychic-powers, kind: psychic, text: "May buy one power from the Ordo Hereticus list (not Purgatus), plus one more for each Familiar in his retinue."}
+    rules: [characters.types, characters.retinues, characters.psychic-powers, wh.henchmen]
+    notes:
+      - With a retinue he is part of that unit; alone, or once the retinue is destroyed, he is an independent character.
+      - The profile shows a 4+ save although the entry lists no equipment.
+
+  - id: arco-flagellants
+    name: Arco-flagellants
+    slot: Elites
+    page: 28
+    unit_type: infantry
+    profiles:
+      - {name: Arco-flagellant, points: 35, WS: 4, BS: 0, S: 4, T: 5, W: 1, I: 4, A: "1/D6", Ld: 8, Sv: "4+", save_is_invulnerable: true, unclear: true, note: "Attacks are printed as 1/D6 with no key. Reading used: 1 Attack until the Implant Injectors are triggered, then a D6 rolled at the start of each Assault phase."}
+    size: {min: 3, max: 6, text: "3-6 Arco-flagellants"}
+    equipment: [arco-flails]
+    options: []
+    requires_in_army: {any_of: [priests]}
+    rules: [usr.fearless, wh.requires-priest, wh.holy-rage, wh.dangerous-to-know, wh.implant-injectors]
+    notes:
+      - The 4+ save is an invulnerable save.
+      - Their implanted weapons are power weapons and give no bonus Attack for a second weapon.
+      - No transport; they may not ride in vehicles.
+    unit_rules:
+      - id: wh.dangerous-to-know
+        title: Dangerous to Know
+        page: 28
+        summary: Arco-flagellants may not ride in vehicles and no other model may ever join their unit. They cannot capture table quarters or objectives and do not count as a surviving unit in a Meat Grinder mission.
+        see_also: [battle.scoring-units]
+      - id: wh.implant-injectors
+        title: Implant Injectors
+        page: 28
+        summary: At the start of any of your Movement phases you may trigger the unit's injectors; the effects then last to the end of the game. The unit becomes subject to Holy Rage and each model rolls a D6 for its Attacks at the start of every Assault phase.
+        points:
+          - If the D6 rolled for the Holy Rage move is a 6, remove one Arco-flagellant as a casualty.
+          - The Attacks roll is on top of any bonus for charging that turn.
+          - A model that rolls a 6 for Attacks is removed at the end of that Assault phase, after it has fought. Such losses are extra to those the enemy caused and count toward the combat result.
+        see_also: [wh.holy-rage, assault.results]
+
+  - id: celestian-squad
+    name: Celestian Squad
+    title: "Celestian Squad (Codex Witch Hunters)"
+    slot: Elites
+    page: 29
+    unit_type: infantry
+    profiles:
+      - {name: Celestian, points: 13, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Veteran Superior, points: 23, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+", upgrade_only: true, printed_points: "+10"}
+    size: {min: 5, max: 10, text: "1 Sister Superior and 4-9 Celestians"}
+    retinue_variant: {text: "As an Adepta Sororitas Heroine's retinue: the same squad, counting as part of the Heroine's HQ choice", page: 27}
+    equipment: [bolter]
+    faith: {faithful: always, faith_points: 1, per: squad}
+    options:
+      - {id: superior-pistol-and-ccw, kind: swap, who: {named: Sister Superior}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 5}, {item: heavy-flamer, points: 12}, {item: multi-melta, points: 15}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: storm-bolter, points: 5}]
+      - id: second-special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: storm-bolter, points: 5}]
+        excludes: {option: heavy-weapon}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: imagifer, kind: upgrade, who: {models: 1}, becomes: Imagifer, takes: [simulacrum-imperialis], points: 20, excludes: {option: [heavy-weapon, special-weapon, second-special-weapon], scope: same-model}}
+      - {id: veteran-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Superior, points: 10, unlocks: armoury}
+      - {id: banner-bearer, kind: upgrade, who: {models: 1}, becomes: Banner Bearer, points: 0, requires: {variant: retinue}, unlocks: armoury, allowed: [sacred-standard, sacred-banner-of-the-order-militant]}
+    transport:
+      - {unit: rhino, points: 50}
+      - {unit: immolator, points: 65, requires: {size_max: 6}}
+    rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful, wh.holy-hatred]
+    notes:
+      - The Sister Superior has the Celestian profile and price until she is upgraded to Veteran Superior (+10, 23 in all).
+      - The weapon options say a Celestian "may be armed with" the weapon; read here as replacing her bolter.
+      - One heavy weapon and one special weapon, or two special weapons and no heavy weapon.
+      - The Imagifer must be a Celestian without a heavy or special weapon.
+      - The Banner Bearer exists only when the squad is a Heroine's retinue; she may buy the Sacred Standard (20) or the Sacred Banner of the Order Militant (50, armies of 2,000 points or more).
+      - Always Faithful, with or without a Faithful character, and each squad adds 1 Faith Point.
+    unit_rules:
+      - id: wh.holy-hatred
+        title: Holy Hatred
+        page: 29
+        summary: In close combat Celestians hit on 3+ against any enemy that has a Weapon Skill, whatever the two Weapon Skills are.
+        points:
+          - It does not work against independent characters or monstrous creatures, Tyranid or otherwise.
+        see_also: [assault.to-hit]
+
+  - id: sisters-repentia
+    name: Sisters Repentia
+    slot: Elites
+    limit: "0-1"
+    page: 29
+    unit_type: infantry
+    profiles:
+      - {name: Sister Repentia, points: 20, WS: 4, BS: 4, S: 3, S_with_eviscerator: 6, T: 3, W: 1, I: 3, A: 1, Ld: 6, Sv: "4+"}
+      - {name: Mistress, points: 30, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, I_with_whips: 5, A: 2, A_with_whips: 3, Ld: 10, Sv: "4+"}
+    size: {min: 5, max: 20, text: "1 Mistress and 4-19 Sisters Repentia"}
+    equipment: [eviscerator]
+    equipment_exceptions: [{who: Mistress, equipment: [neural-whip, neural-whip]}]
+    options: []
+    rules: [wh.holy-rage, wh.only-in-death, wh.righteous-zeal]
+    notes:
+      - The profiles print Strength 3(6) for a Repentia and Initiative 4(5), Attacks 2(3) for the Mistress; the bracketed values include the eviscerator and the pair of neural whips.
+      - No model may join the squad except a Priest, who is then subject to Holy Rage too and may not fire a weapon in the Shooting phase.
+      - The squad may never be transported in a vehicle.
+      - Not on the book's Adepta Sororitas list, so no Shield of Faith and no Acts of Faith.
+      - The entry gives a 4+ save and names no armour.
+    unit_rules:
+      - id: wh.only-in-death
+        title: Only in Death Does Duty End
+        page: 29
+        summary: At the start of each Movement phase roll a D6; on a 1 or 2 the squad is subject to Holy Rage. While the Mistress is alive roll two dice instead, and the squad is affected if either shows a 1 or 2.
+        see_also: [wh.holy-rage]
+      - id: wh.righteous-zeal
+        title: Righteous Zeal
+        page: 29
+        summary: If the squad fails a Morale check it does not fall back. Instead, at the end of the enemy Shooting phase, it moves 2D6" toward the nearest enemy unit; if that brings it into contact it counts as having charged in the following Assault phase. In close combat the squad passes every Morale check automatically.
+        see_also: [morale.morale-check]
+
+  - id: officio-assassinorum-operative
+    name: Officio Assassinorum Operative
+    title: "Officio Assassinorum Operative (Codex Witch Hunters)"
+    slot: Elites
+    limit: "0-1"
+    page: 30
+    unit_type: infantry
+    profile_choice: temple          # pick exactly one profile; the temple sets the price, wargear and rules
+    profiles:
+      - {name: Culexus, points: 105, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+      - {name: Callidus, points: 120, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+      - {name: Eversor, points: 95, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+      - {name: Vindicare, points: 110, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: []
+    temples:
+      - profile: Culexus
+        page: 30
+        equipment: [etherium, animus-speculum, psyk-out-grenades]
+        rules: [wh.culexus-psychic-abomination, wh.culexus-soulless, wh.culexus-psyker-assassin, wh.culexus-life-drain]
+      - profile: Callidus
+        page: 31
+        equipment: [ctan-phase-sword, neural-shredder, polymorphine, poison-blades]
+        rules: [wh.callidus-jump-back, wh.callidus-word-in-your-ear]
+      - profile: Eversor
+        page: 31
+        equipment: [executioner-pistol, power-weapon, melta-bombs, neuro-gauntlet, combat-drugs]
+        rules: [wh.eversor-fast-shot, wh.eversor-bio-meltdown]
+      - profile: Vindicare
+        page: 32
+        equipment: [exitus-rifle, exitus-pistol, spy-mask, stealth-suit]
+        rules: [wh.vindicare-marksman]
+    options: []
+    requires_in_army: {any_of: [inquisitor-lord, inquisitor]}
+    rules: [usr.fearless, usr.infiltrate, wh.requires-inquisitor, wh.operates-independently, wh.culexus-psychic-abomination, wh.culexus-soulless, wh.culexus-psyker-assassin, wh.culexus-life-drain, wh.callidus-jump-back, wh.callidus-word-in-your-ear, wh.eversor-fast-shot, wh.eversor-bio-meltdown, wh.vindicare-marksman]
+    notes:
+      - No force may ever include more than one Officio Assassinorum operative, from any source.
+      - The 4+ save is an invulnerable save.
+      - Each temple's rules apply only to that temple; `temples` says which.
+      - The entry is the same as the one in Codex Daemonhunters (same profile, prices, wargear and rules); only the page numbers differ.
+    unit_rules:
+      - id: wh.operates-independently
+        title: Independent
+        page: 30
+        summary: The model acts on its own all game. It may not join units or ride in vehicles, cannot capture table quarters or hold objectives, and does not count as a surviving unit in a Meat Grinder mission.
+        see_also: [battle.scoring-units]
+      - id: wh.culexus-psychic-abomination
+        title: Psychic Abomination (Culexus)
+        page: 30
+        summary: Any psyker within 6" of the Culexus at the start of that psyker's turn must pass a Morale check or fall back, taking his unit with him.
+      - id: wh.culexus-soulless
+        title: Soulless (Culexus)
+        page: 30
+        summary: Every unit, friend or foe, with a model within 12" of the Culexus counts as Leadership 7, unless its Leadership is already lower.
+      - id: wh.culexus-psyker-assassin
+        title: Psyker Assassin (Culexus)
+        page: 30
+        summary: The Culexus may always single out a psyker with his shooting, even one inside a unit or an independent character. When charging he may ignore other models if that lets him reach a psyker.
+      - id: wh.culexus-life-drain
+        title: Life Drain (Culexus)
+        page: 30
+        summary: At the start of each round of close combat against a psyker, after models have moved and before attacks, both roll 2D6 and add Leadership. If the Culexus scores higher the psyker loses one Wound with no save of any kind.
+        points:
+          - Wounds caused count toward the combat result.
+          - Only one psyker may be affected each turn.
+          - Soulless applies to the psyker's Leadership.
+      - id: wh.callidus-jump-back
+        title: Jump Back (Callidus)
+        page: 31
+        summary: At the start of any Assault phase the Callidus may try to leave combat. Roll a D6; on a 1 she stays and fights, otherwise she moves that many inches away from the enemy.
+        points:
+          - The move cannot bring her into contact with a different enemy model.
+          - An enemy unit left with no opponent may consolidate at the end of the Assault phase.
+      - id: wh.callidus-word-in-your-ear
+        title: A Word in Your Ear (Callidus)
+        page: 31
+        summary: After both sides have deployed and before the first turn, the Callidus player moves one enemy unit up to 6". It must stay inside its normal deployment zone, and its owner chooses its facing afterwards.
+      - id: wh.eversor-fast-shot
+        title: Fast Shot (Eversor)
+        page: 31
+        summary: The Eversor never counts as moving when he fires his executioner pistol, so he may always fire it twice.
+      - id: wh.eversor-bio-meltdown
+        title: Bio-Meltdown (Eversor)
+        page: 31
+        summary: When the Eversor is killed, centre a Blast marker on him before removing the model. Every model touched takes an automatic Strength 5 hit; saves apply.
+      - id: wh.vindicare-marksman
+        title: Marksman (Vindicare)
+        page: 32
+        summary: The Vindicare's player chooses which model in the target unit is hit, and he may target any model in range and line of sight whatever the usual targeting restrictions.
+        see_also: [shooting.choose-target, characters.shooting]
+
+  - id: death-cult-assassins
+    name: Death-Cult Assassins
+    title: "Death-Cult Assassins (Codex Witch Hunters)"
+    slot: Elites
+    page: 32
+    unit_type: infantry
+    profiles:
+      - {name: Death-Cult Assassin, points: 40, WS: 5, BS: 4, S: 4, T: 3, W: 2, I: 5, A: 2, Ld: 8, Sv: "5+", save_is_invulnerable: true}
+    size: {min: 1, max: 3, text: "1-3 Death-Cult Assassins as one Elites choice; each operates on its own"}
+    equipment: [power-weapon, close-combat-weapon]
+    options: []
+    requires_in_army: {any_of: [inquisitor-lord, inquisitor]}
+    rules: [usr.fearless, usr.infiltrate, wh.requires-inquisitor, wh.operates-independently]
+    notes:
+      - Deployed as a single choice, but the models need not be placed together and act independently all game.
+      - The 5+ save is an invulnerable save.

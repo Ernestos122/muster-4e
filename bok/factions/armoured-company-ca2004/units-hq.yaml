@@ -1,0 +1,24 @@
+# Armoured Company HQ (Chapter Approved 2004, p. 25).
+units:
+  - id: command-tank
+    name: Command Tank
+    slot: HQ
+    page: 25
+    unit_type: vehicle
+    vehicle: {points: 40, points_note: "Plus the inventory vehicle, its weapons and upgrades", front: null, side: null, rear: null, BS: 4, from_inventory: true}
+    size: {min: 1, max: 1, text: One vehicle}
+    options:
+      - id: vehicle
+        kind: vehicle
+        required: true
+        choices:
+          - {unit: leman-russ, points: 140}
+          - {unit: leman-russ-vanquisher, points: 175}
+          - {unit: leman-russ-exterminator, points: 120}
+          - {unit: leman-russ-conqueror, points: 145, printed_in_italics: true}
+          - {unit: salamander-scout-vehicle, points: 100, printed_in_italics: true}
+      - {id: company-commander, kind: upgrade, points: 0, takes: [improved-comms], limit_per_army: 1, note: "One Command Tank may be the Company Commander's vehicle"}
+    rules: [ac.two-part-list, ac.tank-crew-bs, ac.comm-link]
+    notes:
+      - Armour values, weapons and upgrade options are those of the vehicle chosen; only the BS changes, to 4.
+      - The entry says the Company Commander and any Commissars ride in this vehicle. Neither has an entry or profile in the list.

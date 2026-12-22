@@ -1,0 +1,115 @@
+# Orks: period army list, from Codex Orks (2008, written late in 4th edition).
+# Second version of the Ork list; the 1999 Codex Orks is in factions/orks/ (same family).
+# Every number was read from the page images. The scan has NO summary/reference page (printed
+# p. 104 is absent), so profiles were cross-checked only between each unit's description page
+# (pp. 32-63) and its army list entry (pp. 96-103); disagreements are noted on the unit.
+faction:
+  id: orks-4e
+  name: Orks
+  family: orks
+  source_label: "Codex Orks 4th ed."
+  kind: period
+  source:
+    book: codex-orks-4e
+    pdf_page_offset: null         # not constant: see page_map.pdf_to_printed
+  strategy_rating: 1              # "Orks" in battle.strategy-ratings; this codex prints no rating
+  usage: "A full stand-alone Codex army. The list says it is written mainly for the rulebook's Combat Patrol (400 points) and Standard Missions (500 points or more) and may be used with any mission that has a Force Organisation chart (p. 94). No other Codex is needed and no opponent's consent is asked for."
+  status: needs_central_check
+
+page_map:
+  scan: "73 PDF pages, one printed page each, in order; no spreads. Printed page numbers come from the printer's slug line at the top of each page."
+  pdf_to_printed:
+    - {pdf: "1-2", printed: "3-4", offset: 2}
+    - {pdf: "3-15", printed: "6-18", offset: 3}
+    - {pdf: "16-24", printed: "21-29", offset: 5}
+    - {pdf: "25-58", printed: "31-64", offset: 6}
+    - {pdf: "59-73", printed: "89-103", offset: 30}
+  missing_printed_pages:
+    - {pages: "1-2", what: "Title and contents pages (before the Introduction on p. 3)."}
+    - {pages: "5", what: "Background section; no game rules expected."}
+    - {pages: "19-20", what: "Background section; no game rules expected."}
+    - {pages: "30", what: "Last page before 'Forces of the Orks' (p. 31); background or artwork."}
+    - {pages: "65-88", what: "End of the army-building advice that starts on p. 64, then the colour hobby section (p. 95 says the hobby pages run from 64 to 88)."}
+    - {pages: "104", what: "Whatever follows the last army list page (a summary/reference page if the book has one). placeholder: nothing could be cross-checked against it.", placeholder: true, needs: "printed p. 104 (and any later page) of Codex Orks 2008"}
+  effect_of_missing_pages: "No unit, wargear item or rule is left incomplete: every unit described on pp. 32-63 has its army list entry on pp. 96-103, and every item named in the list is explained on pp. 32-63 or 89-93."
+  introduction: "3-4"
+  background: "6-29"
+  ork_special_rules: 31
+  unit_pages: "32-56"
+  weirdboy_powers: 37
+  special_characters: "57-63"
+  army_building_advice: 64        # no game rules
+  wargear: "89, 91-92"            # p. 90 is a picture page
+  vehicle_upgrades: 93
+  army_list_intro_and_force_organisation: "94-95"
+  army_list: {hq: "96-97", elites: "98-99", troops: 100, transport: 100, fast_attack: 101, heavy_support: "102-103"}
+  reference: null
+
+force_organisation:
+  page: 94
+  chart: battle.force-organisation      # the Standard Missions chart is reprinted: 1-2 HQ, 2-6 Troops, 0-3 Elites, 0-3 Fast Attack, 0-3 Heavy Support
+  points: {combat_patrol: 400, standard_missions_min: 500}
+  must_be_modelled: true                # upgrades should be shown on the model where possible (p. 94)
+  unique: "A character whose composition reads '1 (Unique)' may be taken once per army (p. 95)."
+  slot_changes:
+    - {rule: ork4.da-big-boss, when: "for each Warboss (or Ghazghkull) in the army", effect: "one Nobz or Meganobz mob may be taken as a Troops choice", units: [nobz, meganobz]}
+    - {rule: ork4.da-big-mek, when: "for each Big Mek in the army", effect: "one Deff Dread may be taken as a Troops choice", units: [deff-dread]}
+    - {rule: ork4.da-bike-boss, when: "the army includes Wazdakka Gutsmek", effect: "Warbiker mobs may be taken as Troops choices", units: [warbikers]}
+
+army_rules:
+  - id: ork4.waaagh
+    title: Waaagh!
+    page: 31
+    summary: Once per game the Ork player may call a Waaagh! in his own Shooting phase, though not normally on the first turn. For that turn every friendly Ork infantry unit has Fleet of Foot. Gretchin units never benefit.
+    points:
+      - A unit that rolls a 1 for its Waaagh! move has one model take a single wound; it may still move the 1" and assault as normal.
+      - Units have the rule only if their entry lists it. Ghazghkull replaces it with Prophet of the Waaagh!, and a Weirdboy's sixth power sets off an extra Waaagh!.
+    see_also: [usr.fleet]
+
+  - id: ork4.mob-rule
+    title: Mob Rule!
+    page: 31
+    summary: An Ork mob may always use the number of Orks in the mob in place of its Leadership value. A mob of 11 or more models is Fearless.
+    see_also: [core.leadership-test, usr.fearless]
+
+  - id: ork4.furious-charge
+    title: Furious Charge
+    page: 31
+    summary: Most Ork units have the rulebook's Furious Charge universal special rule, with no changes.
+    see_also: [usr.furious-charge]
+
+  - id: ork4.decorative-models
+    title: Decorative models
+    page: 31
+    summary: Grot orderlies, ammo runts, Grot oilers, bomb-squigs and similar helpers give their owner an in-game benefit but are only markers. They have no profile, take up no transport space, and are moved aside or taken off if they get in the way.
+
+  - id: ork4.unique-equipment
+    title: Unique equipment
+    page: 31
+    summary: Wargear used by a single unit is explained on that unit's own page; wargear shared by several units is explained in the wargear section (pp. 89-93).
+
+  - id: ork4.da-big-boss
+    title: Da Big Boss
+    page: 97
+    summary: Each Warboss in the army lets one Nobz mob or one Meganobz mob be taken as a Troops choice instead of Elites. Ghazghkull Thraka gives the same allowance (p. 96).
+
+  - id: ork4.da-big-mek
+    title: Da Big Mek
+    page: 97
+    summary: Each Big Mek in the army lets one Deff Dread be taken as a Troops choice instead of Heavy Support.
+
+  - id: ork4.da-bike-boss
+    title: Da Bike Boss
+    page: 96
+    summary: While Wazdakka Gutsmek is in the army, Warbiker mobs may be taken as Troops choices.
+
+  - id: ork4.da-big-dok
+    title: Da Big Dok
+    page: 96
+    summary: In an army that includes Mad Dok Grotsnik, any unit may give its members cybork bodies at +5 points per model.
+
+  - id: ork4.dedicated-transports
+    title: Dedicated transport vehicles
+    page: 100
+    summary: A Trukk (or, for Nobz and Meganobz, a Battlewagon) bought with a mob uses no Force Organisation slot but otherwise acts as a separate unit, following the rulebook's transport rules.
+    see_also: [vehicles.transports]

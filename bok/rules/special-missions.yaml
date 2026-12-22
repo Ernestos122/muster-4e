@@ -1,0 +1,575 @@
+# BOK rules reference: Special, Battle, Raid and Breakthrough missions
+# (Warhammer 40,000 4th edition rulebook, printed pp. 190-213).
+# Twelve attacker/defender and story missions, their own Force Organisation
+# charts and the scenario special rules they introduce (fortifications,
+# bunkers, obstacles, preliminary bombardment, sustained attack, sentries,
+# hidden set-up, minefields and booby traps, divided force).
+# The five standard missions and the standard mission special rules
+# (Reserves, Deep Strike, Infiltrate, Night Fighting, Random Game Length,
+# Victory Points) live in organising-a-battle.yaml and are only linked here.
+
+chapter:
+  id: missions
+  title: Special, Battle, Raid and Breakthrough missions
+  source: {book: core-rulebook-4e, pages: "190-213"}
+  skipped_pages:
+    - {pages: "192 (top)", reason: "Making Rescue markers: modelling advice"}
+    - {pages: "196-203", reason: "Building and painting a bunker, bunker templates, fortification and crater modelling; no rules text"}
+    - {pages: "208-211", reason: "Modelling sentries, Hidden Set-up markers, booby traps and minefields; the only rule repeated there (minefield is 8\" x 4\") is in missions.minefields-and-booby-traps"}
+  categories:
+    - {name: Special missions, pages: "190-191", missions: [missions.rescue, missions.night-fight, missions.patrol], chart: "Standard Missions chart (battle.force-organisation)"}
+    - {name: Battle missions, pages: "193-195", missions: [missions.bunker-assault, missions.hold-at-all-costs, missions.meat-grinder], chart: "Battles Attacker / Battles Defender"}
+    - {name: Raid missions, pages: "204-207", missions: [missions.sabotage, missions.ambush, missions.strongpoint-attack], chart: "Raids Attacker / Raids Defender"}
+    - {name: Breakthrough missions, pages: "212-213", missions: [missions.rearguard, missions.blitz, missions.breakout], chart: "Breakthrough Attacker / Breakthrough Defender"}
+
+rules:
+  # ------------------------------------------------------------------ general
+  - id: missions.overview
+    title: Special missions overview
+    page: 190
+    summary: A set of story-driven missions that need more preparation than the standard five and are not guaranteed to be balanced; they are meant to be dropped into campaigns or adapted freely.
+    points:
+      - Many of them need special terrain pieces such as bunkers and obstacles.
+      - In Battle, Raid and Breakthrough missions one player is the attacker and the other the defender.
+      - The book does not say how attacker and defender are chosen; agree it, or let the campaign decide.
+    see_also: [battle.missions, battle.mission-special-rules, missions.alternative-force-organisation]
+
+  - id: missions.alternative-force-organisation
+    title: Alternative Force Organisation charts
+    page: 192
+    summary: Each of the three attacker/defender mission categories has its own pair of Force Organisation charts, offered as examples that players may alter.
+    charts:
+      - name: Battles - Attacker
+        slots:
+          - {category: HQ, compulsory: 1, maximum: 2}
+          - {category: Elites, compulsory: 0, maximum: 3}
+          - {category: Troops, compulsory: 1, maximum: 6}
+          - {category: Fast Attack, compulsory: 0, maximum: 3}
+          - {category: Heavy Support, compulsory: 1, maximum: 3}
+      - name: Battles - Defender
+        slots:
+          - {category: HQ, compulsory: 1, maximum: 1}
+          - {category: Elites, compulsory: 0, maximum: 2}
+          - {category: Troops, compulsory: 2, maximum: 6}
+          - {category: Fast Attack, compulsory: 0, maximum: 1}
+          - {category: Heavy Support, compulsory: 0, maximum: 3}
+      - name: Raids - Attacker
+        slots:
+          - {category: HQ, compulsory: 1, maximum: 2}
+          - {category: Elites, compulsory: 1, maximum: 3}
+          - {category: Troops, compulsory: 0, maximum: 5}
+          - {category: Fast Attack, compulsory: 0, maximum: 3}
+          - {category: Heavy Support, compulsory: 0, maximum: 1}
+      - name: Raids - Defender
+        slots:
+          - {category: HQ, compulsory: 0, maximum: 1}
+          - {category: Elites, compulsory: 0, maximum: 1}
+          - {category: Troops, compulsory: 2, maximum: 6}
+          - {category: Fast Attack, compulsory: 0, maximum: 1}
+          - {category: Heavy Support, compulsory: 0, maximum: 2}
+      - name: Breakthrough - Attacker
+        slots:
+          - {category: HQ, compulsory: 0, maximum: 2}
+          - {category: Elites, compulsory: 1, maximum: 2}
+          - {category: Troops, compulsory: 1, maximum: 5}
+          - {category: Fast Attack, compulsory: 0, maximum: 3}
+          - {category: Heavy Support, compulsory: 0, maximum: 3}
+      - name: Breakthrough - Defender
+        slots:
+          - {category: HQ, compulsory: 0, maximum: 1}
+          - {category: Elites, compulsory: 0, maximum: 2}
+          - {category: Troops, compulsory: 2, maximum: 6}
+          - {category: Fast Attack, compulsory: 0, maximum: 1}
+          - {category: Heavy Support, compulsory: 0, maximum: 2}
+    points:
+      - The three Special missions (Rescue, Night Fight, Patrol) have no chart of their own and use the standard one.
+      - Fewer Heavy Support slots push a game towards close combat; fewer Elites slots push points into line troops.
+    note: The charts are printed as diagrams with no numbers. The values here were counted from the image - dark boxes are compulsory, every box counts towards the maximum.
+    see_also: [battle.force-organisation, missions.infiltrate-attackers-only]
+
+  - id: missions.infiltrate-attackers-only
+    title: Infiltrate in Battles, Raids and Breakthroughs
+    page: 192
+    summary: In Battle, Raid and Breakthrough missions only models on the attacking side may deploy using Infiltrate.
+    points:
+      - Infiltrators on the defending side deploy as ordinary units, following the mission's deployment instructions for their army.
+      - This applies whenever the mission lists Infiltrate among its special rules.
+    see_also: [usr.infiltrate, battle.mission-special-rules]
+
+  # --------------------------------------------------------- special missions
+  - id: missions.rescue
+    title: "Special mission: Rescue"
+    page: 190
+    category: Special
+    summary: Both armies search six face-down counters for the one real objective; whoever holds it at the end wins.
+    setup:
+      - "Before choosing edges or deploying, the players take turns placing six numbered counters face down anywhere on the table, without looking at the numbers. Each must be at least 12\" from any other counter and at least 12\" from any board edge."
+      - Roll a D6. The counter with that number is the real objective.
+      - "Both players roll a dice. The winner chooses to deploy from a corner or a long board edge (never a short edge), up to 6\" onto the board. The opponent gets the opposite zone, so both start in corners or both along long edges."
+      - "Both roll a dice; the lowest deploys first. He may set up any or all of his Troops units in his zone, and must deploy at least one. Undeployed Troops and the whole of the rest of his force are in reserve. The other player then does the same."
+      - Both roll a dice; the winner chooses to take the first or the second turn.
+    deployment_map: "Long-edge zone: a 6\" strip along the whole long edge. Corner zone: an L of two 6\" strips running from the corner half-way along each of the two edges."
+    objectives:
+      - The player in possession of the objective at the end of the game wins. If nobody holds it the game is a draw.
+      - To reveal a counter an infantry model must move into contact with it and end its movement there. A counter with the wrong number is discarded.
+      - The model that reveals the right counter is carrying the objective.
+      - If the carrier is killed or has to fall back the objective is dropped where it is, and any infantry model moving into contact can pick it up.
+      - The carrier may hand it to another infantry model by moving into base contact. Neither model may move again until their next turn, and the objective may only be handed over once per turn.
+    special_rules: [battle.mission-special-rules]
+    special_rules_printed: [Reserves]
+    reserves: Everything not deployed at the start. No entry edge is printed.
+    game_length: Six turns
+    note: The entry edge for reserves is not printed; the standard rule (own deployment edge) is the natural reading.
+    see_also: [battle.mission-special-rules, campaign.experience-by-mission]
+
+  - id: missions.night-fight
+    title: "Special mission: Night Fight"
+    page: 191
+    category: Special
+    summary: A meeting engagement in the dark, deployed in opposite table quarters and won by occupying the most quarters.
+    setup:
+      - Divide the board into four quarters. Both players roll a dice; the highest picks his deployment quarter and the opponent gets the opposite one.
+      - "Starting with the lowest roller, the players alternate deploying one unit at a time in the order Heavy Support, Troops, Elites, HQ, Fast Attack."
+      - "No unit may be deployed within 24\" of the enemy."
+      - Roll a D6; the highest may choose to go first or second.
+    objectives:
+      - The player occupying the most table quarters at the end of the game wins.
+      - A quarter is occupied by a player who has at least one scoring unit in it while the enemy has none.
+      - A unit spread over several quarters is randomly assigned to one of them.
+    special_rules: [battle.mission-special-rules]
+    special_rules_printed: [Night Fighting, Infiltrate]
+    game_length: Six turns
+    see_also: [battle.mission-special-rules, battle.scoring-units, usr.infiltrate, usr.night-vision]
+
+  - id: missions.patrol
+    title: "Special mission: Patrol"
+    page: 191
+    category: Special
+    summary: Each side starts with a single Troops unit on the table and feeds in the rest from reserve; the higher Victory Points total wins.
+    setup:
+      - "Both players roll a dice. The winner chooses a long board edge or a corner as his deployment zone; units may be deployed up to 12\" onto the board. A corner zone extends up to half-way along each board edge. The opponent gets the opposite zone, so both are in corners or both on long edges."
+      - Both roll a dice. The loser deploys one unit of Troops (his patrol), then the winner deploys one unit of Troops. The rest of both forces are in reserve.
+      - Roll a D6; the highest may choose to go first or second.
+    deployment_map: "Long-edge zone: 12\" deep along the whole long edge. Corner zone: 12\" deep, running from the corner half-way along each of the two edges."
+    objectives:
+      - The player with the highest Victory Points total wins.
+    special_rules: [battle.mission-special-rules, battle.victory-points]
+    special_rules_printed: [Random Game Length, Reserves, Victory Points]
+    reserves: When available, reserves move on from the owning player's deployment zone board edge.
+    game_length: Six turns (variable)
+    see_also: [battle.mission-special-rules, battle.victory-points]
+
+  # ----------------------------------------------- battle mission special rules
+  - id: missions.fortifications
+    title: Fortifications
+    page: 193
+    summary: Defensive works the defender may set up in missions that allow them; a model in a fortification has a 3+ cover save.
+    points:
+      - Sandbagged positions, trenches, redoubts, makeshift barricades and fortress walls all count as fortifications. Each must be represented by a suitable model.
+      - The defender may set up as many as he likes. The mission says where, usually the defender's deployment zone.
+      - Fortifications may be built along the top of a bunker and occupied as normal.
+    see_also: [shooting.cover-saves, missions.bunkers, missions.obstacles]
+
+  - id: missions.bunkers
+    title: Bunkers
+    page: 193
+    summary: An enclosed fortification that gives its occupants a 3+ cover save and immunity from assault until it is breached.
+    points:
+      - "A bunker is an enclosed structure no more than 8\" across in any direction, with one access point and vision slits all round."
+      - It holds as many models as fit inside without overlapping bases.
+      - "One model may fire from each individual vision slit, or from each 1\" of a continuous slit, at targets visible from that slit. A unit in a bunker still shoots at a single enemy unit."
+      - Several bunker models may be joined into one complex. Access points may open into other bunkers, but the complex needs at least one external access point.
+      - Models enter and leave through the access point in the same way as a vehicle's access points. An occupied bunker can only be entered this way by troops on the occupiers' side.
+      - Occupants have a 3+ cover save and may not be assaulted while the bunker is intact.
+      - "Breach by casualties: in any Shooting phase in which a weapon of Strength 8 or more causes a casualty among the occupants, roll a D6; on a 6 the bunker is breached."
+      - "Breach by direct attack: the bunker may be attacked directly by shooting or in close combat. It is treated as an immobile vehicle with Armour Value 14, and any glancing or penetrating hit breaches it."
+      - Once breached, the occupants' cover save drops to 4+ and they may be assaulted normally, still counting as being in cover.
+      - "An attacking unit must choose one target: the bunker, its occupants, or troops on its roof. It cannot affect more than one of these, even with blast or template weapons."
+    see_also: [missions.fortifications, vehicles.embarking, vehicles.armour-penetration, shooting.cover-saves, assault.cover]
+
+  - id: missions.sustained-attack
+    title: Sustained Attack
+    page: 193
+    summary: The attacker's destroyed Troops units are recycled and walk back on as fresh reinforcements.
+    points:
+      - Any attacking Troops unit (a Troops choice on the Force Organisation chart) that is wiped out may move on at the beginning of the attacker's next turn.
+      - It enters from the attacker's own board edge, or from either short table edge outside the enemy deployment zone.
+      - Troops units that are forced to fall back and are below 50% strength in models may be removed from the table at once and reused in the owner's next full player turn as if wiped out. They need not fall back off the table first.
+      - Destroyed vehicles and HQ units cannot be recycled. That includes the transport vehicles of Troops units.
+    see_also: [morale.fall-back, missions.meat-grinder, campaign.experience-by-mission]
+
+  - id: missions.obstacles
+    title: Obstacles
+    page: 193
+    summary: In missions that allow them the defender may place obstacles, which hinder movement; they come as razor wire and tank traps.
+    points:
+      - A defender who has obstacles gets D3+3 sections of razor wire and D3+3 sections of tank traps, if he has suitable models.
+      - The mission says where they may be placed.
+    note: The two entitlements are printed separately under Razor Wire and Tank Traps; the text reads as a separate D3+3 roll for each type.
+    see_also: [missions.razor-wire, missions.tank-traps, missions.preliminary-bombardment]
+
+  - id: missions.razor-wire
+    title: Razor wire
+    page: 193
+    summary: Razor wire is difficult ground for everything except vehicles.
+    points:
+      - "It comes in sections 6\" long. A defender with obstacles gets D3+3 sections to deploy at the start of the game."
+      - It counts as difficult ground for all non-vehicle models.
+      - Vehicles drive over it with no effect.
+    see_also: [missions.obstacles, movement.difficult-terrain]
+
+  - id: missions.tank-traps
+    title: Tank traps
+    page: 193
+    summary: Tank traps are impassable to vehicles other than skimmers and give cover to infantry.
+    points:
+      - "They come in sections 6\" long. A defender with obstacles gets D3+3 sections to position at the start of the game."
+      - All vehicles except skimmers treat them as impassable ground.
+      - They do not affect infantry movement, and they provide cover for infantry.
+      - "They can be destroyed by enemy fire: Armour Value 10, and any penetrating hit destroys the section automatically. Glancing hits have no effect."
+      - Infantry may assault a section as if it were a stationary vehicle.
+    see_also: [missions.obstacles, vehicles.armour-penetration, vehicles.assault, vehicles.skimmers]
+
+  - id: missions.preliminary-bombardment
+    title: Preliminary Bombardment
+    page: 194
+    summary: Before the game the attacker rolls a D6 for every enemy unit and obstacle section on the table; each is hit on a 6.
+    points:
+      - Roll a D6 for each enemy unit and for each section of razor wire or tank traps on the tabletop. A 6 is a hit.
+      - "A squad that is hit takes D6 hits, each causing 1 wound, with armour saves as normal. It must then pass a Leadership test or be pinned in its first turn."
+      - A vehicle that is hit starts the game stunned. Roll separately for each vehicle in a squadron.
+      - Units that start the game in reserve cannot be hit.
+      - A section of razor wire or tank traps that is hit is destroyed and removed.
+      - Bunkers are not affected, but the troops inside them are still rolled for.
+    table:
+      columns: [target, effect_on_a_d6_roll_of_6]
+      rows:
+        - [Squad, "D6 hits, 1 wound each, armour saves allowed; then Leadership test or pinned in its first turn"]
+        - [Vehicle, "Starts the game stunned (each squadron member rolled separately)"]
+        - [Razor wire or tank trap section, "Destroyed"]
+        - [Bunker, "No effect; roll for the occupants as a squad"]
+        - [Unit in reserve, "Cannot be hit"]
+    see_also: [weapons.pinning, weapons.barrage, vehicles.damage-results, missions.obstacles, missions.bunkers]
+
+  # ------------------------------------------------------------ battle missions
+  - id: missions.bunker-assault
+    title: "Battle mission: Bunker Assault"
+    page: 194
+    category: Battle
+    summary: The attacker storms a fortified line; the game is decided on Victory Points, including points for each bunker held.
+    setup:
+      - Both players roll a dice. The highest chooses which long edge he will deploy on.
+      - "The defender's deployment zone is up to 18\" onto the board. He may set up fortifications anywhere in it and must include at least one bunker. Bunkers must be at least 6\" from any table edge."
+      - The defender deploys any of his Troops and HQ units in his zone. He need not deploy them all but must deploy at least one, and every bunker must be manned. Everything not deployed is in reserve.
+      - "The attacker deploys his entire army up to 12\" onto the table from his board edge."
+      - The attacker resolves his preliminary bombardment.
+      - Roll a D6; the highest may choose to go first or second.
+    objectives:
+      - "Victory Points decide the game: enemy units destroyed plus bunkers held. The highest total wins."
+      - "Each bunker is worth the game's points limit divided by the number of bunkers in play (three bunkers in a 1,500 point game are worth 500 each)."
+      - "A bunker is held by a player who has at least one scoring Infantry unit occupying it while there is no scoring enemy infantry within 6\" of it."
+    special_rules: [battle.mission-special-rules, battle.victory-points, missions.fortifications, missions.preliminary-bombardment]
+    special_rules_printed: [Deep Strike, Fortifications, Infiltrate, Preliminary Bombardment, Reserves, Victory Points]
+    reserves: The defender's reserves move on from his table edge.
+    game_length: Six turns
+    force_organisation: [Battles - Attacker, Battles - Defender]
+    note: "The bunker placement line is misprinted (\"at least than 6\"\"); read here as at least 6\" from any table edge."
+    see_also: [missions.alternative-force-organisation, missions.bunkers, missions.fortifications, missions.preliminary-bombardment, missions.infiltrate-attackers-only, battle.victory-points, battle.mission-special-rules, campaign.experience-by-mission]
+
+  - id: missions.hold-at-all-costs
+    title: "Battle mission: Hold At All Costs"
+    page: 195
+    category: Battle
+    summary: The defender starts around a central objective and the attacker arrives on turn one; whoever has the closest scoring unit to the objective at the end wins.
+    setup:
+      - Choose an objective as close as possible to the centre of the table.
+      - "The defender deploys any of his Troops and Heavy Support within 12\" of the objective. He need not deploy them all but must deploy at least one unit. The rest of his force is in reserve."
+      - The attacker may deploy his Infiltrators. The rest of his force moves onto the table at the beginning of turn one.
+      - The attacker moves first.
+    objectives:
+      - The player who controls the objective at the end of the game wins.
+      - Control goes to the player with the closest scoring unit to the objective at the end of the game.
+    special_rules: [battle.mission-special-rules]
+    special_rules_printed: [Deep Strike, Infiltrate, Random Game Length, Reserves]
+    reserves: The defender's reserves move on from his table edge.
+    game_length: Six turns (variable)
+    force_organisation: [Battles - Attacker, Battles - Defender]
+    unclear: true
+    note: No table edges are assigned in this mission and there is no map, so the edge the attacker enters from and the defender's reserve edge have to be agreed before the game.
+    see_also: [missions.alternative-force-organisation, missions.infiltrate-attackers-only, battle.mission-special-rules, battle.scoring-units]
+
+  - id: missions.meat-grinder
+    title: "Battle mission: Meat Grinder"
+    page: 195
+    category: Battle
+    summary: The attacker, with recycled Troops, must wipe out the defender completely; the defender wins if anything of his survives.
+    setup:
+      - "Both players roll a dice. The highest chooses one long table edge as his deployment zone and may deploy up to 12\" onto the board. The opponent gets the opposite long edge, also up to 12\" on."
+      - "Both roll a dice. Starting with the lowest, the players alternate deploying one unit at a time in the order Heavy Support, Troops, Elites, HQ, Fast Attack."
+      - Roll a D6; the highest may choose to go first or second.
+    objectives:
+      - The attacker wins if the defender has no forces left at the end of the game.
+      - The defender wins if he has any forces remaining at the end of the game.
+    special_rules: [battle.mission-special-rules, missions.sustained-attack]
+    special_rules_printed: [Deep Strike, Infiltrate, Random Game Length, Sustained Attack]
+    line_of_retreat: Units forced to fall back head for the nearest board edge of their own deployment zone. Attacking units that fall back and are below 50% strength may be removed and reused under Sustained Attack without first leaving the table.
+    game_length: Six turns (variable)
+    force_organisation: [Battles - Attacker, Battles - Defender]
+    see_also: [missions.alternative-force-organisation, missions.sustained-attack, missions.infiltrate-attackers-only, battle.mission-special-rules, morale.fall-back, campaign.experience-by-mission]
+
+  # -------------------------------------------------- raid mission special rules
+  - id: missions.sentries
+    title: Sentries
+    page: 204
+    summary: In some raids the defender starts with only a free group of sentries active; they wander semi-randomly until the alarm is raised.
+    table:
+      columns: [army, sentries, initiative]
+      rows:
+        - [Orks, "12 Gretchin", 2]
+        - [Imperial Guard, "10 Guardsmen", 3]
+        - ["Daemonhunters, Alien Hunters, Witch Hunters", "8 Inquisitorial Storm Troopers", 3]
+        - ["Witch Hunters only (alternative)", "6 Sisters of Battle", 3]
+        - [Tyranids, "8 Termagants", 4]
+        - [Eldar, "8 Guardians", 4]
+        - [Space Marines, "6 Space Marines", 4]
+        - ["Space Marine Chapters with improved Initiative from Acute Senses (such as Space Wolves)", "4 Space Marines", "not printed"]
+        - [Chaos Space Marines, "6 Chaos Space Marines", 4]
+        - [Dark Eldar, "6 Dark Eldar Warriors", 5]
+        - [Necrons, "10 Necron Warriors", 2]
+        - [Tau, "6 Gun Drones", 4]
+        - ["Tau (alternative)", "8 Kroot", 3]
+        - [Lost and the Damned, "10 Traitors", 3]
+        - ["Lost and the Damned (alternative)", "10 Mutants", 3]
+    points:
+      - Sentries cost no points. They can be shown with counters or spare models.
+      - "At the start of the sentries' turn both players roll a dice for each sentry. The higher roller moves that sentry the distance shown on his dice, in any direction. On a tie the defender moves it."
+      - Sentries ignore squad coherency and act independently.
+      - After the alarm is raised all sentries are removed and take no further part in the game.
+    note: Armies not on the list (and armies converted from later editions) need a sentry entry agreed before play.
+    see_also: [missions.sounding-the-alarm, missions.sabotage, missions.strongpoint-attack]
+
+  - id: missions.sounding-the-alarm
+    title: Sounding the alarm
+    page: 204
+    summary: Until the alarm is raised only the sentries act; none of the defender's other units may move or fire.
+    table:
+      columns: [trigger, how_the_alarm_is_raised]
+      rows:
+        - [Spotting distance, "At the end of any turn a sentry spots any enemy model within a number of inches equal to his Initiative, whether or not that model is in cover"]
+        - [Vehicles, "Any attacking vehicles or bikes deployed on the table are spotted at the end of the turn"]
+        - [Weapons fire, "The attacker fires any weapon other than a sniper rifle; a sentry who survives a sniper rifle hit also raises the alarm"]
+        - [Close combat, "A sentry attacked in close combat who survives to the end of the turn raises the alarm. If he is killed, roll a D6: on 4+ the alarm is raised anyway"]
+        - [Bodies, "A dead sentry is left lying where he fell. Another sentry who comes within his Initiative distance of the body raises the alarm"]
+    points:
+      - Attacking vehicles (including infantry with transports) and bikes may be held in reserve and arrive normally once the alarm has been raised.
+      - Every other defending model with an Initiative value also counts as a sentry for spotting purposes; it just cannot move.
+      - If the alarm goes during the attacker's turn he finishes that turn normally, and the defender then moves and shoots normally with his whole force in his next player turn.
+      - If the alarm goes during the defender's turn, the defender begins a game turn immediately.
+      - That first defender turn is turn one of the game proper for game length and for reserve arrival.
+    see_also: [missions.sentries, weapons.sniper, battle.mission-special-rules]
+
+  - id: missions.hidden-set-up
+    title: Hidden Set-up
+    page: 205
+    summary: The hiding player deploys numbered markers instead of models, including one for every unit that is not on the table, so the enemy deploys without knowing what is where.
+    points:
+      - A marker is needed for every unit in the force, including units in reserve or otherwise not starting on the table.
+      - Markers are placed instead of models, in the player's normal deployment zone, on any terrain the unit they stand for could move over.
+      - Number the markers and note secretly which unit each one is. Alternatively draw a map of the table and mark each unit's position on it.
+    note: The text is written for the defender, but Ambush gives Hidden Set-up to the attacker's active force; the rule is applied to whichever side the mission names.
+    see_also: [missions.hidden-vehicles, missions.revealing-hidden-troops, missions.minefields-and-booby-traps]
+
+  - id: missions.hidden-vehicles
+    title: Hidden vehicles
+    page: 205
+    summary: A vehicle may only be hidden behind or inside a terrain feature that could plausibly conceal it.
+    points:
+      - A battle tank cannot be hidden on an open plain; the edge of a wood, behind a building or behind a hill are acceptable.
+      - No list is given - the players apply common sense, and smaller vehicles are easier to hide.
+    see_also: [missions.hidden-set-up]
+
+  - id: missions.revealing-hidden-troops
+    title: Revealing hidden troops
+    page: 205
+    summary: Markers are revealed and replaced by models once the opposing side has finished deploying.
+    points:
+      - The hiding player places all his markers, then the other side deploys as the mission describes, then the markers are revealed.
+      - "For a unit of several models, one model goes on the marker and the rest are placed in 2\" coherency with no model more than 6\" from the marker."
+      - A lone vehicle is placed on the marker itself.
+      - Markers standing for units that are in reserve may turn out to be a minefield or a booby trap.
+    see_also: [missions.hidden-set-up, missions.minefields-and-booby-traps, movement.coherency]
+
+  - id: missions.minefields-and-booby-traps
+    title: Minefields and booby traps
+    page: 205
+    summary: A marker for a unit that is not on the table becomes a booby trap or minefield on a D6 roll of 4+ when it is revealed or triggered; otherwise it is a dummy.
+    table:
+      columns: [device, trigger, effect]
+      rows:
+        - [Booby trap, "The controlling player may detonate it when an enemy model or unit is within 6\" of the marker", "One hit at Strength 8, AP 2, on a model chosen by the target unit's owner. Works once; remove the marker"]
+        - [Minefield, "Any enemy model moving over it sets off a mine on a D6 roll of 4+", "A Strength 6 hit with no AP value. Vehicles take a Strength 6 hit on rear armour, and any penetrating hit is treated as a glancing hit"]
+    points:
+      - "When the marker is revealed or triggered roll a D6: on 4+ it is a booby trap or a minefield, the hiding player's choice. On 1-3 it is a dummy and is removed."
+      - "A minefield is an 8\" by 4\" rectangle centred on the marker. It stays in play after it is triggered."
+      - Skimmers and troops with jump packs are affected by minefields exactly like other troops and vehicles.
+    see_also: [missions.hidden-set-up, missions.revealing-hidden-troops, vehicles.armour-penetration, vehicles.damage-tables]
+
+  - id: missions.divided-force
+    title: Divided Force
+    page: 205
+    summary: The army is split into two forces, each at least 30% of its points; a dice roll decides which is active and which is passive.
+    points:
+      - The owning player makes the split, then a dice is rolled to decide which force is the active one.
+      - The active force deploys as the mission describes.
+      - The passive force starts in reserve or takes no part at all, as the mission says.
+    note: The book does not say how the dice roll maps to the two forces; nominate one force for odd and one for even, or 1-3 and 4-6, before rolling.
+    see_also: [missions.ambush, missions.rearguard]
+
+  # -------------------------------------------------------------- raid missions
+  - id: missions.sabotage
+    title: "Raid mission: Sabotage"
+    page: 206
+    category: Raid
+    summary: The attacker sneaks past sentries to plant a demolition charge on an objective in the centre of the table.
+    setup:
+      - Place the objective in the centre of the table.
+      - "The defender may set up any of his Troops and HQ units anywhere within 8\" of the objective. He need not set them all up but must deploy at least one unit. Anything not deployed is in reserve."
+      - "The defender's sentries are placed anywhere that is not within 12\" of a short table edge and not in the defender's deployment zone."
+      - "The attacker chooses one short table edge as his board edge. Any troops that can infiltrate may be deployed up to 12\" onto the board from that edge."
+      - The attacker takes the first turn, moving as much of his army as he likes onto the board and leaving the rest to arrive as reserves.
+    deployment_map: "Defender: circle of 8\" radius around the central objective. Attacker's infiltration zone: 12\" strip along his short edge. Defender reserve edges by D6: 1 and 6 are the two long edges, 2-5 is the short edge opposite the attacker."
+    objectives:
+      - The attacker wins if he destroys the objective; otherwise the defender wins.
+      - The objective cannot be destroyed by shooting. Only non-vehicle models placing a demolition charge can destroy it; every attacking unit carries charges.
+      - To place a charge a model assaults the objective in its Assault phase and must still be in contact with it at the end of its next Assault phase, when the objective is destroyed.
+    special_rules: [battle.mission-special-rules, missions.sentries, missions.sounding-the-alarm]
+    special_rules_printed: [Infiltrate, Random Game Length, Reserves, Sentries]
+    reserves: "The attacker's reserves enter normally. The defender's reserves enter from a random board edge (roll a D6 against the map) and are only rolled for once the alarm has been raised."
+    game_length: Six turns (variable)
+    force_organisation: [Raids - Attacker, Raids - Defender]
+    see_also: [missions.alternative-force-organisation, missions.sentries, missions.sounding-the-alarm, missions.infiltrate-attackers-only, battle.mission-special-rules, campaign.experience-by-mission]
+
+  - id: missions.ambush
+    title: "Raid mission: Ambush"
+    page: 206
+    category: Raid
+    summary: A hidden attacking force springs a trap on a defending column, which scores by escaping off a short table edge.
+    setup:
+      - The defender chooses one short table edge as his escape route.
+      - The attacker splits his army using Divided Force. The active force is set up in his deployment zone using Hidden Set-up; the passive force starts in reserve.
+      - "The defender places his units one at a time. The front unit must be at least 36\" from the escape-route edge, and each following unit must deploy entirely behind the previous one, forming a column of march."
+      - The attacker has the first turn.
+    deployment_map: "Defender: a strip 6\" wide along the table's long centre line, running from the far short edge to a point 36\" from the escape-route edge. Attacker: the border of the table that lies more than 18\" either side of the defender's strip, plus the area within 18\" of the escape-route edge."
+    objectives:
+      - The player with the highest Victory Points total wins.
+      - The defender adds the points value of each of his scoring units that leaves by the escape-route edge.
+      - Victory Points for destroying or damaging the defender's units are doubled.
+    special_rules: [battle.mission-special-rules, battle.victory-points, missions.hidden-set-up, missions.divided-force]
+    special_rules_printed: [Hidden Set-up, Divided Force, Random Game Length, Reserves, Victory Points]
+    reserves: The attacker's reserves may enter from either long board edge.
+    line_of_retreat: Attacking units fall back normally. Defending units fall back towards the table edge opposite the escape-route edge.
+    game_length: Six turns (variable)
+    force_organisation: [Raids - Attacker, Raids - Defender]
+    note: "The attacker's zone is only given on the map; its description here is a reading of the map's 18\" and 36\" arrows."
+    see_also: [missions.alternative-force-organisation, missions.hidden-set-up, missions.divided-force, missions.minefields-and-booby-traps, battle.victory-points, battle.mission-special-rules]
+
+  - id: missions.strongpoint-attack
+    title: "Raid mission: Strongpoint Attack"
+    page: 207
+    category: Raid
+    summary: A surprise attack on a fortified strongpoint guarded by sentries, played for four turns after the alarm and decided on Victory Points including bunkers held.
+    setup:
+      - Each player rolls a dice. The winner chooses a long board edge.
+      - "Mark a 24\" square central to the defender's edge of the board. This is the defender's deployment zone."
+      - The defender may position fortifications in his zone to form the strongpoint, and must include at least one bunker.
+      - "The defender positions his sentries up to 18\" from his deployment zone."
+      - "The defender places his obstacles anywhere on the table up to 18\" from his deployment zone."
+      - The defender deploys any of his HQ, Troops and Heavy Support units in his zone. He need not deploy them all but must deploy at least one. Anything not deployed is in reserve.
+      - "The attacker's units are set up at least 18\" from the defender's deployment zone. Anything he does not deploy is held in reserve."
+      - The attacker gets the first turn.
+    deployment_map: "Defender: 24\" x 24\" square touching the middle of his long edge. Attacker: everything more than 18\" from that square, which leaves a band along the two short edges and the far long edge."
+    objectives:
+      - "Victory Points decide the game: enemy units destroyed plus bunkers held. The highest total wins."
+      - "Each bunker is worth the game's points limit divided by the number of bunkers in play (three bunkers in a 1,500 point game are worth 500 each)."
+      - "A bunker is held by a player who has at least one scoring Infantry unit occupying it while there is no scoring enemy infantry within 6\" of it."
+    special_rules: [battle.mission-special-rules, battle.victory-points, missions.fortifications, missions.obstacles, missions.sentries, missions.sounding-the-alarm]
+    special_rules_printed: [Deep Strike, Fortifications, Infiltrate, Obstacles, Reserves, Sentries, Victory Points]
+    reserves: The defender's reserves move on from his own board edge. The attacker's reserves move on from any of the other board edges.
+    game_length: Four turns after the alarm has been raised
+    force_organisation: [Raids - Attacker, Raids - Defender]
+    see_also: [missions.alternative-force-organisation, missions.bunkers, missions.fortifications, missions.obstacles, missions.sentries, missions.sounding-the-alarm, missions.infiltrate-attackers-only, battle.victory-points, battle.mission-special-rules, campaign.experience-by-mission]
+
+  # ------------------------------------------------------ breakthrough missions
+  - id: missions.rearguard
+    title: "Breakthrough mission: Rearguard"
+    page: 212
+    category: Breakthrough
+    summary: Half the defender's army, hidden behind obstacles, must stall an attacker who is reinforced on turn 4.
+    setup:
+      - Both players roll a dice. The winner chooses which long board edge to deploy from.
+      - The defender splits his army using Divided Force. The passive part plays no part in the game.
+      - The defender's deployment zone reaches half-way across the table. He deploys his active force there using Hidden Set-up and places his obstacles there. He may keep any Deep Strike units in reserve.
+      - The attacker splits his army using Divided Force.
+      - The attacker takes the first turn. His active force moves on from his board edge on turn one; Deep Strike units from it may be held in reserve. Once the active force is on the board the defender reveals his Hidden Set-up markers.
+      - All of the attacker's passive force arrives at the beginning of turn 4, moving on from the attacker's board edge.
+    objectives:
+      - "The defender wins if he has any scoring unit more than 12\" from every table edge at the end of the game."
+      - If he does not, and the attacker has at least one scoring unit left, the attacker wins.
+      - Any other result is a draw.
+    special_rules: [battle.mission-special-rules, missions.hidden-set-up, missions.obstacles, missions.divided-force]
+    special_rules_printed: [Deep Strike, Hidden Set-up, Infiltrate, Obstacles, Random Game Length, Divided Force]
+    reserves: Only Deep Strike units are held back; they arrive by the Deep Strike rule.
+    game_length: Six turns (variable)
+    force_organisation: [Breakthrough - Attacker, Breakthrough - Defender]
+    note: Reserves is not in the printed special rules list even though Deep Strike units are kept in reserve; the box only refers the reader to the Deep Strike rule for placing them.
+    see_also: [missions.alternative-force-organisation, missions.hidden-set-up, missions.obstacles, missions.divided-force, missions.infiltrate-attackers-only, battle.mission-special-rules, battle.scoring-units]
+
+  - id: missions.blitz
+    title: "Breakthrough mission: Blitz"
+    page: 213
+    category: Breakthrough
+    summary: After a preliminary bombardment the attacker must punch through a fortified middle third of the table into the defender's second line.
+    setup:
+      - "The board is divided along its length into three equal thirds: No Man's Land next to the attacker's edge, the Fortification Zone in the middle and the Second Line next to the defender's edge."
+      - The defender may place his fortifications and obstacles in the Fortification Zone.
+      - The defender deploys any of his Troops, HQ and Heavy Support units in the Fortification Zone using Hidden Set-up. He need not set them all up but must set up at least one. The rest of his force is in reserve.
+      - "The attacker deploys all his forces in No Man's Land, up to 6\" from his table edge, except for Infiltrators and Deep Strike units."
+      - The attacker resolves his preliminary bombardment.
+    deployment_map: "The attacker's and defender's table edges are the two short edges; each zone is one third of the table length."
+    objectives:
+      - Victory Points decide the game, with two bonuses.
+      - The attacker gets +100 Victory Points for each of his scoring units in the Second Line at the end of the game.
+      - The defender gets +50 Victory Points for each scoring enemy unit in No Man's Land at the end of the game.
+      - A unit straddling two areas counts as being in the one further from its own table edge.
+    special_rules: [battle.mission-special-rules, battle.victory-points, missions.fortifications, missions.hidden-set-up, missions.obstacles, missions.preliminary-bombardment]
+    special_rules_printed: [Deep Strike, Fortifications, Hidden Set-up, Infiltrate, Obstacles, Preliminary Bombardment, Reserves, Victory Points]
+    reserves: The defender's reserves move on from his board edge.
+    game_length: Six turns (variable)
+    force_organisation: [Breakthrough - Attacker, Breakthrough - Defender]
+    unclear: true
+    note: The mission does not say who takes the first turn.
+    see_also: [missions.alternative-force-organisation, missions.fortifications, missions.hidden-set-up, missions.obstacles, missions.preliminary-bombardment, missions.infiltrate-attackers-only, battle.victory-points, battle.mission-special-rules]
+
+  - id: missions.breakout
+    title: "Breakthrough mission: Breakout"
+    page: 213
+    category: Breakthrough
+    summary: A surrounded attacker in the middle of the table must get at least half his units off either short edge past a defender split between both ends.
+    setup:
+      - "Number the short board edges 1 and 2. The defender splits his army into two forces of whole units, one for each short edge, numbered to match. Elites choices need not be allocated yet."
+      - The attacker deploys all his forces in his deployment zone.
+      - "The defender deploys his units. They may not be placed within 18\" of any enemy unit and must be closer to their allocated short edge than to the opposite one."
+      - "The defender then deploys his Elites units anywhere on the board, but not within 18\" of any enemy unit."
+      - "Roll a D6: on a 1 the defender gets the first turn, on a 2 or more the attacker does."
+    deployment_map: "Attacker: a strip 12\" wide across the middle of the table, stopping 6\" short of each long edge and 18\" from each defender zone. Defender zones 1 and 2: 12\" deep along each short edge. Escape routes: the two short edges plus the first 12\" of each long edge from every corner."
+    objectives:
+      - "The attacker wins if half or more of the units in his force leave the board by either short edge, or by a long edge within 12\" of a corner."
+      - A unit with any survivors, or a damaged vehicle, still counts as a unit that got off.
+      - Otherwise the defender wins.
+    special_rules: []
+    special_rules_printed: [None]
+    line_of_retreat: Defending units fall back normally. Attacking units fall back towards the centre of the board and automatically regroup when they reach it, whatever their numbers and however close the enemy is.
+    game_length: Six turns
+    force_organisation: [Breakthrough - Attacker, Breakthrough - Defender]
+    note: "The set-up text only requires defending units to be on their own half and 18\" from the enemy, while the map shows 12\" deep defender zones at each short edge; the text is the less restrictive of the two."
+    see_also: [missions.alternative-force-organisation, morale.fall-back, morale.regroup, campaign.experience-by-mission]

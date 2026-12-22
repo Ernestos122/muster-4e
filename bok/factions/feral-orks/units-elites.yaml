@@ -1,0 +1,73 @@
+# Feral Orks Elites (Chapter Approved Feral Orks, PDF pp. 4-5). All numbers read from page images.
+# See units-hq.yaml for the extra fields used. The article does not say what a model gives up for an upgraded weapon.
+_mob: &mob [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+units:
+  - id: brutes
+    name: Brutes
+    title: "Brutes (Chapter Approved Feral Orks list)"
+    slot: Elites
+    limit: "0-2"
+    page: 4
+    unit_type: infantry
+    profiles:
+      - {name: Brute, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5-20 Brutes"}
+    equipment: [slugga, choppa]
+    options:
+      - {id: special-weapon, kind: swap, who: {models: 2}, not_for: character, choices: [{item: burna, points: 8}, {item: rokkit-launcha, points: 10}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: *mob
+    notes:
+      - Same profile and price as the parent's Slugga Boyz. No big shoota option.
+      - A mob of 10 or more may give up 2-5 plain Brutes as Minderz for the Wyrdboy.
+
+  - id: trappas
+    name: Trappas
+    title: "Trappas (Chapter Approved Feral Orks list)"
+    slot: Elites
+    page: 4
+    unit_type: infantry
+    profiles:
+      - {name: Trappas, points: 10, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+10", upgrade_cost: 10, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Trappas"}
+    equipment: []
+    options:
+      - {id: basic-weapons, kind: swap, who: any, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+      - {id: flash-furs, kind: add, who: all, takes: [flash-furs], points_per_model: 2}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 10, unlocks: armoury, groups: ["Warboss & Nobz"]}
+      - id: set-traps
+        kind: add
+        who: unit
+        max: 3
+        choices: [{item: bang-trap, points: 20}, {item: fire-bomb, points: 20}, {item: punji-pit, points: 15}]
+        requires: {game: "Played with the Jungle Fighting rules of Codex Catachans"}
+        note: "Each Trappas unit lets the army set up to three booby traps, in any mix"
+    rules: [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh, usr.infiltrate, usr.move-through-cover, fo.booby-traps]
+    notes:
+      - "Infiltrators: they use the mission's Infiltrate rule (usr.infiltrate)."
+      - "Slippery: one extra D6 when rolling to move through difficult terrain, which is usr.move-through-cover."
+      - No upgraded weapons. The mob may mix shootas with slugga-and-choppa models.
+      - With flash furs each Trappa counts as two models for Mob Size checks.
+
+  - id: stikk-bommas
+    name: Stikk Bommas
+    title: "Stikk Bommas (Chapter Approved Feral Orks list)"
+    slot: Elites
+    limit: "0-1"
+    page: 5
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 10, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5-20 Stikk Bommas"}
+    equipment: [slugga, close-combat-weapon, frag-stikkbombz, krak-stikkbombz]
+    options:
+      - {id: special-weapon, kind: swap, who: {models: 2}, not_for: character, choices: [{item: big-shoota, points: 12}, {item: rokkit-launcha, points: 10}, {item: burna, points: 8}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: *mob
+    notes:
+      - "The Nob is printed with 2 Attacks here (fo.call.nob-attacks)."
+      - Needs a skilled Pigdok in the tribe according to the background, but the entry sets no such condition.
+      - "Not the parent's Stikk Bommas: different slot, limit, size and profile."

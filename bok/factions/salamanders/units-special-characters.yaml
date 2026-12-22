@@ -1,0 +1,24 @@
+# Salamanders special characters (Codex Armageddon, p. 25). The book prints no special character entry of
+# its own for this list. It changes one from Codex Space Marines: Chaplain Xavier gains a Salamander Mantle.
+# Chapter Master Tu'Shan (p. 26) has a portrait and background text only - no profile or rules.
+units:
+  - id: chaplain-xavier
+    name: Chaplain Xavier
+    title: "Chaplain Xavier (Codex Armageddon)"
+    slot: HQ
+    page: 25
+    inherits: chaplain-xavier
+    replaces_parent: true
+    special_character: true
+    unique: true
+    changes:
+      profile_changes:
+        - {name: Xavier, points: 200, basis: "printed on p. 25: the mantle raises his cost to 200 (parent 165 + 35)"}
+        - {name: Xavier, I: 4, derived: true, basis: "parent Initiative 5 less 1 for sal.sturdy; not printed"}
+      equipment_added: [salamander-mantle]
+      rules_added: [sal.sturdy, sal.self-reliant, sal.never-give-up]
+    notes:
+      - He wears the army's one Salamander Mantle, so no other model may buy it.
+      - Still a special character - used exactly as printed and only with the opponent's agreement (parent rule sm3.special-characters).
+      - The book does not say whether his Initiative drops for Sturdy. The rule covers "all Salamanders" except Dreadnoughts, so it is applied.
+      - Profile, wargear and Vulkan's Sigil are otherwise as Codex Space Marines p. 40.

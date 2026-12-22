@@ -1,0 +1,18 @@
+# Necrons Troops (Chapter Approved 2002, printed p. 23). Read from the page image at 180 dpi, checked against the summary on p. 19.
+units:
+  - id: warriors
+    name: Necron Warriors
+    slot: Troops
+    page: 23
+    unit_type: infantry
+    profiles:
+      - {name: Necron Warrior, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 2, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Necron Warriors"}
+    equipment: [gauss-flayer]
+    options:
+      - {id: disruption-fields, kind: add, who: all, takes: [disruption-field], points_per_model: 2}
+    counts_for_phase_out: true
+    self_repair: {uses: ncc.well-be-back, needs_same_type_within_6: true}
+    rules: [ncc.necron, ncc.morale, ncc.phase-out, ncc.well-be-back, ncc.gauss-weapons]
+    notes:
+      - A repaired Destroyer returns as a Necron Warrior with a gauss flayer (ncc.destroyers).

@@ -1,0 +1,215 @@
+# Chaos Space Marine Armoury (Codex Chaos Space Marines 2002, p. 14, rules box p. 16, cult lists pp. 47, 51, 55, 59).
+# Every price read from the page image (200 dpi crops of p. 14) and compared with the cult Book lists.
+#
+# Two costs = [independent character, Aspiring Champion]. For Veteran Skills the second
+# value is per squad member. `null` in second place = not available to Aspiring Champions;
+# `null` in first place = not sold to independent characters. One cost = same for everyone.
+# terminator: true marks the items printed with an asterisk, the only ones a model in
+# Terminator armour may use.
+page: 14
+rules:
+  max_weapons: 2
+  max_two_handed: 1
+  gifts_that_are_weapons_count_as_weapons: true      # e.g. Axe of Khorne, Plague Sword, Daemon weapons
+  no_duplicate_items: true
+  terminator_armour_only_marked_items: true
+  wargear_points_cap: {chaos-lord: 150, other_characters: 75}      # wargear + Daemonic Gifts together
+  daemonic_gifts_points_cap: {chaos-lord: 100, other_characters: 50}   # part of the cap above
+  counts_toward_cap:            # Q&A v3.0
+    marks_of_chaos: false
+    weapons: false
+    wargear: true
+    psychic_abilities_and_equipment: false
+    daemonic_gifts: true
+    veteran_skills: true
+    gifts_of_the_gods: true     # all count as Daemonic Gifts, except entries with counts_as: psychic
+    daemon_weapons: true        # counts as Daemonic Gifts
+  one_movement_mode: true       # jump pack (Daemonic Flight), cavalry (Daemonic Speed, steeds) or bike; never two
+  one_steed: true               # a model with a steed may not ride in a vehicle
+  one_daemon_weapon_per_army: true
+  notes:
+    - Sorcerers only may buy from the Psychic Abilities and Equipment list.
+    - Gifts of the Gods need the matching Mark.
+    - Terminators cannot use special movement modes, as none carries an asterisk (Q&A).
+    - Daemonic Talons and Daemonic Venom cannot be combined (Q&A).
+    - A Chaos Lord with more than 50 points of daemonic abilities may be called a Daemon Prince and should be modelled as one (p. 22).
+
+marks:
+  - {id: mark-of-chaos-undivided, name: Mark of Chaos Undivided, points: [5, 1], terminator: true, rule: csm.mark.undivided, note: "Second value is per model in a unit"}
+  - {id: mark-of-khorne, name: Mark of Khorne, points: [10, 5], terminator: true, rule: csm.mark.khorne}
+  - {id: mark-of-slaanesh, name: Mark of Slaanesh, points: [10, 5], terminator: true, rule: csm.mark.slaanesh}
+  - {id: mark-of-nurgle, name: Mark of Nurgle, points: [10, 5], terminator: true, rule: csm.mark.nurgle}
+  - {id: mark-of-tzeentch, name: Mark of Tzeentch, points: 10, terminator: true, rule: csm.mark.tzeentch, note: "10 per model, character or squad member alike"}
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 1}
+  - {id: chainfist, name: Chainfist, points: [30, 18], terminator: true, requires: terminator-armour}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1, terminator: true}
+  - {id: lightning-claw, name: Lightning claw, points: [25, 15], terminator: true}
+  - {id: plasma-pistol, name: Plasma pistol, points: [15, 10]}
+  - {id: power-fist, name: Power fist, points: [25, 15], terminator: true}
+  - {id: power-weapon, name: Power weapon, points: [15, 10], terminator: true}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: combi-bolter, name: Combi-bolter, points: 3, terminator: true}
+  - {id: combi-flamer, name: Combi-flamer, points: [10, 5], terminator: true}
+  - {id: combi-melta, name: Combi-melta, points: [15, 10], terminator: true}
+  - {id: great-weapon, name: Great weapon, points: 3}
+  - {id: lightning-claws-pair, name: Pair of lightning claws, points: 30, terminator: true}
+
+wargear:
+  - {id: bionics, name: Bionics, points: 5, terminator: true}
+  - {id: chaos-hound, name: Chaos Hound, points: 12, per: each, max: 4, follower: true}
+  - {id: chaos-space-marine-bike, name: Chaos Space Marine bike, points: [30, 20], steed: true, movement_mode: bike}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: [15, 10], terminator: true}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: personal-icon, name: Personal Icon, points: 10, terminator: true}
+  - {id: servo-arm, name: Servo-arm, points: 30, terminator: true, only: Iron Warriors, legion: csm.legion.iron-warriors}
+  - {id: spiky-bits, name: Spiky bits, points: 10, terminator: true}
+  - {id: teleport-homer, name: Teleport homer, points: 5, terminator: true}
+  - {id: terminator-armour, name: Terminator armour, points: [25, 19]}
+
+psychic_abilities_and_equipment:        # Sorcerers only; does not count toward the wargear cap
+  - {id: doombolt, name: Doombolt, points: 15, terminator: true, power: major}
+  - {id: familiar, name: Familiar, points: 5, terminator: true}
+  - {id: gift-of-chaos, name: Gift of Chaos, points: 20, terminator: true, power: major}
+  - {id: mass-mutation, name: Mass Mutation, points: 25, power: major}
+  - {id: minor-psychic-power, name: Minor Psychic Power, points: 10, terminator: true, power: minor}
+  - {id: warp-focus, name: Warp Focus, points: 10, terminator: true}
+  - {id: warp-talisman, name: Warp Talisman, points: 5, terminator: true}
+  - {id: wind-of-chaos, name: Wind of Chaos, points: 20, terminator: true, power: major}
+
+daemonic_gifts:
+  - {id: daemon-armour, name: Daemon Armour, points: [20, 10]}
+  - {id: daemonic-aura, name: Daemonic Aura, points: [15, 10]}
+  - {id: daemon-chains, name: Daemon Chains, points: 20, terminator: true, only: The Greater Daemon's vessel}
+  - {id: daemonic-essence, name: Daemonic Essence, points: [15, null], terminator: true}
+  - {id: daemonic-fire, name: Daemon Fire, points: 5, terminator: true}
+  - {id: daemonic-flight, name: Daemonic Flight, points: [20, 10], movement_mode: jump}
+  - {id: daemonic-mutation, name: Daemonic Mutation, points: [15, 10], terminator: true}
+  - {id: daemonic-resilience, name: Daemonic Resilience, points: 10, terminator: true}
+  - {id: daemonic-rune, name: Daemonic Rune, points: 35, terminator: true}
+  - {id: chaos-spawn, name: Chaos Spawn, points: 20, terminator: true, follower: true, note: "Called Daemon Spawn in the description on p. 18"}
+  - {id: daemonic-speed, name: Daemonic Speed, points: [15, 10], movement_mode: cavalry}
+  - {id: daemonic-strength, name: Daemonic Strength, points: [10, 5], terminator: true}
+  - {id: daemonic-stature, name: Daemonic Stature, points: 15, only: Chaos Lord}
+  - {id: daemonic-steed, name: Daemonic Steed, points: [25, 15], steed: true, movement_mode: cavalry}
+  - {id: daemonic-talons, name: Daemonic Talons, points: [10, 5], excludes: [daemonic-venom]}
+  - {id: daemonic-venom, name: Daemonic Venom, points: [5, 3], excludes: [daemonic-talons]}
+  - {id: daemonic-visage, name: Daemonic Visage, points: [5, 2], terminator: true}
+
+veteran_skills:                         # [independent character, per squad member]
+  - {id: counter-attack, name: Counter-attack, points: [10, 2], rule: usr.counter-attack}
+  - {id: furious-charge, name: Furious Charge, points: [15, 3], rule: usr.furious-charge}
+  - {id: infiltrate, name: Infiltrate, points: [15, 3], rule: usr.infiltrate}
+  - {id: move-through-cover, name: Move Through Cover, points: [5, 1], rule: usr.move-through-cover}
+  - {id: night-vision, name: Night Vision, points: [5, 1], rule: usr.night-vision}
+  - {id: siege-specialists, name: Siege Specialists, points: [5, 1]}
+  - {id: skilled-riders, name: Skilled Riders, points: [null, 2], rule: usr.skilled-rider, note: "Independent characters already have it"}
+  - {id: tank-hunters, name: Tank Hunters, points: [15, 3], rule: usr.tank-hunters}
+
+# Gifts of the Gods: only for models with that god's Mark. All count as Daemonic Gifts for the
+# cap unless counts_as: psychic (then they sit with Psychic Abilities and need a Sorcerer).
+gifts_of_khorne:
+  page: 47
+  mark: csm.mark.khorne
+  items:
+    - {id: axe-of-khorne, name: Axe of Khorne, points: [20, 15], terminator: true, weapon: true, printed_variants: {p14: [20, 15], p47: 20}}
+    - {id: banner-of-rage, name: Banner of Rage, points: 20, terminator: true, special_icon: true}
+    - {id: berserker-glaive, name: Berserker Glaive, points: 40, terminator: true, daemon_weapon: true, two_handed: true, only: independent characters}
+    - {id: collar-of-khorne, name: Collar of Khorne, points: 5, terminator: true}
+    - {id: feel-no-pain, name: Feel No Pain, points: [10, 5], terminator: true}
+    - {id: juggernaut-of-khorne, name: Juggernaut of Khorne, points: 35, steed: true, printed_variants: {p14: 25, p47: 35}}
+    - {id: khornate-chainaxe, name: Khornate chainaxe, points: [3, 1], weapon: true}
+    - {id: rage-of-khorne, name: Rage of Khorne, points: 15}
+    - {id: talisman-of-burning-blood, name: Talisman of Burning Blood, points: [10, 5], printed_variants: {p14: 5, p47: [10, 5]}}
+
+gifts_of_slaanesh:
+  page: 55
+  mark: csm.mark.slaanesh
+  items:
+    - {id: allure-of-slaanesh, name: Allure of Slaanesh, points: 25}
+    - {id: aura-of-acquiescence, name: Aura of Acquiescence, points: 10, terminator: true}
+    - {id: combat-drugs, name: Combat Drugs, points: 25, terminator: true}
+    - {id: doom-siren, name: Doom Siren, points: 10, terminator: true, weapon: false, note: "Does not use up a weapon slot (Q&A)"}
+    - {id: lash-of-torment, name: Lash of Torment, points: 25, terminator: true, daemon_weapon: true}
+    - {id: slaanesh-minor-psychic-power, name: Minor Psychic Power (Slaanesh), points: 10, terminator: true, power: minor, counts_as: psychic}
+    - {id: needle-of-desire, name: Needle of Desire, points: 25, terminator: true, daemon_weapon: true}
+    - {id: rapturous-standard, name: Rapturous Standard, points: 50, terminator: true, special_icon: true}
+    - {id: sonic-blaster, name: Sonic Blaster, points: 5, terminator: true, weapon: true}
+    - {id: steed-of-slaanesh, name: Steed of Slaanesh, points: 25, steed: true, movement_mode: cavalry}
+
+gifts_of_nurgle:
+  page: 51
+  mark: csm.mark.nurgle
+  items:
+    - {id: blight-grenades, name: Blight grenades, points: 25}
+    - {id: manreaper, name: Manreaper, points: 25, terminator: true, daemon_weapon: true, two_handed: true}
+    - {id: nurgle-minor-psychic-power, name: Minor Psychic Power (Nurgle), points: 10, terminator: true, power: minor, counts_as: psychic}
+    - {id: nurgling-infestation, name: Nurgling Infestation, points: 20, terminator: true}
+    - {id: nurgles-rot, name: Nurgle's Rot, points: 5, terminator: true}
+    - {id: pandemic-staff, name: Pandemic Staff, points: 25, terminator: true, daemon_weapon: true}
+    - {id: plague-sword, name: Plague Sword, points: [25, 15], terminator: true, weapon: true}
+    - {id: plague-banner, name: Plague Banner, points: 50, terminator: true, special_icon: true}
+
+gifts_of_tzeentch:
+  page: 59
+  mark: csm.mark.tzeentch
+  items:
+    - {id: bedlam-staff, name: Bedlam Staff, points: 25, terminator: true, daemon_weapon: true}
+    - {id: blasted-standard, name: Blasted Standard, points: 50, terminator: true, special_icon: true}
+    - {id: bolt-of-change, name: Bolt of Change, points: 30, terminator: true, power: major, counts_as: psychic}
+    - {id: disc-of-tzeentch, name: Disc of Tzeentch, points: 30, steed: true, movement_mode: jump, printed_variants: {p14: 30, p59: 25}}
+    - {id: eye-of-tzeentch, name: Eye of Tzeentch, points: 20, terminator: true}
+    - {id: inferno-bolts, name: Inferno bolts, points: 10, terminator: true}
+    - {id: tzeentch-minor-psychic-power, name: Minor Psychic Power (Tzeentch), points: 10, terminator: true, power: minor, counts_as: psychic}
+    - {id: talisman-of-tzeentch, name: Talisman of Tzeentch, points: 5, terminator: true}
+    - {id: thrall-wizard, name: Thrall Wizard, points: 5, per: each, max: 4, terminator: true, follower: true, only: models with psychic abilities}
+    - {id: twisting-path, name: Twisting Path, points: 15, terminator: true, power: major, counts_as: psychic}
+    - {id: warp-blade, name: Warp Blade, points: 25, terminator: true, daemon_weapon: true}
+
+daemon_weapons:                         # usable whatever the bearer's Mark; one Daemon weapon per army
+  limit_text: An army may include a single Daemon weapon
+  items:
+    - {id: dark-blade, name: Dark Blade, points: 25, terminator: true, daemon_weapon: true}
+    - {id: dreadaxe, name: Dreadaxe, points: 25, terminator: true, daemon_weapon: true}
+    - {id: ether-lance, name: Ether Lance, points: 35, terminator: true, daemon_weapon: true}
+    - {id: kai-gun, name: Kai Gun, points: 25, terminator: true, daemon_weapon: true, two_handed: true, note: "One-handed for a model with Daemonic Stature (summary, p. 64)"}
+
+special_icons:                          # not on the p. 14 list; price from the Chosen entry, p. 25
+  page: 25
+  who: A retinue or unit of Chosen. With another god's Mark the unit takes that god's standard from the Gifts lists instead.
+  items:
+    - {id: icon-of-chaos-undivided, name: Icon of Chaos Undivided, points: 20, requires_mark: csm.mark.undivided}
+    - {id: daemon-icon, name: Daemon Icon, points: 20, requires_mark: csm.mark.undivided}
+    - {id: basic-icon, name: Chaos Icon (basic), points: 0, note: "Free to any unit with a Mark (p. 12)"}
+
+legion_items:                           # only in the named Legion's army; see legions.yaml
+  - {id: accursed-crozius, name: Accursed Crozius, points: 40, page: 43, daemon_weapon: true, legion: csm.legion.word-bearers, requires_mark: csm.mark.undivided}
+  - {id: demagogue, name: Demagogue ability, points: 20, page: 43, legion: csm.legion.word-bearers, only: independent characters, counts_toward_skill_max: false}
+  - {id: stealth-adept, name: Stealth Adept skill, points: [5, 1], page: 42, legion: csm.legion.night-lords, veteran_skill: true}
+  - {id: alpha-legion-infiltrate, name: Infiltrate (Alpha Legion price), points: [5, 1], page: 40, legion: csm.legion.alpha-legion, veteran_skill: true, rule: usr.infiltrate, counts_toward_skill_max: false}
+
+upgrades_bought_in_unit_entries:        # not Armoury purchases; listed so their ids resolve
+  - {id: sorcerer, name: Sorcerer ability, points: {chaos-lord: 10, chaos-lieutenant: 10, chosen-aspiring-champion: 5}, page: 19}
+
+vehicle_upgrades:
+  - {id: blasphemous-rune, name: Blasphemous Rune, points: 10}
+  - {id: coruscating-warp-flame, name: Coruscating Warp Flame, points: 15, dedication: tzeentch}
+  - {id: daemonic-possession, name: Daemonic Possession, points: 20, excludes_type: open-topped}
+  - {id: destroyer, name: Destroyer, points: 25, dedication: khorne}
+  - {id: dirge-caster, name: Dirge Caster, points: 15, excludes: [warp-amp]}
+  - {id: dozer-blade, name: Dozer blade, points: 5, not_for: [chaos-dreadnought, chaos-defiler]}
+  - {id: extra-armour, name: Extra armour, points: 5}
+  - {id: havoc-launcher, name: Havoc launcher, points: 25}
+  - {id: living-vehicle, name: Living Vehicle, points: 20}
+  - {id: mutated-hull, name: Mutated Hull, points: 30}
+  - {id: parasitic-possession, name: Parasitic Possession, points: {base_cost_under_150: 20, base_cost_150_or_more: 40}, note: "Base cost includes weapons, not other vehicle upgrades"}
+  - {id: pintle-combi-bolter, name: Pintle combi-bolter, points: 10, not_for: [chaos-dreadnought, chaos-defiler], max: 1, upgrade: {to: [pintle-combi-flamer, pintle-combi-melta], points: 5}}
+  - {id: plague-carrier, name: Plague Carrier, points: 15, dedication: nurgle}
+  - {id: searchlight, name: Searchlight, points: 1}
+  - {id: smoke-launchers, name: Smoke launcher, points: 3}
+  - {id: warp-amp, name: Warp Amp, points: 20, dedication: slaanesh, excludes: [dirge-caster]}

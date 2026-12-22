@@ -1,0 +1,82 @@
+# Eldar Troops (3rd edition rulebook list, printed pp. 200-202). Read from page images, checked against the summary on p. 196.
+units:
+  - id: dire-avengers
+    name: Dire Avengers
+    title: "Dire Avengers (3rd ed. rulebook list)"
+    slot: Troops
+    page: 200
+    unit_type: infantry
+    profiles:
+      - {name: Dire Avenger, points: 12, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 26, extra_model: true, max: 1, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Dire Avengers"}
+    equipment: [shuriken-catapult]
+    options:
+      - {id: exarch, kind: add_model, who: {models: 1}, adds: Exarch, points: 26, equipment: [shuriken-catapult]}
+      - {id: exarch-pistol-and-sword, kind: swap, who: {named: Exarch}, gives_up: [shuriken-catapult], takes: [shuriken-pistol, power-sword], points: 3, requires: {option: exarch}}
+    transport:
+      - {unit: wave-serpent, points: 110}
+    rules: [elr.exarchs, elr.wave-serpent-transport]
+
+  - id: guardian-defender-squad
+    name: Guardian Defender Squad
+    title: "Guardian Defender Squad (3rd ed. rulebook list)"
+    slot: Troops
+    page: 201
+    unit_type: infantry
+    profiles:
+      - {name: Guardian, printed_name: Guardian Defender, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 20, text: "5-20 Guardians"}
+    equipment: [shuriken-catapult]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - id: heavy-weapon-platform
+        kind: add
+        who: {models: 1}
+        adds: {platform: 1, crew: 2, crew_profile: Guardian}
+        choices: [{item: shuriken-cannon, points: 35}, {item: scatter-laser, points: 40}, {item: missile-launcher, points: 45}, {item: lascannon, points: 50}, {item: plasma-cannon, points: 50}]
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 26, points_source: "Farseer entry, p. 198", requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's retinue"}
+    transport:
+      - {unit: wave-serpent, points: 110, requires: {size_max: 10, no_option: heavy-weapon-platform}}
+    rules: [elr.heavy-weapon-platform, elr.warlocks, elr.wave-serpent-transport]
+    notes:
+      - The platform price is read as including its two Guardian crew (see judgement_calls in faction.yaml).
+      - Only a squad of ten models or fewer, without a platform, may take the Wave Serpent.
+
+  - id: guardian-storm-squad
+    name: Guardian Storm Squad
+    title: "Guardian Storm Squad (3rd ed. rulebook list)"
+    slot: Troops
+    page: 201
+    unit_type: infantry
+    profiles:
+      - {name: Guardian, printed_name: Guardian Storm, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 20, text: "5-20 Guardians"}
+    equipment: [shuriken-pistol, sword]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points: 5, unclear: true, note: "Printed 'melta bombs for +5 points' without 'per model'; recorded as a flat +5 for the squad."}
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 26, points_source: "Farseer entry, p. 198", requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's retinue"}
+    transport:
+      - {unit: wave-serpent, points: 110, requires: {size_max: 10}}
+    rules: [elr.warlocks, elr.wave-serpent-transport]
+    notes:
+      - No special weapons are offered to Storm Guardians in this list.
+      - Only a squad of ten models or fewer may take the Wave Serpent.
+
+  - id: rangers
+    name: Rangers
+    title: "Rangers (3rd ed. rulebook list)"
+    slot: Troops
+    page: 202
+    unit_type: infantry
+    profiles:
+      - {name: Ranger, points: 13, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 Rangers"}
+    equipment: [ranger-long-rifle, shuriken-pistol]
+    options: []
+    rules: [usr.infiltrate, elr.infiltrators]
+    notes:
+      - The Eldar long rifle counts as a sniper rifle and has no extra rule in this list.
+      - No cameleoline cloaks, no options and no Wave Serpent.

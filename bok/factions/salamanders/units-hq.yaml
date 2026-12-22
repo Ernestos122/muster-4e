@@ -1,0 +1,36 @@
+# Salamanders HQ (Codex Armageddon, p. 26). The book prints one HQ entry, the Salamanders Librarian, and it
+# holds only his psychic power; no profile is printed for him.
+# Parent units used unchanged apart from Sturdy (Initiative -1, see profile_modifiers in faction.yaml):
+# commander ("Space Marine Heroes") and command-squad.
+units:
+  - id: librarian
+    name: Chapter Librarian
+    title: "Chapter Librarian (Codex Armageddon)"
+    printed_name: Salamanders Librarian
+    slot: HQ
+    page: 26
+    inherits: librarian
+    replaces_parent: true
+    changes:
+      profile_changes: [{name: Librarian, I: 4, derived: true, basis: "parent Initiative 5 less 1 for sal.sturdy; not printed"}]
+      options_changed:
+        - {id: psychic-power, kind: psychic, text: "Has the Fury of the Salamander power, included in his cost.", unclear: true, note: "The entry prints the new power and nothing else. It does not say whether the Librarian keeps Smite as well. Reading used - Fury of the Salamander takes the place of Smite, as the chapter powers of the Blood Angels and Dark Angels supplements do."}
+      rules_added: [sal.sturdy, sal.self-reliant, sal.never-give-up, sal.artificers]
+    notes:
+      - Cost (60 points), the rest of the profile and Armoury access are as the Librarian in Codex Space Marines.
+      - Force weapon and psychic hood are still Armoury purchases.
+
+  - id: chaplain
+    name: Chapter Chaplain
+    title: "Chapter Chaplain (Codex Armageddon)"
+    slot: HQ
+    page: 26
+    inherits: chaplain
+    replaces_parent: true
+    changes:
+      profile_changes: [{name: Chaplain, I: 4, derived: true, basis: "parent Initiative 5 less 1 for sal.sturdy; not printed"}]
+      options_added:
+        - {id: thunder-hammer, kind: swap, who: all, gives_up: [crozius-arcanum], takes: [thunder-hammer], points: 0}
+      rules_added: [sal.sturdy, sal.self-reliant, sal.never-give-up, sal.artificers]
+    notes:
+      - Footnote to the list box - the crozius may be exchanged for a thunder hammer free of charge. Everything else is as the parent entry (70 points, rosarius).

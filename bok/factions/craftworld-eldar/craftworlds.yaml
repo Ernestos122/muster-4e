@@ -1,0 +1,204 @@
+# The five craftworld army list variants (Codex Craftworld Eldar, pp. 5, 7, 19, 21, 23).
+# Read from the page images. An army picks at most one variant and applies its `effects`
+# to the parent list (../eldar/). Unit ids without a file here are parent unit ids.
+#
+# `effects` is the machine-readable part. Each entry is one change to the army list:
+#   {units: [...], moves_to_slot: Slot}               the units are bought in this slot INSTEAD of their parent slot
+#   {force_organisation: {...}}                       replaces the mission's chart (same shape as battle.force-organisation)
+#   {adds_units: [...]}                               new units in this folder that only this variant may take
+#   {modifies_unit: <parent id>, entry: <id here>}    the parent unit is used with the changes in that `inherits` entry
+#   {replaces_unit: <parent id>, with: <id here>}     the parent unit cannot be taken; the new unit stands in for it
+#   {units: [...], adds_rule: <rule id>}              the units gain an army rule from faction.yaml
+#   {count_limit: {units: [...], max_equal_to_count_of: [...]}}
+#                                                     total selections of `units` may not exceed the number of
+#                                                     selections of the units in max_equal_to_count_of
+#   {compulsory_extra: {units: [...], count: N, outside_force_organisation: true}}
+#                                                     N selections that must be bought and that use no chart slot
+#   {adds_power: <power id>, to: [...]}               extra psychic power (psychic.yaml) for the named models
+#   {game_rule: <rule id>}                            changes how the game is played, nothing to validate in a list
+# `slot_map` is the result of applying the effects to the parent list: every unit the variant can
+# take, by slot. It is derived (and checked by script against the effects), given so the site can show it.
+# `parent_characters` = parent special characters whose own entry ties them to this craftworld.
+page: 3
+
+system:
+  id: cwe.craftworld.system
+  title: Craftworld army list variants
+  page: 3
+  summary: Five optional variants of the Codex Eldar army list, each built around one craftworld's style of war. An army uses the plain list or exactly one variant.
+  rule: cwe.using-the-variants
+  profiles_summary_page: 3
+
+craftworlds:
+  # ------------------------------------------------------------------ Iyanden (p. 5)
+  - id: cwe.craftworld.iyanden
+    name: Craftworld Iyanden
+    list_name: Iyanden Ghost Warriors
+    page: 5
+    summary: Wraithguard and Wraithlords form the core of the army as Troops, the living Eldar are pushed out to other slots, and Warlocks can become Spiritseers who steady the Wraithguard from a distance.
+    force_organisation: {chart: mission, see_also: [battle.force-organisation]}
+    effects:
+      - {units: [wraithguard, wraithlord], moves_to_slot: Troops}
+      - {units: [guardian-defender-squad], moves_to_slot: Heavy Support}
+      - {units: [guardian-storm-squad], moves_to_slot: Fast Attack}
+      - {units: [rangers, dire-avengers], moves_to_slot: Elites}
+      - count_limit: {units: [wraithlord], max_equal_to_count_of: [wraithguard]}
+        text: No more Wraithlords than units of Wraithguard.
+      - {modifies_unit: warlock-bodyguard, entry: iyanden-warlock-bodyguard}
+      - {adds_units: [spiritseer]}
+    uses_parent_units: all
+    removes_parent_units: []
+    new_units: [spiritseer]
+    modified_units: [iyanden-warlock-bodyguard]
+    rules: [cwe.ghostvoice, cwe.spiritseer-character]
+    slot_map:
+      HQ: [avatar, farseer, warlock-bodyguard, spiritseer]
+      Elites: [warp-spiders, striking-scorpions, howling-banshees, fire-dragons, rangers, dire-avengers]
+      Troops: [wraithguard, wraithlord]
+      Fast Attack: [guardian-jetbike-squadron, shining-spears, vyper-squadron, swooping-hawks, guardian-storm-squad]
+      Heavy Support: [falcon, fire-prism, war-walker-squadron, support-weapon-battery, dark-reapers, guardian-defender-squad]
+      Transport: [wave-serpent]
+    parent_characters: [iyanna-arienal]
+    notes:
+      - The only Troops are Wraithguard and Wraithlords, so the compulsory Troops choices must come from them; with the Wraithlord limit, at least one must be Wraithguard.
+      - Warlocks and Spiritseers take no slot; they are bought through a Farseer as in the parent list.
+      - Any number of the army's Warlocks may be upgraded to Spiritseers at +8 points each.
+
+  # ------------------------------------------------------------------ Saim-Hann (p. 7)
+  - id: cwe.craftworld.saim-hann
+    name: Craftworld Saim-Hann
+    list_name: Saim-Hann Wild Rider Host
+    page: 7
+    summary: A jetbike and skimmer army with its own Force Organisation chart, used in every mission, that makes Fast Attack compulsory and squeezes everything else. It adds the Wild Rider Chief and his Kinsmen as an HQ choice.
+    force_organisation:
+      chart: own
+      name: Wild Rider Force Organisation Chart
+      applies_to: all missions        # replaces whatever chart the scenario gives
+      page: 7
+      slots:
+        - {category: HQ, compulsory: 1, maximum: 2}
+        - {category: Elites, compulsory: 0, maximum: 1}
+        - {category: Troops, compulsory: 0, maximum: 3}
+        - {category: Fast Attack, compulsory: 2, maximum: 6}
+        - {category: Heavy Support, compulsory: 0, maximum: 1}
+      printed: "Compulsory: 1 HQ, 2 Fast Attack. Optional: 1 HQ, 1 Elites, 3 Troops, 4 Fast Attack, 1 Heavy Support."
+      see_also: [battle.force-organisation]
+    effects:
+      - {force_organisation: own}
+      - {units: [swooping-hawks], moves_to_slot: Elites}
+      - {adds_units: [wild-rider-chief, wild-rider-kinsmen]}
+      - {units: [wild-rider-chief, wild-rider-kinsmen, guardian-jetbike-squadron, vyper-squadron, wave-serpent, falcon, fire-prism], adds_rule: cwe.expert-pilots}
+      - {game_rule: cwe.wild-rider-deployment}
+    uses_parent_units: all
+    removes_parent_units: []
+    new_units: [wild-rider-chief, wild-rider-kinsmen]
+    modified_units: []
+    rules: [cwe.expert-pilots, cwe.wild-rider-deployment, cwe.chief-of-the-wild-riders]
+    slot_map:
+      HQ: [avatar, farseer, warlock-bodyguard, wild-rider-chief, wild-rider-kinsmen]
+      Elites: [warp-spiders, striking-scorpions, howling-banshees, fire-dragons, wraithguard, swooping-hawks]
+      Troops: [rangers, guardian-storm-squad, dire-avengers, guardian-defender-squad]
+      Fast Attack: [guardian-jetbike-squadron, shining-spears, vyper-squadron]
+      Heavy Support: [falcon, fire-prism, wraithlord, war-walker-squadron, support-weapon-battery, dark-reapers]
+      Transport: [wave-serpent]
+    parent_characters: [nuadhu-fireheart]
+    notes:
+      - No Troops are compulsory; the two compulsory non-HQ choices are Fast Attack.
+      - Shining Spears are not on the Expert Pilots list, although they ride jetbikes.
+      - The Kinsmen are bought with a Chief and share his HQ choice.
+
+  # ------------------------------------------------------------------ Alaitoc (p. 19)
+  - id: cwe.craftworld.alaitoc
+    name: Craftworld Alaitoc
+    list_name: Alaitoc Ranger Force
+    page: 19
+    summary: An army screened by Rangers. Two Rangers units are compulsory on top of the normal chart, Guardian-crewed units are capped by the number of Ranger units, each Ranger unit may disrupt the enemy before the battle, and veteran Path-finders are available as Elites.
+    force_organisation: {chart: mission, see_also: [battle.force-organisation]}
+    effects:
+      - compulsory_extra: {units: [rangers], count: 2, outside_force_organisation: true}
+        text: At least two Rangers units, paid for as normal, that neither fill nor use up any chart slot. The mission's own compulsory choices are still needed.
+      - count_limit: {units: [guardian-defender-squad, guardian-storm-squad, guardian-jetbike-squadron, vyper-squadron], max_equal_to_count_of: [rangers, path-finders]}
+        text: The four listed unit types together (not each) may not outnumber the army's Rangers and Path-finders units.
+      - {adds_units: [path-finders]}
+      - {game_rule: cwe.ranger-disruption}
+    uses_parent_units: all
+    removes_parent_units: []
+    new_units: [path-finders]
+    modified_units: []
+    rules: [cwe.ranger-disruption]
+    slot_map:
+      HQ: [avatar, farseer, warlock-bodyguard]
+      Elites: [warp-spiders, striking-scorpions, howling-banshees, fire-dragons, wraithguard, path-finders]
+      Troops: [rangers, guardian-storm-squad, dire-avengers, guardian-defender-squad]
+      Fast Attack: [guardian-jetbike-squadron, shining-spears, vyper-squadron, swooping-hawks]
+      Heavy Support: [falcon, fire-prism, wraithlord, war-walker-squadron, support-weapon-battery, dark-reapers]
+      Transport: [wave-serpent]
+    parent_characters: []
+    notes:
+      - Further Rangers units beyond the two extra ones are ordinary Troops choices.
+      - "The book's example: three Rangers units and one Path-finders unit allow four units in total from the capped list."
+      - The two compulsory Rangers units are Rangers units like any other, so they count toward the cap and each rolls for Ranger Disruption.
+
+  # ------------------------------------------------------------------ Biel-Tan (p. 21)
+  - id: cwe.craftworld.biel-tan
+    name: Craftworld Biel-Tan
+    list_name: Biel-Tan Swordwind
+    page: 21
+    summary: An Aspect Warrior army. Five Aspects join the Dire Avengers as Troops, Guardians and their kin become Elites, and the Avatar may be accompanied by a bodyguard of Exarchs, the Court of the Young King.
+    force_organisation: {chart: mission, see_also: [battle.force-organisation]}
+    effects:
+      - {units: [warp-spiders, striking-scorpions, howling-banshees, fire-dragons, dark-reapers], moves_to_slot: Troops}
+      - {units: [guardian-defender-squad, guardian-storm-squad, rangers, guardian-jetbike-squadron, vyper-squadron], moves_to_slot: Elites}
+      - {modifies_unit: avatar, entry: avatar-of-biel-tan}
+      - {adds_units: [court-of-the-young-king]}
+    uses_parent_units: all
+    removes_parent_units: []
+    new_units: [court-of-the-young-king]
+    modified_units: [avatar-of-biel-tan]
+    rules: [cwe.court-and-avatar, cwe.court-fearless]
+    slot_map:
+      HQ: [avatar, court-of-the-young-king, farseer, warlock-bodyguard]
+      Elites: [wraithguard, guardian-defender-squad, guardian-storm-squad, rangers, guardian-jetbike-squadron, vyper-squadron]
+      Troops: [dire-avengers, warp-spiders, striking-scorpions, howling-banshees, fire-dragons, dark-reapers]
+      Fast Attack: [shining-spears, swooping-hawks]
+      Heavy Support: [falcon, fire-prism, wraithlord, war-walker-squadron, support-weapon-battery]
+      Transport: [wave-serpent]
+    parent_characters: []
+    notes:
+      - Dire Avengers are already Troops in the parent list. Swooping Hawks and Shining Spears stay in Fast Attack and Wraithguard stay in Elites.
+      - The Court is bought with the Avatar and shares its HQ choice.
+
+  # ------------------------------------------------------------------ Ulthwe (p. 23)
+  - id: cwe.craftworld.ulthwe
+    name: Craftworld Ulthwe
+    list_name: Ulthwe the Damned
+    page: 23
+    summary: A seer-led army. A Seer Council of several Farseers and Warlocks replaces the ordinary Farseer, Aspect Warriors are capped by the number of Guardian squads, and Guardian squads taken as the compulsory Troops are better-trained Black Guardians at no extra cost.
+    force_organisation: {chart: mission, see_also: [battle.force-organisation]}
+    effects:
+      - count_limit: {units: [warp-spiders, striking-scorpions, howling-banshees, fire-dragons, dire-avengers, shining-spears, swooping-hawks, dark-reapers], max_equal_to_count_of: [guardian-defender-squad, guardian-storm-squad]}
+        text: No more Aspect Warrior squads than Guardian Defender and Storm squads together.
+      - {modifies_unit: guardian-defender-squad, entry: black-guardian-defender-squad, when: compulsory Troops choice}
+      - {modifies_unit: guardian-storm-squad, entry: black-guardian-storm-squad, when: compulsory Troops choice}
+      - {replaces_unit: farseer, with: seer-council}
+      - {adds_power: augment, to: [Seer Council Warlock]}
+    uses_parent_units: all
+    removes_parent_units: [farseer]
+    superseded_parent_units: [warlock-bodyguard]
+    superseded_note: The book replaces only the Farseer entry. Warlocks can only be bought with a Farseer, so in this list they come from the Seer Council; the parent Warlock Bodyguard entry still supplies their profile, weapons and powers.
+    new_units: [seer-council]
+    modified_units: [black-guardian-defender-squad, black-guardian-storm-squad]
+    rules: [cwe.seer-council, cwe.detaching-warlocks, cwe.black-guardians]
+    slot_map:
+      HQ: [avatar, seer-council]
+      Elites: [warp-spiders, striking-scorpions, howling-banshees, fire-dragons, wraithguard]
+      Troops: [rangers, guardian-storm-squad, dire-avengers, guardian-defender-squad]
+      Fast Attack: [guardian-jetbike-squadron, shining-spears, vyper-squadron, swooping-hawks]
+      Heavy Support: [falcon, fire-prism, wraithlord, war-walker-squadron, support-weapon-battery, dark-reapers]
+      Transport: [wave-serpent]
+    parent_characters: [eldrad-ulthran]
+    notes:
+      - Aspect Warrior squads are taken here to be the eight Aspect units of the parent list. Guardian Jetbike Squadrons and Support Weapon Batteries do not count as Guardian squads for the cap; the book names Defenders and Storm squads only.
+      - Black Guardian squads count as Guardian squads for the cap.
+      - "The book does not say how Eldrad Ulthran (parent characters.yaml: Ulthwe armies of 2,000 points or more, with a Warlock bodyguard) fits beside or inside the Seer Council. Left open."
+      - "Parent Q&A: when a mission targets the HQ leader, the Seer Council's leader is its Farseers, and all of them must be killed."

@@ -1,0 +1,132 @@
+# The Lost and the Damned Troops (Codex Eye of Terror, p. 44). Numbers read from the page images
+# (150 dpi; tables and option lines re-read at 220 dpi).
+units:
+  - id: traitors
+    name: Traitors
+    slot: Troops
+    slot_options: [Troops, Fast Attack]
+    slot_note: A squad mounted in a Rhino or Chimera is a Fast Attack choice instead of a Troops choice.
+    page: 44
+    unit_type: infantry
+    profiles:
+      - {name: Traitor, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 6, Sv: "5+"}
+      - {name: Agitator, points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 7, Sv: "5+"}
+    size: {min: 5, max: 15, text: "5-15 Traitors", compulsory_choice_size: 15}
+    equipment: [lasgun, frag-grenades]
+    options:
+      - id: basic-weapon
+        kind: swap
+        who: any
+        gives_up: [lasgun]
+        points: 0
+        choices: [{item: autogun, points: 0}, {item: shotgun, points: 0}, {items: [laspistol, close-combat-weapon], points: 0}, {items: [autopistol, close-combat-weapon], points: 0}]
+      - {id: icon-bearer, kind: upgrade, who: {models: 1}, becomes: Icon bearer, takes: [icon-bearer], points: 5}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [lasgun]
+        gives_up_note: "'Their weapon' - whichever basic weapon the model has."
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}, {item: sniper-rifle, points: 5}, {item: plasma-gun, points: 10}, {item: heavy-stubber, points: 10}, {item: grenade-launcher, points: 10}]
+      - id: weapon-team
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        choices: [{item: heavy-bolter, points: 10}, {item: lascannon, points: 20}, {item: autocannon, points: 15}, {item: mortar, points: 15}, {item: missile-launcher, points: 15}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: agitator, kind: upgrade, who: {models: 1}, becomes: Agitator, points: 10, unlocks: armoury, armoury_caps: {total: 15, lists: [single_handed_weapons, two_handed_weapons, wargear]}}
+      - {id: transport, kind: transport, who: all, requires: {size_max: 10, not_led_by: Champion in Terminator armour}, slot_change_when: {taken: true, slot: Fast Attack}, text: "Rhino +50 (Ballistic Skill 3) or Chimera +70; the squad then counts as Fast Attack"}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}, changes: {BS: 3}}
+    transport_borrowed:
+      - {faction: imperial-guard-3e, unit: chimera, points: 70, requires: {size_max: 10}}
+    led_by: [aspiring-champion]
+    rules: [ld.traitor-infiltrate, usr.infiltrate, ld.maximum-strength-traitors, ld.traitor-support-limit, ld.sentries, ld.icons-and-summoning, ld.veteran-skills]
+    unit_rules:
+      - id: ld.traitor-infiltrate
+        title: Infiltrate (Traitors)
+        page: 44
+        summary: A Traitor squad that is not led by a Chaos Space Marine Champion counts as having the Infiltrate veteran skill of Codex Chaos Space Marines.
+        points:
+          - It costs nothing and is the one exception to the rule that only Chaos Space Marines have Veteran skills.
+        see_also: [usr.infiltrate, csm.veteran-skills]
+    notes:
+      - A Traitor squad filling a compulsory Troops choice must have all 15 models - and so cannot take a transport, which needs 10 or fewer.
+      - Each Troops choice of Traitors allows one Traitor Recon or Traitor Tank unit from Codex Imperial Guard.
+      - The Agitator buys at most 15 points of weapons and wargear from the Chaos Space Marines Armoury; no Marks, Gifts or anything else. He may not be a Daemonvessel.
+      - The Rhino's price is the parent's; its Ballistic Skill is 3 here. The Chimera is the Codex Imperial Guard transport.
+      - Weapon profiles not in Codex Chaos Space Marines (lasgun, autogun, shotgun, sniper rifle, grenade launcher, mortar) are the Imperial Guard ones.
+      - "The transport condition reads 'not led by a Champion in Terminator armour'."
+
+  - id: mutants
+    name: Mutants
+    slot: Troops
+    page: 44
+    unit_type: infantry
+    profiles:
+      - {name: Mutant, points: 6, WS: 3, BS: 2, S: 3, T: "3(4)", W: 1, I: 3, A: "1(2)", Ld: 7, Sv: "5+"}
+      - {name: Mutant Boss, points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 3, BS: 2, S: 3, T: "3(4)", W: 2, I: 3, A: "2(3)", Ld: 8, Sv: "5+"}
+    size: {min: 15, max: 30, text: "15-30 Mutants"}
+    equipment: [mutant-weapons, frag-grenades]
+    options:
+      - id: squad-weapons
+        kind: swap
+        who: all
+        gives_up: [mutant-weapons]
+        choices: [{item: firearms, points: 0}, {item: autopistol, points: 1}, {item: laspistol, points: 1}]
+        points_basis: per model
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: icon-bearers, kind: upgrade, who: {models: 3}, becomes: Icon bearer, takes: [icon-bearer], points_per_model: 3}
+      - id: special-weapon
+        kind: add
+        who: {models: 2}
+        choices: [{item: flamer-equivalent, points: 3}, {item: heavy-stubber, points: 5}]
+      - {id: boss, kind: upgrade, who: {models: 1}, becomes: Mutant Boss, points: 10, unlocks: armoury, armoury_caps: {total: 15, lists: [single_handed_weapons, two_handed_weapons, wargear]}}
+      - id: blessing
+        kind: skill
+        who: all
+        max_choices: 1
+        choices: [{item: bloated, points: 3}, {item: burly, points: 3}, {item: horrifying, points: 2}, {item: leaping, points: 6}]
+        points_basis: per model
+    led_by: [aspiring-champion]
+    rules: [ld.blessings-of-the-gods, ld.sentries, ld.icons-and-summoning, ld.veteran-skills, csm.toughness-and-instant-death]
+    notes:
+      - "Toughness is printed 3(4) and Attacks 1(2), 2(3) for the Boss: the bracketed values include the Daemonic Resilience and Daemonic Mutation every Mutant has. Both are stored as printed. The bracketed value is the one used in play; the first Toughness value is the one used for Instant Death."
+      - Their mixed hand weapons count as one close combat weapon, so there is no bonus Attack for two weapons.
+      - The whole squad changes weapons together - firearms for nothing, or an autopistol or laspistol at +1 point per model.
+      - The Boss buys at most 15 points of weapons and wargear from the Chaos Space Marines Armoury. He may not be a Daemonvessel.
+      - No transport and no Veteran skills.
+      - With the Leaping blessing the squad moves as cavalry.
+
+  - id: plague-zombies
+    name: Plague Zombies
+    slot: Troops
+    page: 44
+    unit_type: infantry
+    variant_of: mutants
+    profiles:
+      - {name: Plague Zombie, points: 9, derived: true, derived_from: "Mutant 6 + Bloated blessing 3", WS: 3, BS: 2, S: 3, T: "3(4)", W: 1, I: 3, A: "1(2)", Ld: 7, Sv: "4+"}
+    size: {min: 15, max: 30, text: "15-30, as Mutants"}
+    equipment: [mutant-weapons, frag-grenades, bloated]
+    options:
+      - {id: icon-bearers, kind: upgrade, who: {models: 3}, becomes: Icon bearer, takes: [icon-bearer], points_per_model: 3, unclear: true, note: "The box bars weapon upgrades and a Boss only. Reading used - icon bearers stay available; krak grenades count as a weapon upgrade and do not"}
+    led_by: [aspiring-champion]
+    rules: [ld.plague-zombies, usr.fearless, ld.blessings-of-the-gods, ld.sentries, ld.icons-and-summoning]
+    notes:
+      - The book prints no separate profile. This is the Mutant line with the Bloated blessing applied, and the 9 points is 6 + 3 worked out from the two printed prices.
+      - No weapon upgrades and no Boss.
+      - Fearless - they pass every Morale check and Leadership test and cannot be pinned.
+      - They always move as if in difficult terrain.
+      - Bloated is their one blessing, so no other may be added.
+
+  - id: gibbering-hordes
+    name: Gibbering Hordes
+    slot: Troops
+    page: 42
+    inherits: nurglings
+    replaces_parent: true
+    changes:
+      name: Gibbering Hordes
+      army_limit: null              # the parent's one unit per Nurgle-marked unit or character is lifted
+      rules_removed: [csm.children-of-father-nurgle]
+      rules_added: [ld.gibbering-hordes]
+    notes:
+      - Played in every other way as the parent's Nurglings (profile, price, size, Mischievous, the swarm rules).

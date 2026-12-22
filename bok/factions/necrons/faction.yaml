@@ -1,0 +1,159 @@
+# Necrons: period army list, from Codex Necrons (3rd edition, 2002).
+# Rules text is summarised in plain words; all numbers were read from the page images.
+faction:
+  id: necrons
+  name: Necrons
+  kind: period
+  source: {book: codex-necrons, pdf_page_offset: 2}   # PDF page = printed page + 2
+  strategy_rating: 3            # printed p. 12; matches battle.strategy-ratings
+  status: complete
+  qa: qa.yaml                   # Chapter Approved Codex Necrons Q&A v2.0
+  not_extracted:                # in the book but outside the army list
+    - "Campaign play, new Battle Honours, Necron Tomb World terrain chart and the Tomb Raid mission (printed pp. 60-62)"
+
+# The book marks units with a 'Necron' special rule. Only those models use We'll Be
+# Back and only they are counted for Phase Out. Units carry the id nec.necron.
+army_rules:
+  - id: nec.necron
+    title: Necron
+    page: 13
+    summary: Marker rule printed in a unit's profile. Models that have it can self-repair with We'll Be Back and are the only models counted for Phase Out.
+    points:
+      - "Has it: Necron Lord, Immortals, Flayed Ones, Warriors, Wraiths, Destroyers, Heavy Destroyers."
+      - "Does not have it: C'tan, Pariahs, Scarab Swarms, Tomb Spyders, Monolith."
+    see_also: [nec.well-be-back, nec.phase-out]
+
+  - id: nec.well-be-back
+    title: We'll Be Back!
+    page: 13
+    summary: A Necron that drops to 0 Wounds, or would be removed as a casualty for any other reason, is laid on its side where it fell. At the start of each Necron turn it rolls a D6 and on 4+ stands back up with 1 Wound.
+    points:
+      - Downed models ignore coherency and cannot be attacked or affected in any way.
+      - On a roll of 1-3 the model is removed as a normal casualty.
+      - No roll is allowed if the model was destroyed by a close combat weapon that permits no armour save, or by a weapon whose Strength is double its Toughness. A Resurrection Orb lifts both restrictions.
+      - The downed model needs another model of the same type within 6" (it need not be from the same unit) to make the roll.
+      - A repaired model is placed at once in coherency with the nearest unit of its own type and belongs to that unit for the rest of the game.
+      - If that unit is locked in close combat, the model may be placed in the fight against any of the unit's current opponents, but it may not contact a fresh enemy unit and does not count as charging.
+      - When several attacks land at the same time, resolve the ones that prevent self-repair first.
+      - "Necron Lord: needs no other model within 6\" and stands up with 1 Wound, not 3. If his last Wound went to a no-save close combat weapon or a double-Toughness weapon he only rolls if he, or another Lord within 6\", has a Resurrection Orb."
+      - "Tomb Spyders: a model with no same-type model within 6\" may still roll if a Tomb Spyder is within 12\" and another model of its type is somewhere on the table. If it recovers it joins that model's unit immediately."
+      - "Victory Points: compare only a unit's starting strength with its final strength. Models gained from or lost to other units by self-repair are not tracked separately."
+    see_also: [nec.necron, shooting.instant-death, assault.special-attacks, battle.victory-points]
+
+  - id: nec.phase-out
+    title: Phase Out
+    page: 13
+    summary: If the army is reduced to 25% or less of its starting number of Necron models, the whole army vanishes and the enemy wins automatically, whatever the mission's victory conditions.
+    points:
+      - Count only models with the Necron rule, both for the starting total and for the losses.
+      - "The printed example: an army of 50 Necron models phases out when 12 or fewer remain."
+      - Checked at the start of the Necron turn, after all We'll Be Back rolls have been made.
+      - When it happens every model in the army goes, including those without the Necron rule.
+      - Waived when the Necrons are the attacker in a mission using the Sustained Attack rule (see nec.sustained-attack).
+    see_also: [nec.necron, nec.well-be-back, nec.sustained-attack]
+
+  - id: nec.chain-teleportation
+    title: Chain Teleportation
+    page: 13
+    scope: all models in the army
+    summary: No unit or model may make more than one teleport move in a single turn, whatever the means.
+    points:
+      - Teleport moves are Deep Strike, the Monolith portal and the Veil of Darkness.
+      - "Example of what is banned: moving a squad with the Veil to within 18\" of a Monolith and then taking it through the portal in the same turn."
+
+  - id: nec.fighting-the-necrons
+    title: Fighting the Necrons
+    page: 13
+    scope: all models in the army
+    summary: Necrons have no special immunity to weapons that rely on poison or nerve effects. Sniper rifles, agonisers and similar weapons work on them exactly as on other troops.
+    see_also: [weapons.sniper]
+
+  - id: nec.morale
+    title: Morale
+    page: 13
+    scope: all models in the army
+    summary: Necrons take Leadership tests, Morale checks and Pinning tests like any other troops, unless a unit's own rules say otherwise.
+    points:
+      - Self-repaired models that are still separated from the main body of their unit are ignored when checking whether the unit is in coherency.
+    see_also: [morale.morale-check, weapons.pinning, movement.coherency]
+
+  - id: nec.sentries
+    title: Sentries
+    page: 12
+    summary: In missions that call for sentries the Necron player uses ten Necron Warriors, and those Warriors do not get We'll Be Back.
+
+  - id: nec.sustained-attack
+    title: Sustained Attack scenario special rule
+    page: 12
+    summary: When the Necrons attack in a mission that uses the Sustained Attack special rule (Meat Grinder, for example), the 25% Phase Out rule does not apply.
+    see_also: [nec.phase-out]
+
+  - id: nec.no-capture
+    title: Capturing Necrons
+    page: 12
+    summary: No enemy army ever scores bonus Victory Points for capturing Necrons; they simply phase out.
+
+  - id: nec.experience
+    title: Experience
+    page: 12
+    summary: Necrons and C'tan never gain experience in campaigns, and Necron vehicles have no Leadership value.
+
+  - id: nec.gauss-weapons
+    title: Gauss weapons
+    page: 14
+    summary: A gauss weapon always wounds on a to-wound roll of 6 and always causes at least a glancing hit on an armour penetration roll of 6, however tough the target.
+    points:
+      - "Against non-vehicles: a 6 to wound succeeds whatever the Toughness, even on a target the weapon could not normally hurt or one immune to weapons below a set Strength. Saves are taken as normal."
+      - "Against vehicles: a 6 on the penetration D6 is a glancing hit even if the Armour Value is out of reach. A roll that beats the armour anyway is just the normal penetrating hit, with no extra glancing hit."
+      - Where only glancing hits are possible (hull down, smoke, an Ork kustom force field) the 6 still glances.
+      - A glancing hit that exists only because of this rule stays glancing, even on vehicles that treat glancing hits as penetrating.
+    see_also: [shooting.roll-to-wound, vehicles.armour-penetration, vehicles.damage-tables]
+
+  # --- Abilities shared by every C'tan (printed p. 27) ---
+  - id: nec.ctan
+    title: C'tan
+    page: 27
+    summary: An army may include one C'tan (0-1), which takes up an HQ choice. It is a special character and an independent character, limited by Above All Others.
+    points:
+      - The Q&A confirms no opponent's permission is needed to field one.
+    see_also: [characters.special, nec.ctan-above-all-others]
+
+  - id: nec.ctan-monstrous-creature
+    title: "C'tan: Monstrous Creature"
+    page: 27
+    summary: A C'tan is a monstrous creature. Its close combat attacks ignore armour saves and invulnerable saves, and roll 2D6 for armour penetration against vehicles.
+    see_also: [unit-types.monstrous-creatures, nec.ctan-necrodermis]
+
+  - id: nec.ctan-immune-to-natural-law
+    title: Immune to Natural Law
+    page: 27
+    summary: A C'tan ignores terrain when it moves and floats over impassable terrain, but cannot hide 'inside' an object to avoid being shot.
+    points:
+      - Counts as having frag grenades when attacking models in or behind cover, so it strikes simultaneously.
+    see_also: [assault.grenades, assault.cover]
+
+  - id: nec.ctan-necrodermis
+    title: Necrodermis
+    page: 27
+    summary: A C'tan has a 4+ invulnerable save. When it loses its last Wound the necrodermis bursts, and every model within D6" takes a Strength 6 hit with no armour save.
+    points:
+      - A wraithcannon that would cause instant death instead inflicts one wound, against which the invulnerable save may not be used.
+      - A C'tan phase sword or phase knife that strikes a C'tan inflicts no wound and is absorbed, disarming the attacker.
+    see_also: [shooting.invulnerable-saves]
+
+  - id: nec.ctan-drain-life
+    title: Drain Life
+    page: 27
+    summary: A model reduced to 0 Wounds by a C'tan's close combat attacks cannot be brought back or healed by bionics, a narthecium, an exsanguinator or any similar wargear.
+
+  - id: nec.ctan-manifestation
+    title: Manifestation
+    page: 27
+    summary: A unit that wants to assault a C'tan must first pass a Leadership test; if it fails it may not assault at all that turn.
+    see_also: [core.leadership-test, assault.declare-charges]
+
+  - id: nec.ctan-above-all-others
+    title: Above All Others
+    page: 27
+    summary: A C'tan may never join a friendly unit, and enemy shooters may pick it out as a target even when it is within 6" of other targets. Range, line of sight and all other targeting limits still apply.
+    see_also: [characters.joining, characters.shooting]

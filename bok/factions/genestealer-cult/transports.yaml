@@ -1,0 +1,46 @@
+# Genestealer Cult transports (Genestealer Cult list, pp. 8 and 13). Numbers read from the page images.
+# Both are bought with a unit and use no Force Organisation slot of their own.
+# The Captured Rhino is a Heavy Support entry (units-heavy-support.yaml).
+units:
+  - id: coven-limousine
+    name: Coven Limousine
+    printed_name: Transport Coven Limousine
+    slot: Transport
+    page: 8
+    unit_type: vehicle
+    vehicle: {points: 15, front: 10, side: 10, rear: 10, BS: 2, type: [open-topped], printed_type: "Generic vehicle", max_move: 12, tank_shock: false, transport: 8, transport_note: "Magus or Hierarch with bodyguard, up to 8 models in all; or the Patriarch and up to 5 Genestealers", crew: Brood Brother driver}
+    equipment: []
+    options: []
+    available_to: [genestealer-magus, genestealer-hierarch, genestealer-patriarch]
+    requires: a bodyguard
+    rules: [vehicles.transports, vehicles.open-topped, gc.limousine]
+    unit_rules:
+      - id: gc.limousine
+        title: Coven Limousine
+        summary: An unarmed vehicle that moves at most 12" in the Movement phase, cannot Tank Shock and counts as open-topped. It is exempt from Poor Maintenance and can never take vehicle upgrades.
+        points:
+          - It has no weapons; the passengers may fire from it.
+        see_also: [vehicles.movement, vehicles.tank-shock, vehicles.passengers-firing, gc.poor-maintenance]
+    notes:
+      - "+15 points, added to a Magus, Patriarch or Hierarch who has a bodyguard."
+      - "A bodyguard of more than 7 Initiates, or more than 5 Genestealers, does not fit with its leader."
+      - "It is the one vehicle that may carry the Patriarch and Genestealers (gc.transport-restrictions)."
+      - BS 2 is printed although the vehicle has no weapons.
+
+  - id: cult-truck
+    name: Cult Truck
+    printed_name: Truck / Battle Truck
+    slot: Transport
+    page: 13
+    unit_type: vehicle
+    vehicle: {points: 20, front: 9, side: 9, rear: 9, BS: 2, type: [fast, open-topped], transport: 12, crew: Brood Brother Initiates}
+    equipment: []
+    options: []
+    available_to: [genestealer-hybrids, brood-brothers-comrades, cult-truckers]
+    rules: [vehicles.transports, vehicles.open-topped, gc.poor-maintenance, gc.transport-restrictions]
+    notes:
+      - "+20 points. Bought by a Genestealer Hybrids unit of 12 models or fewer, by a Brood Brothers Comrades unit, or as the compulsory vehicle of a Cult Truckers choice."
+      - "The entry lists no weapons or upgrades for the truck. The errata in Citadel Journal 41 gives the Cult Truckers' truck a heavy stubber (+8) and four vehicle upgrades; it says nothing of trucks bought as transports by other units."
+      - Subject to Poor Maintenance like every Cult vehicle except the Limousine.
+    unclear: true
+    note: "No transport capacity is printed. Reading used: 12 models, the largest unit the article lets ride in one (Hybrids, p. 9). The background text mentions a heavy stubber on trucks, but the entry gives the truck no weapon."

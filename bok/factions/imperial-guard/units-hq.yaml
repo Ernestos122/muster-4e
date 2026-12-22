@@ -1,0 +1,252 @@
+# Imperial Guard HQ (Codex Imperial Guard, pp. 38-41). All numbers read from page images.
+#
+# Extra fields used in every Imperial Guard units file (beyond schema v1):
+#   platoon          - on a platoon entry. The entry's own profiles, size, equipment and options describe the
+#                      platoon's Command squad; `platoon.sub_units` lists the other squads bought with it and how
+#                      many. The whole platoon is ONE Force Organisation choice (ig.platoons).
+#   sub_unit_of      - on a squad that is only ever bought inside the listed platoons. It never takes a slot of
+#                      its own; `slot` only shows the section of the book it belongs to.
+#   squad_points     - fixed price of a squad at its printed size. Profiles covered by that price carry
+#                      `points: 0, included: true` (printed as a dash in the book).
+#   upgrade_cost     - a model upgraded in place (printed "+6"); `points` keeps the printed form.
+#   uses_slot: false - Advisors: bought on top of the HQ choices (ig.advisors).
+#   restricted       - the doctrine that must be bought before the entry may be used by a regiment built with
+#                      doctrines (doctrines.yaml). Armies that do not use doctrines ignore it.
+#   limit_per        - a limit counted against another entry ("one per Infantry Platoon").
+#   who: {models: 2, forms: heavy-weapon-crew} - two models crew one heavy weapon; the price is per crew.
+#   applies_to       - the profile an option is for, when the unit has several.
+#   excludes: {option: [...]} on a per-model option - the same model may not also be used for those options.
+#   officers_only_items: true - the model may buy Armoury items marked "Officers only".
+# Special weapons are encoded as replacing the model's basic gun where that gun is fixed, and heavy weapon
+# crews as an addition; the book says only "may be armed with" (see ig.call.weapons-given-up in faction.yaml).
+_heavy_crew: &heavy_crew
+  id: heavy-weapon-crew
+  kind: add
+  who: {models: 2, forms: heavy-weapon-crew}
+  applies_to: Guardsman
+  choices: [{item: lascannon, points: 25}, {item: autocannon, points: 15}, {item: missile-launcher, points: 15}, {item: mortar, points: 10}, {item: heavy-bolter, points: 10}]
+_special: &special
+  id: special-weapon
+  kind: swap
+  who: any
+  applies_to: Guardsman
+  gives_up: []
+  gives_up_note: The model's lasgun, or laspistol and close combat weapon (not stated in the book).
+  choices: [{item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: grenade-launcher, points: 8}, {item: flamer, points: 6}]
+  excludes: {option: heavy-weapon-crew}
+_guardsman: &guardsman {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+
+units:
+  - id: command-platoon
+    name: Command Platoon
+    title: "Command Platoon (Codex Imperial Guard 2003)"
+    slot: HQ
+    limit: "1"
+    limit_note: "Headed '1 Command Platoon': every army has exactly one. The Q&A lets an all-Last Chancers force led by Schaeffer do without it."
+    slot_note: "One HQ choice made of this Command squad plus 0-5 Support squads: up to two each of Fire Support, Anti-tank, Mortar and Special Weapons squads, and up to one Sentinel squadron."
+    page: "38-39"
+    unit_type: infantry
+    # The fields below describe the Command squad.
+    profiles:
+      - {name: Heroic Senior Officer, points: 70, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "5+"}
+      - {name: Senior Officer, points: 55, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 8, Sv: "5+"}
+      - {name: Junior Officer, points: 40, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+", summary_differs: "Summary (p. 63) prints WS 4 BS 4; see ig.call.junior-officer-profile"}
+      - {name: Veteran, points: "+6", upgrade_cost: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - *guardsman
+    size: {min: 5, max: 5, text: "One Officer and four Guardsmen. The Officer's price includes the four Guardsmen"}
+    composition:
+      - {profile_one_of: [Heroic Senior Officer, Senior Officer, Junior Officer], min: 1, max: 1, role: Officer}
+      - {profile: Guardsman, min: 4, max: 4, note: "Any of them may be upgraded to Veterans"}
+    equipment: [lasgun]
+    equipment_exceptions: [{who: Officer, equipment: [laspistol, close-combat-weapon]}]
+    options:
+      - {id: officer-armoury, kind: armoury, who: {named: Officer}, officers_only_items: true, wargear_points_cap: {Heroic Senior Officer: 100, Senior Officer: 100, Junior Officer: 50}}
+      - {id: pistol-and-ccw, kind: swap, who: any, applies_to: Guardsman, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, applies_to: Guardsman, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, applies_to: Guardsman, takes: [krak-grenades], points_per_model: 2}
+      - *heavy_crew
+      - *special
+      - {id: vox-caster, kind: add, who: {models: 1}, applies_to: Guardsman, takes: [vox-caster], points: 5, excludes: {option: [heavy-weapon-crew, special-weapon]}}
+      - {id: master-vox, kind: swap, who: {models: 1}, gives_up: [vox-caster], takes: [master-vox], points: 20, requires: {option: vox-caster}, note: "Command Platoon only; 25 points in total with the vox-caster"}
+      - {id: veteran, kind: upgrade, who: any, applies_to: Guardsman, becomes: Veteran, points_per_model: 6, unlocks: armoury, wargear_points_cap: 50, excludes: {option: [heavy-weapon-crew, special-weapon, vox-caster]}}
+      - id: veteran-specialist
+        kind: upgrade
+        who: {models: 2}
+        applies_to: Veteran
+        requires: {option: veteran}
+        choices:
+          - {becomes: Standard Bearer, item: company-standard, points: 5, note: "Command Platoon only. May buy the regimental standard from the Armoury"}
+          - {becomes: Medic, item: medi-pack, points: 5}
+    transport:
+      - {unit: chimera, points: 70, note: "Carries the Command squad and its Officer"}
+    rules: [characters.types, ig.officer-and-squad, ig.officer-leadership, ig.platoons]
+    platoon:
+      counts_as: One HQ choice
+      command_squad: this entry
+      sub_units_total: {min: 0, max: 5}
+      sub_units:
+        - {unit: fire-support-squad, min: 0, max: 2}
+        - {unit: anti-tank-squad, min: 0, max: 2}
+        - {unit: mortar-squad, min: 0, max: 2}
+        - {unit: special-weapons-squad, min: 0, max: 2}
+        - {unit: sentinel-squadron, min: 0, max: 1, note: "Headed '0-1 Sentinel Support Squadron'; uses the Fast Attack entry on p. 47 without taking a Fast Attack slot"}
+    notes:
+      - The first Advisor of each type must join this squad (ig.advisors).
+      - Any of the three Officer ranks may lead the Command Platoon. Platoon Command squads elsewhere are always led by a Junior Officer.
+
+  - id: fire-support-squad
+    name: Fire Support Squad
+    title: "Fire Support Squad (Codex Imperial Guard 2003)"
+    slot: HQ
+    sub_unit_of: [command-platoon, heavy-weapons-platoon]
+    slot_note: Support squad. Bought only as part of a Command Platoon (0-2) or a Heavy Weapons Platoon; never a choice by itself.
+    page: 38
+    unit_type: infantry
+    squad_points: 35
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen forming three heavy weapon crews. 35 points plus the three heavy weapons"}
+    equipment: [lasgun]
+    options:
+      - {id: heavy-weapons, kind: add, who: {crews: 3, models_per_crew: 2}, required: true, each_crew_chooses: true, choices: [{item: heavy-bolter, points: 15}, {item: autocannon, points: 20}], note: "Compulsory: each of the three crews takes one, priced per crew"}
+    rules: [ig.heavy-weapon-crew, ig.platoons]
+
+  - id: anti-tank-squad
+    name: Anti-tank Support Squad
+    title: "Anti-tank Support Squad (Codex Imperial Guard 2003)"
+    slot: HQ
+    sub_unit_of: [command-platoon, heavy-weapons-platoon]
+    slot_note: Support squad. Bought only as part of a Command Platoon (0-2) or a Heavy Weapons Platoon; never a choice by itself.
+    page: 38
+    unit_type: infantry
+    squad_points: 35
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen forming three heavy weapon crews. 35 points plus the three heavy weapons"}
+    equipment: [lasgun]
+    options:
+      - {id: heavy-weapons, kind: add, who: {crews: 3, models_per_crew: 2}, required: true, each_crew_chooses: true, choices: [{item: lascannon, points: 25}, {item: missile-launcher, points: 20}], note: "Compulsory: each of the three crews takes one, priced per crew"}
+    rules: [ig.heavy-weapon-crew, ig.platoons]
+
+  - id: mortar-squad
+    name: Mortar Support Squad
+    title: "Mortar Support Squad (Codex Imperial Guard 2003)"
+    slot: HQ
+    sub_unit_of: [command-platoon, heavy-weapons-platoon]
+    slot_note: Support squad. Bought only as part of a Command Platoon (0-2) or a Heavy Weapons Platoon; never a choice by itself.
+    page: 38
+    unit_type: infantry
+    squad_points: 80
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen forming three heavy weapon crews. 80 points for the squad"}
+    equipment: [lasgun, mortar]
+    equipment_note: Three mortars, one per two-man crew, included in the 80 points.
+    options: []
+    rules: [ig.heavy-weapon-crew, ig.platoons]
+
+  - id: special-weapons-squad
+    name: Special Weapons Support Squad
+    slot: HQ
+    sub_unit_of: [command-platoon]
+    slot_note: Support squad. Bought only as part of a Command Platoon (0-2); never a choice by itself.
+    restricted: ig.doctrine.restricted.special-weapon-squads
+    page: 39
+    unit_type: infantry
+    squad_points: 35
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen. 35 points plus weapons"}
+    equipment: [lasgun]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        gives_up: []
+        gives_up_note: The model's lasgun, or laspistol and close combat weapon ("replace their weaponry").
+        choices: [{item: meltagun, points: 15}, {item: flamer, points: 9}, {item: grenade-launcher, points: 12}, {item: sniper-rifle, points: 10}, {item: demolition-charge, points: 10, max_per_unit: 1}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 5}
+    rules: [ig.platoons]
+    notes:
+      - Special weapons cost more here than in other squads (meltagun 15, flamer 9, grenade launcher 12).
+      - The grenade options are joined by 'or' in the book.
+
+  # ------------------------------------------------------------------ Advisors (ig.advisors)
+  - id: sanctioned-psyker
+    name: Sanctioned Psyker
+    title: "Sanctioned Psyker (Codex Imperial Guard 2003)"
+    slot: HQ
+    uses_slot: false
+    advisor: true
+    limit: "0-5"
+    restricted: ig.doctrine.restricted.sanctioned-psykers
+    page: 40
+    unit_type: infantry
+    profiles:
+      - {name: Sanctioned Psyker, points: 12, WS: 2, BS: 2, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 1, text: "Each Psyker is bought singly and joins a separate unit"}
+    equipment: [laspistol, close-combat-weapon]
+    options:
+      - {id: armoury, kind: armoury, who: all, wargear_points_cap: 50}
+      - {id: psychic-power, kind: psychic, text: "One power rolled at random on the Sanctioned Psyker table (psychic.yaml). No cost."}
+    rules: [ig.advisors, ig.its-for-your-own-good, characters.psychic-powers, characters.perils]
+
+  - id: commissar
+    name: Commissar
+    title: "Commissar (Codex Imperial Guard 2003)"
+    slot: HQ
+    uses_slot: false
+    advisor: true
+    limit: "0-5"
+    page: 41
+    unit_type: infantry
+    profiles:
+      - {name: Commissar, points: 40, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1, text: "Each Commissar is bought singly and joins a separate unit"}
+    equipment: [laspistol, close-combat-weapon]
+    options:
+      - {id: armoury, kind: armoury, who: all, officers_only_items: true, wargear_points_cap: 50}
+    rules: [ig.advisors, ig.its-for-your-own-good, ig.summary-execution]
+    notes:
+      - If the Officer he is attached to has a Chimera, the Commissar may ride in it.
+    unit_rules:
+      - id: ig.summary-execution
+        title: Summary Execution
+        page: 41
+        summary: When a unit with a Commissar fails a Morale check for any reason, he executes the Officer or Sergeant leading it. That model is removed as a casualty, the check counts as passed, and the unit fights on under the Commissar.
+        points:
+          - While the unit's own Officer or Sergeant is alive, the Commissar's presence adds +1 to that leader's Leadership for tests affecting the unit.
+          - "Q&A: the +1 lasts only while that leader lives. Once he is dead the unit uses the Commissar's own Leadership of 10."
+          - "Q&A: with a Commissar in the Command squad, the +1 also applies to the Leadership the Officer lends to units within 12\"."
+        see_also: [morale.morale-check]
+
+  - id: priest
+    name: Priest
+    slot: HQ
+    uses_slot: false
+    advisor: true
+    limit: "0-5"
+    limit_note: "The heading reads 0-5; the entry text itself gives no number."
+    restricted: ig.doctrine.restricted.priests
+    page: 41
+    unit_type: infantry
+    profiles:
+      - {name: Priest, points: 40, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 8, Sv: "-", summary_differs: "Summary (p. 63) prints WS 4 BS 4; the Q&A says the entry is right"}
+    size: {min: 1, max: 1, text: "Each Priest is bought singly and is attached to a unit"}
+    equipment: [close-combat-weapon]
+    options:
+      - {id: armoury, kind: armoury, who: all, officers_only_items: false, wargear_points_cap: 50}
+    rules: [ig.advisors, ig.fanatical, ig.righteous-fury]
+    unit_rules:
+      - id: ig.fanatical
+        title: Fanatical
+        page: 41
+        summary: While the Priest lives, he and the unit he is assigned to may re-roll failed rolls to hit, once, in a turn in which they charge.
+      - id: ig.righteous-fury
+        title: Righteous Fury
+        page: 41
+        summary: A unit that includes a Priest must charge in the Assault phase if an enemy is within reach, and always counts as having moved, so it can never fire heavy weapons.
+        see_also: [weapons.heavy, assault.declare-charges]

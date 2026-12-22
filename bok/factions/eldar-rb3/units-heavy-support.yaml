@@ -1,0 +1,125 @@
+# Eldar Heavy Support (3rd edition rulebook list, printed pp. 204-206). Read from page images, checked against the summary on p. 196.
+units:
+  - id: falcon
+    name: Falcon
+    title: "Falcon (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 204
+    unit_type: vehicle
+    vehicle: {points: 120, points_note: "plus weapons", front: 12, side: 12, rear: 10, BS: 3, type: [fast, skimmer, tank], transport: 6, transport_note: "6 models; not an Avatar, Wraithguard, models on jetbikes or other vehicles"}
+    equipment: [twin-linked-shuriken-catapults, pulse-laser]
+    options:
+      - id: second-weapon
+        kind: choose
+        who: all
+        required: true
+        choices: [{item: shuriken-cannon, points: 20}, {item: scatter-laser, points: 25}, {item: missile-launcher, points: 30}, {item: lascannon, points: 35}, {item: plasma-cannon, points: 35}]
+      - {id: catapults-to-cannon, kind: swap, who: all, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 20}
+    rules: [vehicles.skimmers, vehicles.transports]
+    notes:
+      - The 120 points do not include the compulsory second weapon, so the cheapest Falcon is 140 points.
+      - The pulse laser counts as a twin-linked lascannon.
+      - A Heavy Support choice in its own right, not a dedicated transport.
+
+  - id: fire-prism
+    name: Fire Prism
+    title: "Fire Prism (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 205
+    unit_type: vehicle
+    vehicle: {points: 115, front: 12, side: 12, rear: 10, BS: 3, type: [fast, skimmer, tank]}
+    equipment: [twin-linked-shuriken-catapults, prism-cannon]
+    options:
+      - {id: catapults-to-cannon, kind: swap, who: all, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 20}
+    rules: [vehicles.skimmers]
+
+  - id: wraithlord
+    name: Wraithlord
+    title: "Wraithlord (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 205
+    unit_type: monstrous-creature
+    unit_type_note: "The entry names no unit type. It has a Toughness profile, two Dreadnought close combat weapons and its own shooting rule; the 4th edition rulebook names the Wraithlord as a monstrous creature."
+    profiles:
+      - {name: Wraithlord, points: 75, WS: 4, BS: 4, S: 10, T: 7, W: 3, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon]
+    options:
+      - {id: fist-weapons, kind: choose, who: all, required: true, count: 2, points: 0, choices: [{item: flamer}, {item: shuriken-catapult}], text: "Each of the two fists holds a flamer or a shuriken catapult"}
+      - id: heavy-weapon
+        kind: add
+        who: all
+        choices: [{item: shuriken-cannon, points: 25}, {item: scatter-laser, points: 30}, {item: missile-launcher, points: 35}, {item: lascannon, points: 45}, {item: plasma-cannon, points: 45}, {item: d-cannon, points: 45}]
+    rules: [usr.fearless, elr.implacable-advance]
+    notes:
+      - Strength 10 and 3 Attacks are printed without brackets; the profile already includes the two Dreadnought close combat weapons.
+      - The heavy weapon is optional and only one may be taken.
+      - "Fearless as printed here: automatically passes any Leadership test or Morale check."
+      - Toughness 7 as printed in both the entry and the summary (the Codex Eldar version is 8).
+
+  - id: war-walker-squadron
+    name: War Walker Squadron
+    title: "War Walker Squadron (3rd ed. rulebook list)"
+    printed_name: War Walker
+    slot: Heavy Support
+    page: 205
+    unit_type: vehicle
+    vehicle: {points: 45, WS: 3, BS: 3, S: 5, front: 14, side: 10, rear: 10, I: 4, A: 2, type: [walker, open-topped]}
+    size: {min: 1, max: 1, unclear: true, note: "No squadron size is printed; read as a single War Walker per choice."}
+    equipment: []
+    options:
+      - id: weapons
+        kind: choose
+        who: all
+        required: true
+        count: 2
+        choices: [{item: shuriken-cannon, points: 20}, {item: scatter-laser, points: 25}, {item: missile-launcher, points: 25}, {item: lascannon, points: 35}, {item: plasma-cannon, points: 35}]
+    rules: [vehicles.walkers, vehicles.open-topped]
+    notes:
+      - The 45 points are the bare walker; it must add two weapons from the list, so the cheapest armed War Walker is 85 points.
+      - The entry does not say the two weapons must differ.
+      - Front armour 14 in both the entry and the summary. This list has no energy field rule; the Codex Eldar version is armour 10 with an energy field.
+      - The id and name follow the Codex Eldar unit; this list prints a single War Walker and never mentions squadrons.
+
+  - id: support-weapon-battery
+    name: Support Weapon Battery
+    title: "Support Weapon Battery (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 206
+    unit_type: infantry
+    unit_type_note: "The platform is a crewed weapon that cannot be hit. The 4th edition rulebook's artillery unit type treats guns differently; decide which applies."
+    profiles:
+      - {name: Guardian, points: 50, points_note: "per support weapon, including the D-cannon and its two crew", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 3, counts: support weapons, crew_per_weapon: 2, text: "1-3 support weapons, each crewed by two Guardians"}
+    equipment: [support-weapon, d-cannon, shuriken-catapult]
+    options:
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 26, points_source: "Farseer entry, p. 198", requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's retinue"}
+    rules: [elr.support-weapon-platform, elr.warlocks]
+    notes:
+      - The D-cannon is the only support weapon in this list; the description mentions vibro cannons but no entry or profile is given for one.
+      - The 50 under Points/Model is read as the price of one support weapon with its two crew (see judgement_calls in faction.yaml).
+      - Each crewman carries a shuriken catapult.
+      - No Wave Serpent option.
+
+  - id: dark-reapers
+    name: Dark Reapers
+    title: "Dark Reapers (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 206
+    unit_type: infantry
+    profiles:
+      - {name: Dark Reaper, points: 30, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 40, extra_model: true, max: 1, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, text: "3-5 Dark Reapers"}
+    equipment: [reaper-launcher]
+    options:
+      - {id: exarch, kind: add_model, who: {models: 1}, adds: Exarch, points: 40, equipment: [reaper-launcher]}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [reaper-launcher]
+        requires: {option: exarch}
+        choices: [{item: shuriken-cannon, points: 0}, {item: missile-launcher, points: 10}]
+    transport:
+      - {unit: wave-serpent, points: 110}
+    rules: [elr.exarchs, elr.wave-serpent-transport]

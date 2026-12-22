@@ -1,0 +1,95 @@
+# Heroes of the Imperium Elites (3rd edition rulebook list, printed p. 263). Read from the page image, checked against the summary on p. 260.
+# The book prints ONE entry, "0-1 Imperial Assassin", at 50 points whatever the Temple. As in
+# factions/assassins, each Temple gets its own unit entry; `limit_group` says the four share one 0-1 limit.
+units:
+  - id: vindicare-assassin
+    name: Vindicare Assassin
+    title: "Vindicare Assassin (3rd ed. rulebook list (Heroes of the Imperium))"
+    printed_name: Imperial Assassin
+    slot: Elites
+    limit: "0-1"
+    limit_group: imperial-assassin
+    page: 263
+    unit_type: infantry
+    profiles:
+      - {name: Vindicare Assassin, points: 50, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: [exitus-rifle]
+    options: []
+    hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+    rules: [hir.allies, hir.infiltrators, hir.fearless, hir.individual, hir.dodge, hir.temple, hir.special-weapons, usr.infiltrate, usr.fearless, hir.marksman]
+    unit_rules:
+      - id: hir.marksman
+        title: Marksman
+        page: 263
+        summary: When the Vindicare fires his rifle, his player picks which enemy model is the target, for example a heavy weapon trooper or a sergeant.
+        see_also: [shooting.remove-casualties]
+
+  - id: callidus-assassin
+    name: Callidus Assassin
+    title: "Callidus Assassin (3rd ed. rulebook list (Heroes of the Imperium))"
+    printed_name: Imperial Assassin
+    slot: Elites
+    limit: "0-1"
+    limit_group: imperial-assassin
+    page: 263
+    unit_type: infantry
+    profiles:
+      - {name: Callidus Assassin, points: 50, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: [ctan-phase-sword, neural-shredder, polymorphine]
+    options: []
+    hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+    rules: [hir.allies, hir.infiltrators, hir.fearless, hir.individual, hir.dodge, hir.temple, hir.special-weapons, usr.infiltrate, usr.fearless, hir.polymorphine]
+    unit_rules:
+      - id: hir.polymorphine
+        title: Polymorphine
+        page: 263
+        summary: A Callidus always starts in Reserve, even in a mission that does not normally use Reserves. At the start of the turn in which she arrives she may be placed anywhere on the table.
+        see_also: [battle.mission-special-rules]
+
+  - id: eversor-assassin
+    name: Eversor Assassin
+    title: "Eversor Assassin (3rd ed. rulebook list (Heroes of the Imperium))"
+    printed_name: Imperial Assassin
+    slot: Elites
+    limit: "0-1"
+    limit_group: imperial-assassin
+    page: 263
+    unit_type: infantry
+    profiles:
+      - {name: Eversor Assassin, points: 50, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: [executioner-pistol, neuro-gauntlet, combat-drugs]
+    options: []
+    hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+    rules: [hir.allies, hir.infiltrators, hir.fearless, hir.individual, hir.dodge, hir.temple, hir.special-weapons, usr.infiltrate, usr.fearless, hir.combat-drugs]
+    unit_rules:
+      - id: hir.combat-drugs
+        title: Eversor Combat Drugs
+        page: 263
+        summary: The Eversor may move 12 inches in the Assault phase, or twice the distance rolled when crossing difficult terrain. When he makes an assault move he gains +D6 Attacks instead of the usual +1.
+        see_also: [assault.move-chargers, assault.attacks, movement.difficult-terrain]
+
+  - id: culexus-assassin
+    name: Culexus Assassin
+    title: "Culexus Assassin (3rd ed. rulebook list (Heroes of the Imperium))"
+    printed_name: Imperial Assassin
+    slot: Elites
+    limit: "0-1"
+    limit_group: imperial-assassin
+    page: 263
+    unit_type: infantry
+    profiles:
+      - {name: Culexus Assassin, points: 50, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: [animus-speculum]
+    options: []
+    hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+    rules: [hir.allies, hir.infiltrators, hir.fearless, hir.individual, hir.dodge, hir.temple, hir.special-weapons, usr.infiltrate, usr.fearless, hir.mind-numbing-aura]
+    unit_rules:
+      - id: hir.mind-numbing-aura
+        title: Mind-Numbing Aura
+        page: 263
+        summary: Any unit, friend or foe, with a model within 12 inches of the Culexus counts its Leadership as 7 unless it is already lower. An enemy unit must also pass a Leadership test before it may shoot at or assault the Culexus; if it fails it must pick another target.
+        see_also: [core.leadership-test, shooting.choose-target]

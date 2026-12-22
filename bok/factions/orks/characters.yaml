@@ -1,0 +1,183 @@
+# Ork special characters (Codex Orks, pp. 40-44). Statlines and costs read from page images.
+# Same shape as a unit entry. Every special character needs both players' agreement, is used
+# exactly as listed and takes nothing extra from the Armoury.
+units:
+  - id: ghazghkull
+    name: Warlord Ghazghkull Mag Uruk Thraka
+    slot: HQ
+    page: 40
+    unit_type: infantry
+    special_character: true
+    requires: {army_points_min: 2000, opponent_agreement: true}
+    profiles:
+      - {name: Ghazghkull, points: 226, WS: 6, BS: 2, S: 5, T: "4 (5)", W: 3, I: 4, A: 4, Ld: "9 (10)", Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [big-horns-iron-gob, bosspole, mega-armour, mega-boosta, stikkbomb-chucka, adamantium-skull, kustom-shoota]
+    options:
+      - {id: bodyguard, kind: retinue, choices: [{unit: warboss-bodyguard}]}
+    rules: [characters.types, ork.bodyguard, ork.adamantium-skull, ork.ghazghkull-waaagh, ork.goff-army]
+    notes:
+      - Counts as an HQ choice. The book does not say whether he stands in for the compulsory Warboss.
+      - The bracketed Toughness is the Adamantium Skull bonus. The book does not explain the bracketed Leadership; it matches the +1 an iron gob gives.
+      - His kustom shoota is Strength 5, Assault 2; his mega armour also includes a power claw.
+    unit_rules:
+      - id: ork.adamantium-skull
+        title: Adamantium Skull
+        summary: "+1 Toughness, included in his profile. When he charges he makes one extra head butt attack against a model in base contact."
+        points:
+          - The head butt strikes at Initiative 4, rolls to hit normally and wounds at Strength 5.
+          - A model wounded by it may not attack in close combat for the rest of the turn.
+      - id: ork.ghazghkull-waaagh
+        title: Power of the Waaagh! (Ghazghkull)
+        summary: Once per battle, at any time including the enemy turn, Ghazghkull calls the Waaagh!. It lasts for the rest of that player turn and the whole of the next.
+        points:
+          - Ghazghkull has a 2+ invulnerable save.
+          - All Orks automatically pass Leadership tests and Morale checks and recover from pinning at once.
+          - Orks in close combat double their Initiative as though they had charged and passed a mob size check.
+          - Grots never benefit.
+        see_also: [ork.power-of-the-waaagh]
+      - id: ork.goff-army
+        title: Goff Army
+        summary: An army with Ghazghkull must include at least one mob of Skarboyz, and at most one unit each of Kommandos, Burna Boyz, Wartraks/Buggies, Warbikes, Big Gunz, Lootas and Looted vehicles.
+        army_constraints:
+          min_units: {skarboyz: 1}
+          max_units: {kommandos: 1, burna-boyz: 1, warbuggies-wartraks: 1, warbike-squadron: 1, big-gunz-battery: 1, lootas: 1, looted-vehicle: 1}
+
+  - id: nazdreg
+    name: Warlord Nazdreg Ug Urdgrub
+    slot: HQ
+    page: 41
+    unit_type: infantry
+    special_character: true
+    requires: {army_points_min: 2000, opponent_agreement: true}
+    profiles:
+      - {name: Nazdreg, points: 186, WS: 5, BS: 4, S: 5, T: 4, W: 3, I: 3, A: 4, Ld: 9, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [bosspole, mega-armour, mega-boosta, stikkbomb-chucka, kustom-blasta-x]
+    options:
+      - {id: bodyguard, kind: retinue, choices: [{unit: warboss-bodyguard}]}
+    rules: [characters.types, ork.bodyguard, ork.kunnin-plans, ork.bad-moon-army]
+    notes:
+      - Counts as one of the army's HQ choices.
+      - Ballistic Skill 4 and Initiative 3 are as printed (checked at high resolution); both are unusual for an Ork leader.
+      - The Kustom Blasta-X gets hot like a plasma weapon.
+    unit_rules:
+      - id: ork.kunnin-plans
+        title: Kunnin' Plans
+        summary: One Elites or Troops mob in Nazdreg's army may use either the Infiltrators or the Deep Strike rules. Deep Strike may be used even if the mission does not normally allow it.
+        points:
+          - The mob must be on foot and number no more than 20 models.
+        see_also: [usr.infiltrate, battle.mission-special-rules]
+      - id: ork.bad-moon-army
+        title: Bad Moon Army
+        summary: Nazdreg's army may take one Heavy Support unit more than the Force Organisation chart allows, and at most one unit each of Skarboyz, Stormboyz, Kommandos, Slugga Boyz and Stikk Bommas.
+        army_constraints:
+          extra_slots: {Heavy Support: 1}
+          max_units: {skarboyz: 1, stormboyz: 1, kommandos: 1, slugga-boyz: 1, stikk-bommas: 1}
+
+  - id: zagstruk
+    name: Boss Zagstruk and Da Vulcha Boyz
+    slot: Elites
+    page: 42
+    unit_type: jump-infantry
+    special_character: true
+    requires: {opponent_agreement: true}
+    accompanied_by: {unit: stormboyz, required: true, note: "A Stormboyz mob bought from the army list at the normal cost; Zagstruk and the mob are one Elites choice"}
+    profiles:
+      - {name: Zagstruk, points: 55, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 8, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: [jump-pack, choppa, tankbusta-bombz, frag-stikkbombz, kustom-slugga]
+    options: []
+    rules: [unit-types.jump-infantry, ork.turbo-swoop, ork.mob-rule, ork.power-of-the-waaagh]
+    notes:
+      - The statline box spells his name "Zagstruck".
+      - His kustom slugga is Strength 5, Assault 2.
+    unit_rules:
+      - id: ork.turbo-swoop
+        title: Turbo Swoop
+        summary: Zagstruk and his Vulchas may move up to 12" when they assault and add +1 to their Strength when they charge. The whole mob swoops on any turn that he does.
+        points:
+          - After all attacks have been resolved, roll a D6 for every model in the unit, Zagstruk included. On a 1 the model crashes and is removed with no armour save.
+          - Crash casualties count toward the combat result.
+
+  - id: grotsnik
+    name: Mad Dok Grotsnik
+    slot: HQ
+    page: 42
+    unit_type: infantry
+    special_character: true
+    requires: {opponent_agreement: true}
+    profiles:
+      - {name: Grotsnik, points: 96, WS: 4, BS: 2, S: 4, T: "4 (5)", W: 2, I: 3, A: 3, Ld: 7, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [power-claw, slugga, eavy-armour, cybork-body, bionik-bonce, bionik-arm, doks-tools]
+    options: []
+    rules: [characters.types, ork.mad, ork.bad-influence]
+    notes:
+      - Counts as an HQ choice and is always an independent character.
+      - The bracketed Toughness is his More Machine than Ork bonus. The printed 3+ save matches 'eavy armour improved by a bionik bonce.
+    unit_rules:
+      - id: ork.mad
+        title: Mad!
+        summary: Grotsnik is immune to morale and pinning. In the Ork turn he always moves straight toward the nearest enemy and assaults it if it is in range.
+      - id: ork.bad-influence
+        title: Bad Influence
+        summary: A mob that Grotsnik has joined is also immune to morale and pinning, and must likewise move straight toward the nearest enemy and assault if it can.
+
+  - id: snikrot
+    name: Boss Snikrot and Da Redskull Kommandos
+    slot: Elites
+    page: 43
+    unit_type: infantry
+    special_character: true
+    requires: {opponent_agreement: true}
+    accompanied_by: {unit: kommandos, required: true, note: "A Kommandos mob bought from the army list at the normal cost; Snikrot and the mob are one Elites choice"}
+    profiles:
+      - {name: Snikrot, points: 45, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 4, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: [choppa, slugga, tankbusta-bombz, frag-stikkbombz]
+    options: []
+    rules: [usr.infiltrate, ork.slippery, ork.unseen-unheard, ork.backstabbers, ork.mob-rule, ork.power-of-the-waaagh]
+    notes:
+      - Infiltrate and Slippery come from the Kommandos mob he leads; his own entry lists only the two rules below.
+    unit_rules:
+      - id: ork.unseen-unheard
+        title: Unseen, Unheard
+        summary: An enemy unit that wants to fire at Snikrot and his Kommandos must first spot them as under the Night Fighting rules, rolling 2D6 x 3 for the distance in inches. If they are further away, its fire is wasted.
+        points:
+          - If the battle is really being fought at night, halve the spotting distance after multiplying.
+        see_also: [battle.mission-special-rules]
+      - id: ork.backstabbers
+        title: Backstabbers
+        summary: In missions with sentries, a sentry halves his Initiative when trying to spot them, and a sentry killed in close combat raises the alarm only on a 6 instead of 4+.
+
+  - id: wazzdakka
+    name: Wazzdakka Gutzmek
+    slot: HQ
+    page: 44
+    unit_type: bike
+    special_character: true
+    requires: {opponent_agreement: true}
+    profiles:
+      - {name: Wazzdakka, points: 75, WS: 4, BS: 2, S: 4, T: "4 (5)", W: 2, I: 3, A: 3, Ld: 7, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [warbike, twin-linked-autocannon, kustom-blasta, power-claw]
+    options: []
+    rules: [characters.types, unit-types.bikes, ork.short-ranged, ork.hard-to-hit, ork.speed-freeks, ork.too-many-gunz, ork.speed-freek, ork.scrabbla]
+    notes:
+      - Counts as an HQ choice. He is an independent character who may only join a mob of warbikes.
+      - He follows all the normal warbike rules. If he charges he fires the autocannon in the first round of combat as warbikers fire their big shootas, but may not fire the kustom blasta in close combat.
+      - The book gives no profile for his kustom blasta.
+    unit_rules:
+      - id: ork.too-many-gunz
+        title: Too Many (Big) Gunz
+        summary: His bike carries a twin-linked autocannon and a kustom blasta. Both may be fired in the same turn at the same target, with a maximum range of 18".
+      - id: ork.speed-freek
+        title: Speed Freek (Wazzdakka)
+        summary: Wazzdakka takes a Leadership test at the start of each of his turns. If he fails he must move 12 + D6" straight ahead in the direction he is facing.
+        points:
+          - He leaves any close combat or unit he is with, with no other effect on either side.
+          - He tests for difficult ground as needed. If the move takes him off the table he is gone, but does not count as a casualty for Victory Points.
+      - id: ork.scrabbla
+        title: Scrabbla
+        summary: Wazzdakka may re-roll Difficult Terrain tests.

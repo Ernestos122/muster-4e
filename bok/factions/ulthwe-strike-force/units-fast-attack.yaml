@@ -1,0 +1,56 @@
+# Ulthwe Strike Force Fast Attack (Codex Eye of Terror, p. 48). Numbers read from the page image.
+# All three are parent entries with the changes printed here.
+units:
+  - id: black-guardian-jetbike-squadron
+    name: Black Guardian Jetbike Squadron
+    slot: Fast Attack
+    page: 48
+    inherits: guardian-jetbike-squadron
+    replaces_parent: true
+    changes:
+      name: Black Guardian Jetbike Squadron
+      profiles_replace:
+        - {replaces: Jetbike, name: Black Guardian Jetbike, points: 35, WS: 3, BS: 4, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+", basis: "Parent Jetbike line with BS 4; no line or price is printed here"}
+      differs: {BS: {parent: 3, here: 4}}
+      options_changed:
+        - {id: warlock, kind: attach, who: {models: 1}, from_units: [seer-council, spear-of-khaine], model: Jetbike Warlock, text: "May be joined by one Warlock from the Seer Council or the Spear of Khaine, mounted on a jetbike"}
+      rules_added: [ul.tactical-withdrawal, ul.detaching-warlocks]
+    notes:
+      - Size, weapons and the shuriken cannon option are as the parent Guardian Jetbike squadron, at the parent's 35 points per jetbike.
+      - A Warlock joining the squadron pays the parent's +25 points for his jetbike.
+      - Once the squadron falls back from casualties it never rallies.
+
+  - id: swooping-hawks
+    name: Swooping Hawks
+    title: "Swooping Hawks (Codex Eye of Terror)"
+    slot: Fast Attack
+    limit: "0-1"
+    page: 48
+    inherits: swooping-hawks
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      rules_added: [ul.hawks-in-reserve, ul.guardians-of-ulthwe]
+    unit_rules:
+      - id: ul.hawks-in-reserve
+        title: Swooping Hawks in reserve
+        page: 48
+        summary: Swooping Hawks held in reserve arrive in one of two ways - through the Wraithgate, in which case they may not use their grenade packs, or as the Swooping Hawk wings entry in the Eldar armoury describes.
+        see_also: [ul.webway-strike, battle.mission-special-rules]
+    notes:
+      - Headed 0-1, and also the army's one Aspect Warrior squad if taken.
+      - The wings and grenade pack rules are on the parent's missing printed p. 36, so the second way of arriving is not in the BOK yet.
+
+  - id: black-guardian-vyper-squadron
+    name: Black Guardian Vyper Squadron
+    slot: Fast Attack
+    page: 48
+    inherits: vyper-squadron
+    replaces_parent: true
+    changes:
+      name: Black Guardian Vyper Squadron
+      vehicle: {points: 60, BS: 4}
+      differs: {points: {parent: 50, here: 60}, BS: {parent: 3, here: 4}}
+    notes:
+      - 60 points per Vyper; weapon options and vehicle upgrades are as the parent Vyper squadron.
+      - The entry does not give Vypers Tactical Withdrawal or a Warlock.

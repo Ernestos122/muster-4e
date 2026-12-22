@@ -1,0 +1,263 @@
+# Genestealer Cult: period army list, from the article "Codex Genestealer Cults" by Tim Huckelbery
+# (part one of a two-part magazine article; written for 3rd edition).
+# A stand-alone army list. It prints its own unit entries and prices, and points to Codex Imperial Guard
+# (the 1999 book, ../imperial-guard-3e/) for several wargear and vehicle rules.
+# Every number was read from the page images (the scan is 100 dpi; doubtful digits are listed
+# under `reading_notes`). Rules text is summarised in plain words.
+faction:
+  id: genestealer-cult
+  name: Genestealer Cult
+  kind: period
+  family: tyranids
+  source_label: "Citadel Journal 40"
+  list_type: standalone-small-list      # extra field: a full army list published as an article, not a codex
+  source:
+    book: genestealer-cult
+    pdf_page_offset: -1                 # PDF page = printed page - 1 (PDF pp. 1-15 are printed pp. 2-16)
+  strategy_rating: null
+  strategy_rating_printed: "1D6-1"      # p. 16, "for campaign use"
+  strategy_rating_note: "The article gives a dice roll, not a fixed number, and ties it to campaign play. battle.strategy-ratings expects a fixed number of dice. See the unclear entry gc.campaign-values."
+  status: needs_central_check
+  imperial_armour_vehicles: false       # errata, Citadel Journal 41 p. 3: the editor's box on p. 14 of part one is to be ignored
+  files:
+    - units-hq.yaml                     # Magus, Patriarch, Hierarch and their bodyguards
+    - units-elites.yaml                 # Genestealers, Genestealer Hybrids
+    - units-troops.yaml                 # Brood Brothers Comrades (0-2), Brood Brothers Initiates
+    - units-special-characters.yaml     # Janos Armistadt, Manos the Mad (part two, Citadel Journal 41)
+    - scenarios.yaml                    # Buying Time, Armoury Raid (part two)
+    - units-fast-attack.yaml            # Sentinel Squadron (0-1), Brood Brothers Bikers, Cult Truckers
+    - units-heavy-support.yaml          # Heavy Weapon Teams (0-2), Leman Russ, Captured Predator, Captured Rhino
+    - transports.yaml                   # Coven Limousine, Cult Truck
+    - armoury.yaml
+    - wargear.yaml
+    - weapons.yaml                      # no profiles are printed; see the note in that file
+    - psychic.yaml                      # Hypnotic Gaze
+  not_extracted:
+    - "Background text (pp. 2-3, 5), the generic how-to-use-an-army-list box (p. 3), the editor's notes and the closing story (p. 16): no game content."
+    - "Part two (Citadel Journal 41, added 2026-12-22): the modelling and conversion guide (pp. 4-7) and the characters' background (p. 10) have no game content. Its Invasion Force variant list is its own folder, ../genestealer-invasion-force/."
+
+# Where the list comes from, as far as the pages themselves say.
+publication:
+  page: 2
+  title_as_printed: "Codex Genestealer Cults"
+  author: Tim Huckelbery
+  revised_by: "Games Development (the introduction says they changed the list and are satisfied it is balanced)"
+  printed_in: "\"the Journal\" (the introduction's words)"
+  part: 1
+  part_two: "Citadel Journal 41, printed pp. 2-13 (PDF pp. 4-15): errata to part one, the Invasion Force variant list, a modelling guide, two missions and two special characters."
+  issue: 40
+  issue_note: "Not printed on the pages of part one. Part two (issue 41) heads its corrections 'Errata - CJ 40' and cites 'Journal 40', which settles it."
+  other_books_cited: ["Codex Imperial Guard", "Codex Armageddon (Hive Militia heavy stubber)", "Imperial Armour (editor's note, p. 14)", "Warhammer 40,000 rulebook (3rd edition, p. 94 for bikes)"]
+
+# How the article says the list may be used (extra block; the army builder needs it).
+usage:
+  page: 2
+  own_army:
+    allowed: true
+    chart: standard                     # "the Force Organisation chart from a scenario" (p. 3); no special chart is printed
+    see_also: [battle.force-organisation]
+  opponents_consent:
+    required: false
+    note: "The introduction says outright that the opponent's permission is not needed. For a tournament the player should ask the organisers."
+  as_allies: null                       # the article says nothing about Cult units in other armies or allies for the Cult
+  opponents:
+    note: "A Cult may fight Tyranid armies and other Cults with all normal rules (p. 16)."
+  detachments:
+    note: "Even with several detachments the whole army has at most one Magus and one Patriarch (p. 16)."
+
+force_organisation:
+  page: 3
+  chart: standard
+  see_also: [battle.force-organisation]
+  slot_contents:
+    HQ: "Magus (0-1), Patriarch (0-1), Hierarch. Each may have a bodyguard, and with it a Coven Limousine."
+    Elites: "Genestealers, Genestealer Hybrids."
+    Troops: "Brood Brothers Comrades (0-2), Brood Brothers Initiates."
+    Fast Attack: "Sentinel Squadron (0-1), Brood Brothers Bikers, Cult Truckers."
+    Heavy Support: "Brood Brothers Heavy Weapon Teams (0-2), Leman Russ, Captured Predator, Captured Rhino."
+  unclear: true
+  note: "With Comrades limited to 0-2, the two compulsory Troops choices can be Comrades or Initiates. The Magus and Patriarch are optional (gc.without-magus-or-patriarch), so the compulsory HQ may be a Hierarch."
+
+# What the list takes from other books.
+borrows:
+  - list: imperial-guard-3e
+    book: "Codex Imperial Guard (1999)"
+    why_this_printing: "The article sends the reader to 'Codex: Imperial Guard' for the 'Scanner', which is the 1999 book's name for the item (the 2003 codex in ../imperial-guard/ calls it Surveyor and has no Scanner). It also cites Codex Armageddon and the Imperial Armour tank book as current, and says the Cult was left out of 'the latest edition', meaning 3rd edition. The Sentinel entry (35 points, multi-laser +10, heavy flamer +5) fits both printings and does not decide it."
+    units: []                           # no unit is taken from the Guard list as it stands; the Sentinel and Leman Russ are reprinted here with Cult prices and options
+    rules: [ig3.heavy-weapon-teams, usr.scouts]
+    wargear: [carapace-armour, combi-weapon, master-crafted-weapon, surveyor, targeter]
+    vehicle_upgrades: [extra-armour, hunter-killer-missile, pintle-storm-bolter, rough-terrain-modification, searchlight, smoke-launchers]
+    weapon_profiles: all standard Imperial weapons (weapons.yaml)
+    page: "15"
+  - list: null
+    book: "Codex Armageddon (Hive Militia)"
+    wargear: [heavy-stubber]
+    note: "Not in the BOK. The heavy stubber profile is provisional (weapons.yaml)."
+  - list: tyranids
+    book: "Codex Tyranids (2001)"
+    units: []
+    note: "Not cited by the article, which prints its own Genestealer profile and rending claws rule. The BOK's Codex Tyranids Genestealer has the same characteristics and cost (16 points, save 6+); rending-claws carries the same id."
+
+army_rules:
+  - id: gc.using-the-list
+    title: Using the list
+    page: 2
+    summary: The list may be used without the opponent's permission. A tournament player should ask the organisers first.
+
+  - id: gc.they-killed-the-father
+    title: They Killed the Father!
+    page: 4
+    summary: When the Magus and the Patriarch have both been killed, every Brood Brother unit and Hybrid brood takes a special Morale test at the moment the second one dies. Genestealer broods do not test.
+    points:
+      - "Modifiers, which may add up: -1 if the unit is below half its starting strength, -1 if it is pinned or falling back."
+      - A unit that passes automatically passes every Morale test for the rest of the game.
+      - A unit that fails falls back at once. It may regroup in later turns as normal on its own Leadership.
+      - "If the failing unit was fighting in an assault, the enemy there may consolidate but may not advance after it."
+      - Only applies if both leaders were in the army; with one of them, the test comes when that one dies.
+    unclear: true
+    note: "The text says the test comes when 'the last' of the two has died. Reading used: an army with only a Magus or only a Patriarch tests when that single leader dies; an army with neither never tests."
+    fourth_edition_note: "'May not advance' was written for the 3rd edition advance move; in 4th edition read it as no sweeping advance (assault.sweeping-advance)."
+    see_also: [morale.morale-check, morale.fall-back, morale.regroup, assault.sweeping-advance, assault.consolidation]
+
+  - id: gc.our-father-watches-us
+    title: Our Father Watches Us, Let None Fail Him!
+    page: 4
+    summary: A Brood Brother unit with any model within 12" of the Magus or the Patriarch counts as Leadership 10 for Morale checks and for tests to regroup.
+    points:
+      - Heavy Weapon Teams benefit like any other Brood Brother unit.
+      - "The usual modifiers (outnumbered, below half strength and so on) still apply."
+      - "Such a unit may also try to regroup when below half strength or within 6\" of an enemy, as long as it is within 12\" of the leader."
+      - "Other Leadership-based tests, such as Pinning tests, are not affected."
+    see_also: [morale.morale-check, morale.regroup, morale.outnumbering]
+
+  - id: gc.without-magus-or-patriarch
+    title: Armies without a Magus or Patriarch
+    page: 4
+    summary: A Cult does not have to include the Magus or the Patriarch. With neither in play, They Killed the Father and Our Father Watches Us are ignored.
+    points:
+      - Hierarchs give none of these benefits, and their deaths cause no special test.
+
+  - id: gc.poor-maintenance
+    title: Poor Maintenance
+    page: 5
+    summary: After a Cult vehicle moves in the Movement phase, roll 2D6. On a total of 2 it is immobilised for the rest of the game.
+    points:
+      - Coven Limousines are exempt.
+      - Every other Cult vehicle is covered, including Sentinels and Cult Trucks.
+    see_also: [vehicles.movement, vehicles.damage-results]
+
+  - id: gc.hypnotic-gaze
+    title: "Psychic power: Hypnotic Gaze"
+    page: 5
+    summary: The Magus and the Patriarch are psykers with this one power, used in any Assault phase against one enemy model in base contact. See psychic.yaml.
+    see_also: [characters.psychic-powers]
+
+  - id: gc.rending-claws
+    title: Rending Claws
+    page: 5
+    summary: As the core Rending rule - a to-hit roll of 6 in close combat wounds automatically with no armour save, and against vehicles an armour penetration roll of 6 adds a further D6.
+    points:
+      - Genestealers and the Patriarch have them.
+      - "Rending claws never give an extra Attack; the profile's Attacks are all the model gets."
+    see_also: [weapons.rending, vehicles.armour-penetration, assault.two-weapons]
+
+  - id: gc.hybrid-leaders
+    title: Hybrid Leaders
+    page: 5
+    summary: Many Brood Brother units may be led by a Genestealer Hybrid. The leader is an extra model added to the unit, not an upgrade of one of its members, and can never leave it.
+    points:
+      - One Hybrid Leader per unit at most.
+      - "The unit entry says which kinds of Hybrid may lead it and prints their cost (Neophyte 12, Acolyte 10)."
+      - "He has a laspistol or autopistol and flak armour (5+ save), and may take items from the Armoury."
+      - "The Genestealer Hybrids unit is different: one of its own members is made leader (p. 9)."
+    see_also: [characters.types]
+
+  - id: gc.relic-bearers
+    title: Relic Bearers
+    page: "6, 11, 16"
+    summary: A unit that is allowed one may upgrade a single model, not one carrying a heavy weapon, to a Relic Bearer who carries a Cult Relic bought from the Armoury.
+    points:
+      - One Relic Bearer and one Relic per unit.
+      - "He counts as a character model but may take nothing from the Armoury except the Relic."
+      - "Units allowed one: Initiates Bodyguard and Brood Brothers Initiates."
+      - No cost is printed for the upgrade itself; the Relic costs 16 points.
+
+  - id: gc.upgrades-go-to-squad-members
+    title: Upgraded weapons go to ordinary members
+    page: 3
+    summary: Where a squad may take special or heavy weapons, they are given to ordinary squad members, never to the squad's character.
+
+  - id: gc.transport-restrictions
+    title: Who may ride in Cult vehicles
+    page: 14
+    summary: Vehicles with a transport capacity carry only the Magus, Hierarchs, Brood Brothers and Hybrids. They never carry Genestealers, the Patriarch or Brood Brother Bikers.
+    unclear: true
+    note: "The Coven Limousine entry (p. 8) expressly carries the Patriarch and up to 5 Genestealers. Reading used: the Limousine is the exception; the ban covers the Cult Truck and Captured Rhino."
+    see_also: [vehicles.transports]
+
+  - id: gc.cult-tank-options
+    title: Cult tank options
+    page: 14
+    summary: The Leman Russ, Captured Predator and Captured Rhino may take any of the vehicle upgrades in the Armoury.
+    unclear: true
+    note: "The Rhino entry itself says 'Options: None'. Reading used: that line refers to weapon options, and the Rhino may still take Armoury vehicle upgrades."
+
+  - id: gc.heavy-weapon-teams
+    title: Heavy weapon teams
+    page: "10, 13, 15"
+    summary: Two-man heavy weapon teams follow the rules in Codex Imperial Guard (ig3.heavy-weapon-teams in the imperial-guard-3e list).
+    points:
+      - "As held in the BOK: a firer and an ammunition carrier serve the weapon; losing the carrier changes nothing; the carrier may fire his own weapon; the team stays part of its squad."
+    borrowed_from: imperial-guard-3e/ig3.heavy-weapon-teams
+
+  - id: gc.wargear-precedence
+    title: Cult wargear and the rulebook
+    page: 15
+    summary: Where a wargear entry in the article differs from the rulebook, the article's entry is used; anything it does not describe works as the rulebook says.
+
+  - id: gc.preliminary-bombardment
+    title: Preliminary Bombardment
+    page: 16
+    summary: A Cult may use the Preliminary Bombardment rules when the scenario calls for them; the effect stands for sabotage before the battle.
+    see_also: [battle.mission-special-rules]
+
+  - id: gc.one-magus-one-patriarch
+    title: One Magus, one Patriarch
+    page: 16
+    summary: The whole army may never contain more than one Magus and one Patriarch, however large it is and even when detachments are used.
+
+  - id: gc.campaign-values
+    title: Strategy Rating and campaign values
+    page: 16
+    summary: The article gives the Cult a Strategy Rating of D6-1 and a Vehicle Leadership Value of 7 for campaign use. In missions with sentries the Cult uses 10 Brood Brother Initiates (Initiative 3).
+    unclear: true
+    note: "A rolled Strategy Rating does not fit battle.strategy-ratings, where the rating is a fixed number of dice. Reading used: roll a D6 and subtract 1 before each Strategy roll to find the number of dice (0 means no dice); the owner may prefer a fixed value."
+    see_also: [battle.strategy-ratings, battle.mission-special-rules]
+
+  - id: gc.fighting-tyranids-and-cults
+    title: Fighting Tyranids and other Cults
+    page: 16
+    summary: A Cult may be fielded against a Tyranid army or another Genestealer Cult; all normal rules apply.
+
+# Doubtful readings and places where the article disagrees with itself.
+# Corrections printed with part two (Citadel Journal 41, p. 3, box "Codex Genestealer Cults Errata - CJ 40").
+# All seven are applied in the data files; `printed` keeps what part one said.
+errata:
+  - {item: power-fist, where: armoury.yaml, part_one_page: 4, printed: "2 pts", corrected: "25 pts", applied: true}
+  - {item: cult-relic, where: armoury.yaml, part_one_page: 4, printed: "asterisk and '(Relic Bearer only)'", corrected: "Hierarch or Magus only", applied: true}
+  - {item: gc.we-fall-so-that-he-may-live, where: units-hq.yaml, part_one_page: 7, printed: "read as covering both leaders' bodyguards", corrected: "the Magus's bodyguard only", applied: true}
+  - {item: Genestealer save, where: units-elites.yaml, part_one_page: 9, printed: "5+", corrected: "6+", applied: true}
+  - {item: chimera, where: units-heavy-support.yaml, part_one_page: 13, printed: "no entry", corrected: "Heavy Support - Chimera, see Codex Imperial Guard", applied: true, unclear: true}
+  - {item: cult-truckers, where: units-fast-attack.yaml, part_one_page: 13, printed: "no truck weapons or upgrades", corrected: "heavy stubber for 8 pts; rough terrain modification, smoke launchers, searchlight or extra armour", applied: true}
+  - {item: Imperial Armour vehicles, where: this file, part_one_page: 14, printed: "editor's box saying Cults could use Imperial Armour vehicles", corrected: "ignore the box - the author did not want Cults to have Baneblades and the like", applied: true}
+
+reading_notes:
+  - {where: armoury, page: 4, item: power-fist, printed: "2 pts", note: "Settled by the errata in Citadel Journal 41: 25 pts."}
+  - {where: armoury, page: 4, item: cult-relic, note: "The errata in Citadel Journal 41 says Hierarch/Magus only. How a Relic Bearer then gets his Relic is the open point; see armoury.yaml."}
+  - {where: units-hq, page: "6, 8", item: Initiate Bodyguard, note: "5 points each in the Magus entry (table and text), 4 points each in the Hierarch entry's table. Both recorded."}
+  - {where: units-hq, page: 8, item: Hierarch, note: "The Hierarch's profile row is labelled 'Genestealer Magus' in the table. Read as the Hierarch."}
+  - {where: "units-hq / units-elites", page: "7, 9", item: Genestealer save, note: "Settled by the errata in Citadel Journal 41: 6+ in both entries."}
+  - {where: units-fast-attack, page: 12, item: Sentinel, note: "The table has a column headed T with the value 3 between S and the armour values. Recorded as printed_T; a walker has no Toughness."}
+  - {where: units-heavy-support, page: 13, item: Heavy Weapon Teams, note: "The text prices a crew pair at 15 points; the table prices a Comrade at 8 (16 for two). Reading used: 15 per team, as the text says."}
+  - {where: units-hq, page: 6, item: "Bodyguard special weapons", note: "Meltagun, grenade launcher and plasma gun read as +13 each at 400% zoom; the 3s could be 5s. Compare the +15 on the line above, whose 5 has a flat top."}
+  - {where: units-troops, page: 10, item: "Comrades bolter and flamer", note: "Both read as +3. The small old-style 3 and 5 are close at this resolution; +3 matches the bolter price in the other entries."}

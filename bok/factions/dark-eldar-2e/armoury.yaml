@@ -1,0 +1,76 @@
+# Dark Eldar Armoury (Codex Dark Eldar, second printing, p. 5). All costs read from the page image.
+# New in this printing: the mask rule, the Arcane Wargear list and the Vehicle Upgrades list.
+# There are no two-cost (2+ Wounds / 1 Wound) prices. Vehicle upgrades have two prices, Raider and Ravager,
+# written here as points_by_vehicle (null = the book prints "unavailable").
+page: 5
+rules:
+  who: [Archon, Dracon, Wych Archite, Wych Dracite, Haemonculus, Incubi Master, Sybarite, Wych Succubus, Reaver Succubus, Hellion Succubus]
+  max_weapons: 2                   # two single-handed, or one single-handed and one two-handed
+  max_two_handed: 1
+  wargear_points_cap: 100          # per character; weapons are outside the cap
+  no_duplicate_items: true         # no model may have the same wargear item twice
+  must_be_modelled: true
+  max_masks: 1                     # items marked with an asterisk are masks; one per character
+  masks: [hell-mask, mask-of-the-damned, vexantrope]
+  arcane_wargear_army_limit: 1     # only one of each arcane item in the army
+  arcane_cap_call:
+    unclear: true
+    note: "The page does not say whether Arcane Wargear counts toward the 100-point wargear allowance. Reading used: it does, because the arcane items are wargear and the page sets no separate allowance."
+  restrictions:
+    - {who: Haemonculus, text: "May take wargear freely, but from the weapon lists only the three 'Haemonculi only' weapons (p. 6)."}
+    - {who: Incubi Master, text: "Keeps his tormentor helm and punisher; the entry gives him access to additional wargear (p. 7)."}
+    - {who: [Wych Archite, Wych Dracite], text: "Always has Wych weapons on top of whatever is bought (p. 6)."}
+    - {item: goblet-of-spite, text: "Succubi only (Wych, Reaver or Hellion Succubus)."}
+    - {item: reaver-jetbike, text: "A character on a Reaver jetbike may carry single-handed weapons only and use one at a time; no webway portal or Crucible of Malediction (pp. 14-15). A Wych Lord on one loses the Dodge save (p. 6)."}
+    - {item: hellion-skyboard, text: "A rider may not use a webway portal (p. 14). A Wych Lord on one loses the Dodge save (p. 6)."}
+    - {item: hellglaive, text: "A character with a hellglaive must also buy a Hellion skyboard (p. 14)."}
+
+single_handed_weapons:
+  - {id: agoniser, name: Agoniser, points: 20}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: destructor, name: Destructor, points: 15, only: Haemonculus}
+  - {id: poisoned-blades, name: Poisoned blades, points: 5}
+  - {id: power-weapon, name: Power weapon, points: 15}
+  - {id: scissorhand, name: Scissorhand, points: 5, only: Haemonculus}
+  - {id: splinter-pistol, name: Splinter pistol, points: 1}
+  - {id: stinger, name: Stinger, points: 5, only: Haemonculus}
+
+two_handed_weapons:
+  - {id: hellglaive, name: Hellglaive, points: 5, exclusive: true, requires: hellion-skyboard, note: "No other weapons may be used"}
+  - {id: punisher, name: Punisher, points: 20, exclusive: true, note: "No other weapons may be used"}
+  - {id: splinter-rifle, name: Splinter rifle, points: 2}
+
+wargear:
+  - {id: crucible-of-malediction, name: Crucible of Malediction, points: 20, army_limit: 1}
+  - {id: combat-drugs, name: Combat drugs, points: 25}
+  - {id: gruesome-talisman, name: Gruesome talisman, points: 2}
+  - {id: haywire-grenades, name: Haywire grenades, points: 4}
+  - {id: hell-mask, name: Hell mask, points: 5, mask: true}
+  - {id: hellion-skyboard, name: Hellion skyboard, points: 15}
+  - {id: reaver-jetbike, name: Reaver jetbike, points: 35}
+  - {id: plasma-grenades, name: Plasma grenades, points: 2}
+  - {id: shadow-field, name: Shadow field, points: 25, army_limit: 1}
+  - {id: soul-seeker-ammunition, name: Soul seeker ammunition, points: 10, requires_any: [splinter-rifle, splinter-pistol, tormentor-helm, hellglaive]}
+  - {id: terrorfex, name: Terrorfex, points: 15}
+  - {id: tormentor-helm, name: Tormentor helm, points: 5}
+  - {id: trophy-rack, name: Trophy rack, points: 5}
+  - {id: webway-portal, name: Webway portal, points: 50}
+
+arcane_wargear:                    # one of each per army
+  - {id: animus-vitae, name: Animus Vitae, points: 15, army_limit: 1}
+  - {id: archangel-of-pain, name: Archangel of Pain, points: 5, army_limit: 1}
+  - {id: goblet-of-spite, name: Goblet of Spite, points: 5, army_limit: 1, only: Succubus}
+  - {id: mask-of-the-damned, name: Mask of the Damned, points: 15, army_limit: 1, mask: true}
+  - {id: nightmare-doll, name: Nightmare Doll, points: 20, army_limit: 1}
+  - {id: vexantrope, name: Vexantrope, points: 10, army_limit: 1, mask: true}
+  - {id: xenospasm, name: Xenospasm, points: 20, army_limit: 1}
+
+vehicle_upgrades:                  # no upgrade more than once per vehicle; the same prices are printed again in the Raider (p. 10) and Ravager (p. 12) entries
+  - {id: horrorfex, name: Horrorfex, points_by_vehicle: {raider: 5, ravager: 5}}
+  - {id: night-shield, name: Night Shield, points_by_vehicle: {raider: 15, ravager: 20}}
+  - {id: scaling-nets, name: Scaling Nets, points_by_vehicle: {raider: 5, ravager: null}, excludes: [scythes, slave-snares]}
+  - {id: screaming-jets, name: Screaming Jets, points_by_vehicle: {raider: 15, ravager: 10}}
+  - {id: scythes, name: Scythes, points_by_vehicle: {raider: 10, ravager: 10}, excludes: [scaling-nets]}
+  - {id: slave-snares, name: Slave Snares, points_by_vehicle: {raider: 15, ravager: null}, excludes: [scaling-nets]}
+  - {id: torture-amp, name: Torture Amp, points_by_vehicle: {raider: 10, ravager: null}}
+  - {id: vehicle-trophy-racks, name: Trophy Racks, points_by_vehicle: {raider: 10, ravager: null}, note: "Not the character's trophy rack (5 points)."}

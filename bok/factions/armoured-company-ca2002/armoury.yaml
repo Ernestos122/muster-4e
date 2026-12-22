@@ -1,0 +1,69 @@
+# Imperial Guard Armoury as printed in the Armoured Company list (Chapter Approved 2002, printed p. 30).
+# Read from the page image at 200 dpi. Prices are the same as the parent's armoury (../imperial-guard-3e/armoury.yaml);
+# the two differences are that the holy relic is for Commissars only and there is no regimental standard.
+# The item rules are the parent's (the page points to pp. 8-9 of Codex Imperial Guard).
+# `only: [Officers, Commissars]` = marked * on the page.
+page: 30
+rules:
+  max_weapons: 2
+  max_two_handed: 1
+  may_add_to_or_replace_existing_weapons: true
+  wargear_points_cap: 50             # per model
+  no_duplicate_items: true
+  must_be_modelled: true
+  notes:
+    - "Who may use it: Company Commander, Commissar (tank or Command Section), Tank Ace, Lieutenant and Veteran Sergeants."
+    - A vehicle crew character can use what he buys only after escaping a destroyed vehicle that had a crew escape mechanism (p. 31).
+    - "The list does not say which of its characters count as 'Officers'; the Company Commander and Lieutenant are read as Officers, the Tank Ace is not (unclear)."
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 3}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: hellpistol, name: Hellpistol, points: 2}
+  - {id: laspistol, name: Laspistol, points: 1}
+  - {id: plasma-pistol, name: Plasma pistol, points: 10}
+  - {id: power-fist, name: Power fist, points: 15, only: [Officers, Commissars]}
+  - {id: power-weapon, name: Power weapon, points: 10, only: [Officers, Commissars]}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: combi-flamer, name: Combi-weapon (bolter-flamer), points: 10, only: [Officers, Commissars]}
+  - {id: combi-grenade-launcher, name: Combi-weapon (bolter-grenade launcher), points: 10, only: [Officers, Commissars]}
+  - {id: combi-meltagun, name: Combi-weapon (bolter-meltagun), points: 15, only: [Officers, Commissars]}
+  - {id: combi-plasma-gun, name: Combi-weapon (bolter-plasma gun), points: 15, only: [Officers, Commissars]}
+  - {id: lasgun, name: Lasgun, points: 1}
+  - {id: shotgun, name: Shotgun, points: 1}
+  - {id: storm-bolter, name: Storm bolter, points: 5, only: [Officers, Commissars]}
+
+wargear:
+  - {id: bionics, name: Bionics, points: 5}
+  - {id: carapace-armour, name: Carapace armour, points: 5}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: holy-relic, name: Holy relic, points: 30, only: [Commissars], one_per_army: true}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 15, only: [Officers, Commissars]}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: refractor-field, name: Refractor field, points: 15, only: [Officers, Commissars]}
+  - {id: surveyor, name: Surveyor, printed_name: Scanner, points: 2}
+  - {id: targeter, name: Targeter, points: 1}
+  - {id: trademark-item, name: Trademark item, points: 5}
+
+vehicle_upgrades:
+  page: 30
+  rules:
+    no_duplicate_upgrades: true
+    must_be_modelled: true
+    only_where_the_vehicle_entry_lists_it: true
+  items:
+    - {id: armoured-crew-compartment, name: Armoured crew compartment, points: 20}
+    - {id: camo-netting, name: Camo netting, points: 1}
+    - {id: crew-escape-mechanism, name: Crew escape mechanism, points: 10}
+    - {id: extra-armour, name: Extra armour, points: 5}
+    - {id: hunter-killer-missile, name: Hunter-killer missile, points: 10}
+    - {id: improved-comms, name: Improved comms, points: 20, one_per_army: true, note: "Printed '(One vehicle only)'. The Company Commander's vehicle has it free (ac.comm-link)."}
+    - {id: mine-sweeper, name: Mine sweeper, points: 5}
+    - {id: pintle-storm-bolter, name: Pintle storm bolter, printed_name: Pintle-mounted storm bolter, points: 10}
+    - {id: rough-terrain-modification, name: Rough terrain modification, points: 5}
+    - {id: searchlight, name: Searchlight, points: 1}
+    - {id: smoke-launchers, name: Smoke launchers, points: 3}
+    - {id: track-guards, name: Track guards, points: 10}

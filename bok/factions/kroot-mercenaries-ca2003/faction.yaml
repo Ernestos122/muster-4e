@@ -1,0 +1,234 @@
+# Kroot Mercenaries: period army list by Andy Hoare from Chapter Approved 2003 (the Warhammer 40,000 Annual 2003),
+# printed pp. 34-41 (PDF pp. 36-43). A stand-alone small list of eleven entries that can be fielded as an
+# army of its own or hired as auxiliaries by most other armies.
+# Every number was read from the page images at 150 dpi (the scan's native resolution). Rules text is
+# summarised in plain words. The inner (gutter) edge of printed pp. 35, 37 and 39 and the outer edge of
+# pp. 38 and 40 are slightly cut or shaded in the scan; values affected are marked `unclear`.
+#
+# Extra fields used in this folder (not in the base schema):
+#   usage                     the two ways the article says the list may be used
+#   strategy_rating_table     the D6 chart that replaces a fixed Strategy Rating
+#   signature_adaptations     army-wide upgrades for all-Kroot armies (one may be chosen)
+#   composition               per-profile minimum / maximum inside a mixed unit
+#   ratio                     a composition rule tied to the number of Kroot in the unit
+#   non_unit_choices          (units-heavy-support.yaml) a Force Organisation choice that is not a unit: punji traps
+faction:
+  id: kroot-mercenaries-ca2003
+  name: Kroot Mercenaries
+  kind: period
+  family: tau
+  source_label: "Chapter Approved 2003"
+  list_type: standalone-small-list
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: null
+  strategy_rating_table:                # p. 35: rolled when the Kroot fight as an army of their own
+    roll: D6
+    results: [{roll: "1-3", rating: 1}, {roll: "4-5", rating: 2}, {roll: "6", rating: 3}]
+  strategy_rating_note: No fixed rating. An all-Kroot army rolls on the chart; mercenary squads in another army use that army's rating.
+  page_map:
+    background_and_society: 34
+    special_rules: 35
+    armoury_and_wargear: 36
+    hq_and_elites: "37-38"
+    troops_and_fast_attack: "38-39"
+    heavy_support: 40
+    modelling: 41                       # no rules
+  not_extracted:
+    - "Background (p. 34), the Signature Adaptations modelling box (p. 38) and the modelling page with its short story (p. 41): no game content."
+  summary_page: null                    # the article has no summary page to cross-check against
+
+# The two ways the article says the list may be used (p. 35).
+usage:
+  page: 35
+  opponents_consent: {required: false, note: "The article asks for no consent. Only the Master Shaper's minor psychic powers need both players' agreement."}
+  mercenaries_for_another_army:
+    allowed: true
+    summary: Kroot squads are added to another army as auxiliaries once that army has filled every compulsory Force Organisation choice of the mission.
+    conditions:
+      - The main army must first fill all compulsory choices for the mission.
+      - The number of Kroot squads may not exceed the number of Troops choices in the main army.
+      - The Kroot units use up the main army's own remaining Force Organisation slots.
+    max_choices: {HQ: "0-1", Elites: "0-1", Troops: "0-2", Fast Attack: "0-1", Heavy Support: "0-1"}
+    max_choices_note: The first digit of each range sits in the page gutter and is faint; read as 0 in each case.
+    may_not_hire:                        # armies that may NOT use Kroot Mercenaries
+      - {name: Space Marines}
+      - {name: Necrons}
+      - {name: Sisters of Battle}
+      - {name: Tau, unclear: true, note: "The word is almost wholly lost in the gutter (three letters, ending in a comma, between 'Sisters of Battle,' and 'Tyranids'). Read as Tau, which the background on p. 34 supports."}
+      - {name: Tyranids}
+    not_available_to_mercenaries: [signature_adaptations, kroothawk-totem]
+    second_detachment:
+      points_min: 2000
+      note: In games of 2,000 points or more a full second detachment may be chosen from this list in place of the additions above.
+    worked_example: "Standard mission: after 1 HQ and 2 Troops of the main army, any two Kroot squads may be added."
+  own_army:
+    allowed: true
+    chart: standard
+    summary: The whole army is chosen from this list using the mission's Force Organisation chart.
+    unlocks: [signature_adaptations, kroothawk-totem]
+    advice: The article recommends playing such an army under the jungle fighting rules of Codex Catachans, and warns that it needs many models in ordinary conditions.
+    see_also: [battle.force-organisation, cat.jungle.terrain]
+
+# One may be chosen for an all-Kroot army and then applies to every Kroot in it (p. 35).
+# Krootox and Kroot Hounds get no benefit and do not pay.
+signature_adaptations:
+  page: 35
+  requires: own_army
+  max: 1
+  applies_to: every Kroot, Shaper and Master Shaper in the army
+  excludes_profiles: [Kroot Hound, Krootox]
+  choices:
+    - {id: bold, name: Bold, points_per_kroot: 1, summary: "+1 Leadership, to a maximum of 10."}
+    - {id: chameleon, name: Chameleon, points_per_kroot: 1, summary: "6+ cover save when in the open."}
+    - {id: fast-reflexes, name: Fast Reflexes, points_per_kroot: 1, summary: "+1 Initiative."}
+    - {id: nocturnal, name: Nocturnal, points_per_kroot: 1, summary: "May re-roll the dice for how far the unit sees in a Night Fighting mission."}
+    - {id: ork-hybrid, name: Ork Hybrid, points_per_kroot: 2, points_per_shaper: 5, summary: "+1 Toughness; Strength 8 is then needed for Instant Death.", note: "+5 applies to each Shaper and to the Master Shaper."}
+    - {id: sixth-sense, name: Sixth Sense, points_per_kroot: 2, summary: "Models under any template, blast or ordnance blast count as partly covered, so are hit only on 4+. This includes flamer templates.", edition_note: "Written for 3rd edition, where models partly under a blast marker were hit on 4+. In 4th edition (weapons.blast, weapons.template) decide with your opponent how the 4+ roll applies."}
+
+army_rules:
+  - id: km.using-the-list
+    title: Using Kroot Mercenaries
+    page: 35
+    summary: The list may be used in two ways - as auxiliary squads hired by another army, or as an army of its own. See the `usage` block.
+    points:
+      - "As auxiliaries: only after the main army's compulsory choices are filled, never more Kroot squads than the main army has Troops choices, and at most 0-1 HQ, 0-1 Elites, 0-2 Troops, 0-1 Fast Attack and 0-1 Heavy Support from this list."
+      - Space Marines, Necrons, Sisters of Battle, Tau and Tyranids may not hire them.
+      - From 2,000 points a second detachment may be taken from this list instead.
+      - "As an army of its own: unlocks one Signature Evolutionary Adaptation and the Kroothawk totem."
+    see_also: [battle.force-organisation]
+
+  - id: km.strategy-rating
+    title: Strategy Rating
+    page: 35
+    summary: An all-Kroot army has no fixed Strategy Rating. Roll a D6 - 1-3 gives a rating of 1, 4-5 gives 2, 6 gives 3.
+    see_also: [battle.strategy-ratings]
+
+  - id: km.eaters-of-the-dead
+    title: Eaters of the Dead
+    page: 35
+    summary: Master Shapers, Shapers and any squad led by one must consolidate after winning a combat; they never choose to pursue the beaten enemy.
+    edition_note: In 4th edition terms the unit may not make a sweeping advance.
+    see_also: [assault.consolidation, assault.sweeping-advance]
+
+  - id: km.fieldcraft
+    title: Fieldcraft
+    page: 35
+    summary: In woods and jungles Kroot add 1 to their cover save, take no difficult terrain test (they always move normally) and, if they did not move in the Movement phase, see and shoot through 12" of that terrain, not 6".
+    see_also: [movement.difficult-terrain, shooting.cover-saves, shooting.area-terrain]
+
+  - id: km.infiltrate
+    title: Infiltrate
+    page: 35
+    summary: Any squad that does not include a Krootox may infiltrate when the mission allows it.
+    see_also: [usr.infiltrate]
+
+  - id: km.hounds-and-krootox
+    title: Kroot Hounds and Krootox
+    page: 35
+    summary: Hounds and Krootox attached to a squad form one unit with it, keep normal coherency, and share the parent unit's adaptations and rules.
+    points:
+      - Signature adaptations are the exception - Hounds and Krootox never gain them.
+    see_also: [movement.coherency]
+
+  - id: km.release-the-hounds
+    title: Release the Hounds
+    page: 35
+    summary: When an enemy falls back from close combat with a Kroot unit, each Kroot Hound in that unit causes one automatic Strength 4 hit on it.
+    see_also: [morale.fall-back]
+
+  - id: km.attached-herd
+    title: Attached Herd (Krootox)
+    page: 35
+    summary: Krootox move with their parent squad at its speed, each staying within 2" of a Kroot, fall back when it does, and fight in close combat as part of it. If every Kroot in the squad is killed the Krootox are removed as casualties.
+    points:
+      - "For Instant Death the Krootox counts as Toughness 3, so a weapon of Strength 6 or more removes it outright."
+    see_also: [shooting.instant-death]
+
+  - id: km.hyperactive-nymune-organ
+    title: Hyperactive nymune organ adaptation
+    page: 35
+    summary: A bought adaptation that lets the unit run in the Shooting phase instead of firing, moving D6" unaffected by difficult terrain. Price is in each unit entry.
+    edition_note: This is the 3rd edition Fleet of Foot rule; use usr.fleet in 4th edition.
+    see_also: [usr.fleet]
+
+  - id: km.signature-adaptations
+    title: Signature Evolutionary Adaptations
+    page: 35
+    summary: An army made up wholly of Kroot Mercenaries may buy one adaptation, which then applies to (and is paid for by) every Kroot in the army. Krootox and Kroot Hounds neither benefit nor pay. See `signature_adaptations`.
+    points:
+      - "Bold, Chameleon, Fast Reflexes, Nocturnal: +1 point per Kroot."
+      - "Ork Hybrid: +2 per Kroot, +5 per Shaper and Master Shaper."
+      - "Sixth Sense: +2 per Kroot."
+
+  - id: km.sentries
+    title: Scenario special rules (Sentries)
+    page: 35
+    summary: In missions with the Sentries rule, the Kroot player's sentries are 8 Kroot warriors with no Evolutionary Adaptations.
+    see_also: [battle.mission-special-rules]
+
+  - id: km.minor-psyker-abilities
+    title: Minor Psyker Abilities
+    page: 37
+    summary: If both players agree, the Master Shaper may buy minor psychic powers, paid for out of his wargear allowance.
+    points:
+      - The article points to the Minor Psyker Powers rules (White Dwarf 258; reprinted in this annual on pp. 60-63, see reference/chapter-approved-2003/additions.yaml).
+
+  - id: km.wings
+    title: Wings (Vulture adaptation)
+    page: 38
+    summary: The models move as if equipped with jump packs but take no accident test when moving through woods or jungles. They may Deep Strike if the mission allows; otherwise they deploy with the rest of the army.
+    see_also: [unit-types.jump-infantry]
+
+  - id: km.poison-attack
+    title: Headhunter poison attack
+    page: 37
+    summary: In close combat a Headhunter may give up its normal attacks to make one poison attack, even when charging, that wounds on 4+ whatever the target's Toughness. Armour saves are taken as normal.
+    see_also: [assault.to-wound]
+
+  - id: km.stalker-ambush
+    title: Stalker ambush
+    page: 38
+    summary: A Stalker Kindred may set up using the Ambush rules of Codex Catachans (p. 20).
+    see_also: [cat.ambush]
+    note: cat.ambush is defined in ../catachans/faction.yaml.
+
+  - id: km.native-cavalry
+    title: Native Cavalry
+    page: 39
+    summary: Kroot Trackers ride Knarlocs and follow the cavalry rules, but never test for accidents when moving through woods, jungles or other difficult terrain.
+    see_also: [unit-types.beasts-cavalry, movement.dangerous-terrain]
+
+  - id: km.native-trackers
+    title: Native Trackers
+    page: 39
+    summary: Every Kroot Tracker counts as carrying an auspex.
+
+  - id: km.tracker-infiltrators
+    title: Infiltrators (Trackers)
+    page: 39
+    summary: Trackers may infiltrate under the mission's rules and may also make a free move after both sides have set up and before the first turn.
+    see_also: [usr.infiltrate, usr.scouts]
+
+  - id: km.punji-traps
+    title: Punji traps
+    page: 40
+    summary: Hidden stake pits, bought 1-5 at a time as one Heavy Support choice and set up with the booby trap rules of Codex Catachans (p. 21). The trap hits at Strength 4, AP 6 under a small blast marker centred on the model that set it off.
+    points:
+      - Models wholly under the marker are hit automatically; models partly under it are hit on 4+.
+      - No cover saves are allowed.
+      - A unit that loses one or more models to a trap must take a Pinning test.
+    see_also: [cat.booby-traps, weapons.blast, weapons.pinning]
+    note: cat.booby-traps is defined in ../catachans/faction.yaml.
+
+borrowed_from_other_lists:
+  - {what: "Ambush rules", from: catachans, id: cat.ambush, printed_ref: "Codex Catachans p. 20"}
+  - {what: "Booby trap set-up rules", from: catachans, id: cat.booby-traps, printed_ref: "Codex Catachans p. 21"}
+  - {what: "Jungle fighting rules (recommended, not required)", from: catachans, id: cat.jungle.terrain}
+  - {what: "Armoury weapons of other races (bolter, slugga, shoota, splinter and shuriken weapons and so on)", from: "3rd edition rulebook weapon table", note: "The article gives no profiles; see weapons.yaml."}
+  - {what: "Minor psychic powers", from: "reference/chapter-approved-2003/additions.yaml"}
+
+unclear_values:
+  - {page: 35, what: "Auxiliary allowance ranges", reading: "0-1 / 0-1 / 0-2 / 0-1 / 0-1", note: "Leading digits faint in the gutter."}
+  - {page: 35, what: "Fourth army in the may-not-hire list", reading: Tau}
+  - {page: 37, what: "Prefix before MASTER SHAPER in the entry heading", reading: "1", note: "A single narrow character in the gutter; read as 1 (one Master Shaper)."}
+  - {page: 38, what: "Stalker Kindred frag grenade price", reading: "+1 point per model", note: "The digit is cut off at the page edge; the Headhunter, Vulture and Hound Pack entries all print +1."}

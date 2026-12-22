@@ -1,0 +1,84 @@
+# Witch Hunters Fast Attack (Codex Witch Hunters, p. 35). All numbers read from page images
+# and cross-checked against the reference page (p. 48).
+units:
+  - id: seraphim-squad
+    name: Seraphim Squad
+    title: "Seraphim Squad (Codex Witch Hunters)"
+    slot: Fast Attack
+    page: 35
+    unit_type: jump-infantry
+    profiles:
+      - {name: Seraphim, points: 22, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Veteran Superior, points: 32, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+", upgrade_only: true, printed_points: "+10"}
+    size: {min: 5, max: 10, text: "Sister Superior and 4-9 Seraphim"}
+    equipment: [twin-bolt-pistols, frag-grenades, krak-grenades, jump-pack]
+    faith: {faithful: always, faith_points: 1, per: squad}
+    options:
+      - id: pistols
+        kind: swap
+        who: {models: 2}
+        gives_up: [twin-bolt-pistols]
+        choices: [{item: twin-hand-flamers, points: 7}, {item: twin-inferno-pistols, points: 15}]
+        unclear: true
+        note: "The book prints '+7 points' for hand flamers and '+15 points per model' for inferno pistols. Reading used: both prices are per model."
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4}
+      - {id: veteran-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Superior, takes: [simulacrum-imperialis], points: 10, unlocks: armoury}
+    rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful, unit-types.jump-infantry, wh.seraphim-hit-and-run, wh.angelic-visage]
+    notes:
+      - The Sister Superior has the Seraphim profile and price until she is upgraded to Veteran Superior (+10, 32 in all).
+      - "The two bolt pistols fire as one twin-linked pistol and count as an extra close combat weapon. Twin inferno pistols work the same way; twin hand flamers fire as one flamer and count as two close combat weapons."
+      - While the Veteran Superior is alive the squad counts as having a Simulacrum Imperialis.
+      - Always Faithful, with or without a Faithful character, and each squad adds 1 Faith Point.
+      - No transport option.
+    unit_rules:
+      - id: wh.seraphim-hit-and-run
+        title: Hit and Run (Seraphim)
+        page: 35
+        summary: At the end of a round of close combat the Seraphim may break off, provided neither they nor all of their opponents have to fall back. They fall back 3D6" in any direction and regroup automatically at the end of that move, even below half strength or with enemy within 6".
+        points:
+          - Enemy models that were fighting them may only consolidate.
+          - A squad joined by a Heroine with a jump pack loses the rule.
+          - "The book's own wording is recorded here. The 4th edition universal rule of the same name is the definitive version: a 3D6\" move in a straight line that may not contact any enemy."
+        see_also: [usr.hit-and-run]
+      - id: wh.angelic-visage
+        title: Angelic Visage
+        page: 35
+        summary: Any Adepta Sororitas unit with a model within 6" of a model in the Seraphim squad has +1 Leadership, to a maximum of 10, for Morale checks and Pinning tests.
+        points:
+          - Other Seraphim squads do not benefit, and the bonus does not stack.
+
+  - id: dominion-squad
+    name: Dominion Squad
+    title: "Dominion Squad (Codex Witch Hunters)"
+    slot: Fast Attack
+    page: 35
+    unit_type: infantry
+    profiles:
+      - {name: Dominion, points: 11, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Superior, points: 25, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 9, Sv: "3+", upgrade_only: true, printed_points: "+14"}
+    size: {min: 5, max: 10, text: "1 Sister Superior and 4-9 Dominions"}
+    equipment: [bolter]
+    faith: {faithful: {requires: {option: veteran-superior}}, faith_points: 1}
+    options:
+      - {id: superior-pistol-and-ccw, kind: swap, who: {named: Sister Superior}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 4}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 9}, {item: meltagun, points: 15}, {item: storm-bolter, points: 8}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4, unclear: true, note: "The grenade line reads 'frag and/or krak, or melta bombs'. Reading used: melta bombs may be bought with or without the other grenades."}
+      - {id: imagifer, kind: upgrade, who: {models: 1}, becomes: Imagifer, takes: [simulacrum-imperialis], points: 20, excludes: {option: special-weapon, scope: same-model}}
+      - {id: veteran-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Superior, points: 14, unlocks: armoury}
+    transport_required: true
+    transport:
+      - {unit: rhino, points: 50}
+      - {unit: immolator, points: 65, requires: {size_max: 6}}
+    rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful, wh.transports]
+    notes:
+      - Dominions must be mounted in a transport - a Rhino, or an Immolator if the squad is six models or fewer.
+      - The Sister Superior has the Dominion profile and price until she is upgraded to Veteran Superior (+14, 25 in all).
+      - Special weapons cost more here than in a Battle Sisters squad (9, 15 and 8 against 6, 10 and 5), but up to four may be taken.
+      - The Imagifer must be a Dominion without a special weapon.
+      - A Veteran Superior is Faithful and adds 1 Faith Point; without her the squad is Faithful only while a Faithful character is with it.

@@ -1,0 +1,79 @@
+# Space Marine Armoury (Codex Space Marines 3rd ed, p. 6). Read from the page image at 170 dpi.
+# terminator: true = the item carries the book's star, so a model in Terminator armour may use it.
+# This book prints ONE cost per item; there is no cheaper price for single-Wound models.
+# `printed_name` is the wording in this book where `name` follows the 4th edition list.
+page: 6
+rules:
+  max_weapons: 2                     # two single-handed, or one single-handed and one two-handed
+  max_two_handed: 1
+  wargear_points_cap: 100            # per model; weapons are not wargear
+  no_duplicate_items: true
+  terminator_armour_only_marked_items: true
+  must_be_modelled: true
+  who: Characters. Squad characters (Veteran Sergeants, Apothecaries, Techmarines, Standard Bearers) get access through their unit entry.
+  independent_character_only: [artificer-armour, jump-pack, space-marine-bike, terminator-armour]
+  not_independent_characters: [Veteran Sergeant, Apothecary, Techmarine, Standard Bearer]     # note 2
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 1}
+  - {id: chainfist, name: Chainfist, points: 30, terminator: true, requires: terminator-armour, printed_note: Terminators only}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: force-weapon, name: Force weapon, points: 40, terminator: true, only: Librarian}
+  - {id: lightning-claw, name: Single lightning claw, printed_name: Lightning Claw (single), points: 25, terminator: true}
+  - {id: lightning-claws-pair, name: Pair of lightning claws, printed_name: "Lightning Claw (pair, count as two choices)", points: 30, terminator: true, counts_as_weapons: 2}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15}
+  - {id: power-fist, name: Power fist, points: 25, terminator: true}
+  - {id: power-weapon, name: Power weapon, points: 15, terminator: true}
+  - {id: storm-shield, name: Storm shield, points: 10, terminator: true, note: "Not a weapon, but listed here because the arm holding it can use nothing else (note 1)"}
+  - {id: thunder-hammer, name: Thunder hammer, points: 30, terminator: true}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: combi-flamer, name: Combi-flamer, printed_name: Bolter-flamer, points: 10, terminator: true}
+  - {id: combi-grenade-launcher, name: Combi-grenade launcher, printed_name: Bolter-grenade launcher, points: 10, terminator: true}
+  - {id: combi-plasma-gun, name: Combi-plasma gun, printed_name: Bolter-plasma gun, points: 15, terminator: true}
+  - {id: combi-meltagun, name: Combi-meltagun, printed_name: Bolter-meltagun, points: 15, terminator: true}
+  - {id: storm-bolter, name: Storm bolter, points: 5, terminator: true}
+
+wargear:
+  - {id: artificer-armour, name: Artificer armour, points: 20, only: Independent character}
+  - {id: auspex, name: Auspex, points: 2, terminator: true}
+  - {id: bionics, name: Bionics, points: 10}
+  - {id: chapter-banner, name: Chapter banner, points: 60, terminator: true, only: Standard Bearer, requires: {army_points_min: 2000}}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: holy-relic, name: Holy relic, points: 40, terminator: true, only: Standard Bearer or Chaplain, army_limit: 1}
+  - {id: iron-halo, name: Iron Halo, points: 25, army_limit: 1}
+  - {id: jump-pack, name: Jump pack, points: 20, only: Independent character}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: narthecium, name: Narthecium, points: 25, only: Apothecary}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 15, terminator: true}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: psychic-hood, name: Psychic hood, points: 25, terminator: true, only: Librarian}
+  - {id: purity-seals, name: Purity seals, points: 5, terminator: true}
+  - {id: reductor, name: Reductor, points: 5, only: Apothecary}
+  - {id: sacred-standard, name: Sacred standard, points: 20, only: Standard Bearer}
+  - {id: servo-arm, name: Servo-arm, points: 30, only: Techmarine}
+  - {id: signum, name: Signum, points: 15, only: Techmarine}
+  - {id: space-marine-bike, name: Space Marine bike, points: 35, only: Independent character}
+  - {id: teleport-homer, name: Teleport homer, points: 5, terminator: true}
+  - {id: terminator-armour, name: Terminator armour, points: 25, only: Independent character, note: No weapons included}
+  - {id: terminator-honours, name: Terminator Honours, points: 15}
+
+army_size_limits:                    # note 3
+  - {items: [chapter-banner], army_points_min: 2000}
+  - {items: [chapter-banner, holy-relic], together: true, army_points_min: 3000, text: "Only an army of 3,000 points or more may have both a Chapter banner and a holy relic"}
+
+vehicle_upgrades:
+  - {id: dozer-blade, name: Dozer blade, points: 5}
+  - {id: extra-armour, name: Extra armour, points: 5}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, points: 15}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, points: 10}
+  - {id: searchlight, name: Searchlight, points: 1}
+  - {id: smoke-launchers, name: Smoke launchers, points: 3}
+vehicle_upgrade_rules:
+  - Each vehicle entry lists the upgrades it may take.
+  - No upgrade may be taken more than once per vehicle, and every upgrade must be shown on the model.
+
+notes:
+  - The holy relic line reads "Standard Bearer or Chaplain only, no more than one per army".
+  - "Q&A: models in power armour may take lightning claws, thunder hammers and the other starred items, and may still carry the unstarred items (such as grenades) alongside them."

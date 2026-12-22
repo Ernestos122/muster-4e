@@ -1,0 +1,22 @@
+# Black Templars Armoury (Codex Armageddon, p. 21). The book prints no Armoury of its own: Black Templars
+# characters buy from the Space Marine Armoury in ../space-marines-3e/armoury.yaml, with the changes below.
+page: 21
+extends: space-marines-3e
+rules:
+  inherits_parent_rules: [max_weapons, max_two_handed, wargear_points_cap, no_duplicate_items, terminator_armour_only_marked_items, must_be_modelled, independent_character_only]
+
+changed_parent_items:
+  - {id: purity-seals, name: Purity seals, points: 0, parent_points: 5, who: Characters, note: "Every Black Templars character has them at no cost (p. 21)"}
+  - {id: iron-halo, name: Iron Halo, points: 25, army_limit: 1, purchasable: false, from_qa: true, note: "The army's single Iron Halo is the one worn by the compulsory Emperor's Champion, so no other model can buy it (Q&A)"}
+
+unit_options:                      # sold through unit entries, not through the Armoury lists
+  - {id: purity-seals-for-units, item: purity-seals, name: Purity seals (unit members), points_per_model: 2, who: "Any model in any unit except Neophytes", page: 21}
+
+single_handed_weapons: []          # none added
+two_handed_weapons: []             # none added
+wargear: []                        # none added
+vehicle_upgrades: []               # none added; the Crusader's built-in equipment is in wargear.yaml
+
+notes:
+  - Veteran Sergeants do not exist in this army, so the only models with Armoury access are the Marshal, the Chaplain, Terminator Sergeants and the Command squad's Apothecary, Techmarine and Standard Bearer.
+  - The Emperor's Champion cannot buy anything.

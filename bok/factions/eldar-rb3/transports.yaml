@@ -1,0 +1,22 @@
+# Eldar transport (3rd edition rulebook list, printed p. 202, at the end of the Troops section).
+# Read from the page image and checked against the summary on p. 196.
+# A Wave Serpent is bought with a squad for 110 points. Units that may take one: Farseer and Warlocks,
+# Striking Scorpions, Howling Banshees, Fire Dragons, Wraithguard (5 models, plus up to 1 Warlock),
+# Dire Avengers, Guardian Defender squads (10 or fewer, no platform), Guardian Storm squads (10 or fewer), Dark Reapers.
+units:
+  - id: wave-serpent
+    name: Wave Serpent
+    title: "Wave Serpent (3rd ed. rulebook list)"
+    slot: Transport
+    page: 202
+    unit_type: vehicle
+    vehicle: {points: 110, front: 14, side: 14, rear: 10, BS: 3, type: [fast, skimmer, tank], transport_note: "One squad as defined in the army list; no number of models is printed"}
+    equipment: [twin-linked-shuriken-catapults, twin-linked-shuriken-cannons]
+    options:
+      - {id: catapults-to-cannon, kind: swap, who: all, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 20}
+    rules: [vehicles.skimmers, vehicles.transports, elr.wave-serpent-transport]
+    notes:
+      - Front and side armour 14 in both the entry and the summary. This list has no energy field rule; the Codex Eldar version is 12/12/10 with an energy field.
+      - The main weapon cannot be changed in this list.
+      - Treated as an independent unit on the battlefield.
+      - The entry gives no passenger number; who fits is set by each squad's own entry (Guardians ten or fewer, Wraithguard five and a Warlock).

@@ -1,0 +1,214 @@
+# Eldar special characters (Codex Eldar 4th edition, army list p. 61; character pages 50-57).
+# All profiles and points read from the page images and checked against the p. 68 reference page.
+#
+# Extra fields used here (not in the base schema):
+#   special_character: true   a named individual
+#   unique: true              one per army; implied by being a named individual, the book prints no 0-1
+#   phoenix_lord / aspect     a Phoenix Lord and the Aspect unit id whose squads he or she may join
+#   exarch_powers             the Exarch powers the character always has (rule ids; text with the Aspect unit)
+#   confers_to_aspect_squad   rules the character passes on to a squad of his or her Aspect
+#   invulnerable              on a profile: the invulnerable save from wargear or a special rule
+# The book sets no points minimum, craftworld restriction or opponent's-permission rule for any of them.
+# The army list prints one "Phoenix Lord" entry (cost varies) with six sub-entries; each is a unit here.
+_phoenix: &phoenix {WS: 7, BS: 7, S: 4, T: 4, W: 3, I: 7, A: 4, Ld: 10, Sv: "2+"}
+units:
+  - id: prince-yriel
+    name: Prince Yriel of Iyanden
+    slot: HQ
+    page: 61
+    rules_page: 53
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Prince Yriel, points: 155, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 7, A: 4, Ld: 10, Sv: "3+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [forceshield, eye-of-wrath, spear-of-twilight, plasma-grenades]
+    options: []
+    rules: [characters.types, eld4.master-strategist, eld4.fleet-of-foot, eld4.doomed, eld4.eye-of-wrath]
+    unit_rules:
+      - id: eld4.doomed
+        title: Doomed
+        page: 53
+        summary: At the end of every game Yriel takes one automatic wound from his own spear. He may take his forceshield save against it.
+      - id: eld4.eye-of-wrath
+        title: The Eye of Wrath
+        page: 53
+        kind: unique_wargear
+        summary: Once per game, in an assault, Yriel may use the Eye instead of making his normal attacks. Centre the large blast template on him; every model under it except Yriel takes a Strength 6, AP 3 hit.
+        see_also: [weapons.large-blast]
+    notes:
+      - An independent character. As an Autarch he raises the army's Strategy Rating to 4 and adds +1 to Reserves rolls while alive.
+      - The Spear of Twilight is a singing spear that ignores armour saves (wounds on 2+, Strength 9 against vehicles, can be thrown).
+      - He has no options; the reference page lists him as "Yriel".
+      - His page cites "p.18" for Master Strategist; the rule is on p. 29.
+
+  - id: eldrad-ulthran
+    name: Eldrad Ulthran, Farseer of Ulthwe
+    printed_name: Eldrad Ulthran
+    slot: HQ
+    page: 61
+    rules_page: 51
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Eldrad, points: 210, WS: 5, BS: 5, S: 3, T: 4, W: 3, I: 5, A: 1, Ld: 10, Sv: "-", invulnerable: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [shuriken-pistol, staff-of-ulthamar, runes-of-warding, runes-of-witnessing, ghosthelm, spirit-stones, witch-blade, rune-armour]
+    psychic_powers: [eldritch-storm, fortune, guide, doom, mind-war]
+    options:
+      - {id: warlocks, kind: retinue, choices: [{unit: warlock-bodyguard}], text: "Counts as a Farseer for the purpose of including a Warlock squad"}
+    rules: [characters.types, characters.psychic-powers, eld4.divination, eld4.staff-of-ulthamar]
+    unit_rules:
+      - id: eld4.divination
+        title: Divination
+        page: 51
+        summary: After both sides have deployed at the start of the game, the Eldar player may reposition D3+1 of his units. None of them may be moved outside its deployment zone.
+        see_also: [battle.deployment]
+      - id: eld4.staff-of-ulthamar
+        title: Staff of Ulthamar
+        page: 51
+        kind: unique_wargear
+        summary: While Eldrad is not in an assault the staff lets him use a third psychic power each turn, which may be one he has already used that turn. In close combat it always wounds on 2+ and ignores armour saves.
+    notes:
+      - An independent character. He knows all five Farseer powers and, with spirit stones and the staff, may use three a turn.
+      - His rune armour gives a 3+ invulnerable save rather than the usual 4+.
+      - Neither his page nor his army list entry gives him Fleet of Foot.
+      - The entry sets no craftworld or army-size restriction (the older codex limited him to Ulthwe armies of 2,000 points or more).
+
+  - id: asurmen
+    name: Asurmen, the Hand of Asuryan
+    slot: HQ
+    special_character: true
+    unique: true
+    phoenix_lord: true
+    aspect: dire-avengers
+    page: 61
+    rules_page: 55
+    unit_type: infantry
+    profiles:
+      - {name: Asurmen, points: 230, <<: *phoenix, invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [paired-avenger-shuriken-catapults, sword-of-asur]
+    options: []
+    exarch_powers: [eld4.defend, eld4.bladestorm]
+    rules: [characters.types, eld4.phoenix-lords, eld4.fleet-of-foot, usr.fearless, eld4.eternal-warriors, eld4.disciples, eld4.defend, eld4.bladestorm, eld4.battle-fate]
+    unit_rules:
+      - id: eld4.battle-fate
+        title: Battle Fate
+        page: 55
+        summary: Asurmen has a 4+ invulnerable save.
+        see_also: [shooting.invulnerable-saves]
+    notes:
+      - His wrist-mounted Avenger shuriken catapults fire as one Avenger shuriken catapult with Assault 4.
+      - The Sword of Asur is a diresword that lets him re-roll misses in close combat.
+
+  - id: jain-zar
+    name: Jain Zar, the Storm of Silence
+    slot: HQ
+    special_character: true
+    unique: true
+    phoenix_lord: true
+    aspect: howling-banshees
+    page: 61
+    rules_page: 55
+    unit_type: infantry
+    profiles:
+      - {name: Jain Zar, points: 190, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [banshee-mask, executioner, silent-death]
+    options: []
+    exarch_powers: [eld4.acrobatic, eld4.war-shout]
+    rules: [characters.types, eld4.phoenix-lords, eld4.fleet-of-foot, usr.fearless, eld4.eternal-warriors, eld4.disciples, eld4.acrobatic, eld4.war-shout, usr.furious-charge]
+    notes:
+      - The Silent Death is a triskele used at Strength 5 (thrown 12", AP 2, Assault 3; a power weapon in close combat).
+      - She has the Furious Charge universal special rule.
+
+  - id: baharroth
+    name: Baharroth, the Cry of the Wind
+    slot: HQ
+    special_character: true
+    unique: true
+    phoenix_lord: true
+    aspect: swooping-hawks
+    page: 61
+    rules_page: 56
+    unit_type: jump-infantry
+    profiles:
+      - {name: Baharroth, points: 200, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [swooping-hawk-wings, swooping-hawk-grenade-pack, plasma-grenades, haywire-grenades, power-weapon, hawks-talon]
+    options: []
+    exarch_powers: [eld4.intercept, eld4.skyleap]
+    confers_to_aspect_squad: [usr.hit-and-run]
+    rules: [characters.types, unit-types.jump-infantry, eld4.phoenix-lords, eld4.fleet-of-foot, usr.fearless, eld4.eternal-warriors, eld4.disciples, eld4.intercept, eld4.skyleap, usr.hit-and-run]
+    notes:
+      - He has Hit & Run and passes it to any Swooping Hawk unit he joins.
+      - The only Phoenix Lord who is jump infantry; his wings allow Deep Strike where the mission permits.
+
+  - id: karandras
+    name: Karandras, the Shadow Hunter
+    slot: HQ
+    special_character: true
+    unique: true
+    phoenix_lord: true
+    aspect: striking-scorpions
+    page: 61
+    rules_page: 56
+    unit_type: infantry
+    profiles:
+      - {name: Karandras, points: 215, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [scorpions-bite, scorpion-chainsword, scorpions-claw, plasma-grenades]
+    options: []
+    exarch_powers: [eld4.shadowstrike, eld4.stalker]
+    confers_to_aspect_squad: [usr.stealth]
+    rules: [characters.types, eld4.phoenix-lords, eld4.fleet-of-foot, usr.fearless, eld4.eternal-warriors, eld4.disciples, eld4.shadowstrike, eld4.stalker, usr.stealth]
+    notes:
+      - The Scorpion's Bite is a mandiblaster that gives +2 Attacks instead of +1.
+      - He has the Stealth universal special rule and passes it to any Striking Scorpion unit he joins.
+      - Fleet of Foot although Striking Scorpions do not have it.
+
+  - id: fuegan
+    name: Fuegan, the Burning Lance
+    slot: HQ
+    special_character: true
+    unique: true
+    phoenix_lord: true
+    aspect: fire-dragons
+    page: 61
+    rules_page: 57
+    unit_type: infantry
+    profiles:
+      - {name: Fuegan, points: 205, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [firepike, fire-axe, melta-bombs]
+    options: []
+    exarch_powers: [eld4.tank-hunters, eld4.crack-shot]
+    rules: [characters.types, eld4.phoenix-lords, eld4.fleet-of-foot, usr.fearless, eld4.eternal-warriors, eld4.disciples, eld4.tank-hunters, eld4.crack-shot, usr.feel-no-pain]
+    notes:
+      - The Fire Axe adds +1 Strength and makes him attack as a monstrous creature - no armour saves, 2D6+5 armour penetration.
+      - He has the Feel No Pain universal special rule.
+
+  - id: maugan-ra
+    name: Maugan Ra, the Harvester of Souls
+    slot: HQ
+    special_character: true
+    unique: true
+    phoenix_lord: true
+    aspect: dark-reapers
+    page: 61
+    rules_page: 57
+    unit_type: infantry
+    profiles:
+      - {name: Maugan Ra, points: 195, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [maugetar]
+    options: []
+    exarch_powers: [eld4.crack-shot, eld4.fast-shot]
+    rules: [characters.types, eld4.phoenix-lords, eld4.fleet-of-foot, usr.fearless, eld4.eternal-warriors, eld4.disciples, eld4.crack-shot, eld4.fast-shot, usr.night-vision]
+    notes:
+      - "The Maugetar is a shuriken cannon with its own profile (36\", S6, AP 5, Assault 4, Pinning, Rending) and a built-in executioner. Its entry cites 'page 23' for the executioner; that item is on p. 31."
+      - He has the Acute Senses universal special rule (usr.night-vision).
+      - Fleet of Foot although Dark Reapers do not have it.

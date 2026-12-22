@@ -1,0 +1,57 @@
+# Dark Angels ranged weapons (Codex Dark Angels 4th edition summary, p. 88, checked line by line against
+# the wargear section pp. 48-52 and the unit pages). All read from the page images.
+# Ids match factions/space-marines/weapons.yaml where the weapon is the same thing; the numbers are this book's.
+# wargear_page = the page with the weapon's own entry. "G" ranges are Guess ranges (barrage).
+# Blurred in the scan and confirmed by the summary: shotgun range (p. 29) and Demolisher cannon range (p. 33).
+page: 88
+ranged:
+  - {id: assault-cannon, name: Assault cannon, range: 24, S: 6, AP: 4, type: Heavy 4, traits: [weapons.rending], wargear_page: 48}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2, wargear_page: 48}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol, wargear_page: 48}
+  - {id: bolter, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire, wargear_page: 48}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], wargear_page: 48}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3, wargear_page: 49}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], wargear_page: 50}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1, wargear_page: 50}
+  - {id: missile-launcher, name: Missile launcher, wargear_page: 51, modes: [{name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}, {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}], note: "The firer chooses frag or krak each time it fires."}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], wargear_page: 51}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta], wargear_page: 51}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot], wargear_page: 51}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot], wargear_page: 51}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot], wargear_page: 52, note: "Usable as a close combat weapon, with no Strength bonus and no special effect on armour."}
+  - {id: shotgun, name: Shotgun, range: 12, S: 4, AP: "-", type: Assault 2, wargear_page: 29, note: "Strength 4: the Scouts' 'Manstopper' shells. The range is blurred on p. 29 and read from the summary."}
+  - {id: sniper-rifle, name: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, traits: [weapons.sniper, weapons.pinning], wargear_page: 29}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2, wargear_page: 52}
+  - {id: typhoon-missile-launcher, name: Typhoon missile launcher, summary_name: Typhoon missile, range: 48, S: 5, AP: 5, type: Heavy 1, traits: [weapons.blast, weapons.twin-linked], wargear_page: 27}
+  # Not on the summary: weapons that use another weapon's profile.
+  - {id: cyclone-missile-launcher, name: Cyclone missile launcher, on_summary: false, uses_profile: missile-launcher, wargear_page: 28, note: "A missile launcher with frag and krak missiles; the Terminator may fire it in addition to his storm bolter."}
+  - {id: combi-flamer, name: Combi-flamer, on_summary: false, uses_profiles: [bolter, flamer], wargear_page: 48, rule: combi-weapon}
+  - {id: combi-plasma-gun, name: Combi-plasma gun, on_summary: false, uses_profiles: [bolter, plasma-gun], wargear_page: 48, rule: combi-weapon}
+  - {id: combi-meltagun, name: Combi-meltagun, on_summary: false, uses_profiles: [bolter, meltagun], wargear_page: 48, rule: combi-weapon}
+  - {id: hurricane-bolters, name: Hurricane bolters, on_summary: false, wargear_page: 35, counts_as: "three twin-linked bolters", note: "Six boltguns; Land Raider Crusader only. The Crusader carries two."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, on_summary: false, range: unlimited, S: 8, AP: 3, type: Heavy 1, wargear_page: 55, note: "A krak missile with unlimited range, used once per battle, fired at BS 4, as an additional main weapon."}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, on_summary: false, uses_profile: storm-bolter, wargear_page: 55, note: "An additional defensive weapon."}
+ordnance:
+  - {id: demolisher-cannon, name: Demolisher cannon, summary_name: Demolisher, range: 24, S: 10, AP: 2, type: Ordnance 1, traits: [weapons.large-blast], wargear_page: 33, note: "The range is blurred on p. 33 and read from the summary."}
+  - id: whirlwind-multiple-missile-launcher
+    name: Whirlwind multiple missile launcher
+    wargear_page: 33
+    modes:
+      - {name: Vengeance missiles, range: "G12-48", printed_range: "12-48\" G", S: 5, AP: 4, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance-barrage]}
+      - {name: Incendiary Castellan missiles, range: "G12-48", printed_range: "12-48\" G", S: 4, AP: 5, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance-barrage], special: Ignores Cover, rule: "No cover saves may be taken against wounds from Incendiary Castellan missiles."}
+    note: "One missile type is chosen before the game for the whole battle and the opponent is told."
+twin_linked_variants: [twin-linked-bolters, twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-assault-cannon, twin-linked-autocannon, twin-linked-storm-bolter]   # base profile plus weapons.twin-linked
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks) unless wargear.yaml says more
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: chainsword, core: "Close combat weapon", wargear_page: 48}
+  - {id: combat-blade, core: "Close combat weapon", wargear_page: 48}
+  - {id: power-weapon, core: "Power weapon", wargear_page: 52, note: "The Terminator Sergeant's 'power sword' is a power weapon."}
+  - {id: crozius-arcanum, core: "Power weapon", wargear_page: 37}
+  - {id: power-fist, core: "Power fist or claw", wargear_page: 52}
+  - {id: chainfist, core: "Power fist or claw", wargear_page: 28, note: "Extra effect listed in wargear.yaml"}
+  - {id: lightning-claw, core: "Lightning claw", wargear_page: 50}
+  - {id: pair-of-lightning-claws, core: "Lightning claw", wargear_page: 50, note: "Two claws: the only way a claw user gets the extra Attack for a second weapon."}
+  - {id: thunder-hammer, core: "Thunder hammer", wargear_page: 52, note: "This book's wording is in wargear.yaml"}
+  - {id: force-weapon, core: "Force weapon", wargear_page: 38}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw, wargear_page: 30}
+  - {id: servo-arm, wargear_page: 31, note: "One extra attack at Initiative 1, Strength 8, ignoring armour saves; see wargear.yaml"}

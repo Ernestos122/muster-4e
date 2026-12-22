@@ -1,0 +1,45 @@
+# Imperial Guard weapons summary (3rd edition rulebook list, printed p. 237). Read from the page image.
+page: 237
+ranged:
+  - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol}
+  - {id: lasgun, name: Lasgun, range: 24, S: 3, AP: "-", type: Rapid Fire}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol, source: "rulebook weapons table; not in this list's summary"}
+  - {id: bolter, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire, source: "rulebook weapons table; not in this list's summary"}
+  - {id: multi-laser, name: Multi-laser, printed_name: Multilaser, range: 36, S: 6, AP: 6, type: Heavy 3}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3, source: "rulebook weapons table; not in this list's summary"}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], source: "rulebook weapons table; not in this list's summary"}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, starred: true, traits: [weapons.melta]}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, starred: true, traits: [weapons.melta]}
+  - {id: sniper-rifle, name: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, starred: true, traits: [weapons.sniper]}
+  - {id: ripper-gun, name: Ripper gun, printed_name: Rippa gun, range: 12, S: 4, AP: 6, type: Assault 2}
+  - id: missile-launcher
+    name: Missile launcher
+    starred: true
+    modes:
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+      - {name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}
+  - id: grenade-launcher
+    name: Grenade launcher
+    starred: true
+    modes:
+      - {name: Krak, range: 24, S: 6, AP: 4, type: Assault 1}
+      - {name: Frag, range: 24, S: 3, AP: 6, type: Assault 1, traits: [weapons.blast]}
+  - {id: mortar, name: Mortar, range: "Guess 48", S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, starred: true, traits: [weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, starred: true, traits: [weapons.gets-hot]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, starred: true, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: inferno-cannon, name: Inferno cannon, range: Template, S: 6, AP: 4, type: Heavy 1, traits: [weapons.template], rule: igr.inferno-cannon}
+ordnance:
+  - {id: battle-cannon, name: Battle cannon, range: 72, S: 8, AP: 3, type: Ordnance 1, traits: [weapons.blast]}
+  - {id: demolisher-cannon, name: Demolisher cannon, range: 24, S: 10, AP: 2, type: Ordnance 1, traits: [weapons.blast]}
+  - {id: griffon-mortar, name: Griffon heavy mortar, range: "Guess 12-48", S: 6, AP: 4, type: Ordnance 1, traits: [weapons.blast]}
+  - {id: earthshaker, name: Earthshaker, range: 120, S: 9, AP: 3, type: Ordnance 1, traits: [weapons.blast]}
+close_combat:
+  - {id: close-combat-weapon, name: Close combat weapon, summary: "Wounds at the user's Strength; armour saves as normal.", also: [sword, chainsword]}
+  - {id: power-weapon, name: Power weapon, summary: "Wounds at the user's Strength; no armour save."}
+  - {id: power-fist, name: Power fist, summary: "Doubles the user's Strength (maximum 10); no armour save; always strikes last."}
+  - {id: hunting-lance, name: Hunting lance, summary: "Doubles the user's Initiative for striking order; wounds at the user's Strength; armour saves as normal.", rule: igr.hunting-lance}

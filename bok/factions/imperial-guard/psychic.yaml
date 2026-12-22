@@ -1,0 +1,16 @@
+# Sanctioned Psyker powers (Codex Imperial Guard, p. 40). Read from the page image.
+# Powers are not bought: each Psyker rolls one at random.
+page: 40
+rules:
+  - Each Sanctioned Psyker has a single power, found by rolling a D6 on this table. `roll` is the D6 result.
+  - Powers cost no points.
+  - Using a power needs a Psychic test unless the entry says otherwise.
+  - A Last Chancer specialist upgraded to a Psyker (+5 points) rolls on the same table.
+selection: {method: random, dice: D6, per: psyker}
+powers:
+  - {id: no-usable-power, name: No usable power, roll: 1, cost: 0, phase: none, summary: "The Psyker has no power he can use in this battle."}
+  - {id: telepathic-order, name: Telepathic order, roll: 2, cost: 0, phase: start of the Imperial Guard turn, summary: "If the test is passed, any Officer in the Psyker's squad extends his Leadership radius from 12\" to 18\" until the start of the next Imperial Guard turn.", see_also: [ig.officer-leadership]}
+  - {id: psychic-ward, name: Psychic ward, roll: 3, cost: 0, phase: when an enemy power is used, summary: "When a psychic power would affect the Psyker or the unit he is with, he takes a Psychic test. If he passes, roll a D6: on 4+ the power is cancelled."}
+  - {id: psychic-lash, name: Psychic lash, roll: 4, cost: 0, phase: assault, summary: "Tested at the start of the Imperial Guard Assault phase and lasts until the start of the next one. In a close combat where the Psyker could make at least one attack, he instead makes D3 Attacks at Strength 3 whose wounds ignore armour saves, even if he is not in base contact with the target.", points: ["No bonus attacks for charging, extra weapons and so on."]}
+  - {id: machine-curse, name: Machine curse, roll: 5, cost: 0, phase: assault, summary: "Usable in any Assault phase instead of normal attacks. Test at the start of the phase; if passed the Psyker makes a single close combat attack against a vehicle and, if it hits, rolls a D6 for the effect.", table: {columns: [D6, effect], rows: [["1-3", No effect], ["4-5", Glancing hit], ["6", Penetrating hit]]}, see_also: [vehicles.assault, vehicles.damage-tables]}
+  - {id: lightning-arc, name: Lightning arc, roll: 6, cost: 0, phase: shooting, summary: "Used in the Imperial Guard Shooting phase instead of firing a weapon.", profile: {range: 24, S: 3, AP: 6, type: "Heavy D6"}}

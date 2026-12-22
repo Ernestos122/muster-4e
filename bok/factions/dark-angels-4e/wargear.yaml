@@ -1,0 +1,73 @@
+# Dark Angels wargear rules (Codex Dark Angels 4th edition: wargear section pp. 48-55, plus items
+# described on the unit pages pp. 25-46). Plain-words summaries; `page` is the page with the item's rules.
+# Ids match factions/space-marines/wargear.yaml where the item is the same thing (printed_name = this
+# book's spelling where it differs); the rules are this book's. Prices are in the unit entries and armoury.yaml.
+items:
+  # ---- Weapons with rules beyond a profile (pp. 28, 48-52) ----
+  - {id: chainfist, name: Chainfist, page: 28, summary: "Works exactly as a power fist, but rolls 2D6 for armour penetration.", see_also: [assault.special-attacks, vehicles.armour-penetration]}
+  - {id: cyclone-missile-launcher, name: Cyclone missile launcher, page: 28, summary: "A missile launcher with frag and krak missiles for a Deathwing Terminator. He may fire it in addition to his storm bolter."}
+  - {id: combi-weapon, name: Combi-weapons, page: 48, summary: "A bolter joined to a meltagun, plasma gun or flamer. Each turn the bearer fires either the bolter or the other weapon, never both; the bolter may fire every turn, the other weapon only once per battle.", points: ["A combi-plasma gun may Rapid Fire on its one use.", "Types: combi-flamer, combi-plasma gun, combi-meltagun."]}
+  - {id: lightning-claw, name: Lightning claws, page: 50, summary: "Ignore armour saves and re-roll failed rolls to wound. The extra Attack for a second close combat weapon is gained only with a pair of lightning claws.", see_also: [assault.special-attacks, assault.two-weapons]}
+  - {id: master-crafted, name: Master-crafted weapons, page: 50, summary: "The bearer may re-roll one failed roll to hit per player turn when using the weapon.", see_also: [core.re-rolls]}
+  - {id: thunder-hammer, name: Thunder hammer, page: 52, summary: "Counts as a power fist. A model it wounds but does not kill may not attack again until the Initiative 1 blows are struck in the next Assault phase. A vehicle it hits suffers Crew Shaken on top of any other result.", see_also: [assault.special-attacks, vehicles.damage-results]}
+  - {id: crozius-arcanum, name: Crozius Arcanum, page: 37, summary: "The Chaplain's rod of office: a power weapon.", see_also: [assault.special-attacks]}
+  - {id: servo-arm, name: Servo-arm, page: 31, summary: "Gives the model one extra close combat attack, struck at Initiative 1 and Strength 8 and ignoring armour saves. A Servitor's servo-arm also adds +1 to the Techmarine's repair roll."}
+  - {id: servo-harness, name: Servo-harness, page: 31, summary: "A second servo-arm (two servo-arm attacks in all), a plasma cutter and a flamer. The Techmarine may re-roll his Blessing of the Omnissiah repair roll.", points: ["The plasma cutter shoots as a twin-linked plasma pistol and cannot be used in close combat.", "In the Shooting phase he may fire both harness weapons, or one of them and one of his own weapons."]}
+  - {id: frag-grenades, name: Frag grenades, page: 49, summary: "As the rulebook's frag grenades (Assault phase).", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 50, summary: "As the rulebook's krak grenades (Vehicles chapter).", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, name: Melta bombs, printed_name: Meltabombs, page: 50, summary: "As the rulebook's melta bombs (Vehicles chapter).", see_also: [vehicles.grenades]}
+
+  # ---- Armour (p. 53) ----
+  - {id: power-armour, name: Power armour, page: 53, summary: "3+ armour save."}
+  - {id: scout-armour, name: Scout armour, page: 29, summary: "4+ armour save."}
+  - {id: artificer-armour, name: Artificer armour, page: 31, summary: "2+ armour save. Worn by Techmarines; Azrael's Protector and Ezekiel's Secret's Shield are suits of it."}
+  - id: terminator-armour
+    name: Terminator armour
+    page: 53
+    summary: 2+ armour save and 5+ invulnerable save. The wearer may move and fire heavy weapons, and may assault after firing rapid fire or heavy weapons, but may never make a sweeping advance.
+    points:
+      - The wearer may always start in reserve and arrive by Deep Strike, even if the mission does not use that rule.
+      - "Unless stated otherwise a model in Terminator armour may only use: lightning claw or claws, thunder hammer, power fist, power weapon, storm shield, combi-weapon, storm bolter, master-crafted weapon, cyclone launcher, assault cannon, heavy flamer."
+      - Counts as two models in a Land Raider, Land Raider Crusader or Drop Pod; may not ride in a Rhino or Razorback.
+    see_also: [shooting.invulnerable-saves, assault.sweeping-advance, battle.mission-special-rules]
+
+  # ---- Other equipment (p. 54 and unit pages) ----
+  - {id: combat-shield, name: Combat shield, page: 54, summary: "5+ invulnerable save in close combat. It leaves the hand free for a pistol or other weapon.", see_also: [shooting.invulnerable-saves]}
+  - {id: storm-shield, name: Storm shield, page: 54, summary: "In close combat the bearer may take a 4+ invulnerable save instead of his armour save. It cannot be combined with a rosarius or iron halo save, and the bearer never gets the +1 Attack for two close combat weapons.", see_also: [shooting.invulnerable-saves, assault.two-weapons]}
+  - {id: iron-halo, name: Iron halo, page: 36, summary: "4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: rosarius, name: Rosarius, page: 37, summary: "4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: psychic-hood, name: Psychic hood, page: 38, summary: "After an enemy psyker passes a Psychic test, but before the power takes effect, the Librarian may try to cancel it. Each player rolls a D6 and adds his model's Leadership; if the Librarian's total is higher the power is nullified and cannot be used that turn.", points: ["On a tie or a lower total the power works as normal.", "May be used every time an enemy uses a power, with no range limit printed.", "Only one Librarian may try against any one use of a power."], see_also: [characters.psychic-powers]}
+  - {id: jump-pack, name: Jump pack, page: 54, summary: "The wearer is Jump Infantry. He may be held in reserve and arrive by Deep Strike, but only if the mission allows Deep Strike.", see_also: [unit-types.jump-infantry, battle.mission-special-rules]}
+  - {id: space-marine-bike, name: Space Marine bike, page: 54, summary: "The rider follows the rulebook's rules for Bikes. The bike is fitted with twin-linked bolters.", see_also: [unit-types.bikes, usr.turbo-boosters]}
+  - {id: teleport-homer, name: Teleport homer, page: 27, summary: "Fitted to every Ravenwing bike. Terminators arriving by Deep Strike who choose to land within 6\" of a model carrying one do not scatter.", points: ["It only helps units that teleport - not jump packs, Drop Pods or other ways of arriving.", "The homer must already be on the table at the start of the turn."], see_also: [core.scatter, battle.mission-special-rules]}
+  - {id: narthecium-reductor, name: Narthecium/Reductor, page: 25, summary: "Carried by an Apothecary. Once per player turn the narthecium lets one friendly model within 6\" ignore a failed save of any kind. In the enemy Shooting phase the reductor lets casualties within 6\" be left out when working out whether their units take a Morale test for 25% shooting casualties.", points: ["Neither can be used while the Apothecary is falling back, locked in close combat or pinned.", "The narthecium does not help against an attack that causes Instant Death or a close combat attack that ignores armour saves.", "The printed example: four casualties out of nine, two of them within 6\" of the Apothecary, means no Morale test."], see_also: [shooting.casualty-morale, shooting.instant-death]}
+  - {id: company-standard, name: Company Standard, page: 25, summary: "Space Marine units within 12\" of the Standard Bearer may re-roll failed Morale and Pinning tests.", see_also: [morale.morale-check, weapons.pinning]}
+  - {id: sacred-standard, name: Sacred Standard, page: 37, summary: "Replaces a Company Standard when an Interrogator-Chaplain is in the army. Every unit with a model within 12\" of it is Fearless.", points: ["As replaced equipment the Company Standard's re-roll is lost.", "+5 points, one per Interrogator-Chaplain (p. 81)."], see_also: [usr.fearless]}
+  - {id: chapter-banner, name: Dark Angels Chapter Banner, page: 46, summary: "Available when Azrael is in the army, replacing a Standard Bearer's normal standard. Dark Angels units within 12\" may re-roll failed Morale and Pinning tests, and every model in the bearer's unit has +1 Attack.", points: ["+15 points for the Standard Bearer of one Command Squad (p. 79)."]}
+  - {id: deathwing-company-banner, name: Deathwing Company Banner, printed_name: Deathwing Company Standard, page: 43, summary: "Available when Belial is in the army. Dark Angels units within 12\" may re-roll failed Morale and Pinning tests, and every model in the bearer's unit has +1 Attack.", points: ["+25 points for one Terminator in one Deathwing Terminator squad (p. 79)."]}
+  - {id: ravenwing-company-banner, name: Ravenwing Company Banner, printed_name: Ravenwing Company Standard, page: 45, summary: "Available when Sammael is in the army. Dark Angels units within 12\" may re-roll failed Morale and Pinning tests, and every model in the squadron has +1 Attack.", points: ["+25 points for one bike rider in one Ravenwing Attack Squadron (p. 79)."]}
+
+  # ---- Unique equipment of the named characters (rules in units-special-characters.yaml) ----
+  - {id: protector, name: Protector, page: 46, owner: azrael, summary: "Artificer armour: 2+ armour save.", rule: da4.protector}
+  - {id: lion-helm, name: Lion Helm, page: 46, owner: azrael, summary: "4+ invulnerable save for Azrael and every model in a unit he has joined.", rule: da4.lion-helm}
+  - {id: sword-of-secrets, name: Sword of Secrets, page: 46, owner: azrael, summary: "Master-crafted power weapon; Azrael strikes at Strength 6.", rule: da4.sword-of-secrets}
+  - {id: lions-wrath, name: Lion's Wrath, page: 46, owner: azrael, summary: "Master-crafted combi-plasma gun.", rule: da4.lions-wrath}
+  - {id: sword-of-silence, name: Sword of Silence, page: 43, owner: belial, summary: "Master-crafted power weapon.", rule: da4.sword-of-silence}
+  - {id: raven-sword, name: The Raven Sword, page: 45, owner: sammael, summary: "Master-crafted power weapon. No effect while Sammael rides his Land Speeder.", rule: da4.raven-sword}
+  - {id: adamantine-mantle, name: Adamantine mantle, page: 45, owner: sammael, summary: "Sammael is immune to Instant Death.", rule: da4.adamantine-mantle}
+  - {id: master-of-the-ravenwings-jetbike, name: Master of the Ravenwing's jetbike, page: 45, owner: sammael, summary: "A jetbike under the rulebook's rules, armed with a plasma cannon and a twin-linked storm bolter.", rule: da4.ravenwing-jetbike}
+  - {id: master-of-the-ravenwings-land-speeder, name: Master of the Ravenwing's Land Speeder, page: 45, owner: sammael, summary: "Fast skimmer, BS 5, armour 14/14/10, twin-linked heavy bolter and twin-linked assault cannon; replaces the jetbike at no cost.", rule: da4.master-of-the-ravenwings-land-speeder}
+  - {id: secrets-shield, name: Secret's Shield, page: 41, owner: ezekiel, summary: "Artificer armour: 2+ armour save.", rule: da4.secrets-shield}
+  - {id: deliverer, name: Deliverer, page: 41, owner: ezekiel, summary: "Master-crafted bolt pistol.", rule: da4.deliverer}
+  - {id: traitors-bane, name: Traitor's Bane, page: 41, owner: ezekiel, summary: "Master-crafted force weapon.", rule: da4.traitors-bane}
+  - {id: book-of-salvation, name: Book of Salvation, page: 41, owner: ezekiel, summary: "Every unit within 12\" of Ezekiel is Fearless.", rule: da4.book-of-salvation}
+
+  # ---- Vehicle armoury (p. 55 and vehicle pages) ----
+  - {id: dozer-blade, name: Dozer blade, page: 55, summary: "The vehicle may re-roll a failed Difficult Terrain test, provided it is moving no more than 6\" that turn.", see_also: [vehicles.terrain]}
+  - {id: extra-armour, name: Extra armour, page: 55, summary: "Crew Stunned results on the Vehicle Damage tables count as Crew Shaken instead.", see_also: [vehicles.damage-results]}
+  - {id: frag-assault-launcher, name: Frag assault launchers, page: 35, summary: "Land Raider Crusader only. A unit that charges in the same turn it disembarks from the Crusader counts as having frag grenades.", see_also: [assault.grenades]}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 55, summary: "A krak missile with unlimited range that can be fired once per battle, at Ballistic Skill 4. It counts as an additional main weapon.", see_also: [vehicles.shooting]}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, page: 55, summary: "An additional defensive weapon with the storm bolter's profile.", see_also: [vehicles.shooting]}
+  - {id: searchlight, name: Searchlight, printed_name: Search-light, page: 55, summary: "Used when Night Fighting is in effect. The vehicle still picks its target under the Night Fighting rules, but if it hits, that target is lit up and any other unit firing at it for the rest of that Shooting phase ignores Night Fighting.", points: ["A vehicle that has used its searchlight can be targeted in the following enemy turn as if Night Fighting were not in effect."], see_also: [battle.mission-special-rules]}
+  - {id: smoke-launchers, name: Smoke launchers, page: 55, summary: "Once per game, after it has finished moving (any distance), the vehicle may fire its smoke launchers instead of shooting that turn. Penetrating hits scored on it in the enemy's next Shooting phase count as glancing hits; the smoke then clears.", points: ["May still be used when the vehicle is Crew Shaken or Crew Stunned."], see_also: [vehicles.smoke-launchers]}
+  - {id: hurricane-bolters, name: Hurricane bolters, page: 35, summary: "Land Raider Crusader only. Each hurricane bolter is six boltguns and counts as three twin-linked bolters."}

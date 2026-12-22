@@ -1,0 +1,70 @@
+# Space Marines Elites (3rd edition rulebook list, printed pp. 173-174). Read from page images.
+units:
+  - id: terminator-squad
+    name: Terminator Squad
+    title: "Terminator Squad (3rd ed. rulebook list)"
+    slot: Elites
+    page: 173
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 42, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 10, text: "Terminator Sergeant and 4-9 Terminators"}
+    equipment: [storm-bolter, power-fist]
+    leader_equipment: {named: Sergeant, equipment: [storm-bolter, power-sword]}
+    options:
+      - id: heavy-weapons
+        kind: swap
+        who: {models: 2}
+        gives_up: [storm-bolter]
+        choices: [{item: assault-cannon, points: 20}, {item: heavy-flamer, points: 10}, {item: cyclone-missile-launcher, points: 20}]
+    rules: [usr.and-they-shall-know-no-fear, smr.terminators, smr.terminator-deep-strike]
+    notes:
+      - No invulnerable save is printed for Terminator armour in this list.
+
+  - id: terminator-assault-squad
+    name: Terminator Assault Squad
+    title: "Terminator Assault Squad (3rd ed. rulebook list)"
+    slot: Elites
+    page: 173
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 42, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Terminators"}
+    equipment: []
+    leader_equipment: {named: Sergeant, equipment: [storm-bolter, power-sword]}
+    options:
+      - id: assault-weapons
+        kind: choose
+        who: all
+        required: true
+        choices: [{item: lightning-claws-pair, points: 0}, {items: [thunder-hammer, storm-shield], points: 0}]
+      - id: back-to-shooting
+        kind: swap
+        who: any
+        gives_up: [lightning-claws-pair, thunder-hammer, storm-shield]
+        choices: [{items: [storm-bolter, power-fist], points: 0}, {items: [storm-bolter, chainfist], points: 0}]
+    rules: [usr.and-they-shall-know-no-fear, smr.terminators, smr.terminator-deep-strike]
+
+  - id: veteran-squad
+    name: Veteran Squad
+    title: "Veteran Squad (3rd ed. rulebook list)"
+    printed_name: Space Marine Veteran Squad
+    slot: Elites
+    page: 174
+    unit_type: infantry
+    profiles:
+      - {name: Veteran, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+12", upgrade_cost: 12, upgrade_only: true, upgrade_of: Veteran, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Veteran Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: heavy-weapon, kind: swap, who: {models: 1}, gives_up: [bolter], choices: [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: lascannon, points: 15}]}
+      - {id: special-weapon, kind: swap, who: {models: 1}, gives_up: [bolter], choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: sergeant-honours, kind: upgrade, who: {models: 1}, becomes: Veteran Sergeant, points: 12, unlocks: armoury, max_items: 1}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+      - {unit: razorback, points: 70, requires: {size_max: 6}}
+    rules: [usr.and-they-shall-know-no-fear, smr.heroes-weapon-list, smr.transports]

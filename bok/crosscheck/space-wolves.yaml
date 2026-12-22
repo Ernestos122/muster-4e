@@ -1,0 +1,24 @@
+list: space-wolves
+source: 'New Recruit wiki, catalogue "Space Wolves (2000)"'
+checked: 2026-12-22
+summary: {compared: 15, match: 13, differ: 2, book_confirmed: 2, todo: 6}
+units:
+  - {unit: iron-priest, status: match, compared: [points, profile]}
+  - {unit: wolf-lord, status: match, compared: [points, profile]}
+  - {unit: wolf-guard-battle-leader, status: match, compared: [points, profile]}
+  - {unit: rune-priest, status: match, compared: [points, profile]}
+  - {unit: wolf-priest, status: match, compared: [points, profile]}
+  - {unit: venerable-dreadnought, status: match, compared: [points, profile]}
+  - {unit: logan-grimnar, status: match, compared: [points, profile, "2,000-point minimum"]}
+  - {unit: ragnar-blackmane, status: match, compared: [points, profile, "1,500-point minimum"]}
+  - {unit: ulrik-the-slayer, status: match, compared: [points, profile]}
+  - {unit: grey-hunters, status: match, compared: [points, profile, "plasma gun 12", "power fist 15"]}
+  - {unit: blood-claws, status: match, compared: [points, profile, minimum size 8, "plasma gun 10", "power fist 12"]}
+  - {unit: long-fangs, status: differs-book-confirmed, field: Ld, bok: 9, outside: 8, resolved: "Scan p. 12 prints Ld 9 for Long Fang and Pack Leader. The outside file reuses the Grey Hunter profile.", also_match: [Long Fang 18 points, Pack Leader 36 points, "size 1 leader + 2-4"]}
+  - {unit: leman-russ-exterminator, status: differs-book-confirmed, field: BS, bok: 4, outside: 3, resolved: "Scan p. 12 prints BS 4 (crew: Space Wolves).", also_match: [180 points, "armour 14/12/10"]}
+  - {unit: wolf-scouts, status: todo}
+  - {unit: blood-claws-bike-pack, status: todo}
+  - {unit: wolf-guard-leader, status: todo, note: "Outside file models Wolf Guard as options"}
+  - {unit: wolf-guard-bodyguard, status: todo}
+  - {unit: fenrisian-wolf, status: todo}
+  - {unit: thrall, status: todo}

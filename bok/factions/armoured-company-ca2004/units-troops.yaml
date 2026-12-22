@@ -1,0 +1,21 @@
+# Armoured Company Troops (Chapter Approved 2004, p. 25). The Troops heading holds one entry.
+units:
+  - id: tank-unit
+    name: Tank Units
+    slot: Troops
+    page: 25
+    limit_per: {unit: [command-tank, tank-ace], max: 2, text: "0-2 for each Command Tank or Tank Ace in the army; each is one Troops choice"}
+    unit_type: vehicle
+    vehicle: {points: 0, points_note: "The cost of the inventory vehicle, its weapons and upgrades", front: null, side: null, rear: null, BS: 3, from_inventory: true}
+    size: {min: 1, max: 1, text: One vehicle}
+    options:
+      - id: vehicle
+        kind: vehicle
+        required: true
+        choices:
+          - {unit: leman-russ, points: 140}
+          - {unit: leman-russ-exterminator, points: 120}
+          - {unit: leman-russ-conqueror, points: 145}
+    rules: [ac.two-part-list, ac.tank-units]
+    notes:
+      - Each tank is a separate unit; the list has no tank squadrons.

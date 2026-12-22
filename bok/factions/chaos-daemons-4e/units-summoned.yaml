@@ -1,0 +1,49 @@
+# Units that appear during play and are never bought (Codex Chaos Daemons, pp. 48 and 73).
+# `slot: null` and `summoned: true`: the army builder should not offer these. `points: null` because none is printed.
+units:
+  - id: chaos-spawn
+    name: Chaos Spawn
+    slot: null
+    summoned: true
+    created_by: boon-of-mutation
+    page: 73
+    chaos_god: undivided
+    unit_type: beasts-cavalry
+    unit_type_printed: Beasts
+    profiles:
+      - {name: Chaos Spawn, points: null, victory_points: 40, WS: 3, BS: 0, S: 5, T: 5, W: 3, I: 3, A: D6, Ld: 10, Sv: "-"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options: []
+    rules: [usr.fearless, usr.slow-and-purposeful, cd4.random-poisoned-attacks, cd4.mindless, unit-types.beasts-cavalry]
+    unit_rules:
+      - id: cd4.mindless
+        title: Mindless
+        page: 73
+        summary: A Chaos Spawn must always move as far as it can towards the closest enemy and must always try to assault the closest enemy. It never counts as a scoring unit.
+        see_also: [battle.scoring-units]
+    notes:
+      - Replaces a model killed by Boon of Mutation if the Daemon player has a Spawn model to hand. Placed where the victim stood, moved to 1" away from any model it would touch.
+      - It is NOT a Daemon (no invulnerable save, no Eternal Warrior) - an ordinary unit under the control of the player who used the gift.
+      - It may do nothing in the turn it is created. Worth 40 Victory Points to the enemy if killed.
+      - "Special rules as printed: Fearless, Slow & Purposeful, 'Random Attacks (see Beast of Nurgle entry)'. Only the D6 Attacks are borrowed; the book does not say the Spawn's attacks are poisoned, and they are read as not poisoned."
+    unclear: true
+    note: "Whether the Spawn's random attacks are also poisoned is ambiguous ('Random Attacks' vs the Beast's 'Random Poisoned Attacks'). Reading used: D6 Attacks, not poisoned."
+
+  - id: nurgling-infestation-base
+    name: Nurglings (Nurgling Infestation)
+    slot: null
+    summoned: true
+    created_by: cd4.nurgling-infestation
+    page: 48
+    chaos_god: nurgle
+    unit_type: infantry
+    profiles:
+      - {name: Nurglings, points: null, WS: 2, BS: 0, S: 3, T: 3, W: 3, I: 2, A: 3, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 1, max: 1, counts: bases}
+    equipment: []
+    options: []
+    rules: [cd4.daemon, usr.swarms]
+    notes:
+      - A new unit of a single Nurgling base created by Ku'gath on a D6 roll of 4+; it arrives by Deep Strike within 12" of him. Profile is the Nurglings entry (p. 42).
+      - No Victory Points value is printed for it.

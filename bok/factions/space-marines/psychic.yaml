@@ -1,0 +1,13 @@
+# Space Marine Librarian psychic powers (Codex Space Marines 4th ed, p. 26). Costs read from the page image.
+page: 26
+rules:
+  - A Librarian has Storm of the Emperor's Wrath for free, or exchanges it for another power at the first cost shown.
+  - An Epistolary may add one further power at the second cost shown.
+  - One power per turn, each needing a Psychic test in the phase it is used.
+powers:
+  - {id: storm-of-the-emperors-wrath, name: Storm of the Emperor's Wrath, cost: [0, null], phase: shooting, summary: "Used instead of firing a weapon.", profile: {range: 12, S: 4, AP: 2, type: "Assault 1, Blast"}}
+  - {id: fury-of-the-ancients, name: Fury of the Ancients, cost: [3, 9], phase: shooting, summary: "Used instead of firing. A construct travels in a straight line from the Librarian to any point on a table edge; every unit in its path takes D3 Strength 5, AP - hits and a Pinning test. It stops before reaching a friendly unit or a unit locked in combat."}
+  - {id: fear-of-the-darkness, name: Fear of the Darkness, cost: [5, 15], phase: shooting, summary: "Used instead of firing. Every enemy unit within 12\" that is not locked in an assault takes a Morale check at -2 Leadership or falls back. Units that never fall back are immune."}
+  - {id: might-of-heroes, name: Might of Heroes, cost: [5, 15], phase: assault, summary: "Used at the start of either player's Assault phase. The Librarian, or one other model in his unit, gains +D3 Attacks for that phase."}
+  - {id: veil-of-time, name: Veil of Time, cost: [10, 30], phase: movement, summary: "Used at the start of the Movement phase, lasting to the end of the Space Marine turn. The Librarian may re-roll his rolls to hit and to wound, armour and invulnerable saves, Leadership tests and Morale checks, once each."}
+  - {id: vortex-of-doom, name: Vortex of Doom, cost: [10, 30], phase: shooting, summary: "Used instead of firing. Place the small Blast marker on an enemy unit within 12\" not locked in an assault and roll the Scatter dice (an arrow moves it D6\"). Models fully covered must roll their Initiative or less on a D6 or be removed with no save; a 6 always fails. Partly covered models are affected on 4+. No effect on vehicles or monstrous creatures.", points: ["On a Psychic test roll of 12, resolve Perils of the Warp and, if he survives, place the marker on the Librarian."]}

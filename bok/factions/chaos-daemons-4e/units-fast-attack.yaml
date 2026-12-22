@@ -1,0 +1,91 @@
+# Chaos Daemons Fast Attack (Codex Chaos Daemons, army list p. 86; unit pages 36, 41, 43, 46). All numbers read
+# from the page image and checked against the p. 88 Summary. Sv is an invulnerable save (cd4.invulnerable).
+# Karanak (an upgrade to one Flesh Hound) is in units-special-characters.yaml.
+units:
+  - id: flesh-hounds-of-khorne
+    name: Flesh Hounds of Khorne
+    slot: Fast Attack
+    page: 86
+    rules_page: 36
+    chaos_god: khorne
+    unit_type: beasts-cavalry
+    unit_type_printed: Beasts
+    profiles:
+      - {name: Flesh Hound, points: 15, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 5, max: 20}
+    equipment: [blessing-of-the-blood-god]
+    options:
+      - {id: fury-of-khorne, kind: add, who: {models: 1}, takes: [fury-of-khorne], points: 10}
+      - id: karanak
+        kind: upgrade
+        who: {models: 1}
+        different_model: true
+        once_per_army: true
+        becomes: Karanak
+        choices: [{unit: karanak, points: 35}]
+        text: Upgrade another model (once per army) to Karanak
+    rules: [cd4.daemon, usr.furious-charge, unit-types.beasts-cavalry]
+    notes:
+      - "Printed under Fast Attack in the army list. Karanak's page (55) calls the unit 'a normal Elites choice'; the army list is followed."
+      - Blessing of the Blood God gives the pack a 2+ invulnerable save against wounds from psychic powers and force weapons.
+
+  - id: seekers-of-slaanesh
+    name: Seekers of Slaanesh
+    slot: Fast Attack
+    page: 86
+    rules_page: 41
+    chaos_god: slaanesh
+    unit_type: beasts-cavalry
+    unit_type_printed: Cavalry
+    profiles:
+      - {name: Seeker, points: 17, WS: 4, BS: 0, S: 3, T: 3, W: 1, I: 6, A: 4, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 5, max: 20}
+    equipment: [rending-claws, aura-of-acquiescence]
+    options:
+      - {id: transfixing-gaze, kind: add, who: {models: 1}, takes: [transfixing-gaze], points: 5}
+      - {id: chaos-icon, kind: add, who: {models: 1}, takes: [chaos-icon], points: 25, different_model: true}
+      - {id: instrument-of-chaos, kind: add, who: {models: 1}, takes: [instrument-of-chaos], points: 5, different_model: true}
+    rules: [cd4.daemon, unit-types.beasts-cavalry]
+    notes:
+      - Daemonettes riding Mounts of Slaanesh. Fleet is NOT printed for Seekers (Daemonettes have it); as cavalry the rulebook lets them use Fleet anyway.
+
+  - id: screamers-of-tzeentch
+    name: Screamers of Tzeentch
+    slot: Fast Attack
+    page: 86
+    rules_page: 43
+    chaos_god: tzeentch
+    unit_type: jetbike
+    unit_type_printed: Jetbikes
+    profiles:
+      - {name: Screamers, points: 16, WS: 3, BS: 0, S: 4, T: 4, W: 1, I: 3, A: 1, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 3, max: 12}
+    equipment: []
+    options:
+      - {id: unholy-might, kind: add, who: {models: 1}, takes: [unholy-might], points: 5}
+    rules: [cd4.daemon, cd4.warp-jaws, unit-types.jetbikes]
+    unit_rules:
+      - id: cd4.warp-jaws
+        title: Warp Jaws
+        page: 43
+        summary: Screamers count as carrying melta bombs.
+        see_also: [vehicles.grenades, vehicles.assault]
+    notes:
+      - No Daemonic Gifts are included. The profile is the printed one; no Toughness bonus for being jetbikes is mentioned.
+
+  - id: furies-of-chaos
+    name: Furies of Chaos
+    slot: Fast Attack
+    page: 86
+    rules_page: 46
+    chaos_god: undivided
+    unit_type: jump-infantry
+    profiles:
+      - {name: Fury, points: 15, WS: 3, BS: 0, S: 4, T: 4, W: 1, I: 3, A: 2, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 5, max: 20}
+    equipment: []
+    options: []
+    rules: [cd4.daemon, unit-types.jump-infantry]
+    notes:
+      - No independent character may ever join Furies (Daemonic Rivalry, p. 27).
+      - No gifts and no options.

@@ -1,0 +1,185 @@
+# Imperial Guard Armoured Company: variant army list by Jervis Johnson, Chapter Approved 2002, printed pp. 27-39.
+# A supplement to Codex Imperial Guard (1999), the parent folder ../imperial-guard-3e/: it reuses that book's
+# vehicles, wargear rules (it points to pp. 8-9 of the codex) and Commissar rules, and prints its own army list,
+# armoury, summary and vehicle inventory. Every number was read from the page images (112 dpi, then 170-200 dpi
+# for the armoury, summary, list entries and inventory; the lascannon line at 320 dpi). PDF page = printed page + 2.
+#
+# HOW THE LIST IS BUILT (p. 28). It has two parts. The army list (units-hq/elites/troops/fast-attack/heavy-support)
+# gives the Force Organisation choices: mostly vehicle crews, priced "+ vehicle" or "cost of vehicles". Each
+# choice then picks its vehicle(s) from the vehicle inventory (units-vehicle-inventory.yaml) and pays for them
+# and their weapons and upgrades there.
+#
+# Extra fields used in this folder (not in the base schema):
+#   unit_type: vehicle-crew    an army list entry that is a crew; its `profiles` matter only for the points
+#                              cost and BS, and if the crew bail out with a crew escape mechanism
+#   option kind: vehicle       the compulsory pick from the vehicle inventory (choices are inventory unit ids)
+#   same_type                  every vehicle in the squadron must be the same inventory entry
+#   squadron_coherency         how far apart squadron vehicles may be after moving
+#   slot: Vehicle Inventory    not a Force Organisation slot: the vehicle is bought by an army list entry
+#   platoon / sub_unit_of / squad_points / points_basis / applies_to / who.forms   as in the parent folder
+#   forge_world: true          printed in italics: a Forge World resin model
+#   edition_note               where a 3rd edition mechanic meets the 4th edition core rules (the core rules win)
+faction:
+  id: armoured-company-ca2002
+  name: Imperial Guard Armoured Company
+  kind: period
+  family: imperial-guard
+  source_label: "Chapter Approved 2002"
+  parent: imperial-guard-3e
+  source: {book: chapter-approved-2002, pdf_page_offset: 2}
+  strategy_rating: 1
+  strategy_rating_note: "Not printed. 1 is the Imperial Guard value in battle.strategy-ratings. The list replaces normal mission selection with its own table and makes the Company the attacker (see missions.yaml)."
+  list_type: supplement
+  codex_required: "Codex: Imperial Guard (wargear rules pp. 8-9, Commissar rules, Storm Trooper wargear)"
+  status_label: Recommended Optional      # the banner printed on p. 27
+  usage: "Banner 'Recommended Optional' (p. 27). Both sides use the Standard Missions chart, the mission comes from the list's own table, and the Lucky Glancing Hits and Infantry Support rules bind both players, so the opponent must be told before the game."
+  page_map:
+    introduction_and_mission_table: 27
+    new_scenarios_and_how_to_use_the_list: 28
+    special_rules: "28-29"
+    armoury_and_summary: 30
+    hq: 31
+    elites: 32
+    troops: "33-34"
+    fast_attack: 34
+    heavy_support: 35
+    vehicle_inventory: "36-39"
+
+force_organisation:
+  chart: standard                 # "used in conjunction with the Standard Mission force organisation chart" (p. 28)
+  see_also: [battle.force-organisation]
+  notes:
+    - Both sides always use the Standard Missions chart when either fields an Armoured Company (p. 27).
+    - A squadron of one to three vehicles is a single choice.
+    - "The Armoured Fist Platoon (0-2) is one Troops choice: a Command Section, 1-3 Armoured Fist squads and 0-2 Heavy Weapon squads."
+
+list_changes:
+  uses_parent_units: [storm-troopers, armoured-fist-squad, chimera, hellhound, leman-russ, leman-russ-vanquisher, leman-russ-exterminator, leman-russ-demolisher, basilisk, griffon]
+  removes_parent_units: [hardened-veterans, ogryns, ratlings, sentinel-squadron, rough-rider-squadron, command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, commissar, macharius, yarrick, nork-deddog, last-chancers, infantry-platoon, infantry-squad]   # the list is complete in itself: every parent unit it does not print
+  modified_parent_units: [storm-troopers, armoured-fist-squad, leman-russ-vanquisher, leman-russ-demolisher]
+  parent_units_unchanged: [chimera, hellhound, leman-russ, leman-russ-exterminator, basilisk, griffon]   # bought from the inventory, not as slots
+  new_units: [company-commander, commissar-tank, tank-ace, tank-squadron, armoured-fist-platoon, heavy-weapon-squad, reconnaissance-squadron, armoured-fist-reconnaissance-patrol, support-tank-squadron, artillery-battery, salamander-scout-vehicle, destroyer-tank-hunter, leman-russ-conqueror]
+  notes:
+    - The codex vehicles keep their profiles, weapons, special rules and upgrade lists; here they are reached through the vehicle inventory and cost no slot of their own.
+    - Vehicle crew may not use any weapons or wargear while they are in their vehicle (p. 28).
+    - "Other Forge World vehicles may be added with the annual's Vehicle Design Rules (printed p. 80) or the Imperial Armour book (p. 28)."
+    - Models may not be fielded with weapons or upgrades that are not shown on the model (p. 28).
+
+parent_mismatches:
+  - {item: leman-russ-demolisher, page: 39, note: "140 points here; the parent codex entry in the BOK is 150. Armour, weapons, sponson prices and upgrades are the same."}
+  - {item: leman-russ-vanquisher, page: 38, note: "No 0-1 limit and no Veteran crew upgrade are printed here; the parent has both. The limit is replaced by which entries may take the tank."}
+  - {item: armoured-fist-squad, page: 34, note: "Special and heavy weapon prices differ from the parent: plasma gun +5 (parent 8), grenade launcher +12 (parent 8), heavy bolter +5 (10), missile launcher +10 (15), lascannon +15 (20), autocannon +10 (15), mortar +10 (15). No comm-link option."}
+  - {item: lascannon, page: 30, note: "The summary prints the lascannon as AP 1; the parent summary and the rulebook give AP 2. Recorded as printed with unclear: true; almost certainly a misprint."}
+  - {item: holy-relic, page: 30, note: "'Commissars only, no more than one per army' here; the parent also lets the Standard Bearer carry it. This list has no Standard Bearer and no regimental standard."}
+  - {item: Lieutenant, page: "30, 33", note: "The Armoured Fist Platoon table prints the Lieutenant with 1 Attack; this list's summary and the parent print 2."}
+  - {item: improved-comms, page: "30, 31", note: "The entry calls the same upgrade both 'improved comms' and 'comm-link'. One vehicle only in the armoury; the Company Commander's vehicle has it free and one further vehicle may buy it."}
+
+army_rules:
+  - id: ac.vehicle-inventory
+    title: Army list and vehicle inventory
+    page: 28
+    summary: Pick each unit from the army list, then pick its vehicle or vehicles from the inventory. The unit costs its army list points plus the inventory points of each vehicle with its weapons and upgrades.
+    points:
+      - For a crew, only the points cost and the Ballistic Skill normally matter; the BS is used for all the vehicle's weapons.
+      - The rest of a crew profile is there for crews that escape a destroyed vehicle with a crew escape mechanism.
+      - Crew cannot use their own weapons or wargear while in the vehicle.
+  - id: ac.mission-selection
+    title: Armoured Spearhead (mission selection)
+    page: 27
+    summary: When either side fields an Armoured Company, both use the Standard Missions chart and the mission is rolled on the Armoured Company Mission Table, or simply chosen. The Company is always the attacker, even against Dark Eldar, unless the table says it defends.
+    points:
+      - If both sides field Armoured Companies, play Tank Armageddon with no roll.
+      - "In a large multi-detachment game, treat it as an armoured engagement when half or more of either side's force is Armoured Companies; otherwise the normal mission rules may be used."
+    see_also: [battle.missions]
+  - id: ac.lucky-glancing-hits
+    title: Lucky Glancing Hits
+    page: "28-29"
+    summary: Used by both sides in any game with an Armoured Company. A weapon that could not even glance the facing it is shooting at scores a lucky hit on a to-hit roll of 6; roll again, and on a second 6 it causes a glancing hit.
+    points:
+      - Not for weapons that roll more than one D6 for armour penetration or may re-roll penetration.
+      - "Roll on the Glancing Hit table as normal, but a result higher than the weapon's Strength counts as Crew Shaken."
+      - "Close combat attacks can score lucky hits too, and they use whatever result is rolled, with no Strength cap."
+      - Tell the opponent before set-up; the rule applies to both armies.
+    see_also: [vehicles.armour-penetration, vehicles.damage-tables]
+    edition_note: "Written for the 3rd edition damage tables; under 4th edition use the core Glancing Hit table."
+  - id: ac.morale
+    title: Armoured Company Morale
+    page: 29
+    summary: Once half the Company's vehicles are destroyed or immobilised, its vehicles may move only if the move is straight toward their own table edge, or toward the edge where the unit deployed or arrived. They are not forced to move.
+    points:
+      - If there is no such edge, pick one at random for the whole army.
+      - Only vehicles count toward the 50%, including transports; lost infantry do not.
+      - Dismounted infantry are not held back by this rule and follow the normal Morale rules instead.
+    see_also: [vehicles.morale]
+  - id: ac.infantry-support
+    title: Infantry Support
+    page: 29
+    summary: Used by both sides. A vehicle may end its move within 12 inches of enemy infantry in cover only if friendly dismounted infantry were within 6 inches of it when it started the move.
+    points:
+      - A vehicle that starts within 12 inches of such infantry may not end closer to them without that support.
+      - The test is made at the end of the move, so a vehicle may drive past and out again.
+      - Open-topped vehicles ignore the rule.
+  - id: ac.squadron-formation
+    title: Squadron Formation and Battery Formation
+    page: "33-35"
+    summary: Tank Squadrons, Support Tank Squadrons, Artillery Batteries and Reconnaissance Squadrons act as vehicle units under the rulebook's squadron rules, but may spread out further than the usual 2 inches after moving.
+    points:
+      - "Tank Squadron, Support Tank Squadron, Artillery Battery: within 6 inches of each other."
+      - "Reconnaissance Squadron: within 12 inches of each other."
+    see_also: [vehicles.squadrons]
+    edition_note: "The 3rd edition rulebook (p. 88) kept squadron vehicles within 2 inches; the 4th edition squadron rule is the definitive one for everything else."
+  - id: ac.comm-link
+    title: Comm-Link (Company Commander)
+    page: 31
+    summary: The Company Commander's vehicle has the improved comms upgrade at no cost. One other vehicle in the Company may buy it as a normal vehicle upgrade.
+  - id: ac.no-retreat-no-surrender
+    title: No Retreat, No Surrender (Commissar Tank)
+    page: 31
+    summary: While the Commissar's vehicle is not destroyed, the Company ignores the effects of losing half its vehicles under Armoured Company Morale.
+    points:
+      - Only if the Commissar can see at least five enemy models or one enemy vehicle at the moment the Company drops to half its vehicles.
+    see_also: [ac.morale]
+  - id: ac.tank-ace-veterans
+    title: Veterans (Tank Ace)
+    page: 32
+    summary: The Tank Ace's crew roll once on the Vehicle Battle Honours table of the 3rd edition rulebook (p. 163).
+    source: "reference/rulebook-3e/battle-honours.yaml, table `vehicle`"
+    see_also: [ig3.battle-honours]
+  - id: ac.storm-trooper-deployment
+    title: Infiltrators and Deep Strike (Storm Troopers)
+    page: 32
+    summary: Storm Troopers must ride in a Chimera unless they use one of these rules. A squad without a Chimera may infiltrate when the mission allows it, and up to one Storm Trooper unit may deep strike when the mission allows it.
+    see_also: [usr.infiltrate, battle.mission-special-rules]
+  - id: ac.platoon-leadership
+    title: Leadership (Armoured Fist Platoon)
+    page: 33
+    summary: An Armoured Fist squad within 12 inches of a Command Section may use the Lieutenant's Leadership for all Leadership tests.
+    see_also: [core.leadership-test, ig3.officer-leadership]
+  - id: ac.commissar
+    title: Commissar (Command Section)
+    page: 33
+    summary: A Command Section may include a Commissar for +40 points, armed with a laspistol and sword. The Commissar rules of Codex Imperial Guard apply to him and he may use the armoury.
+    see_also: [ig3.commissars]
+  - id: ac.souped-up-engines
+    title: Souped-Up Engines (Salamander)
+    page: 37
+    summary: The Salamander Scout Vehicle is a fast vehicle.
+    see_also: [vehicles.types]
+  - id: ac.conqueror-cannon
+    title: Conqueror Cannon
+    page: 39
+    summary: A short-barrelled battle cannon firing a lighter shell. It is a Heavy weapon with a blast, not Ordnance, so the tank may fire it on the move like any other vehicle weapon. Profile in weapons.yaml.
+    see_also: [vehicles.shooting, weapons.blast]
+  - id: ac.forge-world-models
+    title: Forge World resin models
+    page: 28
+    summary: The Salamander Scout Vehicle, Leman Russ Conqueror and Destroyer Tank Hunter are Forge World models, printed in italics wherever the list names them.
+
+judgement_calls:
+  - {page: "30, 33", unclear: true, note: "Lieutenant Attacks: 1 in the platoon table (p. 33), 2 in the summary (p. 30). The entry value is recorded; the summary value is kept as A_in_summary."}
+  - {page: 30, unclear: true, note: "Lascannon AP printed as 1 in the summary (checked at 320 dpi). Recorded as printed; the parent and the rulebook give 2."}
+  - {page: 34, unclear: true, note: "The Armoured Fist Reconnaissance Patrol is headed '6 points each' for a Sergeant and 4-9 Guardsmen; read as 6 points per model including the Sergeant."}
+  - {page: "33-34", unclear: true, note: "The entries say 'armed with' for special weapons and heavy weapon teams without saying what is given up; encoded as in the parent (swap with nothing listed, team as an addition)."}
+  - {page: 33, unclear: true, note: "The Commissar 'armed with a laspistol and sword' and the Lieutenant's 'sword' are read as close combat weapons."}
+  - {page: 31, unclear: true, note: "The Company Commander is not marked 0-1 and not marked compulsory; only the Commissar Tank carries a 0-1."}
+  - {page: 32, unclear: true, note: "'Up to one Storm Trooper unit may deploy using the Deep Strike rules': read as one unit per army, as in the parent."}

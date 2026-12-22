@@ -1,0 +1,170 @@
+# Eldar Heavy Support (Codex Eldar, pp. 14-16). All numbers read from page images and checked against the p. 5 summary.
+_all_upgrades: &all_upgrades [crystal-targeting-matrix, spirit-stone, holo-field, vectored-engines, star-engines, scythes]
+units:
+  - id: falcon
+    name: Falcon
+    title: "Falcon (Codex Eldar 3rd ed.)"
+    slot: Heavy Support
+    page: 14
+    unit_type: vehicle
+    vehicle: {points: 120, front: 12, side: 12, rear: 10, BS: 3, type: [fast, skimmer, tank], transport: 6, transport_note: "6 models; not an Avatar, Wraithlord, Wraithguard or a squad with an anti-grav platform"}
+    equipment: [twin-linked-shuriken-catapults, pulse-laser]
+    options:
+      - id: second-weapon
+        kind: choose
+        required: true
+        choices: [{item: shuriken-cannon, points: 20}, {item: scatter-laser, points: 25}, {item: eldar-missile-launcher, points: 40}, {item: bright-lance, points: 35}, {item: starcannon, points: 35}]
+      - {id: catapults-to-cannon, kind: swap, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 20}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    rules: [vehicles.skimmers, vehicles.transports]
+    notes:
+      - The 120 points do not include the compulsory second weapon, so the cheapest Falcon is 140 points.
+      - A Heavy Support choice in its own right, not a dedicated transport; it may carry any eligible unit of up to 6 models.
+
+  - id: fire-prism
+    name: Fire Prism
+    title: "Fire Prism (Codex Eldar 3rd ed.)"
+    slot: Heavy Support
+    page: 15
+    unit_type: vehicle
+    vehicle: {points: 115, front: 12, side: 12, rear: 10, BS: 3, type: [fast, skimmer, tank]}
+    equipment: [twin-linked-shuriken-catapults, prism-cannon]
+    options:
+      - {id: catapults-to-cannon, kind: swap, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 20}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    rules: [vehicles.skimmers]
+
+  - id: wraithlord
+    name: Wraithlord
+    title: "Wraithlord (Codex Eldar 3rd ed.)"
+    slot: Heavy Support
+    page: 15
+    unit_type: monstrous-creature
+    unit_type_note: "The codex gives it Dreadnought close combat weapons and its own shooting rule rather than naming a unit type; the 4th edition rulebook's unit type overview names the Wraithlord as a monstrous creature."
+    profiles:
+      - {name: Wraithlord, points: 75, WS: 4, BS: 4, S: "5(10)", T: 8, W: 3, I: 4, A: "2(3)", Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon]
+    options:
+      - {id: fist-weapons, kind: choose, required: true, count: 2, points: 0, choices: [{item: flamer}, {item: shuriken-catapult}], text: "Each of the two fists holds a flamer or a shuriken catapult"}
+      - id: heavy-weapon
+        kind: add
+        choices: [{item: shuriken-cannon, points: 25}, {item: scatter-laser, points: 30}, {item: eldar-missile-launcher, points: 50}, {item: bright-lance, points: 45}, {item: starcannon, points: 45}]
+    rules: [unit-types.monstrous-creatures, usr.fearless, eld.implacable-advance]
+    unit_rules:
+      - id: eld.implacable-advance
+        title: Implacable Advance
+        summary: The Wraithlord fires up to two weapons in a turn in which it moved and all of its weapons if it stood still, and it can fire heavy weapons on the move.
+        see_also: [unit-types.monstrous-creatures]
+    notes:
+      - The bracketed Strength 10 and 3 Attacks already include the two Dreadnought close combat weapons.
+      - The heavy weapon is optional in the codex ("may be armed with one"); Chapter Approved 2004 (PDF p. 113) reprints this option with a correction.
+      - Per the Q&A it strikes at its own Initiative, gets cover saves only from cover at least half its height, and cannot be attacked with krak grenades or melta bombs.
+      - Too heavily armoured (3+) to use Fleet of Foot. May not ride in a Wave Serpent or Falcon.
+
+  - id: war-walker-squadron
+    name: War Walker Squadron
+    title: "War Walker Squadron (Codex Eldar 3rd ed.)"
+    slot: Heavy Support
+    page: 15
+    unit_type: vehicle
+    vehicle: {points: 30, front: 10, side: 10, rear: 10, BS: 3, WS: 3, S: 5, I: 4, A: 2, type: [walker, open-topped]}
+    size: {min: 1, max: 3, text: "1-3 War Walkers"}
+    equipment: []
+    options:
+      - id: weapons
+        kind: choose
+        who: any
+        required: true
+        count: 2
+        choices: [{item: shuriken-cannon, points: 20}, {item: scatter-laser, points: 25}, {item: eldar-missile-launcher, points: 45}, {item: bright-lance, points: 35}, {item: starcannon, points: 35}]
+    rules: [vehicles.squadrons, vehicles.walkers, vehicles.open-topped, eld.energy-field-war-walker]
+    unit_rules:
+      - id: eld.energy-field-war-walker
+        title: Energy Field
+        summary: A ranged attack that hits the War Walker's front arc with a Strength above 8 counts as Strength 8, and never rolls more than one D6 for armour penetration (melta and ordnance lose their extra dice).
+        points:
+          - Attacks from the side or rear, and all close combat attacks, are unaffected.
+        see_also: [vehicles.armour-penetration]
+    notes:
+      - The 30 points are the bare walker; each walker must add two weapons from the list, so the cheapest armed War Walker is 70 points.
+      - The entry does not say the two weapons must differ.
+      - No vehicle upgrades are listed for War Walkers.
+
+  - id: support-weapon-battery
+    name: Support Weapon Battery
+    title: "Support Weapon Battery (Codex Eldar 3rd ed.)"
+    slot: Heavy Support
+    page: 16
+    unit_type: infantry
+    unit_type_note: "Under the codex rule the platform is a crewed weapon that cannot be hit. The 4th edition rulebook's artillery unit type treats guns differently; decide which applies."
+    profiles:
+      - {name: Guardian, points: 20, points_note: "per support weapon including its two crew, plus the weapon", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 3, counts: support weapons, crew_per_weapon: 2, text: "1-3 support weapons, each crewed by two Guardians"}
+    equipment: [support-weapon]
+    options:
+      - id: weapon
+        kind: choose
+        who: all
+        required: true
+        per: support weapon
+        choices: [{item: d-cannon, points: 30}, {item: vibro-cannon, points: 40}, {item: shadow-weaver, points: 25}]
+      - {id: crew-weapons, kind: choose, who: any, required: true, points: 0, choices: [{item: shuriken-catapult}, {items: [shuriken-pistol, close-combat-weapon]}], text: "Each crewman has a shuriken catapult, or a shuriken pistol and close combat weapon"}
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 11, points_source: "Warlock Bodyguard entry, p. 9", requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's bodyguard"}
+    rules: [eld.support-weapon-platform, eld.warlocks]
+    unit_rules:
+      - id: eld.support-weapon-platform
+        title: Weapons platform
+        summary: Each support weapon has two Guardian crew. One crewman fires the weapon while the other may shoot his own; the weapon may not fire in a turn in which it moved in the Movement phase.
+        points:
+          - With one crewman dead the weapon works as normal. With both dead it is useless.
+          - The platform itself cannot be hit.
+          - Per the Q&A, line of sight is needed from both a crewman and the weapon (D-cannon and Shadow Weaver need none), and range is measured from the weapon.
+        see_also: [shooting.line-of-sight, unit-types.artillery, weapons.multiple-barrage]
+    notes:
+      - Every weapon in a battery must be the same type.
+      - "Cost per weapon: 20 points for the platform and its two crew, plus the weapon (Q&A) - D-cannon 50, Vibro-cannon 60, Shadow Weaver 45."
+      - A unit with a support weapon may not use Fleet of Foot. No Wave Serpent option.
+      - The Vibro-cannon's special rules are on the missing p. 36 (unclear).
+
+  - id: dark-reapers
+    name: Dark Reapers
+    title: "Dark Reapers (Codex Eldar 3rd ed.)"
+    slot: Heavy Support
+    page: 16
+    unit_type: infantry
+    profiles:
+      - {name: Dark Reaper, points: 37, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 18, points_is_upgrade: true, upgrade_of: Dark Reaper, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, text: "3-5 Dark Reapers"}
+    equipment: [reaper-launcher]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 18}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [reaper-launcher]
+        requires: {option: exarch}
+        choices: [{item: shuriken-cannon, points: 5}, {item: eldar-missile-launcher, points: 10}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld.fast-shot, points: 20}, {rule: eld.crack-shot, points: 10}]}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10}}
+    rules: []
+    unit_rules:
+      - id: eld.fast-shot
+        kind: exarch-power
+        title: Fast Shot
+        page: 38
+        summary: The Exarch fires one extra shot with an assault or heavy weapon (Heavy 3 becomes Heavy 4). With a pistol or rapid fire weapon he never counts as having moved.
+        points:
+          - Cannot be used in the same turn as Crack Shot.
+      - id: eld.crack-shot
+        kind: exarch-power
+        title: Crack Shot
+        page: 38
+        summary: Targets get no cover save against the Exarch's shots, and he may re-roll failed to-wound rolls when shooting.
+        points:
+          - Cannot be used in the same turn as Fast Shot.
+        see_also: [shooting.cover-saves]
+    notes:
+      - Dark Reapers may never use Fleet of Foot.

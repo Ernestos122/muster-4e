@@ -1,0 +1,104 @@
+# Space Marines HQ (Codex Space Marines 3rd ed, pp. 7-8). All numbers read from page images (170 dpi)
+# and checked against the summary on p. 15.
+# Extra fields: printed_name (this book's heading), upgrade_cost / upgrade_only / upgrade_of on a profile
+# that is bought as an upgrade to another model (`points` keeps the printed "+N").
+units:
+  - id: commander
+    name: Commander
+    title: "Commander (Codex Space Marines 3rd ed.)"
+    printed_name: Space Marine Heroes
+    slot: HQ
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Leader, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Commander, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+      - {name: Force Commander, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+    rules: [characters.types, sm3.characters, usr.and-they-shall-know-no-fear, sm3.drop-pods]
+    notes:
+      - The entry is one HQ choice for one Hero of any of the three ranks. It lists no weapons; everything he carries is bought from the Armoury.
+      - With a bike he cannot land by drop pod (Q&A).
+
+  - id: librarian
+    name: Chapter Librarian
+    title: "Chapter Librarian (Codex Space Marines 3rd ed.)"
+    printed_name: Librarian
+    slot: HQ
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Librarian, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+      - {id: psychic-power, kind: psychic, text: "Has the Smite power, included in his cost. This book offers no other powers."}
+    rules: [characters.types, sm3.characters, characters.psychic-powers, usr.and-they-shall-know-no-fear, sm3.drop-pods]
+    notes:
+      - The force weapon (40 points) and psychic hood (25 points) are not included; they are Librarian-only Armoury items.
+      - Only one rank of Librarian is printed.
+
+  - id: chaplain
+    name: Chapter Chaplain
+    title: "Chapter Chaplain (Codex Space Marines 3rd ed.)"
+    printed_name: Chaplain
+    slot: HQ
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Chaplain, points: 70, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [crozius-arcanum, rosarius]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+    rules: [characters.types, sm3.characters, usr.and-they-shall-know-no-fear, sm3.drop-pods]
+    notes:
+      - The crozius arcanum and rosarius are included in his cost.
+      - Only one rank of Chaplain is printed, and the entry gives him no special rules beyond his wargear.
+      - A Chaplain may carry the army's holy relic (Armoury, 40 points).
+
+  - id: command-squad
+    name: Command Squad
+    title: "Command Squad (Codex Space Marines 3rd ed.)"
+    slot: HQ
+    slot_note: Taken to accompany a Hero, Librarian or Chaplain; squad and character count as a single HQ choice.
+    page: 8
+    led_by: [commander, librarian, chaplain, marneus-calgar, captain-cortez, chaplain-xavier]
+    unit_type: infantry
+    profiles:
+      - {name: Bodyguard, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+12", upgrade_cost: 12, upgrade_only: true, upgrade_of: Sergeant, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolter]
+        choices: [{item: missile-launcher, points: 20}, {item: heavy-bolter, points: 15}, {item: lascannon, points: 35}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}, {item: meltagun, points: 10}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: apothecary, kind: upgrade, who: {models: 1}, becomes: Apothecary, points: 0, unlocks: armoury, armoury_only_items: [narthecium, reductor]}
+      - {id: techmarine, kind: upgrade, who: {models: 1}, becomes: Techmarine, points: 0, unlocks: armoury, armoury_only_items: [servo-arm, signum]}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Standard Bearer, points: 0, unlocks: armoury, armoury_only_items: [chapter-banner, holy-relic, sacred-standard]}
+      - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 12, unlocks: armoury}
+      - {id: squad-honours, kind: add, who: all, takes: [terminator-honours], points_per_model: 10, requires: {option: sergeant-honours, leader_has: terminator-honours}}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+      - {unit: razorback, points: 70, requires: {size_max: 6}}
+      - {unit: land-raider, points: 250, requires: {size_max: 10}}
+    rules: [usr.and-they-shall-know-no-fear, sm3.veteran-sergeants, sm3.squad-weapons, sm3.transporting-troops, sm3.drop-pods]
+    notes:
+      - The Apothecary, Techmarine and Standard Bearer upgrades cost nothing in themselves. Their kit (narthecium 25, reductor 5, servo-arm 30, signum 15, banners) is bought from the Armoury.
+      - Squad-wide Terminator Honours (+10 per model) need two things - a Veteran Sergeant, and a leading Hero, Librarian or Chaplain who himself has Terminator Honours. The book says "the rest of the squad", read here as all or none.
+      - The special weapons go to ordinary squad members, not the Sergeant. The book does not say whether a specialist may carry one.
+      - Transport size limits are the vehicles' printed capacities (pp. 11, 15) and count the character; the squad entry itself only says the entire squad may be mounted.
+      - The squad's Bodyguard profile has Leadership 9, one point better than a Tactical Marine.

@@ -1,0 +1,171 @@
+# Eldar Troops (Codex Eldar 4th edition, army list p. 64; unit pages 30, 38-40). All numbers read from the
+# page images and checked against the p. 68 reference page.
+# The book has ONE "Guardians" entry that may be upgraded to Storm Guardians. It is recorded here as two
+# units (printed_entry: Guardians) so the ids line up with the older list's Defender and Storm squads.
+units:
+  - id: dire-avengers
+    name: Dire Avengers
+    title: "Dire Avengers (Codex Eldar 4th ed.)"
+    slot: Troops
+    page: 64
+    rules_page: 30
+    unit_type: infantry
+    profiles:
+      - {name: Dire Avenger, points: 12, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Dire Avenger, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5 to 10 Dire Avengers"}
+    equipment: [avenger-shuriken-catapult]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [avenger-shuriken-catapult]
+        requires: {option: exarch}
+        choices: [{item: paired-avenger-shuriken-catapults, points: 5}, {items: [diresword, shuriken-pistol], points: 10}, {items: [power-weapon, shimmershield], points: 15}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld4.defend, points: 15}, {rule: eld4.bladestorm, points: 15}]}
+    transport:
+      - {unit: wave-serpent}
+    rules: [eld4.fleet-of-foot]
+    unit_rules:
+      - id: eld4.bladestorm
+        kind: exarch-power
+        title: Bladestorm
+        page: 30
+        summary: The Exarch and his squad may each fire one extra shot with their shuriken weapons for a turn. If they do, they may not shoot at all in their next Shooting phase.
+      - id: eld4.defend
+        kind: exarch-power
+        title: Defend
+        page: 30
+        summary: Each enemy model that directs its attacks at the Exarch's squad loses 1 Attack in every Assault phase, but always keeps at least 1.
+    notes:
+      - "The Exarch's two shuriken catapults count as one Avenger shuriken catapult with Assault 4 (18\", S4, AP 5)."
+      - The shimmershield gives the whole squad a 5+ invulnerable save in close combat.
+
+  - id: rangers
+    name: Rangers
+    title: "Rangers (Codex Eldar 4th ed.)"
+    slot: Troops
+    page: 64
+    rules_page: 38
+    unit_type: infantry
+    profiles:
+      - {name: Ranger, points: 19, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5 to 10 Rangers"}
+    equipment: [ranger-long-rifle, shuriken-pistol]
+    options:
+      - {id: pathfinders, kind: skill, who: all, points_per_model: 5, rule: eld4.pathfinders, text: "Upgrade the whole squad to Pathfinders"}
+    rules: [eld4.fleet-of-foot, eld4.masters-of-stealth, usr.infiltrate, usr.move-through-cover, usr.stealth]
+    unit_rules:
+      - id: eld4.masters-of-stealth
+        title: Masters of Stealth
+        page: 38
+        summary: Rangers and Pathfinders have the Infiltrate, Move Through Cover and Stealth universal special rules.
+        see_also: [usr.infiltrate, usr.move-through-cover, usr.stealth]
+      - id: eld4.pathfinders
+        title: Pathfinders
+        page: 38
+        summary: A squad upgraded to Pathfinders ignores difficult terrain, has the Scouts universal special rule, and improves any cover save it uses by +2 rather than the +1 Stealth gives.
+        points:
+          - Their long rifle shots are AP 1 on a to-hit roll of 5 or 6 instead of 6 only.
+        see_also: [usr.scouts, usr.stealth, shooting.cover-saves, movement.difficult-terrain]
+    notes:
+      - Pathfinders cost 24 points each (19 + 5); the whole squad is upgraded or none of it.
+      - The entry lists Pathfinders among the special rules, but it only applies once the upgrade is bought.
+      - No Exarch and no Wave Serpent option.
+
+  - id: guardian-defender-squad
+    name: Guardian Defender Squad
+    title: "Guardian Defender Squad (Codex Eldar 4th ed.)"
+    printed_name: Guardians
+    printed_entry: Guardians
+    slot: Troops
+    page: 64
+    rules_page: 39
+    unit_type: infantry
+    profiles:
+      - {name: Guardian, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Warlock, points: 25, attached: true, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+", invulnerable: "4+", save_note: "Printed 4+ in this entry; the HQ entry prints '-' with rune armour (4+ invulnerable)."}
+    size: {min: 10, max: 20, text: "10 to 20 Guardians"}
+    equipment: [shuriken-catapult]
+    options:
+      - id: heavy-weapon-platform
+        kind: upgrade
+        who: {models: 2}
+        required: true
+        becomes: weapon team
+        takes: [heavy-weapon-platform]
+        choices: [{item: bright-lance, points: 30}, {item: eldar-missile-launcher, points: 20}, {item: scatter-laser, points: 15}, {item: shuriken-cannon, points: 5}, {item: starcannon, points: 25}]
+        text: "Two Guardians must be upgraded to a weapon team with a heavy weapon platform"
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 25, text: "May be accompanied by a single Warlock, with the wargear and options of the HQ Warlocks entry"}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 12}}
+    rules: [eld4.fleet-of-foot, eld4.heavy-weapon-platform, eld4.attached-warlock]
+    unit_rules:
+      - id: eld4.heavy-weapon-platform
+        title: Guardian heavy weapon platform
+        page: 39
+        summary: The squad's heavy weapon rides a platform crewed by two of its Guardians and counts as an assault weapon in every respect. One crewman fires it instead of his shuriken catapult while the other shoots normally.
+        points:
+          - The platform must stay in coherency with at least one crewman. Line of sight and range are taken from the crewman who fires it.
+          - If one crewman dies the other works it alone; when both are dead the platform is removed.
+          - The platform model is a marker - it is ignored for measuring ranges to the unit and is not counted as a model in the unit.
+        see_also: [weapons.assault, movement.coherency]
+    notes:
+      - The platform is compulsory, so the cheapest squad is 10 Guardians plus a shuriken cannon platform - 85 points.
+      - The two crew are ordinary members of the 10 to 20 Guardians and keep their shuriken catapults.
+      - Because the platform counts as an assault weapon the squad may move, fire it and still assault, and keeps Fleet of Foot.
+      - A squad of 12 models or fewer may take a Wave Serpent.
+      - To field Storm Guardians see guardian-storm-squad (the same printed entry).
+
+  - id: guardian-storm-squad
+    name: Guardian Storm Squad
+    title: "Guardian Storm Squad (Codex Eldar 4th ed.)"
+    printed_name: Storm Guardians
+    printed_entry: Guardians
+    slot: Troops
+    page: 64
+    rules_page: 39
+    unit_type: infantry
+    profiles:
+      - {name: Guardian, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Warlock, points: 25, attached: true, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+", invulnerable: "4+", save_note: "Printed 4+ in this entry; the HQ entry prints '-' with rune armour (4+ invulnerable)."}
+    size: {min: 10, max: 20, text: "10 to 20 Guardians"}
+    equipment: [shuriken-pistol, close-combat-weapon]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [shuriken-pistol, close-combat-weapon]
+        choices: [{item: fusion-gun, points: 6}, {item: flamer, points: 6}]
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 25, text: "May be accompanied by a single Warlock, with the wargear and options of the HQ Warlocks entry"}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 12}}
+    rules: [eld4.fleet-of-foot, eld4.attached-warlock]
+    notes:
+      - "Any Guardians squad may be upgraded to Storm Guardians at no cost: shuriken catapults become shuriken pistols and close combat weapons, and the squad has no heavy weapon platform."
+      - Up to two models may swap their weapons for a fusion gun or a flamer at +6 points each.
+      - A squad of 12 models or fewer may take a Wave Serpent.
+
+  - id: guardian-jetbike-squadron
+    name: Guardian Jetbike Squadron
+    title: "Guardian Jetbike Squadron (Codex Eldar 4th ed.)"
+    slot: Troops
+    page: 64
+    rules_page: 40
+    unit_type: jetbike
+    profiles:
+      - {name: Guardian Jetbike, points: 22, WS: 3, BS: 3, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Warlock, points: 45, attached: true, WS: 4, BS: 4, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+", invulnerable: "4+"}
+    size: {min: 3, max: 12, text: "3 to 12 Guardian Jetbikes"}
+    equipment: [eldar-jetbike, twin-linked-shuriken-catapults]
+    options:
+      - {id: shuriken-cannon, kind: swap, who: {models: 4, ratio: "1 jetbike in every 3"}, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points_per_model: 10}
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Jetbike Warlock, points: 45, text: "May be accompanied by a single jetbike-mounted Warlock, with the wargear and options of the HQ Warlocks entry"}
+    rules: [unit-types.jetbikes, eld4.attached-warlock]
+    notes:
+      - A Troops choice in this codex (Fast Attack in the older one).
+      - The twin-linked shuriken catapults are the jetbike's own weapon; the entry gives the rider no pistol.
+      - One jetbike in every three may take the shuriken cannon, so up to four in a squadron of 12.
+      - The Warlock's +45 is 25 for the Warlock plus 20 for his jetbike.
+      - No Fleet of Foot; Eldar jetbikes move as the rulebook describes.

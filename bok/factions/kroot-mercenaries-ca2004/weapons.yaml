@@ -1,0 +1,16 @@
+# Kroot Mercenary weapons (Chapter Approved 2004, table on p. 34). Read from the page image at 160 dpi.
+page: 34
+ranged:
+  - {id: kroot-rifle, name: Kroot rifle, range: 24, S: 4, AP: 6, type: Rapid Fire, note: "Counts as an additional close combat weapon (wargear.yaml)"}
+  - {id: kroot-gun, name: Kroot gun, range: 48, S: 7, AP: 4, type: Rapid Fire}
+  - {id: kroot-hunting-rifle, name: Kroot hunting rifle, range: 36, S: X, AP: 6, type: Heavy 1, traits: [weapons.sniper, weapons.pinning], note: "Printed note: 'Sniper rifle'"}
+other:
+  - {id: punji-pit, name: Punji pit, page: 38, range: "-", S: 4, AP: 6, type: "Trap, small Blast", traits: [weapons.blast, weapons.pinning], rule: km.punji-traps, note: "Ignores cover saves."}
+# Armoury weapons with no profile in the article. The Armoury refers to the Warhammer 40,000 rulebook
+# (3rd edition; see reference/rulebook-3e/weapons.yaml). Nothing is copied here.
+not_printed:
+  - {ids: [bolt-pistol, slugga, splinter-pistol, shuriken-pistol, bolter, splinter-rifle, shuriken-catapult, shoota, meltagun, plasma-gun, flamer, storm-bolter], placeholder: true, needs: "Profiles from the rulebook the article points to (reference/rulebook-3e/weapons.yaml) or the owning army's list in the BOK"}
+close_combat:
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: eviscerator, core: "Power fist or claw", note: "2D6 armour penetration (Armoury, p. 34)"}

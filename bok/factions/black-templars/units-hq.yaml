@@ -1,0 +1,61 @@
+# Black Templars HQ (Codex Armageddon, p. 22). All numbers read from page images (re-read at 190 dpi).
+# The compulsory Emperor's Champion is in units-special-characters.yaml.
+# Parent units used here: chaplain and command-squad (both modified, below).
+units:
+  - id: black-templars-marshal
+    name: Black Templars Marshal
+    slot: HQ
+    page: 22
+    replaces_parent_unit: commander
+    unit_type: infantry
+    profiles:
+      - {name: Marshal, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+      - {name: High Marshal, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [purity-seals]
+    equipment_note: Purity seals are free for every Black Templars character (p. 21); the entry itself lists no weapons.
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+    rules: [characters.types, sm3.characters, bt.righteous-zeal, bt.purity-seals, bt.vows, sm3.drop-pods]
+    notes:
+      - One HQ choice for one model of either rank. The two profiles and costs are those of the parent's Commander and Force Commander; there is no cheaper Leader rank.
+      - An independent character unless he is accompanied by a Command squad. Marshal and Command squad together are a single HQ choice.
+      - Everything he carries is bought from the Space Marine Armoury.
+      - The army's one Iron Halo belongs to the Emperor's Champion, so the Marshal cannot buy one (Q&A).
+
+  - id: chaplain
+    name: Chapter Chaplain
+    title: "Chapter Chaplain (Codex Armageddon)"
+    slot: HQ
+    page: 22
+    inherits: chaplain
+    replaces_parent: true
+    changes:
+      equipment_added: [purity-seals]
+      rules_added: [bt.righteous-zeal, bt.purity-seals, bt.vows]
+    notes:
+      - Named in the list box and otherwise used as printed in Codex Space Marines (70 points, crozius arcanum and rosarius).
+      - Gains purity seals at no cost, as every Black Templars character does (p. 21).
+
+  - id: command-squad
+    name: Command Squad
+    title: "Command Squad (Codex Armageddon)"
+    slot: HQ
+    page: 22
+    inherits: command-squad
+    replaces_parent: true
+    changes:
+      led_by: [black-templars-marshal, chaplain]
+      options_added:
+        - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+        - {id: purity-seals, kind: add, who: any, takes: [purity-seals], points_per_model: 2}
+      options_removed: [sergeant-honours, squad-honours]
+      profiles_removed: [Veteran Sergeant]
+      rules_added: [bt.righteous-zeal, bt.purity-seals, bt.vows]
+      rules_removed: [sm3.veteran-sergeants]
+    notes:
+      - The list box footnote lets the squad change bolters for a bolt pistol and close combat weapon. Read as a free choice for each model.
+      - No Veteran Sergeant, so the Sergeant has no Armoury access and the squad-wide Terminator Honours cannot be bought (see parent_mismatches in faction.yaml).
+      - The Emperor's Champion may never have a Command squad.
+      - Special weapons, Apothecary, Techmarine, Standard Bearer and transports are as the parent entry.

@@ -1,0 +1,43 @@
+# Armageddon Ork Hunters Troops (Chapter Approved 2003, p. 21). See ../catachans/units-troops.yaml for the
+# base entries. The squads bought with the platoon carry the same rule swap as the platoon itself.
+units:
+  - id: ork-hunters-infantry-platoon
+    name: Ork Hunters Infantry Platoon
+    slot: Troops
+    page: 21
+    inherits: deathworld-infantry-platoon
+    replaces_parent: true
+    changes:
+      name: Ork Hunters Infantry Platoon
+      rules_removed: [cat.deathworld-veterans]
+      rules_added: [aoh.jungle-fighters, aoh.ork-hunters, aoh.to-know-the-enemy]
+      options_added:
+        - {id: commander-ork-weapons, kind: add, who: {named: Platoon Commander}, choices: [{item: choppa, points: 2}, {item: slugga, points: 1}, {item: shoota, points: 1}]}
+
+  - id: ork-hunters-infantry-squad
+    name: Ork Hunters Infantry Squad
+    slot: Troops
+    page: 21
+    inherits: deathworld-infantry-squad
+    replaces_parent: true
+    sub_unit_of: [ork-hunters-infantry-platoon]
+    changes:
+      rules_removed: [cat.deathworld-veterans]
+      rules_added: [aoh.jungle-fighters, aoh.ork-hunters, aoh.to-know-the-enemy]
+    notes:
+      - Not named separately in the article; it is part of the platoon entry. The squad name here is the BOK's.
+      - A Veteran Sergeant is a character and may buy a choppa (+2), slugga (+1) or shoota (+1).
+
+  - id: ork-hunters-fire-support-squad
+    name: Fire Support Heavy Weapons Squad
+    title: "Fire Support Heavy Weapons Squad (Chapter Approved 2003)"
+    slot: Troops
+    page: 21
+    inherits: deathworld-fire-support-squad
+    replaces_parent: true
+    sub_unit_of: [ork-hunters-infantry-platoon]
+    changes:
+      rules_removed: [cat.deathworld-veterans]
+      rules_added: [aoh.jungle-fighters, aoh.ork-hunters, aoh.to-know-the-enemy]
+    notes:
+      - Not named separately in the article; it is part of the platoon entry.

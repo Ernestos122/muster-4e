@@ -1,0 +1,165 @@
+# Eldar: period army list, from Codex Eldar (4th edition, 2006).
+# Second version of the Eldar list; the older Codex Eldar is in factions/eldar/ (same family).
+# Every number was read from the page images (pp. 21-68) and checked against the p. 68 reference page.
+faction:
+  id: eldar-4e
+  name: Eldar
+  family: eldar
+  kind: period
+  source:
+    book: codex-eldar-4e
+    pdf_page_offset: 0            # PDF page = printed page (68 pages, none missing)
+  strategy_rating: 3              # "Craftworld Eldar" in battle.strategy-ratings; the codex prints no base rating
+  strategy_rating_modifiers:
+    - {rating: 4, when: "the army includes one or more Autarchs (Prince Yriel counts)", rule: eld4.master-strategist}
+  status: needs_central_check
+
+# This book has no armoury section and no separate wargear chapter. Rules and wargear are printed
+# on each unit's own page in "Forces of the Eldar" (pp. 21-57); points are in the army list (pp. 59-67).
+page_map:
+  forces_intro_and_exarch_rules: 21
+  weapon_table: 22
+  unit_pages: "24-49"
+  farseer_and_warlock_powers: 28
+  vehicle_upgrades: 44
+  special_characters: "50-57"
+  army_list_intro_and_force_organisation: 59
+  army_list: {hq: "60-61", elites: "62-63", transport: 63, troops: 64, fast_attack: 65, heavy_support: "66-67"}
+  reference: 68
+
+army_rules:
+  - id: eld4.fleet-of-foot
+    title: Fleet of Foot
+    page: 60
+    summary: Listed in the entries of the units that have it but never explained in this codex, so it is the rulebook's Fleet rule - a unit that does not shoot may move an extra D6" in the Shooting phase.
+    points:
+      - "Units with it: Autarch, Farseer, Warlocks, Dire Avengers, Howling Banshees, Fire Dragons, Swooping Hawks, Rangers, Guardians, Harlequins, Prince Yriel and every Phoenix Lord."
+      - "Units without it: Avatar, Striking Scorpions, Warp Spiders, Dark Reapers, Shining Spears, jetbikes, Wraithguard, Wraithlord, Support Weapon Battery, Eldrad Ulthran."
+      - Unlike the older codex there is no list of models barred by their armour save; an entry either has the rule or it does not.
+    units_with: [autarch, farseer, warlock-bodyguard, dire-avengers, howling-banshees, fire-dragons, swooping-hawks, rangers, guardian-defender-squad, guardian-storm-squad, harlequin-troupe, prince-yriel, asurmen, jain-zar, baharroth, karandras, fuegan, maugan-ra]
+    see_also: [usr.fleet]
+
+  - id: eld4.exarch-powers
+    title: Exarch warrior powers
+    page: 21
+    summary: An Aspect squad's Exarch may buy the warrior powers named in the squad's army list entry at the costs shown there. Each squad has two to choose from and may take either or both.
+    points:
+      - A power only ever benefits Aspect Warriors and Autarchs in the Exarch's own squad; other characters who have joined get nothing from it.
+      - When the Exarch is removed from play the squad loses his powers.
+      - Two copies of the same power in one squad (for example from a Phoenix Lord) do not stack (p. 54).
+    table:
+      columns: [power, unit, points, rule]
+      rows:
+        - [Acrobatic, howling-banshees, 5, eld4.acrobatic]
+        - [Bladestorm, dire-avengers, 15, eld4.bladestorm]
+        - [Crack Shot, fire-dragons, 5, eld4.crack-shot]
+        - [Crack Shot, dark-reapers, 10, eld4.crack-shot]
+        - [Defend, dire-avengers, 15, eld4.defend]
+        - [Fast Shot, dark-reapers, 20, eld4.fast-shot]
+        - [Intercept, swooping-hawks, 5, eld4.intercept]
+        - [Shadowstrike, striking-scorpions, 20, eld4.shadowstrike]
+        - [Skilled Rider, shining-spears, 10, eld4.skilled-rider]
+        - [Skyleap, swooping-hawks, 15, eld4.skyleap]
+        - [Stalker, striking-scorpions, 5, eld4.stalker]
+        - [Surprise Assault, warp-spiders, 10, eld4.surprise-assault]
+        - [Tank Hunters, fire-dragons, 15, eld4.tank-hunters]
+        - [War Shout, howling-banshees, 5, eld4.war-shout]
+        - [Withdraw, warp-spiders, 15, eld4.withdraw]
+        - [Withdraw, shining-spears, 25, eld4.withdraw]
+
+  - id: eld4.crack-shot
+    kind: exarch-power
+    title: Crack Shot
+    page: 32
+    summary: Shots fired by the Exarch himself allow no cover saves, and he may re-roll his failed to-wound rolls when shooting.
+    points:
+      - "Fire Dragon Exarch: +5 points (p. 32). Dark Reaper Exarch: +10 points (p. 34)."
+      - A Dark Reaper Exarch may not use it in the same turn as Fast Shot.
+    see_also: [shooting.cover-saves]
+
+  - id: eld4.withdraw
+    kind: exarch-power
+    title: Withdraw
+    page: 36
+    summary: The Exarch's unit has the Hit & Run universal special rule.
+    points:
+      - "Warp Spider Exarch: +15 points (p. 36). Shining Spear Exarch: +25 points (p. 37)."
+    see_also: [usr.hit-and-run]
+
+  - id: eld4.wraithsight
+    title: Wraithsight
+    page: 46
+    summary: At the start of each Eldar turn roll a D6 for every Wraithguard unit and every Wraithlord that is not within 6" of a friendly psyker. On a 1 it is inactive until the end of that turn.
+    points:
+      - An inactive unit may not move, shoot, assault or attack in close combat, and enemies hit it automatically in close combat.
+      - No roll is needed for a Wraithguard unit or Wraithlord with a model within 12" of a Spiritseer (p. 27).
+    units_with: [wraithguard, wraithlord]
+
+  - id: eld4.master-strategist
+    title: Master Strategist
+    page: 29
+    summary: An army that includes at least one Autarch has a Strategy Rating of 4. While an Autarch is alive, on or off the table, the Eldar player may choose to add 1 to his Reserves rolls.
+    points:
+      - A Reserves roll of 1 still fails.
+      - Prince Yriel has this rule too; his page cites "p.18" for it, a misprint for p. 29.
+    units_with: [autarch, prince-yriel]
+    see_also: [battle.strategy-ratings, battle.mission-special-rules]
+
+  - id: eld4.spiritseers
+    title: Spiritseers
+    page: 27
+    summary: A Warlock upgraded to a Spiritseer (+6 points) lets any Wraithguard unit or Wraithlord with a model within 12" of him skip its Wraithsight roll.
+    points:
+      - Exactly 10 Wraithguard led by a Spiritseer may be taken as a Troops choice instead of Elites (p. 62).
+    see_also: [eld4.wraithsight]
+
+  - id: eld4.attached-warlock
+    title: Warlocks accompanying squads
+    page: 64
+    summary: A Guardian squad, Guardian Jetbike Squadron, Wraithguard unit or Support Weapon Battery may add one Warlock for +25 points (+45 on a jetbike for the Jetbike Squadron). He takes his power and upgrades from the Warlocks entry in HQ.
+    points:
+      - This codex does not tie these Warlocks to a Farseer or to the HQ Warlock squad; each is simply bought with the unit he accompanies.
+      - The unit entries print him with a 4+ save (3+ on a jetbike); the HQ entry and the reference page print "-" and give him rune armour (4+ invulnerable).
+
+  - id: eld4.phoenix-lords
+    title: Phoenix Lords
+    page: 54
+    summary: All six Phoenix Lords share one profile and are independent characters with Fleet of Foot (whatever their Aspect), Fearless, Eternal Warriors and Disciples, plus the wargear and powers in their own entries.
+    see_also: [characters.types, usr.fleet, usr.fearless, eld4.eternal-warriors, eld4.disciples]
+
+  - id: eld4.eternal-warriors
+    title: Eternal Warriors
+    page: 54
+    summary: Phoenix Lords ignore the Instant Death rule.
+    see_also: [shooting.instant-death]
+
+  - id: eld4.disciples
+    title: Disciples
+    page: 54
+    summary: A squad of the Phoenix Lord's own Aspect that he is leading becomes Fearless. He may not join Aspect Warrior squads of any other Aspect.
+    points:
+      - If he and the squad's Exarch have the same Exarch power, its effect applies once only.
+    see_also: [usr.fearless, characters.joining]
+
+  - id: eld4.wargear-and-exarch-wargear
+    title: Wargear and Exarch wargear
+    page: 21
+    summary: Each unit's page lists the wargear it always has and the items it may buy; which is which, and the cost, is in the army list entry. Items headed Exarch wargear may only be carried by Exarchs.
+    points:
+      - Models may only be fielded with weapons and wargear actually shown on the model (p. 59).
+
+# Cross-check of the p. 68 reference page against the unit pages and army list entries.
+summary_page:
+  page: 68
+  result: All profiles and weapon lines on the reference page agree with the unit pages and the army list entries, apart from the points below.
+  differences:
+    - "Warlock save: the reference page and the HQ entry (p. 60) print '-'; the Guardians, Guardian Jetbike, Wraithguard and Support Weapon entries print 4+ (3+ on a jetbike). Rune armour gives a 4+ invulnerable save either way."
+    - "Dark Reapers: the army list entry (p. 66) leaves the first profile line unnamed; p. 34 and the reference page name it Dark Reaper with the same numbers."
+    - "Exarch: the reference page gives one generic line (WS5 BS5 S3 T3 W1 I6 A2 Ld9 Sv3+); the Shining Spear Exarch is T 3(4) in his own entry."
+  not_on_reference_page:
+    weapons: [wailing-doom, swooping-hawk-grenade-pack, maugetar, silent-death, destructor, eldritch-storm, eye-of-wrath, paired-avenger-shuriken-catapults]
+    note: Their profiles come from the unit and character pages.
+  misprinted_cross_references:
+    - "p. 49 (Veil of Tears) points to Warlock powers on 'page 20-21'; they are on p. 28."
+    - "p. 53 (Prince Yriel) points to Master Strategist on 'p.18'; it is on p. 29."
+    - "p. 57 (Maugetar) points to the executioner on 'page 23'; it is on p. 31."

@@ -1,0 +1,19 @@
+# Speed Freeks transports (Codex Armageddon, pp. 10-11). The wartrukk's profile, cost and weapons are the
+# parent's (../orks/transports.yaml). A Battlewagon may also be bought as a transport: see units-heavy-support.yaml.
+units:
+  - id: wartrukk
+    name: Wartrukk
+    title: "Wartrukk (Codex Armageddon)"
+    slot: Transport
+    page: 11
+    inherits: wartrukk
+    replaces_parent: true
+    changes:
+      vehicle_changed: {transport: 10, transport_printed: true}
+      required_upgrades: [{item: grot-riggers, points: 2}]
+      upgrades_added: [armoured-top, force-field]
+      available_to: [warboss, big-mek, ard-boyz, skarboyz, tankbustas, burna-boyz, trukk-boyz]
+    notes:
+      - "+30 points, as in Codex Orks. Its capacity is printed here: 10 models."
+      - Must carry Grot riggers, so it costs at least 30 + 5 (rokkit launcha) + 2 = 37 points.
+      - A force field takes away its Fast type; an armoured top stops it counting as open-topped.

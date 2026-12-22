@@ -1,0 +1,6 @@
+# Speed Freeks special characters. Codex Armageddon prints no special character rules for this list.
+# Zagboss Skargrim Ruknar of the Burning Death Speed Freeks (p. 12, subtitled "trans. Wound-face
+# Attack-command") has a portrait and background text only - no profile, cost or rules. Page 9 points to
+# Ghazghkull in Codex Orks; see list_changes.parent_special_characters in faction.yaml for how the
+# parent's characters fit this list.
+units: []

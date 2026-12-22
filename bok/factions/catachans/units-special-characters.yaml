@@ -1,0 +1,108 @@
+# Catachans special characters (Codex Catachans, p. 22). Profiles and points read from the page image.
+# Neither has a printed subtitle, so there is no `epithet`; Straken's rank and nickname are part of his name.
+# Extra fields, as in other special character files:
+#   special_character: true   a named individual
+#   unique: true              one per army
+#   restrictions              machine-readable limits (armoury_access, needs_opponent_consent, army)
+#   unique_equipment          links the unit to the unit rules describing one-off equipment
+units:
+  - id: straken
+    name: "Colonel 'Iron Hand' Straken"
+    slot: HQ
+    uses_slot: false
+    page: 22
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true, army: deathworld-veterans-army, regiment: Catachan}
+    replaces: {unit: deathworld-command-hq, role: Officer}
+    unit_type: infantry
+    profiles:
+      - {name: Straken, points: 130, WS: 5, BS: 4, S: 3, T: 4, W: 3, I: 4, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [plasma-pistol, shotgun, bionics]
+    unique_equipment: [{rule: cat.unique-bionics}]
+    options: []
+    rules: [characters.types, cat.special-characters, cat.deathworld-veterans, cat.command-leadership, cat.unique-bionics, cat.straken-gung-ho, cat.catachan-devil-force]
+    unit_rules:
+      - id: cat.unique-bionics
+        title: Unique Bionics
+        page: 22
+        kind: unique_wargear
+        counts_as: [power-fist, bionics]
+        summary: Straken's bionic arm works as a power fist, except that he strikes at his own Initiative and not last. He also counts as having bionics from the parent wargear list.
+        points:
+          - If he ever passes the bionics roll to get back up, the arm is taken to be wrecked and he may not use it again.
+        see_also: [assault.special-attacks, assault.initiative]
+      - id: cat.straken-gung-ho
+        title: Gung Ho (Straken)
+        page: 22
+        summary: Straken, the unit he is with, and any friendly unit with a model within 6" of him may re-roll failed Morale checks and Pinning tests. They may also always try to regroup.
+        see_also: [cat.gung-ho, morale.morale-check, weapons.pinning, morale.regroup, core.re-rolls]
+      - id: cat.catachan-devil-force
+        title: Catachan Devil Force
+        page: 22
+        summary: An army that includes Straken may take Catachan Devils squads as Troops choices in place of Elites choices. It is one or the other for the whole army, never both.
+        points:
+          - The 0-1 limit on Catachan Devils no longer applies; he may have any number of squads (Q&A).
+        affects: {unit: catachan-devils, slot: [Elites, Troops], limit: none}
+        see_also: [battle.force-organisation]
+    notes:
+      - He takes the place of the Colonel or Captain and leads the Command HQ; he is not an extra HQ choice (cat.call.straken-command-hq-price).
+      - Catachan armies only. He cannot lead Deathworld Veterans from another world.
+      - Used exactly as printed, with no extra equipment, and only with the opponent's agreement.
+      - The printed text gives Leadership 10 and Toughness 4, both above a normal Colonel.
+      - Being the Command HQ's Officer, his Leadership 10 is what nearby units borrow (cat.command-leadership).
+
+  - id: sly-marbo
+    name: Sly Marbo
+    slot: Elites
+    slot_note: "Counts as one of the army's Sniper choices and is taken on his own (cat.call.sly-marbo-slot)."
+    page: 22
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true, army: deathworld-veterans-army}
+    unit_type: infantry
+    profiles:
+      - {name: Sly Marbo, points: 135, WS: 5, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [ripper-pistol, envenomed-blade, demolition-charge, frag-grenades, krak-grenades]
+    unique_equipment: [{rule: cat.ripper-pistol}, {rule: cat.envenomed-blade}]
+    options: []
+    rules: [characters.types, cat.special-characters, cat.marbo-sniper, cat.may-move, cat.ripper-pistol, cat.envenomed-blade, cat.always-operates-alone,
+            cat.deathworld-veterans, cat.ambush, cat.camouflage, cat.disappear]
+    unit_rules:
+      - id: cat.marbo-sniper
+        title: Sniper (Sly Marbo)
+        page: 22
+        summary: Every special rule of the Deathworld Veteran Snipers applies to Sly as well, except where his own rules change it.
+        see_also: [cat.deathworld-toxins, cat.camouflage, cat.disappear, cat.ambush]
+      - id: cat.may-move
+        title: May Move
+        page: 22
+        summary: Unlike other Snipers, Sly may move and assault normally once revealed. He may still be taken off in his Movement phase, and then comes back from ambush in a neighbouring square.
+        points:
+          - When he is removed, write down a square next to the one he left. From the start of his next turn he may reappear there using the Ambush rules.
+          - He cannot be revealed and removed in the same turn.
+        see_also: [cat.ambush, cat.disappear]
+      - id: cat.ripper-pistol
+        title: Ripper Pistol
+        page: 22
+        kind: unique_wargear
+        summary: A pistol firing poisoned shards. It wounds in the same way as a sniper rifle and, with deathworld toxins, re-rolls any failed rolls to wound. Profile in weapons.yaml.
+        see_also: [weapons.sniper, weapons.pistol, cat.deathworld-toxins]
+      - id: cat.envenomed-blade
+        title: Envenomed Blade
+        page: 22
+        kind: unique_wargear
+        counts_as: [power-weapon]
+        summary: A toxin-coated Catachan knife. It is treated as a power weapon, and Sly re-rolls any failed rolls to wound in close combat.
+        see_also: [assault.special-attacks, assault.to-wound]
+      - id: cat.always-operates-alone
+        title: Always Operates Alone
+        page: 22
+        summary: Sly is treated as an independent character but may never join another unit.
+        see_also: [characters.types, characters.joining]
+    notes:
+      - Used exactly as printed, with no extra equipment, and only with the opponent's agreement.
+      - Offered only to a Deathworld Veterans army.
+      - His demolition charge is a one-shot weapon. The rule that the thrower is replaced by a lasgun-armed model or removed is written for squad members; the book does not say how it applies to him.

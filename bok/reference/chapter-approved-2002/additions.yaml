@@ -1,0 +1,662 @@
+# Single units, characters, wargear, missions and codex updates from Chapter Approved 2002.
+# Every profile, points value and price was read from rendered page images (150-300 dpi); rules are
+# summarised in plain words. `page` is the printed page (PDF page = printed + 2).
+# `for_list` is the BOK list an entry belongs to. These articles were written against the 3rd edition
+# codexes of 1998-2000, so the lists named are the BOK's period folders for those books.
+# Nothing here has been applied to any faction folder. `status_label` repeats the banner printed on
+# the article ("Recommended Optional" / "Optional") where there is one.
+# The Armoured Company's own mission table and two scenarios are in factions/armoured-company-ca2002/missions.yaml.
+source: {book: chapter-approved-2002, pdf_page_offset: 2}
+additions:
+
+  # ---------------------------------------------------------------- Blood Angels
+  - id: death-company-army
+    kind: codex-update
+    name: Field a Death Company Army!
+    for_list: blood-angels
+    page: 24
+    status_label: Recommended Optional
+    usage: Only with the opponent's agreement, and played with the Army of Death mission (army-of-death).
+    summary: A whole Blood Angels force that has fallen to the Black Rage. The army is picked as for the rulebook's Battle scenarios with the changes below.
+    changes:
+      - "No vehicles except Dreadnoughts, Rhinos and Razorbacks."
+      - "Every Dreadnought uses the rules of Moriar the Chosen (Codex Blood Angels p. 21); weapons and upgrades may vary."
+      - "Every unit costs +25%, rounded up: a Tactical Marine is 19 points instead of 15 and an Assault Marine 31."
+      - "Chaplains cost 75 points each and bring no extra Death Company."
+      - "No roll at the start of the game for models joining the Death Company."
+    in_game_rules:
+      - "All units have +1 Attack and +1 Leadership; characters have +1 Attack."
+      - "All units pass every Morale check automatically."
+      - "All models have the Death Company's Ignore Injury rule (Codex Blood Angels p. 6)."
+      - "Librarians may not use psychic powers or a force sword."
+      - "No Black Rage roll each turn: every unit moves toward the enemy as if a 1 had been rolled."
+    see_also: [army-of-death]
+
+  - id: tycho-at-tempestora-hive
+    kind: character
+    name: Brother Captain Tycho at Tempestora Hive
+    for_list: blood-angels
+    page: 25
+    status_label: Optional
+    slot: HQ
+    unit_type: infantry
+    special_character: true
+    profiles:
+      - {name: Tycho, points: 120, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [combi-meltagun, artificer-armour, bolt-pistol, frag-grenades, krak-grenades, bionics, purity-seals, digi-lasers]
+    restrictions: {armoury_access: false, honour_guard: false, requires: "A Chaplain in the army"}
+    summary: Tycho in his last battle, fighting as a member of the Death Company. He is an HQ choice with no Honour Guard and exactly the wargear listed, and he does not use the independent character rules; enemies may pick him out in close combat under the normal rules.
+    unit_rules:
+      - {title: Digi-laser, summary: "At the start of each round of close combat, before any blows, one model in base contact chosen by the Blood Angels player takes a wound on a D6 roll of 4+, with normal armour saves. The digi-lasers also count as an extra close combat weapon, for 4 Attacks in all."}
+      - {title: Embittered, summary: "A Death Company that Tycho has joined is subject to the Black Rage every turn, though it still rolls for the distance moved."}
+      - {title: Hates Orks, summary: "In close combat he hits Orks on 3+ whatever their Weapon Skill."}
+      - {title: The Red Thirst, summary: "A Death Company containing Tycho must move straight toward the nearest enemy as fast as it can and must assault if able, even when led by a Chaplain or the Sanguinary High Priest."}
+      - {title: Fearless, summary: "Passes any Leadership test automatically and ignores effects that force a fall back.", see_also: [usr.fearless]}
+      - {title: Ignore Injury, summary: "A 4+ save whenever he loses a Wound, except against shooting of Strength 8 or more or close combat attacks that allow no armour save."}
+      - {title: Transport, summary: "A Death Company that includes Tycho may not use jump packs and must ride in a Rhino. If it numbers more than ten, counting Tycho and the Chaplain, it walks instead."}
+    notes:
+      - "A different, cheaper version of the Tycho in Codex Blood Angels (blood-angels unit `tycho`)."
+
+  # ---------------------------------------------------------------- Chaos Space Marines
+  - id: csm-codex-corrections
+    kind: codex-update
+    name: Putting the Tzap into Tzeentch
+    for_list: chaos-space-marines-3e
+    page: 45
+    summary: Seven corrections and rulings for Codex Chaos Space Marines (1999).
+    changes:
+      - "A Daemon Prince given a psychic power counts as BS 3 when using it."
+      - "A Thousand Sons Marine in a Tzeentch Chaos Lord's retinue may be the retinue's Standard Bearer and carry the Blasted Standard. He is not an Aspiring Champion and keeps his normal profile."
+      - "Vehicle upgrades: use the limits in each vehicle's own army list entry and ignore the restrictions on the codex's p. 6. The havoc missile launcher may be taken by Dreadnoughts and by any other Chaos vehicle allowed 'any of the vehicle upgrades'."
+      - "Summoning a Greater Daemon without Aspiring Champions: roll one D6 for each Thousand Sons unit of exactly nine models at the start of the Assault phase, before rolling for characters. On 4+ one model of that unit, chosen by the owner, is possessed."
+      - "Khorne Berzerkers may ride in a Rhino only if the squad has ten models or fewer. A character possessed by a Greater Daemon while inside a Rhino is placed within 2 inches of the vehicle and at least 1 inch from any enemy, as if he had disembarked."
+      - "Juggernauts cannot board transport vehicles, and cannot fly even if the rider has wings."
+      - "An Aspiring Champion of a cult squad may not take the Mark of a different god, nor may a cult squad's transport take another god's gift. If it is done, those models are removed from play."
+
+  - id: csm-spiky-bits-correction
+    kind: codex-update
+    name: "Codex: Chaos Space Marines correction (spiky bits)"
+    for_list: chaos-space-marines-3e
+    page: 59
+    changes:
+      - "Chaos Terminators may have spiky bits: the armoury entry should carry the asterisk that marks Terminator-usable items."
+
+  - id: cult-terminator-squad
+    kind: unit
+    name: Cult Terminator Squad
+    for_list: chaos-space-marines-3e
+    page: "58-59"
+    slot: Elites
+    slot_note: "The article gives no slot; read as the Elites slot of the codex's Chaos Terminators, which these replace for a cult army."
+    unit_type: infantry
+    profile_choice: cult            # every squad must be one of the four cults
+    profiles:
+      - {name: Cult Terminator, points: null, points_note: "By cult, see variants", WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "2+", Inv: "5+"}
+    variants:
+      - {id: khorne-berzerker-terminators, name: Khorne Berzerker Terminators, points: 45, changes: {S: 5}, summary: "+1 Strength. A model with the Mark of Khorne gets no further Strength."}
+      - {id: plague-marine-terminators, name: Plague Marine Terminators, points: 46, changes: {T: 5}, summary: "+1 Toughness. A model with the Mark of Nurgle gets no further Toughness."}
+      - id: noise-marine-terminators
+        name: Noise Marine Terminators
+        points: 41
+        changes: {A: 3}
+        summary: "+1 Attack. A model with the Mark of Slaanesh gets no further Attack. May use Noise Marine weapons."
+        options:
+          - {id: sonic-blaster, kind: swap, who: any, gives_up: [combi-bolter], takes: [sonic-blaster], points_per_model: 10}
+          - {id: noise-heavy-weapon, kind: swap, who: {models: 3}, gives_up: [combi-bolter], choices: [{item: blastmaster, points: 30}, {item: doom-siren, points: 15}]}
+      - id: thousand-sons-terminators
+        name: Thousand Sons Terminators
+        points: 46
+        changes: {W: 2}
+        summary: "2 Wounds. No Aspiring Champion and no weapon upgrades of any kind."
+        rules:
+          - {title: All is Dust, summary: "Shooting attacks affect them only if Strength 5 or more. Close combat works as normal."}
+          - {title: Slow and Purposeful, summary: "They may never charge into close combat, and always count as stationary when firing their combi-bolters.", see_also: [usr.slow-and-purposeful], note: "The 4th edition universal rule of the same name differs; the rulebook's version is definitive."}
+          - {title: Icon Bearer, summary: "In a retinue, one model may be named Icon Bearer and carry a Blasted Standard."}
+    size: {min: 5, max: 10}
+    equipment: [terminator-armour, combi-bolter, power-weapon]
+    options:
+      - {id: heavy-weapon, kind: swap, who: {models: 1}, choices: [{item: autocannon, points: 20}, {item: heavy-flamer, points: 15}]}
+      - {id: combi-weapon, kind: swap, who: any, gives_up: [combi-bolter], choices: [{item: combi-flamer, points: 2}, {item: combi-melta, points: 3}]}
+      - {id: melee-weapon, kind: swap, who: any, gives_up: [power-weapon], choices: [{item: power-fist, points: 5}, {item: lightning-claw, points: 5}, {item: chainfist, points: 8}]}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury, note: "Same profile as the squad. Not for Thousand Sons."}
+    unit_rules:
+      - {title: Deep Strike, summary: "May deep strike when the mission allows it."}
+      - {title: Crux Terminatus, summary: "5+ invulnerable save.", see_also: [crux-terminatus]}
+      - {title: Fearless, summary: "Never fall back, cannot be pinned, pass all Morale checks.", see_also: [usr.fearless]}
+      - title: Sacred Numbers
+        summary: "A squad whose size equals its patron's sacred number, or a multiple of it, may upgrade one member to Aspiring Champion at no cost."
+        numbers: {Slaanesh: 6, Nurgle: 7, Khorne: 8, Tzeentch: 9}
+        points:
+          - "Thousand Sons get no champion; instead roll once for each squad that began the game with nine members when testing for a Lord of Change. On a 6 the daemon is summoned and replaces one Terminator chosen by the owner."
+      - title: Marks on Cult champions
+        summary: "A Cult Aspiring Champion may take only his patron's Mark, or none. The Mark's usual profile bonus is already in the cult profile and is not added again: Khorne champions never exceed Strength 5 and Nurgle champions never exceed Toughness 5. It serves to unlock Gifts that need that Mark."
+    notes:
+      - "Base costs are per model: Khorne 45, Nurgle 46, Slaanesh 41, Tzeentch 46 (the codex's ordinary Chaos Terminator is 36 in the BOK)."
+      - "Options and their prices are the same as the codex Chaos Terminators'."
+      - "Models must be converted or painted so the opponent can tell which Power they follow."
+
+  - id: chaos-cultists
+    kind: unit
+    name: Chaos Cultists
+    for_list: chaos-space-marines-3e
+    page: 64
+    slot: Troops
+    usage: Any Chaos Space Marine army may include units of Chaos Cultists as Troops choices.
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Cultist, points: 3, WS: 2, BS: 2, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "-"}
+      - {name: Demagogue, points: "+4", upgrade_cost: 4, WS: 2, BS: 2, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "-"}
+    size: {min: 10, max: 50}
+    equipment: [close-combat-weapon]
+    options:
+      - {id: pistol, kind: add, who: any, choices: [{item: laspistol, points: 1}, {item: autopistol, points: 1}]}
+      - {id: gun, kind: add, who: any, choices: [{item: lasgun, points: 1}, {item: autogun, points: 1}, {item: shotgun, points: 1}], excludes: {option: pistol}, note: "Printed 'either a laspistol or an autopistol for +1 pt or either a lasgun, an autogun, or a shotgun for +1 pt'."}
+      - {id: squad-weapons, kind: add, who: {ratio: "1 in 10"}, choices: [{item: plasma-gun, points: 6}, {item: meltagun, points: 6}, {item: flamer, points: 2}, {item: heavy-bolter, points: 6}, {item: grenade-launcher, points: 8}, {item: heavy-stubber, points: 4}, {item: autocannon, points: 6}]}
+      - {id: demagogue, kind: upgrade, who: {models: 1}, becomes: Demagogue, points: 4, unlocks: armoury, armoury_points_cap: 40, text: "equipment, Marks and Gifts from the Chaos Armoury (codex p. 6) up to 40 points in total"}
+    weapons:
+      - {id: heavy-stubber, name: Heavy stubber, range: 36, S: 4, AP: 6, type: Heavy 3}
+    notes:
+      - "No armour save is printed (a dash)."
+
+  - id: daemon-prince-dark-lords
+    kind: unit
+    name: Daemon Prince
+    article: Dark Lords of Chaos
+    for_list: chaos-space-marines-3e
+    page: "67-69"
+    replaces: {unit: daemon-prince, text: "The article says this entry replaces the one in Codex Chaos Space Marines."}
+    slot: HQ
+    limit: "0-1"
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Daemon Prince, points: 75, WS: 6, BS: 3, S: 5, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: []
+    summary: Any Chaos Space Marine army may be led by a single Daemon Prince; the codex's 'There Can Be Only One' rule still applies. His weapons are taken to be part of his profile.
+    options:
+      - {id: mark, kind: add, required: true, text: "must be given a Mark of Chaos"}
+      - {id: psychic-powers, kind: psychic, text: "any psychic power permitted by his Mark, from the codex armoury (p. 6)"}
+      - {id: chaos-gifts, kind: armoury, allowed_names: [Axe of Khorne, Collar of Khorne, Juggernaut of Khorne, Beast of Nurgle, Plague Sword, Nurgle's Rot, Talisman of Tzeentch], text: "only these codex Gifts, and only where his Mark permits"}
+      - {id: daemonic-gifts, kind: armoury, list: daemonic_gifts, max_items: 3}
+    points_cap: {points: 100, covers: "Marks, codex Chaos Gifts and Daemonic Gifts together"}
+    unit_rules:
+      - {title: Independent Character, summary: "An independent character under the rulebook rules.", see_also: [characters.types]}
+      - {title: Psychic Powers, summary: "May use psychic powers chosen from the codex armoury."}
+      - {title: Fearless, summary: "Never falls back, cannot be pinned, passes all Morale checks. A unit he joins does not gain this, and if it falls back he must go with it.", see_also: [usr.fearless]}
+      - {title: Monstrous Creature, summary: "May not ride in vehicles, ignores armour saves in close combat and rolls 2D6 for vehicle armour penetration.", see_also: [unit-types.monstrous-creatures]}
+      - {title: Invulnerable, summary: "His 5+ save is invulnerable: it may be taken against any wound, even one that normally allows no save.", see_also: [shooting.invulnerable-saves]}
+      - {title: Two weapons, summary: "He may carry an Axe of Khorne and a Daemon Weapon, or a Plague Sword and a Daemon Weapon. Each round he uses one and counts the other as an additional close combat weapon."}
+      - {title: Marked Troops, summary: "Khorne Berzerkers, Plague Marines, Noise Marines and Thousand Sons may be taken as Troops when the Prince bears the matching Mark, as for a Chaos Lord (codex p. 7)."}
+    daemonic_gifts:
+      - {id: daemonic-armour, name: Daemonic Armour, points: 25, summary: "A 3+ armour save, not invulnerable. For each wound the player chooses this or the Prince's own 5+ invulnerable save."}
+      - {id: daemon-weapon, name: Daemon Weapon, points: 30, summary: "+2 Strength."}
+      - {id: eye-of-tzeentch, name: Eye of Tzeentch, points: 25, only: Mark of Tzeentch, summary: "May re-roll one of his shooting or close combat attacks in each Shooting phase and each Assault phase."}
+      - {id: staff-of-tzeentch, name: Staff of Tzeentch, points: 10, only: Mark of Tzeentch, summary: "Lets him move and still use the Flames of Tzeentch power; it is resolved in the Shooting phase as an Assault 1 weapon."}
+      - {id: lashing-tongue, name: Lashing Tongue, points: 15, only: Mark of Slaanesh, summary: "In any Assault phase he may take one Attack, to a minimum of 1, from a model in base contact with him."}
+      - {id: nurgling-infestation, name: Nurgling Infestation, points: 20, only: Mark of Nurgle, summary: "In an assault he gains D6 extra attacks at Strength 3 and Initiative 3. These attacks do not ignore armour saves."}
+      - {id: poison-barbed-tail, name: Poison-Barbed Tail, points: 20, summary: "One extra close combat attack that does not ignore saves; any wound it causes kills the victim outright whatever its Wounds."}
+      - {id: rage-of-khorne, name: Rage of Khorne, points: 20, only: Mark of Khorne, summary: "D3 extra attacks when he charges instead of 1. He must move closer to the enemy in every Movement phase and must always sweeping advance after winning a combat, never consolidate."}
+      - {id: rune-of-chaos, name: Rune of Chaos, points: 25, summary: "Ignores Instant Death from attacks of double his Toughness, losing a single wound instead.", see_also: [shooting.instant-death]}
+      - {id: terrifying-appearance, name: Terrifying Appearance, points: 30, summary: "A unit must pass a Leadership test to assault him; if it fails it may assault another target in range. Any unit that loses a combat involving him falls back automatically. Fearless units ignore both effects."}
+      - {id: wings, name: Wings, points: 10, summary: "A 12-inch move as if wearing a jump pack, ignoring intervening terrain; his assault move stays 6 inches. Not with a Juggernaut of Khorne."}
+    compared_with_codex: "The BOK's codex entry (chaos-space-marines-3e `daemon-prince`) is 85 points with BS 0; this one is 75 points with BS 3. Other characteristics are the same."
+
+  # ---------------------------------------------------------------- Space Marines and other Imperial lists
+  - id: crux-terminatus
+    kind: codex-update
+    name: Crux Terminatus
+    for_list: any
+    applies_to: "Terminators, Chaos Terminators and characters in Terminator armour, in every list"
+    page: 55
+    changes:
+      - "Terminator armour gives a 5+ invulnerable save as well as its 2+ armour save. A wound that allows no armour save is ignored on a D6 roll of 5 or 6."
+      - "One save per wound: the armour save or the invulnerable save, never both."
+    superseded_note: "The 4th edition codexes print the 5+ invulnerable save in their Terminator armour entries; this is the article that introduced it."
+    see_also: [shooting.invulnerable-saves, shooting.one-save]
+
+  - id: space-marine-command-groups
+    kind: codex-update
+    name: Space Marine Command Groups
+    for_list: space-marines-3e
+    page: 56
+    status_label: Recommended Optional
+    summary: Lets specialists leave the Command squad. Before the battle an Apothecary or Techmarine from a Command squad may be assigned to any one Space Marine infantry squad or bike squadron; he is part of that unit and may not leave it.
+    changes:
+      - "Assigned to an Assault squad he must take a jump pack at +10 points."
+      - "Assigned to a Bike or Scout Bike squadron he must ride a bike at +20 points, or take the gunner's place in an Attack Bike sidecar at +30 points, with all the usual benefits of the mount."
+      - "A Scout squad joined by an Apothecary or Techmarine may not infiltrate."
+
+  - id: grey-knight-terminator-squad
+    kind: unit
+    name: Grey Knight Terminator Squad
+    for_list: any
+    for_list_note: "Any Imperial force (Space Marines, Imperial Guard, Sisters of Battle) fighting a Chaos opponent. Codex Daemonhunters (BOK list daemonhunters) later replaced it."
+    page: 57
+    status_label: Optional
+    slot: Elites
+    unit_type: infantry
+    profiles:
+      - {name: Grey Knight, points: 60, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "2+", Inv: "5+"}
+    size: {min: 5, max: 10}
+    equipment: [terminator-armour, nemesis-force-halberd, aegis-suit]
+    options: []
+    unit_rules:
+      - {title: Chaosbane, summary: "May be fielded only against Chaos opponents."}
+      - {title: Reserves, summary: "Always held in reserve, even where the mission has no reserves. They may arrive only once Daemons are on the table (Greater Daemons, Daemon Princes, daemon packs, beasts or cavalry, Juggernauts or Nurglings) or a Chaos Sorcerer has used a psychic power."}
+      - {title: Nemesis Force Halberd, summary: "A power weapon that always wounds Daemons on 2+ in close combat. It includes a storm bolter, usable while the Grey Knight is not in combat."}
+      - {title: Aegis Suit, summary: "The squad may try to cancel a psychic power as if it had a psychic hood (Codex Space Marines p. 34), but only a power that targets the squad itself, and with one roll however many Grey Knights are targeted."}
+      - {title: "Psychic Power: Holocaust", summary: "The squad as a whole has this power, usable at any point in the Assault phase on a successful Psychic test. Place the Ordnance template touching one Grey Knight: every model under it takes a Strength 5, AP 5 hit, and the wounds count toward the combat result.", see_also: [characters.psychic-powers]}
+      - {title: Fearless, summary: "Pass any Morale check or Pinning test.", see_also: [usr.fearless]}
+    notes:
+      - "The Terminator honours +1 Attack and the 2+ save are already in the profile; the 5+ invulnerable save is the Crux Terminatus rule of the same annual."
+      - "The storm bolter profile is not printed here."
+
+  - id: smoke-and-blind-grenades
+    kind: wargear
+    name: Smoke & Blind Grenades
+    for_list: any
+    page: 60
+    status_label: Recommended Optional
+    summary: Enough grenades for one use per battle. Used in the Shooting phase instead of the unit firing; until the start of the owner's next turn the unit counts as in cover with a 5+ cover save. It may not assault in the turn it uses them.
+    points:
+      - "Being in cover, the unit also strikes first if assaulted, unless the enemy has frag grenades or always strikes first."
+      - "Every model in the squad must have them; prices are per model."
+    available_to:
+      - {units: "Space Marine Scouts and Scout Bikes", points_per_model: 2, lists: [space-marines-3e]}
+      - {units: "Space Marine Bikes and Attack Bikes", points_per_model: 2, lists: [space-marines-3e]}
+      - {units: "Assault squads, including Blood Angels Veteran Assault squads and Honour Guard", points_per_model: 4, lists: [space-marines-3e, blood-angels]}
+      - {units: "Imperial Guard Storm Troopers", points_per_model: 2, lists: [imperial-guard-3e]}
+      - {units: "Ork Kommandos", points_per_model: 2, lists: [orks]}
+      - {units: "Eldar Guardian Storm squads", points_per_model: 2, lists: [eldar]}
+    see_also: [shooting.cover-saves, assault.cover, vehicles.smoke-launchers]
+
+  - id: ancient-helveticus
+    kind: character
+    name: Ancient Helveticus
+    epithet: Bearer of the Battle Standard of Macragge
+    for_list: space-marines-3e
+    page: 120
+    slot: HQ
+    unit_type: infantry
+    special_character: true
+    profiles:
+      - {name: Helveticus, points: 190, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+", Inv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [banner-of-macragge, terminator-honours, bolt-pistol, frag-grenades, krak-grenades, power-fist]
+    restrictions: {armoury_access: false, needs_opponent_consent: false, army: Ultramarines, army_points_min: 1500, requires: "The army must still be led by a Hero, Chaplain or Librarian"}
+    summary: An HQ choice for an Ultramarines army of 1,500 points or more, used exactly as printed. No agreement on special characters is needed. The entry can stand for any Ancient who carried the banner.
+    unit_rules:
+      - title: Banner of Macragge
+        summary: "Counts as both a Sacred Standard (6 inches, +1 combat resolution) and a Holy Relic (2D6 inches, +1 Attack once per battle) from Codex Space Marines. Helveticus and any Ultramarines squad he joins are fearless, passing all Morale checks and Pinning tests and ignoring forced fall backs. Enemy units within 12 inches of him take Morale checks at -1 Leadership."
+        points:
+          - "None of this applies to whoever picks the banner up after his death, nor while he is in a vehicle, in a bunker or off the table in reserve."
+      - {title: Foresworn, summary: "His armour save is invulnerable: any wound is ignored on a D6 roll of 3 or more, even one that allows no armour save.", see_also: [shooting.invulnerable-saves]}
+      - {title: Protect the flag!, summary: "If he is killed, leave the model in place. Whatever the mission, the Ultramarines must now also meet the victory conditions of a Rescue mission (3rd edition rulebook p. 143) with his model as the objective. Without the banner at the end they lose outright; with it they still need to win the original mission."}
+      - {title: Independent Character, summary: "An independent character under the rulebook rules.", see_also: [characters.types]}
+    notes:
+      - "The Terminator honours bonus Attack is already in the profile."
+
+  - id: chaplain-cassius
+    kind: character
+    name: Chaplain Cassius
+    printed_name: Ultramarines Chaplain Cassius
+    for_list: space-marines-3e
+    page: 122
+    slot: HQ
+    unit_type: infantry
+    special_character: true
+    profiles:
+      - {name: Cassius, points: 142, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+", Inv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, frag-grenades, crozius-arcanum, rosarius, terminator-honours, bionics]
+    restrictions: {armoury_access: false, needs_opponent_consent: false, army: Ultramarines}
+    summary: An HQ choice for an Ultramarines army of any size; he may be the army's commander. Used exactly as printed, with no agreement on special characters needed.
+    unit_rules:
+      - {title: Tyranid Hunter, summary: "Cassius and any Ultramarines squad he leads may re-roll failed to-wound rolls against Tyranids for shots from rapid fire and pistol weapons. A die is re-rolled once only."}
+      - {title: Great Knowledge, summary: "Any Ultramarines unit within 6 inches of him may re-roll a Morale check, keeping the second result. It may choose to re-roll a passed check in order to fall back.", see_also: [morale.morale-check]}
+      - {title: Independent Character, summary: "An independent character unless accompanied by a bodyguard.", see_also: [characters.types]}
+      - {title: Bodyguard, summary: "May take a bodyguard as a Chaplain does in the Codex Space Marines list.", see_also: [characters.retinues]}
+    notes:
+      - "The crozius arcanum counts as a power weapon and the rosarius gives a 4+ invulnerable save; the Terminator honours bonus Attack is already in the profile."
+
+  - id: captain-invictus
+    kind: character
+    name: Captain Invictus
+    epithet: of the Ultramarines First Company
+    for_list: space-marines-3e
+    page: 123
+    slot: HQ
+    unit_type: infantry
+    special_character: true
+    profiles:
+      - {name: Invictus, points: 142, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 10, Sv: "2+", Inv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [terminator-armour, teleport-homer, terminator-honours, plasma-blaster, power-fist]
+    restrictions: {armoury_access: false, needs_opponent_consent: false, army: Ultramarines, requires: "Ten or more Veterans or Terminators in the army, counting his bodyguard"}
+    summary: An HQ choice for an Ultramarines army with at least ten Veterans or Terminators. Used exactly as printed, with no agreement on special characters needed.
+    weapons:
+      - {id: plasma-blaster, name: Plasma blaster, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.twin-linked, weapons.gets-hot], note: "A linked plasma gun that always counts as stationary: it may always rapid fire even if he moved, and he re-rolls misses."}
+    unit_rules:
+      - {title: Independent Character, summary: "An independent character unless accompanied by a bodyguard.", see_also: [characters.types]}
+      - title: Bodyguard
+        summary: "He may be accompanied by a Command squad, which must be upgraded to Terminator armour at +25 points per model, or by a unit of Terminators or Veterans. In a Terminator or Veteran unit every model may take up to 50 points of extra equipment from the Space Marine Armoury. Either way he leads the unit and is no longer an independent character."
+        see_also: [characters.retinues]
+    notes:
+      - "The Terminator armour's 2+ save and 5+ invulnerable save and the Terminator honours Attack are already in the profile."
+      - "Printed at 142 points, the same as Cassius (checked at high zoom)."
+
+  - id: inquisitors-letter
+    kind: character
+    name: Inquisitors (reader's letter "New Improved Inquisitors")
+    for_list: any
+    for_list_note: "Imperial armies only (Space Marines, Sisters of Battle, Imperial Guard). Codex Daemonhunters and Codex Witch Hunters later gave official Inquisitors."
+    page: "126-127"
+    status: "Reader's rules printed on the letters pages (George Bird). The page says the views there are not necessarily the studio's. Use only by agreement."
+    slot: HQ
+    unit_type: infantry
+    profiles:
+      - {name: Inquisitor, points: 70, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+", Inv: "4+"}
+      - {name: Grand Inquisitor, printed_name: Grand Inq., points: 85, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "3+", Inv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [combi-flamer, nemesis-force-weapon, rosarius, power-armour]
+    options:
+      - {id: psycannon, kind: swap, gives_up: [combi-flamer], takes: [psycannon], points: 10}
+      - {id: terminator-armour, kind: swap, gives_up: [power-armour], takes: [terminator-armour], points: 25}
+      - {id: daemon-hunter, kind: upgrade, becomes: Daemon Hunter, points: 25, text: "same profile, gains the Purge Daemon psychic power"}
+      - {id: psychic-hood, kind: add, takes: [psychic-hood], points: 25, requires: {option: daemon-hunter}}
+      - {id: force-weapon, kind: add, takes: [force-weapon], points: 10, requires: {option: daemon-hunter}, note: "Rules in Codex Space Marines"}
+    unit_rules:
+      - {title: Independent Character, summary: "An independent character and an HQ choice, for Imperial armies only.", see_also: [characters.types]}
+      - {title: "Psychic Power: Purge Daemon", summary: "Range 18 inches. Used in the Shooting phase in place of shooting, on a successful Psychic test, at a single Daemon, daemon pack or enemy psyker. Both players roll Leadership + D6; the target takes one wound with no armour save for each point by which it scores lower.", see_also: [characters.psychic-powers]}
+      - {title: Fearless, summary: "Never falls back, cannot be pinned, passes all Morale checks.", see_also: [usr.fearless]}
+      - {title: Inspiring Leadership, summary: "Broken units within 12 inches may try to rally on the Inquisitor's Leadership even when casualties would normally prevent it. A unit that fails flees 3D6 inches from him under the fall back rules."}
+      - {title: Nemesis Force Weapon, summary: "A power weapon that always wounds Daemons on 2+ in close combat."}
+      - {title: Psycannon, summary: "Counts as a boltgun that wounds Daemons on 2+ whatever their Toughness."}
+    notes:
+      - "The Rosarius is read as the 4+ invulnerable save it gives elsewhere in the annual; the letter does not restate it."
+
+  # ---------------------------------------------------------------- Imperial Guard
+  - id: last-chancers-expanded
+    kind: unit
+    name: "Colonel Schaeffer's Last Chancers"
+    article: Unlucky For Some
+    for_list: imperial-guard-3e
+    page: "113-115"
+    replaces: {unit: last-chancers, text: "An expanded version of the codex entry; the squad price and both profiles are the same as the BOK's codex entry."}
+    slot: Elites
+    unit_type: infantry
+    special_character: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true}
+    squad_points: 291
+    profiles:
+      - {name: Colonel Schaeffer, points: 291, points_note: "Whole squad", WS: 4, BS: 4, S: 3, T: 4, W: 3, I: 4, A: 3, Ld: 9, Sv: "4+"}
+      - {name: Last Chancer, points: 0, included: true, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 12, max: 12, text: "Colonel Schaeffer and eleven Last Chancers"}
+    equipment: [laspistol, frag-grenades, krak-grenades]
+    equipment_note: Every model has these on top of the equipment in its own line below.
+    transport:
+      - {unit: chimera, note: "Cost and details as the Chimera entry of Codex Imperial Guard"}
+    modes:
+      - id: hardened-veterans
+        name: As Hardened Veterans
+        summary: "Taken as the army's one Hardened Veteran squad, using an Elites choice. The squad has the Battle Honours Hardened Fighters and Steadfast (3rd edition rulebook p. 163). Only Schaeffer's and Ox's individual rules are used. While the Colonel lives the squad passes all Morale and Pinning tests."
+      - id: suicide-force
+        name: As a Suicide Force
+        summary: "The twelve fight a battle as the whole army, and every individual rule is used. They are always the attacker, even against Dark Eldar, and their player picks the mission. All twelve are always used: ignore instructions that put attackers in reserve or leave models out."
+        points:
+          - "Any of them may infiltrate if the scenario uses Infiltrators."
+          - "The opponent still fields the full points value agreed for the game."
+          - "Each member is treated as an independent character, and still passes Morale and Pinning tests while the Colonel lives."
+    members:
+      - {name: Colonel Schaeffer, profile: Colonel Schaeffer, equipment: [plasma-pistol, master-crafted-power-weapon, carapace-armour], rule: "Opponents subtract 1 from their rolls to hit him in close combat.", note: "The 4+ save already includes the carapace armour."}
+      - {name: "'Hero'", profile: Last Chancer, equipment: [lasgun, laspistol, close-combat-weapon], rule: "When killed he fights on until the end of the next Last Chancers player turn; during that time he cannot be harmed and ignores Morale and Pinning tests, even if Schaeffer is dead."}
+      - {name: "'Ox'", profile: Last Chancer, equipment: [heavy-bolter], rule: "May move and fire the heavy bolter; he carries his own ammunition and needs no loader.", note: "A box on p. 113 says this rule was left out of the codex's first print run."}
+      - {name: "'Brains'", profile: Last Chancer, equipment: [lasgun, comm-link], rule: "If Brains is killed, Ox goes berserk: his Strength and Toughness are doubled for the rest of the game and he always charges when within charge range of the enemy."}
+      - {name: "'Demolition Man'", profile: Last Chancer, equipment: [lasgun, melta-bombs, demolition-charge], rule: "May throw his one demolition charge in the Shooting phase instead of shooting, and may move in the same turn. Place the large Ordnance template and roll for scatter."}
+      - {name: "'Shiv'", profile: Last Chancer, equipment: [plasma-pistol, mono-filament-knife], rule: "A sentry spots him, or an opponent he attacks in close combat raises the alarm, only on a D6 roll of 6. His Initiative is doubled against sentries.", note: "The mono-filament knife counts as a power weapon."}
+      - {name: "'Scope'", profile: Last Chancer, equipment: [needle-sniper-rifle], rule: "Chooses which enemy model he shoots at: any model in his line of sight, including a character in a unit or a heavy weapon trooper."}
+      - {name: "'Grease Monkey'", profile: Last Chancer, equipment: [bolt-pistol], rule: "Drives the squad's Chimera, which may re-roll failed Dangerous Terrain tests. If it is destroyed, roll for him as for a passenger. In home-made scenarios he can repair or hot-wire and drive any vehicle on 2+."}
+      - {name: "'Rocket Girl'", profile: Last Chancer, equipment: [missile-launcher], rule: "May re-roll any Armour Penetration roll she makes."}
+      - {name: "'Fingers'", profile: Last Chancer, equipment: [lasgun], rule: "Loader for Rocket Girl; he must try to stay within 2 inches of her. While he lives she may once per battle fire a special missile at +D3 Strength, to a maximum of 10."}
+      - {name: "'Animal'", profile: Last Chancer, equipment: [meltagun, surveyor, close-combat-weapon], rule: "A 4+ invulnerable save, doubled Initiative and +1 Attack in close combat.", note: "Wargear printed as 'scanner'."}
+      - {name: "'Warrior Woman'", profile: Last Chancer, equipment: [lasgun, close-combat-weapon, close-combat-weapon], rule: "+1 to any cover save. When she charges, her charge move is D3 inches longer and her charge bonus is +2 Attacks instead of +1.", note: "Sword and knife, counting as two close combat weapons."}
+    weapons:
+      - {id: demolition-charge, name: Demolition Charge, range: 6, S: 8, AP: 2, type: "Ordnance, may move and fire, one shot", traits: [weapons.ordnance, weapons.large-blast]}
+    notes:
+      - "Used exactly as described, with no extra equipment, and only where both players have agreed to special characters."
+
+  # ---------------------------------------------------------------- Dark Eldar
+  - id: dark-eldar-vehicle-upgrades
+    kind: wargear
+    name: Dark Eldar Vehicle Upgrades
+    for_list: dark-eldar
+    for_list_note: "Written for the first printing of Codex Dark Eldar (BOK list dark-eldar)."
+    page: 97
+    summary: Eight upgrades for Raiders; a Ravager may take four of them. Two prices are printed for each, Raider first and Ravager second.
+    items:
+      - {id: horrorfex, name: Horrorfex, points: {raider: 5, ravager: 5}, summary: "A larger Terrorfex with an 18-inch range, fired instead of one of the vehicle's other weapons in the Shooting phase; otherwise as the Terrorfex of Codex Dark Eldar p. 15."}
+      - {id: night-shield, name: Night Shield, points: {raider: 15, ravager: 20}, summary: "Enemies firing at the vehicle add 6 inches to the range, which may put it out of range so that the shots miss; the extra distance also counts for Rapid Fire range. No effect on template, ordnance or barrage weapons. It does affect whether the vehicle can be seen in a Night Fight."}
+      - {id: scaling-nets, name: Scaling nets, points: {raider: 5, ravager: null}, summary: "A unit may embark or disembark at any point during the Raider's move, as long as it moves no more than 12 inches in all that turn; the unit may not move before embarking or after disembarking. Enemies attacking the Raider in close combat hit on 4+ instead of 6. Not with Scythes or Slave Snares."}
+      - {id: screaming-jets, name: Screaming Jets, points: {raider: 15, ravager: 10}, summary: "The vehicle may Deep Strike where the scenario allows it. It counts as moving over 6 inches on the turn it arrives and passengers may not disembark that turn."}
+      - {id: scythes, name: Scythes, points: {raider: 10, ravager: 10}, summary: "An enemy model that rolls a 1 to hit when attacking the vehicle in an assault takes a Strength 5 hit, with normal armour saves."}
+      - {id: slave-snares, name: Slave Snares, points: {raider: 15, ravager: null}, summary: "If the Raider passes over an enemy unit in the Movement phase and moves no more than 12 inches in all, that unit takes D6 Strength 4 hits with normal armour saves. Casualties count as prisoners for Victory Points and are added to the next Shooting phase's casualties when checking for 25% losses. No effect on vehicles."}
+      - {id: torture-amp, name: Torture Amp, points: {raider: 10, ravager: null}, summary: "The vehicle may Tank Shock even though it is not a tank.", see_also: [vehicles.tank-shock]}
+      - {id: trophy-racks, name: Trophy Racks, points: {raider: 10, ravager: null}, summary: "Any enemy unit with a model within 6 inches of the Raider has -1 Leadership. The penalty is never more than -1 however many such Raiders are near."}
+    notes:
+      - "`ravager: null` = printed 'unavailable'."
+
+  # ---------------------------------------------------------------- Missions and battlefield rules
+  - id: night-fighting-expanded
+    kind: mission
+    name: "Night Fighting: Expanded Rules"
+    for_list: any
+    page: 61
+    status_label: Optional
+    summary: Extra rules laid over the rulebook's Night Fighting rules (3rd edition p. 134), all worked through Leadership tests.
+    rules:
+      - {title: Getting Lost, summary: "A model that breaks its squad's coherency distance must pass a Leadership test or is lost: removed as a casualty, but worth no Victory Points to the enemy. Troops immune to psychology still test.", see_also: [movement.coherency, core.leadership-test]}
+      - title: The Jitters
+        summary: "Every squad and character must pass a Leadership test each turn to act normally. Vehicles are exempt; cavalry test at -1. On a failure roll a D6."
+        table: [{roll: "1-3", result: "The unit may not move this turn, though it may still assault. Shooting is unaffected."}, {roll: "4-6", result: "The unit must fall back, and may be caught in a crossfire as a result."}]
+      - {title: Pinning, summary: "All shooting can pin, in the way barrages do. Barrages and sniper rifles test at -1 Leadership and Ordnance barrages at -2, in place of their usual modifiers.", see_also: [weapons.pinning]}
+      - {title: Exception, summary: "Daemons of every kind, possessed Space Marines and the Eldar Avatar ignore all night fighting rules, the rulebook's included."}
+      - {title: Scenarios, summary: "Where there is an attacker and a defender, the attacker adds +1 to all Leadership values (maximum 10) in his first turn for the Jitters only."}
+    using_the_rules:
+      author: Gav Thorpe
+      summary: "In these missions the attacker may choose to attack by day or by night, with Night Fighting in force if he wishes."
+      missions: ["Any Battle mission", "Any Raid mission", Breakout, Blitz, "Blood Angels' Frontal Assault", "Space Marines' Planetfall"]
+    edition_note: "Crossfire and the 3rd edition pinning modifiers are not in the 4th edition rulebook; the core mission special rules are definitive."
+    see_also: [battle.mission-special-rules]
+
+  - id: roads-craters-force-marching
+    kind: mission
+    name: "Of Roads, Craters & Other Things"
+    for_list: any
+    page: "62-63"
+    status_label: Optional
+    summary: Optional terrain and movement rules for craters, roads and force marching. The authors recommend force marching only on very large tables.
+    rules:
+      - title: Craters
+        summary: "Difficult terrain that gives units inside a 5+ cover save. Placed during the battle by the player whose unit was hit, if he wishes and has room on flat ground. The save does not apply in the turn the crater appears, and a unit it appears under takes no terrain test until it moves off."
+        points:
+          - "Preliminary bombardment: place the crater under the unit so at least one model is in it, after the hit and before casualties; casualties come from the models nearest its centre first."
+          - "Ordnance attack: the target's owner may place a crater centred under the centre of the Ordnance template."
+        see_also: [movement.difficult-terrain, shooting.cover-saves]
+      - title: Roads and reserves
+        summary: "If a road runs from a table edge where a player's reserves may enter, he may declare, after both sides have set up, which reserve units will use it. Those units add +1 to their reserve rolls and must enter along the road. Units arriving by Deep Strike may not use it."
+      - title: Roads and force marching
+        summary: "A force marching unit whose whole move is along a road triples its move instead of doubling it. Skimmers, jump troops and anything that flies or ignores terrain gain nothing."
+      - title: Force Marching
+        summary: "Declared before a unit moves. It doubles its normal move but may not enter or cross difficult terrain, come within 24 inches of an enemy model, shoot or assault that turn."
+        points:
+          - "Not allowed while falling back or pinned, or if any enemy model is within 48 inches of the unit before it moves."
+          - "Cannot be combined with fleet of foot or similar moves."
+          - "No extra penalty for being shot at while force marching."
+
+  - id: advanced-mission-selection
+    kind: mission
+    name: Advanced Mission Selection
+    for_list: any
+    page: 104
+    summary: Lets both players bring a force picked on the Standard Force Organisation chart and roll for any of the fourteen rulebook missions. Agree a points size, know each army's strategy rating, then follow four steps.
+    steps:
+      - {step: 1, title: Decide mission, summary: "Roll a D66 (two D6, the first as tens) on the table."}
+      - {step: 2, title: Decide who is attacker, summary: "For Breakthrough, Raid and Battle scenarios use the strategy ratings. An attacker in a Battle or Breakthrough who lacks a compulsory choice simply fights without it. Dark Eldar are always the attackers.", see_also: [battle.strategy-ratings]}
+      - {step: 3, title: Decide if any units have been reassigned, summary: "Units beyond what the mission's own chart allows are reassigned, the owner choosing which. They go into reserve even if the scenario has none, and arrive by the normal reserve rules along the edge the scenario names; otherwise anywhere on the owner's deployment zone table edge, or on a random edge fixed by the Scatter dice if he has none."}
+      - {step: 4, title: Get fighting, summary: "Play the mission."}
+    table:
+      roll: D66
+      results:
+        - {roll: "11-13", mission: Cleanse, type: Standard}
+        - {roll: "14-15", mission: Night Fight, type: Standard}
+        - {roll: "16", mission: Special mission}
+        - {roll: "21-22", mission: Patrol, type: Standard}
+        - {roll: "23-25", mission: Recon, type: Standard}
+        - {roll: "26", mission: Special mission}
+        - {roll: "31-32", mission: Rescue, type: Standard}
+        - {roll: "33", mission: "Take & Hold", type: Battle}
+        - {roll: "34", mission: Cleanse, type: Standard}
+        - {roll: "35", mission: Meat Grinder, type: Battle}
+        - {roll: "36", mission: Special mission}
+        - {roll: "41", mission: Night Fight, type: Standard}
+        - {roll: "42", mission: Bunker Assault, type: Battle}
+        - {roll: "43", mission: Patrol, type: Standard}
+        - {roll: "44", mission: Sabotage, type: Raid}
+        - {roll: "45", mission: Recon, type: Standard}
+        - {roll: "46", mission: Special mission}
+        - {roll: "51", mission: Ambush, type: Raid}
+        - {roll: "52", mission: Rescue, type: Standard}
+        - {roll: "53", mission: Strongpoint Attack, type: Raid}
+        - {roll: "54", mission: Cleanse, type: Standard}
+        - {roll: "55", mission: Rearguard, type: Breakthrough}
+        - {roll: "56", mission: Special mission}
+        - {roll: "61", mission: Night Fight, type: Standard}
+        - {roll: "62", mission: Breakout, type: Breakthrough}
+        - {roll: "63", mission: Patrol, type: Standard}
+        - {roll: "64", mission: Blitz, type: Breakthrough}
+        - {roll: "65", mission: Recon, type: Standard}
+        - {roll: "66", mission: Special mission}
+    special_mission: "Roll off using strategy ratings. The winner picks the mission, may read the opponent's roster first, and may choose a mission from a Codex or White Dwarf."
+    edition_note: "The mission names and the four mission types are the 3rd edition rulebook's; the 4th edition rulebook organises missions differently."
+    see_also: [battle.missions, battle.force-organisation]
+
+  - id: army-of-death
+    kind: mission
+    name: Army of Death
+    for_list: blood-angels
+    page: 105
+    summary: The mission for a Death Company army (death-company-army). The Blood Angels try to wipe out the enemy, who try to survive.
+    special_rules: [Victory Points, Random Game Length, Infiltrators, Deep Strike]
+    setup:
+      - "The defender deploys his whole force up to 18 inches in from one long table edge."
+      - "The Blood Angels deploy their whole force at least 24 inches from the defender's zone. Deep striking units may be held in reserve; Blood Angels infiltrators may deploy anywhere outside the defender's zone."
+      - "The Blood Angels take the first turn."
+    objective: "Work out Victory Points as normal, except that the Blood Angels score double for every enemy unit wiped out (not for units falling back or already off the table). Each defending unit not destroyed, or falling back off the table, is worth its points to the defender."
+    reserves: None
+    game_length: Random number of turns
+    line_of_retreat: The long table edge of the unit's own deployment zone.
+
+  - id: assassins-mission
+    kind: mission
+    name: Assassins
+    for_list: any
+    page: 106
+    summary: An attacking strike force tries to kill the enemy commander before help arrives.
+    special_rules: [Fortifications, Hidden Set-Up, Infiltrators, Random Game Length, Reserves]
+    setup:
+      - "The defender's zone is up to 18 inches in from one long table edge and may hold fortifications. The attacker's zone begins 18 inches further toward the opposite edge."
+      - "The defender's HQ must be set up on the table, at least 12 inches from any edge. Any Fast Attack unit must be in reserve; other units may be set up or held in reserve. Units on the table use Hidden Set-Up."
+      - "The attacker deploys his whole force, then the defender reveals his set-up."
+      - "Attacking infiltrators may make one free move that ignores terrain. Eldar and Dark Eldar may not fleet of foot, nor Tyranids use fleet of claw or wing, for it."
+      - "The attacker takes the first turn."
+    objective: "The attacker wins by wiping out the defender's HQ unit. In this mission the defender's HQ has the And They Shall Know No Fear rule and will always regroup."
+    reserves: The defender's reserves enter from his own table edge.
+    game_length: Variable number of turns
+    line_of_retreat: The long table edge of the unit's own deployment zone.
+    see_also: [usr.and-they-shall-know-no-fear]
+
+  - id: battle-at-the-camp
+    kind: mission
+    name: Battle at the Camp
+    for_list: any
+    page: 107
+    players: 3
+    summary: Three allied leaders fall out at a parley and their warbands join the brawl. Introduces the Confusion scenario special rule.
+    special_rules: [Random Game Length, Confusion]
+    notes:
+      - "Ork Warbosses and their bodyguard may not make Power of the Waaagh! tests in the first turn."
+    confusion:
+      summary: "Every unit in a camp at the start is confused: it may not move, shoot or assault until organised by a Leadership test. At the start of his turn a player may test for up to three of his units; a squad and its transport make one roll. Once organised a unit acts normally for the rest of the battle. A confused unit that is shot at or assaulted becomes organised automatically if it survives."
+      leadership_for_units_without_one: {Elites: 8, Fast Attack: 7, Troops and Heavy Support: 6}
+    setup:
+      - "Put a marker at the table centre. All three roll a die. The highest picks a point at least 18 inches from the centre as the middle of his camp; the next picks one at least 18 inches from the centre and 30 inches from that camp; the lowest picks one at least 18 inches from the centre and 30 inches from both."
+      - "In the same order, each deploys his commander and bodyguard within 6 inches of the table centre. Their transports must be more than 2 inches from them and need not be within the 6 inches."
+      - "In the same order, each deploys the rest of his army within 12 inches of his camp point, at least 18 inches from any commander or bodyguard and 24 inches from other players' units."
+      - "Turn order is drawn each turn from three counters in a cup; the player who went last in a turn is left out of the draw for first place in the next."
+    objective: "The player whose commander is alive at the end wins. If none or more than one survives, the most Victory Points wins, scored only as follows: +250 for your commander killing an enemy commander in close combat; +100 for each of your units at 50% or more of its starting strength inside an enemy camp at the end."
+    game_length: Random number of turns
+    line_of_retreat: Toward the unit's own camp by the shortest route, then on to the nearest table edge.
+
+  - id: capture-the-hulk
+    kind: mission
+    name: Capture the Hulk
+    for_list: any
+    page: 108
+    summary: A fight for table quarters inside a space hulk.
+    special_rules: [Night Fighting, Infiltrators]
+    restrictions:
+      - "No jump packs, bikes or vehicles other than Walkers in either army."
+      - "Walls and bulkheads reach the roof, block line of sight and are impassable except at their access ports. Pipes are enclosed and entered only by their ladders."
+      - "A Dreadnought-sized model moving under pipes or through corridor hatches must pass a Difficult Terrain test or be stuck for the rest of the game."
+    optional_rules:
+      agreement: Both players must agree.
+      rules:
+        - {title: Low Gravity, summary: "All units ignore difficult terrain as if they had jump packs, at their normal move distance; a model that ends its move in difficult terrain is removed on a D6 roll of 1. Instead of shooting, a model may move an extra D6 inches, except Terminators and Terminator-sized models, vehicles, Wraithguard, Wraithlords and Talos. Models with fleet of foot or the like roll two D6 and take the higher. The game lasts six turns."}
+        - {title: No Atmosphere, summary: "Every model's saving throw is one point worse, invulnerable saves included: a 5+ becomes 6+ and a 6+ is lost. It applies to every model of every army."}
+    setup:
+      - "Divide the table into quarters. Both roll a die; the higher picks his quarter and the other takes the opposite one."
+      - "The lower roller deploys one unit first, then the players alternate. Order of deployment: Heavy Support, Troops, Elites, HQ, Fast Attack. No unit within 24 inches of the enemy."
+      - "Infiltrators may make one move after deployment, before the game starts."
+      - "Roll for first turn; the higher roller chooses to go first or second."
+    objective: "The player holding the most table quarters at the end wins. A quarter is held if it contains no enemy unit above half strength and no mobile enemy vehicle, and you have there a mobile vehicle or a unit above half its starting numbers. Characters and HQ choices cannot hold a quarter alone."
+    game_length: "Eight turns, or six with Low Gravity"
+    line_of_retreat: The nearest table edge of the unit's own deployment zone.
+    see_also: [battle.scoring-units]
+
+  - id: carnage
+    kind: mission
+    name: Carnage
+    for_list: any
+    page: 109
+    players: "2 or more (the map shows four corner zones)"
+    summary: A multi-player scramble for one objective at the centre of the table. The closest model at the end wins.
+    special_rules: ["Night Fight (each player's first turn only)", Infiltrators, Random Game Length]
+    setup:
+      - "All roll a die and choose deployment zones in descending order. The map shows four corner zones, each 24 inches along the long edge by 12 inches deep."
+      - "Starting with the highest roller, players take turns deploying one unit at a time, in the order Heavy Support, Troops, Elites, HQ, Fast Attack."
+      - "Infiltrators deploy after everything else, anywhere more than 18 inches from an enemy unit."
+      - "Roll for first turn; play passes to the left."
+    objective: "The player with the model closest to the objective when the game ends wins. If an assault around the objective makes that unclear, the player with the most surviving models nearest it wins; an unengaged model that is closer still wins outright."
+    game_length: Variable number of turns
+    line_of_retreat: The nearest table edge of a deployment zone, by the shortest route.
+
+  - id: dawn-assault
+    kind: mission
+    name: Dawn Assault
+    for_list: any
+    page: 110
+    author: Jervis Johnson
+    summary: An advanced Cleanse mission, the basis of the first Grand Tournament scenario. The armies meet just before sunrise.
+    special_rules: [Deep Strike, Infiltrators, Random Game Length, "Night Fight (first game turn only)"]
+    setup:
+      - "Divide the table into quarters. Both roll a die; the higher picks his quarter and the other takes the opposite one."
+      - "The lower roller deploys one unit first, then the players alternate. Order of deployment: Heavy Support, Troops, Elites, HQ, Fast Attack. No unit within 18 inches of the enemy."
+      - "Infiltrators deploy after all other units, anywhere at least 18 inches from the enemy; if both sides have them, roll to see who sets up first."
+      - "Roll for first turn; the higher roller chooses to go first or second."
+    objective: "The player holding the most table quarters at the end wins. A quarter is held if it contains no enemy unit of troops, bikes or cavalry above half strength and no mobile enemy vehicle, and you have there at least one such unit above half strength or a mobile vehicle."
+    game_length: Random number of turns
+    line_of_retreat: The nearest table edge of the unit's own deployment zone.
+    notes:
+      - "The special rules line calls the mission 'Dawn Attack'; the heading is Dawn Assault."
+    see_also: [battle.scoring-units]

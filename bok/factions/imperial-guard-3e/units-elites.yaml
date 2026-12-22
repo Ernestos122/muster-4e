@@ -1,0 +1,136 @@
+# Imperial Guard Elites (Codex Imperial Guard 3rd ed., 1999, pp. 14-16). All numbers read from page images.
+# See units-hq.yaml for the extra fields used (upgrade_cost, points_basis, applies_to, officers_only_items, printed_name).
+units:
+  - id: hardened-veterans
+    name: Hardened Veterans
+    title: "Hardened Veterans (Codex Imperial Guard 1999)"
+    slot: Elites
+    limit: "0-1"
+    limit_note: "Schaeffer's Last Chancers may be taken as this one squad (last-chancers)."
+    page: 14
+    unit_type: infantry
+    profiles:
+      - {name: Veteran Trooper, points: 10, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Veteran Sergeant, points: 20, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - {name: Veteran Officer, points: "+45", upgrade_cost: 45, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "5+"}
+    size: {min: 5, max: 11, text: "Veteran Sergeant and 4-9 Veteran Troopers, plus an optional Veteran Officer"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Veteran Trooper, min: 4, max: 9}
+      - {profile: Veteran Officer, min: 0, max: 1, unclear: true, note: "Read as an added model (ig3.call.veteran-officer)"}
+    equipment: [lasgun, frag-grenades]
+    equipment_exceptions: [{who: Veteran Officer, equipment: [lasgun]}]
+    options:
+      - id: personal-weapon
+        kind: add
+        who: any
+        may_replace: [lasgun]
+        note: "Each model may take one of these in addition to, or instead of, his lasgun"
+        choices:
+          - {item: autogun, points: 0}
+          - {items: [close-combat-weapon, laspistol], points: 1}
+          - {items: [close-combat-weapon, autopistol], points: 1}
+          - {item: shotgun, points: 1}
+          - {item: needle-sniper-rifle, points: 5, max_per_unit: 1}
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        gives_up: []
+        gives_up_note: Not stated in the book.
+        choices: [{item: flamer, points: 6}, {item: bolter, points: 2}, {item: plasma-pistol, points: 10}, {item: meltagun, points: 15}, {item: plasma-gun, points: 15}, {item: grenade-launcher, points: 15}]
+        excludes: {option: heavy-weapon-crew}
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Veteran Trooper
+        choices: [{item: heavy-bolter, points: 12}, {item: missile-launcher, points: 18}, {item: lascannon, points: 23}, {item: autocannon, points: 18}, {item: mortar, points: 15}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Veteran Sergeant}, officers_only_items: true, wargear_points_cap: 50}
+      - {id: veteran-officer, kind: add, who: {models: 1}, becomes: Veteran Officer, points: 45, unlocks: armoury, officers_only_items: true, wargear_points_cap: 50, note: "Armed with a lasgun, or a laspistol and close combat weapon"}
+      - {id: officer-pistol-and-ccw, kind: swap, who: {named: Veteran Officer}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0, requires: {option: veteran-officer}}
+    transport:
+      - {unit: chimera, points: 70}
+    rules: [ig3.battle-honours, ig3.heavy-weapon-teams]
+    notes:
+      - The squad always has two Battle Honours, Hardened Fighters and Steadfast. Their effects are in the 3rd edition rulebook, not in this codex (ig3.battle-honours is a placeholder).
+      - The Veteran Sergeant may buy Armoury items normally reserved for Officers.
+      - Commissars may not join this unit.
+      - Heavy weapons cost more here than in an Infantry squad (heavy bolter 12, missile launcher and autocannon 18, lascannon 23).
+      - "'Up to three models' for special weapons is not limited to Veteran Troopers in the text, though p. 4 keeps weapon options for ordinary troopers."
+
+  - id: storm-troopers
+    name: Storm Troopers
+    title: "Storm Troopers (Codex Imperial Guard 1999)"
+    slot: Elites
+    page: 15
+    unit_type: infantry
+    profiles:
+      - {name: Storm Trooper, points: 12, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Veteran Sergeant, points: 22, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "4+"}
+    size: {min: 10, max: 10, text: "Veteran Sergeant and nine Storm Troopers (fixed size, 130 points)"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Storm Trooper, min: 9, max: 9}
+    equipment: [hellgun, frag-grenades, carapace-armour, targeter]
+    equipment_note: The 4+ save in the profile already includes the carapace armour.
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [hellgun], takes: [hellpistol, close-combat-weapon], points: 0}
+      - {id: special-weapon, kind: swap, who: {models: 2}, applies_to: Storm Trooper, gives_up: [], gives_up_note: "Not stated in the book.", choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: grenade-launcher, points: 10}]}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points: 20, points_basis: squad}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Veteran Sergeant}, wargear_points_cap: 50}
+    transport:
+      - {unit: chimera, points: 70}
+    rules: [usr.infiltrate, ig3.storm-trooper-deep-strike]
+    notes:
+      - Infiltrates only when the mission allows it and the squad has no Chimera, which matches the core rule.
+      - No 0-1 limit is printed for Storm Troopers in this book.
+    unit_rules:
+      - id: ig3.storm-trooper-deep-strike
+        title: Deep Strike (Storm Troopers)
+        page: 15
+        summary: Up to one Storm Trooper unit may arrive by Deep Strike when the mission uses that rule. A squad with a Chimera may not.
+        see_also: [battle.mission-special-rules]
+
+  - id: ogryns
+    name: Ogryns
+    title: "Ogryns (Codex Imperial Guard 1999)"
+    slot: Elites
+    page: 15
+    unit_type: infantry
+    profiles:
+      - {name: Ogryn, points: 30, WS: 4, BS: 3, S: 5, T: 4, W: 3, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 3, max: 5, text: "3-5 Ogryns"}
+    equipment: [ripper-gun, close-combat-weapon]
+    options:
+      - {id: ogryn-ccw, kind: swap, who: any, gives_up: [ripper-gun], takes: [ogryn-close-combat-weapon], points: 0}
+    transport:
+      - {unit: chimera, points: 70, note: "Each Ogryn counts as two models toward the Chimera's twelve places"}
+    rules: [ig3.its-dark-in-dere]
+    unit_rules:
+      - id: ig3.its-dark-in-dere
+        title: "It's dark in dere!"
+        page: 15
+        summary: Ogryns will only board a Chimera if an Officer or a Commissar is within 12" of at least one of them when they embark.
+        points:
+          - They may start the game already mounted with no Officer or Commissar nearby.
+          - They may always disembark freely.
+        see_also: [vehicles.embarking]
+
+  - id: ratlings
+    name: Ratling Squad
+    title: "Ratling Squad (Codex Imperial Guard 1999)"
+    printed_name: Ratling Snipers
+    slot: Elites
+    limit: "0-1"
+    page: 16
+    unit_type: infantry
+    profiles:
+      - {name: Ratling Sniper, points: 11, WS: 2, BS: 4, S: 2, T: 2, W: 1, I: 4, A: 1, Ld: 6, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 Ratling Snipers"}
+    equipment: [sniper-rifle]
+    options: []
+    rules: [usr.infiltrate]
+    notes:
+      - Infiltrate only where the mission allows it, otherwise they deploy with the rest of the army; this matches the core rule.

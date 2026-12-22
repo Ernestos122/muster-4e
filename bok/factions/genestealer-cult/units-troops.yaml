@@ -1,0 +1,145 @@
+# Genestealer Cult Troops (Genestealer Cult list, pp. 10-11). All numbers read from the page images
+# (100 dpi scan, tables and cost lines checked at 400% zoom).
+_neophyte_leader: &neophyte_leader {name: Hybrid Neophyte, points: 12, leader: true, additional_model: true, WS: 4, BS: 2, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 8, Sv: "5+"}
+_acolyte_leader: &acolyte_leader {name: Hybrid Acolyte, points: 10, leader: true, additional_model: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+_leader_option: &leader_option
+  id: hybrid-leader
+  kind: add
+  who: {models: 1}
+  adds_model: true
+  note: "An extra model, not an upgrade; he has a laspistol or autopistol and flak armour (gc.hybrid-leaders)"
+  choices:
+    - {model: Hybrid Neophyte, points: 12}
+    - {model: Hybrid Acolyte, points: 10}
+_leader_pistol: &leader_pistol {id: leader-pistol, kind: add, who: {named: Hybrid Leader}, required: true, requires: {option: hybrid-leader}, choices: [{item: laspistol, points: 0}, {item: autopistol, points: 0}]}
+_leader_armoury: &leader_armoury {id: leader-armoury, kind: armoury, who: {named: Hybrid Leader}, lists: [single_handed_weapons, two_handed_weapons, wargear], wargear_points_cap: 25, requires: {option: hybrid-leader}}
+
+units:
+  - id: brood-brothers-comrades
+    name: Brood Brothers Comrades
+    printed_name: Brood Brothers Comrades Units
+    slot: Troops
+    limit: "0-2"
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Comrade, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+      - *neophyte_leader
+      - *acolyte_leader
+    size: {min: 5, max: 11, text: "5-10 Comrades, plus an optional Hybrid Leader"}
+    composition:
+      - {profile: Comrade, min: 5, max: 10}
+      - {profile: Hybrid Leader, min: 0, max: 1, choice_of: [Hybrid Neophyte, Hybrid Acolyte]}
+    equipment: [flak-armour]
+    options:
+      - id: basic-weapon
+        kind: add
+        who: any
+        applies_to: Comrade
+        required: true
+        note: "Lasgun, autogun or shotgun; any member may instead carry a close combat weapon and a laspistol or autopistol, at no cost"
+        choices:
+          - {item: lasgun, points: 0}
+          - {item: autogun, points: 0}
+          - {item: shotgun, points: 0}
+          - {items: [close-combat-weapon, laspistol], points: 0}
+          - {items: [close-combat-weapon, autopistol], points: 0}
+      - {id: bolter, kind: swap, who: any, applies_to: Comrade, gives_up_basic_weapon: true, gives_up: [], takes: [bolter], points_per_model: 3}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        applies_to: Comrade
+        gives_up_basic_weapon: true
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 8}, {item: plasma-gun, points: 8}, {item: grenade-launcher, points: 8}]
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Comrade
+        choices: [{item: lascannon, points: 20}, {item: autocannon, points: 15}, {item: missile-launcher, points: 15}, {item: heavy-bolter, points: 10}, {item: multi-melta, points: 50}, {item: plasma-cannon, points: 45}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - *leader_option
+      - *leader_pistol
+      - *leader_armoury
+    transport:
+      - {unit: cult-truck, points: 20, note: "Does not count as a further Troops selection"}
+    rules: [gc.hybrid-leaders, gc.heavy-weapon-teams, gc.our-father-watches-us, gc.they-killed-the-father, gc.upgrades-go-to-squad-members]
+    notes:
+      - "At most two Comrades units in the army (the entry is headed 0-2)."
+      - "The heavy weapon price is for the two-man team, which keeps its own weapons (the team is 'also armed' with the heavy weapon)."
+      - "Comrade Initiative is printed as 4, the same as a Hybrid Acolyte; the same value appears in the Heavy Weapon Teams table (p. 13)."
+      - "The bolter and flamer prices both read +3 (see reading_notes in faction.yaml)."
+
+  - id: brood-brothers-initiates
+    name: Brood Brothers Initiates
+    slot: Troops
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Initiate, points: 4, WS: 2, BS: 2, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 6, Sv: "-"}
+      - *neophyte_leader
+      - *acolyte_leader
+    size: {min: 10, max: 51, text: "10-50 Initiates, plus an optional Hybrid Leader"}
+    composition:
+      - {profile: Initiate, min: 10, max: 50}
+      - {profile: Hybrid Leader, min: 0, max: 1, choice_of: [Hybrid Neophyte, Hybrid Acolyte]}
+    equipment: []
+    options:
+      - id: basic-weapon
+        kind: add
+        who: any
+        applies_to: Initiate
+        required: true
+        note: "Each Initiate has one of these; weapons may be mixed freely within the unit"
+        choices:
+          - {item: close-combat-weapon, points: 0}
+          - {item: laspistol, points: 0}
+          - {item: autopistol, points: 0}
+      - {id: second-close-combat-weapon, kind: add, who: any, applies_to: Initiate, takes: [close-combat-weapon], points_per_model: 1, requires: {basic_weapon: close-combat-weapon}, note: "An Initiate armed with a close combat weapon may add one more"}
+      - {id: pistol-and-close-combat-weapon, kind: add, who: any, applies_to: Initiate, takes: [close-combat-weapon], points_per_model: 2, requires: {basic_weapon: [laspistol, autopistol]}, note: "An Initiate armed with a pistol may add a close combat weapon"}
+      - id: long-arm
+        kind: swap
+        who: any
+        applies_to: Initiate
+        gives_up_basic_weapon: true
+        choices: [{item: lasgun, points: 1}, {item: autogun, points: 1}, {item: shotgun, points: 1}]
+        note: "Printed as 'upgrade to'; read as replacing the model's starting weapon"
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        applies_to: Initiate
+        gives_up_basic_weapon: true
+        choices: [{item: flamer, points: 6}, {item: grenade-launcher, points: 8}, {item: bolter, points: 3}]
+      - {id: heavy-stubber, kind: swap, who: {models: 1}, applies_to: Initiate, gives_up_basic_weapon: true, takes: [heavy-stubber], points: 6, excludes: {option: heavy-weapon}}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        applies_to: Initiate
+        gives_up_basic_weapon: true
+        requires: {option: hybrid-leader}
+        excludes: {option: heavy-stubber}
+        choices: [{item: lascannon, points: 17}, {item: autocannon, points: 12}, {item: missile-launcher, points: 12}, {item: heavy-bolter, points: 10}]
+      - {id: firebombs, kind: add, who: all, takes: [firebombs], points_per_model: 1}
+      - {id: relic-bearer, kind: upgrade, who: {models: 1}, applies_to: Initiate, becomes: Relic Bearer, points: 0, takes: [cult-relic], item_points: 16, excludes: {carrying: heavy-weapon}, note: "No cost is printed for the upgrade; the Cult Relic is 16 points from the Armoury"}
+      - *leader_option
+      - *leader_pistol
+      - *leader_armoury
+    rules: [gc.hybrid-leaders, gc.relic-bearers, gc.initiates-infiltrate, gc.our-father-watches-us, gc.they-killed-the-father, gc.upgrades-go-to-squad-members]
+    unit_rules:
+      - id: gc.initiates-infiltrate
+        title: Infiltrate (one unit)
+        summary: One Brood Brothers Initiates unit in the army, and only one, may use the Infiltrate rule when the scenario allows infiltrators.
+        points:
+          - It must have no heavy weapons and no Relic Bearer.
+          - It must number 20 models or fewer.
+          - It must not be in a vehicle.
+          - A Hybrid Leader does not stop the unit infiltrating.
+        unclear: true
+        note: "'Heavy Weapons' is taken to mean the heavy stubber and the lascannon, autocannon, missile launcher or heavy bolter; a flamer, grenade launcher or bolter does not bar the unit."
+        see_also: [usr.infiltrate, battle.mission-special-rules]
+    notes:
+      - Initiates wear no armour and have no save.
+      - "The heavy stubber is priced 'per weapon', but only one Initiate may carry one."
+      - "A unit with a Hybrid Leader may take one lascannon, autocannon, missile launcher or heavy bolter in place of the heavy stubber, carried by a single member (no two-man team is mentioned)."
+      - "Smallest unit: 10 Initiates, 40 points. Largest: 50 Initiates and a leader."
+      - This entry has no transport option; Initiates in a truck are the Cult Truckers (Fast Attack).

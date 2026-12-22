@@ -1,0 +1,61 @@
+# 13th Company HQ (Codex Eye of Terror, p. 35). The three characters are the Space Wolves entries
+# (../space-wolves/units-hq.yaml); only what this book changes is recorded. Profiles and points are the parent's.
+units:
+  - id: wolf-lord
+    name: Wolf Lord
+    title: "Wolf Lord (Codex Eye of Terror)"
+    slot: HQ
+    limit: "1"
+    page: 35
+    inherits: wolf-lord
+    replaces_parent: true
+    changes:
+      limit: "1"                    # parent 0-1; the box on p. 34 lists "1 Wolf Lord"
+      options_removed: [bodyguard]  # no Wolf Guard bodyguards in this list
+      options_added:
+        - {id: storm-claws-bodyguard, kind: retinue, choices: [{unit: storm-claws-pack}], excludes: {option: storm-claws-biker-bodyguard}}
+        - {id: storm-claws-biker-bodyguard, kind: retinue, choices: [{unit: storm-claws-biker-pack}], requires: {equipment: space-marine-bike}, excludes: {option: storm-claws-bodyguard}}
+        - {id: mark-of-the-wulfen, kind: add, who: all, takes: [mark-of-the-wulfen], points: 30, effect: "Wulfen packs become Troops; Grey Slayers may not be taken", note: "Bought as an Armoury item at this list's price"}
+      rules_added: [tc.bodyguard, tc.wulfen-lord, tc.mark-of-the-wulfen, tc.move-through-cover, tc.scouts]
+      rules_removed: [sw.wolf-guard]
+    notes:
+      - Every warband has exactly one Wolf Lord.
+      - A bodyguard of Storm Claws is bought from the Elites entry and counts as part of his HQ choice. Only a Wolf Lord on a bike may take Storm Claws bikers instead.
+      - The parent entry's Fenrisian Wolves and Armoury access are not changed by this book.
+      - In Terminator armour he loses Move through cover and the free Scouts move, and so does any pack he leads.
+
+  - id: rune-priest
+    name: Rune Priest
+    title: "Rune Priest (Codex Eye of Terror)"
+    slot: HQ
+    limit: "0-1"
+    page: 35
+    inherits: rune-priest
+    replaces_parent: true
+    changes:
+      options_removed: [bodyguard, psychic-power]
+      options_added:
+        - {id: psychic-power, kind: psychic, text: "Has The Gate in place of Storm Caller.", powers: [the-gate]}
+        - {id: mark-of-the-wulfen, kind: add, who: all, takes: [mark-of-the-wulfen], points: 30, note: "Bought as an Armoury item at this list's price"}
+      rules_added: [tc.mark-of-the-wulfen, tc.move-through-cover, tc.scouts]
+      rules_removed: [sw.wolf-guard]
+    notes:
+      - No bodyguard is noted for him in this list, so he is always an independent character.
+      - The Gate may not be used during the free Scouts move.
+
+  - id: wolf-priest
+    name: Wolf Priest
+    title: "Wolf Priest (Codex Eye of Terror)"
+    slot: HQ
+    limit: "0-1"
+    page: 35
+    inherits: wolf-priest
+    replaces_parent: true
+    changes:
+      options_removed: [bodyguard]
+      rules_added: [tc.wulfen-kind, tc.move-through-cover, tc.scouts]
+      rules_removed: [sw.wolf-guard]
+    notes:
+      - He may not take the Mark of the Wulfen.
+      - The only character who may join a Wulfen pack; while he is with one the player decides each turn whether Animal Rage applies.
+      - No bodyguard is noted for him in this list.

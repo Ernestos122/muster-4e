@@ -1,0 +1,123 @@
+# Eldar Troops (Codex Eldar, pp. 11-13). All numbers read from page images and checked against the p. 5 summary.
+units:
+  - id: rangers
+    name: Rangers
+    title: "Rangers (Codex Eldar 3rd ed.)"
+    slot: Troops
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Ranger, points: 19, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 Rangers"}
+    equipment: [ranger-long-rifle, shuriken-pistol, cameleoline-cloak]
+    options: []
+    rules: [eld.fleet-of-foot, usr.infiltrate, usr.move-through-cover, eld.cameleoline-cloaks]
+    unit_rules:
+      - id: eld.cameleoline-cloaks
+        title: Cameleoline Cloaks
+        summary: The squad adds +1 to any cover save it is entitled to, and has a 6+ cover save even when it is in the open.
+        see_also: [shooting.cover-saves, usr.stealth]
+    notes:
+      - "The codex's 'Infiltrators' and 'Difficult Terrain' rules are the universal rules Infiltrate and Move Through Cover."
+      - No Exarch, no options and no Wave Serpent.
+
+  - id: guardian-storm-squad
+    name: Guardian Storm Squad
+    title: "Guardian Storm Squad (Codex Eldar 3rd ed.)"
+    slot: Troops
+    page: 12
+    unit_type: infantry
+    profiles:
+      - {name: Guardian, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Warlock, points: 11, attached: true, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 5, max: 20, text: "5-20 Guardians"}
+    equipment: [shuriken-pistol, close-combat-weapon]
+    options:
+      - {id: plasma-and-krak-grenades, kind: add, who: all, takes: [plasma-grenades, krak-grenades], points_per_model: 2}
+      - {id: haywire-grenades, kind: add, who: all, takes: [haywire-grenades], points_per_model: 3}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [shuriken-pistol, close-combat-weapon]
+        choices: [{item: fusion-gun, points: 4}, {item: flamer, points: 3}]
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 11, requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's bodyguard"}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10}}
+    rules: [eld.fleet-of-foot, eld.warlocks]
+    notes:
+      - The Warlock's weapons and power are bought from the armoury as in the Warlock Bodyguard entry.
+      - Only a squad of 10 models or fewer may take the Wave Serpent (+110 points).
+
+  - id: dire-avengers
+    name: Dire Avengers
+    title: "Dire Avengers (Codex Eldar 3rd ed.)"
+    slot: Troops
+    page: 12
+    unit_type: infantry
+    profiles:
+      - {name: Dire Avenger, points: 12, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 14, points_is_upgrade: true, upgrade_of: Dire Avenger, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Dire Avengers"}
+    equipment: [shuriken-catapult]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 14}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [shuriken-catapult]
+        requires: {option: exarch}
+        choices: [{items: [shuriken-pistol, power-weapon], points: 10}, {items: [shuriken-pistol, diresword], points: 20}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld.distract, points: 8}, {rule: eld.defend, points: 12}]}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10}}
+    rules: [eld.fleet-of-foot]
+    unit_rules:
+      - id: eld.distract
+        kind: exarch-power
+        title: Distract
+        page: 38
+        summary: In close combat, one enemy model in base contact with the Exarch, picked by the Eldar player, loses 1 Attack. This can leave it with none.
+      - id: eld.defend
+        kind: exarch-power
+        title: Defend
+        page: 38
+        summary: In close combat the Exarch may choose to fight defensively. He then strikes last, but enemy models hit him only on a 6.
+    notes:
+      - The Exarch keeps Fleet of Foot despite his 3+ save.
+
+  - id: guardian-defender-squad
+    name: Guardian Defender Squad
+    title: "Guardian Defender Squad (Codex Eldar 3rd ed.)"
+    slot: Troops
+    page: 13
+    unit_type: infantry
+    profiles:
+      - {name: Guardian, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Warlock, points: 11, attached: true, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 5, max: 20, text: "5-20 Guardians"}
+    equipment: [shuriken-catapult]
+    options:
+      - {id: plasma-grenades, kind: add, who: all, takes: [plasma-grenades], points_per_model: 2}
+      - id: heavy-weapon-platform
+        kind: add
+        who: {models: 1}
+        adds: {platform: 1, crew: 2, crew_profile: Guardian, crew_equipment: "shuriken catapult, or shuriken pistol and close combat weapon"}
+        choices: [{item: shuriken-cannon, points: 35}, {item: scatter-laser, points: 40}, {item: eldar-missile-launcher, points: 55}, {item: bright-lance, points: 50}, {item: starcannon, points: 50}]
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 11, requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's bodyguard"}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10, no_option: heavy-weapon-platform}}
+    rules: [eld.fleet-of-foot, eld.warlocks, eld.heavy-weapon-platform]
+    unit_rules:
+      - id: eld.heavy-weapon-platform
+        title: Heavy weapon platform
+        summary: One anti-grav platform with a heavy weapon may join the squad; its price includes two Guardian crew. One crewman fires the platform, and it may move and still fire its heavy weapon; the other crewman shoots his own weapon.
+        points:
+          - With one crewman dead the platform works as normal. With both dead it is useless.
+          - The platform itself cannot be hit.
+          - Per the Q&A, line of sight is needed from both a crewman and the weapon, and range is measured from the weapon.
+        see_also: [shooting.line-of-sight]
+    notes:
+      - A squad with a platform may not use Fleet of Foot and may not ride in a Wave Serpent or Falcon.
+      - Only a squad of 10 models or fewer may take the Wave Serpent (+110 points).
+      - The codex does not say whether the two crew count toward the 5-20 squad size; Chapter Approved 2004 (PDF p. 113) reprints this entry with a correction on that point.
+      - The Warlock's weapons and power are bought from the armoury as in the Warlock Bodyguard entry.

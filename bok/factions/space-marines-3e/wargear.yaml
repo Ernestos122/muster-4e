@@ -1,0 +1,132 @@
+# Space Marine wargear rules (Codex Space Marines 3rd ed, pp. 34-35). Plain-words summaries.
+# The book's entries override the 3rd edition rulebook; items it does not describe work as the rulebook says.
+# Several items differ from their 4th edition namesakes (bionics, narthecium, Terminator armour,
+# Terminator Honours, servo-arm, signum). The text below is this book's version only.
+items:
+  - {id: artificer-armour, name: Artificer armour, page: 34, summary: "Upgrade for a model in power armour: armour save becomes 2+. It is not Terminator armour, so 'Terminators only' items cannot be used with it."}
+  - {id: auspex, name: Auspex, page: 34, summary: "If enemy infiltrators set up within 4D6\" of the bearer, he takes a free round of shooting at them before the battle begins (or raises the alarm in a Raid scenario). If he is in a unit the whole unit may fire. The shots can force the infiltrators to fall back."}
+  - {id: bionics, name: Bionics, page: 34, summary: "When the model is killed, lay it on its side instead of removing it. At the start of the next turn roll a D6: on a 6 it stands back up with 1 Wound, on anything else it is removed."}
+  - {id: chainfist, name: Chainfist, page: 34, summary: "A power fist that rolls 2D6 for armour penetration.", see_also: [assault.special-attacks]}
+  - {id: chapter-banner, name: Chapter banner, page: 34, summary: "Has the effects of both a holy relic and a sacred standard.", see_also: [holy-relic, sacred-standard]}
+  - {id: combi-weapon, name: Combi-weapons, page: 34, summary: "A bolter joined to a second weapon. Each Shooting phase the model fires one or the other, never both. The bolter may fire every turn; the second weapon may fire once per battle.", covers: [combi-flamer, combi-grenade-launcher, combi-plasma-gun, combi-meltagun]}
+  - {id: crozius-arcanum, name: Crozius Arcanum, page: 34, summary: "The Chaplain's badge of office. Counts as a power weapon.", see_also: [assault.special-attacks]}
+  - {id: cyclone-missile-launcher, name: Cyclone missile launcher, page: 34, summary: "A missile launcher (frag and krak) for a model in Terminator armour. The weapon in his left hand is replaced by a targeter, which lets him fire the Cyclone and his storm bolter in the same Shooting phase."}
+  - id: force-weapon
+    name: Force weapon
+    page: 34
+    summary: A power weapon for a psyker such as a Librarian. If it causes at least one wound, he may take a Psychic test against one opponent it wounded; if passed, that model is slain outright whatever its Wounds.
+    points:
+      - Normal psychic rules apply, so no other psychic power may be used in the same turn.
+      - Only one test, however many wounds were caused.
+      - For the combat result, count the wounds actually inflicted, not the victim's full total.
+      - No extra effect on targets without Wounds, such as Dreadnoughts and vehicles.
+    see_also: [assault.special-attacks, characters.psychic-powers]
+  - {id: holy-relic, name: Holy relic, page: 34, summary: "Once per battle the bearer may reveal it, at any time (even in the enemy's turn) provided he does not move in that turn. All Space Marines within 2D6\" gain +1 Attack for the rest of that turn."}
+  - {id: iron-halo, name: Iron Halo, page: 34, summary: "Works like a rosarius: 4+ invulnerable save, usable instead of the armour save. One per army; not for a model in Terminator armour or one that has a rosarius."}
+  - id: jump-pack
+    name: Jump pack
+    page: 34
+    summary: The model moves 12" in the Movement phase and ignores difficult terrain while doing so.
+    points:
+      - A character who leads a Command squad or is part of a unit may only use a jump pack if every model in that unit has one.
+      - May set up by Deep Strike when the mission uses that rule; otherwise deploys normally.
+    edition_note: Under 4th edition the model is jump infantry (unit-types.jump-infantry), which adds a Dangerous Terrain test for landing in difficult terrain.
+    see_also: [unit-types.jump-infantry, sm3.deep-strike]
+  - {id: lightning-claw, name: Lightning claws, page: 34, summary: "A power weapon that re-rolls failed rolls to wound. The +1 Attack for an extra close combat weapon is only gained if the second weapon is also a lightning claw.", see_also: [assault.special-attacks]}
+  - id: master-crafted-weapon
+    name: Master-crafted weapon
+    page: 34
+    summary: Upgrade to a weapon the model already carries. It works as normal, and one failed roll to hit with it may be re-rolled each turn.
+    points:
+      - Its cost is paid on top of the weapon's own (a master-crafted power weapon is 15 + 15 = 30 points).
+      - Only the 15-point upgrade counts toward the 100-point wargear limit.
+      - Grenades cannot be master-crafted.
+  - id: narthecium
+    name: Narthecium
+    page: 34
+    summary: Each turn the unit the Apothecary is with ignores its first failed saving throw.
+    points:
+      - Not for a model that suffered Instant Death (hit by a weapon with twice its Toughness) or was hit by a weapon that allows no save.
+      - Cannot be used while the Apothecary is in base contact with an enemy model.
+    see_also: [shooting.instant-death]
+  - id: psychic-hood
+    name: Psychic hood
+    page: 34
+    summary: Lets a Librarian try to cancel an enemy psychic power. After the enemy passes his Psychic test and before the power takes effect, each player rolls a D6 and adds his model's Leadership; if the Librarian's total is higher the power is nullified and cannot be used that turn.
+    points:
+      - On a tie, or if the enemy total is higher, the power works as normal.
+      - "Q&A: only works against powers that need a Psychic test (even one that is passed automatically); not against abilities used without a test."
+    see_also: [characters.psychic-powers]
+  - {id: purity-seals, name: Purity seals, page: 34, summary: "When the model's unit falls back, roll one extra D6 and choose which dice to use for the distance. One model with seals gives the benefit to its whole unit."}
+  - {id: reductor, name: Reductor, page: 35, summary: "In a scenario that uses Victory Points, the Space Marine player gets 1 Victory Point back for every Space Marine slain, counted at the end of the battle and only if the Apothecary is still alive.", see_also: [battle.victory-points]}
+  - {id: rosarius, name: Rosarius, page: 35, summary: "Worn by every Chaplain. 4+ invulnerable save, usable instead of the armour save.", see_also: [shooting.invulnerable-saves]}
+  - id: sacred-standard
+    name: Sacred standard
+    page: 35
+    summary: +1 to the Space Marines' combat resolution score in any assault fought within 6" of it.
+    points:
+      - If the bearer is killed in close combat, the enemy model that killed him captures the standard and his side gets the bonus instead.
+      - It can change hands again in the same way, any number of times.
+    see_also: [assault.results]
+  - id: servo-arm
+    name: Servo-arm
+    page: 35
+    summary: In close combat it counts as a power fist, rolled separately from the Techmarine's own Attacks, and always hits on 4+.
+    points:
+      - At the start of any Space Marine turn it may try to repair an immobilised vehicle in base contact with the Techmarine; on a D6 roll of 6 the vehicle may move normally again.
+    see_also: [assault.special-attacks, vehicles.damage-results]
+  - {id: signum, name: Signum, page: 35, summary: "Each turn, re-roll one missed shooting to-hit roll for the Command squad the Techmarine belongs to.", points: ["Q&A: the re-roll must be taken before any further dice are rolled; you cannot go back to it after rolling to wound."], see_also: [core.re-rolls]}
+  - id: space-marine-bike
+    name: Space Marine bike
+    page: 35
+    summary: Twin-linked bolters and +1 Toughness for the rider.
+    points:
+      - A character with a Command squad, or part of a unit, may only take a bike if every model in that unit is also on a bike.
+      - "Q&A: a model on a bike cannot arrive by drop pod."
+    see_also: [unit-types.bikes]
+  - id: storm-shield
+    name: Storm shield
+    page: 35
+    summary: 4+ invulnerable save in close combat only, taken instead of the armour save.
+    points:
+      - Works against one opponent per turn, chosen by the bearer.
+      - Cannot be combined with a rosarius or Iron Halo save.
+      - "Q&A: it never gives +1 Attack for a second weapon; it is on the single-handed weapon list so that it uses up one of the model's two weapon choices."
+  - id: teleport-homer
+    name: Teleport homer
+    page: 35
+    summary: Teleporting Terminators whose Deep Strike template is centred on the bearer do not scatter.
+    points:
+      - The homer must already be on the table at the start of the turn.
+      - No effect on troops arriving by jump pack, drop pod or any other means.
+    see_also: [battle.mission-special-rules]
+  - id: terminator-armour
+    name: Terminator armour
+    page: 35
+    summary: 2+ armour save and +1 Attack. The wearer may move and fire heavy weapons.
+    points:
+      - Terminators that win a close combat may only consolidate; they never advance after a beaten enemy.
+      - May teleport in by Deep Strike when the mission uses that rule; otherwise deploys normally.
+      - This book gives the armour no invulnerable save.
+    see_also: [assault.sweeping-advance, sm3.deep-strike]
+  - {id: terminator-honours, name: Terminator Honours, page: 35, summary: "+1 Attack. Already counted in the profiles of Veteran Sergeants and of models in Terminator armour, who cannot take it again."}
+  - id: thunder-hammer
+    name: Thunder hammer
+    page: 35
+    summary: Counts as a power fist. A model it wounds without killing may not attack again until the end of the next Assault phase; a vehicle it hits is also Crew Shaken, on top of any other result.
+    points:
+      - "Q&A: in practice the victim strikes last in the next round, at the same time as the hammer's own blows."
+    edition_note: The 4th edition core rule (thunder hammer in assault.special-attacks) has the victim strike at Initiative 1 in the next Assault phase.
+    see_also: [assault.special-attacks]
+vehicle_upgrades:
+  - {id: dozer-blade, name: Dozer blade, page: 35, summary: "Re-roll a failed Difficult Terrain test, provided the vehicle moves no more than 6\" that turn."}
+  - {id: extra-armour, name: Extra armour, page: 35, summary: "Crew Stunned results count as Crew Shaken."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 35, summary: "A single krak missile with unlimited range, fired once per battle."}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, page: 35, summary: "An extra storm bolter fired in addition to the vehicle's other weapons, so a vehicle that moved fires one weapon and this storm bolter."}
+  - {id: searchlight, name: Searchlight, page: 35, summary: "Only matters under night fighting. One enemy unit the vehicle has spotted is lit up and may be shot by any other Space Marines in range with a line of fire. Any enemy unit may then fire at the vehicle in its next turn."}
+  - {id: smoke-launchers, name: Smoke launchers, page: 35, summary: "Once per game, after moving (any distance), the vehicle may fire smoke instead of shooting that turn. Penetrating hits on it in the enemy's next Shooting phase count as glancing; the smoke then clears.", see_also: [vehicles.smoke-launchers]}
+notes:
+  - No vehicle may take the same upgrade more than once.
+unit_equipment:        # named in unit entries; no separate wargear description in this book.
+                       # A Terminator Sergeant's 'power sword' (pp. 8-9) is recorded as power-weapon.
+  - {id: whirlwind-multiple-missile-launcher, name: Whirlwind multiple missile launcher, page: 15, summary: "Turret weapon of the Whirlwind; the entry points to the 3rd edition rulebook's Ordnance section. Profile from the summary is in weapons.yaml."}

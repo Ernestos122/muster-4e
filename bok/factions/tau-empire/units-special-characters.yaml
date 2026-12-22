@@ -1,0 +1,186 @@
+# Tau Empire special characters (Codex Tau Empire, printed pp. 42-47).
+# All profiles and points read from the page images. None of them appears on the p. 48 summary.
+#
+# Extra fields used here (not in the base schema):
+#   special_character: true   a named individual
+#   unique: true              one per army; implied by being a named individual, the book prints no 0-1
+#   restrictions              machine-readable limits: army_points_min, armoury_access, not_with (unit ids)
+#   base_points               a unit bought at one fixed price for a fixed group of models. The price sits on the
+#                             lead profile (`points_covers` says what it buys); the other profiles are `points: 0, included: true`
+#   army_changes              how the character changes the army list when taken (Farsight)
+#   unique_equipment          links to the unit rules that describe one-off equipment
+units:
+  # ------------------------------------------------------------------ Aun'Va (p. 42)
+  - id: aun-va
+    name: "Aun'Va"
+    slot: HQ
+    page: 42
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false, not_with: [commander-farsight]}
+    race: tau
+    unit_type: infantry
+    base_points: 205
+    profiles:
+      - {name: "Aun'Va", points: 205, points_covers: "Aun'Va and both Honour Guards", WS: 1, BS: 3, S: 2, T: "3(5)", W: 4, I: 1, A: 1, Ld: 10, Sv: "4+*", base: {T: 3}, modified: {T: 5}}
+      - {name: Honour Guard, points: 0, included: true, WS: 4, BS: 4, S: "3(5)", T: "3(5)", W: 2, I: 3, A: 3, Ld: 10, Sv: "4+*", base: {S: 3, T: 3}, modified: {S: 5, T: 5}}
+    size: {min: 3, max: 3, text: "Aun'Va and two Honour Guards"}
+    composition:
+      - {profile: "Aun'Va", min: 1, max: 1}
+      - {profile: Honour Guard, min: 2, max: 2}
+    equipment: []
+    equipment_by_profile:
+      "Aun'Va": [paradox-of-duality]
+      Honour Guard: [honour-blade]
+    unique_equipment: [{rule: tau.paradox-of-duality, who: "Aun'Va"}]
+    options: []
+    rules: [tau.paradox-of-duality, tau.supremely-inspiring-presence, tau.ultimate-price-of-failure, usr.counter-attack]
+    unit_rules:
+      - id: tau.paradox-of-duality
+        title: The Paradox of Duality
+        page: 42
+        kind: unique_wargear
+        counts_as: [close-combat-weapon]
+        summary: Aun'Va's staff. It raises his Toughness and that of his Honour Guards to 5 and gives them a 4+ cover save that may be re-rolled when failed. It also counts as a close combat weapon.
+        points:
+          - Instant Death is worked out against the unmodified Toughness of 3.
+        see_also: [shooting.cover-saves, shooting.instant-death]
+      - id: tau.supremely-inspiring-presence
+        title: Supremely Inspiring Presence
+        page: 42
+        summary: Every Tau unit that can draw a line of sight to Aun'Va counts as Stubborn.
+        points:
+          - Kroot, Vespid and drones get no benefit.
+          - Under Night Fighting, roll to see whether the unit can see him.
+        see_also: [usr.stubborn]
+      - id: tau.ultimate-price-of-failure
+        title: Ultimate Price of Failure
+        page: 42
+        summary: If Aun'Va is removed as a casualty, every Tau unit on the table that is not in close combat or falling back takes a Morale check.
+        points:
+          - Kroot, Vespid and drones are not affected.
+          - Every unit that takes the test gains Preferred Enemy against the enemy army and Furious Charge.
+        see_also: [morale.morale-check, usr.preferred-enemy, usr.furious-charge]
+    notes:
+      - Tau armies of 1,500 points or more only, as one HQ choice. Nothing may be added from the Armoury.
+      - Aun'Va always has his two Honour Guards; the three models are one unit, so he is not an independent character.
+      - Each guard has the Counter-attack universal special rule.
+      - The guards' Strength 3(5) is the honour blade's +2 already applied; the Toughness 3(5) is the Paradox of Duality.
+      - The book says Aun'Va may never serve alongside Commander Farsight (p. 44).
+    unclear: true
+    note: "The Save column prints 4+ with an asterisk and no footnote. Reading used: it is the Paradox of Duality's re-rollable 4+ cover save, and the models have no armour save of their own. The other reading is a 4+ armour save plus the cover save."
+
+  # ------------------------------------------------------------------ Commander Farsight (pp. 44-45)
+  - id: commander-farsight
+    name: Commander Farsight
+    slot: HQ
+    page: 44
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false, not_with: [aun-va, commander-shadowsun]}
+    race: tau
+    unit_type: jump-infantry
+    unit_type_note: Jump Infantry (jet pack)
+    profiles:
+      - {name: Farsight, points: 170, WS: 5, BS: 4, S: 5, T: 4, W: 4, I: 5, A: 4, Ld: 10, Sv: "3+", Inv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [xv8-crisis-battlesuit, hard-wired-target-lock, shield-generator, bonding-knife, plasma-rifle, dawn-blade]
+    unique_equipment: [{rule: tau.dawn-blade}]
+    options:
+      - {id: bodyguard, kind: retinue, choices: [{unit: crisis-bodyguard-team, size: {min: 1, max: 7}}]}
+    rules: [characters.types, tau.dawn-blade, tau.ork-fighter, tau.breakaway-faction, tau.blood-brothers, tau.xv8-crisis-battlesuit, unit-types.jet-packs, usr.night-vision]
+    army_changes:
+      forbidden_units: [ethereal, ethereal-honour-guard, aun-va, kroot-carnivore-squad, vespid-stingwings]
+      limits:
+        crisis-team: "1+"
+        stealth-team: "0-1"
+        pathfinder-team: "0-1"
+        hammerhead: "0-1"
+        broadside-team: "0-1"
+        sky-ray: "0-1"
+        piranha-team: "0-1"
+      bodyguard_size: {min: 1, max: 7}
+      free_items: [{item: bonding-knife, who: "every model with Armoury access"}]
+      army_rules: [tau.ork-fighter]
+    unit_rules:
+      - id: tau.dawn-blade
+        title: Dawn blade
+        page: 44
+        kind: unique_wargear
+        summary: Close combat weapon. Hits from it allow no armour save, and against vehicles Farsight rolls 2D6+5 for armour penetration.
+        see_also: [assault.special-attacks, vehicles.armour-penetration]
+      - id: tau.ork-fighter
+        title: Ork Fighter
+        page: 44
+        summary: Every Tau model in an army led by Farsight has Preferred Enemy against Orks.
+        see_also: [usr.preferred-enemy]
+      - id: tau.breakaway-faction
+        title: Breakaway Faction
+        page: 45
+        summary: Farsight's army may contain no Ethereals, Kroot or Vespid. Crisis battlesuit teams become a 1+ choice like Fire Warriors, and six other unit types become 0-1.
+        points:
+          - "0-1 each: Stealth teams, Pathfinder teams, Hammerheads, Broadside teams, Sky Rays and Piranha teams."
+        see_also: [tau.compulsory-choices]
+      - id: tau.blood-brothers
+        title: Blood Brothers
+        page: 45
+        summary: Every model in Farsight's army that has access to the Armoury gets a bonding knife free.
+    notes:
+      - Tau armies of 1,500 points or more only, as an HQ choice. Nothing may be added from the Armoury.
+      - He may never be in the same force as Aun'Va or Commander Shadowsun.
+      - Independent character unless he has a Bodyguard.
+      - His Bodyguard follows the Commander's Bodyguard entry but is 1-7 Crisis battlesuits.
+      - His loadout is fixed as listed; the entry names only two hard-point systems (plasma rifle and shield generator).
+      - The 4+ invulnerable save shown is from his shield generator.
+    unclear: true
+    note: "The entry does not say whether Farsight fills the compulsory 1+ Commander choice (Shadowsun's entry says so for her). Reading used: he does, since the army is described as led by him."
+
+  # ------------------------------------------------------------------ Commander Shadowsun (pp. 46-47)
+  - id: commander-shadowsun
+    name: Commander Shadowsun
+    slot: HQ
+    page: 46
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false, not_with: [commander-farsight]}
+    counts_as_compulsory: commander
+    race: tau
+    unit_type: jump-infantry
+    unit_type_note: Jump Infantry (jet pack)
+    profiles:
+      - {name: Shadowsun, points: 175, WS: 4, BS: 5, S: 4, T: 3, W: 3, I: 4, A: 4, Ld: 10, Sv: "3+", Inv: "4+"}
+      - {name: Drone, points: 0, included: true, WS: 2, BS: 0, S: 3, T: 3, W: 1, I: 2, A: 1, Ld: "n/a", Sv: "3+"}
+    size: {min: 4, max: 4, text: "Shadowsun, a command-link drone and two Shield Drones"}
+    composition:
+      - {profile: Shadowsun, min: 1, max: 1}
+      - {profile: Drone, min: 3, max: 3}
+    equipment: [xv22-battlesuit, multi-tracker, advanced-target-lock, drone-controller, command-link-drone, shield-drone, fusion-blaster, bonding-knife]
+    equipment_counts: {shield-drone: 2, fusion-blaster: 2}
+    unique_equipment: [{rule: tau.xv22-battlesuit}, {rule: tau.command-link-drone}]
+    options: []
+    rules: [characters.types, tau.compulsory-choices, tau.xv22-battlesuit, tau.command-link-drone, unit-types.jet-packs, usr.night-vision, tau.drones]
+    unit_rules:
+      - id: tau.xv22-battlesuit
+        title: XV22 battlesuit
+        page: 47
+        kind: unique_wargear
+        summary: Gives Shadowsun Acute Senses, a stealth field generator and a built-in shield generator with a 4+ invulnerable save.
+        see_also: [usr.night-vision, shooting.invulnerable-saves]
+      - id: tau.command-link-drone
+        title: Command-link drone
+        page: 47
+        kind: unique_wargear
+        summary: Tau units within 18" of Shadowsun may use her Leadership for Morale, Pinning and Target Priority tests.
+        points:
+          - Vespid units with a living Strain Leader benefit. Kroot units do not.
+        see_also: [morale.morale-check, weapons.pinning, shooting.choose-target]
+    notes:
+      - Tau armies of 1,500 points or more only, as an HQ choice. Nothing may be added from the Armoury.
+      - She counts as the compulsory 1+ Commander.
+      - "If she is taken, no other Tau model may select 'the same equipment from the Special Issue Wargear list'. None of her listed items appears in the Armoury's Special Issue lists by name, so this has no effect on the lists as printed."
+      - Independent character except when accompanied by her drones.
+      - Her advanced target lock lets her fire at two enemy units with no Target Priority test; the two fusion blasters are separate weapons, not twin-linked.
+      - The book says she may never serve alongside Commander Farsight (p. 44).
+      - "The entry prints a single 'Drone' profile for her three drones. It differs from the Armoury Shield Drone (BS 2, I 4): this line has BS 0 and I 2."
+    unclear: true
+    note: "Whether the XV22 may Deep Strike is not stated; unlike the XV8 and Stealth armour rules, its rule mentions only Acute Senses and the two field generators. Reading used: no Deep Strike."

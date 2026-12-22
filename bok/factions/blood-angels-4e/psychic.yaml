@@ -1,0 +1,34 @@
+# Blood Angel psychic powers (Codex Blood Angels 2007 PDF, p. 7). No costs: the powers a model has
+# are fixed by its army list entry.
+page: 7
+rules:
+  - A Librarian may use one psychic power per turn and must pass a Psychic test in the phase the power is used.
+  - Mephiston may use each of his powers, and his force weapon, once in every player turn (Lord of Death), but never the same power twice in a turn.
+  - The powers box says Librarians 'can have one or more' of the three powers. The army list fixes it - the Librarian has Wings of Sanguinius and Might of Heroes, Mephiston has all three - and offers no way to buy another.
+edition_note: "Psychic tests and Perils of the Warp are not explained here; they are the rulebook's (characters.psychic-powers, characters.perils). Nothing in the three powers needs a 5th edition mechanic."
+powers:
+  - id: might-of-heroes
+    name: Might of Heroes
+    page: 7
+    cost: null
+    phase: assault
+    users: [librarian, mephiston]
+    summary: "Used at the start of either player's Assault phase. If the test is passed, the Librarian or one other model in his unit gains +D3 Attacks for that Assault phase."
+  - id: transfixing-gaze
+    name: Transfixing Gaze
+    page: 7
+    cost: null
+    phase: assault
+    users: [mephiston]
+    summary: "Used at the start of either player's Assault phase. If the test is passed, every enemy model in base contact with the Librarian fights with one Attack fewer for that Assault phase."
+  - id: wings-of-sanguinius
+    name: Wings of Sanguinius
+    page: 7
+    cost: null
+    phase: movement
+    users: [librarian, mephiston]
+    summary: "Used in the Movement phase and lasting for the rest of the turn. The Librarian moves as if he had a jump pack."
+    points:
+      - A Librarian in Terminator armour may use it.
+      - A Librarian on a bike who uses it moves as if riding a jetbike.
+    see_also: [unit-types.jump-infantry, unit-types.jetbikes]

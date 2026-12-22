@@ -1,0 +1,43 @@
+# Dark Eldar Heavy Support (3rd edition rulebook list, printed p. 187). Read from the page image, checked against the summary on p. 182.
+units:
+  - id: scourges
+    name: Dark Eldar Scourges
+    title: "Dark Eldar Scourges (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 187
+    unit_type: jump-infantry
+    profiles:
+      - {name: Scourge, points: 16, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Sybarite, points: "+6", upgrade_cost: 6, upgrade_only: true, upgrade_of: Scourge, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5-10 Dark Eldar Scourges"}
+    equipment: [splinter-rifle, scourge-wings]
+    options:
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 4}
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: splinter-cannon, points: 20}, {item: lascannon, points: 25}]
+      - {id: sybarite, kind: upgrade, who: {models: 1}, becomes: Sybarite, points: 6, unlocks: armoury, max_items: null, unclear: true, note: "Printed as 'additional equipment from the Dark Eldar armoury'; read as the Weapons List, number of choices not stated."}
+      - {id: sybarite-pistol-and-ccw, kind: swap, who: {named: Sybarite}, requires: {option: sybarite}, gives_up: [splinter-rifle], takes: [splinter-pistol, close-combat-weapon], points: 0}
+    transport:
+      - {unit: raider, points: 35}
+    rules: [unit-types.jump-infantry, der.scourge-wings, der.scourge-deep-strike, der.weapons-list, der.raider-transport]
+    notes:
+      - Heavy weapons cost more than Warriors pay (splinter cannon 20, lascannon 25).
+      - The Raider option carries no size condition in this entry.
+
+  - id: ravager
+    name: Ravager
+    title: "Ravager (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 187
+    unit_type: vehicle
+    vehicle: {points: 105, front: 11, side: 11, rear: 10, BS: 4, type: [fast, skimmer, open-topped], crew: Dark Eldar warriors}
+    size: {min: 1, max: 1}
+    equipment: [lascannon, lascannon, lascannon]
+    options:
+      - {id: plasma-cannon, kind: swap, who: {weapons: 3}, gives_up: [lascannon], takes: [plasma-cannon], points_per_weapon: 0, text: "Any of the three lascannons may become a plasma cannon at no cost."}
+    rules: [vehicles.skimmers, vehicles.open-topped]
+    notes:
+      - No transport capacity is listed.

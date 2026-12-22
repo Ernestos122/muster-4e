@@ -1,0 +1,21 @@
+# Tyranids HQ (3rd edition rulebook list, printed p. 189). Read from the page image, checked against the summary on p. 188.
+units:
+  - id: hive-tyrant
+    name: Hive Tyrant
+    title: "Hive Tyrant (3rd ed. rulebook list)"
+    slot: HQ
+    page: 189
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Hive Tyrant, points: 80, WS: 6, BS: 3, S: 6, T: 6, W: 4, I: 5, A: 4, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [tyranid-close-combat-weapons]
+    options:
+      - {id: ranged-weapon, kind: add, who: all, choices: [{item: venom-cannon, points: 25}, {item: barbed-strangler, points: 20}]}
+      - {id: flesh-hooks, kind: add, who: all, takes: [flesh-hooks], points: 1}
+    rules: [characters.types, tyr.synapse-creature, tyr.the-horror, tyr.monstrous-creatures, tyr.invulnerable, tyr.hand-weapons, tyr.flesh-hooks]
+    notes:
+      - An independent character.
+      - Its lash whips, bone swords and spine fists are already counted in the 4 Attacks; no bonus Attack for a second close combat weapon.
+      - The venom cannon and barbed strangler are alternatives - one or the other.
+      - No 0-1 limit is printed.

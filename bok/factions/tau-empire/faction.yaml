@@ -1,0 +1,144 @@
+# Tau Empire: period army list, from Codex Tau Empire (4th edition, 2005).
+# Rules text is summarised in plain words; all numbers were read from the page images
+# and checked against the summary on printed p. 48.
+faction:
+  id: tau-empire
+  name: Tau Empire
+  kind: period
+  source: {book: codex-tau-empire, pdf_page_offset: 2}   # PDF page = printed page + 2
+  strategy_rating: 1            # printed p. 24; matches battle.strategy-ratings
+  status: complete
+  qa: qa.yaml                   # Chapter Approved Codex Tau Q&A v2.0, written for the older Codex Tau
+  force_organisation:
+    chart: standard             # printed p. 24: 1 HQ and 2 Troops compulsory; up to 2 HQ, 3 Elites, 6 Troops, 3 Fast Attack, 3 Heavy Support
+    compulsory_units:           # entries printed with "1+": the army must contain at least one
+      - {unit: commander, min: 1, satisfied_by: [commander, commander-shadowsun, commander-farsight]}
+      - {unit: fire-warrior-team, min: 1, not_satisfied_by: [ethereal-honour-guard]}
+  cross_check: "Costs were tested against the book's 1,500-point sample army (printed pp. 62-63); see sample_army below."
+  not_extracted:                # in the book but outside the army list
+    - "Background, cadre organisation and Tau lexicon (printed pp. 4-23)"
+    - "Painting and collecting section with a sample army and its points totals (printed pp. 49-63)"
+
+# Extra fields used in this faction's unit files (beyond schema v1):
+#   race                tau | kroot | vespid | drone. Several rules affect "Tau units" only and exclude Kroot, Vespid and drones.
+#   battlesuit          {type, hard_points, must_fill, ...}: the suit's hard-point allowance, validated with armoury.yaml rules.battlesuit
+#   composition         how many models of each profile a mixed unit may hold
+#   upgrade_cost / upgrade_only on a profile: a "+N" line that replaces an ordinary model
+#   unlocks             what a squad character upgrade opens (an armoury list, Special Issue items)
+army_rules:
+  - id: tau.compulsory-choices
+    title: 1+ choices
+    page: 32
+    summary: Entries printed with "1+" are compulsory. Every Tau army has at least one Commander and at least one Fire Warrior team.
+    points:
+      - Commander Shadowsun counts as the compulsory Commander.
+      - An Ethereal's Honour Guard does not count as the compulsory Fire Warrior team.
+      - In an army led by Commander Farsight, Crisis battlesuit teams are also a 1+ choice (see tau.breakaway-faction).
+    see_also: [battle.force-organisation]
+
+  - id: tau.team-characters
+    title: Team characters and upgrades
+    page: 24
+    summary: Where an entry lets one team member be upgraded to a character, any upgrades the team is allowed for some of its models go to ordinary members and not to the character, unless the entry says otherwise.
+    points:
+      - The Stealth team entry is an exception - its fusion blasters may go to the team leader.
+
+  - id: tau.sentries
+    title: Sentries
+    page: 24
+    summary: In missions that call for sentries the Tau player fields either 6 Gun Drones or 8 Kroot.
+
+  - id: tau.experience
+    title: Experience
+    page: 24
+    summary: In campaigns that track experience, Tau units earn it in the normal way, with two exceptions for drones.
+    points:
+      - Drone squadrons never gain experience.
+      - The deduction for ending below 50% applies only if the unit lost more than half of its non-drone models.
+
+  - id: tau.markerlight
+    title: Markerlight
+    page: 29
+    summary: A markerlight is fired as a weapon (36", Heavy 1, no Strength or AP). Each hit puts a counter on the target unit, and Tau units that fire at that unit later in the same Shooting phase can spend counters for bonuses.
+    points:
+      - Counters disappear at the end of the current Tau Shooting phase if they have not been spent.
+      - Tau units may spend them. Vespid may too, as long as their Strain Leader is alive.
+      - "Each counter spent buys one effect for the firing unit; effects can be combined."
+      - "Seeker missile: one vehicle fires a single seeker missile at the marked unit at Ballistic Skill 5."
+      - "Accuracy: +1 Ballistic Skill for the firing unit against the marked unit. Stackable, to a maximum of BS 5."
+      - "Target priority: the firing unit passes its Target Priority test automatically. Declare before testing."
+      - "Night Fighting: the firing unit ignores the Night Fighting rule against the marked unit."
+      - "Pinning: -1 Leadership on any Pinning test the firing unit's shooting forces on the marked unit. Stackable."
+      - "Cover: -1 to the marked unit's cover saves against the firing unit's shooting. Stackable."
+      - Say which counters are being spent before rolling to hit. A counter is only removed once the to-hit rolls have been made, so it is kept if the unit ends up unable to fire at the marked unit.
+      - A markerlight shot never benefits from other markerlight counters.
+      - An ordinary markerlight does not help the unit that carries it; a networked markerlight does (see wargear networked-markerlight).
+    effects:                    # machine-readable copy of the counter effects
+      - {id: seeker-missile, stackable: false}
+      - {id: bs-plus-1, stackable: true, max_bs: 5}
+      - {id: auto-pass-target-priority, stackable: false}
+      - {id: ignore-night-fighting, stackable: false}
+      - {id: pinning-ld-minus-1, stackable: true}
+      - {id: cover-save-minus-1, stackable: true}
+    see_also: [shooting.choose-target, weapons.pinning, shooting.cover-saves, battle.mission-special-rules]
+
+  - id: tau.drones
+    title: Drones
+    page: 31
+    summary: Drones bought through a drone controller are extra models in their controller's unit. Profiles are in wargear.yaml.
+    points:
+      - They count as unit members for the 25% casualties Morale check, for being strong enough to hold an objective, and for the below-50% Victory Points check.
+      - They must stay in coherency with the controller's unit.
+      - An independent character and his drones form a unit, and that unit may still join another unit.
+      - If the model with the controller is killed, his drones are removed at the end of that Shooting or Assault phase.
+      - A drone's unit type is the same as its owner's. Gun Drones acting on their own are jump infantry with jet packs.
+      - Gun Drones carried by a vehicle, or by all the Piranhas of one team, must all detach at the same time and then form one unit.
+      - The Leadership printed for Gun Drones is used only when they act as an independent squadron.
+    see_also: [morale.shooting-casualties, battle.scoring-units, battle.victory-points, unit-types.jet-packs]
+
+  - id: tau.xv8-crisis-battlesuit
+    title: XV8 Crisis battlesuit
+    page: 27
+    summary: The wearer is jump infantry using the jet pack rules, has Acute Senses, and may Deep Strike (with any drones) when the mission allows it.
+    points:
+      - No extra 6" Assault phase move on the turn it arrives by Deep Strike.
+      - Fires Rapid Fire weapons as if it had not moved.
+      - Heavy weapons still require the wearer to stay stationary.
+    see_also: [unit-types.jet-packs, usr.night-vision, battle.mission-special-rules, weapons.rapid-fire, weapons.heavy]
+
+  - id: tau.stealth-armour
+    title: Stealth armour
+    page: 27
+    summary: The wearer is jump infantry using the jet pack rules, has Acute Senses, and may Deep Strike (with any drones) when the mission allows it. The suit has a built-in stealth field generator.
+    points:
+      - No extra 6" Assault phase move on the turn it arrives by Deep Strike.
+    see_also: [unit-types.jet-packs, usr.night-vision, battle.mission-special-rules]
+
+  - id: tau.xv88-broadside-battlesuit
+    title: XV88 Broadside battlesuit
+    page: 27
+    summary: The wearer has Acute Senses and fires Rapid Fire weapons as if it had not moved. It has no jet pack and moves as infantry.
+    points:
+      - Heavy weapons still require the wearer to stay stationary.
+    see_also: [usr.night-vision, weapons.rapid-fire, weapons.heavy]
+
+# The book's sample army (printed pp. 62-63), kept as a test fixture for the army builder.
+# `printed` is the total shown in the book; `computed` is the total from this data.
+# Ten of eleven match. The Sky Ray is captioned 125 points with a smart missile system, but its entry
+# charges +20 for that system; with 145 the army comes to exactly the 1,500 points the text claims.
+sample_army:
+  printed_army_size: 1500
+  units:
+    - {unit: commander, printed: 127, computed: 127, build: "Shas'o; cyclic ion blaster, fusion blaster, positional relay, hard-wired multi-tracker, hard-wired target lock"}
+    - {unit: crisis-team, printed: 153, computed: 153, build: "3 Shas'ui, each fusion blaster and flamer; one shield generator, one multi-tracker, one target lock"}
+    - {unit: stealth-team, printed: 140, computed: 140, build: "Shas'vre with bonding knife, drone controller, Marker Drone, hard-wired target lock; 2 Shas'ui"}
+    - {unit: fire-warrior-team, printed: 200, computed: 200, build: "12 Fire Warriors with pulse rifles; Devilfish"}
+    - {unit: fire-warrior-team, printed: 120, computed: 120, build: "12 Fire Warriors with pulse carbines"}
+    - {unit: kroot-carnivore-squad, printed: 223, computed: 223, build: "Shaper with pulse rifle and 17 Kroot; 1 Krootox Rider; 6 Kroot Hounds"}
+    - {unit: vespid-stingwings, printed: 102, computed: 102, build: "Strain Leader and 5 Stingwings"}
+    - {unit: piranha-team, printed: 65, computed: 65, build: "1 Piranha with fusion blaster"}
+    - {unit: broadside-team, printed: 145, computed: 145, build: "2 Shas'ui; one multi-tracker", note: "The second Shas'ui is shown with no support system although the entry says each must take one"}
+    - {unit: sniper-drone-teams, printed: 80, computed: 80, build: "1 team"}
+    - {unit: sky-ray, printed: 125, computed: 145, build: "Smart missile system", mismatch: true, note: "Caption appears to omit the +20 for the secondary weapon system"}
+  printed_total: 1480
+  computed_total: 1500

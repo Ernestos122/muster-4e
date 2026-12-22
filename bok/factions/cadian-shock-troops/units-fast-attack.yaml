@@ -1,0 +1,19 @@
+# Cadian Shock Troops Fast Attack (Codex Eye of Terror, p. 37). Hellhounds are the parent unit unchanged.
+# The Sentinel squadron is the parent entry with one more weapon choice. Price read from the page image.
+units:
+  - id: sentinel-squadron
+    name: Sentinel Squadron
+    title: "Sentinel Squadron (Codex Eye of Terror)"
+    slot: Fast Attack
+    page: 37
+    inherits: sentinel-squadron
+    replaces_parent: true
+    changes:
+      options_changed:
+        - {id: weapon, kind: add, who: any, required: true, choices: [{item: multi-laser, points: 10}, {item: heavy-flamer, points: 5}, {item: autocannon, points: 10, variant: Cadian pattern Sentinel, printed: "45 points in all"}], note: "Each Sentinel must take one"}
+      variants_added:
+        - {name: Cadian pattern Sentinel, page: 37, weapon: autocannon, points_total: 45, text: "A regular Sentinel with an autocannon in place of the multi-laser"}
+    notes:
+      - "The book gives only the total: a Cadian pattern Sentinel costs 45 points, the same as a parent Sentinel with a multi-laser (35 + 10). The autocannon is therefore recorded as a +10 weapon choice."
+      - All the parent's Sentinel variants stay available, and squadrons may mix them as far as the parent allows.
+      - The parent lets one Sentinel squadron be part of the Command Platoon; this book does not change that.

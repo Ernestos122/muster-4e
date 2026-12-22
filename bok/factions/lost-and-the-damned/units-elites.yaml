@@ -1,0 +1,70 @@
+# The Lost and the Damned Elites (Codex Eye of Terror, pp. 42-43). Numbers read from the page images
+# (150 dpi; tables and option lines re-read at 220 dpi).
+# Possessed are the parent entry unchanged and need no entry here. The parent's four Daemon packs are
+# Troops in Codex Chaos Space Marines and Elites in this list.
+units:
+  - id: big-mutants
+    name: Big Mutants
+    slot: Elites
+    page: 43
+    unit_type: infantry
+    profiles:
+      - {name: Big Mutant, points: 25, WS: 4, BS: 2, S: 6, T: 4, W: 3, I: 3, A: 2, Ld: 7, Sv: "5+"}
+      - {name: Boss Mutant, points: "+30", upgrade_cost: 30, upgrade_only: true, WS: 4, BS: 2, S: 6, T: 4, W: 4, I: 4, A: 3, Ld: 8, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 Big Mutants"}
+    equipment: [big-mutant-weapons]
+    options:
+      - {id: firearms, kind: add, who: all, takes: [firearms], points_per_model: 2}
+      - id: special-weapon
+        kind: add
+        who: {models: 2}
+        choices: [{item: flamer, points: 6}, {item: heavy-stubber, points: 5}]
+        note: "The model 'counts as carrying' the weapon. A heavy stubber is Assault 3 in a Big Mutant's hands"
+      - {id: scaly, kind: add, who: all, takes: [scaly], points_per_model: 5, effect: "Save becomes 4+; Initiative reduced by 1"}
+      - {id: boss, kind: upgrade, who: {models: 1}, becomes: Boss Mutant, points: 30, unlocks: null, note: "A better profile only; no Armoury access, though he may still take the squad options"}
+    rules: [ld.veteran-skills, ld.icons-and-summoning]
+    notes:
+      - "A scaly squad has a 4+ save and Initiative 2 (a scaly Boss Initiative 3)."
+      - No icon bearer option is printed for Big Mutants, so Daemons cannot be summoned to them.
+      - The Boss may not be a Daemonvessel.
+      - No transport, no grenades, no Veteran skills.
+
+  - id: bloodletters
+    name: Bloodletters
+    title: "Bloodletters (Codex Eye of Terror)"
+    slot: Elites
+    page: 42
+    inherits: bloodletters
+    replaces_parent: true
+    changes: {slot: Elites}
+    notes: ["A Daemon pack. Elites in this list; otherwise the parent entry."]
+
+  - id: plaguebearers
+    name: Plaguebearers
+    title: "Plaguebearers (Codex Eye of Terror)"
+    slot: Elites
+    page: 42
+    inherits: plaguebearers
+    replaces_parent: true
+    changes: {slot: Elites}
+    notes: ["A Daemon pack. Elites in this list; otherwise the parent entry."]
+
+  - id: horrors
+    name: Horrors
+    title: "Horrors (Codex Eye of Terror)"
+    slot: Elites
+    page: 42
+    inherits: horrors
+    replaces_parent: true
+    changes: {slot: Elites}
+    notes: ["A Daemon pack. Elites in this list; otherwise the parent entry."]
+
+  - id: daemonettes
+    name: Daemonettes
+    title: "Daemonettes (Codex Eye of Terror)"
+    slot: Elites
+    page: 42
+    inherits: daemonettes
+    replaces_parent: true
+    changes: {slot: Elites}
+    notes: ["A Daemon pack. Elites in this list; otherwise the parent entry."]

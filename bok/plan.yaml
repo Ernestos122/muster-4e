@@ -1,0 +1,204 @@
+# BOK project plan. This file is the single source of truth for progress.
+# PLAN.md is generated from it (scripts/plan_status.py). Edit this file, not PLAN.md.
+#
+# status: done | in_progress | todo | blocked
+# Each unit is sized to fit one working session. `next` in a unit says exactly
+# where to pick up if the session ended part-way.
+
+project: Warhammer 40,000 4th edition BOK
+baseline: 4th edition as it stood at launch (2004 rulebook plus the codexes current that year)
+updated: 2026-12-22
+
+resume:
+  - Open plan.yaml. Take the first unit that is in_progress; otherwise the first todo unit in file order.
+  - Follow the procedure for its phase (see `procedures`). Write results to the paths in `outputs`.
+  - Run scripts/check_rules.py and scripts/check_factions.py. Fix what they report.
+  - Set the unit's status, fill `next` if unfinished, add a line to `log`, bump `updated`.
+  - Run scripts/plan_status.py to regenerate PLAN.md, re-zip bok/ and deliver the zip.
+  - If the workspace is gone, upload the latest zip plus the PDFs for the next unit; scripts/ocr_queue.sh rebuilds the text cache.
+
+procedures:
+  period_list:        # phases B and C
+    - Map the book's pages (background, rules, armoury, army list, summary).
+    - Draft special rules and wargear from the extracted text, in plain words with page references.
+    - Read every army-list page as an image. Take all statlines, points, unit sizes and limits from the image, never from OCR.
+    - Encode unit options in the option model (schema/army-list.md) so the builder can validate them.
+    - Attach Q&A rulings for the book to the entries they clarify.
+    - Run the validators; reprice one example unit by hand as a spot check.
+  conversion:         # phase D
+    - Work from anchor units that exist in both the period list and the modern datasheets.
+    - State each mapping rule, show the anchors it was fitted on, and list the exceptions.
+  converted_army:     # phase E
+    - Units with a period entry keep it. Convert only units, weapons and rules with no period entry.
+    - Apply the guide mechanically first, then adjust by comparison with the nearest period unit and record why.
+  definition_of_done: A unit is done when its outputs exist, validators pass, and every number has been read from a page image.
+
+phases:
+  - id: A
+    title: Foundations
+    units:
+      - {id: A1, title: "Inventory and source index (64 books)", status: done, outputs: [sources.yaml]}
+      - {id: A2, title: "Text extraction for every page", status: done, outputs: ["text/ (workspace cache, not in the zip)"]}
+      - {id: A3, title: "Core rules reference, rulebook pp. 4-86", status: done, outputs: ["rules/*.yaml", core-rules-reference.md]}
+      - {id: A5, title: "Missing-data register and placeholder convention", status: done, outputs: [missing.yaml, MISSING.md, scripts/missing_report.py], note: "Regenerate MISSING.md after every extraction wave"}
+      - {id: A6, title: "Versions: every source book is its own list; units with more than one form carry the source in their title", status: done, outputs: [versions.yaml, scripts/versions.py]}
+      - {id: A4, title: "Recheck the five OCR-only rules tables against page images", status: done, outputs: ["rules/*.yaml"], note: "passenger damage, scoring and Victory Points, Reserves, outnumbering, margin of victory"}
+      - {id: A7, title: "Cross-check every period list against outside data (books stay the main source)", status: in_progress, outputs: [crosscheck/README.md, "crosscheck/<list>.yaml"], next: "Done so far: space-wolves 15 of 21 entries, chaos-space-marines-3e 15 of 40. Then the other 18 lists. The fetch service allows about one page at a time, so budget roughly one list per session.", note: "30 compared: 27 match, 3 differ, all 3 settled for the book by re-reading the scan"}
+      - {id: A8, title: "Game variants from the 4th edition rulebook: Combat Patrol, Kill-team, Special/Battle/Raid/Breakthrough missions, Campaigns", status: done, source: core-rulebook-4e, outputs: [rules/combat-patrol.yaml, rules/kill-team.yaml, rules/special-missions.yaml, rules/campaigns.yaml, game-variants.md], checked: "check_rules clean (280 rules); pages compared centrally with the scan: Combat Patrol p. 182, Kill-team kit p. 225, infantry Battle Honours p. 246", gaps: "Phoenix Island map routes and the Vogen map values are too faint to read; Kill-team Brute squads rely on codex unit entries"}
+
+  - id: B
+    title: Army-list schema and Space Marines pilot
+    units:
+      - {id: B1, title: "Army-list data schema and option model", status: done, outputs: [schema/army-list.md]}
+      - {id: B2, title: "Codex Space Marines (4th ed): army rules, armoury, wargear, psychic powers", status: done, source: codex-space-marines-4e, pages: "PDF 23-29", outputs: [factions/space-marines/]}
+      - {id: B3, title: "Codex Space Marines (4th ed): HQ, Elites, Troops, transports", status: done, source: codex-space-marines-4e, pages: "PDF 30-37", outputs: [factions/space-marines/units.yaml]}
+      - {id: B4, title: "Codex Space Marines (4th ed): Fast Attack, Heavy Support, weapon summary", status: done, source: codex-space-marines-4e, pages: "PDF 38-43", outputs: [factions/space-marines/units.yaml, factions/space-marines/weapons.yaml]}
+      - {id: B5, title: "Codex Space Marines (4th ed): chapter traits and special characters", status: done, source: codex-space-marines-4e, pages: "PDF 44-54", outputs: [factions/space-marines/traits.yaml, factions/space-marines/characters.yaml]}
+      - {id: B6, title: "Faction validator and readable faction page generator", status: done, outputs: [scripts/check_factions.py, scripts/render_faction.py]}
+
+  - id: C
+    title: Period army lists (one book per unit)
+    units:
+      - {id: C01, title: "Codex Blood Angels", status: done, source: codex-blood-angels, qa: [qa-blood-angels-v1], checked: "validator clean; one army-list page compared with the scan"}
+      - {id: C02, title: "Codex Dark Angels", status: done, source: codex-dark-angels, qa: [qa-dark-angels-v2], checked: "validator clean; one army-list page compared with the scan", gaps: "four White Dwarf 266 amendments are placeholders"}
+      - {id: C03, title: "Codex Armageddon (Black Templars, Salamanders, Steel Legion, Speed Freeks)", status: done, source: codex-armageddon, qa: [qa-armageddon-v2], outputs: [factions/black-templars/, factions/salamanders/, factions/steel-legion/, factions/speed-freeks/], checked: "validator clean; pages compared centrally with the scan: Black Templars p. 23, Speed Freeks p. 11", gaps: "none: printed pp. 30-31 read from the complete scan on 2026-12-22"}
+      - {id: C04, title: "Index Astartes I and II, Grey Knights/Deathwatch article (chapter rules and lists)", status: todo, source: [index-astartes-1, index-astartes-2, grey-knights-deathwatch]}
+      - {id: C05, title: "Codex Space Wolves (3rd ed)", status: done, source: codex-space-wolves, qa: [qa-space-wolves-v1], note: "Supplement to Space Marines; book added 2026-12-22", checked: "validator clean; one army-list page compared with the scan", outputs: [factions/space-wolves/]}
+      - {id: C06, title: "Codex Daemonhunters", status: done, source: codex-daemonhunters, qa: [qa-daemonhunters-v1], checked: "armoury prices filled from the second scan; footnote numbers flagged unclear"}
+      - {id: C07, title: "Codex Witch Hunters", status: done, source: codex-witch-hunters, checked: "validator clean; one army-list page compared with the scan"}
+      - {id: C08, title: "Codex Assassins", status: done, source: codex-assassins, qa: [qa-assassins-v2], checked: "validator clean; one army-list page compared with the scan"}
+      - {id: C09, title: "Codex Imperial Guard (later printing, doctrines)", status: done, source: codex-imperial-guard-4e, qa: [qa-imperial-guard-v1], checked: "validator clean; one army-list page compared with the scan"}
+      - {id: C10, title: "Codex Catachans", status: done, source: codex-catachans, qa: [qa-catachan-v1], outputs: [factions/catachans/], checked: "validator clean; pages compared centrally with the scan: summary p. 17"}
+      - {id: C11, title: "Codex Chaos Space Marines (later printing)", status: done, source: codex-chaos-space-marines-b, qa: [qa-chaos-space-marines-v3], note: "Dense 84-page book; expect two sessions", checked: "validator clean; one army-list page compared with the scan"}
+      - {id: C12, title: "Codex Eye of Terror (Lost and the Damned, 13th Company, Cadians, Ulthwe)", status: done, source: codex-eye-of-terror, outputs: [factions/thirteenth-company/, factions/cadian-shock-troops/, factions/lost-and-the-damned/, factions/ulthwe-strike-force/], checked: "validator clean; pages compared centrally with the scan: 13th Company p. 36, Lost and the Damned p. 44"}
+      - {id: C13, title: "Codex Eldar and Codex Craftworld Eldar", status: done, source: [codex-eldar, codex-craftworld-eldar], qa: [qa-eldar-v2], checked: "validator clean; one army-list page per book compared with the scan", gaps: "none: printed pp. 36-37 read from the owner's photographs on 2026-12-22"}
+      - {id: C14, title: "Harlequins list", status: done, source: harlequins, outputs: [factions/harlequins/], checked: "validator clean; pages compared centrally with the scan: summary p. 12", gaps: "hallucinogen grenade chart is not printed in the article"}
+      - {id: C15, title: "Codex Dark Eldar", status: done, source: codex-dark-eldar, qa: [qa-dark-eldar-v2], note: "Scan is the 1998 first printing", checked: "validator clean; one army-list page compared with the scan", gaps: "printed pp. 36-39 missing from the scan; Vect, Kruellagh and Lelith taken from the second printing"}
+      - {id: C16, title: "Codex Orks and Feral Orks list", status: done, source: [codex-orks, feral-orks-list], qa: [qa-ork-v1], outputs: [factions/orks/, factions/feral-orks/], checked: "validator clean; pages compared centrally with the scan: Feral Orks p. 4"}
+      - {id: C17, title: "Codex Tyranids", status: done, source: codex-tyranids, qa: [qa-tyranid-v2]}
+      - {id: C18, title: "Genestealer Cult list", status: done, source: genestealer-cult, outputs: [factions/genestealer-cult/, factions/genestealer-invasion-force/], checked: "validator clean; pages compared centrally with the scan: Troops p. 10", gaps: "none: part two (Citadel Journal 41) extracted 2026-12-22"}
+      - {id: C19, title: "Codex Necrons", status: done, source: codex-necrons, qa: [qa-necron-v2]}
+      - {id: C20, title: "Codex Tau Empire (4th ed)", status: done, source: codex-tau-empire, qa: [qa-tau-v2], note: "Book added 2026-12-22. The Q&A was written for the older Tau codex; check each ruling still applies", checked: "validator clean; one army-list page compared with the scan", outputs: [factions/tau-empire/]}
+      - {id: C21, title: "Chapter Approved 2002, 2003 and 2004: army lists, variant lists and an index of every article", status: done, source: [chapter-approved-2002, chapter-approved-2003, chapter-approved-2004], outputs: [reference/chapter-approved-2002/, reference/chapter-approved-2003/, reference/chapter-approved-2004/, "17 list folders (see lists.yaml, source labels Chapter Approved 2002-2004)", factions/dark-angels-update/], checked: "validator clean; pages compared centrally with the scans: Sisters of Battle p. 13, Kroot Mercenaries 2003 p. 37, Deathwatch p. 75, Cursed Founding p. 9", gaps: "Q&A sections, vehicle and creature design rules and the trial rules are indexed only; the codex corrections are recorded in additions.yaml and not yet applied (C35)"}
+      - {id: C35, title: "Apply the Chapter Approved codex corrections to the lists they correct (Space Marines, Armageddon lists, Orks, Blood Angels, Catachans, Eldar, Craftworld Eldar, Necrons, Dark Eldar)", status: todo, source: [reference/chapter-approved-2003/additions.yaml, reference/chapter-approved-2004/additions.yaml], note: "Two known disagreements with current data: Chaplain Xavier 200 points (BOK 165); Salamanders Biker and Attack Bike 35 / 50 (BOK 40 / 55). Each correction to be read from the page image before it is applied"}
+      - {id: C36, title: "4th edition codexes uploaded 2026-12-22: Orks, Tyranids, Chaos Space Marines, Chaos Daemons, Dark Angels, Black Templars, Blood Angels (2007 PDF)", status: done, source: [codex-orks-4e, codex-tyranids-4e, codex-chaos-space-marines-4e, codex-chaos-daemons-4e, codex-dark-angels-4e, codex-black-templars-4e, codex-blood-angels-4e], outputs: [factions/orks-4e/, factions/tyranids-4e/, factions/chaos-space-marines-4e/, factions/chaos-daemons-4e/, factions/dark-angels-4e/, factions/black-templars-4e/, factions/blood-angels-4e/], checked: "validator clean; one page of each compared centrally with the scan (Orks p. 99, Tyranids p. 37, CSM p. 98, Daemons p. 80, Dark Angels p. 80, Black Templars p. 37; Blood Angels against the PDF text)", gaps: "Orks scan lacks printed pp. 1-2, 5, 19-20, 30, 65-88 and 104 on (no summary page to cross-check; its unit and wargear pages were read as images in the interrupted run and not re-read). Tyranids lacks p. 25 (background). Black Templars lacks pp. 54-55 (hobby). Blood Angels is the PDF revised for 5th edition"}
+      - {id: C37, title: "Codex Tyranids 4th edition", status: in_progress, source: codex-tyranids-4e, outputs: [factions/tyranids-4e/]}
+      - {id: C38, title: "Codex Black Templars (2005)", status: in_progress, source: codex-black-templars-4e, outputs: [factions/black-templars-4e/]}
+      - {id: C39, title: "Codex Chaos Space Marines 4th edition", status: in_progress, source: codex-chaos-space-marines-4e, outputs: [factions/chaos-space-marines-4e/]}
+      - {id: C40, title: "Codex Chaos Daemons", status: in_progress, source: codex-chaos-daemons-4e, outputs: [factions/chaos-daemons/]}
+      - {id: C41, title: "Codex Dark Angels 4th edition", status: in_progress, source: codex-dark-angels-4e, outputs: [factions/dark-angels-4e/]}
+      - {id: C42, title: "Codex Blood Angels 2007 (White Dwarf PDF)", status: in_progress, source: codex-blood-angels-4e, outputs: [factions/blood-angels-4e/]}
+      - {id: C43, title: "Imperial Armour Volume Three (Taros Campaign) and Volume Four (Anphelion Project)", status: todo, source: [imperial-armour-3, imperial-armour-4], note: "Campaign army lists, vehicle and creature datasheets; about 490 pages"}
+      - {id: C22, title: "Imperial Armour softbacks (original, II, Update)", status: todo, source: [imperial-armour-orig, imperial-armour-2, imperial-armour-update], note: "Vehicle datasheets; read from images"}
+      - {id: C23, title: "Imperial Armour Volume One (Imperial Guard and Navy)", status: todo, source: imperial-armour-1, note: "280 pages; expect three sessions"}
+      - {id: C24, title: "Titans (Adeptus Titanicus, Emperor Titans)", status: todo, source: [adeptus-titanicus, emperor-titans]}
+      - {id: C25, title: "Battlezone Cityfight, Carnage scenario, Heroes & Villains", status: todo, source: [battlezone-cityfight, errata-carnage, errata-heroes-villains]}
+      - {id: C27, title: "Codex Eldar (4th ed): second version of the Eldar list", status: done, source: codex-eldar-4e, note: "Book added 2026-12-22", checked: "validator clean; one army-list page compared with the scan", outputs: [factions/eldar-4e/]}
+      - {id: C28, title: "Codex Space Marines (3rd ed): second version of the Space Marines list", status: done, source: codex-space-marines-3e, note: "Previously set aside as superseded; now kept as its own version", checked: "validator clean; one army-list page compared with the scan", outputs: [factions/space-marines-3e/]}
+      - {id: C29, title: "Codex Imperial Guard (3rd ed): second version of the Imperial Guard list", status: done, source: codex-imperial-guard-3e, checked: "validator clean; one army-list page compared with the scan", outputs: [factions/imperial-guard-3e/]}
+      - {id: C30, title: "Codex Chaos Space Marines (first printing): second version of the Chaos list", status: done, source: codex-chaos-space-marines-a, checked: "validator clean; one army-list page compared with the scan", outputs: [factions/chaos-space-marines-3e/]}
+      - {id: C31, title: "3rd edition rulebook: weapon and wargear reference lists, index of its army lists", status: done, source: core-rulebook-3e, note: "163-page scan added 2026-12-22. Fills the Ork weapon placeholders", checked: "Ork rows of the weapons table compared with the scan", outputs: [reference/rulebook-3e/]}
+      - {id: C32, title: "3rd edition rulebook army lists as extra versions", status: done, source: core-rulebook-3e-complete, outputs: [factions/space-marines-rb3/, factions/imperial-guard-rb3/, factions/dark-eldar-rb3/, factions/tyranids-rb3/, factions/eldar-rb3/, factions/chaos-space-marines-rb3/, factions/orks-rb3/, factions/sisters-of-battle-rb3/, factions/heroes-of-the-imperium-rb3/], checked: "validator clean; every list's summary page compared with the data against the scan, no mismatches", note: "Nine lists, 144 units. Heroes of the Imperium is an attachment list for Space Marine, Imperial Guard and Sisters armies, not a full army. Not done: indexing PDF pp. 160-169 (campaign rules, army list introduction) in reference/rulebook-3e/"}
+      - {id: C33, title: "Codex Dark Eldar (second printing, 2001): second version of the Dark Eldar list", status: done, source: codex-dark-eldar-rev, qa: [qa-dark-eldar-v2], images: "Use Download_-_MEGA_Dark_eldar.pdf for page images (same printing, 150 dpi, sharper than the first upload)", outputs: [factions/dark-eldar-2e/], checked: "validator clean; pages compared centrally with the scan: Fast Attack p. 11; 32 differences from the first printing recorded in faction.yaml"}
+      - {id: C34, title: "White Dwarf articles in the library: WD270 (UK) Space Wolves Q&A and Emperor's Champion; WD266 (US) psychic powers preview", status: todo, source: [white-dwarf-270-uk, white-dwarf-266], note: "Kult of Speed Warboss (WD270 p. 89) already extracted. The Dark Angels amendments need the UK edition of WD266"}
+      - {id: C26, title: "Final Q&A pass: every ruling attached or marked not applicable", status: todo}
+
+  - id: D
+    title: Conversion guide (modern datasheet to 4th edition)
+    units:
+      - {id: D0, title: "Unit skeleton: chassis, shells, rule vocabulary, conversion record", status: in_progress, outputs: [conversion/unit-skeleton.md, conversion/chassis.yaml, conversion/shells.yaml], next: "Draft v0.2: range-based guidelines. Add each army's chassis and shells as its period list lands; confirm the modern-ability table in D1"}
+      - {id: D1, title: "Collect modern sources: 11th edition core profile format and Space Marines Faction Pack", status: in_progress, outputs: [modern/README.md, "modern/<faction>/<unit>.yaml"], note: "Source decided 2026-12-22: Wahapedia 11th edition pages for datasheets and points; official Faction Packs for detachments and stratagems", next: "4 Space Marine anchors stored (Tactical Squad, Terminator Squad, Rhino, Intercessor Squad). Still needed as anchors: Scout Squad, Assault/Jump unit, Bike unit, Dreadnought, Predator, Land Raider, Land Speeder, Captain, Librarian; then the 11th edition core rules summary (profile format, weapon keywords)"}
+      - {id: D2, title: "Statline mapping (WS, BS, I, A from weapon profiles; T, W, Sv, Ld)", status: todo, outputs: [conversion/statlines.yaml]}
+      - {id: D3, title: "Weapon mapping (AP, Damage, keywords to weapon types and special rules)", status: todo, outputs: [conversion/weapons.yaml]}
+      - {id: D4, title: "Vehicle mapping (Toughness and Wounds to Armour Values and types)", status: todo, outputs: [conversion/vehicles.yaml]}
+      - {id: D5, title: "Abilities, army rules and detachments to 4th edition idioms (stratagems only as abilities, one per unit at most)", status: todo, outputs: [conversion/abilities.yaml]}
+      - {id: D6, title: "Points calibration against anchor units", status: todo, outputs: [conversion/points.yaml]}
+      - {id: D7, title: "Conversion guide v1 with worked examples", status: todo, outputs: [conversion-guide.md]}
+
+  - id: E
+    title: Converted armies (units with no period entry)
+    units:
+      - {id: E01, title: "Space Marines (Primaris and later units)", status: todo}
+      - {id: E02, title: "Blood Angels, Dark Angels, Space Wolves, Black Templars, Deathwatch", status: todo}
+      - {id: E03, title: "Grey Knights", status: todo}
+      - {id: E04, title: "Adepta Sororitas", status: todo}
+      - {id: E05, title: "Adeptus Custodes", status: todo}
+      - {id: E06, title: "Adeptus Mechanicus", status: todo}
+      - {id: E07, title: "Astra Militarum", status: todo}
+      - {id: E08, title: "Imperial Knights and Chaos Knights", status: todo}
+      - {id: E09, title: "Imperial Agents", status: todo}
+      - {id: E10, title: "Chaos Space Marines", status: todo}
+      - {id: E11, title: "Death Guard, Thousand Sons, World Eaters, Emperor's Children", status: todo}
+      - {id: E12, title: "Chaos Daemons", status: todo}
+      - {id: E13, title: "Aeldari (with Harlequins and Ynnari)", status: todo}
+      - {id: E14, title: "Drukhari", status: todo}
+      - {id: E15, title: "Necrons", status: todo}
+      - {id: E16, title: "Orks", status: todo}
+      - {id: E17, title: "T'au Empire", status: todo, note: "No period codex to anchor on; fully converted"}
+      - {id: E18, title: "Tyranids", status: todo}
+      - {id: E19, title: "Genestealer Cults", status: todo}
+      - {id: E20, title: "Leagues of Votann", status: todo, note: "No period equivalent; fully converted"}
+
+  - id: F
+    title: Readable books
+    units:
+      - {id: F1, title: "One readable page per faction, generated from the data", status: todo}
+      - {id: F2, title: "Combined conversion handbook", status: todo}
+
+  - id: G
+    title: Site and army builder (follow-on project)
+    units:
+      - {id: G1, title: "Data bundle and loader (one JSON build of rules and factions)", status: todo, note: "Preview (2026-12-22): all 68 lists load in the builder; variant lists are laid over their parent codex by site/build.py. Per-model equipment, platoons, army-wide choices (vows, traits, doctrines as a record only), unit limits. Changes a supplement gives only in words are shown as notes, not enforced."}
+      - {id: G2, title: "Rules reference site (search, cross-links, unit pages)", status: todo}
+      - {id: G2a, title: "Learn-to-play guide: follow the game in the order it is played", status: done, note: "Owner feedback on the preview (2026-12-22): the rules section feels too loose. It is a searchable pile of rules with no way to follow the game sequence, learn the game or see how a game is actually played. Wanted: (1) a guided path from setting up a battle through one full game turn (Movement, Shooting, Assault, Morale) to working out the winner, each step linking to its rules; (2) a turn-sequence view that can be followed at the table; (3) a short first-game walkthrough with a worked example. Rule lookup stays as the reference underneath. Source: rules/the-turn.yaml and each chapter's sequence block", result: "bok/guide/learn-to-play.yaml (26 steps, each linked to its rules; worked exchange checked against the army lists) -> bok/learn-to-play.md and the Learn tab of the preview (path, turn tracker, dice). Built by scripts/render_guide.py"}
+      - {id: G3, title: "Army builder: unit cards, upgrade groups, live points", status: todo, note: "Preview (2026-12-22): all 68 lists load in the builder; variant lists are laid over their parent codex by site/build.py. Per-model equipment, platoons, army-wide choices (vows, traits, doctrines as a record only), unit limits. Changes a supplement gives only in words are shown as notes, not enforced."}
+      - {id: G4, title: "List validation: Force Organisation chart, 0-1 limits, armoury caps", status: todo, note: "Preview (2026-12-22): all 68 lists load in the builder; variant lists are laid over their parent codex by site/build.py. Per-model equipment, platoons, army-wide choices (vows, traits, doctrines as a record only), unit limits. Changes a supplement gives only in words are shown as notes, not enforced."}
+      - {id: G5, title: "Print view and shareable lists", status: todo}
+
+decisions:
+  - "2026-12-21: Units with a period codex entry keep that entry; only new units are converted."
+  - "2026-12-21: Modern-only mechanics are translated into 4th edition idioms (special rules, wargear, traits)."
+  - "2026-12-21: Outputs are structured YAML, a readable reference and, later, a site with an army builder."
+  - "2026-12-21: Baseline is the 2004 launch state; these are all the codexes available."
+  - "2026-12-22: Where two printings exist the later one is the source. Trial assault and vehicle rules are archived."
+
+  - "2026-12-22: Subagents approved; books are extracted in parallel waves and checked centrally before being marked done."
+  - "2026-12-22: Lenient conversion. Pick from tables, snap to what exists, price in bands, fix by nudging. The builder enforces structure only and warns about the rest."
+  - "2026-12-22: Ambiguous period restrictions take the permissive reading (relics: one of each per army), shown as a builder warning."
+
+  - "2026-12-22: Rescans come later. Every gap is tracked in MISSING.md; missing values get flagged placeholders, with a provisional value where a number is needed."
+  - "2026-12-22: The unit skeleton is a set of guidelines for adapted and custom units. Points are ranges with a default, not fixed values."
+  - "2026-12-22: No more than five special rules per converted or custom unit; aim for four or fewer. Army-wide rules do not count."
+
+  - "2026-12-22: When a unit exists in more than one source, every version is kept as its own entry with the source in its title. This replaces 'the later printing is the source'."
+  - "2026-12-22: Books added: Codex Tau Empire (4th ed), Codex Eldar (4th ed), Codex Space Wolves (3rd ed), 3rd edition rulebook (163 pages), a second Daemonhunters scan. The second Witch Hunters file is identical to the first."
+
+open_questions:
+  - "Eldar bright lance is printed Assault 1 in the codex; the 4th edition rulebook example says Heavy 1, Lance. Recorded as printed. Which should the list use?"
+  - "Blood Angels, Dark Angels and Armageddon were written against the older Space Marines codex: confirm they should build on the 4th edition codex."
+  - "Modern datasheets: will you supply the Faction Pack PDFs, or should I fetch the free downloads?"
+  - "Drop pod: the Deathwind launcher is recorded as replacing the storm bolter; the book only says the pod 'can be upgraded to carry' it."
+  - "2026-12-22: Books are the main source. Outside data (New Recruit 3rd edition files) is used to cross-check and to fill missing pages provisionally; it never overwrites a printed value."
+  - "2026-12-22: 11th edition datasheets and points are read from Wahapedia; detachments and stratagems from the official Faction Packs."
+  - "2026-12-22: No stratagem mechanic or command points in conversions. A modern stratagem tied to a unit may become that unit's ability (at most one per unit, once per game or a paid upgrade, inside the 4-5 special rules cap); a detachment may carry one the same way in its trait option; generic and core stratagems are dropped. Period stratagems (Cities of Death) are extracted as written if the book turns up."
+
+log:
+  - "2026-12-22: A1-A3 done. 59 books indexed, all text extracted, core rules written and checked."
+  - "2026-12-22: Plan created."
+  - "2026-12-22: MISSING.md created (2 page ranges, 4 books, 67 placeholders, 8 judgement calls). Skeleton revised to v0.2: classes with cost ranges, step and option ranges, five-rule cap, custom-unit checklist."
+  - "2026-12-22: Wave 1 of subagents: Space Marines traits and characters, Necrons, Tyranids, Orks, Eldar, Daemonhunters. All validate; one page per book spot-checked centrally against the scan with no mismatches. Unit skeleton draft v0.1 written."
+  - "2026-12-22: A4 done (all five tables match the page images). B1-B4 and B6 done: schema, Space Marines armoury, wargear, psychic powers and all 27 unit entries, validator and page generator. Summary page (p. 41) used to cross-check every profile."
+  - "2026-12-22: Waves 2 and 3 of subagents: Assassins, Blood Angels, Dark Angels, Craftworld Eldar, Dark Eldar, Witch Hunters, Imperial Guard (2003 and 1999), Chaos Space Marines (2002 and 1999), Space Marines 3rd ed., Space Wolves, Tau Empire, Eldar 4th ed., 3rd edition rulebook reference. 20 lists, 462 units, all validate; one page per book compared centrally with the scan, no mismatches. Four extractors (Tau, Eldar 4th, Space Wolves, Chaos 1999) hit a usage limit after finishing their files but before their closing notes; see MISSING.md."
+  - "2026-12-22: A6 done: 98 units exist in more than one list of the same army; each of their 198 entries has a title with its source (versions.yaml). Daemonhunters armoury filled from the second scan. Ork and basic weapon profiles filled from the 3rd edition weapons table."
+  - "2026-12-22: Outside sources searched (official free downloads and public reference pages). Dark Eldar special characters and the Ork mega blasta filled provisionally from the New Recruit 3rd edition data files. Finding for D1: the free 11th edition Faction Packs do not contain full datasheets. See MISSING.md, Outside sources searched."
+  - "2026-12-22: Cross-check started (A7): Space Wolves and Chaos Space Marines 1999, 30 entries, 3 differences, all confirmed for the book against the scan (Long Fang Ld 9, Exterminator BS 4, Daemon Prince 85 points BS 0). D1 started: four Space Marine 11th edition anchor datasheets stored under modern/."
+  - "2026-12-22: MISSING.md rebuilt (at a glance, what only the owner can supply, decisions, resolved, cross-check status). 32 placeholders closed or given a value from the library: 3rd edition rulebook weapons table and Battle Honours page, the space-marines-3e list, later codexes of the same army. Placeholders 76 -> 45 (30 blank on missing pages or the missing article, 7 provisional, 6 awaiting a decision, 1 waiting on a book already in the library, 1 optional)."
+  - "2026-12-22: Two Dark Eldar files uploaded. One is identical to the scan already in the library. The other is the second printing (53 pages): its pp. 36-39 fill Vect, Kruellagh and Lelith in the 1998 list, and it is a different list in its own right (new plan step C33)."
+  - "2026-12-22: Complete 3rd edition rulebook uploaded (292 pages). Space Marine and Imperial Guard rulebook lists extracted from page images as versions space-marines-rb3 and imperial-guard-rb3; Ork Lootas and Looted Vehicle options filled from them. 22 lists, 100 units with more than one version."
+  - "2026-12-22: C32 done. Seven more 3rd edition rulebook lists extracted by four subagents (Dark Eldar, Tyranids, Eldar, Chaos Space Marines, Orks, Sisters of Battle, Heroes of the Imperium); all validate and each list's summary page was compared centrally with the scan, no mismatches. A third Dark Eldar upload turned out to be a sharper scan of the second printing (kept as the image source for C33)."
+  - "2026-12-22: Wave 4 (five subagents): Dark Eldar second printing, Codex Armageddon (4 lists), Codex Eye of Terror (4 lists), Catachans, Feral Orks, Harlequins, Genestealer Cult. 13 lists; all validate; nine pages compared centrally with the scans, no mismatches. Codex Eldar pp. 36-37 filled from the owner's photographs (20 entries)."
+  - "2026-12-22: Complete scan of Codex Armageddon added: Hive Gang Militia, Planetary Defence force rules and heavy stubber filled from printed p. 30; p. 31 has no rules. Collated complete PDFs built with scripts/collate.py for Codex Eldar 3rd ed. (two photographs inserted), Codex Daemonhunters (p. 16 from the second scan) and Codex Dark Eldar 1998 (pp. 36-39 from the second printing)."
+  - "2026-12-22: Citadel Journal 41 added: Genestealer Cult part two extracted (errata applied to part one, special characters, missions, Invasion Force variant list as genestealer-invasion-force). White Dwarf 270 (UK) added: Kult of Speed Warboss on a warbike extracted. White Dwarf 266 uploaded is the US edition and lacks the Dark Angels article; the UK edition is still needed."
+  - "2026-12-22: Wave 5 (five subagents): Combat Patrol and Kill-team, special missions and campaigns (112 new rules); Chapter Approved 2002, 2003 and 2004 (17 lists, three article indexes, 60 additions). Dark Angels Codex Update found in Chapter Approved 2004 pp. 114-115 and extracted centrally as dark-angels-update. Validator now resolves items through grandparent lists."
+  - "2026-12-22: Resumed. Seven 4th edition codexes extracted (192 units) by subagents, validated and spot-checked: orks-4e, tyranids-4e, chaos-space-marines-4e, chaos-daemons-4e, dark-angels-4e, black-templars-4e, blood-angels-4e."
+  - "2026-12-22: Preview site built (builder, datasheets, rules, library) for Codex Space Marines 4th ed. Owner feedback recorded as G2a: the rules section needs a learn-to-play path and a followable game sequence."

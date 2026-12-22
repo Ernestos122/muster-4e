@@ -1,0 +1,18 @@
+# Kroot Mercenaries Troops (Chapter Approved 2004, p. 36). Profiles read at 160 dpi.
+units:
+  - id: kroot-carnivore-kindred
+    name: Kroot Carnivore Kindred
+    title: "Kroot Carnivore Kindred (Chapter Approved 2004)"
+    slot: Troops
+    page: 36
+    unit_type: infantry
+    profiles:
+      - {name: Kroot, points: 8, WS: 4, BS: 3, S: 4, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Shaper, points: "+21", upgrade_cost: 21, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 8, Sv: "6+"}
+    size: {min: 10, max: 20, text: "10-20 Kroot, one of whom must be a Shaper"}
+    equipment: [kroot-rifle]
+    options:
+      - {id: shaper, kind: upgrade, who: {models: 1}, required: true, becomes: Shaper, points: 21, unlocks: armoury, wargear_points_cap: 40}
+    rules: [km.eaters-of-the-dead, km.fieldcraft, km.infiltrate]
+    notes:
+      - The entry offers no grenades and no adaptation.

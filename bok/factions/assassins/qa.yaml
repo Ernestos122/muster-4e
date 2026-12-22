@@ -1,0 +1,18 @@
+# Chapter Approved - Codex: Assassins Q&A (v2.0), 1 page. Source text: text/qa-assassins-v2/ (text layer).
+# Rulings summarised in plain words. Written under 3rd edition.
+# `superseded_by` marks rulings a 4th edition core rule clearly replaces (none here);
+# `consistent_with` marks rulings the 4th edition core rules also reach.
+# `applies_to` is a unit, item or rule id from this faction, or a list of them.
+- applies_to: [asn.marksman, vindicare-assassin]
+  question: Marksman lets the Vindicare target any model regardless of targeting restrictions. Can he shoot into a close combat?
+  ruling: Yes. He still needs a line of sight to the model, which is hard to get into a combat.
+  note: A deliberate exception to the core rule that units locked in combat cannot be chosen as targets (assault.shooting-and-combat); that rule is the same in 4th edition, so the ruling stands. The answer quotes his cost as 110 points, matching 50 + 60.
+  exception_to: assault.shooting-and-combat
+- applies_to: [exitus-rifle, shield-breaker]
+  question: Does a Shield-breaker round negate a Terminator's 5+ invulnerable save?
+  ruling: Yes.
+  note: Terminator armour is wargear, so this follows from the round's own wording; saves that are part of a model's profile are still taken.
+- applies_to: [neural-shredder, callidus-assassin]
+  question: When a neural shredder hits a Tyranid near a Synapse creature, whose Leadership is used to work out wounds?
+  ruling: The creature's own basic Leadership. Synapse does not change Leadership; it only makes broods pass Morale checks automatically.
+  note: Still true of the Tyranid list in the BOK (tyr.synapse-creature gives automatic passes, not a Leadership value).

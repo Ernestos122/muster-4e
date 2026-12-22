@@ -1,0 +1,90 @@
+# Eldar ranged weapons (Codex Eldar 4th edition reference page, p. 68, checked line by line against
+# the weapon table on p. 22 and the profiles on the unit pages). All read from the page images.
+# Ids and names match factions/eldar/weapons.yaml where the weapon is the same thing; the numbers are this book's.
+# "G" ranges are Guess ranges (barrage weapons). wargear_page = the page with the weapon's own entry.
+page: 68
+ranged:
+  - {id: avenger-shuriken-catapult, name: Avenger shuriken catapult, range: 18, S: 4, AP: 5, type: Assault 2, wargear_page: 30}
+  - {id: paired-avenger-shuriken-catapults, name: Avenger shuriken catapults (paired), range: 18, S: 4, AP: 5, type: Assault 4, wargear_page: 64, on_summary: false, note: "A Dire Avenger Exarch's two shuriken catapults count as one Assault 4 Avenger shuriken catapult (p. 64); Asurmen's wrist-mounted pair is the same (p. 55)."}
+  - {id: bright-lance, name: Bright lance, range: 36, S: 8, AP: 2, type: Heavy 1, traits: [weapons.lance], wargear_page: 22}
+  - {id: d-cannon, name: D-cannon (distort cannon), range: G24, S: X, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.barrage], printed_range: "G24\"", special: true, wargear_page: 45, rule: "Wounds on 2+; a to-wound roll of 6 causes Instant Death whatever the Toughness. Against an Armour Value roll a D6: 3-4 glancing hit, 5-6 penetrating hit."}
+  - {id: death-spinner, name: Death spinner, range: 12, S: 6, AP: "-", type: Assault 2, wargear_page: 36}
+  - {id: dragons-breath-flamer, name: Dragon's breath flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], wargear_page: 32}
+  - {id: exarch-death-spinner, name: Exarch death spinner (paired), printed_name: Exarch deathspinner, range: 12, S: 6, AP: "-", type: Assault 4, wargear_page: 65, note: "A Warp Spider Exarch with a second death spinner (p. 65)."}
+  - {id: firepike, name: Firepike, range: 18, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], wargear_page: 32}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], wargear_page: 22}
+  - {id: fusion-gun, name: Fusion gun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], wargear_page: 32}
+  - {id: fusion-pistol, name: Fusion pistol, range: 6, S: 8, AP: 1, type: Pistol, traits: [weapons.melta], wargear_page: 48}
+  - {id: hawks-talon, name: Hawk's Talon, range: 24, S: 5, AP: 5, type: Assault 3, wargear_page: 35}
+  - {id: lasblaster, name: Lasblaster, range: 24, S: 3, AP: 5, type: Assault 2, wargear_page: 35}
+  - {id: laser-lance, name: Laser lance, range: 6, S: 6, AP: 4, type: Assault 1, traits: [weapons.lance], wargear_page: 37, note: "Also a Strength 6 power weapon on a turn its bearer charges; see wargear.yaml."}
+  - id: eldar-missile-launcher
+    name: Eldar missile launcher
+    wargear_page: 22
+    modes:
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+      - {name: Plasma, range: 48, S: 4, AP: 4, type: Heavy 1, traits: [weapons.blast, weapons.pinning]}
+  - id: prism-cannon
+    name: Prism cannon
+    special: true
+    wargear_page: 43
+    modes:
+      - {name: Focussed, range: 60, S: 9, AP: 2, type: Heavy 1, traits: [weapons.blast]}
+      - {name: Dispersed, range: 60, S: 5, AP: 4, type: Heavy 1, traits: [weapons.large-blast]}
+    rule: "Prism cannons with line of sight to each other may combine beams; see wargear.yaml."
+  - {id: pulse-laser, name: Pulse laser, range: 48, S: 8, AP: 2, type: Heavy 2, wargear_page: 42}
+  - {id: ranger-long-rifle, name: Ranger long rifle, range: 36, S: X, AP: 6, type: Heavy 1, traits: [weapons.sniper, weapons.pinning], special: true, wargear_page: 38, rule: "A to-hit roll of 6 makes that shot AP 1; in a Pathfinder unit a to-hit roll of 5 or 6 does."}
+  - {id: reaper-launcher, name: Reaper launcher, range: 48, S: 5, AP: 3, type: Heavy 2, wargear_page: 34}
+  - {id: scatter-laser, name: Scatter laser, range: 36, S: 6, AP: 6, type: Heavy 4, wargear_page: 22}
+  - {id: singing-spear, name: Singing spear (thrown), range: 12, S: X, AP: 6, type: Assault 1, special: true, wargear_page: 27, note: "Wounds on 2+; Strength 9 against vehicles. See wargear.yaml."}
+  - {id: shadow-weaver, name: Shadow weaver, range: G48, S: 6, AP: "-", type: Heavy 1, traits: [weapons.blast, weapons.barrage], printed_range: "G48\"", wargear_page: 45}
+  - {id: shrieker-cannon, name: Shrieker cannon, range: 24, S: 6, AP: 5, type: Assault 3, traits: [weapons.pinning], wargear_page: 49}
+  - {id: shuriken-cannon, name: Shuriken cannon, range: 24, S: 6, AP: 5, type: Assault 3, wargear_page: 22}
+  - {id: shuriken-catapult, name: Shuriken catapult, range: 12, S: 4, AP: 5, type: Assault 2, wargear_page: 22}
+  - {id: shuriken-pistol, name: Shuriken pistol, range: 12, S: 4, AP: 5, type: Pistol, wargear_page: 22}
+  - {id: spinneret-rifle, name: Spinneret rifle, range: 18, S: 6, AP: 1, type: Assault 1, traits: [weapons.pinning], wargear_page: 36}
+  - {id: star-lance, name: Star lance, range: 6, S: 8, AP: 4, type: Assault 1, traits: [weapons.lance], wargear_page: 37, note: "A laser lance with Strength 8 in every case, including when used as a power weapon on the charge."}
+  - {id: starcannon, name: Starcannon, range: 36, S: 6, AP: 2, type: Heavy 2, wargear_page: 22}
+  - {id: sunrifle, name: Sunrifle, range: 24, S: 3, AP: 5, type: Assault 6, traits: [weapons.pinning], wargear_page: 35}
+  - {id: tempest-launcher, name: Tempest launcher, range: G36, S: 4, AP: 3, type: Heavy 2, traits: [weapons.blast, weapons.barrage], printed_range: "G36\"", wargear_page: 34}
+  - {id: triskele, name: Triskele, range: 12, S: 3, AP: 2, type: Assault 3, wargear_page: 31, note: "Also a power weapon in close combat."}
+  - {id: vibro-cannon, name: Vibro cannon, range: 36, S: 4, AP: "-", type: Heavy 1, traits: [weapons.pinning], special: true, wargear_page: 45, rule: "Fires along a 36\" line; see wargear.yaml."}
+  - {id: wraithcannon, name: Wraithcannon, range: 12, S: X, AP: 2, type: Assault 1, special: true, wargear_page: 46, rule: "Wounds on 2+; a to-wound roll of 6 causes Instant Death whatever the Toughness. Against an Armour Value roll a D6: 3-4 glancing hit, 5-6 penetrating hit."}
+
+  # ---- Profiles printed on unit and character pages only (not on the p. 68 reference page) ----
+  - {id: wailing-doom, name: The Wailing Doom, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], wargear_page: 24, on_summary: false}
+  - {id: swooping-hawk-grenade-pack, name: Swooping Hawk grenade pack, range: "n/a", S: 4, AP: 5, type: Large Blast, traits: [weapons.large-blast], wargear_page: 35, on_summary: false, note: "Dropped when the unit arrives by Deep Strike; see wargear.yaml."}
+  - {id: maugetar, name: The Maugetar, range: 36, S: 6, AP: 5, type: Assault 4, traits: [weapons.pinning, weapons.rending], wargear_page: 57, on_summary: false, note: "Maugan Ra only; also counts as an executioner in close combat."}
+  - {id: silent-death, name: The Silent Death, range: 12, S: 5, AP: 2, type: Assault 3, wargear_page: 55, on_summary: false, derived: true, note: "Jain Zar only. The book says only 'a triskele with S5'; range, AP and type are the triskele's."}
+  - {id: eye-of-wrath, name: The Eye of Wrath, range: "n/a", S: 6, AP: 3, type: Large Blast, traits: [weapons.large-blast], wargear_page: 53, on_summary: false, note: "Prince Yriel only; once per game in an assault, centred on himself. See units-special-characters.yaml."}
+
+psychic_attacks:                   # shooting profiles of psychic powers; rules in psychic.yaml
+  - {id: destructor, name: Destructor, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], wargear_page: 28, on_summary: false}
+  - {id: eldritch-storm, name: Eldritch Storm, range: 18, S: 3, AP: "-", type: "Pinning, Large Blast", traits: [weapons.large-blast, weapons.pinning], wargear_page: 28, on_summary: false}
+
+ordnance: []
+twin_linked_variants: [twin-linked-shuriken-catapults, twin-linked-shuriken-cannons, twin-linked-scatter-lasers, twin-linked-eldar-missile-launchers, twin-linked-starcannons, twin-linked-bright-lances]   # base profile plus weapons.twin-linked
+
+close_combat:          # "core" names a row of the rulebook table assault.special-attacks; codex effects are in wargear.yaml
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: witch-blade, core: "Witchblade", note: "The codex sends the reader to the rulebook for it (p. 27)."}
+  - {id: singing-spear, core: "Witchblade", note: "Two-handed; Strength 9 against vehicles; see wargear.yaml"}
+  - {id: scorpion-chainsword, core: "Close combat weapon", note: "+1 Strength; see wargear.yaml"}
+  - {id: biting-blade, core: "Close combat weapon", note: "Two-handed, +1 Strength and more per hit; see wargear.yaml"}
+  - {id: chainsabres, core: "Close combat weapon", note: "+1 Attack, re-rolls to hit and to wound; see wargear.yaml"}
+  - {id: scorpions-claw, core: "Power fist or claw", note: "Also fires as a shuriken catapult; see wargear.yaml"}
+  - {id: executioner, core: "Power weapon", note: "+2 Strength, two-handed; see wargear.yaml"}
+  - {id: mirrorswords, core: "Power weapon", note: "+2 Attacks instead of +1 for the second weapon; see wargear.yaml"}
+  - {id: triskele, core: "Power weapon", note: "Also thrown; ranged profile above"}
+  - {id: diresword, core: "Power weapon", note: "Extra effect in wargear.yaml"}
+  - {id: powerblades, core: "Power weapon", note: "+1 Attack; see wargear.yaml"}
+  - {id: laser-lance, core: "Power weapon", note: "Strength 6 power weapon only on a turn the bearer charges; see wargear.yaml"}
+  - {id: star-lance, core: "Power weapon", note: "As laser lance at Strength 8; see wargear.yaml"}
+  - {id: harlequins-kiss, core: "Rending", note: "A close combat weapon whose bearer's attacks are Rending"}
+  - {id: mandiblaster, core: null, note: "+1 Attack; see wargear.yaml"}
+  - {id: wraithsword, core: null, note: "Re-roll misses in close combat; see wargear.yaml"}
+  - {id: sword-of-asur, core: "Power weapon", note: "Asurmen's diresword; re-rolls misses"}
+  - {id: fire-axe, core: null, note: "Fuegan; +1 Strength and attacks as a monstrous creature"}
+  - {id: spear-of-twilight, core: "Witchblade", note: "Prince Yriel; a singing spear that ignores armour saves"}
+  - {id: staff-of-ulthamar, core: null, note: "Eldrad; wounds on 2+ and ignores armour saves"}

@@ -1,0 +1,65 @@
+# Witch Hunters Troops (Codex Witch Hunters, p. 34). All numbers read from page images
+# and cross-checked against the reference page (p. 48).
+units:
+  - id: battle-sisters-squad
+    name: Battle Sisters Squad
+    title: "Battle Sisters Squad (Codex Witch Hunters)"
+    slot: Troops
+    page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Battle Sister, points: 11, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Superior, points: 25, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 9, Sv: "3+", upgrade_only: true, printed_points: "+14"}
+    size: {min: 10, max: 20, text: "Sister Superior and 9-19 Battle Sisters"}
+    equipment: [bolter]
+    faith: {faithful: {requires: {option: veteran-superior}}, faith_points: 1}
+    options:
+      - {id: superior-pistol-and-ccw, kind: swap, who: {named: Sister Superior}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: storm-bolter, points: 5}]
+      - {id: heavy-flamer, kind: swap, who: {models: 1}, gives_up: [bolter], takes: [heavy-flamer], points: 12, requires: {option_models_max: {special-weapon: 1}}, unclear: true, note: "The book allows the heavy flamer 'if only one special weapon is taken'. Reading used: at most one special weapon, so a squad with none may also take it."}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: imagifer, kind: upgrade, who: {models: 1}, becomes: Imagifer, takes: [simulacrum-imperialis], points: 20, excludes: {option: [special-weapon, heavy-flamer], scope: same-model}}
+      - {id: veteran-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Superior, points: 14, unlocks: armoury}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+    rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+    notes:
+      - The Sister Superior has the Battle Sister profile and price until she is upgraded to Veteran Superior (+14, 25 in all). The reference page prints the upgraded line under the name "Sister Superior".
+      - The weapon options say a Sister "may be armed with" the weapon; read here as replacing her bolter.
+      - Two special weapons, or one special weapon and one heavy flamer.
+      - The Imagifer must be a Battle Sister without a special weapon or heavy flamer.
+      - A Veteran Superior is Faithful and adds 1 Faith Point; without her the squad is Faithful only while a Faithful character is with it.
+      - The entry lists no heavy bolter or multi-melta for this squad.
+
+  - id: inquisitorial-storm-troopers
+    name: Inquisitorial Storm Troopers
+    slot: Troops
+    page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Storm Trooper, points: 10, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Veteran, points: 20, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "4+", upgrade_only: true, printed_points: "+10"}
+    size: {min: 5, max: 10, text: "5-10 Storm Troopers"}
+    equipment: [hellgun, targeter, frag-grenades]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [hellgun, targeter]
+        choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: grenade-launcher, points: 10}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: veteran, kind: upgrade, who: {models: 1}, becomes: Veteran, points: 10, unlocks: armoury}
+      - {id: adeptus-arbites, kind: swap, who: all, gives_up: [hellgun, targeter], takes: [shotgun], points: 0}
+    transport:
+      - {unit: rhino, points: 50}
+      - {unit: chimera, points: 70}
+    rules: [wh.transports]
+    notes:
+      - The Veteran is one Storm Trooper upgraded for +10 points (20 in all); he gains +1 Attack and may take any equipment from the Armoury.
+      - "Adeptus Arbites (designers' note): the squad may stand for Arbites by giving every trooper a shotgun in place of hellgun and targeter at no cost; all other options stay the same."
+      - A Chimera quoted at +70 must then buy a turret weapon for +10; see transports.yaml.

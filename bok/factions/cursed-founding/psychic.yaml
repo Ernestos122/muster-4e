@@ -1,0 +1,16 @@
+# Cursed Founding psychic power (Chapter Approved 2004, p. 5).
+page: 5
+rules:
+  - Howl of the Cursed replaces the Librarian's Smite power at no extra points cost.
+powers:
+  - id: howl-of-the-cursed
+    name: Howl of the Cursed
+    page: 5
+    cost: [0, null]
+    replaces: smite
+    phase: shooting
+    summary: Used in place of shooting after a successful Psychic test. Every enemy squad with at least one model within 6" of the Librarian must take a Morale check or fall back; line of sight is not needed.
+    points:
+      - Units that ignore Morale checks are immune.
+      - It cannot be used while the Librarian is in an assault or falling back.
+    see_also: [characters.psychic-powers, morale.morale-check]

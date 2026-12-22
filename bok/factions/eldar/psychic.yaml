@@ -1,0 +1,93 @@
+# Eldar psychic powers (Codex Eldar). Costs read from the armoury page image (p. 5).
+# The descriptions are on printed p. 37, which is missing from the scan; they were read from the owner's
+# photograph of that page (2026-12-22). "qa_notes" keeps what the Q&A adds.
+# cost is [points, null]; the second slot is unused and kept for format compatibility.
+page: 37
+cost_page: 5
+rules:
+  - A Farseer must buy between one and four Farseer powers (pp. 5, 8).
+  - A Warlock may buy a single Warlock power (pp. 5, 9).
+  - A psyker uses one power per turn; a Farseer with spirit stones may use two different powers per turn (p. 35).
+  - Farseer powers work as described in the Psychic Powers section of the rulebook unless their entry says otherwise (p. 37).
+  - A Warlock's power is permanently in effect and needs no Psychic test. It still counts as a psychic power in every other way (it cannot affect an enemy immune to psychic powers) and the Warlock counts as a psyker (p. 37).
+powers:
+  - id: eldritch-storm
+    name: Eldritch Storm
+    user: Farseer
+    cost: [35, null]
+    page: 37
+    source: "Printed p. 37, read from the owner's photograph of the page (the page is missing from the scan)"
+    phase: shooting
+    summary: "Used in the Shooting phase instead of firing a weapon. Place the large Ordnance Blast template on an enemy unit within 18 inches; every model touched takes a Strength 3 hit with no AP, and the unit must pass a Pinning test."
+    points:
+      - "A vehicle touched by the template takes a hit with 2D6 armour penetration (2D6 only, not 2D6+3) and is spun to face a random direction."
+    profile: {range: 18, S: 3, AP: "-", template: "large ordnance blast"}
+    see_also: [morale.pinning]
+  - id: fortune
+    name: Fortune
+    user: Farseer
+    cost: [20, null]
+    page: 37
+    source: "Printed p. 37, read from the owner's photograph of the page (the page is missing from the scan)"
+    phase: start of turn
+    summary: "Used at the start of the Eldar turn on one Eldar unit with a model within 6 inches of the Farseer (his own unit is allowed). That unit may re-roll failed armour and cover saves until the start of the next Eldar turn."
+    qa_notes: ["Re-rolls of armour and cover saves; the Q&A extends this to invulnerable saves.", "No effect on vehicles (Q&A)."]
+  - id: guide
+    name: Guide
+    user: Farseer
+    cost: [30, null]
+    page: 37
+    source: "Printed p. 37, read from the owner's photograph of the page (the page is missing from the scan)"
+    phase: start of turn
+    summary: "Used at the start of the Eldar turn on one Eldar unit with a model within 6 inches of the Farseer (his own unit is allowed). That unit may re-roll missed shooting to-hit rolls until the start of the next Eldar turn."
+    points:
+      - "With a guess-range weapon such as a D-cannon, the Scatter dice may be re-rolled if the first roll is not a hit."
+    qa_notes: ["May affect vehicles (Q&A)."]
+  - id: mind-war
+    name: Mind War
+    user: Farseer
+    cost: [15, null]
+    page: 37
+    source: "Printed p. 37, read from the owner's photograph of the page (the page is missing from the scan)"
+    phase: shooting
+    summary: "Used in the Shooting phase instead of firing a weapon, against one enemy model within 18 inches and in line of sight. Each player rolls a D6 and adds his model's Leadership; the target loses one Wound for each point the Farseer wins by, with no armour save."
+    points:
+      - "No effect on a draw or if the Farseer scores lower."
+    qa_notes: ["Used instead of shooting, so not while the Farseer is in close combat (Q&A).", "The Farseer chooses the target model and needs line of sight to it (Q&A).", "Can cause several wounds; each is saved separately (Q&A)."]
+  - id: conceal
+    name: Conceal
+    user: Warlock
+    cost: [20, null]
+    page: 37
+    source: "Printed p. 37, read from the owner's photograph of the page (the page is missing from the scan)"
+    summary: "The Warlock's whole squad has a 5+ cover save."
+    points:
+      - "If the squad is also in real cover it still uses only one cover save."
+    see_also: [shooting.cover-saves]
+    qa_notes: ["Always in effect; a psychic hood is used against it at the start of the Space Marine turn (Q&A)."]
+  - id: destructor
+    name: Destructor
+    user: Warlock
+    cost: [15, null]
+    page: 37
+    source: "Printed p. 37, read from the owner's photograph of the page (the page is missing from the scan)"
+    phase: shooting
+    summary: "Used in the Shooting phase instead of firing a weapon, as a normal shooting attack with the flamer template: Strength 5, AP 4, Assault 1."
+    profile: {range: "Template", S: 5, AP: 4, type: "Assault 1"}
+    qa_notes: ["Declared when used; no Psychic test (Q&A)."]
+  - id: embolden
+    name: Embolden
+    user: Warlock
+    cost: [10, null]
+    page: 37
+    source: "Printed p. 37, read from the owner's photograph of the page (the page is missing from the scan)"
+    summary: "The Warlock and his squad may re-roll failed Morale checks and Pinning tests."
+    qa_notes: ["Always in effect (Q&A)."]
+  - id: enhance
+    name: Enhance
+    user: Warlock
+    cost: [15, null]
+    page: 37
+    source: "Printed p. 37, read from the owner's photograph of the page (the page is missing from the scan)"
+    summary: "Every model in the Warlock's squad, the Warlock included, has +1 Weapon Skill and +1 Initiative. Not cumulative."
+    qa_notes: ["Boosts Weapon Skill; not cumulative (Q&A).", "Chapter Approved 2004 (PDF p. 113) reprints a corrected version of this entry."]

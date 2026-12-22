@@ -1,0 +1,165 @@
+# Ork Elites (Codex Orks 2008, army list pp. 98-99; unit pages 33, 38-39, 42-45). All numbers read
+# from the page images; profiles agree between unit pages and army list entries.
+# Boss Snikrot (an 85-point leader for one Kommando mob) is in units-special-characters.yaml.
+_nob_kit: &nob_kit_note "Nob upgrades are bought per model and need not match across the mob."
+units:
+  - id: nobz
+    name: Nobz
+    slot: Elites
+    page: 98
+    rules_page: 33
+    unit_type: infantry
+    profiles:
+      - {name: Nob, points: 20, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+      - {name: Painboy, points: 30, points_is_upgrade: true, upgrade_of: Nob, rules_page: 38, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 3, max: 10, text: "3 to 10 Nobz"}
+    equipment: [slugga, choppa]
+    equipment_exceptions:
+      - {who: Painboy, equipment: [doks-tools, urty-syringe]}
+    options:
+      - {id: nob-bikers, kind: upgrade, who: all, becomes: Nob Biker, takes: [warbike], points_per_model: 25, text: "The entire mob may be upgraded to Nob Bikers"}
+      - {id: stikkbombz, kind: add, who: all, takes: [frag-stikkbombz], points_per_model: 1}
+      - {id: choppa-swap, kind: swap, who: any, gives_up: [choppa], choices: [{item: big-choppa, points: 5}, {item: power-claw, points: 25}]}
+      - {id: slugga-swap, kind: swap, who: any, gives_up: [slugga], choices: [{item: twin-linked-shoota, points: 5}, {item: kombi-shoota-rokkit, points: 5}, {item: kombi-shoota-skorcha, points: 5}]}
+      - {id: eavy-armour, kind: add, who: any, takes: [eavy-armour], points_per_model: 5}
+      - {id: bosspole, kind: add, who: any, takes: [bosspole], points_per_model: 5}
+      - {id: waaagh-banner, kind: add, who: any, takes: [waaagh-banner], points_per_model: 15}
+      - {id: ammo-runt, kind: add, who: any, takes: [ammo-runt], points_per_model: 3}
+      - {id: painboy, kind: upgrade, who: {models: 1}, becomes: Painboy, gives_up: [slugga, choppa], takes: [doks-tools, urty-syringe], points: 30}
+      - {id: grot-orderly, kind: add, who: {named: Painboy}, takes: [grot-orderly], points: 5, requires: {option: painboy}}
+      - {id: cybork-bodies, kind: add, who: all, takes: [cybork-body], points_per_model: 5, requires: {option: painboy}, text: "All models in the Painboy's unit may have cybork bodies"}
+    transport:
+      - {unit: trukk, excludes: {option: nob-bikers}}
+      - {unit: battlewagon, excludes: {option: nob-bikers}, note: "As a dedicated transport; it may not have the killkannon upgrade."}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh]
+    notes:
+      - *nob_kit_note
+      - "Nob Bikers (45 points each before other upgrades) ride warbikes: Bikes with +1 Toughness, a 4+ armour save, Exhaust Cloud and twin-linked dakkaguns (p. 46). The entry prints no separate Nob Biker profile."
+      - The Painboy gives the mob Feel No Pain (dok's tools); cybork bodies for the mob are available only if it has a Painboy.
+      - A Waaagh! banner gives the mob +1 Weapon Skill.
+      - May be taken as a Troops choice under Da Big Boss (one mob per Warboss or Ghazghkull).
+      - Trukk capacity is 12 and Battlewagon 20; the entry sets no size limit for taking either.
+
+  - id: meganobz
+    name: Meganobz
+    slot: Elites
+    page: 98
+    rules_page: 39
+    unit_type: infantry
+    profiles:
+      - {name: Meganob, printed_name: Meganobz, points: 40, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "2+"}
+    size: {min: 3, max: 10, text: "3 to 10 Meganobz"}
+    equipment: [mega-armour, frag-stikkbombz]
+    options:
+      - {id: kombi, kind: swap, who: any, gives_up: [twin-linked-shoota], choices: [{item: kombi-shoota-skorcha, points: 5}, {item: kombi-shoota-rokkit, points: 5}], text: "Replaces the twin-linked shoota built into the mega armour"}
+    transport:
+      - {unit: battlewagon, note: "As a dedicated transport; it may not have the killkannon upgrade."}
+      - {unit: trukk, requires: {size_max: 6}}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh, usr.slow-and-purposeful]
+    notes:
+      - Mega armour includes a twin-linked shoota and a power klaw and makes the wearer Slow and Purposeful.
+      - Each Meganob counts as two models in a transport, so six fill a Trukk and ten a Battlewagon.
+      - May be taken as a Troops choice under Da Big Boss (one mob per Warboss or Ghazghkull).
+
+  - id: burna-boyz
+    name: Burna Boyz
+    title: "Burna Boyz (Codex Orks 4th ed.)"
+    slot: Elites
+    page: 98
+    rules_page: 45
+    unit_type: infantry
+    profiles:
+      - {name: Burna Boy, printed_name: Burna Boyz, points: 15, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Mek, points: 0, points_is_upgrade: true, upgrade_of: Burna Boy, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 15, text: "5 to 15 Burna Boyz"}
+    equipment: [burna]
+    equipment_exceptions:
+      - {who: Mek, equipment: [mekboys-tools, kustom-mega-blasta]}
+    options:
+      - {id: meks, kind: upgrade, who: {models: 3}, becomes: Mek, gives_up: [burna], takes: [mekboys-tools, kustom-mega-blasta], points: 0}
+      - {id: mek-weapon, kind: swap, who: {named: Mek}, gives_up: [kustom-mega-blasta], requires: {option: meks}, choices: [{items: [slugga, choppa], points: 0}, {item: big-shoota, points: 0}, {item: rokkit-launcha, points: 5}]}
+      - {id: grot-oiler, kind: add, who: {named: Mek}, takes: [grot-oiler], points_per_model: 5, requires: {option: meks}}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh]
+    notes:
+      - A burna is either a Strength 4, AP 5 template weapon or a power weapon in the assault, not both in one turn.
+      - Up to three Burna Boyz become Meks at no cost; a Mek pays 15 points like any other model.
+      - No transport option and no Nob.
+
+  - id: tankbustas
+    name: Tankbustas
+    title: "Tankbustas (Codex Orks 4th ed.)"
+    slot: Elites
+    page: 99
+    rules_page: 42
+    unit_type: infantry
+    profiles:
+      - {name: Tankbusta, printed_name: Tankbustas, points: 15, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: 10, points_is_upgrade: true, upgrade_of: Tankbusta, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 15, text: "5 to 15 Tankbusta Boyz"}
+    equipment: [rokkit-launcha, tankbusta-bombz]
+    options:
+      - {id: bomb-squigs, kind: add, takes: [bomb-squig], max: 3, points_each: 5}
+      - {id: tankhammers, kind: swap, who: {models: 2}, gives_up: [rokkit-launcha], takes: [tankhammer], points: 0}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 10}
+      - {id: nob-klaw, kind: swap, who: {named: Nob}, gives_up: [rokkit-launcha], takes: [power-claw], points: 15, requires: {option: nob}}
+      - {id: nob-eavy-armour, kind: add, who: {named: Nob}, takes: [eavy-armour], points: 5, requires: {option: nob}}
+      - {id: nob-bosspole, kind: add, who: {named: Nob}, takes: [bosspole], points: 5, requires: {option: nob}}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh, ork4.glory-hogs]
+    unit_rules:
+      - id: ork4.glory-hogs
+        title: Glory Hogs
+        page: 42
+        summary: If an enemy vehicle is in line of sight, the Tankbustas must try to shoot at and/or assault a vehicle, whatever the range. With no vehicle in sight they choose targets normally.
+        see_also: [shooting.choose-target]
+    notes:
+      - Tankbusta bombz work like krak grenades with armour penetration 2D6+6; a tankhammer is two-handed and Strength 10.
+      - No transport option.
+
+  - id: lootas
+    name: Lootas
+    title: "Lootas (Codex Orks 4th ed.)"
+    slot: Elites
+    page: 99
+    rules_page: 43
+    unit_type: infantry
+    profiles:
+      - {name: Loota, printed_name: Lootas, points: 15, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Mek, points: 0, points_is_upgrade: true, upgrade_of: Loota, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 15, text: "5 to 15 Lootas"}
+    equipment: [deffgun]
+    equipment_exceptions:
+      - {who: Mek, equipment: [mekboys-tools, kustom-mega-blasta]}
+    options:
+      - {id: meks, kind: upgrade, who: {models: 3}, becomes: Mek, gives_up: [deffgun], takes: [mekboys-tools, kustom-mega-blasta], points: 0}
+      - {id: mek-weapon, kind: swap, who: {named: Mek}, gives_up: [kustom-mega-blasta], requires: {option: meks}, choices: [{items: [slugga, choppa], points: 0}, {item: big-shoota, points: 0}, {item: rokkit-launcha, points: 5}]}
+      - {id: grot-oiler, kind: add, who: {named: Mek}, takes: [grot-oiler], points_per_model: 5, requires: {option: meks}}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh]
+    notes:
+      - "Deffguns are Heavy D3: one D3 is rolled each Shooting phase for the whole mob's rate of fire, after the target is chosen."
+      - Up to three Lootas become Meks at no cost.
+      - No transport option and no Nob.
+
+  - id: kommandos
+    name: Kommandos
+    title: "Kommandos (Codex Orks 4th ed.)"
+    slot: Elites
+    page: 99
+    rules_page: 44
+    unit_type: infantry
+    profiles:
+      - {name: Kommando, printed_name: Kommandos, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: 10, points_is_upgrade: true, upgrade_of: Kommando, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 15, text: "5 to 15 Kommandos"}
+    equipment: [slugga, choppa, frag-stikkbombz]
+    options:
+      - {id: special-weapons, kind: swap, who: {models: 2}, gives_up: [slugga, choppa], choices: [{item: big-shoota, points: 5}, {item: rokkit-launcha, points: 10}, {item: burna, points: 15}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 10, excludes: {option: boss-snikrot}}
+      - {id: nob-weapon, kind: swap, who: {named: Nob}, gives_up: [choppa], requires: {option: nob}, choices: [{item: big-choppa, points: 5}, {item: power-claw, points: 25}]}
+      - {id: nob-eavy-armour, kind: add, who: {named: Nob}, takes: [eavy-armour], points: 5, requires: {option: nob}}
+      - {id: nob-bosspole, kind: add, who: {named: Nob}, takes: [bosspole], points: 5, requires: {option: nob}}
+      - {id: boss-snikrot, kind: upgrade, choices: [{unit: snikrot, points: 85}], limit_per_army: 1, excludes: {option: nob}, unclear: true, text: "Instead of a Nob, one mob may be led by Boss Snikrot"}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh, usr.infiltrate, usr.move-through-cover]
+    notes:
+      - Infiltrate and Move Through Cover are the rulebook's universal special rules.
+      - "Whether Boss Snikrot is added to the mob or replaces one Kommando is not stated; 'instead of a Nob' is taken to mean he is an extra 85-point model in place of the Nob upgrade."
+      - No transport option.

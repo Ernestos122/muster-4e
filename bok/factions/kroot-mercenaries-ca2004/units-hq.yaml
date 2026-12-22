@@ -1,0 +1,52 @@
+# Kroot Mercenaries HQ (Chapter Approved 2004, p. 35). Profiles read at 160 dpi.
+_hound: &hound {name: Kroot Hound, points: 6, WS: 4, BS: 0, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 8, Sv: "6+"}
+
+units:
+  - id: master-shaper
+    name: Master Shaper
+    title: "Master Shaper (Chapter Approved 2004)"
+    slot: HQ
+    limit: "1"
+    limit_note: "Headed '1 Master Shaper': one in an all-Kroot army (km.call.master-shaper-count)"
+    page: 35
+    unit_type: infantry
+    independent_character: true
+    profiles:
+      - {name: Master Shaper, points: 38, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "5+"}
+      - *hound
+    size: {min: 1, max: 3, text: "Master Shaper and 0-2 Kroot Hounds"}
+    equipment: [kroot-rifle]
+    options:
+      - {id: armoury, kind: armoury, who: {named: Master Shaper}, wargear_points_cap: 80, note: "May replace the Kroot rifle with, or add, items from the Armoury"}
+      - {id: kroot-hounds, kind: add, who: {models: 2}, adds_profile: Kroot Hound, points_per_model: 6}
+      - {id: hyperactive-nymune-organ, kind: skill, who: {named: Master Shaper}, points: 5, takes: [hyperactive-nymune-organ], choices: [{rule: km.hyperactive-nymune-organ}]}
+      - {id: wings, kind: add, who: {named: Master Shaper}, points: 15, takes: [wings], excludes: {option: [kroot-hounds, hyperactive-nymune-organ]}}
+      - {id: minor-psyker-powers, kind: add, who: {named: Master Shaper}, points: null, points_note: "Paid from the 80-point wargear allowance at the prices in the Minor Psyker Powers article", requires: {agreement: both players}, note: "km.kroot-shamans"}
+    rules: [characters.types, km.eaters-of-the-dead, km.fieldcraft, km.infiltrate, km.hounds-and-krootox, km.release-the-hounds, km.kroot-shamans, km.wings]
+    notes:
+      - Wings are allowed only if he has no Kroot Hounds and no hyperactive nymune organ. They work as the Vulture Kindred's.
+      - In an Ork Hybrid army he pays +5 points for the Signature Adaptation.
+
+  - id: shaper-council
+    name: Shaper Council
+    title: "Shaper Council (Chapter Approved 2004)"
+    slot: HQ
+    limit: "0-1"
+    page: 35
+    unit_type: infantry
+    profiles:
+      - {name: Shaper, points: 30, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 9, Sv: "5+"}
+      - *hound
+    size: {min: 3, max: 5, text: "3-5 Shapers, plus up to two Kroot Hounds for each Shaper"}
+    attached_models: [{profile: Kroot Hound, per_shaper_max: 2, points: 6}]
+    equipment: [kroot-rifle]
+    options:
+      - {id: armoury, kind: armoury, who: any, wargear_points_cap: 40, note: "Each member may replace the Kroot rifle with, or add, items from the Armoury, including the items reserved for Master Shapers and Council members"}
+      - {id: kroot-hounds, kind: add, who: {models: 10}, adds_profile: Kroot Hound, points_per_model: 6, note: "Up to two per Shaper"}
+      - {id: hyperactive-nymune-organ, kind: skill, who: all, points_per_model: 4, takes: [hyperactive-nymune-organ], choices: [{rule: km.hyperactive-nymune-organ}], note: "Per Shaper; their Kroot Hounds get it free"}
+      - {id: wings, kind: add, who: all, points_per_model: 10, takes: [wings], excludes: {option: [kroot-hounds, hyperactive-nymune-organ]}}
+    rules: [km.eaters-of-the-dead, km.fieldcraft, km.infiltrate, km.hounds-and-krootox, km.release-the-hounds, km.wings]
+    notes:
+      - Every Council member must receive the same adaptations.
+      - Wings are allowed only if the Council has no Kroot Hounds and no hyperactive nymune organ.
+      - In an Ork Hybrid army each Shaper pays +5 points for the Signature Adaptation.

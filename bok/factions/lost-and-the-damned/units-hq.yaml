@@ -1,0 +1,78 @@
+# The Lost and the Damned HQ (Codex Eye of Terror, pp. 42-43). Numbers read from the page images
+# (150 dpi; the statline and the Marks list re-read at 220 dpi).
+# The Greater Daemon is the parent entry unchanged (../chaos-space-marines/units-hq.yaml) and needs no entry here.
+# Scan note: a band across the Aspiring Champion entry on p. 43 is displaced sideways in the PDF. The
+# Weapons and Character lines were read from the two halves of that band.
+units:
+  - id: arch-heretic
+    name: Arch Heretic
+    slot: HQ
+    page: 42
+    inherits: chaos-lieutenant
+    replaces_parent: true
+    changes:
+      name: Arch Heretic
+      rules_added: [ld.arch-heretic]
+    notes:
+      - Bought and played exactly as the parent's Chaos Lieutenant, with the Sorcerer option if wanted. The book prints no profile or price of its own.
+      - As a Chaos Space Marine he may buy Veteran skills and follows his Legion's rules; the Traitors and Mutants around him do not.
+
+  - id: aspiring-champion
+    name: Chaos Space Marine Aspiring Champion
+    slot: HQ
+    slot_note: Between one and three Champions are bought together as a single HQ choice. Each is then attached to a different squad.
+    page: 43
+    unit_type: infantry
+    profiles:
+      - {name: Champion, points: 27, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 3, text: "1-3 Champions as one HQ choice"}
+    leads: {units: [traitors, mutants], max_per_unit: 1, when: before deployment, required: true}
+    equipment: []
+    options:
+      - id: basic-weapons
+        kind: choose
+        who: any
+        required: true
+        points: 0
+        choices: [{items: [bolt-pistol, close-combat-weapon]}, {item: bolter}]
+      - {id: armoury, kind: armoury, who: any, armoury_caps: {total: 75}, excludes_lists: [marks], note: "Up to 75 points of items from the Chaos Space Marines Armoury at its prices, Marks excepted"}
+      - id: mark
+        kind: mark
+        who: any
+        max: 1
+        choices:
+          - {item: ld-mark-of-khorne, points: 10, effect: "3 Attacks"}
+          - {item: ld-mark-of-nurgle, points: 10, effect: "Toughness 5 (4 for Instant Death)"}
+          - {item: ld-mark-of-slaanesh, points: 5, effect: "Initiative 5"}
+          - {item: ld-mark-of-tzeentch, points: 10, effect: "Gains the Sorcerer ability"}
+          - {item: ld-mark-of-chaos-undivided, points: 20, effect: "Re-roll Morale checks; also applies to the unit he leads"}
+    rules: [characters.types, ld.champion-marks, ld.champion-leads, csm.veteran-skills, ld.legion-rules]
+    unit_rules:
+      - id: ld.champion-leads
+        title: Leading the horde
+        page: 43
+        summary: Every Champion must be assigned, before deployment, to lead a unit of Traitors or Mutants.
+        points:
+          - Traitors led by a Champion lose their Infiltrate.
+          - Traitors led by a Champion in Terminator armour may not take a transport.
+        unclear: true
+        note: The book does not say whether he may later leave the unit. Reading used - he is a member of it for the whole battle, like a squad champion; one Champion per unit.
+        see_also: [characters.types]
+      - id: ld.champion-marks
+        title: Marks of Chaos (Aspiring Champion)
+        page: 43
+        summary: The Champion's Marks have their own prices and effects, replacing those of Codex Chaos Space Marines for him. Except for Chaos Undivided, the Mark is his alone and does not apply to the unit he leads.
+        points:
+          - "Khorne, 10 points: 3 Attacks on his profile."
+          - "Nurgle, 10 points: Toughness 5; the original 4 is used for Instant Death."
+          - "Slaanesh, 5 points: Initiative 5."
+          - "Tzeentch, 10 points: gains the Sorcerer ability."
+          - "Chaos Undivided, 20 points: re-roll Morale checks."
+          - A Champion with a Mark may buy Gifts from his patron god.
+        unclear: true
+        note: The book calls the Marks "altered" and lists one effect each. Reading used - the listed effect is all the Mark does here, in place of the parent's fuller Mark rules, and the Mark's price does not count toward the 75 points (as in the parent).
+        see_also: [csm.marks, csm.toughness-and-instant-death, csm.chaos-psychic-powers]
+    notes:
+      - The same model as the parent's squad champion bought alone - 14 + 13 = 27 points, identical profile.
+      - Agitators and Bosses can never be the Daemonvessel; the book does not bar a Champion from that role.
+      - As a Chaos Space Marine he may buy Veteran skills within his 75 points; the squad he leads may not, so under the parent rule only skills both share can be used.

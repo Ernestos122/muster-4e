@@ -1,0 +1,27 @@
+# Savlar Chem-Dogs Elites (Chapter Approved 2003, p. 26).
+units:
+  - id: hardened-criminals
+    name: Hardened Criminals
+    slot: Elites
+    limit: "1"
+    limit_unclear: true
+    page: 26
+    inherits: hardened-veterans
+    replaces_parent: true
+    changes:
+      name: Hardened Criminals
+      limit: "1"
+      rules_added: [scd.scavengers, scd.nitro-chem-inhaler]
+    notes:
+      - "Printed as '1 Hardened Criminals (as Hardened Veterans)': the Hardened Veterans entry under another name, and compulsory."
+
+  - id: ogryns
+    name: Ogryns
+    title: "Ogryns (Chapter Approved 2003)"
+    slot: Elites
+    limit: "0-1"
+    page: 26
+    inherits: ogryns
+    replaces_parent: true
+    changes:
+      limit: "0-1"

@@ -1,0 +1,13 @@
+# Armoured Company weapons (Chapter Approved 2002, summary on printed p. 30; Conqueror cannon also on p. 39).
+# Read from the page image at 200 dpi (the lascannon line at 320 dpi).
+# The summary repeats the parent codex's table line for line (../imperial-guard-3e/weapons.yaml) with two new
+# ordnance-table lines and one differing value. Only what is new or different is listed here; every other
+# weapon id used by the units resolves to the parent's file.
+page: 30
+ordnance:                # printed in the summary's ORDNANCE table, though both are Heavy weapons
+  - {id: conqueror-cannon, name: Conqueror cannon, page: "30, 39", range: 48, S: 7, AP: 4, type: "Heavy 1/Blast", traits: [weapons.blast], rule: ac.conqueror-cannon, note: "The p. 39 box repeats the profile, calling AP 'Penetration' and spelling the name 'Conquerer'."}
+  - {id: laser-destroyer, name: Laser destroyer, page: 30, range: 72, S: 9, AP: 2, type: "Heavy 1/Blast", traits: [weapons.blast], note: "Destroyer Tank Hunter hull weapon. Not starred in the summary; no further rules printed."}
+differs_from_parent:
+  - {id: lascannon, range: 48, S: 9, AP: 1, type: Heavy 1, unclear: true, note: "AP 1 as printed in this summary; the parent codex and the rulebook print AP 2. Treat as a misprint unless the owner decides otherwise."}
+same_as_parent: [autocannon, bolter, bolt-pistol, flamer, grenade-launcher, heavy-bolter, heavy-flamer, hellgun, hellpistol, inferno-cannon, lasgun, autogun, laspistol, autopistol, meltagun, missile-launcher, mortar, multi-laser, multi-melta, plasma-cannon, plasma-gun, plasma-pistol, shotgun, storm-bolter, battle-cannon, demolisher-cannon, earthshaker, griffon-mortar]
+not_in_this_summary: [ripper-gun, sniper-rifle]   # parent lines with no user in this list

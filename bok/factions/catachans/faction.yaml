@@ -1,0 +1,404 @@
+# Catachan Jungle Fighters: period army list from Codex Catachans (2000), the "Deathworld Veterans army list".
+# A supplement to Codex Imperial Guard. The book points at the 1999 codex (weapon summary on its p. 7,
+# wargear on its p. 8, the "Infantry Company" list), which is ../imperial-guard-3e/.
+# Every number read from the page images and checked against the summary on p. 17.
+# Rules are summarised in plain words; `page` is the printed page. PDF page = printed page.
+#
+# Extra fields used in this faction (beyond schema v1). Unit files use the parent's extra fields as well
+# (platoon, sub_unit_of, upgrade_cost, applies_to, who.forms, officers_only_items, uses_slot):
+#   list_changes.modes     the two ways the book lets the list be used (own army / units added to a Guard army)
+#   parent_unit_upgrade    an upgrade the book lets parent units buy (Deathworld Veteran, +3 points per model)
+#   non_unit_choices       (units-heavy-support.yaml) a Force Organisation choice that is not a unit: booby traps
+#   booby_traps            (weapons.yaml) the four booby trap profiles
+#   edition_note           where a 3rd edition mechanic meets the 4th edition core rules
+faction:
+  id: catachans
+  name: Catachan Jungle Fighters
+  family: imperial-guard
+  source_label: "Codex Catachans"
+  list_name: Deathworld Veterans
+  kind: period
+  parent: imperial-guard-3e
+  source: {book: codex-catachans, pdf_page_offset: 0}   # PDF page = printed page (folios on pp. 2-8, 12, 17)
+  strategy_rating: 1
+  strategy_rating_basis: "Not printed in this book. The parent's value, from the 4th edition rulebook table (battle.strategy-ratings: Imperial Guard 1)."
+  status: extracted            # needs central check
+  qa: qa.yaml
+  usage:
+    - "As its own army: a 'pure' Deathworld Veterans army chosen only from this list (the default reading of this folder)."
+    - "As additions to a Codex Imperial Guard army: see list_changes.modes.guard-army-with-deathworld-units."
+    - The book asks that opponents be told in advance when the jungle terrain rules will be used; without them the battle is fought on normal terrain.
+  files:
+    - units-hq.yaml                  # Command HQ, Commissars (parent entry plus one rule)
+    - units-elites.yaml              # Catachan Devils, Assault team, Snipers
+    - units-troops.yaml              # Deathworld Infantry Platoon and its squads, Ogryns (parent entry)
+    - units-fast-attack.yaml         # Deathworld Sentinels, Deathworld Veterans Patrol
+    - units-heavy-support.yaml       # Mortar squads; booby traps under non_unit_choices
+    - units-special-characters.yaml  # Straken, Sly Marbo
+    - armoury.yaml                   # no list of its own: the parent Armoury, plus the unit-only items
+    - wargear.yaml                   # demolition charge and the characters' equipment
+    - weapons.yaml                   # demolition charge, ripper pistol, booby trap profiles
+    - scenario.yaml                  # jungle terrain set-up and the Jungle Terrain Generator (p. 18)
+    - qa.yaml
+  uses_parent_files: [armoury.yaml, wargear.yaml, weapons.yaml]
+  not_extracted:
+    - "Introduction and background (pp. 1, 23-24); no rules."
+    - "Collecting, painting, modelling and terrain-making (pp. 9-16). p. 12 has a company organisation chart that repeats the army list's structure; p. 15 has two example table layouts with tactical notes."
+    - "Catachan knives (p. 17: Catachan Fang, Night Reaper, Devil's Claw): background only, no rules or prices."
+
+# How the list fills the Force Organisation chart. The chart is the standard one (battle.force-organisation).
+force_organisation:
+  chart: battle.force-organisation
+  slot_contents:
+    HQ: "One Deathworld Veteran Command HQ is compulsory (deathworld-command-hq); Straken may take over as its Officer. Commissars as in the parent list."
+    Elites: "Catachan Devils (0-1), Deathworld Veteran Assault teams, Deathworld Veteran Snipers (up to three per choice; Sly Marbo counts as one Sniper choice)."
+    Troops: "Deathworld Infantry Platoon (Platoon Commander, 2-5 Infantry squads, 0-1 Fire Support squad). Ogryn squad (0-1), printed in the Troops section."
+    Fast Attack: "Deathworld Sentinel squadron, Deathworld Veterans Patrol."
+    Heavy Support: "Mortar Heavy Weapons squad (0-2). Up to three booby traps as one choice."
+  see: [cat.deathworld-veteran-armies]
+
+list_changes:
+  # The default: a pure Deathworld Veterans army.
+  uses_parent_units: [commissar, ogryns]
+  removes_parent_units:
+    [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, hardened-veterans, storm-troopers, ratlings,
+     infantry-platoon, infantry-squad, armoured-fist-squad, hellhound, sentinel-squadron, rough-rider-squadron,
+     leman-russ, leman-russ-vanquisher, leman-russ-exterminator, leman-russ-demolisher, basilisk, griffon, chimera,
+     macharius, yarrick, nork-deddog, last-chancers]
+  new_units:
+    [deathworld-command-hq, catachan-devils, deathworld-assault-team, deathworld-snipers, deathworld-infantry-platoon,
+     deathworld-infantry-squad, deathworld-fire-support-squad, deathworld-sentinel-squadron, deathworld-patrol,
+     deathworld-mortar-squad, straken, sly-marbo]
+  modified_parent_units: [commissar, ogryns]
+  modes:
+    - id: deathworld-veterans-army
+      default: true
+      page: 2
+      summary: Only units printed in this list. Every unit has the Deathworld Veterans skills unless its entry says otherwise. No vehicles except Sentinels.
+      may_use: [cat.ambush, cat.booby-traps, straken, sly-marbo]
+    - id: guard-army-with-deathworld-units
+      page: 2
+      summary: A normal Codex Imperial Guard army (all parent units) that adds Deathworld units as listed here.
+      uses_parent_units: all
+      adds:
+        - {unit: catachan-devils, slot: Elites}
+        - {unit: deathworld-snipers, slot: Elites}
+        - {unit: deathworld-sentinel-squadron, slot: Fast Attack}
+        - {unit: deathworld-assault-team, as_sub_unit_of: command-platoon, min: 0, max: 2, note: "Counts toward the Command Platoon's allowance of heavy weapon squads; takes no Elites slot"}
+      parent_unit_upgrade:
+        id: deathworld-veteran
+        points_per_model: 3
+        effect: {WS: "+1"}
+        rules: [cat.deathworld-veterans]
+        who: "Any Catachan unit or character"
+        unclear: true
+        note: "The book does not say which parent units count as 'Catachan units'. Reading used - any infantry unit or character of the parent list; mounted Rough Riders and Armoured Fist squads may take it but may not infiltrate (cat.deathworld-veterans). Ogryns and Sentinels are stated not to be Deathworld Veterans in this book's own entries."
+      may_not_use: [cat.ambush, cat.booby-traps]
+      unclear: true
+      note: "Straken and Sly Marbo are offered only to 'a Deathworld Veterans army', and the Patrol, Deathworld platoon and Mortar squad are not in the list of additions. Reading used - none of those may be added to a Guard army. Devils and Snipers added this way may infiltrate where the mission allows but never set up in ambush."
+  notes:
+    - Anything not covered in this book works as in Codex Imperial Guard and the rulebook (p. 2).
+    - Weapon profiles are the parent's (the summary on p. 17 refers to the Imperial Guard summary).
+
+army_rules:
+  - id: cat.using-the-list
+    title: Two ways to use the list
+    page: "1-2"
+    summary: Deathworld units may be added to a standard Imperial Guard army, or the list may be used alone as a 'pure' Deathworld Veterans army. It stands for regiments from any deathworld, not only Catachan.
+    points:
+      - Straken may only lead an army from Catachan itself.
+    see_also: [cat.deathworld-units-in-guard-armies, cat.deathworld-veteran-armies]
+
+  - id: cat.deathworld-units-in-guard-armies
+    title: Catachan units in Imperial Guard armies
+    page: 2
+    summary: A standard Imperial Guard army may upgrade its Catachan units to Deathworld Veterans and add a few of this book's units.
+    points:
+      - "Upgrade: +3 points per model. The model gains +1 Weapon Skill and the Deathworld Veterans skills."
+      - A Command Platoon may include 0-2 Assault teams among its heavy weapon squads.
+      - Deathworld Sentinel squadrons may be taken as Fast Attack choices.
+      - Catachan Devils and Deathworld Veteran Snipers may be taken as Elites choices.
+      - Units added this way never set up in ambush. They may still infiltrate when the mission allows infiltrators.
+    see_also: [cat.deathworld-veterans, cat.ambush]
+
+  - id: cat.deathworld-veteran-armies
+    title: Deathworld Veteran armies
+    page: 2
+    summary: A Deathworld Veterans army is chosen only from this book's list. All of its units have the Deathworld Veterans skills, and its only vehicles are Sentinels.
+    points:
+      - Ogryns and Deathworld Sentinels are in the list but are stated not to count as Deathworld Veterans.
+      - Only this kind of army may set ambushes and lay booby traps.
+    see_also: [cat.deathworld-veterans, cat.ambush, cat.booby-traps, battle.force-organisation]
+
+  - id: cat.jungle-terrain-points
+    title: Points values assume jungle terrain
+    page: 2
+    summary: The list is priced for battles in jungle, where its skills and its flamers are strongest; flamers and heavy flamers cost much more than in the parent list. On ordinary terrain the army may still be used but pays for advantages it does not get.
+    points:
+      - Tell the opponent beforehand that the jungle rules will be used and let them read the rules. If you do not, the battle is fought on normal terrain.
+    see_also: [cat.jungle.spooked, cat.jungle.line-of-sight]
+
+  - id: cat.deathworld-veterans
+    title: Deathworld Veterans
+    page: 2
+    summary: Troops at home in dense vegetation. Woods and jungle do not slow them, shelter them better than other troops, and hide less from them when they stand still.
+    points:
+      - Woods and jungle count as clear terrain for their movement, including moves made after winning an assault and fall back moves.
+      - 4+ cover save while in woods or jungle.
+      - A unit that did not move in its Movement phase sees and shoots through up to 12" of woods or jungle, in place of the usual 6".
+      - "Infiltrate: only in missions that allow it, only on foot, and only when the ability is used to set up in or move into woods or jungle. Rough Riders and Armoured Fist squads with the upgrade may not infiltrate."
+      - The +1 Weapon Skill and the 3-point cost are already in every profile printed in this book.
+    edition_note: The first point goes further than 4th edition Move Through Cover (no Difficult Terrain test at all in woods or jungle). The infiltration reference is to p. 134 of the 3rd edition rulebook; use usr.infiltrate and the Infiltrate mission rule. The 6" figure matches the 4th edition Area Terrain sight limit.
+    see_also: [usr.infiltrate, usr.move-through-cover, movement.difficult-terrain, shooting.area-terrain, shooting.cover-saves, battle.mission-special-rules]
+
+  - id: cat.command-leadership
+    title: Leadership (Command HQ)
+    page: 3
+    summary: Any unit of the army within 12" of a model in the Command HQ may use the Command HQ Officer's Leadership for all Morale checks and Pinning tests.
+    points:
+      - Measured to any model of the Command HQ, not only the Officer. The parent rule's exception for a Command HQ that is falling back is not repeated here.
+    see_also: [ig3.officer-leadership, morale.morale-check, weapons.pinning]
+
+  - id: cat.oops-sorry-sir
+    title: Oops, Sorry Sir
+    page: 3
+    summary: Commissars attached to Deathworld troops tend to meet with accidents. Roll a D6 for each Commissar before he is set up; on a 1 he may not be used in the battle.
+    points:
+      - For a Commissar held in reserve, roll when he comes onto the table.
+      - Nothing is said about a refund; his points are spent.
+    see_also: [ig3.commissars, ig3.advisors]
+
+  - id: cat.gung-ho
+    title: Gung Ho
+    page: 4
+    summary: Deathworld Veteran Assault teams may re-roll failed Morale checks and Pinning tests, and may try to regroup even when below half strength.
+    points:
+      - Straken has a wider version of the rule (cat.straken-gung-ho).
+    see_also: [morale.morale-check, weapons.pinning, morale.regroup, core.re-rolls]
+
+  - id: cat.hardened-veterans
+    title: Hardened Veterans
+    page: 4
+    summary: Catachan Devils have the Hardened Fighters and Steadfast Battle Honours of the 3rd edition rulebook (p. 163), like the parent list's Hardened Veterans.
+    points:
+      - "Hardened Fighters: ignores negative modifiers to Morale checks and regrouping tests."
+      - "Steadfast: may try to regroup even when below half strength."
+    source: "Effects from the 3rd edition rulebook p. 163 (reference/rulebook-3e/battle-honours.yaml); this book only names them"
+    see_also: [ig3.battle-honours, morale.morale-check, morale.regroup]
+
+  - id: cat.heavy-weapon-teams
+    title: Weapons teams
+    page: "3-8"
+    summary: A heavy weapon is carried by a team of two models, as in the parent list. The price is for the team's one weapon; the second model keeps his own gun.
+    points:
+      - This applies to the heavy flamer too. A heavy flamer team is one heavy flamer and one loader (Q&A).
+    see_also: [ig3.heavy-weapon-teams]
+
+  - id: cat.ambush
+    title: Ambushes
+    page: 20
+    summary: Before deployment certain units may be hidden off the table, their positions written down on a grid of 1' squares, and revealed later at the start of one of the owning player's turns.
+    who: [catachan-devils, deathworld-snipers, deathworld-patrol, sly-marbo]
+    points:
+      - Only in a Deathworld Veterans army. Deathworld units in a standard Imperial Guard army never ambush.
+      - Decide before deploying, tell the opponent the Ambush rules are in use and let them read the rules.
+      - Divide the table into 1' squares with grid references. Write down each ambushing unit's square after table edges and deployment zones are settled but before either side sets up.
+      - One ambushing unit per square at most, and none in a square inside the enemy deployment zone.
+      - A hidden unit stays hidden, even with enemy moving through its square, until its owner reveals it at the start of one of his own turns or an enemy detects it.
+      - "Detection: an enemy model in the same square with an auspex, scanner or similar device may scan at the start of its Shooting phase. Ambushers found are placed at once, and the scanning model does not shoot that phase."
+      - "Setting up a revealed unit: place one model in the recorded square, in jungle or woods and at least 1\" from any enemy. The rest must be in coherency, all in jungle or woods, at least 1\" from any enemy, with at least half the unit inside the recorded square. Models that cannot be placed are lost as casualties."
+      - A unit does not move in the turn it is revealed. Revealed in its own turn it may shoot, counting as stationary for heavy and rapid fire weapons, and may assault as normal if it did not stay still to fire heavy weapons.
+    scanning_devices:
+      note: Armies without scanners or auspexes use these models to detect ambushes and booby traps.
+      table:
+        columns: [race, models_that_can_detect]
+        rows:
+          - [Tyranids, "Lictor, Hive Tyrant"]
+          - [Eldar, "Farseers, Rangers"]
+          - [Orks, "Mekboyz, Orks with squig hounds or attack squigs"]
+          - [Dark Eldar, "Mandrakes, Warp Beasts"]
+          - [Chaos Marines, "Sorcerer, Veteran squads"]
+          - [Necrons, "Necron Lord"]
+          - [Sisters of Battle, "May buy an auspex at +3 points per unit"]
+    edition_note: Written for 3rd edition. The 4th edition core rules have no hidden set-up of this kind, so it is used by agreement; "counting as stationary" is read with shooting.moving-and-shooting.
+    see_also: [shooting.moving-and-shooting, movement.coherency, battle.deployment]
+
+  - id: cat.booby-traps
+    title: Booby traps
+    page: "8, 21"
+    summary: Bought as a Heavy Support choice of up to three traps. Each trap covers one 1' square of the table, recorded in secret like an ambush, and goes off when enemy troops blunder through it.
+    points:
+      - Only in a Deathworld Veterans army.
+      - Several traps may share a square or be spread over different squares. An ambush and booby traps may share a square.
+      - "Trigger: an enemy unit moving through a trapped square rolls a double on its Difficult Terrain test, fall back move or pursuit move. Units rolling extra dice set it off on any double among them, and a unit may choose to roll fewer dice to lower the risk."
+      - The enemy player picks which of his models in the square set it off. That model is always the first casualty if any damage is done. The unit takes the trap's effect before it moves.
+      - A unit with models in two or more trapped squares sets off only one. Where several kinds of trap share a square, one kind, chosen at random, goes off.
+      - A trap stays active in its square for the whole battle.
+      - "Vehicles: a trap goes off when the vehicle rolls a 1 for a Difficult Terrain test in the square. The vehicle is immobilised as usual and also takes the trap's effect. Dozer blades and rough terrain modifications may re-roll to avoid the immobilisation but not the trap. Traps and plasma charges hit rear armour."
+      - Every booby trap ignores cover saves, and a unit that loses one or more models to a trap must take a Pinning test.
+      - Models able to detect ambushes detect booby traps the same way. Detection only tells the enemy that the square is trapped; the trap still works.
+      - Jump pack troops and bikes entering difficult terrain can also set a trap off (Q&A).
+    types:
+      - {item: plasma-charge, effect: "The model that set it off is hit automatically."}
+      - {item: shredder-mine, effect: "The mine sits D6\" from the triggering model in the direction of the Scatter dice arrow (the HIT face has a small arrow for this). Its owner lays the Flamer template with the narrow end on the mine so that the triggering model is at least partly covered. Every model touched is hit automatically."}
+      - {item: spring-mine, effect: "Centre the large Ordnance Blast marker on the triggering model, then scatter it as for ordnance. Models wholly under the marker are hit automatically, models partly under it on a 4+."}
+      - {item: trap, effect: "Centre the small Blast marker on the triggering model. Models wholly under it are hit automatically, models partly under it on a 4+."}
+    edition_note: The trigger relies on 3rd edition dice rolls. In 4th edition infantry still roll 2D6 for difficult terrain, so the double works; vehicles take a Dangerous Terrain test (vehicles.terrain), where a 1 immobilises. Fall back and sweeping advance moves are not rolled through terrain the same way, so agree how those trigger traps. Partial hits on a 4+ are the 3rd edition blast rule; 4th edition counts every model touched (weapons.blast).
+    see_also: [movement.difficult-terrain, vehicles.terrain, weapons.pinning, weapons.template, weapons.large-blast, weapons.blast, core.scatter, cat.ambush]
+
+  # ---- Jungle fighting (pp. 18-19). These apply to both sides in any battle fought in jungle terrain.
+  - id: cat.jungle.terrain
+    title: Jungle terrain
+    page: 18
+    summary: In a jungle battle most of the table is jungle. Mark where the jungle ends, and treat everything that is not a clearing, trail or other feature as jungle. The rules may be used for any heavily forested battlefield, with or without Deathworld Veterans.
+    points:
+      - Aim for between 50% and 90% of the table under jungle.
+      - Terrain may be rolled on the Jungle Terrain Generator (scenario.yaml) or set up by the rulebook's usual methods.
+    see_also: [battle.terrain, movement.area-terrain]
+
+  - id: cat.jungle.spooked
+    title: Getting spooked
+    page: 19
+    summary: In jungle, a unit that rolls a double 1 for its difficult terrain move is spooked and may not move, shoot or assault that turn.
+    points:
+      - Units rolling extra dice are spooked when two or more of their dice show a 1.
+      - A unit may always roll fewer dice than it is allowed, to move carefully.
+      - A unit able to re-roll Difficult Terrain rolls goes by the final result.
+      - A unit spooked in a booby trapped square is both spooked and booby trapped.
+    see_also: [movement.difficult-terrain, cat.booby-traps]
+
+  - id: cat.jungle.line-of-sight
+    title: Seeing through jungle
+    page: 19
+    summary: A model sees through up to 6" of woods or jungle in total. Stretches of clearing or path along the line of sight do not count toward the 6".
+    see_also: [shooting.area-terrain, shooting.line-of-sight, cat.deathworld-veterans]
+
+  - id: cat.jungle.regrouping
+    title: Regrouping in cover
+    page: 19
+    summary: The 3rd edition rules give a unit that falls back into cover an extra attempt to regroup as it enters. In jungle it gets that attempt only at the end of the fall back move, and only if it is then in jungle.
+    edition_note: This modifies a 3rd edition rule (a second regroup attempt on falling back into cover). The 4th edition core rules have no such attempt (morale.regroup), so the rule has nothing to change.
+    see_also: [morale.regroup, morale.fall-back]
+
+  - id: cat.jungle.vehicles
+    title: Vehicles in jungle
+    page: 19
+    summary: A vehicle takes one Difficult Terrain test for every 6" or part of 6" of jungle it moves through - one test for up to 6", two for 7-12", and so on.
+    edition_note: The 4th edition equivalent is the vehicle's Dangerous Terrain test (vehicles.terrain), which already rolls one D6 for up to 6" and two for more.
+    see_also: [vehicles.terrain]
+
+  - id: cat.jungle.skimmers
+    title: Skimmers in jungle
+    page: 19
+    summary: A skimmer may end its move hovering over the jungle canopy without a Difficult Terrain test. It then counts as being in the open on a hill for lines of sight.
+    see_also: [vehicles.skimmers, cat.jungle.hills]
+
+  - id: cat.jungle.grots
+    title: Grots
+    page: 19
+    summary: Gretchin let Ork units in the same terrain re-roll Difficult Terrain tests (Codex Orks). In jungle the whole Ork unit must be within 6" of a Gretchin model to get the re-roll.
+
+  - id: cat.jungle.hills
+    title: Hills in jungle terrain
+    page: 19
+    summary: Models on a hill see over the canopy to other hills and to areas clear of jungle, and can be seen from there in return.
+    points:
+      - The line of sight may not pass through more than 6" of jungle that is on the same level as the model, such as on another hill.
+      - Such a model sees into clearings but not into jungle below it, so it cannot see through a clearing into jungle beyond.
+      - Trails are under the canopy and cannot be seen into from hills. A model on the same level can see along a trail but not down into one.
+    see_also: [shooting.line-of-sight, cat.jungle.line-of-sight]
+
+  - id: cat.special-characters
+    title: Special characters
+    page: 22
+    summary: Straken and Sly Marbo may join a Deathworld Veterans army only when both players have agreed to special characters. Each is used exactly as printed and takes no extra equipment.
+    points:
+      - Straken belongs to Catachan and may not lead Deathworld Veterans raised on another world.
+
+# Places where the book is silent or ambiguous. The reading used in the data is given in `note`.
+judgement_calls:
+  - id: cat.call.ogryn-slot
+    title: Force Organisation slot of the Ogryn squad
+    page: 6
+    unclear: true
+    note: "'0-1 Ogryn Squad - see Codex: Imperial Guard' is printed at the foot of the Troops section (page header 'Troops') with no slot of its own; the parent lists Ogryns as Elites. Reading used - a Troops choice, as printed."
+  - id: cat.call.sergeant-price
+    title: Price and profile of an ordinary Sergeant
+    page: "4, 6, 7"
+    unclear: true
+    note: "Assault team, Infantry squad and Patrol tables print only the Deathworld Veteran line and 'Veteran Sergeant +10'. The ordinary Sergeant is read as costing the same as a Deathworld Veteran and using his profile, as in the parent list (ig3.call.sergeant-price)."
+  - id: cat.call.weapons-given-up
+    title: What a model gives up for a special or heavy weapon
+    page: "3-7"
+    unclear: true
+    note: "Entries say 'may be armed with' or 'can have' without saying what is replaced. Encoded as in the parent list: special weapons are a swap with nothing listed as given up, weapons teams are an addition."
+  - id: cat.call.devil-officer
+    title: Catachan Devils - is the Veteran Officer an extra model?
+    page: 4
+    unclear: true
+    note: "'The squad may include one Catachan Devil Officer at an additional cost of +48 pts.' Read as an eleventh model added to the Veteran Sergeant and four to nine Devils, as in the parent's Hardened Veterans (ig3.call.veteran-officer)."
+  - id: cat.call.mortar-squad-slot
+    title: Mortar squads and the Fire Support squad
+    page: "5, 6, 8"
+    unclear: true
+    note: "The parent buys heavy weapon squads inside the Command Platoon. Here the '0-2 Mortar Heavy Weapons Squad' is printed under Heavy Support with no link to the Command HQ, so each is read as a Heavy Support choice. The Fire Support squad is listed only inside the Deathworld Infantry Platoon (0-1 per platoon)."
+  - id: cat.call.sentinel-attacks
+    title: Deathworld Sentinel Attacks printed as 1(2)
+    page: "7, 17"
+    unclear: true
+    note: "The profile prints A as '1(2)' and the Chainsaw Warriors rule says the +1 Attack is already in the profile. Read as base 1, fighting with 2."
+  - id: cat.call.sentinel-rough-terrain
+    title: Deathworld Sentinel rough terrain modification
+    page: 7
+    unclear: true
+    note: "The entry says the modification re-rolls the dice for how far the Sentinel moves through difficult terrain; the parent upgrade re-rolls a failed Difficult Terrain test at up to 6\". The Q&A says ordinary Sentinels with the upgrade get the same movement re-roll. Reading used - both apply."
+  - id: cat.call.sly-marbo-slot
+    title: Sly Marbo's Force Organisation choice
+    page: 22
+    unclear: true
+    note: "'He counts as one of the Sniper choices for his army. He must be taken on his own.' Read as one Elites choice that holds only him (no other Snipers in that choice)."
+  - id: cat.call.platoon-comm-link
+    title: Comm-links in a Deathworld platoon
+    page: "5, 6"
+    unclear: true
+    note: "The Platoon Commander has no comm-link option of his own; he borrows the one carried by the squad he has joined. Only Infantry squads (5 points) and the Command HQ (15 points) can buy one. How the Command HQ's comm-link works is not restated; the parent wargear rule is used."
+  - id: cat.call.commissar-assignment
+    title: Assigning Commissars in a Deathworld Veterans army
+    page: 3
+    unclear: true
+    note: "Commissars are 'see Codex: Imperial Guard', whose rule attaches them to the Command HQ's Officer first and then to platoon Lieutenants. Here the Platoon Commander is a lone independent character. Reading used - first the Command HQ, then Platoon Commanders, then Sergeants of the player's choice; never Catachan Devils (the parent bars Hardened Veterans), Snipers or Sentinels."
+  - id: cat.call.straken-command-hq-price
+    title: Cost of a Command HQ led by Straken
+    page: 22
+    unclear: true
+    note: "Straken 'replaces the Officer in command of the army and takes over the Command HQ'. Read as: his 130 points are paid in place of the Colonel's or Captain's, and the two to four Deathworld Veterans are bought as normal."
+
+# References that do not line up with the parent list in the BOK (Codex Imperial Guard 1999).
+parent_mismatches:
+  - ref: "Captain profile: WS 5, BS 4, Initiative 3 (pp. 3, 5 and the summary on p. 17)"
+    parent: "command-platoon Captain: WS 4, BS 4, Initiative 4"
+    note: "With the Deathworld +1 WS the Captain would be Initiative 4 like the parent's. The book prints Initiative 3 in all three places, so 3 is recorded. The Colonel keeps Initiative 4."
+  - ref: "Lieutenant and Captain as lone Platoon Commanders at 20 and 35 points"
+    parent: "infantry-platoon Command Section: Lieutenant with four Guardsmen, 35 points; no Captain at platoon level"
+    note: "Different structure: no Command Section, the commander is an independent character."
+  - ref: "Command HQ priced per model (Colonel 50, Captain 35, Deathworld Veteran 9)"
+    parent: "command-platoon priced per squad (Colonel 70, Captain 55, including four Guardsmen)"
+    note: "Different pricing structure; the Deathworld Command HQ has two to four Veterans, not a fixed four."
+  - ref: "Mortar at +40 points per team on 9-point models (p. 8)"
+    parent: "mortar-squad, 95 points for six Guardsmen with three mortars"
+    note: "Printed '+40 pts each'; a full Deathworld squad is 54 + 120 = 174 points."
+  - ref: "Deathworld Sentinel, 50 points with heavy flamer and rough terrain modification"
+    parent: "sentinel-squadron: 35 + heavy flamer 5 + rough terrain modification 5 = 45, WS 3, A 1"
+    note: "The Deathworld version is WS 4 with a bonus Attack and loses the Scouts rule."
+  - ref: "Infantry squad frag grenades at +1 point per model"
+    parent: "infantry-squad frag grenades, 10 points per squad"
+    note: "Same cost at ten models; cheaper for smaller squads."
+  - ref: "Medi-pack: 'see the Wargear section in Codex: Imperial Guard, page 8'; weapon summary 'page 7, Codex: Imperial Guard'"
+    parent: "wargear.yaml medi-pack (p. 8); weapons.yaml (p. 7)"
+    note: "Both page references match the 1999 codex, which confirms the parent."
+  - ref: "Hardened Fighters and Steadfast Battle Honours, rulebook p. 163"
+    parent: ig3.battle-honours
+    note: "Matches. The honours are 3rd edition rulebook material; the 4th edition core rules have no Battle Honours."
+  - ref: "Scout rule from Codex: Imperial Guard (does not apply to Deathworld Sentinels)"
+    parent: "sentinel-squadron rules: usr.scouts"
+    note: "Matches the parent Sentinel entry."

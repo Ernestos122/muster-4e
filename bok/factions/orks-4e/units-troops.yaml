@@ -1,0 +1,71 @@
+# Ork Troops (Codex Orks 2008, army list p. 100; unit pages 40, 50). All numbers read from the page
+# images. The Ork Boyz entry is also printed as the worked example on p. 95 and is identical there.
+units:
+  - id: ork-boyz
+    name: Ork Boyz
+    slot: Troops
+    page: 100
+    rules_page: 40
+    unit_type: infantry
+    profiles:
+      - {name: Boy, points: 6, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: "'Ard Boy", points: 10, points_derived: "6 + 4 per model", upgrade_of: Boy, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "4+"}
+      - {name: Nob, points: 10, points_is_upgrade: true, upgrade_of: Boy, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+      - {name: "'Ard Boy Nob", points: 10, points_is_upgrade: true, upgrade_of: "'Ard Boy", WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "4+"}
+    size: {min: 10, max: 30, text: "10 to 30 Ork Boyz"}
+    equipment: [slugga, choppa]
+    options:
+      - {id: stikkbombz, kind: add, who: all, takes: [frag-stikkbombz], points_per_model: 1}
+      - {id: shootas, kind: swap, who: all, gives_up: [slugga, choppa], takes: [shoota], points_per_model: 0}
+      - id: heavy-weapon
+        kind: swap
+        who: {per_models: 10, models: 1}
+        gives_up_one_of: [slugga, shoota]
+        choices: [{item: big-shoota, points: 5}, {item: rokkit-launcha, points: 10}]
+        text: "For every ten Orks in the mob, one Ork may exchange his slugga or shoota"
+      - {id: ard-boyz, kind: upgrade, who: all, becomes: "'Ard Boy", takes: [eavy-armour], points_per_model: 4, limit_per_army: 1, text: "One mob per army may be upgraded to 'Ard Boyz"}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 10}
+      - {id: nob-weapon, kind: swap, who: {named: Nob}, gives_up: [choppa], requires: {option: nob}, choices: [{item: big-choppa, points: 5}, {item: power-claw, points: 25}]}
+      - {id: nob-eavy-armour, kind: add, who: {named: Nob}, takes: [eavy-armour], points: 5, requires: {option: nob}, excludes: {option: ard-boyz}}
+      - {id: nob-bosspole, kind: add, who: {named: Nob}, takes: [bosspole], points: 5, requires: {option: nob}}
+    transport:
+      - {unit: trukk, requires: {size_max: 12}}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh]
+    notes:
+      - A mob of 12 models or fewer may take a Trukk as a dedicated transport.
+      - "'Ard Boyz cost 10 points each (6 + 4) and wear 'eavy armour (4+ save); only one mob in the army may be 'Ard Boyz."
+      - "An Ork carrying a big shoota or rokkit launcha gives up his slugga (keeping the choppa) or, in a shoota mob, his shoota."
+      - The whole mob takes stikkbombz or shootas, or none of it does.
+
+  - id: gretchin-mob
+    name: Gretchin
+    slot: Troops
+    page: 100
+    rules_page: 50
+    unit_type: infantry
+    profiles:
+      - {name: Gretchin, points: 3, WS: 2, BS: 3, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
+      - {name: Runtherd, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 11, max: 33, text: "10 to 30 Gretchin and 1 to 3 Runtherds"}
+    composition:
+      - {profile: Gretchin, min: 10, max: 30}
+      - {profile: Runtherd, min: 1, max: 3, ratio: "one for every ten Gretchin (compulsory)"}
+    equipment: [grot-blasta]
+    equipment_exceptions:
+      - {who: Runtherd, equipment: [grabba-stik, slugga, squighound]}
+    options:
+      - {id: grot-prod, kind: swap, who: {named: Runtherd}, gives_up: [grabba-stik], takes: [grot-prod], points_per_model: 5}
+    rules: [ork4.its-a-grots-life]
+    rules_by_profile:
+      Gretchin: [ork4.its-a-grots-life]
+      Runtherd: [usr.furious-charge, ork4.mob-rule, ork4.waaagh]
+    unit_rules:
+      - id: ork4.its-a-grots-life
+        title: It's a Grot's Life
+        page: 50
+        summary: If the Gretchin mob moves into a minefield, take the minefield marker off the table and remove 3D6 Gretchin.
+    notes:
+      - "One Runtherd must be bought for every ten Gretchin, at +10 points each: 10-19 Gretchin need one, 20-29 two, 30 three (reading used; the entry says 'for every ten Gretchin you must take one')."
+      - Furious Charge, Mob Rule and Waaagh! belong to the Runtherds only; Gretchin units never gain Fleet from a Waaagh! (p. 31).
+      - The squig hound lets a failed Morale test be re-rolled at the cost of D3 Gretchin.
+      - No transport option.

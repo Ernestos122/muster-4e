@@ -1,0 +1,74 @@
+# Codex Eldar (4th edition) has NO armoury: every choice is priced inside a unit's own army list entry.
+# This file gathers the priced lists that more than one model or unit draws on, so the builder has
+# one place to look them up. All costs read from the army list page images (pp. 60-67).
+page: null
+rules:
+  armoury: none                    # no model has general armoury access
+  wargear_points_cap: null
+  must_be_modelled: true           # p. 59
+  farseer_powers: {min: 1, max: 4}
+  warlock_powers: {min: 0, max: 1, note: "p. 60 says a Warlock 'may buy one'; p. 27 says each Warlock 'must be given' one. See the Warlocks entry."}
+
+# Autarch (p. 60): one single-handed weapon and one two-handed weapon, in addition to his shuriken pistol.
+autarch_single_handed_weapons:
+  - {id: power-weapon, name: Power weapon, points: 10}
+  - {id: scorpion-chainsword, name: Scorpion chainsword, points: 5}
+  - {id: laser-lance, name: Laser lance, points: 20, only: "an Autarch on a jetbike"}
+autarch_two_handed_weapons:
+  - {id: avenger-shuriken-catapult, name: Avenger shuriken catapult, points: 2}
+  - {id: death-spinner, name: Death spinner, points: 5}
+  - {id: fusion-gun, name: Fusion gun, points: 10}
+  - {id: lasblaster, name: Lasblaster, points: 1}
+  - {id: reaper-launcher, name: Reaper launcher, points: 25}
+autarch_wargear:
+  one_of_movement: [{id: swooping-hawk-wings, name: Swooping Hawk wings, points: 20}, {id: warp-jump-generator, name: Warp jump generator, points: 25}, {id: eldar-jetbike, name: Eldar jetbike, points: 30}]
+  one_of_helmet: [{id: banshee-mask, name: Banshee mask, points: 3}, {id: mandiblaster, name: Mandiblasters, points: 10}]
+
+# Farseer (p. 60): any of these.
+farseer_wargear:
+  - {id: singing-spear, name: Singing spear, points: 3, replaces: witch-blade}
+  - {id: runes-of-warding, name: Runes of warding, points: 15}
+  - {id: runes-of-witnessing, name: Runes of witnessing, points: 10}
+  - {id: spirit-stones, name: Spirit stones, points: 20}
+  - {id: eldar-jetbike, name: Eldar jetbike, points: 30}
+
+farseer_psychic_powers:            # p. 60; a Farseer must buy 1 to 4
+  - {id: doom, name: Doom, points: 25}
+  - {id: eldritch-storm, name: Eldritch storm, points: 20}
+  - {id: fortune, name: Fortune, points: 30}
+  - {id: guide, name: Guide, points: 20}
+  - {id: mind-war, name: Mind war, points: 20}
+
+warlock_powers:                    # p. 60; one per Warlock
+  - {id: conceal, name: Conceal, points: 15}
+  - {id: destructor, name: Destructor, points: 10}
+  - {id: embolden, name: Embolden, points: 5}
+  - {id: enhance, name: Enhance, points: 15}
+warlock_upgrades:                  # p. 60
+  - {id: spiritseer, name: Spiritseer, points: 6, rule: eld4.spiritseers}
+  - {id: singing-spear, name: Singing spear, points: 3, replaces: witch-blade}
+  - {id: eldar-jetbike, name: Eldar jetbike, points: 20, note: "Per model, and every Warlock in the HQ squad must take it. A Warlock with a Guardian Jetbike Squadron pays 25 + 20 = 45."}
+
+vehicle_upgrades:                  # pp. 63, 65, 67; rules on p. 44
+  - {id: vectored-engines, name: Vectored engines, points: 20}
+  - {id: star-engines, name: Star engines, points: 15}
+  - {id: holo-field, name: Holo-field, points: 35, not_for: [wave-serpent, war-walker-squadron]}
+  - {id: spirit-stone, name: Spirit stone, printed_name: Spirit stones, points: 10, note: "5 points per model for War Walkers, bought for the whole squadron (p. 66)."}
+vehicle_upgrade_rules:
+  - Each vehicle entry names the upgrades it may take; the Wave Serpent has no holo-field and War Walkers may only take spirit stones.
+  - Shuriken catapults to a single shuriken cannon is +10 points on the Wave Serpent, Vyper, Falcon and Fire Prism (+15 on a Shining Spear Exarch's jetbike, +10 on every third Guardian jetbike).
+
+# Reference table: what each heavy weapon costs on each carrier (read from the unit entries).
+heavy_weapon_prices:
+  columns: [weapon, guardian_platform, vyper, falcon, war_walker, wraithlord, wave_serpent_twin_linked]
+  rows:
+    - [shuriken-cannon, 5, 5, 5, 5, 10, 10]
+    - [scatter-laser, 15, 15, 15, 15, 20, 25]
+    - [eldar-missile-launcher, 20, 20, 20, 20, 25, 30]
+    - [starcannon, 25, 25, 25, 25, 30, 35]
+    - [bright-lance, 30, 30, 30, 30, 40, 45]
+  pages: {guardian_platform: 64, vyper: 65, falcon: 67, war_walker: 66, wraithlord: 66, wave_serpent_twin_linked: 63}
+support_weapon_prices:             # p. 66, added to the 20 points per support weapon
+  - {id: d-cannon, points: 30}
+  - {id: vibro-cannon, points: 30}
+  - {id: shadow-weaver, points: 10}

@@ -1,0 +1,7 @@
+# Deathwatch wargear (Chapter Approved 2003, p. 75). Plain-words summaries; profiles in weapons.yaml.
+items:
+  - {id: heavy-bolter-suspensors-hellfire, name: Heavy bolter with Hellfire ammo and suspensors, page: 75, summary: "A heavy bolter with a suspensor unit, so it can be fired on the move as an 18\" Assault 3 weapon. It can instead fire a single Hellfire round - 36\", Heavy 1, blast - that always wounds on 2+."}
+  - {id: m40-targeter-and-stalker-shells, name: "M.40 targeter with auto-sense link and Stalker silenced shells", page: 75, summary: "Turns a bolter into a sniper-style weapon - Heavy 2 and causing Pinning tests, otherwise a normal bolter.", see_also: [weapons.pinning]}
+  - {id: metal-storm-ammunition, name: Metal storm ammunition, page: 75, summary: "Proximity-fused bolter rounds fired from the hip - shorter ranged and weaker but Assault 2."}
+  - {id: inferno-bolts, name: Inferno bolts, page: 75, summary: "Bolter rounds that re-roll failed rolls to wound. No effect on vehicle armour penetration."}
+  - {id: kraken-bolts, name: Kraken bolts, page: 75, summary: "Penetrator rounds - 30\" range and AP 4."}

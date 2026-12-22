@@ -1,0 +1,115 @@
+# Chaos Space Marines: the "get you by" army list printed in the 3rd edition rulebook (1998), printed pp. 225-235.
+# Third version of the Chaos list in the BOK (after the 1999 codex and the later, larger codex printing).
+# Every number was read from the page images of the complete rulebook scan. In that scan the lists are
+# bound out of printed order: these pages are PDF pp. 211-221 (PDF page = printed page - 14). PDF p. 210 is
+# a full-page illustration with no rules. Unlike the other lists in the book, this one has NO appendix page:
+# printed p. 235 (Dreadnought, Predator, Land Raider) is its last page and p. 236 starts the Imperial Guard.
+# The list has no armoury: characters pick from the short Chaos Champions Wargear List (armoury.yaml).
+faction:
+  id: chaos-space-marines-rb3
+  name: Chaos Space Marines
+  kind: period
+  family: chaos-space-marines
+  source_label: "3rd ed. rulebook list"
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: -14}
+  strategy_rating: 2            # battle.strategy-ratings; the list prints none
+  pages: {champions_wargear_list_and_special_rules: 225, summary: 226, hq: "227-229", elites: "229-231", troops: 232, fast_attack: 233, heavy_support: "234-235", transport: 234}
+
+army_rules:
+  - id: csr.summoning
+    title: Summoning
+    page: 225
+    summary: Units of Daemons and Daemonic Beasts are not set up with the army. They wait in reserve, even in a mission without the Reserves rule, and from the second turn the player rolls a D6 for each of them at the start of every turn to see whether it arrives.
+    points:
+      - "Roll needed: turn 2, 4+; turn 3, 3+; turn 4 onwards, 2+. A unit that becomes available must be summoned at once."
+      - Place the Ordnance blast template anywhere on the table touching at least one model of the Chaos army and roll the Scatter dice. On a hit it stays; on an arrow it moves 2D6 inches that way.
+      - The pack is then set up anywhere on the template. It may not move in the turn it arrives but may assault as normal.
+    see_also: [core.scatter, battle.mission-special-rules]
+  - id: csr.terminators
+    title: Chaos Space Marine Terminators
+    page: 225
+    summary: Models in Terminator armour may move and fire heavy weapons. A unit that includes any Terminator armour may only consolidate after winning a close combat; it never advances after a fleeing enemy.
+    see_also: [assault.sweeping-advance, assault.consolidation]
+  - id: csr.no-atsknf
+    title: No "And They Shall Know No Fear"
+    page: 225
+    summary: Chaos Space Marines were once Space Marines but do not get the loyalists' And They Shall Know No Fear ability. They test Morale, fall back and regroup like any other troops.
+    see_also: [usr.and-they-shall-know-no-fear, morale.regroup]
+  - id: csr.champions-wargear-list
+    title: Chaos Champions Wargear List
+    page: 225
+    summary: Characters who are allowed choices "from the Chaos Champions Wargear List" buy them at the prices in armoury.yaml. Frag and krak grenades may be taken on top of the model's normal allowance.
+    points:
+      - Terminator armour is an item on this list (55 points, storm bolter and power fist included). It gives a 2+ save and replaces every other weapon the model has.
+  - id: csr.retinue
+    title: Retinue
+    page: 227
+    summary: A Chaos Lord or a Chaos Sorcerer may be accompanied by a retinue, bought from the Chaos Lord's Retinue entry (p. 229). Character and retinue together are a single HQ choice, and the character is an independent character only when he has no retinue.
+    see_also: [characters.types, characters.retinues]
+  - id: csr.fearless
+    title: Fearless
+    page: 228
+    summary: Daemon Princes, Greater Daemons and Thousand Sons automatically pass every Morale check and Leadership test; Thousand Sons never fall back.
+    edition_note: The 4th edition universal special rule Fearless is the definitive version (it covers Morale checks and pinning, not every Leadership test).
+    see_also: [usr.fearless]
+  - id: csr.monstrous-creature
+    title: Monstrous Creature
+    page: 228
+    summary: Daemon Princes and Greater Daemons are Monstrous Creatures. They roll 2D6 for armour penetration and their close combat attacks ignore armour saves.
+    see_also: [unit-types.monstrous-creatures]
+  - id: csr.invulnerable
+    title: Invulnerable
+    page: 228
+    summary: The printed save of a Daemon Prince, Greater Daemon, Daemon, Nurgling or Daemonic Beast is invulnerable. It is taken against every wound, including those from weapons that would pierce the armour or normally allow no save.
+    see_also: [shooting.invulnerable-saves]
+  - id: csr.wings
+    title: Wings
+    page: 228
+    summary: A Daemon Prince, a Bloodthirster and a Lord of Change have wings. Their assault move is 12 inches and ignores any terrain between them and the target.
+  - id: csr.daemon-weapons
+    title: Daemon weapons are part of the profile
+    page: 228
+    summary: Daemon Princes and Greater Daemons carry assorted weapons that are already counted in their profiles. They never gain the extra Attack for a second close combat weapon.
+    see_also: [assault.two-weapons]
+  - id: csr.terminator-deep-strike
+    title: Deep Strike (Terminators)
+    page: 229
+    summary: Chaos Terminator squads may set up by Deep Strike when the mission allows it; otherwise they deploy normally. A Chaos Lord and retinue gain the same ability only when every model, the Lord included, wears Terminator armour.
+    see_also: [battle.mission-special-rules]
+  - id: csr.infiltrators
+    title: Infiltrators (Veterans)
+    page: 230
+    summary: Chaos Space Marine Veterans may set up using the Infiltrators rule when the mission allows it. Otherwise they deploy normally.
+    see_also: [usr.infiltrate, battle.mission-special-rules]
+  - id: csr.summoned
+    title: Summoned
+    page: 232
+    summary: Daemon packs and Daemonic Beast packs enter play only by the Summoning rule.
+    see_also: [csr.summoning]
+  - id: csr.infighting
+    title: Infighting
+    page: 232
+    summary: Each kind of Daemon belongs to one Chaos god, and kinds may not be mixed in one pack. Pink and Blue Horrors of Tzeentch are the exception and may share a pack with each other.
+  - id: csr.noise-marine-weapons
+    title: Noise Marine weapons
+    page: 226
+    summary: In this list the sonic weapons have no profiles of their own. A sonic blaster counts as a storm bolter and a blastmaster as a plasma cannon; a doom siren counts as a heavy flamer in the unit entry (p. 234) but as a flamer in the summary (p. 226).
+  - id: csr.transports
+    title: Chaos Rhino transport
+    page: 234
+    summary: A squad whose entry allows it may be mounted in a Rhino for +50 points. The Rhino is printed as a Transport entry, outside the five Force Organisation categories, carries up to ten Space Marines and may not carry Terminators.
+    see_also: [vehicles.transports]
+
+# Differences between the unit entries and the Chaos Summary on p. 226. The entry value is the one used.
+summary_discrepancies:
+  - {unit: daemon-packs, field: Sv, entry: "5+", entry_page: 232, summary: "4+"}
+  - {unit: nurglings, field: Sv, entry: "5+", entry_page: 232, summary: "4+"}
+  - {unit: daemonic-beasts, field: Sv, entry: "5+", entry_page: 233, summary: "4+"}
+  - {unit: chaos-bikers, field: T, entry: "4(5)", entry_page: 233, summary: "5", note: "Same value; the summary prints only the mounted Toughness."}
+  - {item: doom-siren, field: counts as, entry: heavy flamer, entry_page: 234, summary: flamer}
+  - {note: "The summary has one Aspiring Champion line (WS4 BS4 S4 T4 W1 I4 A2 Ld10 Sv3+); the Berzerker, Plague and Biker champions, the Rhino and the Icon Bearer are not in it."}
+
+judgement_calls:
+  - {page: 228, unclear: true, note: "The Summoning rule covers 'units of Daemons and Daemonic Beasts', but only the Daemon Packs and Daemonic Beasts entries print a Summoned special rule. Read as: only those two are summoned; Nurglings, Daemon Princes and Greater Daemons deploy with the army."}
+  - {page: 225, unclear: true, note: "Terminator armour is a 55-point line on the Chaos Champions Wargear List, so it is read as one of a character's choices, and an Aspiring Champion could take it as his single choice. The book does not say whether it uses up a choice."}
+  - {page: 229, unclear: true, note: "The retinue's Terminator upgrade is worded for a Chaos Lord in Terminator armour; read as applying equally to a Chaos Sorcerer leading the retinue."}

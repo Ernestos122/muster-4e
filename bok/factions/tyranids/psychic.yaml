@@ -1,0 +1,54 @@
+# Tyranid hive mind powers (Codex Tyranids p. 9; costs from pp. 10 and 15). Read from the page images.
+page: 9
+rules:
+  - Any creature with a hive mind power is a psyker for the purposes of enemy rules that affect psykers.
+  - A power needs a Psychic test only where its entry says so. Only powers that need a test can be cancelled by enemy psykers (Catalyst and the focused Warp Blast).
+  - A Hive Tyrant always has Synapse Creature and The Horror and may buy up to two more. Tyranid Warriors have Synapse Creature. Each Zoanthrope has Warp Field and must buy exactly one more.
+  - Hive mind powers do not count toward a creature's biomorph limit under the genetic modification rules (Q&A).
+powers:
+  - id: synapse-creature
+    name: Synapse Creature
+    cost_by_creature: {hive-tyrant: 0, warrior: 0, zoanthrope: 10}
+    psychic_test: false
+    phase: continuous
+    summary: "Tyranid broods with a model within 12\" never fall back and pass Morale checks, Pinning tests and tests to regroup automatically. In the Shooting phase the creature may instead detonate all Spore Mines within 24\"."
+    rule: tyr.synapse-creature
+  - id: the-horror
+    name: The Horror
+    cost_by_creature: {hive-tyrant: 0}
+    psychic_test: false
+    phase: continuous
+    summary: "An enemy unit that wants to assault the creature must first pass a Morale check; if it fails it may not assault that turn."
+    points: ["Applies only to units charging the creature itself, not a unit it has joined (Q&A)."]
+  - id: psychic-scream
+    name: Psychic Scream
+    cost_by_creature: {hive-tyrant: 15, zoanthrope: 15}
+    psychic_test: false
+    phase: continuous
+    summary: "Enemy units with a model within 12\" take -1 on every Leadership-based test, Morale checks and Pinning tests included. Several screams in range stack."
+    points: ["Enemy psykers in range take the penalty on Psychic tests, and any Psychic test they fail triggers Perils of the Warp as if a 2 or 12 had been rolled."]
+    see_also: [characters.perils, core.leadership-test]
+  - id: catalyst
+    name: Catalyst
+    cost_by_creature: {hive-tyrant: 10, zoanthrope: 5}
+    psychic_test: true
+    phase: assault
+    summary: "Once per turn, at the start of the Tyranid Assault phase. One Tyranid unit within 18\" fights on for that phase even when killed: models slain before their Initiative step still make their attacks and are then removed."
+    see_also: [characters.psychic-powers, assault.initiative]
+  - id: warp-blast
+    name: Warp Blast
+    cost_by_creature: {hive-tyrant: 20, zoanthrope: 25}
+    cost_note: "The Hive Tyrant biomorph table (p. 40) prints 25 for a Hive Tyrant; the Q&A rules the army list price of 20 correct."
+    psychic_test: "focused bolt only"
+    phase: shooting
+    summary: "Used in the Shooting phase in place of a ranged bio-weapon, with a normal roll to hit. The standard blast needs no test; the focused bolt needs a Psychic test."
+    profiles:
+      - {name: Standard, range: 24, S: 5, AP: 3, type: "Assault 1, Blast", psychic_test: false}
+      - {name: Focused, range: 18, S: 10, AP: 2, type: "Assault 1", psychic_test: true}
+    see_also: [characters.psychic-powers, weapons.blast]
+  - id: warp-field
+    name: Warp Field
+    cost_by_creature: {hive-tyrant: 25, zoanthrope: 0}
+    psychic_test: false
+    phase: continuous
+    summary: "The creature has a 2+ armour save. It is an ordinary armour save, not an invulnerable one, so attacks that ignore armour saves ignore it."

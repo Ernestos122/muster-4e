@@ -1,0 +1,49 @@
+# Ork ranged weapons. Codex Orks prints profiles only for the weapons described in its
+# wargear section (pp. 34-36); the scan has no summary page. The basic guns (shoota, slugga,
+# rokkit launcha, grot blasta, mega blasta) were profiled in the 3rd edition rulebook, which
+# is not among the sources. Their missing values are null with `unclear: true`: fill them
+# from a period source, not from memory.
+page: "34-36"
+ranged:
+  - {id: shoota, name: Shoota, range: 24, S: 4, AP: 6, type: Rapid Fire, source: "3rd edition rulebook weapons table, p. 59", note: "Not printed in Codex Orks; profile taken from the rulebook table."}
+  - {id: slugga, name: Slugga, range: 12, S: 4, AP: 6, type: Pistol, source: "3rd edition rulebook weapons table, p. 59", note: "Not printed in Codex Orks; profile taken from the rulebook table."}
+  - {id: big-shoota, name: Big shoota, range: 36, S: 5, AP: 5, type: Assault 3, source: "core-rulebook-4e p. 29 (weapon type example), read from the page image", note: "Not profiled in Codex Orks; the warbike rules (p. 14) agree on three shots at Strength 5, AP 5."}
+  - {id: rokkit-launcha, name: Rokkit launcha, range: 24, S: 8, AP: 3, type: Assault 1, source: "3rd edition rulebook weapons table, p. 59", note: "Not printed in Codex Orks; profile taken from the rulebook table."}
+  - {id: grot-blasta, name: Grot blasta, range: 12, S: 3, AP: "-", type: Assault 1, source: "3rd edition rulebook weapons table, p. 59", note: "Printed there as Gretchin Blasta."}
+  - {id: mega-blasta, name: Mega blasta, range: 24, S: 7, AP: 2, type: Heavy 1 Blast, placeholder: true, provisional: true, basis: "New Recruit community data file \"Orks (1999)\" (public wiki), read 2026-12-22; listed there as a 15-point Dreadnought arm weapon", needs: "A printed profile. The 3rd edition rulebook Ork list does not seem to have one (its text, read 2026-12-22, shows a kustom blasta and a zzap gun but no mega blasta), so the codex kustom mega-blasta profile is the best match", likely_same_as: kustom-mega-blasta, note: "Vehicle weapon for Dreadnoughts and buggies. Codex Orks gives no separate profile."}
+  - {id: burna, name: Burna, range: Template, S: 4, AP: 5, type: Assault 1, page: 34, rule_note: "2D6 armour penetration; power weapon in close combat instead of firing"}
+  - {id: skorcha, name: Skorcha, range: Template, S: 5, AP: 4, type: Assault 1, page: 36}
+  - {id: kustom-mega-blasta, name: Kustom mega-blasta, range: 24, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot], page: 35, rule_note: "On a to-hit roll of 1 the bearer is wounded, or the carrying vehicle takes a glancing hit"}
+  - id: kannon
+    name: Kannon
+    page: 35
+    modes:
+      - {name: Frag, range: 36, S: 5, AP: 5, type: Heavy 1, traits: [weapons.blast]}
+      - {name: Shell, range: 36, S: 8, AP: 3, type: Heavy 1}
+  - {id: lobba, name: Lobba, range: "G48", S: 5, AP: 5, type: Heavy 1, traits: [weapons.blast, weapons.barrage], page: 35}
+  - {id: zzap-gun, name: Zzap gun, range: 24, S: "2D6", AP: 2, type: Heavy 1, page: 36, rule_note: "Hits automatically; Strength capped at 10, 11-12 overheats"}
+  - {id: kustom-blasta-x, name: Kustom Blasta-X, range: 36, S: 7, AP: 2, type: Assault 1, traits: [weapons.blast, weapons.gets-hot], page: 41, only: Nazdreg}
+  - {id: kustom-shoota, name: Kustom shoota (Ghazghkull), range: 24, S: 5, AP: 6, type: Assault 2, page: 40, derived: true, note: "A shoota with the Shootier and More Dakka kustom jobs. Strength and type are printed in the codex; range and AP are the shoota's from the 3rd edition rulebook table (p. 59)."}
+  - {id: kustom-slugga, name: Kustom slugga (Zagstruk), range: 12, S: 5, AP: 6, type: Assault 2, page: 42, derived: true, note: "A slugga with the Shootier and More Dakka kustom jobs. Strength and type are printed in the codex; range and AP are the slugga's from the 3rd edition rulebook table (p. 59)."}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2, source: "factions/space-marines/weapons.yaml (Codex Space Marines 4th ed, p. 41)", note: "Wazzdakka's twin-linked autocannon; Codex Orks gives no profile and limits it to 18\" on his bike."}
+ordnance: []
+twin_linked_variants: [twin-linked-big-shoota, twin-linked-rokkit-launcha, twin-linked-autocannon]   # base profile plus weapons.twin-linked
+combined:              # two guns in one; see Kombi-weapons in wargear.yaml
+  - {id: kombi-shoota-rokkit, parts: [shoota, rokkit-launcha]}
+  - {id: kombi-shoota-skorcha, parts: [shoota, skorcha]}
+grenades:
+  - {id: frag-stikkbombz, core: "Frag grenades", see_also: [assault.grenades, vehicles.grenades]}
+  - {id: krak-stikkbombz, core: "Krak grenades", see_also: [vehicles.grenades]}
+  - {id: tankbusta-bombz, armour_penetration: "6 + (D6 x 2)", page: 36, see_also: [vehicles.grenades]}
+  - {id: super-stikkbombz, armour_penetration: "10 + 2D6", page: 36, only: Mekboy}
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: slugga, core: "Close combat weapon", note: "A pistol counts as a close combat weapon"}
+  - {id: choppa, core: "Heavy close combat weapon"}
+  - {id: power-claw, core: "Power fist or claw"}
+  - {id: burna, core: "Power weapon", note: "Only in a turn in which it was not fired"}
+  - {id: uge-choppa, core: null, note: "Strikes last, +2 Strength, enemy armour save 4+ at best; see wargear.yaml"}
+  - {id: urty-syringe, core: null, note: "Wounds on 4+; see wargear.yaml"}
+  - {id: grabba-stik, core: null, note: "Attacks from up to 2\" away; see wargear.yaml"}
+  - {id: bionik-arm, core: "Close combat weapon", note: "Plus one automatic Strength 4 hit at Initiative 6; see wargear.yaml"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}

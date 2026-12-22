@@ -1,0 +1,188 @@
+# Imperial Guard Elites (Codex Imperial Guard, pp. 42-43; Servitor profiles p. 35). All numbers read from page images.
+# See units-hq.yaml for the extra fields used (squad_points, upgrade_cost, restricted, applies_to, officers_only_items).
+units:
+  - id: hardened-veterans
+    name: Hardened Veterans
+    title: "Hardened Veterans (Codex Imperial Guard 2003)"
+    slot: Elites
+    limit: "0-1"
+    limit_note: The Veterans doctrine removes this limit (ig.doctrine.veterans).
+    page: 42
+    unit_type: infantry
+    profiles:
+      - {name: Veteran, points: 8, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Veteran Sergeant, points: 13, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "Veteran Sergeant and 4-9 Veterans"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Veteran, min: 4, max: 9}
+    equipment: [lasgun]
+    options:
+      - {id: personal-weapon, kind: swap, who: any, gives_up: [lasgun], choices: [{item: shotgun, points: 0}, {items: [laspistol, close-combat-weapon], points: 0}]}
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Veteran
+        choices: [{item: lascannon, points: 25}, {item: autocannon, points: 15}, {item: mortar, points: 10}, {item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        applies_to: Veteran
+        gives_up: []
+        gives_up_note: The model's personal weapon (not stated in the book).
+        choices: [{item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: grenade-launcher, points: 8}, {item: flamer, points: 6}]
+        excludes: {option: heavy-weapon-crew}
+      - {id: vox-caster, kind: add, who: any, applies_to: Veteran, takes: [vox-caster], points: 5, excludes: {option: [heavy-weapon-crew, special-weapon]}}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Veteran Sergeant}, officers_only_items: true, wargear_points_cap: 50}
+    transport:
+      - {unit: chimera, points: 70}
+    rules: [usr.infiltrate, ig.heavy-weapon-crew]
+    notes:
+      - Infiltrates only when the mission allows it and the squad has no transport, which matches the core rule.
+      - The book joins the two grenade options with 'or' (ig.call.frag-or-krak).
+
+  - id: ogryns
+    name: Ogryns
+    title: "Ogryns (Codex Imperial Guard 2003)"
+    slot: Elites
+    restricted: ig.doctrine.restricted.ogryn-squads
+    page: 42
+    unit_type: infantry
+    profiles:
+      - {name: Ogryn, points: 25, WS: 4, BS: 3, S: "5 (6)", T: 4, W: 3, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - {name: "Ogryn Bone 'ead", points: "+10", upgrade_cost: 10, WS: 4, BS: 3, S: "5 (6)", T: 4, W: 3, I: 3, A: 3, Ld: 9, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 Ogryns"}
+    equipment: [ripper-gun, frag-grenades]
+    options:
+      - {id: bone-ead, kind: upgrade, who: {models: 1}, becomes: "Ogryn Bone 'ead", points: 10, unlocks: armoury, officers_only_items: false, wargear_points_cap: 50}
+    transport:
+      - {unit: chimera, points: 70, note: "Each Ogryn takes two places, so six at most"}
+    rules: [ig.ogryn-proof, ig.its-dark-in-dere, ig.bulky]
+    notes:
+      - "The summary (p. 63) prints Strength 5 for both profiles; the bracketed 6 in the entry is Strength with the ripper gun in close combat."
+    unit_rules:
+      - id: ig.ogryn-proof
+        title: Ogryn-proof
+        page: 42
+        summary: A ripper gun swung as a club gives +1 Strength in close combat. This is the bracketed value in the profile.
+      - id: ig.its-dark-in-dere
+        title: "It's Dark in Dere!"
+        page: 42
+        summary: Ogryns will only board a Chimera if an Officer or a Commissar is within 12" of at least one of them at that moment.
+        points:
+          - They may start the game already mounted, and may always disembark freely.
+          - "Ignored if the squad is led by a Bone 'ead."
+        see_also: [vehicles.embarking]
+      - id: ig.bulky
+        title: Bulky
+        page: 42
+        summary: Each Ogryn takes up two places in a transport vehicle.
+        see_also: [vehicles.transports]
+
+  - id: storm-troopers
+    name: Storm Troopers
+    title: "Storm Troopers (Codex Imperial Guard 2003)"
+    slot: Elites
+    restricted: ig.doctrine.restricted.storm-trooper-squads
+    page: 43
+    unit_type: infantry
+    profiles:
+      - {name: Storm Trooper, points: 10, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Storm Trooper Sergeant, points: 10, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Veteran Sergeant, points: "+6", upgrade_cost: 6, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "4+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Storm Troopers"}
+    composition:
+      - {profile: Storm Trooper Sergeant, min: 1, max: 1}
+      - {profile: Storm Trooper, min: 4, max: 9}
+    equipment: [hellgun, targeter, frag-grenades, krak-grenades]
+    equipment_exceptions: [{who: Sergeant, equipment: [hellpistol, close-combat-weapon, frag-grenades, krak-grenades]}]
+    options:
+      - {id: special-weapon, kind: swap, who: {models: 2}, applies_to: Storm Trooper, gives_up: [hellgun], choices: [{item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: flamer, points: 6}, {item: grenade-launcher, points: 8}]}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4}
+      - {id: vox-operator, kind: upgrade, who: {models: 1}, applies_to: Storm Trooper, becomes: Vox-operator, takes: [vox-caster], points: 5, excludes: {option: special-weapon}}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 6, unlocks: armoury, wargear_points_cap: 50}
+      - {id: infiltrate, kind: skill, who: all, points_per_model: 1, choices: [{rule: usr.infiltrate}], requires: {"no": transport}}
+      - {id: deep-strike, kind: skill, who: all, points_per_model: 1, choices: [{rule: ig.storm-trooper-deep-strike}], requires: {"no": transport}}
+    transport:
+      - {unit: chimera, points: 70}
+    rules: []
+    notes:
+      - Infiltrate and Deep Strike may both be bought for the same squad; each needs the mission to allow it.
+      - A Storm Trooper Sergeant may buy a power weapon from the Armoury once he is a Veteran Sergeant.
+      - Under the Grenadiers doctrine, Storm Trooper squads bought as Troops may not buy Infiltrate or Deep Strike.
+    unit_rules:
+      - id: ig.storm-trooper-deep-strike
+        title: Deep Strike (Storm Troopers)
+        page: 43
+        summary: For +1 point per model a squad with no transport may arrive by Deep Strike in missions that allow it.
+        see_also: [battle.mission-special-rules]
+
+  - id: ratlings
+    name: Ratling Squad
+    title: "Ratling Squad (Codex Imperial Guard 2003)"
+    slot: Elites
+    limit: "0-1"
+    restricted: ig.doctrine.restricted.ratling-squads
+    page: 43
+    unit_type: infantry
+    profiles:
+      - {name: Ratling, points: 11, WS: 2, BS: 4, S: 2, T: 2, W: 1, I: 4, A: 1, Ld: 6, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 Ratlings"}
+    equipment: [sniper-rifle]
+    options: []
+    rules: [usr.infiltrate, ig.go-to-ground]
+    unit_rules:
+      - id: ig.go-to-ground
+        title: Go to Ground
+        page: 43
+        summary: Ratlings in cover add +1 to their cover save. If they must take a Morale check for 25% shooting casualties while in cover, they may choose to be pinned instead of testing.
+        points:
+          - "Q&A: the choice is made in place of the Morale check, not after rolling it."
+        see_also: [shooting.cover-saves, shooting.casualty-morale, weapons.pinning]
+
+  - id: techpriest-enginseers
+    name: Techpriest Enginseers
+    slot: Elites
+    limit: "0-1"
+    restricted: ig.doctrine.restricted.techpriest-enginseers
+    page: 43
+    unit_type: infantry
+    profiles:
+      - {name: Enginseer, points: 45, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Technical Servitor, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+", page: 35}
+      - {name: Combat Servitor, points: 25, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+", page: 35}
+      - {name: Gun Servitor, points: 10, points_note: "Plus the price of its gun", WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+", page: 35}
+    size: {min: 1, max: 2, text: "One or two Enginseers as a single Elites choice; each may have up to four Servitors"}
+    composition:
+      - {profile: Enginseer, min: 1, max: 2, note: "Deployed at the same time but need not be placed together; each acts on his own"}
+      - {profile_one_of: [Technical Servitor, Combat Servitor, Gun Servitor], min: 0, max: 4, per: Enginseer, bought_as: {armoury_item: servitor}, counts_toward_wargear_cap: true}
+    equipment: [laspistol, power-weapon, servo-arm]
+    equipment_exceptions:
+      - {who: Technical Servitor, equipment: []}
+      - {who: Combat Servitor, equipment: [power-fist, close-combat-weapon]}
+      - {who: Gun Servitor, equipment: []}
+    options:
+      - {id: armoury, kind: armoury, who: any, applies_to: Enginseer, wargear_points_cap: 50}
+      - {id: gun-servitor-weapon, kind: add, who: any, applies_to: Gun Servitor, required: true, choices: [{item: multi-melta, points: 25}, {item: heavy-bolter, points: 15}, {item: plasma-cannon, points: 35, max_per: Enginseer, max: 1}]}
+    transport:
+      - {unit: chimera, points: 70, note: "One Chimera per Enginseer"}
+    rules: [characters.types, ig.enginseer-character, ig.blessing-of-the-machine-god]
+    notes:
+      - Servitors are Armoury wargear, so their whole cost counts against the Enginseer's 50-point limit (Q&A).
+      - If an Enginseer is removed as a casualty his Servitors are removed as well (Q&A).
+      - "The Q&A confirms the Combat Servitor's WS 4 is intended, though the Daemonhunters one has WS 3."
+    unit_rules:
+      - id: ig.enginseer-character
+        title: Enginseer as a character
+        page: 43
+        summary: An Enginseer on his own is an independent character. With Servitors he must stay in coherency with them and lead them, becoming an independent character again if they are all destroyed.
+        see_also: [characters.types, movement.coherency]
+      - id: ig.blessing-of-the-machine-god
+        title: Blessing of the Machine-God
+        page: 43
+        summary: An Enginseer who starts the turn touching a damaged vehicle may try to repair it. On a D6 roll of 6+ one Immobilised or Weapon Destroyed result of his choice is fixed.
+        points:
+          - "+1 to the roll for each Technical Servitor with him."
+        see_also: [vehicles.damage-results]

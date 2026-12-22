@@ -1,0 +1,98 @@
+# Witch Hunters wargear rules (Codex Witch Hunters, pp. 20-23). Plain-words summaries.
+# Where an item is also in the core rules, the 4th edition rulebook entry is the definitive one.
+items:
+  - {id: auspex, name: Auspex, page: 20, summary: "If enemy infiltrators set up within 4D6\" of the bearer, he and any unit he is part of take a free round of shooting at them before the battle begins (or raise the alarm in a Raid). The shots can make the infiltrators fall back."}
+  - {id: bionics, name: Bionics, page: 20, summary: "When the model is killed, lay it on its side instead of removing it. At the start of the next turn roll a D6: on a 6 it stands up again with one Wound, otherwise it is removed."}
+  - {id: blessed-weapon, name: Blessed weapon, page: 20, one_per_army: true, summary: "A master-crafted power weapon that also gives the bearer +2 Strength.", see_also: [assault.special-attacks]}
+  - {id: book-of-st-lucius, name: Book of St. Lucius, page: 20, summary: "Any friendly unit with a model within 6\" of the bearer may use her unmodified Leadership for its Morale checks and Pinning tests."}
+  - {id: brazier-of-holy-fire, name: Brazier of Holy Fire, page: "20-21", summary: "Counts as a close combat weapon. Once per battle it may also be fired exactly as a flamer."}
+  - {id: carapace-armour, name: Carapace armour, page: 21, summary: "4+ armour save."}
+  - {id: cloak-of-st-aspira, name: Cloak of St. Aspira, page: 21, summary: "Improves the wearer's armour save by 1, so a Heroine in power armour saves on 2+."}
+  - {id: combi-weapon, name: Combi-weapons, page: 21, summary: "A bolter joined to a second weapon. Each Shooting phase fire one or the other, never both; the bolter has no limit, the second weapon fires once per battle."}
+  - {id: combi-flamer, name: "Combi-weapon: bolter-flamer", page: 21, summary: "See Combi-weapons."}
+  - {id: combi-plasma-gun, name: "Combi-weapon: bolter-plasma gun", page: 21, summary: "See Combi-weapons."}
+  - {id: combi-meltagun, name: "Combi-weapon: bolter-meltagun", page: 21, summary: "See Combi-weapons."}
+  - {id: combi-stake-crossbow, name: "Combi-weapon: bolter-stake crossbow", page: 21, summary: "The second weapon is a stake-crossbow: 24\", Assault 2. A psyker it hits is wounded on 2+ with no armour save (invulnerable saves still apply). Against anything else it is Strength 3, AP 5. Profile in weapons.yaml.", points: ["As a combi-weapon the crossbow half would fire only once per battle; the entry does not restate this."]}
+  - {id: digital-weapons, name: Digital weapons, page: 21, summary: "One extra close combat attack made at +2 Initiative on top of the model's normal attacks. Roll a D6: on 4+ it causes a single Strength 4 hit. Armour saves apply."}
+  - {id: eviscerator, name: Eviscerator, page: 21, summary: "A two-handed weapon that otherwise works as a power fist rolling 2D6 for armour penetration. It can never be paired with a second close combat weapon.", see_also: [assault.special-attacks]}
+  - {id: excruciators, name: Excruciators, page: 21, one_per_army: true, summary: "If the bearer is alive at the end of the battle, every enemy psyker killed or otherwise removed from the table is worth an extra D6 x 10 Victory Points.", see_also: [battle.victory-points]}
+  - {id: force-weapon, name: Force weapon, page: 21, summary: "A power weapon for psykers. If it wounds, the psyker may take one Psychic test against one wounded opponent; if passed that model is slain outright. This is his psychic power for the turn.", points: ["No extra effect on targets without Wounds, such as vehicles.", "For combat results count only the wounds actually inflicted.", "Only one test however many wounds were caused."], see_also: [assault.special-attacks, characters.psychic-powers]}
+  - {id: hexagrammic-wards, name: Hexagrammic Wards, page: 21, summary: "An enemy psyker within 24\" who tries to use a power that would affect the Inquisitor or his retinue takes the Psychic test at -1 Leadership. Several sets of wards do not stack."}
+  - {id: inferno-pistol, name: Inferno pistol, page: 21, summary: "A very short-ranged melta pistol that adds an extra D6 to armour penetration against vehicles within 3\". Profile in weapons.yaml."}
+  - {id: inquisitorial-mandate, name: Inquisitorial Mandate, page: 21, one_per_army: true, summary: "Once per battle, in either player's turn, the bearer may reveal it if he does not move that turn. Every friendly model within 2D6\" gains +1 Attack for the rest of that turn."}
+  - {id: liber-heresius, name: Liber Heresius, page: 21, summary: "In a mission with a choice of table edge, the Inquisitor takes a Leadership test before the game. If he passes he picks his army's deployment zone instead of rolling for it.", points: ["If he fails with a double 6 the enemy picks the deployment zone.", "On any other failure roll for deployment as normal."], see_also: [battle.deployment]}
+  - {id: litanies-of-faith, name: Litanies of Faith, page: 21, summary: "Once per game the character may use an Act of Faith without taking a Test of Faith and without spending a Faith Point.", see_also: [wh.acts-of-faith]}
+  - {id: mancatcher, name: Mancatcher, page: 21, summary: "A two-handed close combat weapon for Acolytes. An enemy model in base contact with an Acolyte carrying one loses 1 Attack, to a minimum of 1. Each mancatcher affects only one enemy model."}
+  - {id: mantle-of-ophelia, name: Mantle of Ophelia, page: 22, one_per_army: true, summary: "The first time the wearer takes a wound that would cause Instant Death, she loses a single Wound instead. Works once per battle.", see_also: [shooting.instant-death]}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, page: 22, summary: "Upgrade to a weapon the model already carries: re-roll one failed roll to hit per turn. The 15 points are paid on top of the weapon, and only the upgrade counts toward the 100-point wargear cap. Grenades cannot be master-crafted."}
+  - {id: neural-whip, name: Neural whip, page: 22, summary: "A power weapon that also gives the bearer +1 Initiative. Carried by the Mistress of a Sisters Repentia squad; not sold in the armoury.", see_also: [assault.special-attacks]}
+  - {id: power-armour, name: Power armour, page: 22, summary: "3+ armour save."}
+  - {id: power-stake, name: Power stake, page: 22, summary: "A power weapon that always wounds on 2+ against a target with psychic powers.", see_also: [assault.special-attacks]}
+  - {id: praesidium-protectiva, name: Praesidium Protectiva, page: 22, summary: "4+ invulnerable save in an assault, taken instead of the armour save and only against one opponent per turn of the bearer's choice. It occupies one hand and counts as one of the model's single-handed weapons."}
+  - {id: psi-tracker, name: Psi-tracker, page: 22, one_per_army: true, summary: "Once per Shooting phase, one roll to hit made by any model in the Witch Hunters army may be re-rolled if the target is a psyker or a squad that a psyker has joined."}
+  - {id: psycannon-bolts, name: Psycannon bolts, page: 22, summary: "Upgrade for one bolt weapon (storm bolter, bolter, combi-bolter or bolt pistol): it becomes AP 4 and its wounds allow armour saves only, never invulnerable saves."}
+  - {id: psychic-hood, name: Psychic hood, page: 22, summary: "After an enemy psyker passes a Psychic test but before the power takes effect, the wearer may contest it: each rolls a D6 and adds Leadership. If the wearer's total is higher the power is cancelled for that turn; on a tie or lower it works.", points: ["Usable every time an enemy model uses a psychic power.", "Against one power an Inquisitor uses either the hood or his Penitent Henchmen, not both (p. 16)."]}
+  - {id: psyocculum, name: Psyocculum, page: 22, summary: "Under Night Fighting the wearer does not roll to see how far he can see when his target is a psyker or a squad a psyker has joined."}
+  - {id: purity-seals, name: Purity seals, page: 22, summary: "When the model falls back, roll one extra D6 and discard one dice of your choice. If the model is part of a unit the whole unit benefits.", see_also: [morale.fall-back]}
+  - {id: rosarius, name: Rosarius, page: 22, summary: "4+ invulnerable save, usable instead of the armour save."}
+  - {id: sacred-standard, name: Sacred Standard, page: 22, summary: "Any Adepta Sororitas unit with a model within 6\" of the standard adds 1 to its combat result in an assault.", see_also: [assault.results]}
+  - {id: sacred-banner-of-the-order-militant, name: Sacred Banner of the Order Militant, page: 22, one_per_army: true, summary: "Any Adepta Sororitas unit with a model within 12\" of the banner counts as Fearless. Only in armies of 2,000 points or more.", see_also: [usr.fearless]}
+  - {id: sarissa, name: Sarissa, page: 22, summary: "A blade fitted to a standard bolter. In an Assault phase in which the model charged, she may re-roll her failed rolls to wound in close combat.", points: ["Cannot be combined with any other close combat weapon and never gives an extra Attack for a second weapon.", "Can be used together with Acts of Faith."]}
+  - {id: simulacrum-imperialis, name: Simulacrum Imperialis, page: 22, summary: "A Faithful unit with one rolls an extra dice for a Test of Faith and chooses which two to use. Usable once per player turn. Carried by an Imagifer; not sold in the armoury.", see_also: [wh.faith.tests-of-faith]}
+  - {id: targeter, name: Targeter, page: 22, summary: "A model with one may measure the range to a target before deciding what to shoot at. Once a targeter has been used, guess-range weapons may not be fired that turn."}
+  # sold in the armoury but given no description in this book
+  - {id: frag-grenades, name: Frag grenades, page: 20, summary: "No description in this book; as the core rules.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 20, summary: "No description in this book; as the core rules.", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, name: Melta bombs, page: 20, summary: "No description in this book; as the core rules.", see_also: [vehicles.grenades]}
+  - {id: jump-pack, name: Jump pack, page: 20, summary: "No description in this book. The Seraphim entry says to follow the rulebook's jump pack rules.", see_also: [unit-types.jump-infantry]}
+
+vehicle_upgrades:
+  - {id: blessed-ammunition, name: Blessed ammunition, page: 23, summary: "Shots from the vehicle's storm bolters and heavy bolters ignore cover saves."}
+  - {id: dozer-blade, name: Dozer blade, page: 23, summary: "Re-roll a failed Difficult Terrain test, provided the vehicle moves no more than 6\" that turn."}
+  - {id: extra-armour, name: Extra armour, page: 23, summary: "Crew Stunned results count as Crew Shaken."}
+  - {id: holy-icon, name: Holy Icon, page: 23, summary: "Any friendly unit with a model within 6\" of the vehicle has +1 Leadership, to a maximum of 10, for Morale checks and Pinning tests. Several icons do not stack."}
+  - {id: holy-promethium, name: Holy Promethium, page: 23, summary: "Immolator only, and only while it carries its twin heavy flamers. A unit that loses any model to them must take a Morale check as though it had lost 25% of its number.", see_also: [shooting.casualty-morale]}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 23, summary: "A single krak missile with unlimited range, fired once per battle."}
+  - {id: laud-hailer, name: Laud Hailer, page: 23, summary: "A unit tank shocked by the vehicle takes its Morale check at -1 Leadership. Several hailers do not stack.", see_also: [vehicles.tank-shock]}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, page: 23, summary: "An extra storm bolter fired in addition to the vehicle's other weapons, so a vehicle that moved up to 6\" fires one weapon plus this one."}
+  - {id: searchlight, name: Searchlight, page: 23, summary: "Night Fighting only. One enemy unit the vehicle spots may be fired on by any other friendly unit with range and line of sight. Any enemy may fire at the vehicle in the following enemy turn."}
+  - {id: smoke-launchers, name: Smoke launchers, page: 23, summary: "As the core rule.", see_also: [vehicles.smoke-launchers]}
+notes:
+  - No vehicle may take the same upgrade more than once.
+
+unit_equipment:        # fitted to specific units; rules are in the unit entry or weapons.yaml
+  # Sisters of Battle
+  - {id: twin-bolt-pistols, name: Two bolt pistols (Seraphim), page: 35, summary: "Fired as one twin-linked bolt pistol; in an assault the pair counts as a pistol plus an extra close combat weapon."}
+  - {id: twin-hand-flamers, name: Twin hand flamers (Seraphim), page: 35, summary: "Fired together with the effect of one flamer; in an assault they count as two close combat weapons."}
+  - {id: twin-inferno-pistols, name: Twin inferno pistols (Seraphim), page: 35, summary: "Fired as one twin-linked inferno pistol; in an assault the pair counts as a pistol plus an extra close combat weapon."}
+  - {id: twin-heavy-flamers, name: Twin heavy flamers (Immolator), page: 36, summary: "See the Immolator entry.", rule: wh.twin-heavy-flamers}
+  - {id: exorcist-launcher, name: Exorcist launcher, page: 36, summary: "Fires D6 missiles each turn; see the Exorcist entry and weapons.yaml.", rule: wh.exorcist-launcher}
+  # Inquisition
+  - {id: suppression-shield, name: Suppression shield, page: 16, summary: "Crusader Henchman only. Counts as an extra close combat weapon and gives a 4+ invulnerable save."}
+  - {id: arco-flails, name: Arco-flagellant implants, page: 28, summary: "Implanted flails, claws and scourges. They count as power weapons and never give a bonus Attack for a second weapon.", see_also: [assault.special-attacks]}
+  - {id: penitent-engine-flamers, name: Penitent Engine flamers, page: 37, summary: "One flamer on each arm, fired together as a single heavy flamer. Weapon Destroyed results degrade them; see the Penitent Engines entry.", rule: wh.penitent-weapon-damage}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 37, summary: "As the core rule. A Penitent Engine has two but gains no extra Attack for the second.", see_also: [vehicles.dreadnought-ccw]}
+  # Vindicare
+  - {id: exitus-rifle, name: Exitus rifle, page: 32, summary: "A sniper rifle with AP 2. The Assassin also carries one each of three special rounds, declared before rolling to hit and each used once.", points: ["Shield-breaker: no invulnerable save may be taken.", "Turbo-penetrator: a wounded model loses 2 Wounds; against a vehicle it rolls 3D6 for armour penetration.", "Hellfire: wounds on 2+ instead of 4+."], see_also: [weapons.sniper]}
+  - {id: exitus-pistol, name: Exitus pistol, page: 32, summary: "Profile in weapons.yaml."}
+  - {id: spy-mask, name: Spy mask, page: 32, summary: "The Vindicare's target has its cover save worsened by 1 (a 6+ save is lost). Under Night Fighting he sees 2D6 x 5 inches."}
+  - {id: stealth-suit, name: Stealth suit, page: 32, summary: "A unit wanting to shoot at the Vindicare must spot him as in Night Fighting (within 2D6 x 3 inches) or pick another target. If Night Fighting is already in force he is only seen at half the distance rolled."}
+  # Culexus
+  - {id: etherium, name: Etherium, page: 30, summary: "A unit wanting to shoot at or charge the Culexus, or a psyker wanting to target him with a power, must first pass a Leadership test. If it fails it may attack a different target instead."}
+  - {id: animus-speculum, name: Animus speculum, page: 30, summary: "Gains one extra shot for every psyker within 12\" of the Culexus. Profile in weapons.yaml."}
+  - {id: psyk-out-grenades, name: Psyk-out grenades, page: 30, summary: "Thrown instead of firing the animus speculum; range 6\", roll to hit. A psyker who is hit takes a Leadership test on 2D6 and loses one Wound for each point he fails by. Saves apply."}
+  # Callidus
+  - {id: ctan-phase-sword, name: C'tan phase sword, page: 31, summary: "Close combat only. No save of any kind, invulnerable included, may be taken against its hits."}
+  - {id: neural-shredder, name: Neural shredder, page: 31, summary: "A template weapon. To wound, compare Strength 8 with the target's Leadership instead of its Toughness; a 1 always fails. Against a vehicle roll a D3 on the Glancing Hits table. Profile in weapons.yaml."}
+  - {id: polymorphine, name: Polymorphine, page: 31, summary: "The Callidus always starts in reserve, even in missions without Reserves. When she arrives she is placed anywhere on the table and moves and fights normally that turn."}
+  - {id: poison-blades, name: Poison blades, page: 31, summary: "If she is still in base contact with an enemy at the end of an Assault phase, after all combats are resolved, she makes one extra attack that wounds on 4+. Armour saves apply."}
+  # Eversor
+  - {id: executioner-pistol, name: Executioner pistol, page: 31, summary: "A combined bolt pistol and needle pistol; fire one or the other each time. Profiles in weapons.yaml."}
+  - {id: neuro-gauntlet, name: Neuro-gauntlet, page: 31, summary: "A close combat weapon. Roll to hit as normal; each hit then wounds on 4+ whatever the target's Toughness, with no armour save (invulnerable saves apply). A vehicle hit suffers a glancing hit on a 6 whatever its armour."}
+  - {id: combat-drugs, name: Combat drugs, page: 31, summary: "The Eversor charges 12\" (or double the dice roll through difficult terrain) and gains +D6 Attacks for charging instead of +1."}
+  # Special characters
+  - {id: throne-of-judgement, name: Throne of Judgement, page: 45, summary: "Karamazov only. Raises his Strength, Toughness and Wounds (already in his profile) and makes him a monstrous creature.", rule: wh.throne-of-judgement}
+  - {id: sword-of-justice, name: Sword of Justice, page: 45, summary: "Karamazov only. A master-crafted power sword.", see_also: [assault.special-attacks]}
+  - {id: ardent-blade, name: The Ardent Blade, page: 47, summary: "Celestine only. Counts as a blessed weapon and may be fired as a flamer in the Shooting phase. It does not use up the army's one blessed weapon.", rule: wh.ardent-blade}
+  - {id: armour-of-saint-katherine, name: Armour of Saint Katherine, page: 47, summary: "Celestine only. A 2+ armour save or a 4+ invulnerable save."}
+  - {id: wings-of-faith, name: Wings of Faith, page: 47, summary: "Celestine only. Work as a jump pack; see her entry.", rule: wh.wings-of-faith}

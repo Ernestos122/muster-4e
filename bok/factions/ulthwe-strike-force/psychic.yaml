@@ -1,0 +1,27 @@
+# Ulthwe Strike Force psychic power (Codex Eye of Terror, p. 46). Cost read from the page image.
+# cost is [points, null], as in the parent psychic.yaml. All other powers are the parent's.
+# The same power is printed in Codex Craftworld Eldar (../craftworld-eldar/psychic.yaml).
+page: 46
+rules:
+  - Each Farseer in the Seer Council buys one to four Farseer powers from Codex Eldar.
+  - Each Warlock in the Seer Council or the Spear of Khaine must buy exactly one Warlock power.
+  - An Ulthwe Warlock may take Augment in place of a Codex Eldar Warlock power.
+  - The waystone lets its bearer cast Eldritch Storm once per game without a test (wargear.yaml).
+powers:
+  - id: augment
+    name: Augment
+    user: Warlock
+    page: 46
+    cost: [5, null]
+    psychic_test: true
+    only_in: seer-council
+    phase: when a Farseer of the Council uses a power
+    summary: When a Farseer in the Seer Council successfully uses a psychic power, a Warlock in the Council may take a Psychic test; if he passes, the range of that Farseer power is doubled.
+    points:
+      - Unlike the other Warlock powers, Augment needs a Psychic test.
+      - A Warlock may use Augment once per turn.
+      - A Farseer power can be augmented only once per turn; ranges are never doubled twice.
+      - If one Warlock fails, another Warlock may try to augment the same power.
+      - The Warlock must be in the Seer Council to use it, so it is of no use to a Spear of Khaine Warlock or a detached one.
+      - Eldritch Storm cast from a waystone cannot be augmented.
+    see_also: [characters.psychic-powers, characters.perils]

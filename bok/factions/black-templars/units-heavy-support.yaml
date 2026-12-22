@@ -1,0 +1,38 @@
+# Black Templars Heavy Support (Codex Armageddon, p. 24). Numbers read from the page image at 190 dpi.
+# Parent units used unchanged (named in the list box, p. 22): predator-annihilator, predator-destructor,
+# vindicator, land-raider, whirlwind. There is no Devastator squad in this list.
+units:
+  - id: land-raider-crusader
+    name: Land Raider Crusader
+    title: "Land Raider Crusader (Codex Armageddon)"
+    slot: Heavy Support
+    page: 24
+    unit_type: vehicle
+    vehicle: {points: 255, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Space Marines, transport: 15, transport_note: "15 Space Marines or 8 Space Marine Terminators; one squad plus any independent characters"}
+    size: {min: 1, max: 1}
+    equipment: [hurricane-bolter, hurricane-bolter, twin-linked-assault-cannon, multi-melta, frag-assault-launchers, extra-armour]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]}
+    rules: [vehicles.transports, bt.crusader-extra-armour, bt.hurricane-bolters, bt.frag-assault-launchers, bt.crusader-other-chapters, bt.vows]
+    unit_rules:
+      - id: bt.crusader-extra-armour
+        title: Extra Armour
+        page: 24
+        summary: Every Crusader has the extra armour upgrade built in, so a Crew Stunned result counts as Crew Shaken.
+        see_also: [extra-armour, vehicles.damage-results]
+      - id: bt.hurricane-bolters
+        title: Hurricane bolters
+        page: 24
+        summary: Each hurricane bolter counts as three twin-linked bolters. The Crusader may always fire both of them, however far it moved and whatever other weapons it fires.
+        see_also: [hurricane-bolter, vehicles.shooting, weapons.twin-linked]
+      - id: bt.frag-assault-launchers
+        title: Frag Assault Launchers
+        page: 24
+        summary: A unit that assaults in the same turn it disembarks from the Crusader counts as having frag grenades.
+        see_also: [frag-assault-launchers, assault.grenades, vehicles.embarking]
+    notes:
+      - It may carry only one squad at a time, plus independent characters - not, for example, a ten-man and a five-man squad together.
+      - Extra armour is not in its upgrade list because it is already fitted.
+      - No Black Templars squad entry offers the Crusader as a transport upgrade; it is bought as a Heavy Support choice and squads embark on it in play.
+      - The entry prints no access points, no machine spirit rule and no statement about assaulting after disembarking beyond the frag launchers.
+      - Other Space Marine Chapters may take at most one Crusader per army (bt.crusader-other-chapters).

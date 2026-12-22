@@ -1,0 +1,143 @@
+# Codex Chaos Space Marines (2007) has NO armoury: every choice is priced inside a unit's own army list
+# entry. This file gathers the priced lists that more than one unit draws on, so the builder has one
+# place to look them up. All costs read from the army list page images (pp. 92-101).
+page: null
+rules:
+  armoury: none                    # no model has general armoury access
+  wargear_points_cap: null
+  must_be_modelled: true           # p. 89: any upgrade taken must be shown on the model
+  one_mark_per_model: true
+  one_icon_per_squad: true
+
+# Marks of Chaos bought by characters (pp. 92-93). Rules: csm4.marks-of-chaos (p. 25).
+marks_for_characters:
+  columns: [mark, daemon-prince, chaos-lord, chaos-lord-terminator, chaos-sorcerer]
+  rows:
+    - [csm4.mark-of-khorne, 10, 10, 10, null]
+    - [csm4.mark-of-slaanesh, 5, 5, 5, 5]
+    - [csm4.mark-of-nurgle, 20, 20, 20, 20]
+    - [csm4.mark-of-tzeentch, 20, 15, 15, 30]
+  notes:
+    - "null = not available (a Sorcerer cannot take the Mark of Khorne)."
+    - "A Sorcerer in Terminator armour pays the same Mark prices as in power armour."
+
+# Squad Icons: one model in the squad may carry one (pp. 94-100). The four god Icons give the whole squad
+# that god's Mark. Rules: csm4.icons-and-deep-strike (p. 81).
+squad_icons:
+  columns: [unit, page, icon-of-chaos-glory, icon-of-slaanesh, icon-of-khorne, icon-of-nurgle, icon-of-tzeentch]
+  rows:
+    - [chosen, 94, 10, 20, 30, 50, 40]
+    - [chaos-terminators, 94, 10, 15, 30, 40, 35]
+    - [possessed, 95, 5, 20, 30, 50, 40]
+    - [chaos-space-marines, 96, 10, 20, 30, 50, 40]
+    - [chaos-bikers, 99, 10, 20, 30, 50, 40]
+    - [chaos-raptors, 99, 10, 20, 30, 50, 40]
+    - [chaos-havocs, 100, 10, 20, 30, 50, 40]
+  notes:
+    - The price is per squad, whatever its size.
+    - "Possessed pay 5 for Chaos Glory (printed 'Glory for 5 pts'); Terminators pay less for Slaanesh, Nurgle and Tzeentch."
+    - "No squad Icon for: Plague Marines, Noise Marines, Khorne Berzerkers, Thousand Sons (Mark built in), Obliterators, Chaos Spawn, Summoned Daemons, vehicles."
+
+# Personal Icon (beacon only): 5 points.
+personal_icon:
+  points: 5
+  available_to: [chaos-lord, chaos-sorcerer, plague-marines, noise-marines, khorne-berzerkers, thousand-sons]
+  included_for: [abaddon-the-despoiler, huron-blackheart, typhus, kharn-the-betrayer, ahriman, lucius-the-eternal]
+  note: "In a cult squad one model may carry it. Fabius Bile has none."
+
+# Daemon Weapons (p. 93): Chaos Lord only; the version is fixed by his Mark. Rules: csm4.daemon-weapons.
+daemon_weapons:
+  points: {chaos-lord: 40, chaos-lord-terminator: 25}
+  replaces: {chaos-lord: close-combat-weapon, chaos-lord-terminator: power-weapon}
+  versions:
+    - {id: daemon-weapon-undivided, name: Daemon Weapon, mark: none, effect: "+1 Strength in close combat"}
+    - {id: bloodfeeder, name: Bloodfeeder, mark: khorne, effect: "2D6 extra Attacks instead of D6; a 1 on either dice means no attacks and one wound"}
+    - {id: plaguebringer, name: Plaguebringer, mark: nurgle, effect: "Poisoned attacks that wound on 4+"}
+    - {id: deathscreamer, name: Deathscreamer, mark: tzeentch, effect: "May shoot: 24\" S4 AP3 Assault D6; a roll of 1 shot means none and one wound, no armour save"}
+    - {id: blissgiver, name: Blissgiver, mark: slaanesh, effect: "Wounds cause Instant Death whatever the Toughness"}
+  common: "Two-handed power weapon; +D6 Attacks rolled each time the bearer attacks; on a 1 no attacks this round and one wound with no armour save."
+
+# Daemonic Steeds (p. 86): Chaos Lord or Sorcerer in power armour, 30 points, Mark of the same god required.
+daemonic_steeds:
+  points: 30
+  available_to: [chaos-lord, chaos-sorcerer]
+  steeds:
+    - {id: juggernaut-of-khorne, mark: khorne, note: "Chaos Lord only in practice (no Mark of Khorne for a Sorcerer)"}
+    - {id: disc-of-tzeentch, mark: tzeentch}
+    - {id: palanquin-of-nurgle, mark: nurgle}
+    - {id: mount-of-slaanesh, mark: slaanesh}
+
+# Character mobility and extras (pp. 92-93).
+character_wargear:
+  - {id: jump-pack, name: Jump pack / Wings, points: 20, for: [chaos-lord, chaos-sorcerer], note: "One of jump pack/wings, bike or steed; not in Terminator armour."}
+  - {id: wings, name: Wings, points: 20, for: [daemon-prince]}
+  - {id: chaos-bike, name: Bike, points: 30, for: [chaos-lord, chaos-sorcerer]}
+  - {id: daemonic-steed, name: Daemonic Steed, points: 30, for: [chaos-lord, chaos-sorcerer]}
+  - {id: meltabombs, name: Melta bombs, points: 5, for: [chaos-lord, chaos-sorcerer], note: "Not in Terminator armour."}
+  - {id: personal-icon, name: Personal Icon, points: 5, for: [chaos-lord, chaos-sorcerer]}
+  - {id: familiar, name: Familiar, points: 5, for: [chaos-sorcerer]}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15, replaces: bolt-pistol, for: [chaos-lord, chaos-sorcerer], note: "Not in Terminator armour."}
+  - {id: terminator-armour, name: Terminator armour set, points: {chaos-lord: 30, chaos-sorcerer: 15}, note: "Replaces all wargear: Lord gets twin-linked bolter and power weapon; Sorcerer gets twin-linked bolter and force weapon."}
+
+# Squad champion upgrades (pp. 94-100). The upgrade price is added to the model's own cost.
+champions:
+  columns: [unit, champion, upgrade_points, how_many]
+  rows:
+    - [chosen, Aspiring Champion, 10, 1]
+    - [chaos-terminators, Terminator Champion, 10, any]
+    - [possessed, Possessed Champion, 10, 1]
+    - [chaos-space-marines, Aspiring Champion, 15, 1]
+    - [plague-marines, Plague Champion, 15, 1]
+    - [noise-marines, Noise Champion, 15, 1]
+    - [khorne-berzerkers, Skull Champion, 15, 1]
+    - [chaos-bikers, Biker Champion, 15, 1]
+    - [chaos-raptors, Aspiring Champion, 15, 1]
+    - [chaos-havocs, Aspiring Champion, 15, 1]
+  notes:
+    - "Thousand Sons: the Aspiring Sorcerer is compulsory and costs a flat 60 points plus one power."
+    - "A champion has +1 Attack and Ld 10; nothing else changes."
+champion_options:                  # the standard set; see each unit for which of these it prints
+  - {id: power-weapon, points: 15, replaces: close-combat-weapon}
+  - {id: power-fist, points: 25, replaces: close-combat-weapon}
+  - {id: plasma-pistol, points: 15, replaces: bolt-pistol, not_for: [noise-marines]}
+  - {id: twin-linked-bolter, points: 5, replaces: bolter, for: [chaos-space-marines, plague-marines, chaos-havocs]}
+  - {id: combi-weapon, points: 10, replaces: bolter, for: [chaos-space-marines, plague-marines, chaos-havocs]}
+  - {id: meltabombs, points: 5}
+  - {id: doom-siren, points: 15, for: [noise-marines]}
+  - {id: lightning-claws-pair, points: 25, replaces: [bolt-pistol, close-combat-weapon], for: [chaos-raptors]}
+
+# Squad special and heavy weapons (pp. 94-100).
+squad_weapons:
+  special: [{id: flamer, points: 5}, {id: meltagun, points: 10}, {id: plasma-gun, points: 15}, {id: plasma-pistol, points: 15}]
+  heavy_chaos_space_marines: [{id: missile-launcher, points: 10}, {id: autocannon, points: 10}, {id: heavy-bolter, points: 10}, {id: lascannon, points: 20}]
+  heavy_chosen_and_havocs: [{id: heavy-bolter, points: 15}, {id: missile-launcher, points: 20}, {id: autocannon, points: 20}, {id: lascannon, points: 35}]
+  terminators: [{id: combi-weapon, points: 5}, {id: lightning-claw, points: 10}, {id: power-fist, points: 10}, {id: chainfist, points: 15}, {id: lightning-claws-pair, points: 10}, {id: heavy-flamer, points: 5}, {id: reaper-autocannon, points: 25}]
+  noise_marines: [{id: sonic-blaster, points: 5}, {id: blastmaster, points: 40}, {id: doom-siren, points: 15}]
+
+# Chaos vehicle upgrades (army list pp. 96, 100-101; rules p. 87).
+vehicle_upgrades:
+  columns: [upgrade, points, chaos-rhino, chaos-predator, chaos-vindicator, chaos-land-raider, chaos-dreadnought, chaos-defiler]
+  rows:
+    - [dozer-blade, 5, yes, yes, standard, yes, no, no]
+    - [extra-armour, 15, yes, yes, yes, yes, yes, no]
+    - [daemonic-possession, 20, yes, yes, yes, yes, no, standard]
+    - [dirge-caster, 5, no, yes, yes, yes, no, no]
+    - [pintle-twin-linked-bolter, 5, yes, yes, yes, yes, no, no]
+    - [pintle-combi-weapon, 10, yes, yes, yes, yes, no, no]
+    - [havoc-launcher, 15, yes, yes, yes, yes, no, "5 (replaces heavy flamer)"]
+  notes:
+    - A vehicle takes at most one pintle-mounted weapon (twin-linked bolter, combi-weapon or havoc launcher).
+    - Smoke launchers and searchlight are standard on every vehicle.
+
+# Psychic power prices (pp. 92-93, 98); rules in psychic.yaml.
+psychic_powers:
+  - {id: doombolt, points: 10}
+  - {id: warptime, points: 25}
+  - {id: wind-of-chaos, points: 30}
+  - {id: gift-of-chaos, points: 30}
+  - {id: nurgles-rot, points: 15, mark: nurgle}
+  - {id: bolt-of-change, points: 25, mark: tzeentch}
+  - {id: lash-of-submission, points: 20, mark: slaanesh}
+
+# Fabius Bile (p. 53): Chaos Space Marine squads may be enhanced.
+enhanced_warriors: {points_per_model: 3, requires: fabius-bile, rule: csm4.enhanced-warriors}

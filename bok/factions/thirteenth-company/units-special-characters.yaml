@@ -1,0 +1,4 @@
+# Codex Eye of Terror prints no special characters for the 13th Company.
+# The Space Wolves special characters (../space-wolves/units-special-characters.yaml) are not in this
+# list's unit box on p. 34 and are read as unavailable to a 13th Company warband.
+units: []

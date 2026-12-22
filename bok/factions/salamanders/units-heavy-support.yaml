@@ -1,0 +1,52 @@
+# Salamanders Heavy Support (Codex Armageddon, pp. 24 and 26). Numbers read from the page images at 190 dpi.
+# Parent units used: devastator-squad (Initiative -1 for Sturdy, see profile_modifiers), predator-annihilator,
+# vindicator, land-raider, whirlwind (unchanged; all may take reinforced ceramite, see army_options).
+units:
+  - id: predator-destructor
+    name: Predator Destructor
+    title: "Predator Destructor (Codex Armageddon)"
+    slot: Heavy Support
+    page: 26
+    inherits: predator-destructor
+    replaces_parent: true
+    changes:
+      options_changed:
+        - {id: sponsons, kind: add, choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [lascannon, lascannon], points: 25}, {items: [heavy-flamer, heavy-flamer], points: 10}]}
+    notes:
+      - Footnote to the list box - a Salamanders Predator Destructor may mount heavy flamers in its side sponsons for +10 points. The other two sponson choices are the parent's.
+      - The Predator Annihilator does not get the heavy flamer sponsons.
+
+  - id: land-raider-crusader
+    name: Land Raider Crusader
+    title: "Land Raider Crusader (Codex Armageddon)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 24
+    same_as: {list: black-templars, unit: land-raider-crusader}
+    unit_type: vehicle
+    vehicle: {points: 255, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Space Marines, transport: 15, transport_note: "15 Space Marines or 8 Space Marine Terminators; one squad plus any independent characters"}
+    size: {min: 1, max: 1}
+    equipment: [hurricane-bolter, hurricane-bolter, twin-linked-assault-cannon, multi-melta, frag-assault-launchers, extra-armour]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers, reinforced-ceramite]}
+    rules: [vehicles.transports, sal.crusader-extra-armour, sal.hurricane-bolters, sal.frag-assault-launchers]
+    unit_rules:
+      - id: sal.crusader-extra-armour
+        title: Extra Armour
+        page: 24
+        summary: Every Crusader has the extra armour upgrade built in, so a Crew Stunned result counts as Crew Shaken.
+        see_also: [extra-armour, vehicles.damage-results]
+      - id: sal.hurricane-bolters
+        title: Hurricane bolters
+        page: 24
+        summary: Each hurricane bolter counts as three twin-linked bolters. The Crusader may always fire both of them, however far it moved and whatever other weapons it fires.
+        see_also: [hurricane-bolter, vehicles.shooting, weapons.twin-linked]
+      - id: sal.frag-assault-launchers
+        title: Frag Assault Launchers
+        page: 24
+        summary: A unit that assaults in the same turn it disembarks from the Crusader counts as having frag grenades.
+        see_also: [frag-assault-launchers, assault.grenades, vehicles.embarking]
+    notes:
+      - The Salamanders list box says "0-1 Land Raider Crusader (see Black Templars list)". This is that entry (p. 24) repeated so the folder stands by itself; the p. 24 text also limits every Chapter other than the Black Templars to one.
+      - It may carry only one squad at a time, plus independent characters.
+      - Reinforced ceramite costs it +25 points, reading the Crusader as a Land Raider (see army_options in faction.yaml).

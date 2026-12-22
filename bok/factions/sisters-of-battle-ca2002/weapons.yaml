@@ -1,0 +1,46 @@
+# Sisters of Battle weapons (Chapter Approved 2002 list).
+# THE LIST PRINTS ONLY ONE WEAPON PROFILE (the Exorcist launcher, p. 6) AND ITS SUMMARY HAS NO WEAPON TABLE.
+# Its wargear page says that anything it does not describe works as the rulebook says. Every other profile
+# below is therefore copied from BOK data already read from page images, not read from this annual:
+#   - the 3rd edition rulebook Sisters list (../sisters-of-battle-rb3/weapons.yaml) where it has the weapon;
+#   - otherwise the rulebook Weapons Table as recorded in ../../reference/rulebook-3e/weapons.yaml;
+#   - the heavy stubber from Codex Armageddon as recorded in ../steel-legion/weapons.yaml.
+page: null
+profiles_source:
+  placeholder: true
+  name: Standard Imperial weapon profiles (every entry in this file except the Exorcist launcher)
+  basis: "bok: sisters-of-battle-rb3/weapons.yaml; bok: reference/rulebook-3e/weapons.yaml; bok: steel-legion/weapons.yaml (heavy stubber)"
+  needs: "nothing further if the owner accepts the 3rd edition rulebook weapon table as the reference for standard Imperial weapons"
+ranged:
+  - {id: exorcist-launcher, name: Exorcist launcher, page: 6, range: 48, S: 8, AP: 3, type: Heavy D6, note: "The only profile printed in this list. Roll the D6 for the number of shots each time it fires. AP 3 here; Codex Witch Hunters later prints AP 1."}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: bolter, name: Bolter, printed_name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template]}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta]}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta]}
+  - {id: twin-multi-melta, name: Twin-linked multi-melta, page: 15, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta, weapons.twin-linked], note: "Immolator upgrade; the multi-melta profile, twin-linked."}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot]}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: heavy-stubber, name: Heavy stubber, range: 36, S: 4, AP: 6, type: Heavy 3, source: "Codex Armageddon p. 30, see ../steel-legion/weapons.yaml"}
+  - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol, note: "What mob weapons count as when shooting."}
+  - id: grenade-launcher
+    name: Grenade launcher
+    modes:
+      - {name: Frag, range: 24, S: 3, AP: 6, type: Assault 1, traits: [weapons.blast]}
+      - {name: Krak, range: 24, S: 6, AP: 4, type: Assault 1}
+  - {id: twin-bolt-pistols, name: Two bolt pistols, page: 14, range: 12, S: 4, AP: 5, type: Pistol, traits: [weapons.twin-linked], rule: sbc.twin-pistols, note: "Count as linked; the profile is the bolt pistol's."}
+  - {id: twin-hand-flamers, name: Twin hand flamers, page: 14, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], rule: sbc.twin-pistols, note: "Fire together with the effect of one flamer; two close combat weapons in an assault."}
+  - {id: twin-heavy-flamers, name: Twin heavy flamers, page: 15, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], rule: sbc.twin-heavy-flamers, note: "The heavy flamer profile; each model under the template takes two hits. The annual's transport article calls the same weapon an Inferno Cannon."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 8, range: Unlimited, S: 8, AP: 3, type: Heavy 1, note: "Printed as 'a krak missile with unlimited range'; Strength and AP are the rulebook krak missile's. One shot per battle."}
+close_combat:
+  - {id: close-combat-weapon, name: Close combat weapon, core: "Close combat weapon"}
+  - {id: power-weapon, name: Power weapon, core: "Power weapon"}
+  - {id: blade-of-admonition, name: Blade of Admonition, core: "Power weapon", note: "See wargear.yaml"}
+  - {id: axe-of-retribution, name: Axe of Retribution, core: "Power fist or claw", note: "Two-handed; see wargear.yaml"}
+  - {id: eviscerator, name: Eviscerator, core: "Power fist or claw", note: "Two-handed; printed as 'treated as a chainfist', see wargear.yaml"}
+  - {id: flail-of-chastisement, name: Flail of Chastisement, note: "Two-handed; see wargear.yaml"}
+  - {id: brazier-of-holy-fire, name: Brazier of Holy Fire, core: "Close combat weapon", note: "Also one heavy flamer shot per battle; see wargear.yaml"}

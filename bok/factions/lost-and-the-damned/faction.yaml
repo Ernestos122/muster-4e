@@ -1,0 +1,267 @@
+# The Lost and the Damned ("the Chaos Horde army list"): period army list from Codex Eye of Terror
+# (2003), printed pp. 42-45. Every number was read from the page images (150 dpi; tables and option
+# lines re-read at 220 dpi). The book has no summary page.
+#
+# How the list is built. The book says none of its four lists is complete by itself and that this one
+# is used together with Codex Chaos Space Marines (p. 33); Codex Imperial Guard is needed only for the
+# Traitor Recon and Traitor Tank units. It is therefore recorded as a supplement with
+# parent: chaos-space-marines (the 2002 codex - the book cites its Infiltrate skill on "p19", where that
+# codex has it). Three kinds of unit make up an army:
+#   1. new entries printed here (units-*.yaml, full entries);
+#   2. Chaos Space Marines entries named in the list box (`inherits` entries where something changes);
+#   3. Imperial Guard entries named in the list box. These cannot be `inherits` entries because they
+#      come from a second book, so they are listed under `borrowed_units` below and point at
+#      factions/imperial-guard-3e/ by id. No Imperial Guard numbers are copied into this folder.
+# On top of that the army may add a small allied contingent from Codex Chaos Space Marines (`allies`).
+#
+# Extra fields used in this faction (not in the base schema):
+#   borrowed_units / transport_borrowed   units taken from a list that is not the parent
+#   allies                                the allied contingent allowed from the parent codex
+#   slot_change_when                      an option that moves the unit to another slot
+#   leads / led_by                        a character bought on his own and fielded inside another unit
+#   blessings                             Mutant squad upgrades that count as Daemonic Gifts
+#   derived: true                         a value worked out from two printed values (Plague Zombies)
+#   upgrade_cost, printed, edition_note   as in the other supplement lists
+faction:
+  id: lost-and-the-damned
+  name: The Lost and the Damned
+  list_name: The Chaos Horde
+  kind: period
+  family: chaos-space-marines
+  source_label: "Codex Eye of Terror"
+  parent: chaos-space-marines
+  parent_basis: "Page 33 names Codex Chaos Space Marines as the codex this list is used with; the list box on p. 42 calls it an adjunct to that codex."
+  second_source: imperial-guard-3e
+  second_source_basis: "'Codex Imperial Guard' in mid-2003 is the 1999 codex. Only Sentinels, Rough Riders, Hellhounds, Leman Russ, Basilisks and the Chimera are taken from it, with its vehicle upgrades."
+  source: {book: codex-eye-of-terror, pdf_page_offset: 2}   # PDF page = printed page + 2
+  strategy_rating: "D3"
+  strategy_rating_note: Printed on p. 42 - the army's Strategy Rating is the roll of a D3.
+  usage:
+    page: 33
+    own_army: true
+    allies: {from: chaos-space-marines, see: allies}
+    needs_books: [codex-chaos-space-marines-b]
+    optional_books: [codex-imperial-guard-3e]
+    note: Usable in ordinary games as well as in the campaign. Nothing is said about needing the opponent's consent.
+  status: needs_central_check
+
+page_map:
+  using_the_new_lists: 33
+  list_box_special_rules_new_weapons: 42
+  hq_and_elites: 43
+  troops: 44
+  fast_attack_and_heavy_support: 45
+  summary_page: none
+  scan_fault: "Printed p. 43 (PDF p. 45): a horizontal band across the Aspiring Champion entry is displaced sideways in the scan. The Weapons and Character lines were pieced together from the two halves of the band; no number is affected except the 75-point limit, which is legible."
+
+list_changes:
+  uses_parent_units:              # named in the list box on p. 42
+    [chaos-lieutenant, greater-daemon, possessed, bloodletters, plaguebearers, horrors, daemonettes, nurglings,
+     flesh-hounds, screamers, furies, chaos-defiler, chaos-rhino]
+  modified_parent_units: [chaos-lieutenant, bloodletters, plaguebearers, horrors, daemonettes, nurglings]
+  parent_units_named_unchanged: [greater-daemon, possessed, flesh-hounds, screamers, furies, chaos-defiler]
+  removes_parent_units:           # not in the list box and outside the slots open to allies (no allied Heavy Support)
+    [chaos-havocs, chaos-predator, chaos-dreadnought, chaos-land-raider]
+  parent_units_as_allies_only:    # reachable only through the allied contingent below
+    [chaos-lord, chosen, obliterator-cult, chaos-space-marines, chaos-cultists, chaos-raptors, chaos-bikers]
+  new_units: [aspiring-champion, big-mutants, traitors, mutants, plague-zombies, chaos-hounds, chaos-spawn]
+  parent_armoury: restricted      # see armoury.yaml
+  notes:
+    - Unless this list says otherwise, every rule, option and limit of Codex Chaos Space Marines applies (p. 33).
+    - The four Daemon packs move from Troops to Elites. Possessed are Elites and Daemonic Beasts Fast Attack, as in the parent.
+    - "Gibbering Hordes are the parent's Nurglings without the one-unit-per-Nurgle-Mark limit."
+
+# Slot by slot, as printed in the box on p. 42.
+force_organisation:
+  chart: battle.force-organisation
+  slots:
+    HQ: [arch-heretic, aspiring-champion, greater-daemon]
+    Elites: [big-mutants, possessed, bloodletters, plaguebearers, horrors, daemonettes]
+    Troops: [traitors, mutants, plague-zombies, gibbering-hordes]
+    Fast Attack: [chaos-hounds, flesh-hounds, screamers, furies, "traitors (when mounted in a transport)", "borrowed: sentinel-squadron, rough-rider-squadron, hellhound"]
+    Heavy Support: [chaos-defiler, chaos-spawn, "borrowed: leman-russ, basilisk"]
+  rules: [ld.maximum-strength-traitors, ld.traitor-support-limit]
+
+# Imperial Guard units used as Traitor Recon and Traitor Tank units (p. 42). Profiles, prices and
+# options are those of the named entry in factions/imperial-guard-3e/.
+borrowed_units:
+  from: imperial-guard-3e
+  limit: {max_per: {unit: traitors, slot: Troops, count: 1}, text: "At most one Traitor Recon or Traitor Tank unit for each Troops choice of Traitors in the army"}
+  units:
+    - {group: Traitor Recon, slot: Fast Attack, unit: sentinel-squadron, printed_name: Sentinels}
+    - {group: Traitor Recon, slot: Fast Attack, unit: rough-rider-squadron, printed_name: Roughriders}
+    - {group: Traitor Recon, slot: Fast Attack, unit: hellhound, printed_name: Hellhound}
+    - {group: Traitor Tank, slot: Heavy Support, unit: leman-russ, printed_name: Leman Russ Battle Tank}
+    - {group: Traitor Tank, slot: Heavy Support, unit: basilisk, printed_name: Basilisk}
+    - {group: Transport, slot: Transport, unit: chimera, printed_name: Chimera, points: 70, only_for: traitors}
+  vehicle_upgrades: imperial-guard-3e    # ld.vehicle-upgrades
+  notes:
+    - The limit counts Recon and Tank units together.
+    - A Traitors squad that has moved to Fast Attack by taking a transport is no longer a Troops choice, so it is read as not counting toward the limit.
+    - The Imperial Guard army rules (Officer Leadership, Commissars and so on) are not brought in; only the entries are.
+
+# The allied contingent from Codex Chaos Space Marines (p. 42).
+allies:
+  from: chaos-space-marines
+  page: 42
+  max_choices: {HQ: 1, Elites: 1, Troops: 2, Fast Attack: 1, Heavy Support: 0}
+  may_fill_compulsory_choices: false
+  marked_units_slot: Elites
+  rule: ld.allies
+  available_units:
+    HQ: [chaos-lord, chaos-lieutenant]
+    Elites: [chosen, obliterator-cult]
+    Troops: [chaos-space-marines, chaos-cultists]
+    Fast Attack: [chaos-raptors, chaos-bikers]
+  available_units_note: The book gives only the numbers of choices per slot; the unit lists are the parent's entries in those slots, leaving out the ones the horde list already includes in its own right (Chaos Lieutenant as Arch Heretic, Greater Daemon, Possessed, Daemon packs, Nurglings, Daemonic Beasts). The parent's own limits (0-1 units, Legion-only entries such as Chaos Cultists, special characters by agreement) still apply.
+
+army_rules:
+  - id: ld.using-the-list
+    title: The Chaos Horde army list
+    page: 42
+    summary: The army is built from the new entries in this list, the Codex Chaos Space Marines entries named in the list box and, if wanted, a few Codex Imperial Guard vehicles and scouts fielded as traitors.
+    points:
+      - "HQ: Arch Heretic, Chaos Space Marine Aspiring Champions, Greater Daemon."
+      - "Elites: Big Mutants, Possessed, Daemon packs."
+      - "Troops: Traitors, Mutants (including Plague Zombies), Gibbering Hordes."
+      - "Fast Attack: Chaos Hounds, Daemonic Beasts, Traitor Recon (Sentinels, Rough Riders, Hellhound)."
+      - "Heavy Support: Defiler, Chaos Spawn, Traitor Tank (Leman Russ, Basilisk)."
+      - Codex Imperial Guard is only needed for the Traitor Recon and Traitor Tank units.
+    see_also: [battle.force-organisation, ld.allies, ld.traitor-support-limit]
+
+  - id: ld.arch-heretic
+    title: Arch Heretic
+    page: 42
+    summary: The army's leader is an Arch Heretic, who is bought and played as a Chaos Lieutenant (or Sorcerer) from Codex Chaos Space Marines.
+
+  - id: ld.maximum-strength-traitors
+    title: Compulsory Traitors
+    page: 42
+    summary: A unit of Traitors used to fill one of the compulsory choices on the Force Organisation chart must be at its maximum size of 15 models.
+    see_also: [battle.force-organisation]
+
+  - id: ld.traitor-support-limit
+    title: Traitor Recon and Traitor Tanks
+    page: 42
+    summary: The army may include no more than one Traitor Recon or Traitor Tank unit for each Troops choice of Traitors it has.
+    see_also: [battle.force-organisation]
+
+  - id: ld.gibbering-hordes
+    title: Gibbering Hordes
+    page: 42
+    summary: Gibbering Hordes are played as Nurglings. The parent's limit of one Nurgling unit per unit or character with the Mark of Nurgle does not apply to them.
+    see_also: [csm.children-of-father-nurgle]
+
+  - id: ld.allies
+    title: Allied Chaos Space Marines
+    page: 42
+    summary: The army may add allied units from Codex Chaos Space Marines - at most one HQ choice, one Elites choice, two Troops choices and one Fast Attack choice.
+    points:
+      - Allied units may not fill compulsory choices on the Force Organisation chart.
+      - An allied unit with a Mark of Chaos is always an Elites choice.
+      - No allied Heavy Support.
+    unclear: true
+    note: "'Mark of Chaos' is read as in the parent's own rule - the four god-specific Marks, not Chaos Undivided - and 'always' as overriding the parent's exception for units sharing their commander's Mark. Such a unit then competes for the single allied Elites choice."
+    see_also: [csm.marks-and-force-organisation, battle.force-organisation]
+
+  - id: ld.strategy-rating
+    title: Strategy Rating
+    page: 42
+    summary: The army's Strategy Rating is the roll of a D3.
+    edition_note: The book does not say when to roll. Under the 4th edition rule the natural moment is each time a Strategy roll is called for.
+    see_also: [battle.strategy-ratings]
+
+  - id: ld.sentries
+    title: Sentries
+    page: 42
+    summary: In a mission that needs sentries the army uses 10 Traitors or 10 Mutants.
+    see_also: [battle.mission-special-rules]
+
+  - id: ld.icons-and-summoning
+    title: Icons and Daemon summoning
+    page: 42
+    summary: Daemons are summoned exactly as in Codex Chaos Space Marines. Traitor and Mutant units may buy icon bearers so that Daemons can be summoned to them.
+    points:
+      - Agitators and Bosses can never be the Daemonvessel for a Greater Daemon.
+    unclear: true
+    note: The parent ties each Icon to a Mark, and Traitors and Mutants have none. Reading used - a Traitor or Mutant icon is an Icon of Chaos Undivided, to which any Daemon may be summoned.
+    see_also: [csm.chaos-icons, csm.daemon-summoning, csm.greater-daemon-possession, csm.daemons]
+
+  - id: ld.veteran-skills
+    title: Veteran Skills
+    page: 42
+    summary: Only Chaos Space Marine units may buy Veteran skills. Traitors, Mutants and the other new units may not.
+    points:
+      - Traitors get Infiltrate from their own entry, not from the skills list.
+    see_also: [csm.veteran-skills]
+
+  - id: ld.legion-rules
+    title: Legion Rules
+    page: 42
+    summary: The rules of a particular Chaos Legion apply only to Chaos Space Marine units and characters of that Legion, never to the other units of the army.
+
+  - id: ld.vehicle-upgrades
+    title: Vehicle upgrades
+    page: 42
+    summary: A vehicle takes upgrades only from the codex it comes from - a Defiler from Codex Chaos Space Marines, a traitor Leman Russ from Codex Imperial Guard.
+
+  - id: ld.blessings-of-the-gods
+    title: Blessings of the gods
+    page: 44
+    summary: Mutant squads may buy one blessing for the whole squad. Blessings count as the Daemonic Gifts of Codex Chaos Space Marines but are not Marks of Chaos and are not tied to any one power.
+    points:
+      - Daemonic Resilience (+1 Toughness) and Daemonic Mutation (+1 Attack) are already in the Mutant profiles.
+      - "One of: Bloated (+3 points per model, armour save 4+); Burly (+3, Daemonic Strength, +1 Strength); Horrifying (+2, Daemonic Visage); Leaping (+6, Daemonic Speed, move as cavalry)."
+      - A blessing is bought for every model in the squad or for none, and none may be taken twice.
+    see_also: [csm.toughness-and-instant-death]
+
+  - id: ld.plague-zombies
+    title: Plague Zombies
+    page: 44
+    summary: Hordes of Plague Zombies are fielded as Mutants with the Bloated blessing. They take no weapon upgrades and no Boss, are Fearless, and always move as if in difficult terrain.
+    see_also: [usr.fearless, movement.difficult-terrain]
+
+# References that do not line up with the lists held in the BOK.
+parent_mismatches:
+  - ref: Arch Heretic "counts as Chaos Lieutenant/Sorcerer"
+    parent: chaos-lieutenant (the Sorcerer is that entry's +10 point option)
+    note: One parent entry covers both.
+  - ref: Chaos Space Marine Aspiring Champion, 27 points
+    parent: chaos-space-marines (Chaos Space Marine 14, Aspiring Champion upgrade +13)
+    note: The price and profile equal the parent's squad champion bought alone. His 75-point limit matches the parent champion's total cap; this entry does not repeat the parent's 50-point sub-limit on Daemonic Gifts.
+  - ref: Marks of Chaos for the Aspiring Champion - Khorne 10, Nurgle 10, Slaanesh 5, Tzeentch 10, Undivided 20
+    parent: armoury marks (independent character prices Khorne 10, Nurgle 10, Slaanesh 10, Tzeentch 10, Undivided 5)
+    note: Prices and effects are replaced for this one model; see units-hq.yaml.
+  - ref: "'Daemon packs' as Elites"
+    parent: bloodletters, plaguebearers, horrors, daemonettes (Troops; one list entry, Daemon Packs)
+    note: Four `inherits` entries with the slot changed.
+  - ref: "'Daemonic Beasts'"
+    parent: flesh-hounds, screamers, furies (one list entry, Daemonic Beasts)
+    note: Used unchanged.
+  - ref: "'Gibbering Hordes (counts as Nurglings)'"
+    parent: nurglings (army limit of one unit per Nurgle-marked unit or character)
+    note: The limit is lifted; the entry is otherwise the parent's.
+  - ref: Chaos Hounds as a Fast Attack unit, 10 points
+    parent: chaos-hound (Armoury follower, 12 points each, up to four)
+    note: A different purchase. The parent item id is not reused for the unit's weapon.
+  - ref: Chaos Spawn as a Heavy Support unit, 20 points
+    parent: chaos-spawn (Daemonic Gift follower, 20 points; profile in the parent wargear)
+    note: A different purchase; the unit entry printed here carries its own profile and rules.
+  - ref: Rhino at +50 points "counting as having BS 3"
+    parent: chaos-rhino (50 points, BS 4)
+    note: Price matches. With Traitors aboard as its owners the Rhino's Ballistic Skill is 3.
+  - ref: Chimera at +70 points
+    parent: imperial-guard-3e chimera (70 points plus its compulsory turret weapon)
+    note: Matches. The book does not mention the turret weapon cost.
+  - ref: "'Infiltrators veteran skill as described in Codex Chaos Space Marines p19'"
+    parent: infiltrate (wargear.yaml, p. 19)
+    note: Page reference matches the 2002 codex.
+  - ref: Blessings "count as" Daemonic Strength, Daemonic Visage and Daemonic Speed at 3, 2 and 6 points per model
+    parent: daemonic-strength [10, 5], daemonic-visage [5, 2], daemonic-speed [15, 10]
+    note: The blessing prices are this list's own. Only Daemonic Visage costs the same as the parent's per-model price.
+  - ref: Heavy weapon, special weapon and grenade names for Traitors (lasgun, autogun, shotgun, sniper rifle, grenade launcher, mortar)
+    parent: none in Codex Chaos Space Marines; profiles are in factions/imperial-guard-3e/weapons.yaml
+    note: This book prints profiles only for Firearms and the heavy stubber. The six Imperial Guard weapons are listed in weapons.yaml here by reference.
+  - ref: Agitator and Boss buy "weapons and wargear allowed by the Codex Chaos Space Marine armoury (but no Marks, Gifts or other items)"
+    parent: armoury.yaml lists single_handed_weapons, two_handed_weapons, wargear
+    note: Read as those three parent lists only, up to 15 points in all.

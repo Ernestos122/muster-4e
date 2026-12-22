@@ -1,0 +1,103 @@
+# Feral Orks Troops (Chapter Approved Feral Orks, PDF p. 5). All numbers read from the page image.
+# See units-hq.yaml for the extra fields used.
+_mob: &mob [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+units:
+  - id: huntas
+    name: Huntas
+    title: "Huntas (Chapter Approved Feral Orks list)"
+    slot: Troops
+    page: 5
+    unit_type: infantry
+    profiles:
+      - {name: Hunta, points: 9, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 10, max: 30, text: "10-30 Huntas"}
+    equipment: [shoota]
+    options:
+      - {id: special-weapon, kind: swap, who: {models: 2}, not_for: character, choices: [{item: big-shoota, points: 12}, {item: rokkit-launcha, points: 10}, {item: burna, points: 8}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: *mob
+    notes:
+      - "The basic Feral Ork: WS 3, BS 3 and 1 Attack, where a Codex Orks Boy has WS 4, BS 2 and 2 Attacks."
+      - "The Nob is printed with 2 Attacks here (fo.call.nob-attacks). His cost is printed '11 pts' in the text and '+11' in the table."
+      - Squiggoth crew use the Hunta profile.
+
+  - id: wildboyz
+    name: Wildboyz
+    title: "Wildboyz (Chapter Approved Feral Orks list)"
+    slot: Troops
+    page: 5
+    unit_type: infantry
+    profiles:
+      - {name: Wildboyz, points: 8, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+12", upgrade_cost: 12, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 10, max: 30, text: "10-30 Wildboyz, one of whom must be upgraded to a Nob"}
+    equipment: [choppa, close-combat-weapon]
+    equipment_note: "'Choppas and a hand weapon such as a club or dagger' (fo.call.wildboyz-weapons)."
+    options:
+      - {id: nob, kind: upgrade, who: {models: 1}, required: true, becomes: Nob, points: 12, unlocks: armoury, groups: ["Warboss & Nobz"], note: "Compulsory: Wildboyz must always be accompanied by a Nob"}
+    rules: *mob
+    notes:
+      - "Smallest mob: 10 x 8 + 12 = 92 points."
+      - No shooting weapons and no upgraded weapons.
+      - "The Nob is read as an upgrade of one Wildboy, like every other Nob in the list; the entry only says the mob 'must always be accompanied by a Nob'."
+
+  # ------------------------------------------------------------------ Parent entry
+  - id: gretchin-mob
+    name: Gretchin Mobz
+    title: "Gretchin Mobz (Chapter Approved Feral Orks list)"
+    printed_name: Gretchin Mobs
+    slot: Troops
+    page: 5
+    inherits: gretchin-mob
+    replaces_parent: true
+    changes:
+      armoury: "The Slaver buys from the Feral Ork Armoury (group Slaver: grabba stik, squighound)"
+    notes:
+      - "Headed 'Gretchin Mobs ... as in Codex Orks'. Profiles, prices, size and rules are the parent's."
+      - Grot mobs give Feral Orks cover in the usual way (ork.living-shield).
+
+  - id: madboyz
+    name: Madboyz
+    title: "Madboyz (Chapter Approved Feral Orks list)"
+    slot: Troops
+    page: 5
+    unit_type: infantry
+    profiles:
+      - {name: Madboyz, points: 7, WS: 3, BS: 3, S: 4, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Pigdok, points: 10, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 21, text: "5-20 Madboyz, plus an optional Pigdok"}
+    composition:
+      - {profile: Madboyz, min: 5, max: 20}
+      - {profile: Pigdok, min: 0, max: 1}
+    equipment: []
+    options:
+      - {id: basic-weapons, kind: swap, who: any, applies_to: Madboyz, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+      - {id: pigdok, kind: add, adds_model: true, who: {models: 1}, becomes: Pigdok, points: 10, unlocks: armoury, groups: [Pigdok]}
+    rules: [usr.fearless, fo.madboyz, fo.disturbed-behavior, fo.pigdoks]
+    unit_rules:
+      - id: fo.madboyz
+        title: Madboyz
+        page: 5
+        summary: Madboyz are fearless and ignore every Morale check and Pinning test. Other Orks never mob up with them.
+        see_also: [usr.fearless, ork.mobbing-up]
+      - id: fo.disturbed-behavior
+        title: Disturbed Behavior
+        page: 5
+        summary: At the start of each Ork turn roll a D6 for every Madboyz unit that is not in an assault. On a 1 the unit is 'disturbed' and rolls a D6 on the table.
+        table:
+          columns: [d6_as_read, d6_as_printed, result]
+          rows:
+            - ["1", "1", "They fight each other: roll one attack for each Madboy and apply the hits to the unit. A Pigdok does not join in but can be among the models hit."]
+            - ["2-3", "2-3", "They argue over a vision of Gork or Mork. The unit counts as pinned."]
+            - ["4-5", "3-4", "Convinced of their doom, they fall back, then regroup automatically at the end of the move. If caught in a crossfire the unit is destroyed."]
+            - ["6", "6", "Seized by heroism, they may move an extra D6\" straight towards the nearest enemy unit in the Movement phase."]
+        unclear: true
+        note: "Printed labels overlap at 3 and leave out 5 (fo.call.madboyz-table)."
+        edition_note: "'Caught in crossfire' is a 3rd edition rule; the 4th edition equivalent is a falling back unit that is trapped (morale.trapped)."
+        see_also: [weapons.pinning, morale.fall-back, morale.regroup, morale.trapped]
+    notes:
+      - The Pigdok costs 10 points, from the table; he is read as an extra model, not an upgrade of a Madboy.
+      - "The mob does not use the Mob Rule (it never tests). Whether it tests for the Power of the Waaagh! is not stated."
+      - A unit a Pigdok may dope before the game (fo.pigdoks).
+      - "'See the Pigdok special rules' points to fo.pigdoks."

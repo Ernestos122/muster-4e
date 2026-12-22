@@ -1,0 +1,48 @@
+# Craftworld Eldar Troops (Codex Craftworld Eldar, p. 23). Numbers read from the page image and
+# checked against the summary on p. 3.
+# Black Guardians are the parent Guardian squads with one characteristic raised; everything else
+# (size, weapons, options, Warlock, transport) is inherited. `applies_when` says when the changed
+# profile is used: only for Guardian squads filling the army's COMPULSORY Troops choices.
+units:
+  # ------------------------------------------------------------------ Ulthwe (p. 23)
+  - id: black-guardian-defender-squad
+    name: Black Guardian Defender Squad
+    title: "Black Guardian Defender Squad (Codex Craftworld Eldar)"
+    slot: Troops
+    page: 23
+    craftworld: cwe.craftworld.ulthwe
+    inherits: guardian-defender-squad
+    applies_when: {slot: Troops, compulsory: true}
+    changes:
+      profiles_replace:
+        - {replaces: Guardian, name: Black Guardian Defender, points: 8, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+      differs: {BS: {parent: 3, here: 4}}
+      rules_added: [cwe.black-guardians]
+    unit_rules:
+      - id: cwe.black-guardians
+        title: Black Guardians
+        page: 23
+        summary: In an Ulthwe army, every Guardian Defender or Storm squad taken as one of the compulsory Troops choices is a Black Guardian squad and uses the Black Guardian profile at no extra cost. All other Guardians keep the normal profile.
+        points:
+          - Defenders have Ballistic Skill 4 instead of 3. Storm Guardians have Weapon Skill 4 instead of 3.
+          - Still 8 points per model.
+        see_also: [battle.force-organisation]
+    notes:
+      - "Reading used: the two crew of a heavy weapon platform are Guardians of the squad and use the same profile."
+      - An attached Warlock keeps his own profile.
+
+  - id: black-guardian-storm-squad
+    name: Black Guardian Storm Squad
+    title: "Black Guardian Storm Squad (Codex Craftworld Eldar)"
+    slot: Troops
+    page: 23
+    craftworld: cwe.craftworld.ulthwe
+    inherits: guardian-storm-squad
+    applies_when: {slot: Troops, compulsory: true}
+    changes:
+      profiles_replace:
+        - {replaces: Guardian, name: Black Guardian Storm Squad, points: 8, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+      differs: {WS: {parent: 3, here: 4}}
+      rules_added: [cwe.black-guardians]
+    notes:
+      - An attached Warlock keeps his own profile.

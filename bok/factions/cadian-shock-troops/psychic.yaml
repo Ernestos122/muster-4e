@@ -1,0 +1,54 @@
+# Sanctioned Psyker powers (Codex Eye of Terror, p. 38). Read from the page image.
+# A Psyker does not choose or pay for a power: roll a D6 on this table for each Psyker.
+# The same six powers appear in the 2003 Codex Imperial Guard in a different order; this is the order printed here.
+page: 38
+rules:
+  - Each Sanctioned Psyker has exactly one power, rolled at random on a D6.
+  - Powers need a Psychic test as normal unless the entry says otherwise.
+  - A Psyker who suffers Perils of the Warp while in a unit with a Commissar is executed (cad.its-for-your-own-good).
+table: {dice: D6, rows: [[1, no-usable-power], [2, telepathic-order], [3, psychic-ward], [4, lightning-arc], [5, psychic-lash], [6, machine-curse]]}
+powers:
+  - {id: no-usable-power, name: No useable power, roll: 1, cost: [0, null], phase: none, summary: "The Psyker has no power he can use in this battle."}
+  - id: telepathic-order
+    name: Telepathic Order
+    roll: 2
+    cost: [0, null]
+    psychic_test: true
+    phase: start of the Cadian turn
+    summary: "If the test is passed, the Leadership radius of an Officer in the Psyker's squad is extended to 18\" until the start of the next Cadian turn."
+    see_also: [ig3.officer-leadership, cad.iron-discipline]
+  - id: psychic-ward
+    name: Psychic ward
+    roll: 3
+    cost: [0, null]
+    psychic_test: true
+    phase: when an enemy psychic power is used
+    summary: "When a psychic power would affect the Psyker or the unit he is with, he takes a Psychic test. If he passes, roll a D6: on 4+ the power is cancelled."
+  - id: lightning-arc
+    name: Lightning arc
+    roll: 4
+    cost: [0, null]
+    psychic_test: true
+    phase: shooting
+    summary: "Used in the Cadian Shooting phase instead of firing a weapon."
+    profile: {range: 24, S: 3, AP: 6, type: "Heavy D6"}
+  - id: psychic-lash
+    name: Psychic lash
+    roll: 5
+    cost: [0, null]
+    psychic_test: true
+    phase: assault
+    summary: "Tested at the start of the Cadian Assault phase and lasts until the start of the next one. In a close combat where the Psyker could make at least one attack, he instead makes D3 attacks at Strength 3 whose wounds ignore armour saves, even against a target he is not in base contact with."
+    points:
+      - No bonus attacks for charging, extra weapons and so on.
+  - id: machine-curse
+    name: Machine curse
+    roll: 6
+    cost: [0, null]
+    psychic_test: true
+    phase: assault
+    summary: "Usable in any Assault phase in place of normal attacks. Test at the start of the Cadian Assault phase; if passed it lasts to the end of that phase. The Psyker makes one close combat attack against a vehicle and, if it hits, rolls a D6 for the effect."
+    table: {columns: [D6, effect], rows: [["1-3", No effect], ["4-5", Glancing hit], ["6", Penetrating hit]]}
+    unclear: true
+    note: "The entry says 'any Assault phase' but then ties the test and the duration to the Cadian Assault phase. Reading used - it works in the Cadian Assault phase only."
+    see_also: [vehicles.assault, vehicles.damage-tables]

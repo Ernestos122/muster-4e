@@ -1,0 +1,79 @@
+# Necrons Fast Attack (Codex Necrons p. 19). All numbers read from page images and checked against the p. 22 summary.
+# Profiles carry an extra `invulnerable` field where the summary page stars the Save as invulnerable.
+units:
+  - id: wraiths
+    name: Wraiths
+    slot: Fast Attack
+    page: 19
+    unit_type: jetbike
+    unit_type_note: Moves in the same way as a jetbike (Wraithflight); the profile Toughness is used as printed, with no bike bonus.
+    profiles:
+      - {name: Wraith, points: 41, WS: 4, BS: 4, S: 6, T: 4, W: 1, I: 6, A: 3, Ld: 10, Sv: "3+", invulnerable: "3+"}
+    size: {min: 1, max: 3}
+    equipment: [claws-and-barbed-tail]
+    options: []
+    rules: [nec.necron, nec.well-be-back, nec.phase-shift, nec.wraithflight]
+    notes:
+      - "Q&A: the invulnerable save does not earn a We'll Be Back roll against no-save close combat attacks; a Resurrection Orb within 6\" is still needed."
+    unit_rules:
+      - id: nec.phase-shift
+        title: Phase Shift
+        summary: Wraiths have a 3+ invulnerable save. When attacking models in or behind cover they count as having frag grenades, so they strike simultaneously.
+        see_also: [shooting.invulnerable-saves, assault.grenades]
+      - id: nec.wraithflight
+        title: Wraithflight
+        summary: Wraiths move like jetbikes, treat no terrain as impassable and never take Difficult Terrain tests.
+        points:
+          - They may not end a move 'inside' an object to avoid being shot.
+          - They may not move through enemy models or vehicles.
+        see_also: [unit-types.jetbikes]
+
+  - id: destroyers
+    name: Destroyers
+    slot: Fast Attack
+    page: 19
+    unit_type: jetbike
+    unit_type_note: Counts as a jetbike for movement purposes only; the profile Toughness is used as printed, with no bike bonus.
+    profiles:
+      - {name: Destroyer, points: 50, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 2, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 3, max: 5, text: "Squadron of 3-5 Destroyers"}
+    equipment: [gauss-cannon]
+    options: []
+    rules: [nec.necron, nec.well-be-back, nec.destroyer-jetbikes]
+    notes:
+      - "Q&A: a Destroyer that self-repairs comes back as a Destroyer, not as a Warrior."
+    unit_rules:
+      - id: nec.destroyer-jetbikes
+        title: Jetbikes
+        summary: Destroyers and Heavy Destroyers count as jetbikes for movement, and may move and still fire their gauss cannons or heavy gauss cannons.
+        see_also: [unit-types.jetbikes, shooting.moving-and-shooting]
+
+  - id: scarab-swarms
+    name: Scarab Swarms
+    slot: Fast Attack
+    page: 19
+    unit_type: jetbike
+    unit_type_note: Swarm bases that move and fight in the same way as jetbikes, without the +1 Toughness.
+    profiles:
+      - {name: Scarab Swarm, points: 12, WS: 2, BS: 0, S: 3, T: 3, W: 3, I: 2, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 swarm bases"}
+    equipment: []
+    options:
+      - {id: disruption-fields, kind: add, who: all, takes: [disruption-field], points_per_model: 4, per: swarm base}
+    rules: [usr.fearless, nec.scarab-deep-strike, nec.scarab-swarms, usr.swarms, usr.vulnerable-to-blasts, usr.small-targets]
+    notes:
+      - Weapons - none.
+      - Scarab Swarms do not have the Necron rule - no We'll Be Back, and not counted for Phase Out.
+      - The book's Vulnerable to Blasts wording covers template, ordnance and blast marker weapons (two wounds instead of one), and its Small Target wording is +1 to the cover save when already in cover; both match the 4th edition universal rules.
+      - A weapon of Strength 6 or more kills a swarm base outright as normal (Instant Death).
+    unit_rules:
+      - id: nec.scarab-deep-strike
+        title: Deep Strike
+        summary: Scarab Swarms may Deep Strike in missions that allow it.
+        see_also: [battle.mission-special-rules]
+      - id: nec.scarab-swarms
+        title: Swarms
+        summary: Scarab Swarms move and fight as jetbikes without the +1 Toughness, and cross difficult terrain with no Difficult Terrain test.
+        points:
+          - They cannot capture table quarters, hold objectives or count as surviving troops in a Meat Grinder battle.
+        see_also: [unit-types.jetbikes, usr.swarms, battle.scoring-units]

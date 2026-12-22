@@ -1,0 +1,23 @@
+# Space Wolves psychic powers (Codex Space Wolves, p. 6). Read from the page image.
+# The book prints one power and no costs: Storm Caller is simply the Rune Priest's power.
+page: 6
+rules:
+  - A Rune Priest has Storm Caller and no other power; the parent Librarian power list is not used.
+  - Each use needs a Psychic test as normal.
+powers:
+  - id: storm-caller
+    name: Storm Caller
+    page: 6
+    cost: [0, null]
+    only: Rune Priest
+    phase: shooting
+    summary: "Used in the Shooting phase of a Space Wolves turn instead of shooting. A psychic blizzard hides the Rune Priest and his unit, or one friendly unit with a model within 12\" of him. Until the end of the following enemy turn that unit counts as being in cover."
+    points:
+      - The unit gets a 5+ cover save and strikes first in close combat.
+      - The unit may still assault. If the enemy it fights is also in cover, attacks go in Initiative order instead.
+      - An enemy's frag or plasma grenades only help when that enemy charges, so a protected unit that charges still strikes first (Q&A).
+      - A protected unit that charges an enemy in cover fights simultaneously with it (Q&A).
+      - The benefit in combat lasts for the first round only; later rounds are fought in normal order. Fresh enemies who charge the unit are affected. Weapons that strike last still strike last (Q&A).
+      - It may be cast on a friendly vehicle, which then counts as hull down (Q&A).
+    edition_note: Written for 3rd edition, where cover let a unit strike first. Under the 4th edition core rules cover gives Initiative 10 to models being charged (assault.cover); the power is best read as giving the unit that benefit wherever it fights, charging included.
+    see_also: [characters.psychic-powers, shooting.cover-saves, assault.cover, assault.grenades, vehicles.obscured]

@@ -1,0 +1,21 @@
+list: chaos-space-marines-3e
+source: 'New Recruit wiki, catalogue "Chaos Space Marines (1999)"'
+checked: 2026-12-22
+summary: {compared: 15, match: 14, differ: 1, book_confirmed: 1, todo: 25}
+units:
+  - {unit: chaos-lord, profile: Exalted Champion, status: match, compared: [points, profile]}
+  - {unit: chaos-lord, profile: Mighty Champion, status: match, compared: [points, profile]}
+  - {unit: daemon-prince, status: differs-book-confirmed, fields: [points, BS], bok: {points: 85, BS: 0}, outside: {points: 75, BS: 3}, resolved: "Scan p. 8 prints 85 points and BS 0."}
+  - {unit: chaos-sorcerer, status: match, compared: [points, profile]}
+  - {unit: greater-daemon, profile: Bloodthirster, status: match, compared: [points, profile]}
+  - {unit: greater-daemon, profile: Great Unclean One, status: match, compared: [points, profile]}
+  - {unit: greater-daemon, profile: Lord of Change, status: match, compared: [points, profile]}
+  - {unit: greater-daemon, profile: Keeper of Secrets, status: match, compared: [points, profile]}
+  - {unit: chaos-dreadnought, status: match, compared: [points, profile]}
+  - {unit: chaos-predator, status: match, compared: [points, armour, BS]}
+  - {unit: chaos-land-raider, status: match, compared: [points, armour, BS]}
+  - {unit: abaddon-the-despoiler, status: match, compared: [points, profile, "2,000-point minimum"]}
+  - {unit: ahriman-of-the-thousand-sons, status: match, compared: [points, profile]}
+  - {unit: kharn-the-betrayer, status: match, compared: [points, profile]}
+  - {unit: cypher, status: match, compared: [points, profile]}
+todo: [doomrider, fabius-bile, enhanced-warriors, fallen-angels, chaos-space-marines, chaos-terminators, veterans, khorne-berzerkers, plague-marines, thousand-sons, possessed, noise-marines, havocs, raptors, bikers, obliterators, all daemon packs and beasts, chaos-rhino]

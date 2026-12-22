@@ -1,0 +1,160 @@
+# Imperial Guard Armoured Vehicle Inventory (Chapter Approved 2004, pp. 28-31). These vehicles are not
+# chart choices: each is bought through the `vehicle` option of an army-list entry (see two_part_list in
+# faction.yaml). The Chimera is in transports.yaml. Points and armour re-read at 170 dpi and checked
+# against the summary on p. 24. Sponson prices are for the pair.
+_hull_weapon: &hull_weapon {id: hull-weapon, kind: add, required: true, choices: [{item: lascannon, points: 15}, {item: heavy-bolter, points: 5}]}
+_russ_upgrades: &russ_upgrades [camo-netting, extra-armour, hunter-killer-missile, mine-sweeper, pintle-heavy-stubber, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers]
+
+units:
+  - id: basilisk
+    name: Basilisk
+    title: "Basilisk (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    page: 28
+    inherits: basilisk
+    changes:
+      vehicle_checked: "100 points, armour 12/10/10, BS 3, tank, open-topped: as the parent"
+      options_changed:
+        - {id: vehicle-upgrades, allowed: [armoured-crew-compartment, camo-netting, extra-armour, hunter-killer-missile, pintle-heavy-stubber, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers], note: "No mine sweeper or improved comms"}
+    notes:
+      - "Earthshaker and hull heavy bolter. Indirect fire +25 points: a Guess-range barrage of 36\"-240\", as the parent."
+
+  - id: griffon
+    name: Griffon
+    title: "Griffon (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    page: 28
+    unit_type: vehicle
+    vehicle: {points: 75, front: 12, side: 10, rear: 10, BS: 3, type: [tank, open-topped], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [griffon-mortar, heavy-bolter]
+    equipment_note: Heavy mortar and hull-mounted heavy bolter.
+    options:
+      - {id: siege-shells, kind: add, takes: [siege-shells], points: 5}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [armoured-crew-compartment, camo-netting, extra-armour, hunter-killer-missile, pintle-heavy-stubber, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers]}
+    rules: [weapons.ordnance, vehicles.open-topped, ac.siege-shells]
+
+  - id: hellhound
+    name: Hellhound
+    title: "Hellhound (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    page: 29
+    inherits: hellhound
+    changes:
+      vehicle_checked: "115 points, armour 12/12/10, BS 3, tank: as the parent entry"
+      options_changed:
+        - {id: vehicle-upgrades, allowed: [camo-netting, extra-armour, pintle-heavy-stubber, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers], note: "No hunter-killer missile, mine sweeper or improved comms"}
+    notes:
+      - "Inferno cannon (24\", S 6, AP 4, Heavy 1, template) and hull heavy bolter; the Inferno cannon rule is the parent's."
+
+  - id: salamander-scout-vehicle
+    name: Salamander Scout Vehicle
+    title: "Salamander Scout Vehicle (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    printed_in_italics: true
+    page: 29
+    unit_type: vehicle
+    vehicle: {points: 100, front: 12, side: 10, rear: 10, BS: 3, type: [tank, open-topped, fast], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [autocannon, heavy-bolter]
+    equipment_note: Autocannon and hull-mounted heavy bolter.
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [camo-netting, extra-armour, hunter-killer-missile, mine-sweeper, pintle-heavy-stubber, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers]}
+    rules: [vehicles.open-topped, ac.souped-up-engines]
+    notes:
+      - Open-topped, but an armoured crew compartment is not among its listed upgrades.
+
+  - id: destroyer-tank-hunter
+    name: Destroyer Tank Hunter
+    title: "Destroyer Tank Hunter (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    printed_in_italics: true
+    page: 29
+    unit_type: vehicle
+    vehicle: {points: 170, front: 14, side: 12, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [laser-destroyer]
+    equipment_note: Hull-mounted laser destroyer.
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *russ_upgrades}
+    rules: [ac.laser-destroyer]
+
+  - id: leman-russ
+    name: Leman Russ Battle Tank
+    title: "Leman Russ Battle Tank (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    page: 30
+    inherits: leman-russ
+    changes:
+      vehicle_checked: "140 points, armour 14/12/10, BS 3, tank: as the parent"
+      options_changed:
+        - {id: vehicle-upgrades, allowed: *russ_upgrades, note: "No improved comms"}
+    notes:
+      - "Battle cannon; compulsory hull lascannon +15 or heavy bolter +5; optional sponson pair of heavy bolters +10 or heavy flamers +10: as the parent."
+
+  - id: leman-russ-vanquisher
+    name: Leman Russ Vanquisher
+    title: "Leman Russ Vanquisher (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    page: 30
+    unit_type: vehicle
+    vehicle: {points: 175, points_note: "Plus weapons: at least 180 with the compulsory hull weapon", front: 14, side: 12, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [vanquisher-battle-cannon, co-axial-storm-bolter]
+    equipment_note: Turret-mounted Vanquisher battle cannon with a co-axial storm bolter that counts as a pintle-mounted storm bolter.
+    options:
+      - *hull_weapon
+      - {id: sponsons, kind: add, choices: [{item: sponson-heavy-bolters, points: 10}, {item: sponson-heavy-flamers, points: 10}], note: "Price is for the pair"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [camo-netting, extra-armour, hunter-killer-missile, mine-sweeper, pintle-heavy-stubber, rough-terrain-modification, searchlight, track-guards, smoke-launchers]}
+      - {id: veteran-crew, kind: skill, points: 20, choices: [{rule: ac.veteran-crew}]}
+    rules: [weapons.ordnance, ac.vanquisher-battle-cannon]
+    notes:
+      - No pintle storm bolter upgrade; the co-axial one fills that place. A pintle heavy stubber is listed.
+      - No 0-1 limit is printed in this list. Only a Command Tank or Tank Ace may take a Vanquisher.
+
+  - id: leman-russ-exterminator
+    name: Leman Russ Exterminator
+    title: "Leman Russ Exterminator (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    page: 30
+    unit_type: vehicle
+    vehicle: {points: 120, points_note: "Plus weapons: at least 125 with the compulsory hull weapon", front: 14, side: 12, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [twin-linked-autocannon]
+    equipment_note: Turret-mounted twin-linked autocannon.
+    options:
+      - *hull_weapon
+      - {id: sponsons, kind: add, choices: [{item: sponson-heavy-bolters, points: 10}], note: "Price is for the pair. Heavy bolters are the only sponson choice"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *russ_upgrades}
+    rules: [weapons.twin-linked]
+
+  - id: leman-russ-demolisher
+    name: Leman Russ Demolisher
+    title: "Leman Russ Demolisher (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    page: 31
+    inherits: leman-russ-demolisher
+    changes:
+      vehicle: {points: 140}
+      points_note: "140 here against 150 in the parent codex. Armour 14/13/11 and BS 3 as the parent"
+      options_changed:
+        - {id: vehicle-upgrades, allowed: *russ_upgrades, note: "No improved comms"}
+    notes:
+      - "Demolisher cannon; compulsory hull lascannon +15 or heavy bolter +5; optional sponson pair of heavy bolters +10, multi-meltas +30, plasma cannons +20 or heavy flamers +10: as the parent."
+
+  - id: leman-russ-conqueror
+    name: Leman Russ Conqueror
+    title: "Leman Russ Conqueror (Chapter Approved 2004)"
+    slot: Vehicle Inventory
+    printed_in_italics: true
+    page: 31
+    unit_type: vehicle
+    vehicle: {points: 145, points_note: "Plus weapons: at least 150 with the compulsory hull weapon", front: 14, side: 12, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [conqueror-cannon, co-axial-storm-bolter, searchlight]
+    equipment_note: Turret-mounted Conqueror cannon with a co-axial storm bolter that counts as a pintle-mounted storm bolter. Every Conqueror has the searchlight upgrade.
+    options:
+      - *hull_weapon
+      - {id: sponsons, kind: add, choices: [{item: sponson-heavy-bolters, points: 10}, {item: sponson-heavy-flamers, points: 10}], note: "Price is for the pair"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [camo-netting, extra-armour, hunter-killer-missile, mine-sweeper, pintle-heavy-stubber, pintle-storm-bolter, rough-terrain-modification, track-guards, smoke-launchers], unclear: true, note: "A pintle storm bolter is listed although the co-axial storm bolter already counts as one; recorded as printed"}
+    rules: [ac.conqueror-cannon]

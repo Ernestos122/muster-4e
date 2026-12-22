@@ -1,0 +1,73 @@
+# Kroot Mercenaries Heavy Support (Chapter Approved 2004, p. 38). Profiles read at 160 dpi.
+_shaper: &shaper {name: Shaper, points: "+21", upgrade_cost: 21, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 8, Sv: "6+"}
+_shaper_upgrade: &shaper_upgrade {id: shaper, kind: upgrade, who: {models: 1}, required: true, becomes: Shaper, points: 21, unlocks: armoury, wargear_points_cap: 40}
+
+units:
+  - id: hunter-kindred
+    name: Hunter Kindred
+    title: "Hunter Kindred (Chapter Approved 2004)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 38
+    unit_type: infantry
+    profiles:
+      - {name: Kroot, points: 8, WS: 4, BS: 3, S: 4, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+"}
+      - *shaper
+    size: {min: 5, max: 10, text: "5-10 Kroot, one of whom must be a Shaper"}
+    equipment: [kroot-hunting-rifle]
+    options:
+      - *shaper_upgrade
+    rules: [km.eaters-of-the-dead, km.fieldcraft, km.infiltrate]
+
+  - id: krootox-herd
+    name: Krootox Herd
+    title: "Krootox Herd (Chapter Approved 2004)"
+    slot: Heavy Support
+    page: 38
+    unit_type: infantry
+    printed_header_points: "8 points per model"
+    profiles:
+      - {name: Kroot, points: 8, WS: 4, BS: 3, S: 4, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+"}
+      - *shaper
+      - name: Krootox
+        placeholder: true
+        needs: "A printing of this revised list that includes the Krootox line"
+        basis: "bok: kroot-mercenaries-ca2003 - the Krootox line of the Krootox Herd in Chapter Approved 2003, p. 40, read from that page image at 250 dpi"
+        points: 50
+        WS: 4
+        BS: 3
+        S: 6
+        T: 3
+        T_printed: "3(5)"
+        W: 3
+        I: 3
+        A: 3
+        Ld: 8
+        Sv: "6+"
+        note: "Provisional. This printing's table has no Krootox line. In the 2003 line the bracketed 5 is the Toughness used for rolls to wound; 3 is the value for Instant Death (km.attached-herd)."
+    size: {min: 13, max: 25, text: "10-20 Kroot on foot (one of whom must be a Shaper) and 3-5 Krootox"}
+    composition:
+      - {profile: Kroot, min: 10, max: 20, note: "One becomes the Shaper"}
+      - {profile: Krootox, min: 3, max: 5}
+    equipment: [kroot-rifle]
+    equipment_exceptions:
+      - {who: Krootox, equipment: [kroot-gun]}
+    options:
+      - *shaper_upgrade
+    rules: [km.attached-herd, km.hounds-and-krootox, km.eaters-of-the-dead, km.fieldcraft]
+    notes:
+      - A squad that contains Krootox may not infiltrate.
+      - The Krootox's cost and profile are not printed in this book (km.call.krootox-profile).
+
+# A Heavy Support choice that has no models and therefore no unit entry.
+non_unit_choices:
+  - id: punji-traps
+    name: Punji Traps
+    slot: Heavy Support
+    page: 38
+    points_per_trap: 15
+    size: {min: 1, max: 5, text: "1-5 traps are a single Heavy Support choice"}
+    profile: {name: Punji Pit, S: 4, AP: 6}
+    weapon: punji-pit
+    rule: km.punji-traps
+    set_up: {list: catachans, rule: cat.booby-traps, page_cited: "Codex Catachans p. 21"}

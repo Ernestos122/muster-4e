@@ -1,0 +1,60 @@
+# Craftworld Eldar Elites (Codex Craftworld Eldar, p. 19). Numbers read from the page image and
+# checked against the summary on p. 3.
+units:
+  # ------------------------------------------------------------------ Alaitoc (p. 19)
+  - id: path-finders
+    name: Alaitoc Path-finders
+    slot: Elites
+    page: 19
+    craftworld: cwe.craftworld.alaitoc
+    unit_type: infantry
+    profiles:
+      - {name: Path-finder, points: 24, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 10, Sv: "5+"}
+    size: {min: 3, max: 5, text: "3-5 Path-finders"}
+    equipment: [ranger-long-rifle, shuriken-pistol, pathfinder-cameleoline-cloak]
+    options: []
+    rules: [eld.fleet-of-foot, usr.infiltrate, cwe.superb-infiltrators, cwe.pathfinder-terrain, cwe.expert-marksmen, cwe.pathfinder-cloaks, cwe.world-weary]
+    unit_rules:
+      - id: cwe.superb-infiltrators
+        title: Superb Infiltrators
+        page: 19
+        summary: Path-finders infiltrate when the mission uses the Infiltrate rule. When it does not, the unit instead makes one free move after both sides have deployed and before the first turn.
+        points:
+          - No Fleet of Foot run during the free move.
+          - They always deploy at the start of the battle, even when the mission would hold them in reserve.
+          - In a mission that limits how many units start on the table, Path-finders do not count toward that limit.
+        see_also: [usr.infiltrate, usr.scouts, battle.deployment, battle.mission-special-rules]
+      - id: cwe.pathfinder-terrain
+        title: Difficult and Impassable Terrain
+        page: 19
+        summary: Path-finders move through difficult terrain at no penalty. They may also enter impassable terrain, treating it as difficult terrain.
+        points:
+          - In impassable terrain they roll only a single D6 for the distance moved and may not use Fleet of Foot.
+        see_also: [usr.move-through-cover, movement.difficult-terrain, movement.terrain]
+      - id: cwe.expert-marksmen
+        title: Expert Marksmen
+        page: 19
+        summary: A shot from a Path-finder's long rifle is AP 1 on a to-hit roll of 4, 5 or 6, instead of only on a 6.
+        see_also: [weapons.sniper]
+      - id: cwe.pathfinder-cloaks
+        title: Cameleoline Cloaks (Path-finders)
+        page: 19
+        summary: The squad adds +2 to any cover save it is entitled to, and has a 5+ cover save when it is not in cover.
+        points:
+          - "The book's example: a 5+ cover save becomes 3+."
+          - A stronger version of the Rangers' cloak in the parent list (+1, and 6+ in the open).
+        see_also: [shooting.cover-saves, usr.stealth, eld.cameleoline-cloaks]
+      - id: cwe.world-weary
+        title: World Weary
+        page: 19
+        summary: Path-finders have Leadership 10, never take a Morale check for casualties from shooting, never take the test for being the last model left, and cannot be pinned.
+        points:
+          - They may always try to regroup, even below half strength.
+          - The book calls the lone-survivor test 'All On Your Own'; in 4th edition it is Last Man Standing.
+          - Morale checks from losing an assault are not waived.
+        see_also: [morale.shooting-casualties, shooting.casualty-morale, morale.last-man-standing, morale.regroup, weapons.pinning]
+    notes:
+      - Each Path-finders unit counts, like a Rangers unit, for the Alaitoc cap on Guardian units and rolls on the Ranger Disruption table.
+      - The entry does not state Fleet of Foot, but two of its rules limit when Path-finders may use it, so the parent army rule applies (5+ save, no restriction).
+      - "The book lists the weapons as ranger long rifle and shuriken pistol; the cloak is given as a special rule and is listed as equipment here to match the parent Rangers entry."
+      - No Exarch, no options and no transport.

@@ -1,0 +1,51 @@
+# Speed Freeks Elites (Codex Armageddon, p. 11 list box). No Elites entry is printed in this book.
+# The three parent units kept are changed only by limits and the compulsory transport; profiles, costs
+# and options are in ../orks/units-elites.yaml. Kommandos and Flash Gitz are not in the list.
+units:
+  - id: stormboyz
+    name: Stormboyz
+    title: "Stormboyz (Codex Armageddon)"
+    slot: Elites
+    limit: "0-1"
+    page: 11
+    inherits: stormboyz
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+    notes:
+      - Stormboyz are jump infantry and need no transport.
+      - They do not use the Speed Freeks fall back rule; they fall back and regroup by the ordinary rules (p. 10).
+
+  - id: ard-boyz
+    name: "'Ard Boyz"
+    title: "'Ard Boyz (Codex Armageddon)"
+    slot: Elites
+    page: 11
+    inherits: ard-boyz
+    replaces_parent: true
+    changes:
+      transport_added:
+        - {unit: wartrukk, points: 30, requires: {size_max: 10}}
+        - {unit: battlewagon, points: 120, requires: {size_max: 20}}
+      transport_required: true
+      rules_added: [sf.mount-up, sf.mobbing-up]
+      rules_removed: [ork.mobbing-up]
+    notes:
+      - The mob must ride in a wartrukk (+30 points, up to 10 models) or a Battlewagon (+120 points, up to 20 models).
+
+  - id: skarboyz
+    name: Skarboyz
+    title: "Skarboyz (Codex Armageddon)"
+    slot: Elites
+    page: 11
+    inherits: skarboyz
+    replaces_parent: true
+    changes:
+      transport_added:
+        - {unit: wartrukk, points: 30, requires: {size_max: 10}}
+        - {unit: battlewagon, points: 120, requires: {size_max: 20}}
+      transport_required: true
+      rules_added: [sf.mount-up, sf.mobbing-up]
+      rules_removed: [ork.mobbing-up]
+    notes:
+      - The mob must ride in a wartrukk (+30 points, up to 10 models) or a Battlewagon (+120 points, up to 20 models).

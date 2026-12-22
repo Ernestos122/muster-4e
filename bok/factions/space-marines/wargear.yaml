@@ -1,0 +1,48 @@
+# Space Marine wargear rules (Codex Space Marines 4th ed, pp. 23-25).
+# Plain-words summaries; where an item is also in the core rules, the codex entry takes precedence.
+items:
+  - {id: adamantine-mantle, name: Adamantine mantle, page: 23, summary: "The wearer does not suffer Instant Death; a wound that would cause it removes a single Wound instead."}
+  - {id: artificer-armour, name: Artificer armour, page: 23, summary: "Upgrade for a model in power armour: armour save becomes 2+."}
+  - {id: auspex, name: Auspex, page: 23, summary: "If enemy Infiltrators set up within 4D6\" of the bearer, he (and his unit) takes a free round of shooting at them before the battle begins."}
+  - {id: bionics, name: Bionics, page: 23, summary: "When the model fails a save, roll a D6: on a 6 the wound is ignored. No roll against Instant Death or close combat attacks that allow no armour save."}
+  - {id: chainfist, name: Chainfist, page: 23, summary: "A power fist that rolls 2D6 for armour penetration.", see_also: [assault.special-attacks]}
+  - {id: chapter-banner, name: Chapter banner, page: 23, summary: "Space Marine units with a model within 12\" may re-roll failed Morale checks. If an enemy charges and contacts the bearer's unit, every member gains Counter-attack and +1 Attack for that turn.", see_also: [usr.counter-attack]}
+  - {id: combat-shield, name: Combat shield, page: 23, summary: "5+ invulnerable save in close combat. Does not count toward the model's weapon limit."}
+  - {id: combi-weapon, name: Combi-weapons, page: 23, summary: "A bolter joined to a second weapon. Each Shooting phase fire one or the other, never both; the second weapon may be fired once per battle."}
+  - {id: company-standard, name: Company banner, page: 23, summary: "Space Marine units with a model within 12\" may re-roll a failed Morale check or Pinning test."}
+  - {id: crozius-arcanum, name: Crozius Arcanum, page: 23, summary: "Counts as a power weapon.", see_also: [assault.special-attacks]}
+  - {id: cyclone-missile-launcher, name: Cyclone missile launcher, page: 23, summary: "A missile launcher (frag and krak) for a Terminator, who may fire it and his storm bolter in the same Shooting phase."}
+  - {id: familiar, name: Familiar, page: 23, summary: "The Librarian gains +1 Initiative while it lives. It is removed if he is, takes no transport space and fights with one close combat weapon.", profile: {WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+"}}
+  - {id: holy-relic, name: Holy relic, page: 23, summary: "Once per battle, in either player's turn, the bearer may reveal it: all Space Marines within 2D6\" gain +1 Attack for the rest of that turn."}
+  - {id: iron-halo, name: Iron Halo, page: 23, summary: "4+ invulnerable save, usable instead of the armour save. One per army; not for models in Terminator armour or with a Rosarius."}
+  - {id: jump-pack, name: Jump pack, page: 24, summary: "The model moves as jump infantry and may Deep Strike where the mission allows it.", see_also: [unit-types.jump-infantry]}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, page: 24, summary: "Upgrade to a weapon the model already carries: re-roll one failed roll to hit per turn (ranged attacks only, if the weapon has one). Only the 15-point upgrade counts toward the wargear cap. Grenades cannot be master-crafted."}
+  - {id: narthecium, name: Narthecium and reductor, page: 24, summary: "Once per turn the Apothecary lets one friendly non-vehicle model within 6\" ignore a failed save, except against Instant Death or close combat attacks that ignore armour. Models killed by shooting within 6\" of him do not count toward the 25% casualties Morale check.", points: ["Cannot be used while falling back, locked in close combat or pinned."]}
+  - {id: psychic-hood, name: Psychic hood, page: 24, summary: "After an enemy psyker passes a Psychic test, the Librarian may contest it: each rolls a D6 and adds Leadership. If the Librarian's total is higher the power is nullified.", points: ["Usable every time an enemy power is used, by one Librarian per power."]}
+  - {id: purity-seals, name: Purity seals, page: 24, summary: "When the model's unit falls back, roll one extra D6 and discard one dice of your choice."}
+  - {id: rosarius, name: Rosarius, page: 24, summary: "4+ invulnerable save, usable instead of the armour save."}
+  - {id: sacred-standard, name: Sacred standard, page: 24, summary: "+1 to the Space Marines' combat result in any assault within 6\" of it."}
+  - {id: servo-arm, name: Servo-arm, page: 24, summary: "One additional close combat attack that counts as a power fist; used for battlefield repairs.", see_also: [sm.blessing-of-the-omnissiah]}
+  - {id: signum, name: Signum, page: 24, summary: "Each turn, re-roll one missed shooting to-hit roll for the Techmarine or the squad he belongs to or has joined."}
+  - {id: space-marine-bike, name: Space Marine bike, page: 24, summary: "Twin-linked bolters and +1 Toughness; the model moves as a bike. Not for a character who has a Command squad.", see_also: [unit-types.bikes]}
+  - {id: storm-shield, name: Storm shield, page: 25, summary: "4+ invulnerable save in close combat only, instead of the armour save. Cannot be combined with a Rosarius or Iron Halo, and the model never gets the +1 Attack for two weapons."}
+  - {id: teleport-homer, name: Teleport homer, page: 25, summary: "Terminators teleporting in by Deep Strike within 6\" of the bearer do not scatter. The homer must be on the table at the start of the turn; no effect on jump packs or drop pods."}
+  - {id: terminator-armour, name: Terminator armour, page: 25, summary: "2+ armour save and 5+ invulnerable save. The wearer moves and fires heavy weapons, has Terminator Honours for free, may never sweeping advance, and may Deep Strike where the mission allows it."}
+  - {id: terminator-honours, name: Terminator Honours, page: 25, summary: "+1 Attack, and Leadership raised to 9 if lower. A single-Wound model that took it from its unit entry cannot take it again from the Armoury."}
+  - {id: thunder-hammer, name: Thunder hammer, page: 25, summary: "A power fist. A model wounded but not killed may not attack until Initiative 1 in the next Assault phase; a vehicle hit also suffers Crew Shaken.", see_also: [assault.special-attacks]}
+vehicle_upgrades:
+  - {id: dozer-blade, name: Dozer blade, page: 25, summary: "Re-roll a failed Difficult Terrain test, provided the vehicle moves no more than 6\" that turn."}
+  - {id: extra-armour, name: Extra armour, page: 25, summary: "Crew Stunned results count as Crew Shaken."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 25, summary: "A single krak missile with unlimited range, fired once per battle at BS 4. Counts as an additional main weapon."}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, page: 25, summary: "A storm bolter that counts as an additional defensive weapon."}
+  - {id: power-of-the-machine-spirit, name: Power of the Machine Spirit, page: 25, summary: "When Crew Stunned the tank may still move straight ahead up to full speed. It may also fire one extra weapon per turn at BS 2, even when shaken or stunned, if it moved no more than 6\"."}
+  - {id: searchlight, name: Searchlight, page: 25, summary: "Under Night Fighting the vehicle still rolls to see its target, but a unit it fires at is lit up: other Space Marine units ignore Night Fighting when shooting it that phase. The vehicle can itself be targeted freely in the next enemy turn."}
+  - {id: smoke-launchers, name: Smoke launchers, page: 25, summary: "As the core rule.", see_also: [vehicles.smoke-launchers]}
+notes:
+  - No vehicle may take the same upgrade more than once.
+unit_equipment:        # fitted to specific units; rules are in the unit entry
+  - {id: reductor, name: Reductor, page: 24, summary: "See Narthecium and reductor."}
+  - {id: servo-harness, name: Servo-harness, page: 33, summary: "See the Techmarine entry.", rule: sm.servo-harness}
+  - {id: hurricane-bolters, name: Hurricane bolters, page: 40, summary: "Three twin-linked bolters.", rule: sm.hurricane-bolters}
+  - {id: frag-assault-launchers, name: Frag assault launchers, page: 40, summary: "See the Land Raider Crusader entry.", rule: sm.frag-assault-launchers}
+  - {id: whirlwind-multiple-missile-launcher, name: Whirlwind multiple missile launcher, page: 39, summary: "Fires Vengeance or Castellan missiles; see weapons.yaml."}

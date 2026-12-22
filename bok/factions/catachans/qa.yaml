@@ -1,0 +1,33 @@
+# Chapter Approved - Codex: Catachans Q&A (v1.0). Rulings summarised in plain words.
+# Written under 3rd edition. `superseded_by` marks rulings the 4th edition core rules replace;
+# `consistent_with` marks rulings the 4th edition core rules also reach.
+# Source: qa-catachan-v1 (1 page, text layer). Seven questions.
+- applies_to: cat.rough-terrain-modification
+  also_applies_to: [imperial-guard-3e/sentinel-squadron, rough-terrain-modification]
+  question: Deathworld Sentinels re-roll their movement dice in rough terrain. Do ordinary Sentinels with rough terrain modifications get this too?
+  ruling: Yes.
+  note: The parent upgrade itself only re-rolls a failed Difficult Terrain test at up to 6" (cat.call.sentinel-rough-terrain).
+- applies_to: cat.booby-traps
+  question: Jump pack troops and bikes are killed on a D6 roll of 1 when they enter difficult terrain. Can that still set off a booby trap?
+  ruling: Yes.
+  note: The ruling does not say which roll counts as the trigger, since these models do not roll a pair of dice. In 4th edition they take a Dangerous Terrain test per model (movement.dangerous-terrain); the trigger for them has to be agreed, for example a roll of 1.
+  mechanism_changed_by: movement.dangerous-terrain
+- applies_to: deathworld-snipers
+  question: In a normal Imperial Guard army, may Deathworld Veteran Snipers use a free pre-game move that the mission gives to infiltrators?
+  ruling: No.
+- applies_to: deathworld-snipers
+  question: Can Snipers held in Reserve be placed at the table edge and left there, or can they not come on at all?
+  ruling: Snipers held in Reserve may not be used.
+- applies_to: straken
+  also_applies_to: [catachan-devils, cat.catachan-devil-force]
+  question: Does Straken's Catachan Devil Force rule allow more than the 0-1 Catachan Devils squad, or only move the one squad to Troops?
+  ruling: He may have any number of Catachan Devils squads.
+- applies_to: deathworld-assault-team
+  also_applies_to: [cat.heavy-weapon-teams, heavy-flamer]
+  question: Is a heavy flamer weapons team one heavy flamer and one ordinary trooper, or two heavy flamers?
+  ruling: One heavy flamer with a gunner and a loader, like any other team weapon. A White Dwarf battle report that showed two was written up wrongly.
+- applies_to: deathworld-snipers
+  question: How is a Tank Shock against a Sniper, who can never move, resolved?
+  ruling: "Roll a D6: on 1-3 he is crushed, on 4-6 he is not."
+  note: Offered half in jest by the authors as something unlikely to come up. The 4th edition Tank Shock rule has no case for a model that cannot move aside, so the ruling still fills a gap.
+  see_also: [vehicles.tank-shock]

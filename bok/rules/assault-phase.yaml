@@ -1,0 +1,238 @@
+# BOK rules reference: Assault Phase (Warhammer 40,000 4th edition)
+# Charging, fighting close combats, results, sweeping advances and the common
+# close combat weapons. Summarised in plain words; `page` is the rulebook page.
+
+chapter:
+  id: assault
+  title: Assault Phase
+  source: {book: core-rulebook-4e, pages: "36-46"}
+  sequence:
+    - {step: "Charges 1", rule: assault.declare-charges}
+    - {step: "Charges 2", rule: assault.move-chargers}
+    - {step: "Combat 1", rule: assault.who-fights, also: [assault.initiative, assault.attacks]}
+    - {step: "Combat 2", rule: assault.to-hit, also: [assault.to-wound, assault.saves, assault.casualties]}
+    - {step: "Combat 3", rule: assault.results}
+    - {step: "Combat 4", rule: assault.loser-morale}
+    - {step: "Combat 5", rule: assault.sweeping-advance, also: [assault.consolidation]}
+    - {step: "Combat 6", rule: assault.pile-in}
+
+rules:
+  - id: assault.sequence
+    title: Assault phase order
+    page: 36
+    summary: First declare and move all charges, one unit at a time; then resolve each close combat in full, one after another.
+    points:
+      - The player whose turn it is chooses the order in which combats are resolved.
+      - Both sides fight in every combat, whoever's turn it is.
+
+  - id: assault.declare-charges
+    title: Declare charges
+    page: 36
+    summary: In your own Assault phase, any unit not already in close combat may charge an enemy unit that at least one of its models can reach.
+    points:
+      - Assault range is 6" unless a rule says otherwise. The unit assaults at the speed of its slowest model.
+      - A unit that fired in the Shooting phase may only charge the unit it shot at.
+      - An infantry unit may not charge at all if it fired pistols twice, fired rapid fire weapons, or stayed stationary to fire heavy weapons.
+      - A unit may charge several enemy units only if it can reach them all while keeping coherency. It names a primary target and engages that first; if it shot, the unit it shot at must be engaged first.
+      - Units that are falling back or pinned may not charge.
+      - Some units must charge if they can; their own rules say so.
+    see_also: [weapons.types, morale.fall-back, weapons.pinning]
+
+  - id: assault.move-chargers
+    title: Move charging units
+    page: "37-38"
+    summary: Chargers must engage as many enemy models as possible with as many of their own models as can reach.
+    points:
+      - Move first the model that needs the least movement to reach the enemy, by the shortest route, into contact with the nearest enemy model.
+      - Then move the rest in any order. Each must end in coherency with a model of its unit that has already moved.
+      - "Priority for each model: contact an enemy model nobody is fighting yet; failing that, an enemy model already in contact; failing that, get within 2\" of a friendly model that is engaged; failing that, simply keep coherency."
+      - Models may not move through other models or through gaps narrower than their base, and may not come within 1" of enemy units they are not charging.
+      - Difficult and dangerous terrain affect the Assault move exactly as in the Movement phase.
+      - If no model can reach the target, the charge does not happen and no models are moved.
+    see_also: [movement.difficult-terrain, movement.dangerous-terrain, movement.coherency]
+
+  - id: assault.who-fights
+    title: Engaged and locked
+    page: 38
+    summary: A model is engaged if it is in base contact with an enemy, or within 2" of a model of its own unit that is; its whole unit is then locked in combat.
+    points:
+      - Only engaged models attack, and only engaged models can be hit, wounded or removed.
+      - Majority Weapon Skill and Toughness are counted among engaged models only.
+      - Locked models that are not engaged cannot fight this round but may pile in afterwards.
+    see_also: [assault.pile-in]
+
+  - id: assault.initiative
+    title: Who strikes first
+    page: 39
+    summary: Models attack in descending Initiative order; equal Initiative strikes simultaneously.
+    points:
+      - A model killed before its Initiative step does not strike.
+      - A model only strikes if it is still engaged when its Initiative step comes.
+
+  - id: assault.cover
+    title: Cover in an assault
+    page: 39
+    summary: Models charged while in or behind cover fight at Initiative 10 in the first round of the combat.
+    points:
+      - The bonus is only for models being charged, never for a unit that itself charges.
+      - Cover only counts if a straight line from the assaulting model to the defender, checked before chargers move, crosses it.
+      - Cover has no other effect in close combat and gives no saves there.
+    see_also: [assault.grenades]
+
+  - id: assault.grenades
+    title: Assault grenades
+    page: 39
+    summary: Grenades change the Initiative or charge bonuses of an assault; their damage is assumed to be part of the unit's normal attacks.
+    table:
+      columns: [grenade, effect]
+      rows:
+        - [Frag, "Models charging an enemy in or behind cover also fight at Initiative 10, so they strike simultaneously with the defenders"]
+        - [Plasma, "Cover gives the defenders no Initiative bonus; fight in normal Initiative order"]
+        - [Photon, "Models charging a unit equipped with them gain no bonus Attack for charging, but keep other charge abilities"]
+
+  - id: assault.attacks
+    title: Number of attacks
+    page: 40
+    summary: Each engaged model makes the Attacks on its profile, plus bonuses.
+    points:
+      - "+1 Attack in the turn the model charged."
+      - "+1 Attack for fighting with two single-handed weapons (a close combat weapon and/or pistol in each hand), in every round. Never more than +1 however many weapons."
+    see_also: [assault.two-weapons]
+
+  - id: assault.two-weapons
+    title: Two weapons
+    page: "40, 46"
+    summary: Two single-handed weapons give +1 Attack; only one special weapon's effect can be used at a time.
+    points:
+      - A model with two different special weapons chooses which one it strikes with; the other only counts as the additional weapon.
+      - A lightning claw only gains the extra Attack from a second lightning claw.
+
+  - id: assault.to-hit
+    title: Roll to hit
+    page: "40, 42"
+    summary: Roll a D6 per attack, comparing the attacker's Weapon Skill with the opponent's.
+    formula:           # reproduces the printed chart for WS 1 to 10
+      - {when: "attacker WS > opponent WS", need: "3+"}
+      - {when: "opponent WS >= attacker WS and opponent WS <= 2 x attacker WS", need: "4+"}
+      - {when: "opponent WS > 2 x attacker WS", need: "5+"}
+    points:
+      - Each attacker uses its own Weapon Skill.
+      - The opponent's Weapon Skill is that of the majority of the enemy's engaged models, or the lowest if there is no majority.
+
+  - id: assault.to-wound
+    title: Roll to wound
+    page: 41
+    summary: Use the Damage Chart with the attacker's own Strength against the majority Toughness of the enemy's engaged models.
+    points:
+      - Weapons do not change Strength unless their rules say so.
+      - With no majority Toughness, use the lowest. Majority is recalculated at each Initiative step.
+      - Models with different Strengths roll separately.
+    see_also: [shooting.roll-to-wound, assault.special-attacks]
+
+  - id: assault.saves
+    title: Saves in close combat
+    page: 41
+    summary: Armour saves are taken as normal unless the attack says otherwise; there are no cover saves in close combat.
+    points:
+      - Invulnerable saves may still be taken against attacks that allow no armour save.
+      - If one Initiative step causes at least one wounding hit for every engaged model, the attacker nominates one engaged model to take the first save.
+    see_also: [shooting.invulnerable-saves, shooting.torrent-of-fire]
+
+  - id: assault.casualties
+    title: Removing close combat casualties
+    page: 41
+    summary: The owning player removes casualties from among the engaged models, keeping the unit in coherency where possible.
+    points:
+      - Wounds beyond the number of engaged models are lost.
+      - Who is engaged is checked at the start of each Initiative step, so slower models can lose their chance to attack.
+      - All the shooting rules for casualties and multi-Wound models also apply.
+    see_also: [shooting.remove-casualties, shooting.multiple-wounds]
+
+  - id: assault.results
+    title: Determine assault results
+    page: 43
+    summary: The side that inflicted more unsaved wounds wins the combat; equal wounds is a draw and the fight continues next turn.
+    points:
+      - Saved wounds do not count, nor do wounds beyond a model's Wounds characteristic.
+      - "Massacre: a side that wipes out the enemy wins automatically, whatever its own losses."
+
+  - id: assault.loser-morale
+    title: Loser checks morale
+    page: 43
+    summary: Every unit on the losing side takes a Morale check; failure means it falls back, success means the combat carries on.
+    see_also: [morale.morale-check, morale.fall-back]
+
+  - id: assault.sweeping-advance
+    title: Sweeping advance
+    page: 43
+    summary: When a unit falls back from combat, each side rolls a D6 and adds Initiative; if the winner's total is equal or higher, the fleeing unit is destroyed.
+    points:
+      - Use the unmodified Initiative on the profile; for mixed units the majority value, or the lowest if there is no majority.
+      - If the falling back unit's total is higher it breaks off and makes a Fall Back move.
+      - A unit caught by a sweeping advance is removed at once. No save or special rule can prevent it. This counts as a Massacre.
+      - No sweeping advance is possible if the fleeing unit has no models in base contact with the victor, or if the victor is still engaged with other enemy units that are not falling back.
+      - Some troops, such as Terminators, may never sweeping advance and only consolidate.
+    see_also: [assault.consolidation, morale.fall-back]
+
+  - id: assault.consolidation
+    title: Consolidation
+    page: 44
+    summary: The victors of a combat may move up to 3" in any direction; after a Massacre they move D6" instead.
+    points:
+      - The move ignores difficult terrain and causes no Dangerous Terrain tests.
+      - It may not be used to embark on a transport.
+      - It may be used to contact a new enemy unit and lock it in combat. The unit must keep coherency and gets no charge bonus next turn.
+      - A unit that consolidates into another combat still to be resolved this phase does not count as engaged until the next Assault phase.
+      - Catching a unit that fell back 3" or less this way is a new assault on a falling back unit.
+    see_also: [morale.assaulted-while-falling-back]
+
+  - id: assault.pile-in
+    title: Pile-in moves
+    page: 44
+    summary: At the end of every Assault phase, locked models that are not engaged must move up to 6" to reach enemies from the same combat.
+    points:
+      - Move as for chargers, but ignoring difficult and dangerous terrain. The player whose turn it is moves first.
+      - A pile-in may not contact units outside the combat.
+      - A locked unit makes no moves except pile-ins, and does not move in the Movement phase.
+      - If pile-ins cannot bring any models into the fight, the combat ends and both sides may consolidate.
+
+  - id: assault.shooting-and-combat
+    title: Shooting into and out of close combat
+    page: 44
+    summary: Units locked in combat may not shoot and may not be chosen as targets.
+    points:
+      - Blast markers and templates may not be placed over locked models, but a shot that scatters onto them affects friend and foe alike.
+      - Locked units ignore Morale checks and Pinning tests caused by shooting.
+
+  - id: assault.multiple-combats
+    title: Multiple combats
+    page: 45
+    summary: When a unit fights more than one enemy unit, attacks are split by position and the result is worked out for each side as a whole.
+    points:
+      - A model in base contact attacks a unit it is in base contact with.
+      - An engaged model not in base contact attacks a unit that a friendly model within 2" of it is in base contact with.
+      - Add up all wounds by each side to find the winner. Every unit on the losing side checks morale.
+      - A winning unit can only sweeping advance or consolidate if every unit it is locked with falls back or is destroyed.
+      - Each sweeping unit rolls once and compares its total with each fleeing unit's total, destroying every unit it equals or beats.
+
+  - id: assault.special-attacks
+    title: Close combat weapons
+    page: 46
+    summary: Close combat weapons modify how a model's attacks wound or which saves apply. A model may always choose to attack normally instead.
+    table:
+      columns: [weapon, effect]
+      rows:
+        - [Close combat weapon, "No Strength bonus. A sword, pistol or similar hand weapon counts toward the two-weapon bonus. A plasma pistol counts, with no other benefit"]
+        - [Heavy close combat weapon, "The best armour save usable against it is 4+ (Ork choppa, chainaxe)"]
+        - [Power weapon, "Ignores armour saves"]
+        - [Lightning claw, "Ignores armour saves; re-roll failed rolls to wound"]
+        - [Force weapon, "Power weapon. If it wounds, the psyker may take a Psychic test against one wounded opponent; if passed, that model is slain outright"]
+        - [Power fist or claw, "Doubles the user's basic Strength (maximum 10, other bonuses added after doubling); ignores armour saves; always strikes at Initiative 1"]
+        - [Thunder hammer, "As a power fist. A model wounded but not killed strikes at Initiative 1 in the next Assault phase; a vehicle hit also suffers Crew Shaken"]
+        - [Witchblade, "Wounds on 2+ whatever the Toughness; armour saves as normal; against vehicles triples the user's Strength (maximum 10)"]
+        - [Rending, "A to-hit roll of 6 wounds automatically with no armour save; against vehicles a penetration roll of 6 adds one further D6"]
+        - [Poisoned, "Wounds on a fixed roll, normally 4+ (2+ for the most lethal), ignoring Strength and Toughness"]
+    points:
+      - A force weapon kill counts only the wounds actually inflicted when working out who won. It uses up the psyker's power for the turn and has no special effect on targets without Wounds.
+      - The power fist's Initiative 1 ignores all bonuses from cover, grenades, wargear or special rules.
+    see_also: [characters.psychic-powers, vehicles.assault, vehicles.damage-results, weapons.rending]

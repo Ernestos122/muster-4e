@@ -1,0 +1,49 @@
+# Kroot Mercenaries Elites (Chapter Approved 2003, pp. 37-38). All numbers read from the page images at 150 dpi.
+units:
+  - id: headhunter-kindred
+    name: Headhunter Kindred
+    title: "Headhunter Kindred (Chapter Approved 2003)"
+    slot: Elites
+    page: 37
+    unit_type: infantry
+    profiles:
+      - {name: Kroot, points: 10, WS: 4, BS: 3, S: 4, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Shaper, points: "+21", upgrade_cost: 21, upgrade_only: true, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 8, Sv: "6+"}
+    size: {min: 10, max: 20, text: "10-20 Kroot"}
+    equipment: [kroot-rifle]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: shaper, kind: upgrade, who: {models: 1}, from_profile: Kroot, becomes: Shaper, points: 21, required: true}
+      - {id: shaper-armoury, kind: armoury, who: {named: Shaper}, lists: [single_handed_weapons, two_handed_weapons, wargear, totems], wargear_points_cap: 40, requires: {option: shaper}}
+      - {id: nymune-organ, kind: skill, who: all, rule: km.hyperactive-nymune-organ, points_per_model: 2}
+    rules: [km.poison-attack, km.eaters-of-the-dead, km.fieldcraft, km.infiltrate]
+    notes:
+      - One Kroot must be upgraded to a Shaper; he is one of the 10-20 models.
+      - The nymune organ must be bought for every member or none.
+
+  - id: stalker-kindred
+    name: Stalker Kindred
+    title: "Stalker Kindred (Chapter Approved 2003)"
+    slot: Elites
+    page: 38
+    unit_type: infantry
+    profiles:
+      - {name: Kroot, points: 11, WS: 4, BS: 3, S: 4, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Shaper, points: "+21", upgrade_cost: 21, upgrade_only: true, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 8, Sv: "6+"}
+      - {name: Kroot Hound, points: 6, WS: 4, BS: 0, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 8, Sv: "6+"}
+    size: {min: 10, max: 25, text: "10-20 Kroot; 1-5 Kroot Hounds may be attached"}
+    composition:
+      - {profile: Kroot, min: 10, max: 20}
+      - {profile: Kroot Hound, min: 0, max: 5, note: "Optional; if taken, 1-5."}
+    equipment: [kroot-rifle]
+    equipment_by_profile: {Kroot: [kroot-rifle], Shaper: [kroot-rifle], Kroot Hound: [teeth]}
+    options:
+      - {id: kroot-hounds, kind: add, who: {models: 5}, adds_profile: Kroot Hound, points_per_model: 6}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1, unclear: true, note: "The price digit is cut off at the page edge ('at +' ... 'point per model'). Read as +1, the price in the three other entries that offer frag grenades. Kroot Hounds are excluded."}
+      - {id: shaper, kind: upgrade, who: {models: 1}, from_profile: Kroot, becomes: Shaper, points: 21, required: true}
+      - {id: shaper-armoury, kind: armoury, who: {named: Shaper}, lists: [single_handed_weapons, two_handed_weapons, wargear, totems], wargear_points_cap: 40, requires: {option: shaper}}
+    rules: [km.stalker-ambush, km.eaters-of-the-dead, km.fieldcraft, km.infiltrate, km.hounds-and-krootox, km.release-the-hounds]
+    notes:
+      - One Kroot must be upgraded to a Shaper.
+      - The ambush set-up uses the Codex Catachans rules (cat.ambush in ../catachans/faction.yaml).
+      - This entry offers no hyperactive nymune organ.

@@ -1,0 +1,208 @@
+# Chaos Space Marines Elites (Codex Chaos Space Marines 1999, pp. 10-12). All numbers read from page images
+# (168 dpi crops of every profile table) and checked against the OCR text. See units-hq.yaml for the extra fields.
+# In this printing squads do not buy Marks: the cult squads are separate entries with fixed profiles, and
+# only characters (including Aspiring Champions, through the Armoury) carry a Mark.
+units:
+  - id: chaos-terminators
+    name: Chaos Terminators
+    title: "Chaos Terminators (Codex Chaos Space Marines 1999)"
+    printed_name: Chaos Terminator
+    slot: Elites
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Terminator, points: 36, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "2+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "2+", note: "No separate line printed; the entry says he keeps the squad's profile"}
+    size: {min: 5, max: 10}
+    equipment: [terminator-armour, combi-bolter, power-weapon]
+    options:
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: autocannon, points: 20}, {item: heavy-flamer, points: 15}]
+      - id: combi-weapon
+        kind: swap
+        who: any
+        gives_up: [combi-bolter]
+        choices: [{item: combi-flamer, points: 2}, {item: combi-melta, points: 3}]
+      - id: melee-weapon
+        kind: swap
+        who: any
+        gives_up: [power-weapon]
+        choices: [{item: power-fist, points: 5}, {item: lightning-claw, points: 5}, {item: chainfist, points: 8}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury}
+    rules: [csm3.deep-strike, csm3.aspiring-champion]
+    notes:
+      - The Terminator armour's 2+ save and +1 Attack are already in the profile.
+      - The book does not say what the autocannon or heavy flamer replaces.
+      - The Aspiring Champion is limited to Armoury weapons and wargear marked for Terminators, plus any Gifts.
+      - May only consolidate after winning a combat. No Rhino; a Land Raider carries five.
+      - May be taken as the Retinue of a Chaos Lord in Terminator armour (5-9 models, any number of champions).
+
+  - id: chaos-veterans
+    name: Chaos Space Marine Veterans
+    title: "Chaos Space Marine Veterans (Codex Chaos Space Marines 1999)"
+    slot: Elites
+    also_slot: [{slot: Troops, requires: {army_leader: chaos-lord, leader_mark: csm3.mark.undivided}}]
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Veteran, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - &pistol_and_ccw
+        id: pistol-and-ccw
+        kind: swap
+        who: any
+        gives_up: [bolter]
+        takes: [bolt-pistol, close-combat-weapon]
+        points: 0
+        unclear: true
+        note: 'Printed "Bolter or bolt pistol & close combat weapon". Reading used: a bolter, or a bolt pistol with a close combat weapon. The Q&A for the later printing reads the same words as a close combat weapon plus either gun.'
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: heavy-bolter, points: 10}, {item: lascannon, points: 35}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}, {item: meltagun, points: 10}, {item: plasma-pistol, points: 5}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csm3.troop-choice, usr.infiltrate, csm3.veteran-infiltrators, csm3.aspiring-champion]
+    unit_rules:
+      - id: csm3.veteran-infiltrators
+        title: Infiltrators
+        page: 10
+        summary: Veterans may deploy as Infiltrators when the mission allows it. They lose the ability if they ride in a Rhino or form a Chaos Lord's Retinue.
+        see_also: [usr.infiltrate, battle.mission-special-rules]
+    notes:
+      - Troops as well as Elites only when the army's Chaos Lord has the Mark of Chaos Undivided.
+      - The book does not say which weapon a special or heavy weapon replaces.
+      - Retinue for a Chaos Lord of any Mark (5-9 models, any number of champions).
+
+  - id: khorne-berzerkers
+    name: Khorne Berzerkers
+    title: "Khorne Berzerkers (Codex Chaos Space Marines 1999)"
+    slot: Elites
+    also_slot: [{slot: Troops, requires: {army_leader: chaos-lord, leader_mark: csm3.mark.khorne}}]
+    page: 11
+    unit_type: infantry
+    god: khorne
+    profiles:
+      - {name: Berzerker, printed_name: Berzerkers, points: 20, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+18", upgrade_cost: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 20}
+    equipment: [bolt-pistol, close-combat-weapon]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: plasma-pistols, kind: swap, who: {models: 2}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 5}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 18, unlocks: armoury}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csm3.troop-choice, csm3.fearless, csm3.aspiring-champion]
+    notes:
+      - Troops as well as Elites only when the army's Chaos Lord has the Mark of Khorne.
+      - The profile prints Strength 4; the Mark of Khorne's +1 Strength is not shown and the entry does not mention the Mark.
+      - A squad may be up to twenty strong but a Rhino carries ten.
+      - Retinue for a Chaos Lord with the Mark of Khorne (5-9 models, any number of champions).
+
+  - id: plague-marines
+    name: Plague Marines
+    title: "Plague Marines (Codex Chaos Space Marines 1999)"
+    slot: Elites
+    also_slot: [{slot: Troops, requires: {army_leader: chaos-lord, leader_mark: csm3.mark.nurgle}}]
+    page: 11
+    unit_type: infantry
+    god: nurgle
+    profiles:
+      - {name: Plague Marine, points: 20, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+20", upgrade_cost: 20, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter, plague-knife]
+    options:
+      - {id: pistol, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: meltagun, points: 10}, {item: flamer, points: 3}, {item: plasma-pistol, points: 5}, {item: plasma-gun, points: 6}]
+      - {id: blight-grenades, kind: add, who: all, takes: [blight-grenades], points_per_model: 3}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 20, unlocks: armoury}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csm3.troop-choice, csm3.fearless, csm3.aspiring-champion]
+    notes:
+      - Troops as well as Elites only when the army's Chaos Lord has the Mark of Nurgle.
+      - Each model has a bolter or a bolt pistol, and every model has a Plague Knife.
+      - Blight grenades cost 3 points per model here against 15 points for a character in the Armoury.
+      - No frag or krak grenade option is printed.
+      - Retinue for a Chaos Lord with the Mark of Nurgle (5-9 models, any number of champions).
+
+  - id: thousand-sons
+    name: Thousand Sons
+    title: "Thousand Sons (Codex Chaos Space Marines 1999)"
+    slot: Elites
+    also_slot: [{slot: Troops, requires: {army_leader: chaos-lord, leader_mark: csm3.mark.tzeentch}}]
+    page: 12
+    unit_type: infantry
+    god: tzeentch
+    profiles:
+      - {name: Thousand Son, points: 23, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options: []
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csm3.troop-choice, csm3.fearless, csm3.all-is-dust, csm3.thousand-sons-slow-and-purposeful]
+    unit_rules:
+      - id: csm3.all-is-dust
+        title: All Is Dust
+        page: 12
+        summary: Shooting attacks only affect a Thousand Son if their Strength is 5 or more. Close combat attacks work normally.
+      - id: csm3.thousand-sons-slow-and-purposeful
+        title: Slow and Purposeful (Thousand Sons)
+        page: 12
+        summary: Thousand Sons may never charge, though they fight back normally if charged. They always count as stationary when firing their bolters, even after moving.
+        differs_from_core: true
+        points:
+          - The 4th edition universal rule of the same name is different (moves as if in difficult terrain, no charge bonus) and, by project convention, is the definitive one; this entry records what this book prints.
+        see_also: [usr.slow-and-purposeful]
+    notes:
+      - Troops as well as Elites only when the army's Chaos Lord has the Mark of Tzeentch.
+      - No options and no Aspiring Champion.
+      - Retinue for a Chaos Lord with the Mark of Tzeentch (5-9 models); it can have no champions and so no Icon Bearer.
+
+  - id: possessed
+    name: Possessed Chaos Space Marines
+    title: "Possessed Chaos Space Marines (Codex Chaos Space Marines 1999)"
+    slot: Elites
+    page: 12
+    unit_type: infantry
+    profiles:
+      - {name: Possessed Marine, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - *pistol_and_ccw
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csm3.fearless, csm3.possessed]
+    unit_rules:
+      - id: csm3.possessed
+        title: Possessed
+        page: 12
+        summary: Roll a D6 three times at the start of the battle; the squad gains each result. A repeated result is wasted.
+        table:
+          columns: [d6, result]
+          rows:
+            - ["1", "Daemonically Fast. The squad moves 12\" in the Movement phase; its assault move stays 6\"."]
+            - ["2", "Fearsome. Opponents beaten in an assault fall back automatically without a Morale check, unless they never fall back or ignore Morale checks."]
+            - ["3", "Strong. +1 Strength."]
+            - ["4", "Frenzied. +1 Attack."]
+            - ["5", "Vorpal Blades & Claws. No armour saves against the squad's close combat attacks."]
+            - ["6", "Invulnerable. The squad's save counts as an invulnerable save."]
+        see_also: [csm3.fearsome, csm3.invulnerable]
+    notes:
+      - No options and no Aspiring Champion.

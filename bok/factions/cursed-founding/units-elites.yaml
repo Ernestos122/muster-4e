@@ -1,0 +1,27 @@
+# Cursed Founding Elites (Chapter Approved 2004, pp. 5 and 9). Abominations read at 230 dpi.
+_cf: &cf {rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods], rules_added: [cf.ill-fated, cf.chapter-traits]}
+
+units:
+  - id: abominations
+    name: Abominations
+    slot: Elites
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Abomination, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Abominations"}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: chapter-trait, kind: skill, who: all, required: true, points_per_model: null, points_note: "The army's Chapter Trait cost per model, added to the 17 points (traits.yaml)", choices: [{rule: cf.chapter-traits}]}
+    transport:
+      - {unit: rhino, points: 50}
+    rules: [cf.death-spasm, usr.fearless, cf.ill-fated, cf.chapter-traits]
+    notes:
+      - No squad leader, special weapons or grenades are offered.
+      - Not available as allies.
+      - Under the Flame Falcons trait the squad may not have the Rhino.
+
+  - {id: dreadnought, name: Dreadnought, title: "Dreadnought (Chapter Approved 2004)", slot: Elites, page: 5, inherits: dreadnought, changes: {rules_removed: [sm3.drop-pods], rules_added: [cf.ill-fated, cf.chapter-traits]}, notes: ["Trait prices for a Dreadnought: Berserkers +20, Apparitions +10, Aura of Doom +8. The other three traits print none."]}
+  - {id: terminator-squad, name: Terminator Squad, title: "Terminator Squad (Chapter Approved 2004)", slot: Elites, page: 5, limit: "0-1", inherits: terminator-squad, changes: {limit_added: "0-1", rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods], rules_added: [cf.ill-fated, cf.chapter-traits]}}
+  - {id: terminator-assault-squad, name: Terminator Assault Squad, title: "Terminator Assault Squad (Chapter Approved 2004)", slot: Elites, page: 5, limit: "0-1", inherits: terminator-assault-squad, changes: {limit_added: "0-1", rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods], rules_added: [cf.ill-fated, cf.chapter-traits]}}

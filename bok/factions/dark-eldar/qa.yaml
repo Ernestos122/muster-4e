@@ -1,0 +1,109 @@
+# Chapter Approved - Codex: Dark Eldar Q&A (v2.0). Rulings summarised in plain words.
+# Written under 3rd edition. `superseded_by` marks rulings the 4th edition core rules replace;
+# `consistent_with` marks rulings the 4th edition core rules also reach.
+# Source: qa-dark-eldar-v2 (4 pages, text layer). All 20 questions are recorded, in the order printed.
+# The Q&A was written against a later printing of the codex than the 1998 first printing in the BOK:
+# rulings marked `not_in_this_printing: true` are about items this army list does not contain.
+
+# --- Combat drugs ---
+- applies_to: de.combat-drugs
+  question: Reavers roll Crazed (never fall back) but their Succubus has her own drugs. If the squad loses a combat, does she test and fall back alone?
+  ruling: No unit is ever split. Unless every model in a unit is immune to falling back, the whole unit falls back when it fails its Morale check.
+  note: A model without a fearless-type ability does not borrow it from the models around it unless a rule says so. Here the Succubus drags the Crazed squad back with her.
+- applies_to: combat-drugs
+  question: Can a character on a jetbike use combat drugs to assault 12"?
+  ruling: No. The bike goes no faster for the drugs.
+- applies_to: de.combat-drugs
+  question: With the 12" assault result, is difficult terrain rolled on two dice with the highest doubled?
+  ruling: Yes.
+  consistent_with: unit-types.beasts-cavalry
+- applies_to: combat-drugs
+  question: Can a character pick the same combat drug effect twice, for example for +2 Strength?
+  ruling: No.
+
+# --- Talos ---
+- applies_to: de.wildfire
+  question: When the Talos's hits on the closest models wound and kill, are casualties chosen by the owner or are the exact models removed?
+  ruling: The exact models hit are removed. The Talos rule overrides normal casualty removal.
+- applies_to: talos
+  question: Do enemies need 6s to hit the Talos in close combat because it is a skimmer?
+  ruling: No. It is hit normally, like a walker such as a Dreadnought or Wraithlord.
+  note: The 6 to hit applies to vehicles without a Weapon Skill that moved fast (vehicles.assault); the Talos has a normal profile.
+- applies_to: de.wildfire
+  question: Does Wildfire's 'closest model' include vehicles?
+  ruling: Yes. For this rule a model is anything on the table.
+
+# --- Reaver jetbikes and skyboards ---
+- applies_to: reaver-jetbike
+  question: Does a Reaver jetbike give a character +1 Toughness and +1 Strength, as the Reaver profile shows?
+  ruling: It gives +1 Toughness, as all bikes do, and the codex entry should also give +1 Strength.
+  consistent_with: unit-types.bikes
+  note: The Q&A promises the Strength bonus in later printings; the first printing's wargear entry (p. 15) does not have it. The 4th edition bike rule gives the Toughness bonus only.
+- applies_to: reaver-jetbike
+  question: Can a squad character who is not an independent character take a skyboard or jetbike?
+  ruling: By the letter of the rules, yes - but coherency keeps him with the squad, so it is little more than a Toughness or armour boost.
+  note: Applies to hellion-skyboard as well.
+- applies_to: dark-eldar-lord
+  question: If the Lord has a Hellion skyboard, can his Retinue ride a Raider while he stays within 2" of it?
+  ruling: He may have the skyboard, but he and the Retinue are one unit and must all be aboard or all off.
+  consistent_with: vehicles.transports
+  note: Under the 4th edition transport rules only infantry may embark, so a Lord on a skyboard keeps the whole unit off the Raider.
+
+# --- Grotesques ---
+- applies_to: de.grotesque-feel-no-pain
+  question: Grotesques ignore shooting below Strength 6. What happens when damage is rolled as a 4+, such as their Raider crashing?
+  ruling: The Grotesque takes one wound.
+  superseded_by: usr.feel-no-pain
+  note: The ruling stands for the codex wording. If Grotesques use the 4th edition Feel No Pain (the project convention for same-named rules), the question no longer arises - they simply roll 4+ against each wound.
+
+# --- Prisoners ---
+- applies_to: de.capturing-prisoners
+  question: Can Dark Eldar capture Necrons for victory points?
+  ruling: No.
+
+# --- Raiders and Fleet of Foot ---
+- applies_to: de.fleet-of-foot
+  question: Can a model move in its transport, disembark 2", use Fleet of Foot and then assault?
+  ruling: Yes. Moving and disembarking happen in the Movement phase, Fleet of Foot in the Shooting phase.
+  consistent_with: vehicles.embarking
+  note: Under 4th edition this still works from a Raider because it is open-topped, provided the Raider moved no more than 12".
+- applies_to: raider
+  question: Can a Raider with slave snares attack more than one unit by passing over several, and can it attack a lone character?
+  ruling: Yes to both.
+  not_in_this_printing: true
+  note: Slave snares are a vehicle upgrade from a later printing; the first printing has no vehicle upgrades.
+- applies_to: raider
+  question: Can a Raider with torture amp and slave snares Tank Shock a unit and also make its snare attack on that unit in the same turn?
+  ruling: No. A skimmer drops to ground level to Tank Shock, while the snares are used by flying over.
+  not_in_this_printing: true
+  note: Torture amp and slave snares are not in the first printing. See vehicles.tank-shock for Tank Shock itself.
+
+# --- Webway portal ---
+- applies_to: webway-portal
+  question: How do troops deploy from a webway portal?
+  ruling: Treat the edge of the portal marker as a piece of the player's own table edge. Reserves move on from it, measuring from its edge.
+  note: They may not come within 1" of an enemy, so a portal ringed by the enemy cannot be used. A unit may not arrive in part and may not charge through the portal.
+
+# --- Items from later printings and Chapter Approved ---
+- applies_to: wyches
+  question: Wych weapons halve enemy Weapon Skill. What about enemies who always hit on a fixed number, such as Black Templars on 3+?
+  ruling: Troops who hit on a fixed roll whatever the Weapon Skills are unaffected.
+  not_in_this_printing: true
+  note: The first printing's Wych weapons (p. 9) do not halve Weapon Skill; this ruling is about the later version.
+- applies_to: wyches
+  question: An enemy unit fights a Wych squad and a Warrior squad at once. Do all its models halve their Weapon Skill?
+  ruling: No, only the models actually attacking the Wych squad.
+  not_in_this_printing: true
+  note: As above, about the later Wych weapons rule.
+- applies_to: null
+  refers_to: Vexanthrope
+  question: Do Wraithlords count as unliving models for the Vexanthrope?
+  ruling: Yes.
+  not_in_this_printing: true
+  note: The Vexanthrope is not in this codex.
+- applies_to: null
+  refers_to: Xenospasm grenades
+  question: Are xenospasm grenade effects cumulative?
+  ruling: Yes, but only when several grenades are fired by the same unit.
+  not_in_this_printing: true
+  note: Xenospasm grenades are not in this codex.

@@ -1,0 +1,11 @@
+# Chapter Approved - Codex: Armageddon Q&A (v2.0): the rulings that bear on the Salamanders list.
+# Source: qa-armageddon-v2 (4 pages, text layer). Rulings summarised in plain words.
+# Written under 3rd edition; neither ruling is touched by the 4th edition core rules.
+- applies_to: salamanders-tactical-squad
+  question: Is the flamer in the Tactical squad's first weapon list a mistake for a heavy flamer?
+  ruling: No. It is an ordinary flamer. The squad may give up its heavy weapon slot for a second flamer at 10 points, the higher price reflecting how much better two flamers are than one.
+  note: Encoded as printed in units-troops.yaml (option heavy-weapon).
+- applies_to: [iron-halo, chaplain-xavier]
+  question: If a special character carries an item limited to one per army, does that use up the army's allowance?
+  ruling: Yes. The ruling was given for the Black Templars' Emperor's Champion and his Iron Halo - his is the army's only one.
+  note: The Q&A prints this under the Salamanders heading although its example is a Black Templars one. By the same reasoning Chaplain Xavier's Salamander Mantle and holy relic (Vulkan's Sigil) use up the Salamanders' one-per-army allowance of each; the mantle limit is also stated on p. 25.

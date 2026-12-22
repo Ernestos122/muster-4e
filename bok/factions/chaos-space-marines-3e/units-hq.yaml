@@ -1,0 +1,131 @@
+# Chaos Space Marines HQ (Codex Chaos Space Marines 1999, pp. 7-9). All numbers read from page images
+# (168 dpi crops of every profile table) and checked against the OCR text. No summary page in the scan.
+#
+# Extra fields used in this faction (not in the base schema; the same names as the later printing where they exist):
+#   kind: mark (option)        choice of one Mark of Chaos; costs and effects are in faction.yaml army_rules (csm3.mark.*)
+#   kind: retinue (option)     the squad a character may lead; `requires` gives the Mark or armour that allows each choice
+#   profile_choice: one        the unit is a single model using exactly one of the listed profiles
+#   god                        the Chaos power a Daemon or cult unit belongs to (summoning modifier, Infighting, standards)
+#   summoned: true             enters play by csm3.summoning, never deployed normally
+#   save_is_invulnerable       the printed Sv is an invulnerable save (csm3.invulnerable); repeated as Inv
+#   also_slot                  a second Force Organisation slot the unit may be bought from, and the condition
+#   printed_name               this book's spelling where the entry uses the later printing's name for the same thing
+#   armoury_lists              which Armoury lists an `armoury` option opens, when not all of them
+_marks_character: &marks_character
+  - {rule: csm3.mark.undivided, points: 0}
+  - {rule: csm3.mark.khorne, points: 5}
+  - {rule: csm3.mark.nurgle, points: 10}
+  - {rule: csm3.mark.slaanesh, points: 5}
+  - {rule: csm3.mark.tzeentch, points: 5}
+_marks_sorcerer: &marks_sorcerer
+  - {rule: csm3.mark.undivided, points: 0}
+  - {rule: csm3.mark.nurgle, points: 10}
+  - {rule: csm3.mark.slaanesh, points: 5}
+  - {rule: csm3.mark.tzeentch, points: 5}
+units:
+  - id: chaos-lord
+    name: Chaos Lord
+    title: "Chaos Lord (Codex Chaos Space Marines 1999)"
+    also_called: [Chaos Sorcerer Lord]
+    slot: HQ
+    limit: "0-1"
+    page: 7
+    unit_type: infantry
+    profile_choice: one
+    profiles:
+      - {name: Exalted Champion, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+      - {name: Mighty Champion, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_character}
+      - {id: armoury, kind: armoury, who: all}
+      - {id: sorcerer, kind: add, who: all, takes: [sorcerer], points: 10, becomes: Chaos Sorcerer Lord, excludes: {mark: csm3.mark.khorne}}
+      - id: retinue
+        kind: retinue
+        size: {min: 5, max: 9}
+        choices:
+          - {unit: chaos-veterans, size: {min: 5, max: 9}, requires: {mark: any}}
+          - {unit: khorne-berzerkers, size: {min: 5, max: 9}, requires: {mark: csm3.mark.khorne}}
+          - {unit: plague-marines, size: {min: 5, max: 9}, requires: {mark: csm3.mark.nurgle}}
+          - {unit: noise-marines, size: {min: 5, max: 9}, requires: {mark: csm3.mark.slaanesh}}
+          - {unit: thousand-sons, size: {min: 5, max: 9}, requires: {mark: csm3.mark.tzeentch}}
+          - {unit: chaos-terminators, size: {min: 5, max: 9}, requires: {item: terminator-armour}}
+    rules: [characters.types, characters.retinues, csm3.there-can-be-only-one, csm3.marks, csm3.retinue, csm3.chaos-psychic-powers, csm3.marks-and-force-organisation]
+    notes:
+      - He has no weapons until he buys them from the Armoury.
+      - He is an independent character unless accompanied by his Retinue; Lord and Retinue are a single HQ choice.
+      - A Chaos Sorcerer Lord keeps the Lord's profile and may not have the Mark of Khorne.
+      - '"Any Mark: Veteran Chaos Space Marines" is read as: whatever his Mark, or with none, he may take Veterans.'
+      - The Retinue's cost, weapons and options come from the squad's own entry; see csm3.retinue for the changes.
+      - His Mark decides which cult squads may be taken as Troops.
+
+  - id: daemon-prince
+    name: Daemon Prince
+    title: "Daemon Prince (Codex Chaos Space Marines 1999)"
+    slot: HQ
+    limit: "0-1"
+    page: 8
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Daemon Prince, points: 85, WS: 6, BS: 0, S: 5, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_character}
+      - {id: gifts, kind: armoury, who: all, armoury_lists: [chaos_undivided_gifts, khorne_gifts, nurgle_gifts, slaanesh_gifts, tzeentch_gifts], text: "Gifts only (including psychic powers), from the list of his Mark. No weapons or wargear."}
+      - {id: wings, kind: add, who: all, takes: [wings], points: 10}
+    rules: [characters.types, csm3.there-can-be-only-one, csm3.marks, csm3.chaos-psychic-powers, csm3.fearless, csm3.monstrous-creature, csm3.invulnerable, csm3.wings]
+    notes:
+      - Deploys with the army; he is not summoned.
+      - Cannot be given a Retinue.
+      - His weapons are part of the profile, so he never gains an extra Attack for a second close combat weapon.
+      - He may buy the psychic powers although they are marked "Sorcerers only". Whether the Talisman of Tzeentch, the other Sorcerer-only gift, is open to him is not stated.
+      - The entry gives no points limit of its own; the Armoury's 100 points per character is assumed.
+      - Leading the army with a Daemon Prince unlocks no cult squads as Troops, as every such rule names a Chaos Lord.
+
+  - id: chaos-sorcerer
+    name: Chaos Sorcerer
+    title: "Chaos Sorcerer (Codex Chaos Space Marines 1999)"
+    slot: HQ
+    page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Sorcerer, points: 30, WS: 5, BS: 5, S: 4, T: 4, W: 1, I: 5, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [sorcerer]
+    options:
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_sorcerer}
+      - {id: armoury, kind: armoury, who: all}
+    rules: [characters.types, csm3.marks, csm3.chaos-psychic-powers]
+    notes:
+      - Independent character. He has no weapons until he buys them from the Armoury.
+      - May not take the Mark of Khorne.
+      - He knows no psychic power until one is bought from the Gifts list of his Mark.
+      - No Retinue is offered, and the entry carries no 0-1 limit.
+      - He cannot lead the army; a Chaos Lord or Daemon Prince is still needed.
+
+  - id: greater-daemon
+    name: Greater Daemon
+    title: "Greater Daemon (Codex Chaos Space Marines 1999)"
+    slot: HQ
+    page: 9
+    unit_type: monstrous-creature
+    profile_choice: one
+    summoned: true
+    profiles:
+      - {name: Bloodthirster, points: 140, WS: 9, BS: 0, S: 8, T: 6, W: 4, I: 4, A: 5, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, god: khorne, wings: true}
+      - {name: Great Unclean One, points: 80, WS: 5, BS: 3, S: 7, T: 5, W: 6, I: 2, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, god: nurgle, psychic_powers: [stream-of-corruption]}
+      - {name: Lord of Change, points: 115, WS: 8, BS: 4, S: 6, T: 6, W: 4, I: 6, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, god: tzeentch, wings: true, psychic_powers: [flame-of-tzeentch], psychic_test: not-needed}
+      - {name: Keeper of Secrets, points: 105, WS: 7, BS: 0, S: 7, T: 6, W: 4, I: 4, A: 5, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, god: slaanesh, psychic_powers: [fleshy-curse]}
+    size: {min: 1, max: 1}
+    equipment: []
+    options: []
+    rules: [characters.types, csm3.daemonic-possession, csm3.fearsome, csm3.fearless, csm3.monstrous-creature, csm3.invulnerable, csm3.wings, csm3.chaos-psychic-powers]
+    notes:
+      - Enters play only by possessing a character of the army (csm3.daemonic-possession); it is never deployed or summoned by the normal roll.
+      - Independent character.
+      - Weapons are part of the profile; no extra Attack for a second close combat weapon.
+      - Only the Bloodthirster and the Lord of Change have wings.
+      - The Great Unclean One and Keeper of Secrets take Psychic tests as normal; the Lord of Change does not.
+      - No 0-1 limit is printed and the entry has no options.

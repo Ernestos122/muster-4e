@@ -1,0 +1,52 @@
+# Sisters of Battle Fast Attack (Chapter Approved 2002, printed p. 14). Read from the page image, checked against the summary on p. 9.
+units:
+  - id: seraphim-squad
+    name: Seraphim Squad
+    title: "Seraphim Squad (Chapter Approved 2002)"
+    slot: Fast Attack
+    page: 14
+    unit_type: jump-infantry
+    profiles:
+      - {name: Seraphim, points: 16, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sister Superior, points: "+10", upgrade_cost: 10, upgrade_only: true, upgrade_of: Sister Superior, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sister Superior and 4-9 Seraphim"}
+    equipment: [twin-bolt-pistols, frag-grenades, jump-pack]
+    faith_points: 1
+    options:
+      - {id: superior-pistol-and-power-weapon, kind: swap, who: {named: Sister Superior}, gives_up: [twin-bolt-pistols], takes: [bolt-pistol, power-weapon], points: 8}
+      - {id: twin-hand-flamers, kind: swap, who: {models: 2}, gives_up: [twin-bolt-pistols], takes: [twin-hand-flamers], points_per_model: 6, unclear: true, note: "Printed 'at an additional cost of +6 pts'; read as per model."}
+      - id: grenades
+        kind: add
+        who: all
+        choices: [{item: krak-grenades, points_per_model: 2}, {item: melta-bombs, points_per_model: 4}]
+        unclear: true
+        note: "Printed 'krak grenades at +2 pts per model or melta bombs at +4 pts per model'. Whether both may be bought is not stated."
+      - {id: veteran-sister-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Sister Superior, points: 10, unlocks: armoury}
+    rules: [sbc.jump-packs, sbc.twin-pistols, sbc.sacred-rites, sbc.faithful, sbc.hit-and-run, usr.hit-and-run, unit-types.jump-infantry]
+    notes:
+      - Each Seraphim squad adds 1 Faith point and is always Faithful.
+      - No transport option.
+
+  - id: mounted-battle-sisters-squad
+    name: Battle Sisters Squad
+    title: "Battle Sisters Squad (Chapter Approved 2002)"
+    variant: Fast Attack (mounted in a Rhino)
+    slot: Fast Attack
+    page: 14
+    unit_type: infantry
+    profiles:
+      - {name: Battle Sister, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sister Superior, points: "+10", upgrade_cost: 10, upgrade_only: true, upgrade_of: Sister Superior, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sister Superior and 4-9 Battle Sisters"}
+    equipment: [bolter]
+    options:
+      - {id: superior-pistol-and-ccw, kind: swap, who: {named: Sister Superior}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: special-weapons, kind: swap, who: {models: 2}, gives_up: [bolter], choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}]}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: veteran-sister-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Sister Superior, points: 10, unlocks: armoury}
+    transport:
+      - {unit: rhino, points: 40, required: true}
+    rules: [sbc.transports]
+    notes:
+      - Identical to the Troops Battle Sisters Squad except that it must be mounted in a Rhino at +40 points and takes a Fast Attack choice.

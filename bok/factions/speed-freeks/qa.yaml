@@ -1,0 +1,25 @@
+# Chapter Approved - Codex: Armageddon Q&A (v2.0): the rulings that bear on the Speed Freeks list.
+# Source: qa-armageddon-v2 (4 pages, text layer). Rulings summarised in plain words.
+# Written under 3rd edition; none of these rulings is replaced by a 4th edition core rule.
+- applies_to: [ork.psycho-blastas, sf.warbikes, deth-kopta-squadron, warbike-squadron, warbike-outriders, nobz-warbike-mob]
+  question: Must Deth Koptas and ordinary bikers use their psycho blasta attack in the first round of close combat, even against vehicles?
+  ruling: No. It is treated as a special close combat attack, like a power fist, and may be passed up in favour of fighting normally.
+- applies_to: sf.vehicle-upgrades
+  question: May Speed Freeks use the ordinary Ork vehicle upgrades from Codex Orks, or only those in Codex Armageddon?
+  ruling: Both lists.
+- applies_to: [battlewagon, warboss]
+  question: If the Warboss takes a Battlewagon, is that the army's one and only Battlewagon?
+  ruling: No. Bought this way it is a transport option and does not count against the limit.
+- applies_to: battlewagon
+  question: So how many Battlewagons may the army have?
+  ruling: Six in all - one as a Heavy Support choice and up to five as transports.
+- applies_to: [warboss, looted-vehicle]
+  question: May the Warboss and his mob ride in a looted vehicle instead of buying a wartrukk or Battlewagon?
+  ruling: No. The list is applied as written - wartrukk or Battlewagon only.
+- applies_to: warboss
+  question: Can a Speed Freek Warboss ride a warbike?
+  ruling: Yes, using the rule printed in White Dwarf 270, p. 89.
+  note: That article is not in the library; recorded as a placeholder under missing_data in faction.yaml.
+- applies_to: fighta-bommerz-raid
+  question: Can every unit in reserve be attacked by the Fighta-bommerz?
+  ruling: Only units that will arrive in the normal way across the table edge. Summoned units, such as Daemons, and units that will Deep Strike, such as Terminators, are not affected.

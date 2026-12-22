@@ -1,0 +1,162 @@
+# Chapter Approved 2004 - "The Fourth Book of the Astronomican" (Warhammer 40,000 Annual 2004, 3rd edition era).
+# One entry per article. Built from the contents page (p. 3), the OCR text and the page images.
+# PDF page = printed page + 2 throughout (checked on pp. 4, 17, 33, 47, 84, 104, 119, 145).
+source:
+  book: chapter-approved-2004
+  pdf: Warhammer_40k_-_Codex_-_Chapter_Approved_2004.pdf
+  pdf_pages: 164
+  pdf_page_offset: 2
+  edition: "3rd edition; copyright 2003, product code 60 03 01 99 008"
+  rules_status_key: "The introduction (p. 1) splits articles into 'Trial Rules' (use by prior agreement; tournaments and new opponents should say which are in use) and 'Chapter Approved' (official). Articles carry a TRIAL RULES or UPDATED RULES tab. Where annuals conflict, the latest takes precedence."
+
+articles:
+  - {title: "Cover, frontispiece, introduction, credits, contents", pdf_pages: "1-5", printed_pages: "1-3", kind: essay, armies: [], status: "not-extracted -> no game content; the introduction's trial / official distinction is quoted in rules_status_key above"}
+
+  - title: The Cursed Founding
+    pdf_pages: "6-11"
+    printed_pages: "4-9"
+    kind: variant-list
+    tab: Trial Rules
+    armies: [Space Marines]
+    status: "extracted -> factions/cursed-founding/ (parent space-marines-3e): 2 new units, 16 parent units restricted, 6 Chapter Traits, 1 psychic power"
+
+  - title: Feral Orks
+    pdf_pages: "12-18"
+    printed_pages: "10-16"
+    kind: variant-list
+    tab: Updated Rules
+    armies: [Orks]
+    status: "extracted -> factions/feral-orks-ca2004/ (parent orks). Differs from the 2003 annual's printing in three places: the Warboss's Bodyguard mounting rule, the Madboyz table labels and a wholly rewritten Squiggoth. See differences_from in its faction.yaml"
+
+  - title: Imperial Guard Armoured Company
+    pdf_pages: "19-33"
+    printed_pages: "17-31"
+    kind: army-list
+    tab: Trial Rules
+    armies: [Imperial Guard]
+    status: "extracted -> factions/armoured-company-ca2004/ (parent imperial-guard, the 2003 codex): 9 army-list entries and an 11-vehicle inventory"
+
+  - title: Kroot Mercenaries
+    pdf_pages: "34-41"
+    printed_pages: "32-39"
+    kind: army-list
+    tab: Updated Rules
+    armies: [Kroot, Tau]
+    status: "extracted -> factions/kroot-mercenaries-ca2004/ (stand-alone): 10 units plus Punji Traps. Nine differences from the 2003 annual's printing listed in differences_from; this printing omits the Krootox profile line"
+
+  - title: Tyranid Seeding Swarms
+    pdf_pages: "42-47"
+    printed_pages: "40-45"
+    kind: variant-list
+    armies: [Tyranids]
+    status: "not-extracted -> identical to the 2003 printing (Chapter Approved 2003 pp. 42-47, PDF pp. 44-49). The three rules pages and the sample army were compared from the page images; the introduction and tactics pages by OCR comparison. No difference in any rule, limit or number, so no tyranid-seeding-swarm-ca2004 folder was created"
+
+  - title: Tau Rail Rifles
+    pdf_pages: "48"
+    printed_pages: "46"
+    kind: units
+    armies: [Tau]
+    status: "extracted -> reference/chapter-approved-2004/additions.yaml (pathfinder-team-rail-rifles)"
+
+  - title: Mounted Daemonettes of Slaanesh
+    pdf_pages: "49"
+    printed_pages: "47"
+    kind: units
+    armies: [Chaos Space Marines, Lost and the Damned]
+    status: "extracted -> additions.yaml (mounted-daemonettes-of-slaanesh)"
+
+  - title: "Transport Vehicles (vehicle patterns: Rhino, Razorback, Falcon, Wave Serpent, Chimera, Immolator, Land Raider and others)"
+    pdf_pages: "50-59"
+    printed_pages: "48-57"
+    kind: trial-rules
+    armies: [Space Marines, Imperial Guard, Eldar, Sisters of Battle]
+    status: "not-extracted -> access point and fire point diagrams for transports, with general transport clarifications; superseded by the 4th edition vehicle rules"
+
+  - title: Vehicle Design Rules (with War Machines and Flyers appendices)
+    pdf_pages: "60-76"
+    printed_pages: "58-74"
+    kind: design-rules
+    armies: [any]
+    status: "not-extracted -> design-your-own rules. Worked example datafaxes are printed as hand-filled forms: Grav-Attack Tank (p. 59), Lightning fighter and Baneblade (p. 74)"
+
+  - title: Necron Vehicle Design Rules
+    pdf_pages: "77"
+    printed_pages: "75"
+    kind: design-rules
+    armies: [Necrons]
+    status: "not-extracted -> modifications to the vehicle design rules, not a finished unit"
+
+  - title: Tau Vehicle Design Rules
+    pdf_pages: "78-79"
+    printed_pages: "76-77"
+    kind: design-rules
+    armies: [Tau]
+    status: "not-extracted -> modifications to the vehicle design rules. The one example, the Tau Swordfish (p. 77), is a hobbyist's hand-filled datafax, not an official unit"
+
+  - title: Tyranid Monstrosities (creature design rules)
+    pdf_pages: "80-85"
+    printed_pages: "78-83"
+    kind: design-rules
+    tab: Trial Rules
+    armies: [Tyranids]
+    status: "not-extracted -> creature design rules. Page 83 prints five worked examples with profiles and points (Malefactor 263, Exocrine 130, Dactylis, Trygon 479, Haruspex 96); they depend on the design rules' mass points and were left for a central decision"
+
+  - title: "New Scenarios: Pitched Battle and Escalating Engagement"
+    pdf_pages: "86-87"
+    printed_pages: "84-85"
+    kind: missions
+    armies: [any]
+    status: "extracted -> additions.yaml (pitched-battle, escalating-engagement)"
+
+  - {title: Game Rules Questions & Answers (including Army Selection Q&A), pdf_pages: "88-91", printed_pages: "86-89", kind: qa, armies: [any], status: "not-extracted -> Q&A, index only by assignment; written for the 3rd edition rules"}
+  - {title: "Codex: Chaos Space Marines Q&A", pdf_pages: "92-97", printed_pages: "90-95", kind: qa, armies: [Chaos Space Marines], status: "not-extracted -> Q&A, index only by assignment (2002 codex; includes typographical corrections on p. 90)"}
+  - {title: "Codex: Necrons Q&A", pdf_pages: "98-99", printed_pages: "96-97", kind: qa, armies: [Necrons], status: "not-extracted -> Q&A, index only by assignment"}
+  - {title: "Codex: Tyranids Q&A", pdf_pages: "100-101", printed_pages: "98-99", kind: qa, armies: [Tyranids], status: "not-extracted -> Q&A, index only by assignment"}
+  - {title: "Codex: Space Wolves Q&A", pdf_pages: "102-103", printed_pages: "100-101", kind: qa, armies: [Space Wolves], status: "not-extracted -> Q&A, index only by assignment"}
+  - {title: "Codex: Tau Questions & Answers", pdf_pages: "104", printed_pages: "102", kind: qa, armies: [Tau], status: "not-extracted -> Q&A, index only by assignment"}
+  - {title: "And They Shall Know No Fear (rule clarification)", pdf_pages: "105", printed_pages: "103", kind: qa, armies: [Space Marines], status: "not-extracted -> clarification of the 3rd edition rule; the 4th edition universal special rule replaces it"}
+
+  - title: "Codex Updates: introduction and Codex Space Marines corrections"
+    pdf_pages: "106-107"
+    printed_pages: "104-105"
+    kind: codex-update
+    armies: [Space Marines, Black Templars, Salamanders]
+    status: "extracted -> additions.yaml (update-space-marines-emperors-champion, -chaplain-xavier, -unit-options, -wargear-and-rules)"
+
+  - title: "Codex: Armageddon corrections (Black Templars list box, Land Raider Crusader, Mixed Armour, Salamanders, Speed Freeks, Sentinels)"
+    pdf_pages: "108-109"
+    printed_pages: "106-107"
+    kind: codex-update
+    armies: [Black Templars, Salamanders, Orks, Imperial Guard]
+    status: "extracted -> additions.yaml (update-armageddon-black-templars, -salamanders, -speed-freeks, -sentinels). Black Templars: three correction boxes, all identical to factions/black-templars/, so no black-templars-ca2004 folder"
+
+  - {title: "Codex: Orks corrections", pdf_pages: "110-111", printed_pages: "108-109", kind: codex-update, armies: [Orks], status: "extracted -> additions.yaml (update-orks)"}
+  - {title: "Codex: Blood Angels and Codex: Catachans corrections", pdf_pages: "112", printed_pages: "110", kind: codex-update, armies: [Blood Angels, Catachans], status: "extracted -> additions.yaml (update-blood-angels, update-catachans-straken)"}
+  - {title: "Codex: Eldar and Codex: Craftworld Eldar corrections", pdf_pages: "113", printed_pages: "111", kind: codex-update, armies: [Eldar], status: "extracted -> additions.yaml (update-eldar, update-craftworld-eldar)"}
+  - {title: "Codex: Necrons corrections", pdf_pages: "114-115", printed_pages: "112-113", kind: codex-update, armies: [Necrons], status: "extracted -> additions.yaml (update-necrons)"}
+  - {title: "Codex: Dark Angels update and Ravenwing", pdf_pages: "116-117", printed_pages: "114-115", kind: codex-update, armies: [Dark Angels], status: "not-extracted -> codex-update, handled centrally"}
+  - {title: "Codex: Dark Eldar Update (with Arcane Wargear and Vehicle Upgrades)", pdf_pages: "118-121", printed_pages: "116-119", kind: codex-update, armies: [Dark Eldar], status: "extracted -> additions.yaml (update-dark-eldar)"}
+
+  - {title: Trial Assault rules, pdf_pages: "122-133", printed_pages: "120-131", kind: trial-rules, tab: Trial Rules, armies: [any], status: "not-extracted -> superseded by the 4th edition rulebook"}
+  - {title: Trial Vehicle rules, pdf_pages: "134-143", printed_pages: "132-141", kind: trial-rules, tab: Trial Rules, armies: [any], status: "not-extracted -> superseded by the 4th edition rulebook"}
+
+  - title: "It's All in the Mind (Minor Psyker Powers)"
+    pdf_pages: "144-147"
+    printed_pages: "142-145"
+    kind: trial-rules
+    tab: Trial Rules
+    armies: [Space Marines, Chaos Space Marines, Inquisition, Orks, Kroot]
+    status: "extracted -> additions.yaml (minor-psyker-powers): five tables of six powers. The Kroot Mercenaries list points at this article"
+
+  - {title: "Tactica: Space Marine Tanks", pdf_pages: "148-151", printed_pages: "146-149", kind: essay, armies: [Space Marines], status: "not-extracted -> tactics article"}
+  - {title: "Tactica: Speed Freeks (with a sample army and a Recon battle set-up)", pdf_pages: "152-157", printed_pages: "150-155", kind: essay, armies: [Orks], status: "not-extracted -> tactics article; the set-up on p. 155 describes one battle and is not a mission"}
+  - {title: The Gaming Club Network, pdf_pages: "158", printed_pages: "156", kind: hobby, armies: [], status: "not-extracted -> club listing"}
+  - {title: Tournament Winners, pdf_pages: "159", printed_pages: "157", kind: hobby, armies: [], status: "not-extracted -> no game content"}
+  - {title: Outriders and Techpriests, pdf_pages: "160-161", printed_pages: "158-159", kind: hobby, armies: [], status: "not-extracted -> name lists"}
+  - {title: Advertisements and back cover, pdf_pages: "162-164", printed_pages: "-", kind: hobby, armies: [], status: "not-extracted -> no game content"}
+
+reprints_compared:
+  - {article: Kroot Mercenaries, against: "Chapter Approved 2003 pp. 34-41", method: "page images, every page", result: "9 differences", recorded_in: "factions/kroot-mercenaries-ca2004/faction.yaml differences_from"}
+  - {article: Feral Orks, against: "Chapter Approved 2003 pp. 4-10", method: "page images, pp. 11-16 against 5-10; background page by OCR and one image", result: "3 areas differ (6 items)", recorded_in: "factions/feral-orks-ca2004/faction.yaml differences_from"}
+  - {article: Tyranid Seeding Swarms, against: "Chapter Approved 2003 pp. 42-47", method: "page images for the three rules pages and the sample army; OCR comparison for the rest", result: identical, recorded_in: this index}
+  - {article: Black Templars (Codex Armageddon corrections), against: "factions/black-templars/", method: "page image against the BOK data", result: identical, recorded_in: "additions.yaml update-armageddon-black-templars"}

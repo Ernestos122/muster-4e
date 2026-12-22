@@ -1,0 +1,11 @@
+# Wargear that exists only in Codex Craftworld Eldar. Plain-words summaries; costs read from the page images.
+# Everything else these lists use is in the parent files (../eldar/wargear.yaml, weapons.yaml, armoury.yaml).
+items:
+  - {id: family-banner, name: Family Banner, page: 7, craftworld: cwe.craftworld.saim-hann, points: 35, carried_by: "one Wild Rider Kinsman", summary: "While its bearer is on the table, the Wild Rider Chief and his Kinsmen may re-roll missed close combat attacks in a turn in which they charge.", rule: cwe.family-banner}
+
+unit_equipment:        # named in a unit entry and described by that unit's rule
+  - {id: pathfinder-cameleoline-cloak, name: Cameleoline cloak (Path-finders), page: 19, craftworld: cwe.craftworld.alaitoc, summary: "+2 to cover saves and a 5+ cover save in the open. See the Path-finders entry.", rule: cwe.pathfinder-cloaks}
+
+notes:
+  - "The ranger long rifle is the parent weapon; Path-finders change when it becomes AP 1 (rule cwe.expert-marksmen)."
+  - "The book describes none of the parent wargear. See fills_for_parent.yaml."

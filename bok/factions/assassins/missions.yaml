@@ -1,0 +1,75 @@
+# Missions and variant games from Codex Assassins (pp. 8, 10-11). Plain-words summaries.
+# Written for 3rd edition; mission special rules map to battle.mission-special-rules.
+missions:
+  - id: asn.assassination
+    name: "Assassination!"
+    page: "10-11"
+    summary: An attacking army escorts an Imperial Assassin who must kill the enemy's most expensive character and survive. The defender has twice the attacker's points.
+    points_ratio: {attacker: 1, defender: 2}          # for example 1,000 points against 2,000
+    force_organisation:
+      attacker:
+        - {category: HQ, compulsory: 0, maximum: 0}
+        - {category: Elites, compulsory: 1, maximum: 2, note: The compulsory Elites choice must be an Imperial Assassin.}
+        - {category: Troops, compulsory: 1, maximum: 4}
+        - {category: Fast Attack, compulsory: 0, maximum: 2}
+        - {category: Heavy Support, compulsory: 0, maximum: 2}
+      defender:
+        - {category: HQ, compulsory: 1, maximum: 2}
+        - {category: Elites, compulsory: 1, maximum: 2}
+        - {category: Troops, compulsory: 1, maximum: 6}
+        - {category: Fast Attack, compulsory: 0, maximum: 2}
+        - {category: Heavy Support, compulsory: 0, maximum: 2}
+    special_rules: [Victory Points, Infiltrators]
+    set_up:
+      - Both players roll a dice. The higher scorer picks a deployment zone - a long table edge, a short table edge or a corner - and the other player takes the opposite edge or corner.
+      - The attacker deploys the whole army up to 12" onto the table. The defender then deploys up to 12" in from the opposite edge or corner.
+      - Infiltrators go down after all other units, anywhere that is not within 18" of an enemy model. If both sides have infiltrators, roll off; the winner chooses to place theirs first or second.
+      - The attacker takes the first turn.
+    objective:
+      - The Assassin must kill the enemy character with the highest points value and still be alive when the game ends. The defender must say which model that is.
+      - Target still alive at the end - the defender wins outright.
+      - Target dead and Assassin alive - the attacker wins.
+      - Target dead and Assassin dead - compare victory points, leaving out the Assassin and the target.
+    reserves: none
+    game_length: 6 turns
+    line_of_retreat: Units falling back head for the nearest board edge of their own deployment zone.
+    notes:
+      - The attacker's chart has no HQ box, so the attacking army has no HQ selection.
+      - A Callidus is still held in reserve by her polymorphine even though the mission has no Reserves.
+    see_also: [battle.force-organisation, battle.victory-points, battle.mission-special-rules, usr.infiltrate]
+
+# Looser suggestions from p. 8, "Gaming with Assassins". None of them is a full mission.
+variant_games:
+  - id: asn.lone-vindicare
+    name: Lone Vindicare
+    page: 8
+    summary: A hidden Vindicare holds up 750-1,000 points of enemy units that are trying to cross a table with plenty of terrain.
+    points:
+      - The Assassin is not placed on the table; his player writes down where he is hiding.
+      - The opponent looks away whenever the Assassin player checks a line of sight.
+      - He may shift to a new hiding place within 6" of the last and stay hidden, provided he does not come within 2" of an enemy. The exitus rifle is Heavy 1, so moving costs him his shot.
+      - He is found, and placed on the table, when an enemy is within 2" of his hiding place at the end of a turn.
+  - id: asn.eversor-command-post
+    name: Eversor against a command post
+    page: 8
+    summary: An Eversor storms a command post laid out as floorplans and defended by 750-1,000 points, one unit assigned to each room. Works for two players or solo.
+    points:
+      - Defenders are off the table and do nothing until the Assassin, or a friendly model that has met him, enters their room.
+      - At the end of a turn with shooting or close combat, the defender rolls a D6 for each unit in a room next to the fighting; on 4+ it is alerted and placed at the start of its next turn.
+      - Broken defenders fall back toward the nearest room held by their own side.
+      - "Solo: pick the defending army, then choose at random which unit appears each time one is due."
+  - id: asn.training-ground
+    name: Temple training ground
+    page: 8
+    summary: The Assassin player uses one Assassin at a time; each one killed is replaced by another. Pick a terrain feature as the Temple entrance - the Assassins must stop any enemy model touching it.
+    points:
+      - Count the Assassins killed, then swap sides and compare.
+  - id: asn.covert-operations
+    name: Covert operations
+    page: 8
+    summary: An Assassin may fight beside any army, even Orks or Eldar, when a separate player controls him and he has his own mission.
+    points:
+      - Suggested missions - kill the enemy commander, or destroy a set points value of units.
+      - "Or: he hunts the most expensive enemy character (the best psyker for a Culexus) and leaves the table once it is dead."
+      - "Or: at the end of each of the Assassin's turns, divide the victory points he has scored by 100 and subtract that from a D6 roll. On 0 or less he leaves."
+      - Points to a further Assassin mission in White Dwarf 232 (Chapter Approved), which is not in the library.

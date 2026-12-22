@@ -1,0 +1,75 @@
+# Chaos Space Marines ranged weapons (Codex Chaos Space Marines 4th ed. Summary, p. 104, checked line by
+# line against the wargear entries on pp. 39, 81-83, 87 and the profiles on pp. 53, 88, 93).
+# All read from the page images. Ids match factions/chaos-space-marines/weapons.yaml where the weapon
+# is the same thing; the numbers are this book's. wargear_page = the page with the weapon's own entry.
+page: 104
+ranged:
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2, wargear_page: 81}
+  - id: blastmaster
+    name: Blastmaster
+    wargear_page: 39
+    modes:
+      - {name: Varied Frequency, range: 36, S: 5, AP: 4, type: Assault 2, traits: [weapons.pinning]}
+      - {name: Single Frequency, range: 48, S: 8, AP: 3, type: Heavy 1, traits: [weapons.blast, weapons.pinning]}
+    rule: "Say which frequency is used when the target is nominated."
+  - {id: bolter, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire, wargear_page: 83}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol, wargear_page: 83}
+  - {id: doom-siren, name: Doom siren, range: Template, S: 5, AP: 3, type: Assault 1, traits: [weapons.template], wargear_page: 39, note: "Fired instead of another weapon."}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], wargear_page: 83}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3, wargear_page: 81}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], wargear_page: 81}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1, wargear_page: 82}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], wargear_page: 83}
+  - id: missile-launcher
+    name: Missile launcher
+    wargear_page: 82
+    modes:
+      - {name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+    rule: "The player chooses frag or krak each time it fires."
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta], wargear_page: 82}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot], wargear_page: 82}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot], wargear_page: 83}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot], wargear_page: 83, note: "Counts as a close combat weapon in an assault, with no Strength or armour-piercing bonus."}
+  - {id: reaper-autocannon, name: Reaper autocannon, range: 36, S: 7, AP: 4, type: Heavy 2, traits: [weapons.twin-linked], wargear_page: 82}
+  - id: sonic-blaster
+    name: Sonic blaster
+    wargear_page: 39
+    modes:
+      - {name: Assault, range: 24, S: 4, AP: 5, type: Assault 2}
+      - {name: Heavy, range: 24, S: 4, AP: 5, type: Heavy 3}
+    rule: "The whole unit must choose the same firing mode."
+    printed_type: "Assault 2 or Heavy 3"
+  - {id: havoc-launcher, name: Havoc launcher, range: 48, S: 5, AP: 5, type: Heavy 1, traits: [weapons.blast, weapons.twin-linked], wargear_page: 87}
+
+  # ---- not on the Summary: profiles printed on the unit, list or psychic pages ----
+  - {id: combi-weapon, name: Combi-weapon, range: 24, S: 4, AP: 5, type: Rapid Fire, wargear_page: 83, on_summary: false, special: true, rule: "A bolter with a built-in meltagun, plasma gun or flamer (chosen when bought). Each turn fire either the bolter or the other weapon, never both; the other weapon may be fired once per battle. The profile shown is the bolter's."}
+  - {id: xyclos-needler, name: Xyclos Needler, range: 18, S: "n/a", AP: 6, type: Assault 3, wargear_page: 53, on_summary: false, special: true, rule: "No Strength value: always wounds on 2+. Fabius Bile only."}
+  - {id: deathscreamer, name: Deathscreamer (Daemon Weapon of Tzeentch), range: 24, S: 4, AP: 3, type: Assault D6, wargear_page: 93, on_summary: false, special: true, rule: "If the number of shots rolled is 1, no shots are fired and the wielder takes a wound with no armour save."}
+  - {id: tyrants-claw-heavy-flamer, name: The Tyrant's Claw (built-in heavy flamer), range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], wargear_page: 57, on_summary: false, note: "Huron Blackheart; the heavy flamer profile."}
+  - {id: doombolt, name: Doombolt (psychic power), range: 18, S: 4, AP: 3, type: Assault 3, wargear_page: 88, on_summary: false, psychic: true}
+  - {id: bolt-of-change, name: Bolt of Change (psychic power), range: 24, S: 8, AP: 1, type: Assault 1, wargear_page: 88, on_summary: false, psychic: true}
+  - {id: inferno-bolter, name: Boltgun with Inferno Bolts, range: 24, S: 4, AP: 3, type: Rapid Fire, wargear_page: 37, on_summary: false, note: "Thousand Sons: bolt weapons are AP 3 instead of 5."}
+  - {id: inferno-bolt-pistol, name: Bolt pistol with Inferno Bolts, range: 12, S: 4, AP: 3, type: Pistol, wargear_page: 37, on_summary: false, note: "Aspiring Sorcerers of the Thousand Sons and Ahriman."}
+ordnance:
+  - {id: battle-cannon, name: Battle cannon, printed_name: Battlecannon, range: 72, S: 8, AP: 3, type: Ordnance 1, traits: [weapons.large-blast], wargear_page: 87}
+  - {id: demolisher-cannon, name: Demolisher cannon, range: 24, S: 10, AP: 2, type: Ordnance 1, traits: [weapons.large-blast], wargear_page: 87}
+twin_linked_variants: [twin-linked-bolter, twin-linked-autocannon, twin-linked-lascannon, twin-linked-heavy-bolter, twin-linked-heavy-flamer, twin-linked-plasma-gun, twin-linked-meltagun, twin-linked-flamer]   # base profile plus weapons.twin-linked
+twin_linked_note: "p. 87 refers to a 'twin-linked bolter wargear entry', but the wargear section (pp. 81-86) has none; it is the boltgun profile, twin-linked."
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks) unless a note says otherwise
+  - {id: close-combat-weapon, core: "Close combat weapon", page: 84}
+  - {id: power-weapon, core: "Power weapon", page: 84}
+  - {id: power-fist, core: "Power fist", page: 84}
+  - {id: force-weapon, core: "Force weapon", page: 84}
+  - {id: chainfist, core: "Power fist", page: 84, note: "A power fist that rolls Strength + 2D6 for armour penetration."}
+  - {id: lightning-claw, core: "Lightning claw", page: 84, note: "Ignores armour saves and re-rolls failed rolls to wound. The extra Attack for two weapons is only gained with a pair of claws."}
+  - {id: lightning-claws-pair, core: "Lightning claw", page: 84, note: "A pair: as above, with +1 Attack for two weapons."}
+  - {id: dreadnought-close-combat-weapon, core: "Dreadnought close combat weapon", page: 95}
+  - {id: daemon-weapon, page: 93, rule: csm4.daemon-weapons, note: "Two-handed power weapon, +D6 Attacks; see the rule for the per-Mark versions (Bloodfeeder, Plaguebringer, Deathscreamer, Blissgiver)."}
+
+# Summary lines compared with the wargear pages: all 23 ranged lines agree with pp. 39, 81-83 and 87.
+summary_check:
+  agrees: true
+  notes:
+    - "The Summary prints the sonic blaster as 'Assault2 or Heavy 3' on one line, as p. 39 does."
+    - "Not on the Summary: combi-weapon, Xyclos Needler, Deathscreamer, Doombolt, Bolt of Change, Inferno Bolts."

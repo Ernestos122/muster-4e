@@ -1,0 +1,12 @@
+# Tyranid named creatures (Codex Tyranids pp. 33-34). Index only: the full entries, with profiles
+# and rules, sit in the slot files so that they are validated with the rest of the army list.
+# The Q&A states they are not special characters: no opponent's permission is needed.
+page: "33-34"
+rules:
+  - A maximum of one of each per army (Q&A).
+  - Neither may be re-armed, modified or mutated.
+  - Neither may be used in the Seeding Swarm variant army (Q&A).
+  - In a custom hive fleet each counts as one of the fleet's species (Q&A).
+characters:
+  - {unit: the-red-terror, name: The Red Terror, file: units-fast-attack.yaml, slot: Fast Attack, points: 104, page: 33, condition: "Swarm of at least 1,500 points"}
+  - {unit: old-one-eye, name: Old One Eye, file: units-heavy-support.yaml, slot: Heavy Support, points: 164, page: 34, condition: "Swarm of 1,500 points or less"}

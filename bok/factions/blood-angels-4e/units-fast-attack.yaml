@@ -1,0 +1,82 @@
+# Blood Angels Fast Attack (Codex Blood Angels 2007 PDF, army list p. 22).
+# Profiles and points checked against the page image and the p. 26 summary.
+units:
+  - id: bike-squadron
+    name: Bike Squadron
+    title: "Bike Squadron (Codex Blood Angels 2007)"
+    slot: Fast Attack
+    page: 22
+    unit_type: bike
+    squad_points: 110
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Biker, points: null, included: true, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+", extra_model_points: 30}
+    size: {min: 3, max: 5, text: "1 Veteran Sergeant and 2 Space Marine Bikers for 110 points; up to 2 more Bikers at +30 points each"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Biker, min: 2, max: 4}
+    extra_models: {profile: Biker, points_each: 30, max: 2}
+    equipment: [frag-grenades, krak-grenades, space-marine-bike, twin-linked-bolters, power-armour]
+    equipment_choice: {who: any, one_of: [bolt-pistol, chainsword], points: 0, text: "Each model has a bolt pistol or a chainsword"}
+    options:
+      - {id: sergeant-plasma-pistol, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: sergeant-power-sword, kind: add, who: {named: Veteran Sergeant}, takes: [power-weapon], points: 15}
+      - {id: sergeant-power-fist, kind: add, who: {named: Veteran Sergeant}, takes: [power-fist], points: 25}
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Veteran Sergeant}, takes: [melta-bombs], points: 5}
+      - id: special-weapon
+        kind: add
+        who: {models: 2}
+        from_profile: Biker
+        choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}]
+    rules: [usr.and-they-shall-know-no-fear]
+    notes:
+      - The Sergeant's line reads "a power sword for +15 points, a power fist at +25 points, and/or meltabombs for +5 points", so he may take any or all of them.
+      - The special weapons are taken, not exchanged for anything.
+      - The plasma pistol replaces a bolt pistol, so it is for a Sergeant who has the pistol and not the chainsword.
+      - There is no Attack Bike option inside this squadron and no Combat Squads rule.
+      - Bike Squadrons earn no Death Company model.
+
+  - id: attack-bike-squadron
+    name: Attack Bike Squadron
+    title: "Attack Bike Squadron (Codex Blood Angels 2007)"
+    slot: Fast Attack
+    page: 22
+    unit_type: bike
+    squad_points: 50
+    profiles:
+      - {name: Attack Bike, points: 50, WS: 4, BS: 4, S: 4, T: "4(5)", W: 2, I: 4, A: 2, Ld: 8, Sv: "3+"}
+    size: {min: 1, max: 3, text: "1 Attack Bike for 50 points; up to 2 more at +50 points each"}
+    composition:
+      - {profile: Attack Bike, min: 1, max: 3}
+    extra_models: {profile: Attack Bike, points_each: 50, max: 2}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, space-marine-attack-bike, twin-linked-bolters, power-armour]
+    equipment_choice: {who: any, one_of: [heavy-bolter, multi-melta], points: 0, text: "Each Attack Bike has a heavy bolter or a multi-melta at the same price"}
+    options: []
+    rules: [usr.and-they-shall-know-no-fear]
+    notes:
+      - The multi-melta costs nothing extra.
+
+  - id: land-speeder-squadron
+    name: Land Speeder Squadron
+    title: "Land Speeder Squadron (Codex Blood Angels 2007)"
+    slot: Fast Attack
+    page: 22
+    unit_type: vehicle
+    vehicle: {points: 65, front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer], squadron: true}
+    size: {min: 1, max: 3, text: "1 Land Speeder for 65 points; up to 2 more at +65 points each"}
+    extra_models: {profile: Land Speeder, points_each: 65, max: 2}
+    equipment: []
+    equipment_choice: {who: any, one_of: [heavy-bolter, multi-melta], points: 0, text: "Each Land Speeder has a heavy bolter or a multi-melta at the same price"}
+    options:
+      - {id: typhoon, kind: add, who: {models: 1}, takes: [typhoon-missile-launcher], points: 10}
+      - id: second-weapon
+        kind: add
+        who: {models: 2}
+        choices: [{item: heavy-flamer, points: 10}, {item: assault-cannon, points: 35}]
+    rules: []
+    notes:
+      - "Unit type is printed as Vehicle Squadron (vehicles.squadrons)."
+      - Only one Land Speeder in the squadron may carry the Typhoon missile launcher, and at most two the heavy flamer or assault cannon.
+      - The entry does not say whether one Land Speeder may carry both a Typhoon and a second weapon.
+      - No special rules are listed; in particular the entry gives no Deep Strike.
+      - Land Speeders are Fast Attack vehicles, so they do not allow a Techmarine.

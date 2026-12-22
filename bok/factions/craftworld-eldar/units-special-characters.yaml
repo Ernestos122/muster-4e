@@ -1,0 +1,5 @@
+# Codex Craftworld Eldar prints no special characters of its own.
+# The craftworld-specific characters are in the parent book (../eldar/characters.yaml):
+#   eldrad-ulthran (Ulthwe), iyanna-arienal (Iyanden), nuadhu-fireheart (Saim-Hann).
+# craftworlds.yaml lists them per variant under `parent_characters`.
+units: []

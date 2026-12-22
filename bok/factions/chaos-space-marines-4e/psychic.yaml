@@ -1,0 +1,75 @@
+# Chaos Space Marines psychic powers (Codex Chaos Space Marines 4th ed., p. 88). Costs read from the army
+# list page images (pp. 92, 93, 98); rules and profiles from the p. 88 image.
+# cost is [points, null]; the second slot is unused and kept for format compatibility.
+page: 88
+cost_page: "92-93"
+rules:
+  - A psyker may attempt one psychic power per turn. With the Mark of Tzeentch he may attempt two per player turn, but not two that both count as firing a weapon.
+  - "Sorcerer: must buy one power; one more with the Mark of Tzeentch; one more with a Familiar (pp. 85, 93)."
+  - "Daemon Prince: may buy one power (two with the Mark of Tzeentch); none with the Mark of Khorne (p. 92)."
+  - "Aspiring Sorcerer of the Thousand Sons: must buy exactly one of Doombolt, Warptime, Wind of Chaos, Gift of Chaos or Bolt of Change, at the same prices (p. 98)."
+  - Every power needs a successful Psychic test as in the rulebook. The prices are the same for every model that may buy a power.
+  - "Fixed powers: Ahriman has Doombolt, Warptime, Wind of Chaos, Gift of Chaos and Bolt of Change; Typhus has Wind of Chaos and Nurgle's Rot; Huron Blackheart has Warptime."
+powers:
+  - id: doombolt
+    name: Doombolt
+    user: [Sorcerer, Daemon Prince, Aspiring Sorcerer]
+    cost: [10, null]
+    phase: shooting
+    summary: Used instead of firing another ranged weapon. It is a shooting attack that rolls to hit and to wound as normal.
+    profile: {range: 18, S: 4, AP: 3, type: Assault 3}
+  - id: warptime
+    name: Warptime
+    user: [Sorcerer, Daemon Prince, Aspiring Sorcerer]
+    cost: [25, null]
+    phase: start of any player's turn
+    summary: If the test is passed, the psyker may re-roll all his rolls to hit and to wound until the end of that player's turn.
+    see_also: [core.re-rolls]
+  - id: wind-of-chaos
+    name: Wind of Chaos
+    user: [Sorcerer, Daemon Prince, Aspiring Sorcerer]
+    cost: [30, null]
+    phase: shooting
+    summary: Used instead of firing another ranged weapon and placed like a template weapon. Every model wholly or partly under the template takes a wound on a D6 roll of 4+, with no armour or cover save.
+    points:
+      - A vehicle touched by the template takes a glancing hit on a 4+.
+      - Invulnerable saves are not excluded.
+    see_also: [weapons.template]
+  - id: gift-of-chaos
+    name: Gift of Chaos
+    user: [Sorcerer, Daemon Prince, Aspiring Sorcerer]
+    cost: [30, null]
+    phase: start of the psyker's turn
+    summary: Pick an enemy model, then take the Psychic test; psyker and target may be in close combat. If it passes and the target is within 6", roll a D6 - if the roll is higher than the target's Toughness it is removed as a casualty with no save of any kind.
+    points:
+      - Use the model's base Toughness (not a bike's or similar bonus). A roll of 6 always succeeds.
+      - Models with no Toughness value are immune.
+      - "If the Chaos player has a spare Chaos Spawn model he may put it in the victim's place, under his control and worth 40 Victory Points. Models that were in base contact with the victim are now fighting the Spawn."
+      - The range is checked after the test is taken.
+    see_also: [battle.victory-points]
+  - id: nurgles-rot
+    name: Nurgle's Rot
+    user: [Sorcerer, Daemon Prince]
+    requires_mark: nurgle
+    cost: [15, null]
+    phase: shooting
+    summary: Used instead of firing another ranged weapon; psyker and targets may be in close combat. Every enemy model within 6" of the psyker takes a Strength 3 hit with AP -.
+  - id: bolt-of-change
+    name: Bolt of Change
+    user: [Sorcerer, Daemon Prince, Aspiring Sorcerer]
+    requires_mark: tzeentch
+    cost: [25, null]
+    phase: shooting
+    summary: Used instead of firing another ranged weapon. It is a shooting attack that rolls to hit and to wound as normal.
+    profile: {range: 24, S: 8, AP: 1, type: Assault 1}
+  - id: lash-of-submission
+    name: Lash of Submission
+    user: [Sorcerer, Daemon Prince]
+    requires_mark: slaanesh
+    cost: [20, null]
+    phase: shooting
+    summary: Used instead of firing another ranged weapon. Pick a non-vehicle enemy unit that the psyker can see within 24"; if the test is passed the Chaos player moves that unit 2D6" and it must then take a Pinning test.
+    points:
+      - The move ignores difficult terrain, but Dangerous Terrain tests are taken as normal.
+      - The unit cannot be moved off the table, into impassable terrain or to within 1" of enemy models.
+    see_also: [weapons.pinning, movement.dangerous-terrain]

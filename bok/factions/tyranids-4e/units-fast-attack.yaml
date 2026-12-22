@@ -1,0 +1,80 @@
+# Tyranids Fast Attack (Codex Tyranids 4th edition, printed pp. 42-43). Numbers read from the page
+# images and checked against the p. 48 reference page.
+# Winged Tyranid Warrior broods (units-hq.yaml) and Winged Ripper Swarms (units-troops.yaml) are also
+# Fast Attack choices.
+units:
+  - id: ravener-brood
+    name: Ravener Brood
+    title: "Ravener Brood (Codex Tyranids 4th ed.)"
+    slot: Fast Attack
+    page: 42
+    unit_type: beasts-cavalry
+    profiles:
+      - {name: Ravener, points: 30, WS: 5, BS: 3, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 6, text: "1-6 Raveners"}
+    equipment: []
+    options:
+      - id: bio-weapons
+        kind: choose
+        who: any
+        required: true
+        count: 1
+        list: ravener_bio_weapons
+        choices:
+          - {items: [scything-talons, rending-claws], points: 10, text: "Scything talons and rending claws"}
+          - {items: [scything-talons, scything-talons], points: 8, text: "Two sets of scything talons"}
+      - id: thorax-weapon
+        kind: add
+        who: any
+        max_choices: 1
+        list: ravener_thorax_weapons
+        choices: [{item: deathspitter, points: 6}, {item: devourer, points: 10}, {item: spinefists, points: 6}]
+    rules: [unit-types.beasts-cavalry, tyr4.deep-strike, tyr4.weapon-symbiotes, tyr4.instinctive-behaviour, tyr4.move-through-cover]
+    notes:
+      - Each Ravener must buy one of the two pairs of close combat bio-weapons, so a Ravener costs at least 38 points.
+      - Each Ravener may add one thorax-mounted weapon-symbiote, carried as if it were a biomorph (it does not take the place of the pair).
+      - The printed Attacks value is a plain 3; scything talon bonuses (+1 for one set, +2 for two) are added to it (p. 31).
+      - "Deep Strike: may arrive by Deep Strike in missions that use that rule."
+
+  - id: gargoyle-brood
+    name: Gargoyle Brood
+    title: "Gargoyle Brood (Codex Tyranids 4th ed.)"
+    slot: Fast Attack
+    page: 43
+    unit_type: jump-infantry
+    profiles:
+      - {name: Gargoyle, points: 12, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 10, Sv: "6+"}
+    size: {min: 8, max: 32, text: "8-32 Gargoyles"}
+    equipment: [fleshborer, bio-plasma, winged]
+    options: []
+    rules: [unit-types.jump-infantry, tyr4.fleet-of-claw, tyr4.deep-strike, tyr4.living-ammunition, tyr4.weapon-symbiotes, tyr4.instinctive-behaviour, tyr4.move-through-cover]
+    notes:
+      - No options. Wings are the Winged biomorph, so Gargoyles are jump infantry.
+      - "Fleet of Wing is the rulebook's Fleet rule. Deep Strike: as the rulebook, p. 84."
+      - Leadership 10 is printed both in the entry and on the reference page.
+
+  - id: spore-mine-cluster
+    name: Spore Mine Cluster
+    slot: Fast Attack
+    page: 43
+    unit_type: infantry
+    unit_type_note: "The book gives Spore Mines no unit type; they drift under their own rules (tyr4.spore-mines) and never assault."
+    profiles:
+      - {name: Spore Mine, printed_name: Cluster, points: null, points_note: "Varies with the mine type: Toxin 10, Frag 8, Bio-acid 12 per mine.", WS: 0, BS: 0, S: 1, T: 3, W: 1, I: 1, A: 0, Ld: 10, Sv: "-"}
+    size: {min: 1, max: 3, text: "1-3 Spore Mines of the same type"}
+    equipment: []
+    options:
+      - id: mine-type
+        kind: choose
+        who: all
+        required: true
+        count: 1
+        points_basis: per_model
+        list: spore_mine_cluster_types
+        choices: [{item: spore-mine-toxin, points: 10}, {item: spore-mine-frag, points: 8}, {item: spore-mine-bio-acid, points: 12}]
+    rules: [tyr4.spore-mines, tyr4.non-scoring, usr.fearless, tyr4.deep-strike]
+    notes:
+      - All the mines in a cluster are the same type; the price is per mine.
+      - A cluster must always enter play by Deep Strike, whatever the mission's special rules.
+      - "Ld is printed as 10 here and as 5 for the Spore Mine line in the Biovore entry (p. 45) and on the reference page (p. 48). Clusters are Fearless, so it has no effect."
+      - The mine types' Strength and AP are printed in the Biovore entry (p. 45); see weapons.yaml.

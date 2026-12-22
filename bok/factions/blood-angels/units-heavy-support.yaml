@@ -1,0 +1,34 @@
+# Blood Angels Heavy Support (Codex Blood Angels, p. 9). All numbers read from page images.
+# Parent units used unchanged (named on p. 9): devastator-squad, whirlwind, predator-annihilator,
+# predator-destructor, land-raider, vindicator.
+units:
+  - id: baal-predator
+    name: "'Baal' Class Predator"
+    slot: Heavy Support
+    page: 9
+    unit_type: vehicle
+    vehicle: {points: 110, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [twin-linked-assault-cannon]
+    options:
+      - id: sponsons
+        kind: add
+        choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [heavy-flamer, heavy-flamer], points: 10}]
+        printed: "+10 pts each"
+        errata: "Q&A v1.0: the +10 buys the pair of sponsons, not each one"
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]}
+    notes:
+      - The assault cannon is turret-mounted. Both sponsons carry the same weapon.
+      - Not a transport and has no over-charged engine.
+
+  - id: dreadnought
+    name: Dreadnought
+    title: "Dreadnought (Codex Blood Angels)"
+    slot: Heavy Support
+    page: 9
+    inherits: dreadnought
+    replaces_parent: true
+    changes:
+      slot: Heavy Support           # Elites in the parent list
+    notes:
+      - Confirmed by the Q&A - ordinary Dreadnoughts are Heavy Support for Blood Angels and Furioso Dreadnoughts are Elites, so an army can field up to six.
+      - Otherwise exactly the parent Dreadnought.

@@ -1,0 +1,9 @@
+# Items named in the unit entries of the 3rd edition rulebook Dark Eldar list (printed pp. 181-187).
+# The list has no wargear section; each line records what the entry itself says.
+items:
+  - {id: frag-grenades, name: Frag grenades, summary: "Core rules grenades. Carried by Haemonculi.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, summary: "Core rules grenades. Carried by Haemonculi.", see_also: [assault.grenades]}
+  - {id: poisoned-blades, name: Poisoned blades, page: 184, summary: "The Haemonculus's close combat weapons: wound on 2+, armour saves as normal. See der.haemonculi-blades."}
+  - {id: haemonculus-flamer, name: Haemonculus flamer, page: 184, summary: "A flamer whose casualties force an immediate Morale check. See der.haemonculus-flamer."}
+  - {id: reaver-jetbike, name: Reaver jetbike, page: 186, summary: "+1 Strength and +1 Toughness, already in the profile. Carries a splinter rifle.", see_also: [unit-types.jetbikes]}
+  - {id: scourge-wings, name: Scourge wings, page: 187, summary: "Work as jump packs.", see_also: [unit-types.jump-infantry]}

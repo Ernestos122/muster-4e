@@ -1,0 +1,67 @@
+# Imperial Guard ranged weapons (Codex Imperial Guard summary, p. 63). Read from the page image at 200 dpi.
+# `starred: true` = the summary marks the weapon with * ("has additional special rules, see the rulebook
+# or the relevant entry"). `traits` link those rules to the core rules, as in the Space Marine file.
+page: 63
+ranged:
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: bolter, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - id: grenade-launcher
+    name: Grenade launcher
+    starred: true
+    modes:
+      - {name: Frag, range: 24, S: 3, AP: 6, type: Assault 1, traits: [weapons.blast]}
+      - {name: Krak, range: 24, S: 6, AP: 4, type: Assault 1}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template]}
+  - {id: heavy-stubber, name: Heavy stubber, range: 36, S: 4, AP: 6, type: Heavy 3, note: "Also printed on p. 36 with the same values."}
+  - {id: hellpistol, name: Hellpistol, range: 12, S: 3, AP: 5, type: Pistol}
+  - {id: hellgun, name: Hellgun, range: 24, S: 3, AP: 5, type: Rapid Fire}
+  - {id: inferno-cannon, name: Inferno cannon, range: 24, S: 6, AP: 4, type: Heavy 1, starred: true, traits: [weapons.template], rule: ig.inferno-cannon, note: "Uses the flamer template placed anywhere within range; see the Hellhound entry (p. 46)."}
+  - {id: lasgun, name: Lasgun, range: 24, S: 3, AP: "-", type: Rapid Fire}
+  - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, starred: true, traits: [weapons.melta]}
+  - id: missile-launcher
+    name: Missile launcher
+    starred: true
+    modes:
+      - {name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+  - {id: mortar, name: Mortar, range: "G48", S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast, weapons.barrage]}
+  - {id: multi-laser, name: Multi-laser, range: 36, S: 6, AP: 6, type: Heavy 3}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, starred: true, traits: [weapons.melta]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, starred: true, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, starred: true, traits: [weapons.gets-hot]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, starred: true, traits: [weapons.gets-hot]}
+  - {id: ripper-gun, name: Ripper gun, range: 12, S: 4, AP: 6, type: Assault 2, note: "In close combat it adds +1 Strength (already in the Ogryn profile); see ig.ogryn-proof."}
+  - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2}
+  - {id: sniper-rifle, name: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, starred: true, traits: [weapons.sniper, weapons.pinning]}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+ordnance:
+  - {id: battle-cannon, name: Battle cannon, range: 72, S: 8, AP: 3, type: "Ordnance 1/Blast", traits: [weapons.ordnance, weapons.large-blast]}
+  - {id: demolisher-cannon, name: Demolisher cannon, range: 24, S: 10, AP: 2, type: "Ordnance 1/Blast", traits: [weapons.ordnance, weapons.large-blast]}
+  - {id: earthshaker, name: Earthshaker, range: 120, S: 9, AP: 3, type: "Ordnance 1/Blast", traits: [weapons.ordnance, weapons.large-blast], indirect: {range: "G36-240", requires_option: indirect-fire, traits: [weapons.ordnance-barrage]}}
+other:                 # profiles printed outside the summary
+  - {id: demolition-charge, name: Demolition charge, page: 34, range: 6, S: 8, AP: 2, type: "Ordnance blast, one shot", traits: [weapons.large-blast], note: "May move and fire; scatters like ordnance. See wargear.yaml."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 36, range: Unlimited, S: 8, AP: 3, type: Heavy 1, note: "A krak missile (profile from the missile launcher line), once per battle."}
+  - {id: pintle-heavy-stubber, name: Pintle heavy stubber, page: 36, range: 36, S: 4, AP: 6, type: Heavy 3}
+  - {id: pintle-storm-bolter, name: Pintle storm bolter, page: 36, range: 24, S: 4, AP: 5, type: Assault 2}
+  - {id: matched-hellpistols, name: Two matched hellpistols (Creed), page: 50, range: 12, S: 3, AP: 5, type: Pistol, traits: [weapons.twin-linked]}
+  - {id: bale-eye, name: Bale Eye (Yarrick), page: 52, range: Base contact, S: 4, AP: "-", type: "One automatic hit per Assault phase", rule: ig.bale-eye}
+sponson_pairs:         # bought as a pair of side sponsons, one weapon each side
+  - {id: sponson-heavy-bolters, name: Pair of sponson heavy bolters, weapon: heavy-bolter, count: 2}
+  - {id: sponson-heavy-flamers, name: Pair of sponson heavy flamers, weapon: heavy-flamer, count: 2}
+  - {id: sponson-multi-meltas, name: Pair of sponson multi-meltas, weapon: multi-melta, count: 2}
+  - {id: sponson-plasma-cannons, name: Pair of sponson plasma cannons, weapon: plasma-cannon, count: 2}
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon", note: "Printed as 'power sword' for Schaeffer and Kell and as a power axe for Enginseers."}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: force-weapon, core: "Force weapon"}
+  - {id: eviscerator, core: "Power fist or claw", note: "Two-handed; 2D6 + Strength armour penetration. See wargear.yaml."}
+  - {id: battle-claw, core: "Power fist or claw"}
+  - {id: servo-arm, core: "Power fist or claw", note: "One separate attack hitting on 4+. See wargear.yaml."}
+  - {id: sword-of-heironymo, core: "Power weapon", note: "Master-crafted; Strength 4 is in Gaunt's profile."}
+  - {id: hunting-lance, rule: ig.hunting-lance, note: "One use. Ignores armour saves; +2 Strength and +2 Initiative on the charge."}

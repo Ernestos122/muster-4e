@@ -1,0 +1,99 @@
+# Eldar Elites (3rd edition rulebook list, printed pp. 198-200). Read from page images, checked against the summary on p. 196.
+# Exarch: bought as one extra model at the full cost in his Points/Model row (extra_model: true), on top of
+# the squad size. See elr.exarchs and judgement_calls in faction.yaml. This list has no Exarch powers.
+units:
+  - id: warp-spiders
+    name: Warp Spiders
+    title: "Warp Spiders (3rd ed. rulebook list)"
+    slot: Elites
+    page: 198
+    unit_type: jump-infantry
+    profiles:
+      - {name: Warp Spider, points: 18, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Exarch, points: 30, extra_model: true, max: 1, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Warp Spiders"}
+    equipment: [death-spinner, warp-jump-generator]
+    options:
+      - {id: exarch, kind: add_model, who: {models: 1}, adds: Exarch, points: 30, equipment: [death-spinner, warp-jump-generator]}
+      - {id: exarch-second-death-spinner, kind: swap, who: {named: Exarch}, gives_up: [death-spinner], takes: [exarch-death-spinner], points: 10, requires: {option: exarch}, effect: "A second death spinner; the pair counts as a single death spinner with Assault 2"}
+    rules: [unit-types.jump-infantry, elr.warp-generator, elr.exarchs]
+    notes:
+      - No Wave Serpent option.
+
+  - id: striking-scorpions
+    name: Striking Scorpions
+    title: "Striking Scorpions (3rd ed. rulebook list)"
+    slot: Elites
+    page: 199
+    unit_type: infantry
+    profiles:
+      - {name: Scorpion, points: 18, WS: 4, BS: 4, S: "3(4)", T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Exarch, points: 30, extra_model: true, max: 1, WS: 5, BS: 5, S: "3(4)", T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Striking Scorpions"}
+    equipment: [shuriken-pistol, chainsword, mandiblaster]
+    options:
+      - {id: exarch, kind: add_model, who: {models: 1}, adds: Exarch, points: 30, equipment: [shuriken-pistol, chainsword, mandiblaster]}
+      - {id: exarch-power-fist, kind: add, who: {named: Exarch}, takes: [power-fist], points: 8, requires: {option: exarch}}
+    transport:
+      - {unit: wave-serpent, points: 110}
+    rules: [elr.exarchs, elr.wave-serpent-transport]
+    notes:
+      - The bracketed Strength 4 is the mandiblaster's +1 Strength in close combat.
+
+  - id: howling-banshees
+    name: Howling Banshees
+    title: "Howling Banshees (3rd ed. rulebook list)"
+    slot: Elites
+    page: 199
+    unit_type: infantry
+    profiles:
+      - {name: Banshee, points: 16, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 32, extra_model: true, max: 1, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Howling Banshees"}
+    equipment: [shuriken-pistol, power-weapon, banshee-mask]
+    options:
+      - {id: exarch, kind: add_model, who: {models: 1}, adds: Exarch, points: 32, equipment: [power-weapon, shuriken-pistol, banshee-mask]}
+    transport:
+      - {unit: wave-serpent, points: 110}
+    rules: [elr.banshee-masks, elr.exarchs, elr.wave-serpent-transport]
+    notes:
+      - The Weapons line names the Banshee mask only for the Exarch; read as worn by the whole squad (see judgement_calls in faction.yaml).
+      - The Exarch has no weapon options.
+
+  - id: fire-dragons
+    name: Fire Dragons
+    title: "Fire Dragons (3rd ed. rulebook list)"
+    slot: Elites
+    page: 199
+    unit_type: infantry
+    profiles:
+      - {name: Fire Dragon, points: 17, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 28, extra_model: true, max: 1, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Fire Dragons"}
+    equipment: [fusion-gun, melta-bombs]
+    options:
+      - {id: exarch, kind: add_model, who: {models: 1}, adds: Exarch, points: 28, equipment: [fusion-gun, melta-bombs]}
+      - {id: exarch-meltagun, kind: swap, who: {named: Exarch}, gives_up: [fusion-gun], takes: [meltagun], points: 6, requires: {option: exarch}}
+    transport:
+      - {unit: wave-serpent, points: 110}
+    rules: [elr.exarchs, elr.wave-serpent-transport]
+
+  - id: wraithguard
+    name: Wraithguard
+    title: "Wraithguard (3rd ed. rulebook list)"
+    slot: Elites
+    page: 200
+    unit_type: infantry
+    profiles:
+      - {name: Wraithguard, points: 40, WS: 4, BS: 4, S: 5, T: 5, W: 1, I: 4, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Wraithguard"}
+    equipment: [wraithcannon]
+    options:
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 26, points_source: "Farseer entry, p. 198", requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's retinue"}
+    transport:
+      - {unit: wave-serpent, points: 110, requires: {size_max: 5, plus: "up to 1 Warlock"}}
+    rules: [elr.warlocks, elr.wave-serpent-transport]
+    notes:
+      - Only a squad of exactly 5 Wraithguard, with or without one Warlock, fits a Wave Serpent; each Wraithguard takes the place of two models.
+      - May not be carried in a Falcon (p. 204).
+      - No Fearless or Wraithsight rule is printed for Wraithguard in this list.

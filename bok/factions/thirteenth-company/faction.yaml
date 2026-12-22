@@ -1,0 +1,192 @@
+# Space Wolves 13th Company: period army list from Codex Eye of Terror (2003), printed pp. 34-36.
+# A supplement to Codex Space Wolves (which is itself a supplement to Codex Space Marines). The parent
+# here is factions/space-wolves/; weapons that list takes from factions/space-marines/ are reached
+# through it. Every number was read from the page images (150 dpi, tables re-read at 220 dpi).
+# The book has no summary page, so there was nothing to cross-check the profiles against.
+#
+# Extra fields used in this faction (not in the base schema):
+#   force_organisation_changes       how the list alters the chart (fixed HQ entries, Wulfen as Troops)
+#   upgrade_cost (on a profile)      a model upgraded in place; `points` keeps the printed "+10"
+#   column (on an armoury option)    which Space Wolves Armoury price column the model pays
+#   printed (on a value)             the form the book prints where the data stores a plain number
+#   edition_note (on a rule)         where a 3rd edition mechanic meets the 4th edition core rules
+#   replaces_parent (on `inherits`)  true = this entry takes the place of the parent unit
+faction:
+  id: thirteenth-company
+  name: Space Wolves 13th Company
+  kind: period
+  family: space-marines
+  source_label: "Codex Eye of Terror"
+  parent: space-wolves
+  source: {book: codex-eye-of-terror, pdf_page_offset: 2}   # PDF page = printed page + 2
+  strategy_rating: 3
+  strategy_rating_note: The book prints no Strategy Rating for this list; 3 is the Space Marines value in battle.strategy-ratings, as used by the parent.
+  usage:
+    page: 33
+    own_army: true
+    allies: none                 # p. 34: never joined by allies or units from other lists
+    needs_books: [codex-space-wolves, codex-space-marines]
+    note: The book says its lists may be used in ordinary games as well as in the campaign, and that each is used together with its parent codex. Nothing is said about needing the opponent's consent.
+  status: needs_central_check
+
+page_map:
+  using_the_new_lists: 33
+  list_box_special_rules_wargear: 34
+  hq_and_elites: 35
+  troops_fast_attack_heavy_support: 36
+  summary_page: none
+
+list_changes:
+  uses_parent_units: [wolf-lord, rune-priest, wolf-priest]      # the three starred HQ entries (p. 34)
+  removes_parent_units:           # every other Space Wolves entry; the box on p. 34 is a closed list
+    [wolf-guard-battle-leader, venerable-dreadnought, dreadnought, wolf-guard-leader, wolf-guard-bodyguard,
+     wolf-scouts, iron-priest, grey-hunters, blood-claws, blood-claws-bike-pack, long-fangs,
+     leman-russ-exterminator, logan-grimnar, ragnar-blackmane, ulrik-the-slayer]
+  removes_grandparent_units: all  # nothing from factions/space-marines/ - no vehicles, speeders or transports
+  modified_parent_units: [wolf-lord, rune-priest, wolf-priest]
+  new_units: [wulfen-pack, storm-claws-pack, grey-slayers-pack, fenrisian-wolf-pack, storm-claws-biker-pack, thirteenth-company-long-fangs]
+  parent_armoury: used            # Space Wolves Armoury, normal restrictions (p. 34); see armoury.yaml for the one changed item
+  parent_rules_not_used: [sw.drop-pods, sw.transport-vehicles, sw.wolf-guard, sw.headstrong, sw.berserk-charge]
+  applies_to_all_units: [sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds, sw.mixed-armour, sw.will-not-teleport]
+  allies_allowed: false
+  transports_allowed: false
+  notes:
+    - Unless this list says otherwise, every rule, option and limit of the Space Wolves list applies (p. 33).
+    - The Space Wolves special characters are not in the list box, so they are read as unavailable. The book elsewhere (p. 33) names Logan Grimnar as a campaign character, for ordinary Space Wolves armies.
+    - No unit may buy or ride in a transport of any kind, and the army takes no allies - not Deathwatch, Inquisitors or Assassins.
+
+force_organisation_changes:
+  - slot: HQ
+    entries: [{unit: wolf-lord, limit: "1"}, {unit: rune-priest, limit: "0-1"}, {unit: wolf-priest, limit: "0-1"}]
+    rule: sw.retinues
+    title: HQ count against the Space Wolves Retinues rule
+    unclear: true
+    note: The box allows exactly one Wolf Lord and at most one Rune Priest and one Wolf Priest, and also says the Space Wolves Retinues rule applies. In the parent that rule fixes the HQ count at one per 750 points, which this list cannot reach above 2,250 points. Reading used - take one HQ unit per 750 points as far as the three entries allow, the Wolf Lord always being one of them.
+  - slot: Troops
+    unit: wulfen-pack
+    when: {unit: wolf-lord, has_item: mark-of-the-wulfen}
+    effect: Wulfen packs are Troops instead of Elites, and Grey Slayers may not be taken at all.
+    rule: tc.wulfen-lord
+  - slot: HQ
+    unit: storm-claws-pack
+    when: taken as the Wolf Lord's bodyguard
+    effect: The pack is part of the Wolf Lord's HQ choice and uses no Elites slot (Storm Claws bikers likewise use no Fast Attack slot).
+
+army_rules:
+  - id: tc.using-the-list
+    title: Choosing a 13th Company warband
+    page: 34
+    summary: The army is built from the six new entries in this list plus the Wolf Lord, Rune Priest and Wolf Priest of Codex Space Wolves. Nothing else from the Space Wolves or Space Marines lists may be taken.
+    points:
+      - Exactly one Wolf Lord; up to one Rune Priest and one Wolf Priest.
+      - The Space Wolves Retinues rule applies. Only the Wolf Lord may have a bodyguard, and it is made of Storm Claws - there are no Wolf Guard bodyguards.
+      - No allies or units from any other list.
+      - No transports of any type.
+      - The army follows the special rules of Codex Space Marines and Codex Space Wolves, except that it may not use the Drop Pods rule.
+    see_also: [sw.retinues, sw.using-the-list, battle.force-organisation]
+
+  - id: tc.move-through-cover
+    title: Move through cover
+    page: 34
+    summary: As the universal special rule - one extra D6 for Difficult Terrain tests - for every model in the army except Fenrisian Wolf packs and Storm Claws biker packs.
+    points:
+      - A model in Terminator armour does not benefit, and neither does any pack he leads.
+    see_also: [usr.move-through-cover, movement.difficult-terrain]
+
+  - id: tc.scouts
+    title: Scouts
+    page: 34
+    summary: As the universal special rule, applied to the whole army. Everything may deploy at the start even when the mission would hold units in reserve, and after both sides have deployed the army makes a free move before the first turn.
+    points:
+      - The free move follows all the normal movement rules and comes before the roll for who goes first.
+      - Wulfen do not make their Animal Rage move during it, and a Rune Priest may not use The Gate.
+      - Models in Terminator armour and any packs they lead get no free move. Storm Claws biker packs get none either.
+    edition_note: The effect matches the 4th edition Scouts rule. Deploying everything at the start is a choice ("may"), so units can still be held in reserve where a mission allows it.
+    see_also: [usr.scouts, battle.deployment, battle.mission-special-rules]
+
+  - id: tc.sentries
+    title: Sentries
+    page: 34
+    summary: In a mission that uses Sentries the army's sentries are four Grey Slayers, each spotting at twice his Initiative.
+    see_also: [battle.mission-special-rules, usr.night-vision]
+
+  - id: tc.wolf-guard-pack-leaders
+    title: Wolf Guard pack leaders
+    page: 34
+    summary: One model in a Storm Claws, Grey Slayers or Storm Claws biker pack may be upgraded to a Wolf Guard pack leader for +10 points. He gains an Attack and may buy from the Space Wolves Armoury, paying the prices given there for Wolf Guard leaders.
+    points:
+      - He is an upgraded member of his pack, not a separate Wolf Guard model, so the parent limit of 20 Wolf Guard has nothing to count.
+      - He may take the Mark of the Wulfen at this list's price of 20 points.
+    see_also: [characters.types]
+
+  - id: tc.mark-of-the-wulfen
+    title: The Mark of the Wulfen (13th Company)
+    page: 34
+    summary: Any Wolf Lord, Rune Priest or Wolf Guard pack leader may bear the Mark. It costs 20 points for a pack leader and 30 points for an independent character, and works differently from the Space Wolves version.
+    points:
+      - The bearer gains +D3 Attacks in close combat.
+      - The bearer and his unit automatically pass Morale checks, never fall back and are never pinned.
+      - In close combat they always hit on 3+ and are always hit on 3+.
+      - A Wolf Priest may not take it.
+      - A Wolf Lord with the Mark changes the army's Troops (see Wulfen Lord).
+    unclear: true
+    note: The book says only that the effect is "slightly different" from Codex Space Wolves. Reading used - the text printed here replaces the parent effect, so the bearer stays with his pack and shares the Morale and 3+ effects with it, and the parent limit of one Mark per army does not apply ("any" of the listed models may take it). The parent's bar on Terminator armour, jump packs and bikes is not repeated here and is kept as a normal Armoury restriction.
+    edition_note: Passing Morale automatically and never being pinned is the same as Fearless, though the book does not use the word.
+    see_also: [usr.fearless, assault.to-hit, tc.wulfen-lord]
+
+  - id: tc.wulfen-lord
+    title: Wulfen Lord
+    page: 35
+    summary: If the Wolf Lord bears the Mark of the Wulfen, Wulfen packs may be taken as Troops instead of Elites. Grey Slayers are then not available to the army at all.
+    see_also: [tc.mark-of-the-wulfen, battle.force-organisation]
+
+  - id: tc.bodyguard
+    title: Storm Claws bodyguard
+    page: 35
+    summary: The Wolf Lord may be accompanied by a pack of Storm Claws as his bodyguard. They are bought from the Elites entry but count as part of his HQ choice.
+    points:
+      - A Wolf Lord on a bike may take a bodyguard of Storm Claws bikers instead.
+      - No other character in the list may have a bodyguard.
+    see_also: [characters.retinues, sw.retinues]
+
+  - id: tc.wulfen-kind
+    title: Wulfen-kind
+    page: 35
+    summary: While a Wolf Priest is with a Wulfen pack, the player chooses each turn whether the pack is subject to Animal Rage.
+    points:
+      - If the pack does make its Animal Rage move the Wolf Priest moves with it, and he may not shoot in that turn's Shooting phase.
+      - A Wolf Priest is the only character who may join Wulfen.
+    see_also: [tc.animal-rage, characters.joining]
+
+# References that do not line up with the parent list held in the BOK.
+parent_mismatches:
+  - ref: "'Wolf Guard leaders' in the Space Wolves armoury (p. 34)"
+    parent: armoury.yaml price column wolf_guard
+    note: The parent Armoury prints one Wolf Guard column for leaders and bodyguards alike; that column is used for Wolf Guard pack leaders.
+  - ref: The Space Wolves 'Retinues' special rule (p. 34)
+    parent: sw.retinues (one HQ unit per 750 points) and sw.wolf-guard (bodyguards)
+    note: The parent rule of that name sets the HQ count. The sentence that follows it here is about bodyguards, which the parent covers under its Wolf Guard rule. See force_organisation_changes for the reading used.
+  - ref: Mark of the Wulfen at 20 points (pack leader) or 30 points (independent character)
+    parent: mark-of-the-wulfen (Wolf Guard only, 10 points, one per army, bearer fights alone)
+    note: Price, who may take it and the effect are all replaced for this list; see tc.mark-of-the-wulfen.
+  - ref: The Gate "replaces Stormcaller" (p. 35)
+    parent: storm-caller (psychic.yaml)
+    note: Same power under a one-word spelling.
+  - ref: Wolf totem "from the armoury at the cost listed there" (p. 36)
+    parent: wolf-totem (20 points, Grey Hunter Standard Bearer only, one per army)
+    note: The parent price is used; the Grey Slayer Standard Bearer takes the place of the Grey Hunter one.
+  - ref: Long Fangs heavy weapon prices (heavy bolter 15, missile launcher 20, lascannon 35, plasma cannon 35)
+    parent: long-fangs heavy-weapon option
+    note: These four match the parent. The parent's multi-melta is not offered here; flamer 10, meltagun 15 and plasma gun 15 are added.
+  - ref: Fire Control (p. 36)
+    parent: sw.fire-control
+    note: Same rule with one more condition - the Pack Leader must also not charge. Recorded as tc.fire-control.
+  - ref: Fenrisian Wolf 10 points (p. 36)
+    parent: Fenrisian Wolf follower, 12 points, same profile
+    note: Different purchase - here a pack of 5-15 as a Fast Attack unit. Characters taken from the parent keep their own 12-point Wolves.
+  - ref: Flamer, meltagun, plasma gun, heavy bolter, missile launcher, lascannon, plasma cannon, twin-linked bolters
+    parent: factions/space-marines/weapons.yaml (the parent's own parent)
+    note: No weapon profiles are printed in this book. The ids are listed in weapons.yaml here so they resolve; the profiles are the Space Marines ones the Space Wolves list already uses.
+  - ref: Difficult Terrain test for bikes (Skilled Riders, p. 36)
+    parent: 4th edition core rules
+    note: Bikes take Dangerous Terrain tests in 4th edition; the universal Skilled Rider rule is linked.

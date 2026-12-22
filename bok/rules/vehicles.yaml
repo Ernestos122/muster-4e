@@ -1,0 +1,330 @@
+# BOK rules reference: Vehicles (Warhammer 40,000 4th edition)
+# Vehicle profiles, movement, transports, shooting, armour penetration and
+# damage, assaults, walkers and squadrons.
+# Modern datasheets give vehicles Toughness and Wounds; in 4th edition they use
+# the Armour Values and damage tables in this chapter instead.
+
+chapter:
+  id: vehicles
+  title: Vehicles
+  source: {book: core-rulebook-4e, pages: "58-73"}
+
+rules:
+  - id: vehicles.profile
+    title: Vehicle profile
+    page: 58
+    summary: A vehicle has a type, three Armour Values (front, side, rear) and a Ballistic Skill instead of the infantry characteristics.
+    points:
+      - Armour Values usually run from 10 to 14, lowest at the rear.
+      - Transports also list a transport capacity, fire points and access points.
+      - Walkers, and a few other vehicles, also have Weapon Skill, Strength, Initiative and Attacks.
+    examples:
+      - {name: Leman Russ, type: Tank, front: 14, side: 12, rear: 10, BS: 3}
+      - {name: Dreadnought, type: Walker, front: 12, side: 12, rear: 10, WS: 4, BS: 4, S: "6 (10)", I: 4}
+    see_also: [vehicles.types, vehicles.armour-penetration]
+
+  - id: vehicles.types
+    title: Vehicle types
+    page: "58-60"
+    summary: The types are Fast, Tank, Open-topped, Skimmer and Walker, and a vehicle can combine several.
+    table:
+      columns: [type, effect]
+      rows:
+        - [Fast, "Moves up to 24\"; fires more on the move; may not mount ordnance"]
+        - [Tank, "May Tank Shock"]
+        - [Open-topped, "+1 on every damage roll against it; Vulnerable to Blasts/Templates; passengers embark and disembark anywhere within 2\" and all may fire"]
+        - [Skimmer, "Ignores terrain when moving; hard to penetrate when moving fast"]
+        - [Walker, "Moves, charges and fights in close combat like infantry"]
+    see_also: [vehicles.movement, vehicles.tank-shock, vehicles.open-topped, vehicles.skimmers, vehicles.walkers]
+
+  - id: vehicles.movement
+    title: Vehicle movement
+    page: 61
+    summary: Most vehicles move up to 12" in the Movement phase; Fast vehicles up to 24"; walkers 6" plus a 6" charge, like infantry.
+    points:
+      - Vehicles pivot on the spot as often as they like while moving, at no cost, and may mix forward and reverse.
+      - Only walkers move in the Assault phase.
+      - "Roads: a vehicle (not a walker or skimmer) that spends its whole move on a road and does nothing else that turn adds 6\" to its maximum speed."
+
+  - id: vehicles.terrain
+    title: Vehicles and terrain
+    page: 61
+    summary: A vehicle entering, leaving or crossing difficult terrain takes a Dangerous Terrain test - one D6 if it moved up to 6", two D6 if it moved further.
+    points:
+      - Any roll of 1 immobilises the vehicle where it is (just outside the terrain if it was entering). Two 1s destroy it.
+      - Skimmers ignore terrain and may end their move over difficult or impassable terrain, but not over models. A mobile skimmer never counts as obscured by terrain it hovers over.
+      - Walkers treat difficult terrain as infantry do (roll two D6, move up to the higher). A walker that fails a Dangerous Terrain test is immobilised.
+      - Terrain may be classed as difficult, dangerous or impassable for vehicles only.
+    see_also: [movement.difficult-terrain, movement.dangerous-terrain]
+
+  - id: vehicles.transports
+    title: Transport vehicles
+    page: 62
+    summary: A transport carries one infantry unit, plus any independent characters with it, up to its transport capacity.
+    points:
+      - Only infantry may embark unless the vehicle's rules say otherwise; some models are barred from some transports.
+      - A dedicated transport, bought as a unit option, may only carry the unit it was bought for and characters who have joined it.
+      - A unit is either wholly embarked or not embarked; it can never be split between transports.
+    see_also: [vehicles.embarking, battle.force-organisation]
+
+  - id: vehicles.embarking
+    title: Embarking and disembarking
+    page: 62
+    summary: Units embark or disembark only in the Movement phase, with every model within 2" of an access point, and never both voluntarily in one player turn.
+    points:
+      - "Embarking: if the vehicle already moved, it may not move further. If it has not moved, it may move normally once the unit is aboard."
+      - "Disembarking after the vehicle moved: the unit only deploys within 2\" of the access points, and the vehicle moves no further. No disembarking at all if the vehicle moved more than 12\"."
+      - "Disembarking before the vehicle moves: the unit then moves normally and the vehicle may move off at full speed."
+      - Models may not disembark within 1" of an enemy. Models forced out with no room to deploy are killed.
+      - A unit that disembarked may shoot, counting as moved.
+      - It may only assault that turn if the vehicle is open-topped, is a Land Raider or variant, or had not moved before the unit got out.
+
+  - id: vehicles.shooting
+    title: Vehicles shooting
+    page: "63-64"
+    summary: A vehicle fires with its own BS at one target unit; how many weapons it may fire depends on its type and how far it moved.
+    points:
+      - "Weapon classes: defensive (Strength 6 or less), main (Strength 7 or more), ordnance and ordnance barrage. A weapon with variable Strength is classed by the Strength used that turn."
+      - Vehicle-mounted rapid fire and heavy weapons always count as stationary.
+      - Vehicles automatically pass the Leadership test to shoot a target other than the closest.
+      - Line of sight is traced from each weapon mounting. Walker weapons have a 180-degree forward arc; fixed weapons a 90-degree arc.
+      - Turrets turn freely. A vehicle that did not move may pivot in the Shooting phase and still count as stationary.
+    table:
+      columns: [vehicle, stationary, moved_up_to_6, moved_up_to_12, moved_over_12]
+      rows:
+        - ["Neither Fast nor Walker", "All main and defensive, or 1 ordnance, or 1 ordnance barrage", "1 main and all defensive, or 1 ordnance", "No weapons", "n/a"]
+        - ["Fast", "All main and defensive", "All main and defensive", "1 main and all defensive", "No weapons"]
+        - ["Walker", "All main and defensive, or 1 ordnance, or 1 ordnance barrage", "2 main or defensive, or 1 ordnance", "n/a", "n/a"]
+    see_also: [weapons.ordnance, weapons.ordnance-barrage, weapons.twin-linked]
+
+  - id: vehicles.passengers-firing
+    title: Passengers firing
+    page: 64
+    summary: Passengers in a closed vehicle fire only from its fire points; everyone aboard an open-topped vehicle may fire.
+    points:
+      - Passengers count as moving if the vehicle moved, and may not fire at all if it moved more than 12".
+      - If passengers fire from a closed vehicle and any of them has a save worse than 3+, the vehicle counts as open-topped to enemy shooting and assaults in the following player turn.
+
+  - id: vehicles.shooting-at-vehicles
+    title: Shooting at vehicles
+    page: 65
+    summary: Roll to hit as normal, then roll armour penetration for each hit against the Armour Value of the facing the shot comes from.
+    points:
+      - Target priority applies as for any other unit, and a unit firing at a vehicle directs all its fire at it.
+      - Passengers forced out by your shooting may be shot by units that have not yet fired.
+      - A vehicle with a Weapon Skill that is engaged in close combat cannot be shot.
+      - If a Blast marker touches the vehicle but its central hole is not over it, the shot's Strength is halved, rounding down.
+      - Direct-fire blasts, ordnance included, always strike the facing toward the firer.
+      - A barrage with the hole over the vehicle strikes the side facing the firer; otherwise it strikes from the direction of the hole.
+    see_also: [shooting.large-targets, vehicles.armour-penetration]
+
+  - id: vehicles.armour-penetration
+    title: Armour penetration
+    page: "65-66"
+    summary: Roll D6 + weapon Strength against the Armour Value. Lower has no effect, equal is a glancing hit, higher is a penetrating hit.
+    modifiers:
+      - {weapon: Ordnance, effect: "Roll two D6 and use the higher; penetrating hits use the ordnance table"}
+      - {weapon: "AP 1", effect: "A roll equal to the Armour Value is a penetrating hit"}
+      - {weapon: "AP -", effect: "Can only ever score glancing hits"}
+      - {weapon: Melta, effect: "Extra D6 at half range or less"}
+      - {weapon: Sniper, effect: "2D6 with nothing added for Strength"}
+      - {weapon: Rending, effect: "A roll of 6 adds one further D6"}
+      - {weapon: Lance, effect: "Armour Values above 12 count as 12"}
+      - {weapon: Monstrous creature in close combat, effect: "2D6 + Strength"}
+    see_also: [vehicles.damage-tables, vehicles.obscured, vehicles.skimmers]
+
+  - id: vehicles.damage-tables
+    title: Vehicle damage tables
+    page: 67
+    summary: Roll a D6 for each glancing or penetrating hit on the matching table. Add 1 to the roll against open-topped vehicles.
+    tables:
+      glancing:
+        - [1, "Crew shaken"]
+        - [2, "Crew shaken"]
+        - [3, "Crew stunned"]
+        - [4, "Armament destroyed"]
+        - [5, "Immobilised"]
+        - [6, "Vehicle destroyed"]
+      penetrating:
+        - [1, "Crew stunned"]
+        - [2, "Armament destroyed and crew stunned"]
+        - [3, "Immobilised and crew stunned"]
+        - [4, "Vehicle destroyed"]
+        - [5, "Vehicle destroyed"]
+        - [6, "Vehicle explodes"]
+      ordnance_penetrating:
+        - [1, "Crew stunned"]
+        - [2, "Armament destroyed and crew stunned"]
+        - [3, "Immobilised and crew stunned"]
+        - [4, "Vehicle destroyed"]
+        - [5, "Vehicle explodes"]
+        - [6, "Vehicle annihilated"]
+    see_also: [vehicles.damage-results, vehicles.open-topped]
+
+  - id: vehicles.damage-results
+    title: Damage results
+    page: 67
+    summary: What each result on the damage tables does.
+    table:
+      columns: [result, effect]
+      rows:
+        - [Crew shaken, "The vehicle may not shoot next turn; passengers may not shoot from inside it"]
+        - [Crew stunned, "The vehicle may not move or shoot next turn; passengers may not shoot from inside it"]
+        - [Armament destroyed, "The attacker picks one weapon of Strength 4 or more, which is destroyed. With none left, counts as Immobilised"]
+        - [Immobilised, "May not move or pivot for the rest of the game; turrets still turn. Further results count as Armament destroyed"]
+        - [Vehicle destroyed, "Becomes a wreck"]
+        - [Vehicle explodes, "Removed. Models within D6\" take a wound on 4+ (saves allowed). Replace with difficult ground"]
+        - [Vehicle annihilated, "Removed. All passengers killed with no save. Models within 6\" take a wound on 4+ (saves allowed)"]
+    points:
+      - Shaken and stunned results are not cumulative; several still cost only the next turn.
+      - A vehicle that is already immobilised with no Strength 4+ weapons left is destroyed by a further Immobilised or Armament destroyed result.
+      - An immobilised skimmer crashes and is destroyed if it moved more than 6" in its last turn or is over difficult or impassable terrain. Otherwise it lands and stops counting as a skimmer.
+      - Other vehicles are unaffected by an explosion. Crew are lost with their vehicle.
+
+  - id: vehicles.passenger-damage
+    title: Damage to passengers
+    page: 68
+    summary: Passengers must disembark at once if their transport is destroyed or takes any penetrating hit, and may be hurt or pinned doing so.
+    table:
+      columns: [what_happened, last_move_up_to_6, last_move_over_6]
+      rows:
+        - ["Penetrating hit, vehicle neither wrecked nor exploded", "No wounds; Pinning test", "Each passenger wounded on 4+; Pinning test"]
+        - ["Vehicle wrecked or exploded", "Each passenger wounded on 4+; unit entangled", "Each passenger wounded on 4+, re-rolling any roll under 4; unit entangled"]
+    points:
+      - Saves are allowed against these wounds.
+      - Entangled means the unit is treated as pinned, even if it could not normally be pinned.
+      - Once out, the passengers can be shot and assaulted as normal.
+    see_also: [weapons.pinning, vehicles.embarking]
+
+  - id: vehicles.wrecks
+    title: Wrecks
+    page: 68
+    summary: A wreck stays on the table, blocks line of sight as if intact and gives a 4+ cover save.
+    points:
+      - It is difficult terrain for infantry.
+      - For vehicles it is difficult terrain if their front armour is higher than the wreck's, impassable otherwise.
+
+  - id: vehicles.open-topped
+    title: Open-topped vehicles
+    page: 68
+    summary: Add 1 to every damage roll, glancing or penetrating, made against an open-topped vehicle.
+    see_also: [usr.vulnerable-to-blasts]
+
+  - id: vehicles.skimmers
+    title: Skimmers moving fast
+    page: 69
+    summary: Any hit that beats the Armour Value of a skimmer that moved more than 6" in its last Movement phase counts as a glancing hit, not a penetrating one.
+    points:
+      - The skimmer must have ended its move more than 6" from where it started; circling does not count.
+      - Skimmers may always move over enemy models, with no effect on either.
+    see_also: [vehicles.damage-results]
+
+  - id: vehicles.obscured
+    title: Obscured targets (hull down)
+    page: 69
+    summary: Against an obscured vehicle, each penetrating hit is downgraded to a glancing hit on a D6 roll of 4+ by the vehicle's owner.
+    points:
+      - A vehicle is obscured if at least half of the facing being shot at is hidden by terrain, other vehicles, wrecks, artillery or monstrous creatures.
+      - It is also obscured when the firer's view passes through Area Terrain taller than Size 1.
+      - Vehicles never get cover saves.
+
+  - id: vehicles.smoke-launchers
+    title: Smoke launchers
+    page: 69
+    summary: Once per game, after moving, a vehicle may fire its smoke launchers; penetrating hits on it in the enemy's next Shooting phase count as glancing.
+    points:
+      - The vehicle may not fire any weapon in the turn it uses smoke.
+      - Smoke may be used even when the crew are shaken or stunned.
+
+  - id: vehicles.tank-shock
+    title: Tank Shock
+    page: "70-71"
+    summary: In the Movement phase a tank may drive at enemy units; infantry in its path must move aside and take a Morale check.
+    points:
+      - Declare the direction before moving. After one initial pivot the tank moves in a straight line.
+      - Models that would end under the tank move out of the way by the shortest distance, keeping coherency.
+      - An infantry unit that had to move models takes a Morale check and falls back if it fails.
+      - Enemy vehicles simply give way and take no test. One with equal or higher front armour, or that is immobilised, does not move and stops the tank 1" short.
+      - A tank cannot move over friendly models and may be unable to cross wrecks.
+    see_also: [vehicles.death-or-glory, morale.morale-check, vehicles.wrecks]
+
+  - id: vehicles.death-or-glory
+    title: Death or Glory
+    page: 71
+    summary: A unit that passes its Tank Shock Morale check may have one model in the tank's path stand and make a single automatic hit against its front armour.
+    points:
+      - The attack is one shot from a carried weapon or one close combat attack, grenades included. Only one attack, whatever the weapon or profile.
+      - If the result stuns, immobilises or destroys the tank, it stops in front of the model.
+      - Otherwise the model is killed outright, with no save of any kind, and the tank carries on.
+      - A walker may attempt it too, and is removed if it fails.
+
+  - id: vehicles.assault
+    title: Assaulting vehicles
+    page: 71
+    summary: Units charge a vehicle as they would any unit, but a vehicle without a Weapon Skill is never locked in combat.
+    table:
+      columns: [target_vehicle, to_hit]
+      rows:
+        - ["Immobilised, or stationary in its previous turn", "Automatic"]
+        - ["Moved 6\" or less in its previous turn", "4+"]
+        - ["Moved more than 6\" in its previous turn", "6"]
+    points:
+      - A skimmer that is not immobilised always counts as having moved more than 6".
+      - Each model attacks the facing that was in front of it when its charge began.
+      - Armour penetration is D6 + the attacker's Strength.
+      - Models make their normal number of attacks, including the charge bonus.
+      - There are no sweeping advances or consolidation moves after fighting a vehicle with no Weapon Skill.
+      - Models that assaulted such a vehicle are not locked and can be shot at; the vehicle may simply drive away or fire in its own turn.
+    see_also: [vehicles.grenades, vehicles.armour-penetration]
+
+  - id: vehicles.grenades
+    title: Grenades against vehicles
+    page: 72
+    summary: A model using a grenade makes a single attack, whatever its Attacks or bonuses.
+    table:
+      columns: [grenade, armour_penetration]
+      rows:
+        - ["Frag or photon", "4 + D6"]
+        - ["Krak", "6 + D6"]
+        - ["Melta bomb", "8 + 2D6"]
+        - ["Plasma", "5 + D6"]
+        - ["Tankbusta", "6 + (D6 x 2)"]
+    points:
+      - Grenades can also be used for a Death or Glory attack.
+      - Against a walker a grenade only hits on a 6, unless the walker was already stunned or immobilised at the start of the Assault phase.
+
+  - id: vehicles.walkers
+    title: Walkers in an assault
+    page: "72-73"
+    summary: Walkers fight like infantry, but every hit on them rolls armour penetration against their front armour.
+    points:
+      - Each roll on a damage table against a walker counts as one wound when working out who won.
+      - Walkers never take Morale checks. A combat a walker loses is treated as a draw, though No Retreat can still apply.
+      - An immobilised, shaken or stunned walker fights with one Attack fewer, to a minimum of 1.
+      - Walkers pile in like other models unless immobilised, and may only sweeping advance or consolidate if neither stunned nor immobilised.
+      - Vehicle weapons fired by a walker never stop it charging.
+    see_also: [morale.no-retreat, vehicles.dreadnought-ccw]
+
+  - id: vehicles.dreadnought-ccw
+    title: Dreadnought close combat weapons
+    page: 73
+    summary: A Dreadnought close combat weapon doubles the walker's Strength (maximum 10) and ignores armour saves.
+    points:
+      - Two such weapons give +1 Attack, lost if one of them is destroyed.
+      - If the weapon is destroyed the walker fights at base Strength and enemies take armour saves.
+
+  - id: vehicles.morale
+    title: Vehicles and morale
+    page: 73
+    summary: Vehicles never take Morale checks.
+
+  - id: vehicles.squadrons
+    title: Vehicle squadrons
+    page: 73
+    summary: A squadron is a unit of up to three vehicles that move at the same speed and stay within 4" of each other.
+    points:
+      - Immobilised or stunned members must be kept within 4" or abandoned; abandoned vehicles count as destroyed.
+      - The squadron fires everything at one target, with weapons limited by the vehicle that moved furthest.
+      - Hits on a squadron are shared out evenly, starting with the nearest vehicle, before rolling penetration.
+      - In close combat each vehicle is attacked as a separate unit, using its own movement for the to-hit roll.
+      - A squadron of tanks Tank Shocks one vehicle at a time, all in the same direction and at the same speed. A unit that has passed one check from the squadron passes the rest automatically.

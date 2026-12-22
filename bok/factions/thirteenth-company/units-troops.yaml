@@ -1,0 +1,32 @@
+# 13th Company Troops (Codex Eye of Terror, p. 36). Profiles and points read from the page image
+# (150 dpi, table re-read at 220 dpi).
+# If the Wolf Lord bears the Mark of the Wulfen, Wulfen packs (units-elites.yaml) are the army's Troops
+# and Grey Slayers may not be taken.
+units:
+  - id: grey-slayers-pack
+    name: Grey Slayers Pack
+    slot: Troops
+    page: 36
+    unit_type: infantry
+    excludes: {unit: wolf-lord, has_item: mark-of-the-wulfen}
+    profiles:
+      - {name: Grey Slayers, points: 21, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Wolf Guard, points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 6, max: 10, text: "6-10 Grey Slayers"}
+    equipment: [bolter, close-combat-weapon, frag-grenades, krak-grenades]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: []
+        gives_up_note: Not stated in the book.
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}]
+      - {id: wolf-guard-pack-leader, kind: upgrade, who: {models: 1}, becomes: Wolf Guard, points: 10, unlocks: armoury, column: wolf_guard}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Standard Bearer, takes: [wolf-totem], points: 20, army_limit: 1, points_source: "Space Wolves Armoury price for the wolf totem; this book prints no figure"}
+    rules: [usr.true-grit, sw.true-grit, tc.wolf-guard-pack-leaders, tc.sentries, tc.move-through-cover, tc.scouts, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - Not available when the Wolf Lord bears the Mark of the Wulfen.
+      - Only one Grey Slayer in the whole army may be the Standard Bearer.
+      - True Grit lets them use the bolter as a pistol in close combat alongside the close combat weapon.
+      - In missions with Sentries the army's sentries are four Grey Slayers.
+      - No transport.

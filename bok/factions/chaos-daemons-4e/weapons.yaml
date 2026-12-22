@@ -1,0 +1,31 @@
+# Chaos Daemons ranged attacks (Codex Chaos Daemons, 2008). Daemons have no guns: these are the Daemonic Gifts
+# that work as ranged weapons (pp. 73-75), the Soul Grinder's weapons (p. 45) and Ku'gath's Necrotic Missiles (p. 48).
+# All read from the page images. The p. 88 Summary lists no weapons, so there is nothing to cross-check against.
+# Gifts with no Strength/AP profile (Boon of Mutation, Breath of Chaos, Pavane of Slaanesh, Aura of Decay) are
+# listed with `special: true`; their full rules are in wargear.yaml.
+page: "73-75"
+ranged:
+  - {id: daemonic-gaze, name: Daemonic Gaze, range: 24, S: 5, AP: 3, type: Assault 3, wargear_page: 73}
+  - {id: death-strike, name: Death Strike, range: 12, S: 7, AP: 2, type: Assault 1, wargear_page: 74}
+  - {id: bolt-of-tzeentch, name: Bolt of Tzeentch, range: 24, S: 8, AP: 1, type: Assault 1, wargear_page: 74}
+  - {id: warpfire, name: Warpfire, range: 18, S: 4, AP: 4, type: Assault 3, wargear_page: 74}
+  - {id: breath-of-chaos, name: Breath of Chaos, range: Template, S: null, AP: null, type: null, traits: [weapons.template], special: true, wargear_page: 73, rule: "Template weapon with no Strength or AP: each model touched takes a wound on a D6 roll of 4+, no armour or cover save; a vehicle touched takes a glancing hit on 4+. No weapon type is printed."}
+  - {id: boon-of-mutation, name: Boon of Mutation, range: 6, S: null, AP: null, type: null, special: true, wargear_page: 73, rule: "Pick one enemy model, roll to hit; if hit and within 6\" it takes a Toughness test or is removed. No line of sight needed; may be used while in close combat. No weapon type is printed."}
+  - {id: pavane-of-slaanesh, name: Pavane of Slaanesh, range: 18, S: null, AP: null, type: null, special: true, wargear_page: 75, rule: "Roll to hit; a unit hit is moved up to D6\" by the firer. No damage. No weapon type is printed."}
+  - {id: aura-of-decay, name: Aura of Decay, range: 6, S: 2, AP: "-", type: null, special: true, wargear_page: 75, rule: "Every enemy model within 6\" takes one automatic Strength 2 hit; may be used while in close combat. No weapon type is printed."}
+  - {id: necrotic-missiles, name: Necrotic Missiles, range: 24, S: "n/a", AP: 2, type: Ordnance 1, traits: [weapons.ordnance, weapons.large-blast], special: true, wargear_page: 48, rule: "Ku'gath only. Poisoned: wounds on 4+ whatever the Toughness. Printed Strength is 'n/a'."}
+  - id: mawcannon
+    name: Mawcannon
+    wargear_page: 45
+    note: "Soul Grinder. Vomit is always available; Tongue and Phlegm are +25 points each (p. 87). The player declares the profile before firing. One 'weapon destroyed' result removes every profile."
+    modes:
+      - {name: Vomit, range: Template, S: 6, AP: 4, type: Assault 1, traits: [weapons.template]}
+      - {name: Tongue, range: 24, S: 10, AP: 1, type: Assault 1, upgrade_points: 25}
+      - {name: Phlegm, range: 36, S: 8, AP: 3, type: Assault 1, traits: [weapons.large-blast], upgrade_points: 25}
+  - {id: harvester, name: Harvester, range: 24, S: 4, AP: 5, type: Assault 6, wargear_page: 45, note: "Soul Grinder; built into one of its close combat weapons (p. 87)."}
+
+close_combat:
+  - {id: hellblade, name: Hellblade, wargear_page: 74, rule: "Power weapon.", see_also: [assault.special-attacks]}
+  - {id: rending-claws, name: Rending Claws, wargear_page: 75, rule: "A pair of rending close combat weapons; the extra Attack for two weapons is already in the profile.", see_also: [weapons.rending, assault.two-weapons]}
+  - {id: plaguesword, name: Plaguesword, wargear_page: 75, rule: "Poisoned close combat weapon: wounds on 4+.", see_also: [assault.special-attacks]}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, wargear_page: 87, rule: "Soul Grinder has two; the extra Attack is already in the profile. Rules are the rulebook's.", see_also: [vehicles.dreadnought-ccw]}

@@ -1,0 +1,19 @@
+# Necron weapons (Codex Necrons armoury p. 14 and summary p. 22). Read from the page images;
+# the armoury table and the summary table agree on every value.
+page: 14
+ranged:
+  - {id: gauss-flayer, name: Gauss flayer, range: 24, S: 4, AP: 5, type: Rapid Fire, traits: [nec.gauss-weapons]}
+  - {id: gauss-blaster, name: Gauss blaster, range: 24, S: 5, AP: 4, type: Assault 2, traits: [nec.gauss-weapons]}
+  - {id: gauss-cannon, name: Gauss cannon, range: 36, S: 6, AP: 4, type: Heavy 3, traits: [nec.gauss-weapons]}
+  - {id: heavy-gauss-cannon, name: Heavy gauss cannon, range: 36, S: 9, AP: 2, type: Heavy 1, traits: [nec.gauss-weapons]}
+  - {id: gauss-flux-arc, name: Gauss flux arc, range: 12, S: 5, AP: 4, type: Heavy D6, type_note: "D6 shots at each target unit", traits: [nec.gauss-weapons], rule: nec.gauss-flux-arc-projectors}
+  - {id: staff-of-light, name: Staff of Light, range: 12, S: 5, AP: 3, type: Assault 3, note: "Counts as a power weapon in the Assault phase. Not a gauss weapon."}
+  - {id: lightning-arc, name: Lightning Arc (Nightbringer), page: 29, range: 24, S: 9, AP: 2, type: Assault 1, note: "Innate attack of the Nightbringer; not an armoury item."}
+ordnance:
+  - {id: particle-whip, name: Particle whip, range: 24, S: 9, AP: 3, type: Ordnance 1, traits: [weapons.large-blast], printed_type: "Ordnance 1/Blast", note: "Any model under the central hole of the Ordnance template is hit at AP 1 instead of AP 3. Fired only through the Monolith's power matrix."}
+close_combat:          # effects of core entries are in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: warscythe, name: Warscythe, page: 14, summary: "No saving throw of any kind may be taken against it, invulnerable saves included. Against vehicles it rolls 2D6 + Strength for armour penetration."}
+  - {id: staff-of-light-melee, name: Staff of Light (in assault), core: "Power weapon"}
+  - {id: warscythe-with-gauss-blaster, name: Warscythe with built-in gauss blaster, page: 17, summary: "Pariah weapon: a Warscythe in close combat that also shoots as a gauss blaster.", parts: [warscythe, gauss-blaster]}
+  - {id: claws, name: Claws, note: "Flayed Ones and Tomb Spyders. The book gives no rule for them: attacks use the model's profile and unit rules."}
+  - {id: claws-and-barbed-tail, name: Claws and barbed tail, note: "Wraiths. The book gives no rule for them: attacks use the model's profile and unit rules."}

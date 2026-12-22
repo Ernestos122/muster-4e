@@ -1,0 +1,38 @@
+# Catachans Heavy Support (Codex Catachans, p. 8). All numbers read from the page image.
+# See units-hq.yaml for the extra fields used.
+# `non_unit_choices` (not in schema v1): a Force Organisation choice that buys something other than a unit.
+units:
+  - id: deathworld-mortar-squad
+    name: Mortar Heavy Weapons Squad
+    title: "Mortar Heavy Weapons Squad (Codex Catachans)"
+    slot: Heavy Support
+    limit: "0-2"
+    page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Deathworld Veteran, printed_name: Deathworld Vet., points: 9, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+    size: {min: 2, max: 6, step: 2, text: "1-3 weapons teams of two Deathworld Veterans, 9 points per model plus 40 per team for its mortar"}
+    equipment: [lasgun]
+    options:
+      - {id: mortars, kind: add, who: {crews: 3, models_per_crew: 2}, required: true, choices: [{item: mortar, points: 40}], note: "Compulsory: every team has a mortar at +40 points per team"}
+    rules: [cat.deathworld-veterans, cat.heavy-weapon-teams]
+    notes:
+      - "One team is 18 + 40 = 58 points; three teams 54 + 120 = 174."
+      - "Read as a Heavy Support choice of its own (cat.call.mortar-squad-slot)."
+
+non_unit_choices:
+  - id: booby-traps
+    name: Booby Traps
+    slot: Heavy Support
+    page: 8
+    size: {min: 1, max: 3, text: "Up to three booby traps as a single Heavy Support choice, in any mix"}
+    choices:
+      - {item: plasma-charge, points: 20}
+      - {item: shredder-mine, points: 20}
+      - {item: spring-mine, points: 25}
+      - {item: trap, points: 10}
+    rules: [cat.booby-traps]
+    requires: {army: deathworld-veterans-army}
+    notes:
+      - Each trap bought covers one 1' square of the table. Traps may share a square or be split between squares.
+      - Profiles are in weapons.yaml (booby_traps); set-up and triggering are in cat.booby-traps.

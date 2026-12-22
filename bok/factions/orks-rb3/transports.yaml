@@ -1,0 +1,17 @@
+# Ork transport (3rd edition rulebook list, printed pp. 248 and 252). Read from page images; both printings agree.
+units:
+  - id: wartrukk
+    name: Wartrukk
+    title: "Wartrukk (3rd ed. rulebook list)"
+    slot: Transport
+    page: 248
+    unit_type: vehicle
+    vehicle: {points: 30, front: 10, side: 10, rear: 10, BS: 2, type: [fast, open-topped], crew: Orks, transport: 10, transport_inferred: true, transport_note: "Capacity is not printed; the Warboss plus nine bodyguards, or a mob of ten Boyz, are the largest loads allowed"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: weapon, kind: add, choices: [{item: rokkit-launcha, points: 5}, {item: big-shoota, points: 8}]}
+    rules: [orr.wartrukk-transport, vehicles.transports, vehicles.open-topped]
+    notes:
+      - "Available to the Warboss with his bodyguard, and to Wartrukk mobs (Fast Attack), who must take one."
+      - Uses no Force Organisation choice.

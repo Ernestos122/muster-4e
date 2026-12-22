@@ -1,0 +1,89 @@
+# Dark Eldar: the "get you by" army list printed in the 3rd edition rulebook (1998), printed pp. 181-187.
+# Second version of the Dark Eldar list in the BOK (after the 1998 codex).
+# Every number was read from the page images of the complete rulebook scan (PDF page = printed page + 2).
+# The list is much shorter than the codex: no armoury (characters pick from the four-line Dark Eldar
+# Weapons List in armoury.yaml), no Fleet of Foot, combat drugs or prisoner rules, and no Grotesques,
+# Warp Beasts, Hellions or Talos. Heavy weapons are printed as lascannons and plasma cannons where the
+# codex has dark lances and disintegrators. Unlike the other rulebook lists it has no appendix page.
+faction:
+  id: dark-eldar-rb3
+  name: Dark Eldar
+  kind: period
+  family: dark-eldar
+  source_label: "3rd ed. rulebook list"
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: 2}
+  strategy_rating: 2            # battle.strategy-ratings; the list prints none
+  pages: {title: 181, weapons_list_and_summary: 182, hq: "183-184", elites: "184-185", troops: "185-186", transport: 186, fast_attack: 186, heavy_support: 187, appendix: null}
+
+army_rules:
+  - id: der.weapons-list
+    title: Dark Eldar Weapons List
+    page: 182
+    summary: Characters whose entry allows choices "from the Dark Eldar Weapons List" buy them at the prices in armoury.yaml. The Lord may take up to two; a Sybarite or Succubus takes one.
+  - id: der.lord-and-retinue
+    title: Dark Eldar Lord and retinue
+    page: 183
+    summary: A Lord on his own is an independent character. He may instead be accompanied by a retinue of Warriors and/or Incubi, bought from the retinue entry, and is then no longer independent.
+    points:
+      - The Lord may also be accompanied by one Haemonculus for +35 points.
+      - If the Lord and retinue together number ten models or fewer they may ride a Raider for +35 points.
+    see_also: [characters.types, characters.retinues]
+  - id: der.haemonculi
+    title: Haemonculi join squads
+    page: 184
+    summary: One HQ choice buys one to three Haemonculi. Each of them must join a different squad of the army.
+    see_also: [characters.joining]
+  - id: der.haemonculus-flamer
+    title: Haemonculus flamer
+    page: 184
+    summary: Counts as a flamer. Any unit that loses a model to it must pass a Morale check straight away or fall back.
+    also_on_page: 182
+    see_also: [weapons.template, morale.morale-check, morale.fall-back]
+  - id: der.haemonculi-blades
+    title: Haemonculi blades
+    page: 184
+    summary: In close combat the Haemonculus wounds on a roll of 2+ whatever the target's Toughness. Armour saves are taken as normal.
+    also_on_page: 182
+    see_also: [assault.to-wound, assault.special-attacks]
+  - id: der.shadow-skinned
+    title: Shadow-skinned (Mandrakes)
+    page: 184
+    summary: Mandrakes always count as being in cover, even in the open, for a 5+ save against most attacks. This applies in assaults too, so they strike first unless the attackers have frag grenades. Against attacks that ignore cover they fall back on their ordinary 5+ armour save.
+    see_also: [shooting.cover-saves, assault.cover, assault.grenades]
+  - id: der.infiltrators
+    title: Infiltrators (Mandrakes)
+    page: 184
+    summary: Mandrakes may set up using the Infiltrators rule when the mission allows it. Otherwise they deploy normally with the rest of the army.
+    see_also: [usr.infiltrate, battle.mission-special-rules]
+  - id: der.raider-transport
+    title: Raider transport
+    page: 186
+    summary: A squad whose entry allows it may be mounted on a Raider for +35 points. A Raider Squad must be. The Raider carries up to ten Dark Eldar.
+    points:
+      - "Lord with retinue, and Wyches: only if the unit numbers ten models or fewer."
+      - "Scourges: no size condition is printed (the squad is 5-10 models)."
+      - "The Raider's own table prints 55 points; every squad entry prints +35 (see judgement_calls)."
+    see_also: [vehicles.transports]
+  - id: der.reaver-jetbikes
+    title: Reaver jetbikes
+    page: 186
+    summary: The jetbike's blades add +1 to the rider's Strength and its bulk adds +1 to Toughness. Both bonuses are already in the bracketed profile values.
+    see_also: [unit-types.jetbikes]
+  - id: der.scourge-wings
+    title: Jump packs (Scourges)
+    page: 187
+    summary: Scourge wings work in the same way as jump packs.
+    see_also: [unit-types.jump-infantry]
+  - id: der.scourge-deep-strike
+    title: Deep Strike (Scourges)
+    page: 187
+    summary: Scourges may start in reserve and arrive by Deep Strike, even in missions that do not normally use Reserves or Deep Strike.
+    see_also: [battle.mission-special-rules]
+
+judgement_calls:
+  - {page: 186, unclear: true, note: "The Raider's table prints 55 points, but the Lord, Wyches, Raider Squad and Scourges entries all print '+35 points' for one. Both are recorded as printed: vehicle.points 55 in transports.yaml, 35 on each squad's transport line. Reading used for building a list: the squad pays +35."}
+  - {page: 187, unclear: true, note: "The Scourge Sybarite 'may be given additional equipment from the Dark Eldar armoury'. The list has no armoury; read as the Dark Eldar Weapons List, with no number of choices stated (other Sybarites get one)."}
+  - {page: 183, unclear: true, note: "The retinue is '5 and 10 Dark Eldar plus up to one Haemonculus'; the Lord's Raider needs 'Lord and retinue' to number 10 or fewer. Read as: the Haemonculus is outside the 5-10 but counts toward the Raider's ten."}
+  - {page: 186, unclear: true, note: "Reaver shredders are 'up to one in three bikes'; read as one per full three models (1 in a squad of 3-5, 2 in 6-8, 3 in 9-10). What the shredder replaces is not stated."}
+  - {page: 184, unclear: true, note: "Haemonculi are not called independent characters; the entry only says each must join a different squad. Read as characters attached to a squad for the whole battle."}
+  - {page: 182, unclear: true, note: "The summary page has no line for the Reaver Rider or the Reaver Succubus (its 'Succubus' line is the Wych one, 6+ save), so those two profiles were checked against the entry only."}

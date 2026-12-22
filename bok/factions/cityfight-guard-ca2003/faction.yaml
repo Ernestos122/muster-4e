@@ -1,0 +1,145 @@
+# Cityfighting Imperial Guard: variant Imperial Guard list from Chapter Approved 2003, the last part of
+# "The Regiments on Armageddon" (printed pp. 31-33, PDF pp. 33-35). Trial rules.
+# The army is picked from Codex Imperial Guard (1999) - parent folder ../imperial-guard-3e/ - with four
+# entries printed here (Guerrillas, Urban Snipers, Ganger Militia, Cityfighting Infantry Squad). It also needs
+# Codex Battlezone: Cityfight, which is not in the BOK. All numbers read from the page images at 150 dpi;
+# the three profile tables were re-read on 2.5x crops.
+#
+# Extra fields used in this folder (not in the base schema):
+#   desperate_measures       a compulsory spend on items from another book
+#   battle_honours_table     the D6 chart rolled by Guerrillas
+#   min_per_army             "1+" entries
+faction:
+  id: cityfight-guard-ca2003
+  name: Cityfighting Imperial Guard
+  list_name: Cityfight Guard army
+  kind: period
+  family: imperial-guard
+  source_label: "Chapter Approved 2003"
+  parent: imperial-guard-3e
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: 1
+  strategy_rating_note: Not printed in the article. 1 is the Imperial Guard value in battle.strategy-ratings.
+  list_type: supplement
+  codex_required: ["Codex Imperial Guard", "Codex Battlezone: Cityfight"]
+  status_as_printed: trial rules
+  usage:
+    page: 18
+    opponents_consent: {required: true, note: "The Cityfighting Imperial Guard list is 'recommended optional' and experimental: the opponent must agree, and tournaments need the organiser's consent."}
+    own_army: true
+    intended_setting: Cityfight games (Codex Battlezone Cityfight). Several rules only have meaning there.
+  page_map:
+    background_list_box_and_rules: 31
+    guerrillas_snipers_gangers: 32
+    cityfighting_infantry_squad_and_conclusion: 33
+  missing_books:
+    - {book: "Codex Battlezone: Cityfight", needed_for: "the Attackers and Defenders Armoury (desperate_measures), Subterranean Movement, booby traps and building types", in_bok: false}
+
+force_organisation:
+  chart: battle.force-organisation
+  page: 31
+  slot_contents:
+    HQ: "1 Command Platoon; 0-2 Commissars."
+    Elites: "0-1 Hardened Veterans; Guerrillas; 0-1 Ratling Snipers; 0-2 Urban Snipers."
+    Troops: "1+ Cityfighting Infantry Squad; 0-1 Armoured Fist Squad; 1+ Ganger Militia."
+    Fast Attack: "Hellhound; Sentinel Squadron."
+    Heavy Support: "0-1 Leman Russ Battle Tank; 0-1 Leman Russ Vanquisher; 0-1 Basilisk; 0-1 Leman Russ Exterminator; 0-1 Leman Russ Demolisher; 0-1 Griffon."
+
+desperate_measures:
+  page: 31
+  rule: cfg.desperate-measures
+  spend: "2D6 x 10 points"
+  compulsory: true
+  from: "Attackers and Defenders Armoury, Mission Special Rules section of Codex Battlezone: Cityfight"
+  whatever_the_mission: true
+  items: [Razorwire, Fortifications, Fortified Building, Additional Hidden Set-up Marker, Booby-trapped Building, Scaling Ladders/Grapnel Lines, Breaching Charges, Demolition Charges, Smoke or Blind Grenades]
+  placeholder: true
+  needs: "Codex Battlezone: Cityfight - the prices and rules of these nine items"
+
+list_changes:
+  uses_parent_units:
+    [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, commissar, hardened-veterans, ratlings, armoured-fist-squad,
+     hellhound, sentinel-squadron, leman-russ, leman-russ-vanquisher, leman-russ-exterminator, leman-russ-demolisher, basilisk, griffon, chimera]
+  removes_parent_units: [storm-troopers, ogryns, infantry-platoon, infantry-squad, rough-rider-squadron]
+  removed_note: Not named in the list box. Infantry Platoons give way to Cityfighting Infantry Squads, bought singly.
+  modified_parent_units: [commissar, armoured-fist-squad, leman-russ, leman-russ-exterminator, leman-russ-demolisher, basilisk, griffon]
+  new_units: [guerrillas, urban-snipers, ganger-militia, cityfighting-infantry-squad]
+  special_characters: {status: not listed, unclear: true, note: "Not named in the box; the article says nothing about them. Reading used - not part of this list."}
+  army_wide_rules: [cfg.cityfight-veterans, cfg.desperate-measures]
+  notes:
+    - Everything not changed here is as printed in Codex Imperial Guard.
+    - Every model that uses the Imperial Guard Armoury is limited to 25 points of weapons and wargear, not 50.
+
+army_rules:
+  - id: cfg.cityfight-veterans
+    title: Cityfight Veterans
+    page: 31
+    summary: Four rules shared by every unit in the army.
+    points:
+      - "1. They roll one extra dice for difficult terrain tests in the city."
+      - "2. A unit that did not move in the Movement phase reduces its target's cover save by 1, on top of any other modifier."
+      - "3. A model buying from the Imperial Guard Armoury may spend only 25 points on weapons and wargear, not the usual 50. Everything bought must be shown on the model."
+      - "4. They are always the defenders in any scenario that has attackers and defenders."
+    see_also: [movement.difficult-terrain, shooting.cover-saves]
+
+  - id: cfg.desperate-measures
+    title: Desperate measures
+    page: 31
+    summary: The player must spend 2D6 x 10 points of the army's total on nine named items from the Attackers and Defenders Armoury of Codex Battlezone Cityfight, whatever mission is played. See `desperate_measures`.
+
+  - id: cfg.guerrillas
+    title: Guerrillas - Cityfighting Battle Honours
+    page: 32
+    summary: Guerrillas are Hardened Veterans who give up the Hardened Fighters and Steadfast honours and roll twice on the Cityfighting Battle Honours chart before deployment.
+    points:
+      - "1 City Fighters: +1 to the unit's cover save when in cover."
+      - "2 Citizens: may re-roll any Reserves roll it has to make."
+      - "3 Tank Hunters: always passes tank shock tests and adds +1 to all Armour Penetration rolls."
+      - "4 Sewer Rats: may deploy by the Subterranean Movement scenario rules (Cityfight book) even where the scenario does not use them."
+      - "5 Stealthy: sets up as Infiltrators; if the scenario does not allow them, the unit makes a free move straight after both sides have deployed."
+      - "6 Cunning: may place one booby trap of its choice each game, using the Special Equipment section of the Cityfight book. A single building that is the objective may not be booby-trapped."
+    note: The article does not say what happens if the same honour is rolled twice.
+    see_also: [usr.tank-hunters, usr.infiltrate, usr.scouts, vehicles.tank-shock, ig3.battle-honours]
+
+  - id: cfg.loners
+    title: Loners (Urban Snipers)
+    page: 32
+    summary: Up to three Urban Snipers are bought as one Elites choice. They do not form a unit - each is set up and acts alone.
+
+  - id: cfg.sniper-infiltrators
+    title: Infiltrators (Urban Snipers)
+    page: 32
+    summary: Urban Snipers set up as Infiltrators when the mission allows it; otherwise they deploy normally with the army.
+    see_also: [usr.infiltrate]
+
+  - id: cfg.concealment
+    title: Concealment
+    page: 32
+    summary: An Urban Sniper in cover improves the cover save by 1 - for example 3+ in a building and 2+ in a heavily constructed building.
+    see_also: [shooting.cover-saves]
+
+  - id: cfg.disappear
+    title: Disappear
+    page: 32
+    summary: Urban Snipers never move. In the owner's Movement phase a Sniper may be taken off the table instead; it cannot return, but does not count as killed for victory points. Urban Snipers cannot claim table quarters or other objectives.
+    see_also: [battle.victory-points, battle.scoring-units]
+
+  - id: cfg.no-chimera
+    title: No Chimera (Ganger Militia)
+    page: 32
+    summary: Ganger Militia can never be given Chimeras, so they cannot be part of a Mechanised Infantry Company.
+
+parent_mismatches:
+  - ref: "Ganger Militia"
+    parent: "steel-legion hive-gang-militia (Codex Armageddon p. 30)"
+    note: The same unit under another name, with identical profiles and prices. One wording difference - Codex Armageddon prints 'heavy plasma gun' where this article prints 'plasma cannon' (+20 points in both).
+  - ref: "'Ratling Snipers'"
+    parent: ratlings (Ratling Squad)
+    note: Printed name differs; the same entry, 0-1 as in the parent.
+  - ref: "Cityfighting Infantry Squad prices"
+    parent: "infantry-squad (bought inside an Infantry Platoon)"
+    note: A stand-alone Troops choice of 5-20 models at 6 points each; the parent squad is a fixed ten bought as part of a platoon. Compare the weapon prices there before mixing the two.
+
+unclear_values:
+  - {page: 32, what: "Urban Snipers entry heading '0-2' against 'up to three Urban Snipers as a single Elites choice'", reading: "0-2 Elites choices, each of 1-3 Snipers", note: "Both statements are printed."}
+  - {page: 32, what: "Guerrillas limit", reading: "No limit of their own", note: "The box reads '0-1 Hardened Veterans, Guerrillas'; the 0-1 is taken to govern Hardened Veterans only."}

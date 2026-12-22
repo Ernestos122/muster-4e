@@ -1,0 +1,243 @@
+# Dark Angels: period army list, from Codex Dark Angels (4th edition, 2007).
+# A complete stand-alone list: it reprints every Space Marine unit it uses, so there is no parent.
+# The older Dark Angels list (1999 codex and its update) is in factions/dark-angels/ and
+# factions/dark-angels-update/ (same family); nothing here was taken from them.
+# Every number was read from the page images (pp. 23-55 and 77-88) and checked against the
+# summary on p. 88 and against the sample 1,500-point army printed on the inside back cover.
+faction:
+  id: dark-angels-4e
+  name: Dark Angels
+  family: space-marines
+  kind: period
+  source_label: "Codex Dark Angels 4th ed."
+  source:
+    book: codex-dark-angels-4e
+    pdf_page_offset: 2             # PDF page = printed page + 2 (PDF 3 = p. 1, PDF 90 = p. 88)
+  strategy_rating: 3               # "Space Marines" in battle.strategy-ratings; the codex prints no rating
+  status: needs_central_check
+  list_usage:
+    own_army: true
+    text: A full army list for a Dark Angels force or for one of their Successor Chapters, built on a Battle Company with support from the rest of the Chapter. Taking Belial or Sammael opens up an all-Deathwing or all-Ravenwing army.
+    missions: "Written for Combat Patrol (400 points) and Standard Missions (500 points or more); other missions that use a Force Organisation chart are allowed with a warning that balance may suffer (p. 77)."
+    successor_chapters: "Use this list unchanged; the named characters may be fielded under other names as the Successor's own Masters, so long as the opponent knows what counts as what (p. 77)."
+
+page_map:
+  scan: "92 PDF pages: front cover (PDF 1), inside cover (PDF 2), pp. 1-88 (PDF 3-90), inside back cover with a sample army (PDF 91), back cover (PDF 92). No page is missing and none is out of order or scanned as a spread."
+  scan_quality: "On most right-hand pages the inner edge of the left column is blurred by the binding shadow. Three table values sit inside the blur: the shotgun's range (12\") and the Demolisher cannon's range (24\"), both confirmed by the summary on p. 88, and the range of the Hellfire power (read as Template; not on the summary, marked `unclear` in psychic.yaml)."
+  contents: 2
+  background: "4-22"
+  army_special_rules: 23
+  unit_pages: "24-35"
+  hq_and_characters: "36-46"
+  psychic_powers: 39
+  special_characters: {ezekiel: "40-41", belial: "42-43", sammael: "44-45", azrael: 46}
+  story_page: 47
+  wargear: {weapons: "48-52", armour: 53, other_equipment: 54, vehicle_armoury: 55}
+  hobby_and_colour_section: "57-72"
+  successor_chapters_background: "73-75"
+  army_list_intro_and_force_organisation: 77
+  how_to_read_an_entry: 78
+  army_list: {hq: "79-81", elites: "82-83", troops: 84, fast_attack: "84-85", heavy_support: "86-87", dedicated_transports: 87}
+  summary: 88
+  sample_army: "inside back cover (PDF 91)"
+  not_extracted: "Background (pp. 4-22), painting and collecting (pp. 57-72), Successor Chapter background (pp. 73-75). The book has no missions and no armoury."
+
+# How the list bends the standard Force Organisation chart (p. 77: 1-2 HQ, 0-3 Elites, 2-6 Troops,
+# 0-3 Fast Attack, 0-3 Heavy Support). Machine-readable; the rules behind each line are below.
+force_organisation:
+  chart: battle.force-organisation
+  slot_changes:
+    - {when: {army_includes: belial}, unit: deathwing-terminator-squad, slots: [Elites, Troops], rule: da4.master-of-the-deathwing}
+    - {when: {army_includes: sammael}, unit: ravenwing-attack-squadron, slots: [Fast Attack, Troops], rule: da4.master-of-the-ravenwing}
+  slotless_units:
+    - {unit: command-squad, counts_as: HQ, allowance: {per: independent-character, max: 1}, rule: da4.command-squads}
+    - {unit: techmarine, counts_as: Elites, allowance: {per: "vehicle chosen from Elites or Heavy Support, dedicated transports not counted", max: 1}, rule: da4.techmarines}
+    - {units: [rhino, razorback, drop-pod], counts_as: Transport, allowance: "one per unit whose entry offers it", rule: da4.dedicated-transports}
+  unique_models:
+    - {unit: azrael, max: 1}
+    - {unit: belial, max: 1}
+    - {unit: sammael, max: 1}
+    - {unit: ezekiel, max: 1}
+
+army_rules:
+  - id: da4.atsknf
+    title: And They Shall Know No Fear
+    page: 23
+    summary: As the universal special rule - regroup tests are passed automatically, even below half strength, and a unit caught by a sweeping advance fights on under No Retreat! instead of being destroyed.
+    points:
+      - The other conditions for regrouping still have to be met.
+      - After regrouping the unit moves normally and does not count as having moved.
+      - A unit that includes Servitors keeps the rule while at least one Space Marine is left in it.
+      - Last Man Standing tests are still taken, but the test to regroup after each Fall Back move is always passed.
+    units_with: [techmarine, company-veterans-squad, scout-squad, tactical-squad, assault-squad, devastator-squad]
+    see_also: [usr.and-they-shall-know-no-fear, morale.regroup, assault.sweeping-advance, morale.no-retreat, morale.last-man-standing]
+
+  - id: da4.combat-squads
+    title: Combat Squads
+    page: 23
+    summary: A ten-man unit with this rule may be split into two five-man Combat squads when it is deployed. From then on each half is a separate unit for every purpose.
+    points:
+      - "Units that may split: Company Veterans, Scout, Tactical, Assault and Devastator squads, and Ravenwing Attack Squadrons (which follow their own version, da4.ravenwing-combat-squads)."
+      - The owner decides at deployment whether to split and which models go in which half. Both halves are deployed at the same time but may be placed in different spots.
+      - Each Combat squad scores if it still has at least half of its own starting models.
+      - A unit held in reserve cannot be split; the book adds "and vice versa", read here as a split unit not being put into reserve.
+      - "Victory points: each Combat squad is worth half the points of the whole unit, whichever models it holds. The printed example is a 200-point squad: one half wiped out and the other reduced to two men gives the enemy 150."
+    units_with: [company-veterans-squad, scout-squad, tactical-squad, assault-squad, devastator-squad, ravenwing-attack-squadron]
+    see_also: [battle.deployment, battle.scoring-units, battle.victory-points, da4.ravenwing-combat-squads]
+
+  - id: da4.ravenwing-combat-squads
+    title: Ravenwing Combat Squads
+    page: 27
+    summary: A Ravenwing Attack Squadron at its full six bikes may fight as one unit of six or as two Combat squads of three. Its Attack Bike and Land Speeder are bought with the squadron and deployed with the bikes, but each then acts as an independent scoring unit of one model for the whole game.
+    points:
+      - "Victory points are scored separately: each bike Combat squad is worth half the total cost of the six bikes, the Attack Bike 50 and the Land Speeder 100."
+      - The Attack Bike and the Land Speeder separate whether or not the bikes split.
+    units_with: [ravenwing-attack-squadron]
+    see_also: [da4.combat-squads, battle.scoring-units, battle.victory-points]
+
+  - id: da4.deathwing-assault
+    title: Deathwing Assault
+    page: 28
+    summary: A Deathwing unit may always be deployed on the table or held in reserve to Deep Strike, even in a mission that does not use Deep Strike. At the start of the Dark Angels player's first turn, up to half of the Deathwing Terminator squads in reserve (rounding up) may be named as a Deathwing Assault; those squads arrive by Deep Strike on that first turn.
+    points:
+      - The rest of the units in reserve are rolled for as normal.
+      - An independent character in Terminator armour may take part, but only by joining a Deathwing Terminator squad and arriving with it.
+      - A squad that lands within 6" of a Ravenwing teleport homer already on the table does not scatter (see teleport-homer in wargear.yaml).
+    units_with: [deathwing-terminator-squad]
+    see_also: [battle.mission-special-rules, battle.deployment, core.scatter]
+
+  - id: da4.master-of-the-deathwing
+    title: "Army organisation: Belial and the Deathwing"
+    page: 79
+    summary: If Belial is in the army, Deathwing Terminator Squads may be taken as Troops choices as well as Elites choices, which is what allows an all-Deathwing army.
+    points:
+      - One Deathwing Terminator squad in the army may also buy a Standard Bearer with the Deathwing Company Banner (+25 points) and an Apothecary with narthecium and reductor (+30 points).
+      - The two compulsory Troops choices can therefore both be Deathwing squads.
+    see_also: [battle.force-organisation]
+
+  - id: da4.master-of-the-ravenwing
+    title: "Army organisation: Sammael and the Ravenwing"
+    page: 79
+    summary: If Sammael is in the army, Ravenwing Attack Squadrons may be taken as Troops choices as well as Fast Attack choices, which is what allows an all-Ravenwing army.
+    points:
+      - One Ravenwing Attack Squadron in the army may also buy a Standard Bearer on a bike with the Ravenwing Company Banner (+25 points) and upgrade one biker to an Apothecary with narthecium and reductor (+15 points).
+      - The two compulsory Troops choices can therefore both be Attack Squadrons.
+    see_also: [battle.force-organisation]
+
+  - id: da4.unique-individuals
+    title: "Individual: one of each named Master"
+    page: 79
+    summary: An army may include only one Supreme Grand Master (Azrael), one Master of the Deathwing (Belial), one Master of the Ravenwing (Sammael) and one Grand Master of Librarians (Ezekiel).
+    points:
+      - Nothing stops all four being taken together, Force Organisation permitting. No minimum army size or opponent's consent is printed for any of them.
+
+  - id: da4.command-squads
+    title: Command Squads
+    page: 81
+    summary: The army may include one Command Squad for each independent character in it. A Command Squad uses no Force Organisation selection but otherwise counts as a separate HQ unit.
+    points:
+      - The squad is not attached to its character; he may join it like any other unit.
+      - Sammael is not an independent character in this book, so as printed he does not earn a Command Squad.
+      - Each Company Master in the army allows one Command Squad a Company Champion; each Interrogator-Chaplain allows one Command Squad a Sacred Standard; Azrael allows one Standard Bearer the Chapter Banner.
+    see_also: [battle.force-organisation, characters.joining]
+
+  - id: da4.techmarines
+    title: Techmarines
+    page: 82
+    summary: The army may include one Techmarine for each vehicle chosen from the Elites or Heavy Support sections, not counting dedicated transports. A Techmarine uses no Force Organisation selection but otherwise counts as a separate Elites unit.
+    points:
+      - "Vehicles that count: Dreadnoughts, Land Raiders, Land Raider Crusaders, Predators, Whirlwinds and Vindicators. Land Speeders (Fast Attack) and Rhinos, Razorbacks and Drop Pods (dedicated transports) do not."
+    see_also: [battle.force-organisation]
+
+  - id: da4.dedicated-transports
+    title: Dedicated transport vehicles
+    page: 87
+    summary: Some units may buy a Rhino, Razorback or Drop Pod as a dedicated transport. It uses no Force Organisation selection but otherwise works as a separate unit under the rulebook's transport rules.
+    points:
+      - Rhinos and Razorbacks may not carry models in Terminator armour. In a Drop Pod or Land Raider a model in Terminator armour takes up two places.
+      - The entries set no squad-size limit on buying a transport; capacity (10 for a Rhino or Drop Pod, 6 for a Razorback) only limits who can ride in it.
+      - Land Raiders and Land Raider Crusaders are Heavy Support choices only; no unit in this list may buy one as a dedicated transport.
+    see_also: [vehicles.transports, vehicles.embarking]
+
+  - id: da4.upgrades-must-be-shown
+    title: Upgrades must be shown on the model
+    page: 77
+    summary: Any upgrade bought for a unit has to be shown on the model, and an upgrade may only be paid for if a model in the unit actually has it.
+    see_also: [battle.choose-forces]
+
+  - id: da4.rites-of-battle
+    title: Rites of Battle
+    page: 36
+    summary: While a model with this rule is on the table, every other Dark Angels unit may use its Leadership for Morale checks, Pinning tests and Leadership tests, but not for Psychic tests.
+    points:
+      - "Models with it: Company Master, Azrael, Belial and Sammael (all Leadership 10)."
+      - No range limit is given. Sammael keeps the rule, at Leadership 10, when he rides his Land Speeder.
+    units_with: [company-master, azrael, belial, sammael]
+    see_also: [core.leadership-test, morale.morale-check, weapons.pinning]
+
+  - id: da4.honour-of-the-chapter
+    title: Honour of the Chapter
+    page: 37
+    summary: A Chaplain or Interrogator-Chaplain is Fearless, and so is every member of a Dark Angels squad he has joined, leads or is attached to.
+    units_with: [chaplain, interrogator-chaplain]
+    see_also: [usr.fearless]
+
+  - id: da4.litanies-of-hate
+    title: Litanies of Hate
+    page: 37
+    summary: In a player turn in which he charges, a Chaplain or Interrogator-Chaplain may re-roll his failed rolls to hit, and so may every member of a Dark Angels squad he has joined, leads or is attached to.
+    units_with: [chaplain, interrogator-chaplain]
+    see_also: [assault.to-hit, core.re-rolls]
+
+  - id: da4.sacred-standards
+    title: Sacred Standards
+    page: 37
+    summary: If the army includes an Interrogator-Chaplain, one Standard Bearer in a Command Squad may exchange his Company Standard for a Sacred Standard (+5 points, one per Interrogator-Chaplain). Every unit with a model within 12" of it is Fearless.
+    points:
+      - The printed sentence reads "with a model with 12\""; taken as within 12".
+      - The text does not limit the effect to Dark Angels units.
+    see_also: [usr.fearless]
+
+  - id: da4.psyker
+    title: Psyker
+    page: 38
+    summary: Librarians and Ezekiel are psykers under the rulebook's rules. Each has both Librarian powers (Ezekiel has a third) and may use only one psychic power per player turn.
+    units_with: [librarian, ezekiel]
+    see_also: [characters.psychic-powers, characters.perils]
+
+  - id: da4.deep-strike
+    title: Deep Strike
+    page: 54
+    summary: The rulebook's Deep Strike mission special rule. How freely a unit may use it depends on what gives it the rule.
+    points:
+      - "Jump packs (Assault Squads, characters with a jump pack): may be kept in reserve and Deep Strike only if the mission allows Deep Strike."
+      - "Terminator armour: may always start in reserve and Deep Strike, even when the mission does not use the rule."
+      - "Drop Pods: always arrive by Deep Strike, even when the mission does not use the rule (da4.inertial-guidance-system)."
+      - "Master of the Ravenwing's Land Speeder: Deep Strike is listed in its army list entry with no further text, so it follows the mission's rule. Ordinary Ravenwing Land Speeders are not given it."
+    see_also: [battle.mission-special-rules, core.scatter]
+
+  - id: da4.ravenwing-scouts
+    title: Scouts (Ravenwing)
+    page: 27
+    summary: The bikes and Attack Bike of a Ravenwing Attack Squadron have the Scouts universal special rule, with one limit - no model may Turbo Boost during its Scouts move.
+    points:
+      - The squadron's Land Speeder does not have the rule.
+    units_with: [ravenwing-attack-squadron]
+    see_also: [usr.scouts, usr.turbo-boosters]
+
+  - id: da4.power-of-the-machine-spirit
+    title: Power of the Machine Spirit
+    page: 34
+    summary: A Land Raider that suffers a Crew Stunned result may still move straight ahead, up to its maximum speed. In addition the Machine Spirit may fire one weapon each turn at Ballistic Skill 2, provided the vehicle has moved no more than 6", even when the crew are Shaken or Stunned.
+    points:
+      - That one weapon is fired on top of whatever the vehicle could normally fire.
+      - Built in to the Land Raider and Land Raider Crusader; no other vehicle in this list can buy it.
+    units_with: [land-raider, land-raider-crusader]
+    see_also: [vehicles.damage-results, vehicles.shooting]
+
+  - id: da4.assault-vehicle
+    title: Assault Vehicle
+    page: 34
+    summary: Models that get out of a Land Raider or Land Raider Crusader by any access point may launch an assault in the same turn.
+    units_with: [land-raider, land-raider-crusader]
+    see_also: [vehicles.embarking, assault.declare-charges]

@@ -1,0 +1,91 @@
+# BOK rules reference: Characters and psychic powers (Warhammer 40,000 4th edition)
+
+chapter:
+  id: characters
+  title: Characters
+  source: {book: core-rulebook-4e, pages: "50-52"}
+
+rules:
+  - id: characters.types
+    title: Kinds of character
+    page: 50
+    summary: Upgrade characters are squad leaders who are simply part of their unit; independent characters are single models that act as units and can join other units.
+    points:
+      - The character rules apply only to independent characters.
+      - A model that always fights alone as a unit of one is not automatically an independent character; its codex entry says if it is.
+
+  - id: characters.movement
+    title: Characters moving
+    page: 50
+    summary: Independent characters move as their unit type and all have the Move Through Cover and Skilled Rider special rules.
+    points:
+      - The benefit does not extend to a vehicle carrying them.
+    see_also: [usr.move-through-cover, usr.skilled-rider]
+
+  - id: characters.joining
+    title: Joining and leaving units
+    page: 50
+    summary: An independent character joins a unit by moving within 2" of it in the Movement phase and declaring it; he leaves by moving out of coherency.
+    points:
+      - Joining and leaving happen only in the Movement phase.
+      - The combined unit moves and assaults at the speed of its slowest model.
+      - A character may not join another lone character to form a unit.
+      - He may not join or leave a unit that is falling back, and may not leave a pinned unit.
+      - Special rules are not shared between character and unit unless the rule itself says so. Some unit rules are lost when a character without them joins.
+    see_also: [usr.overview, movement.coherency]
+
+  - id: characters.leaders
+    title: Characters as leaders
+    page: 51
+    summary: A unit uses a joined character's Leadership for its tests when it is better than its own.
+    points:
+      - Characters never take Last Man Standing tests.
+    see_also: [morale.last-man-standing]
+
+  - id: characters.retinues
+    title: Retinues
+    page: 51
+    summary: A character fielded with a retinue or bodyguard may not leave it to join another unit while any of it survives.
+
+  - id: characters.shooting
+    title: Characters and shooting
+    page: 51
+    summary: A character who has joined a unit cannot be picked out as a target; a lone character can only be targeted if he is the closest target.
+    points:
+      - A character who is a monstrous creature can always be targeted, unless he has joined a unit of monstrous creatures or a unit whose rules protect him.
+      - A character with a unit must fire at the same target as the unit.
+    see_also: [shooting.choose-target]
+
+  - id: characters.assault
+    title: Characters in close combat
+    page: 51
+    summary: A character is treated as a separate unit in close combat, using the multiple combat rules.
+    points:
+      - If his unit charges, he must charge too.
+      - He only fights if he is himself in base contact with an enemy; being within 2" of a friendly model is not enough.
+      - Only enemies engaged with the character can attack him or be hurt by him.
+      - Wounds inflicted on the unit never carry over onto the character.
+      - He is locked in combat for as long as his unit is.
+    see_also: [assault.multiple-combats]
+
+  - id: characters.special
+    title: Special characters
+    page: 52
+    summary: Named heroes with fixed profiles; their entries usually restrict them to certain army sizes or require the opponent's consent.
+
+  - id: characters.psychic-powers
+    title: Psychic powers
+    page: 52
+    summary: To use a power, a psyker takes a Psychic test, rolling equal to or under his Leadership on 2D6.
+    points:
+      - Fail, and the power cannot be used that turn.
+      - Unless stated otherwise, powers follow the shooting rules (line of sight, one target unit) and most are used instead of shooting.
+      - Some powers, often minor ones, take effect in other phases; the codex entry says when.
+    see_also: [characters.perils]
+
+  - id: characters.perils
+    title: Perils of the Warp
+    page: 52
+    summary: On a Psychic test roll of 2 or 12, the psyker takes one automatic Strength 6 hit with no save of any kind.
+    points:
+      - On a roll of 2 the power still works.

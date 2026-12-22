@@ -1,0 +1,73 @@
+# Orks Elites (3rd edition rulebook list, printed pp. 249-250). Read from page images, checked against the summary on p. 247.
+_nobz_list: &nobz_list [power-claw, big-choppa, frag-and-krak-stikkbombz, slugga-and-choppa, shoota, big-shoota, eavy-armour, mega-armour]
+_nobz_list_no_mega: &nobz_list_no_mega [power-claw, big-choppa, frag-and-krak-stikkbombz, slugga-and-choppa, shoota, big-shoota, eavy-armour]
+units:
+  - id: stormboyz
+    name: Stormboyz
+    title: "Stormboyz (3rd ed. rulebook list)"
+    slot: Elites
+    page: 249
+    unit_type: jump-infantry
+    profiles:
+      - {name: Boyz, points: 15, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Ork Stormboyz"}
+    equipment: [slugga, choppa, jump-pack]
+    options:
+      - {id: frag-stikkbombz, kind: add, who: all, takes: [frag-stikkbombz], points_per_model: 1}
+      - {id: krak-stikkbombz, kind: add, who: all, takes: [krak-stikkbombz], points_per_model: 2}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List (not mega armour)", points: 11, unlocks: armoury, max_items: 1, allowed: *nobz_list_no_mega, armoury_excludes: [mega-armour]}
+    rules: [orr.jump-packs, orr.nobz-wargear-list, orr.ork-mobs]
+    notes:
+      - Stormboyz may not mob up.
+
+  - id: kommandos
+    name: Kommandos
+    title: "Kommandos (3rd ed. rulebook list)"
+    slot: Elites
+    page: 249
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Kommandos"}
+    equipment: [slugga, choppa]
+    options:
+      - {id: frag-stikkbombz, kind: add, who: all, takes: [frag-stikkbombz], points_per_model: 1}
+      - {id: krak-stikkbombz, kind: add, who: all, takes: [krak-stikkbombz], points_per_model: 2}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List (not mega armour)", points: 11, unlocks: armoury, max_items: 1, allowed: *nobz_list_no_mega, armoury_excludes: [mega-armour]}
+    rules: [orr.infiltrators, orr.nobz-wargear-list, orr.ork-mobs, orr.mobbing-up]
+
+  - id: ard-boyz
+    name: "'Ard Boyz"
+    title: "'Ard Boyz (3rd ed. rulebook list)"
+    slot: Elites
+    page: 249
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 12, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "4+"}
+      - {name: Nob, points: "+13", upgrade_cost: 13, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "4+"}
+    size: {min: 5, max: 10, text: "5-10 'Ard Boyz"}
+    equipment: []
+    options:
+      - {id: basic-weapons, kind: choose, who: any, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+      - {id: special-weapon, kind: swap, who: {models: 2}, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List", points: 13, unlocks: armoury, max_items: 1, allowed: *nobz_list}
+    rules: [orr.nobz-wargear-list, orr.ork-mobs, orr.mobbing-up]
+
+  - id: skarboyz
+    name: Skarboyz
+    title: "Skarboyz (3rd ed. rulebook list)"
+    slot: Elites
+    page: 250
+    unit_type: infantry
+    profiles:
+      - {name: Skarboyz, points: 11, WS: 4, BS: 2, S: 4, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+9", upgrade_cost: 9, upgrade_only: true, upgrade_of: Skarboyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5-20 Skarboyz"}
+    equipment: []
+    options:
+      - {id: basic-weapons, kind: choose, who: any, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+      - {id: special-weapon, kind: swap, who: {models: 3}, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List", points: 9, unlocks: armoury, max_items: 1, allowed: *nobz_list}
+    rules: [orr.nobz-wargear-list, orr.ork-mobs, orr.mobbing-up]

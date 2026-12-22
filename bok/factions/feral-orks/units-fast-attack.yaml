@@ -1,0 +1,79 @@
+# Feral Orks Fast Attack (Chapter Approved Feral Orks, PDF p. 6). All numbers read from the page image.
+# See units-hq.yaml for the extra fields used.
+_mob: &mob [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+units:
+  - id: boarboyz
+    name: Boarboyz
+    title: "Boarboyz (Chapter Approved Feral Orks list)"
+    slot: Fast Attack
+    page: 6
+    unit_type: beasts-cavalry
+    profiles:
+      - {name: Boarboy, points: 12, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+22", upgrade_cost: 22, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Boarboyz"}
+    equipment: [boar]
+    options:
+      - {id: basic-weapons, kind: swap, who: any, required: true, choices: [{items: [slugga, choppa], points: 0}, {items: [shoota], points: 0}]}
+      - {id: frag-stikkbombz, kind: add, who: all, takes: [frag-stikkbombz], points_per_model: 1}
+      - {id: krak-stikkbombz, kind: add, who: all, takes: [krak-stikkbombz], points_per_model: 2}
+      - {id: cyboars, kind: swap, who: any, gives_up: [boar], takes: [cyboar], points_per_model: 5, requires: {army_includes: Pigdok}}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 22, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: [unit-types.beasts-cavalry, ork.mob-rule, ork.power-of-the-waaagh, fo.pigdoks]
+    notes:
+      - Boarboyz count as cavalry. The 12 points include the boar.
+      - "'Any of the Boars' may become Cyboars at 5 points each, so a mob can mix the two. A Cyboar rider has a 4+ save and +1 Attack (wargear.yaml)."
+      - The Nob upgrade costs +22, twice what it costs in other mobs. He may carry a bangstikk.
+      - "Mobbing Up is for Orks on foot (parent rule), so it is not listed for this unit."
+      - A unit a Pigdok may dope before the game.
+
+  - id: herda
+    name: Herda
+    title: "Herda (Chapter Approved Feral Orks list)"
+    slot: Fast Attack
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Herda, points: 9, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+      - {name: Squighound, printed_name: Squighounds, points: 5, WS: 3, BS: 0, S: 3, T: 3, W: 1, I: 2, A: 1, Ld: 2, Sv: "6+"}
+    size: {min: 11, max: 21, text: "One Herda and 10-20 Squighounds: 9 points plus 5 per squig"}
+    composition:
+      - {profile: Herda, min: 1, max: 1}
+      - {profile: Squighound, min: 10, max: 20}
+    equipment: [huge-teeth]
+    equipment_exceptions: [{who: Herda, equipment: [slugga, choppa]}]
+    options:
+      - {id: herda-armoury, kind: armoury, who: {named: Herda}}
+    rules: [fo.herda-killed, fo.pigdoks]
+    unit_rules:
+      - id: fo.herda-killed
+        title: Pack disperses
+        page: 6
+        summary: If the Herda is killed the squighounds scatter at the end of that phase. Treat them all as destroyed.
+    notes:
+      - "Smallest pack: 9 + 10 x 5 = 59 points."
+      - The article gives the pack no unit type or movement rule; it is recorded as infantry. The squighounds' save is printed 6+ (the parent's wargear squighound has none).
+      - "Whether the Herda counts as a Slaver in the Armoury is not stated (fo.call.herda-slaver). Which mob rules a pack of squigs uses is not stated either."
+      - A unit a Pigdok may dope before the game.
+
+  - id: junkas
+    name: Junkas
+    title: "Junkas (Chapter Approved Feral Orks list)"
+    slot: Fast Attack
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Junkas, points: 9, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Junka boyz"}
+    equipment: []
+    options:
+      - {id: basic-weapons, kind: swap, who: any, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+      - {id: special-weapon, kind: swap, who: {models: 1}, not_for: character, choices: [{item: big-shoota, points: 12}, {item: rokkit-launcha, points: 10}, {item: burna, points: 8}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    transport:
+      - {unit: junkatrukk, points: 30, required: true}
+    rules: *mob
+    notes:
+      - The mob must ride in a Junkatrukk at +30 points, so five Junkas cost at least 45 + 30 = 75 points before the trukk's weapon.
+      - The parent's Trukk Boyz rule for surviving a wrecked trukk (Bailin' Out) is not given to Junkas.

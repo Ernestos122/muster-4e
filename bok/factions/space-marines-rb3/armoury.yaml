@@ -1,0 +1,16 @@
+# Space Marine Heroes Weapon List (3rd edition rulebook list, printed p. 168). Read from the page image.
+page: 168
+rules:
+  who: "Heroes, Librarians and Chaplains (up to two weapons each); Veteran Sergeants and the Standard Bearer (up to one weapon)."
+  grenades_extra: true      # frag and krak grenades do not count against the weapon allowance
+weapons:
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: power-weapon, name: Power weapon, points: 15}
+  - {id: power-fist, name: Power fist, points: 25}
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15}
+  - {id: storm-bolter, name: Storm bolter, points: 5}
+  - {id: combi-flamer, name: Combi-weapon (bolter-flamer), points: 10}
+  - {id: combi-melta, name: Combi-weapon (bolter-meltagun), points: 15}
+  - {id: combi-plasma, name: Combi-weapon (bolter-plasma gun), points: 15}
+  - {id: frag-and-krak-grenades, name: Frag and krak grenades, points: 3, extra_to_allowance: true}

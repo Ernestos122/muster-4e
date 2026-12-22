@@ -1,0 +1,47 @@
+# Harlequin ranged weapons (Harlequins list, summary on p. 12, checked against the wargear entries on pp. 11-12).
+# All profiles read from the page images.
+page: 12
+ranged:
+  - {id: shuriken-catapult, name: Shuriken catapult, range: 12, S: 4, AP: 5, type: Assault 2}
+  - {id: shuriken-pistol, name: Shuriken pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: shuriken-cannon, name: Shuriken cannon, range: 24, S: 6, AP: 5, type: Heavy 3}
+  - {id: shrieker-cannon, name: Shrieker cannon, range: 24, S: X, AP: 5, type: Assault 1, special: true, wargear_page: 12, rule: "Wounds on 2+; Strength 5 against vehicles; victims explode. See wargear.yaml."}
+  - {id: bright-lance, name: Brightlance, range: 36, S: 8, AP: 2, type: Assault 1, traits: [weapons.lance], wargear_page: 11, printed_check: "Printed as Assault 1 on both p. 11 and p. 12, as in Codex Eldar (3rd ed.). The 4th edition rulebook's lance example gives the bright lance as Heavy 1, Lance."}
+  - id: eldar-missile-launcher
+    name: Eldar missile launcher
+    wargear_page: 11
+    modes:
+      - {name: Plasma, range: 48, S: 4, AP: 4, type: Heavy 1, traits: [weapons.blast, weapons.pinning]}
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+  - {id: fusion-gun, name: Fusion gun, range: 12, S: 6, AP: 1, type: Assault 1, traits: [weapons.melta]}
+  - {id: fusion-pistol, name: Fusion pistol, range: 6, S: 6, AP: 1, type: Pistol, traits: [weapons.melta], wargear_page: 11}
+  - {id: neuro-disruptor, name: Neuro-disruptor, range: Template, S: "(8)", AP: 1, type: Assault 1, traits: [weapons.template], special: true, wargear_page: "11-12", printed_range: Flame, rule: "Strength 8 is rolled against Leadership, not Toughness. See wargear.yaml."}
+  - id: plasma-pistol
+    name: Plasma pistol (Eldar)
+    range: 12
+    S: 7
+    AP: 2
+    type: Pistol
+    placeholder: true
+    needs: "the rulebook plasma pistol profile; the article prints none (it is not in the p. 12 summary)"
+    basis: "bok: space-marines/weapons.yaml plasma-pistol"
+    wargear_page: 12
+    note: "Does not get hot (p. 12), so weapons.gets-hot is deliberately not listed."
+  - id: shuriken-pistol-bio-explosive
+    name: Shuriken pistol with bio-explosive ammunition
+    range: 12
+    S: X
+    AP: 5
+    type: Pistol
+    special: true
+    derived: true
+    wargear_page: 11
+    note: "Not a line of the summary. Built from the wargear entry: the shuriken pistol's rules apply except that the shot has no Strength and wounds on 2+. See bio-explosive-ammunition in wargear.yaml."
+ordnance: []
+twin_linked_variants: [twin-linked-shuriken-catapults]   # base profile plus weapons.twin-linked
+close_combat:          # "core" names a row of the rulebook table assault.special-attacks; the article's effects are in wargear.yaml
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: powerblades, core: "Power weapon", note: "+1 Attack; see wargear.yaml"}
+  - {id: riveblades, core: "Power weapon", note: "Kills multi-Wound models outright on a to-wound roll of 6; see wargear.yaml"}
+  - {id: harlequins-kiss, core: null, note: "Wounds on 2+, saves allowed; see wargear.yaml"}

@@ -1,0 +1,119 @@
+# Chaos Space Marines Elites (3rd edition rulebook list, printed pp. 229-231). Read from page images, checked against the summary on p. 226.
+# In this list the Berzerkers, Plague Marines and Thousand Sons are all Elites; Noise Marines are Heavy Support.
+units:
+  - id: chaos-terminators
+    name: Chaos Terminators
+    title: "Chaos Terminators (3rd ed. rulebook list)"
+    slot: Elites
+    page: 229
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Terminator, printed_name: Terminator, points: 42, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "2+"}
+    size: {min: 5, max: 10, text: "5-10 Chaos Terminators"}
+    equipment: [storm-bolter, power-fist]
+    options:
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [storm-bolter]
+        choices: [{item: autocannon, points: 15}, {item: heavy-flamer, points: 15}]
+    rules: [csr.terminators, csr.terminator-deep-strike]
+    notes:
+      - Their assorted guns and close combat weapons count as a storm bolter and power fist.
+      - The entry says the model "may be armed with" the heavy weapon; read as replacing the storm bolter, as the retinue entry states.
+      - No Aspiring Champion, no transport option and no invulnerable save are printed.
+
+  - id: chaos-veterans
+    name: Chaos Space Marine Veterans
+    title: "Chaos Space Marine Veterans (3rd ed. rulebook list)"
+    slot: Elites
+    page: 230
+    unit_type: infantry
+    profiles:
+      - {name: Veteran, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0, unclear: true, note: 'Printed "Bolter or bolt pistol and close combat weapon". Reading used: a bolter, or a bolt pistol with a close combat weapon.'}
+      - id: squad-weapons
+        kind: swap
+        who: {models: 2}
+        choices: [{item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: heavy-bolter, points: 10}, {item: lascannon, points: 35}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}, {item: meltagun, points: 10}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury, max_items: 1}
+    rules: [usr.infiltrate, csr.infiltrators, csr.champions-wargear-list]
+    notes:
+      - No Rhino option is printed for Veterans.
+      - The book does not say which weapon a special or heavy weapon replaces.
+
+  - id: khorne-berzerkers
+    name: Khorne Berzerkers
+    title: "Khorne Berzerkers (3rd ed. rulebook list)"
+    slot: Elites
+    page: 230
+    unit_type: infantry
+    god: khorne
+    profiles:
+      - {name: Berzerker, printed_name: Khorne Berzerker, points: 20, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, printed_name: Berzerker Champion, points: "+18", upgrade_cost: 18, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 20}
+    equipment: [bolt-pistol, close-combat-weapon]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 18, unlocks: armoury, max_items: 1}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csr.champions-wargear-list, csr.transports]
+    notes:
+      - The entry prints no special rules for Berzerkers; the extra Attack is in the profile.
+      - A Rhino may be bought only by a squad of ten models or fewer.
+
+  - id: plague-marines
+    name: Plague Marines
+    title: "Plague Marines (3rd ed. rulebook list)"
+    slot: Elites
+    page: 231
+    unit_type: infantry
+    god: nurgle
+    profiles:
+      - {name: Plague Marine, points: 20, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, printed_name: Plague Champion, points: "+20", upgrade_cost: 20, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0, unclear: true, note: 'Printed "Bolter or bolt pistol and close combat weapon". Reading used: a bolter, or a bolt pistol with a close combat weapon.'}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: meltagun, points: 10}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 20, unlocks: armoury, max_items: 1}
+    transport:
+      - {unit: chaos-rhino, points: 50}
+    rules: [csr.champions-wargear-list, csr.transports]
+    notes:
+      - The entry prints no special rules for Plague Marines; the extra Toughness is in the profile.
+
+  - id: thousand-sons
+    name: Thousand Sons
+    title: "Thousand Sons (3rd ed. rulebook list)"
+    slot: Elites
+    page: 231
+    unit_type: infantry
+    god: tzeentch
+    profiles:
+      - {name: Thousand Son, printed_name: Thousand Son Marine, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+    transport:
+      - {unit: chaos-rhino, points: 50}
+    rules: [usr.fearless, csr.fearless, csr.transports]
+    notes:
+      - Two Wounds each. No Aspiring Champion, special weapons or Sorcerer are printed.

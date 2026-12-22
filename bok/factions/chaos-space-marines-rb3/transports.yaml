@@ -1,0 +1,17 @@
+# Chaos Space Marines transport (3rd edition rulebook list, printed p. 234). Read from the page image.
+# The Rhino is not in the Chaos Summary on p. 226.
+units:
+  - id: chaos-rhino
+    name: Chaos Rhino
+    title: "Chaos Rhino (3rd ed. rulebook list)"
+    slot: Transport
+    page: 234
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Chaos Space Marines, transport: 10}
+    equipment: [storm-bolter]
+    options:
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: [csr.transports, vehicles.transports]
+    notes:
+      - Carries up to ten Space Marines; may not carry Terminators.
+      - Bought for +50 points by the Chaos Lord's Retinue (if it has no Terminators), Berzerkers (ten models or fewer), Plague Marines, Thousand Sons, Chaos Space Marines, Noise Marines and Havocs.

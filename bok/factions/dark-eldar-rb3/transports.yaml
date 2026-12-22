@@ -1,0 +1,17 @@
+# Dark Eldar transport (3rd edition rulebook list, printed p. 186). Read from the page image, checked against the summary on p. 182.
+# The table prints 55 points; every squad entry that buys a Raider prints +35 (see judgement_calls in faction.yaml).
+units:
+  - id: raider
+    name: Raider
+    title: "Raider (3rd ed. rulebook list)"
+    slot: Transport
+    page: 186
+    unit_type: vehicle
+    vehicle: {points: 55, front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer, open-topped], crew: Dark Eldar warriors, transport: 10}
+    equipment: [lascannon]
+    options:
+      - {id: plasma-cannon, kind: swap, who: all, gives_up: [lascannon], takes: [plasma-cannon], points: 0}
+    rules: [der.raider-transport, vehicles.skimmers, vehicles.open-topped, vehicles.transports]
+    notes:
+      - Carries up to ten Dark Eldar.
+      - Squads pay +35 points for it according to their own entries.

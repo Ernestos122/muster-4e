@@ -1,0 +1,32 @@
+# Chapter Approved - Codex: Armageddon Q&A (v2.0): the rulings that bear on the Steel Legion list and the
+# Planetary Defence Force. Source: qa-armageddon-v2 (4 pages, text layer). Rulings summarised in plain words.
+# Written under 3rd edition. `superseded_by` marks rulings a 4th edition core rule replaces;
+# `consistent_with` marks rulings the 4th edition core rules also reach; `see_also` a core rule it sits beside.
+# --- Chimera special rules ---
+- applies_to: sl.chimera-rules
+  question: The Chimera rules "may also be used" in a standard Imperial Guard army if both players are aware of them. Are they optional, needing the opponent's agreement?
+  ruling: They are not optional, but they may not be sprung on an opponent. He must be told about them beforehand; how much notice is fair is left to the players.
+- applies_to: sl.chimera-lasguns
+  question: Are the Chimera's lasguns vehicle-mounted weapons or ordinary infantry lasguns, for rapid fire purposes?
+  ruling: They count as standard infantry weapons.
+  see_also: vehicles.passengers-firing
+  note: Under the 4th edition core rules passengers count as having moved if their vehicle moved, which sets how the lasguns rapid fire.
+# --- Sentinels ---
+- applies_to: [sl.armageddon-sentinels, sentinel-squadron]
+  question: Which armies may use the Armageddon Sentinel's lascannon option - any Imperial Guard force, only Steel Legion, or Steel Legion and Planetary Defence?
+  ruling: Any Imperial Guard force. "Any Armageddon force" covers it, since many Guard regiments fight on Armageddon, and the option is not limited to Steel Legions or to the campaign.
+# --- Who must ride in a Chimera ---
+- applies_to: [sl.mechanised-infantry, macharius, yarrick]
+  question: Every unit in a Mechanised Infantry Company needs a Chimera. Does that include an Assassin or other characters from outside the Guard list?
+  ruling: A character who can join a unit, such as those from the Heroes of the Imperium list, can be transported with it and so must be. An Assassin cannot join units, cannot ride in another unit's transport, and is exempt.
+  note: By the same reasoning the Guard's own independent characters ride with a unit they have joined.
+- applies_to: sl.mechanised-infantry
+  question: So other Heroes may hitch a lift with a unit?
+  ruling: Yes.
+# --- Planetary Defence Force (rules on printed page 30) ---
+- applies_to: hive-gang-militia
+  question: Which part of the Force Organisation chart do Hive Gang Militia come from?
+  ruling: They count as Troops. The answer adds that the words "Defence Force" probably should not have been printed in front of the entry's name.
+- applies_to: [heavy-stubber, hive-gang-militia]
+  question: Chaos Cultists have AP 5 heavy stubbers and Hive Militia AP 6. Which is right?
+  ruling: AP 6 for both. Codex Armageddon takes precedence over the White Dwarf Cultists list.

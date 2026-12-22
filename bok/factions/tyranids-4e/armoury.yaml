@@ -1,0 +1,262 @@
+# Codex Tyranids (4th edition) has NO armoury: every biomorph, weapon-symbiote and hive mind power is
+# priced inside the creature's own army list entry (pp. 35-46), and the prices differ by creature.
+# This file gathers those price tables per creature type so the builder has one place to look them up.
+# It is generated from the unit entries (units-*.yaml), which were read from the page images, so the
+# two always agree. Where the book prints two prices ("a/b"), `points` is a and `points_with_toxin_sacs`
+# is b, paid when the creature has toxin sacs; the price_matrix at the end shows them as "a/b".
+page: null
+rules:
+  armoury: none                    # no model has general armoury access
+  wargear_points_cap: null
+  must_be_modelled: true           # p. 34: bio-weapons and biomorphs must normally be shown on the model
+  no_duplicate_biomorphs: true     # p. 32: the same biomorph cannot be taken twice on one creature
+  two_prices: "Where two prices are printed, the second applies only if the creature has the toxin sacs biomorph."
+  exact_weapon_picks: {hive-tyrant: 2, warrior-brood: 2, carnifex: 2, gaunt-brood: 1}
+  one_of_groups:
+    maw-or-plasma: "Hive Tyrant: acid maw or bio-plasma, not both (p. 35)."
+    broodlord-starred: "Broodlord: only one of acid maw, feeder tendrils, implant attack (p. 36)."
+    genestealer-starred: "Genestealers: no more than one of acid maw, feeder tendrils, flesh hooks (p. 39)."
+    tail-weapon: "Carnifex: only one tail weapon (p. 46)."
+    carnifex-double-starred: "Carnifex: only one of spine banks, spore cysts, thornback (p. 46)."
+
+# Hive Tyrant (p. 35): weapon-symbiotes; price per model.
+hive_tyrant_weapon_symbiotes:
+  - {id: barbed-strangler, name: Barbed strangler, points: 15, points_with_toxin_sacs: 20}
+  - {id: twin-linked-deathspitter, name: Twin-linked deathspitter, points: 15, points_with_toxin_sacs: 20}
+  - {id: twin-linked-devourer, name: Twin-linked devourer, points: 8, points_with_toxin_sacs: 12}
+  - {id: lash-whip-and-bonesword, name: Lash whip and bonesword, points: 15, note: "The pair counts as one weapon-symbiote."}
+  - {id: rending-claws, name: Rending claws, points: 4}
+  - {id: scything-talons, name: Scything talons, points: 8}
+  - {id: spinefists, name: Spinefists, points: 2, points_with_toxin_sacs: 4}
+  - {id: venom-cannon, name: Venom cannon, points: 30, points_with_toxin_sacs: 40}
+
+# Hive Tyrant (p. 35): biomorphs; price per model.
+hive_tyrant_biomorphs:
+  - {id: acid-maw, name: Acid maw, points: 10, one_of_group: maw-or-plasma}
+  - {id: adrenal-glands-i, name: Adrenal glands (Initiative), points: 15}
+  - {id: adrenal-glands-ws, name: Adrenal glands (Weapon Skill), points: 4}
+  - {id: bio-plasma, name: Bio-plasma, points: 8, one_of_group: maw-or-plasma}
+  - {id: enhanced-senses, name: Enhanced senses, points: 10}
+  - {id: extended-carapace, name: Extended carapace, points: 25}
+  - {id: flesh-hooks, name: Flesh hooks, points: 4}
+  - {id: implant-attack, name: Implant attack, points: 12}
+  - {id: symbiote-rippers, name: Symbiote Rippers, points: 2}
+  - {id: toxin-sacs, name: Toxin sacs, points: 12}
+  - {id: toxic-miasma, name: Toxic miasma, points: 6}
+  - {id: winged, name: Winged, points: 40, army_limit: 1}
+
+# Hive Tyrant (p. 35): hive-mind-power; price per model.
+hive_tyrant_hive_mind_power:
+  - {power: catalyst, name: Catalyst, points: 10}
+  - {power: psychic-scream, name: Psychic Scream, points: 10}
+  - {power: shadow-in-the-warp, name: The Shadow in the Warp, points: 10}
+  - {power: warp-blast, name: Warp Blast, points: 20}
+  - {power: warp-field, name: Warp Field, points: 35}
+
+# Tyrant Guard (p. 36): flesh-hooks; price per model.
+tyrant_guard_flesh_hooks:
+  - {id: flesh-hooks, name: Flesh hooks, points: 1}
+
+# Tyrant Guard (p. 36): implant-attack; price per model.
+tyrant_guard_implant_attack:
+  - {id: implant-attack, name: Implant attack, points: 6}
+
+# Broodlord (p. 36): biomorphs; price per model.
+broodlord_biomorphs:
+  - {id: acid-maw, name: Acid maw, points: 12, one_of_group: broodlord-starred}
+  - {id: adrenal-glands-i, name: Adrenal glands (Initiative), points: 4}
+  - {id: extended-carapace, name: Extended carapace, points: 10}
+  - {id: feeder-tendrils, name: Feeder tendrils, points: 3, one_of_group: broodlord-starred}
+  - {id: flesh-hooks, name: Flesh hooks, points: 3}
+  - {id: implant-attack, name: Implant attack, points: 12, one_of_group: broodlord-starred}
+  - {id: toxin-sacs, name: Toxin sacs, points: 10}
+
+# Tyranid Warrior Brood (p. 37): biomorphs; price per model (biomorphs for every model in the brood; weapons chosen model by model).
+warrior_biomorphs:
+  - {id: adrenal-glands-i, name: Adrenal glands (Initiative), points: 3}
+  - {id: adrenal-glands-ws, name: Adrenal glands (Weapon Skill), points: 2}
+  - {id: bio-plasma, name: Bio-plasma, points: 3}
+  - {id: enhanced-senses, name: Enhanced senses, points: 2}
+  - {id: extended-carapace, name: Extended carapace, points: 3}
+  - {id: flesh-hooks, name: Flesh hooks, points: 2}
+  - {id: leaping, name: Leaping, points: 8}
+  - {id: symbiote-rippers, name: Symbiote Rippers, points: 1}
+  - {id: toxin-sacs, name: Toxin sacs, points: 3}
+  - {id: winged, name: Winged, points: 14, changes_slot: Fast Attack}
+
+# Tyranid Warrior Brood (p. 37): weapon-symbiotes; price per model (biomorphs for every model in the brood; weapons chosen model by model).
+warrior_weapon_symbiotes:
+  - {id: barbed-strangler, name: Barbed strangler, points: 10, points_with_toxin_sacs: 15, brood_limit: 1}
+  - {id: deathspitter, name: Deathspitter, points: 8, points_with_toxin_sacs: 10}
+  - {id: devourer, name: Devourer, points: 5, points_with_toxin_sacs: 8}
+  - {id: fleshborer, name: Fleshborer, points: 4, points_with_toxin_sacs: 6}
+  - {id: lash-whips, name: Lash whips, points: 5}
+  - {id: rending-claws, name: Rending claws, points: 6}
+  - {id: scything-talons, name: Scything talons, points: 4}
+  - {id: spinefists, name: Spinefists, points: 2, points_with_toxin_sacs: 4}
+  - {id: venom-cannon, name: Venom cannon, points: 15, points_with_toxin_sacs: 20, brood_limit: 1}
+
+# Genestealer Brood (p. 39): biomorphs; price per model, whole brood.
+genestealer_biomorphs:
+  - {id: acid-maw, name: Acid maw, points: 4, one_of_group: genestealer-starred}
+  - {id: extended-carapace, name: Extended carapace, points: 4}
+  - {id: feeder-tendrils, name: Feeder tendrils, points: 1, one_of_group: genestealer-starred}
+  - {id: flesh-hooks, name: Flesh hooks, points: 1, one_of_group: genestealer-starred}
+  - {id: implant-attack, name: Implant attack, points: 3}
+  - {id: scything-talons, name: Scything talons, points: 4, max_sets: 1}
+  - {id: scuttlers, name: Scuttlers, points: 3}
+  - {id: toxin-sacs, name: Toxin sacs, points: 3}
+
+# Gaunt Brood (p. 40): biomorphs; price per model, whole brood.
+gaunt_biomorphs:
+  - {id: adrenal-glands-i, name: Adrenal glands (Initiative), points: 1}
+  - {id: adrenal-glands-ws, name: Adrenal glands (Weapon Skill), points: 1}
+  - {id: extended-carapace, name: Extended carapace, points: 1}
+  - {id: flesh-hooks, name: Flesh hooks, points: 1}
+  - {id: scuttlers, name: Scuttlers, points: 2}
+  - {id: toxin-sacs, name: Toxin sacs, points: 2}
+
+# Gaunt Brood (p. 40): weapon-symbiote; price per model, whole brood.
+gaunt_weapon_symbiotes:
+  - {id: devourer, name: Devourer, points: 3, points_with_toxin_sacs: 4}
+  - {id: fleshborer, name: Fleshborer, points: 2, points_with_toxin_sacs: 3}
+  - {id: spinefists, name: Spinefists, points: 1, points_with_toxin_sacs: 2}
+
+# Hormagaunt Brood (p. 41): biomorphs; price per model, whole brood.
+hormagaunt_biomorphs:
+  - {id: adrenal-glands-i, name: Adrenal glands (Initiative), points: 1}
+  - {id: adrenal-glands-ws, name: Adrenal glands (Weapon Skill), points: 1}
+  - {id: extended-carapace, name: Extended carapace, points: 1}
+  - {id: flesh-hooks, name: Flesh hooks, points: 1}
+  - {id: toxin-sacs, name: Toxin sacs, points: 2}
+
+# Ripper Swarm (p. 41): biomorphs; price per base, whole swarm.
+ripper_biomorphs:
+  - {id: adrenal-glands-ws, name: Adrenal glands (Weapon Skill), points: 2}
+  - {id: adrenal-glands-i, name: Adrenal glands (Initiative), points: 2}
+  - {id: enhanced-senses, name: Enhanced senses, points: 1}
+  - {id: extended-carapace, name: Extended carapace, points: 1}
+  - {id: flesh-hooks, name: Flesh hooks, points: 1}
+  - {id: leaping, name: Leaping, points: 4}
+  - {id: toxin-sacs, name: Toxin sacs, points: 3}
+  - {id: winged, name: Winged, points: 10, changes_slot: Fast Attack}
+
+# Ripper Swarm (p. 41): spinefists; price per base, whole swarm.
+ripper_bio_weapons:
+  - {id: spinefists, name: Spinefists, points: 1, points_with_toxin_sacs: 2}
+
+# Ravener Brood (p. 42): bio-weapons; price per model.
+ravener_bio_weapons:
+  - {items: [scything-talons, rending-claws], name: Scything talons and rending claws, points: 10}
+  - {items: [scything-talons, scything-talons], name: Two sets of scything talons, points: 8}
+
+# Ravener Brood (p. 42): thorax-weapon; price per model.
+ravener_thorax_weapons:
+  - {id: deathspitter, name: Deathspitter, points: 6}
+  - {id: devourer, name: Devourer, points: 10}
+  - {id: spinefists, name: Spinefists, points: 6}
+
+# Spore Mine Cluster (p. 43): mine-type; price per mine.
+spore_mine_cluster_types:
+  - {id: spore-mine-toxin, name: Spore Mine (Toxin), points: 10}
+  - {id: spore-mine-frag, name: Spore Mine (Frag), points: 8}
+  - {id: spore-mine-bio-acid, name: Spore Mine (Bio-acid), points: 12}
+
+# Zoanthropes (p. 44): hive-mind-powers; price per model.
+zoanthrope_hive_mind_powers:
+  - {power: catalyst, name: Catalyst, points: 5}
+  - {power: psychic-scream, name: Psychic Scream, points: 10}
+  - {power: synapse-creature, name: Synapse Creature, points: 10}
+  - {power: the-horror, name: The Horror, points: 5}
+  - {power: warp-blast, name: Warp Blast, points: 20}
+
+# Biovores (p. 45): spore-mines; price per Biovore, whole brood.
+biovore_spore_mines:
+  - {id: spore-mine-toxin, name: Spore Mine (Toxin), points: 12}
+  - {id: spore-mine-frag, name: Spore Mine (Frag), points: 10}
+  - {id: spore-mine-bio-acid, name: Spore Mine (Bio-acid), points: 15}
+
+# Carnifex (p. 46): weapon-symbiotes; price per model.
+carnifex_weapon_symbiotes:
+  - {id: barbed-strangler, name: Barbed strangler, points: 20, points_with_toxin_sacs: 25, unclear: true, note: "The table prints 20/25; the Thornback example on the same page (which has toxin sacs) charges 30."}
+  - {id: crushing-claws, name: Crushing claws, points: 25, max_sets: 1}
+  - {id: lash-whips, name: Lash whips, points: 10}
+  - {id: rending-claws, name: Rending claws, points: 3}
+  - {id: scything-talons, name: Scything talons, points: 8}
+  - {id: twin-linked-deathspitter, name: Twin-linked deathspitter, points: 15}
+  - {id: twin-linked-devourer, name: Twin-linked devourer, points: 10}
+  - {id: venom-cannon, name: Venom cannon, points: 35}
+
+# Carnifex (p. 46): biomorphs; price per model.
+carnifex_biomorphs:
+  - {id: acid-maw, name: Acid maw, points: 6}
+  - {id: adrenal-glands-i, name: Adrenal glands (Initiative), points: 6}
+  - {id: adrenal-glands-ws, name: Adrenal glands (Weapon Skill), points: 4}
+  - {id: bio-plasma, name: Bio-plasma, points: 8}
+  - {id: bonded-exoskeleton, name: Bonded exoskeleton, points: 20}
+  - {id: enhanced-senses, name: Enhanced senses, points: 8}
+  - {id: extended-carapace, name: Extended carapace, points: 25}
+  - {id: flesh-hooks, name: Flesh hooks, points: 1}
+  - {id: implant-attack, name: Implant attack, points: 8}
+  - {id: regenerate, name: Regenerate, points: 30}
+  - {id: reinforced-chitin, name: Reinforced chitin, points: 15}
+  - {id: spine-banks, name: Spine banks, points: 5, one_of_group: carnifex-double-starred}
+  - {id: spore-cysts, name: Spore cysts, points: 5, one_of_group: carnifex-double-starred}
+  - {id: symbiote-rippers, name: Symbiote Rippers, points: 2}
+  - {id: mace-tail, name: Tail weapon - mace, points: 5, one_of_group: tail-weapon}
+  - {id: scythe-tail, name: Tail weapon - scythe, points: 10, one_of_group: tail-weapon}
+  - {id: thornback, name: Thornback, points: 15, one_of_group: carnifex-double-starred}
+  - {id: toxin-sacs, name: Toxin sacs, points: 6}
+  - {id: toxic-miasma, name: Toxic miasma, points: 8}
+  - {id: tusked, name: Tusked, points: 10}
+
+# Tyrant Guard (p. 36) fixed-price changes.
+tyrant_guard_swaps:
+  - {gives_up: scything-talons, takes: lash-whips, points: 0}
+
+# Gaunt Brood (p. 40).
+gaunt_brood_rules:
+  - {id: without-number, name: Without Number, points: 3, per: model, only: "broods costing 8 points or less per model", rule: tyr4.without-number}
+
+# Cross-table: the same item priced for each creature that can buy it (same data as above, by item).
+price_matrix:
+  acid-maw: {hive-tyrant: 10, broodlord: 12, genestealer-brood: 4, carnifex: 6}
+  adrenal-glands-i: {hive-tyrant: 15, broodlord: 4, warrior-brood: 3, gaunt-brood: 1, hormagaunt-brood: 1, ripper-swarm: 2, carnifex: 6}
+  adrenal-glands-ws: {hive-tyrant: 4, warrior-brood: 2, gaunt-brood: 1, hormagaunt-brood: 1, ripper-swarm: 2, carnifex: 4}
+  barbed-strangler: {hive-tyrant: "15/20", warrior-brood: "10/15", carnifex: "20/25"}
+  bio-plasma: {hive-tyrant: 8, warrior-brood: 3, carnifex: 8}
+  bonded-exoskeleton: {carnifex: 20}
+  crushing-claws: {carnifex: 25}
+  deathspitter: {warrior-brood: "8/10", ravener-brood: 6}
+  devourer: {warrior-brood: "5/8", gaunt-brood: "3/4", ravener-brood: 10}
+  enhanced-senses: {hive-tyrant: 10, warrior-brood: 2, ripper-swarm: 1, carnifex: 8}
+  extended-carapace: {hive-tyrant: 25, broodlord: 10, warrior-brood: 3, genestealer-brood: 4, gaunt-brood: 1, hormagaunt-brood: 1, ripper-swarm: 1, carnifex: 25}
+  feeder-tendrils: {broodlord: 3, genestealer-brood: 1}
+  flesh-hooks: {hive-tyrant: 4, tyrant-guard: 1, broodlord: 3, warrior-brood: 2, genestealer-brood: 1, gaunt-brood: 1, hormagaunt-brood: 1, ripper-swarm: 1, carnifex: 1}
+  fleshborer: {warrior-brood: "4/6", gaunt-brood: "2/3"}
+  implant-attack: {hive-tyrant: 12, tyrant-guard: 6, broodlord: 12, genestealer-brood: 3, carnifex: 8}
+  lash-whip-and-bonesword: {hive-tyrant: 15}
+  lash-whips: {warrior-brood: 5, carnifex: 10}
+  leaping: {warrior-brood: 8, ripper-swarm: 4}
+  mace-tail: {carnifex: 5}
+  regenerate: {carnifex: 30}
+  reinforced-chitin: {carnifex: 15}
+  rending-claws: {hive-tyrant: 4, warrior-brood: 6, carnifex: 3}
+  scuttlers: {genestealer-brood: 3, gaunt-brood: 2}
+  scythe-tail: {carnifex: 10}
+  scything-talons: {hive-tyrant: 8, warrior-brood: 4, genestealer-brood: 4, carnifex: 8}
+  spine-banks: {carnifex: 5}
+  spinefists: {hive-tyrant: "2/4", warrior-brood: "2/4", gaunt-brood: "1/2", ripper-swarm: "1/2", ravener-brood: 6}
+  spore-cysts: {carnifex: 5}
+  spore-mine-bio-acid: {spore-mine-cluster: 12, biovores: 15}
+  spore-mine-frag: {spore-mine-cluster: 8, biovores: 10}
+  spore-mine-toxin: {spore-mine-cluster: 10, biovores: 12}
+  symbiote-rippers: {hive-tyrant: 2, warrior-brood: 1, carnifex: 2}
+  thornback: {carnifex: 15}
+  toxic-miasma: {hive-tyrant: 6, carnifex: 8}
+  toxin-sacs: {hive-tyrant: 12, broodlord: 10, warrior-brood: 3, genestealer-brood: 3, gaunt-brood: 2, hormagaunt-brood: 2, ripper-swarm: 3, carnifex: 6}
+  tusked: {carnifex: 10}
+  twin-linked-deathspitter: {hive-tyrant: "15/20", carnifex: 15}
+  twin-linked-devourer: {hive-tyrant: "8/12", carnifex: 10}
+  venom-cannon: {hive-tyrant: "30/40", warrior-brood: "15/20", carnifex: 35}
+  winged: {hive-tyrant: 40, warrior-brood: 14, ripper-swarm: 10}

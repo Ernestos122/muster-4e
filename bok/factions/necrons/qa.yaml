@@ -1,0 +1,156 @@
+# Chapter Approved - Codex: Necrons Q&A (v2.0). Rulings summarised in plain words.
+# Written under 3rd edition. `superseded_by` marks rulings the 4th edition core rules replace;
+# `consistent_with` marks rulings the 4th edition core rules also reach.
+# Source: qa-necron-v2 (8 pages, text layer).
+# --- We'll Be Back ---
+- applies_to: nec.well-be-back
+  question: Do Necrons run down after standing and shooting at a tank that Tank Shocks them get a We'll Be Back roll?
+  ruling: No. Models crushed by the vehicle are destroyed outright.
+  superseded_by: vehicles.death-or-glory
+  note: 4th edition replaces stand-and-shoot with Death or Glory, whose failed attempt kills the model with no save of any kind. The no-self-repair ruling carries over naturally to that case.
+- applies_to: nec.well-be-back
+  question: Do downed Necrons awaiting their roll count as 'models of the same type within 6"' for other downed models?
+  ruling: No. Downed models are only markers. A roll needs an active model of the same type within 6", or a Tomb Spyder within 12" plus another active model of that type on the table.
+- applies_to: nec.well-be-back
+  question: Are models that fail the roll removed, or do they try again next turn?
+  ruling: A model that fails, or is not eligible to roll at the start of the Necron turn, is removed - unless the player intends to take the unit through a Monolith portal that turn. If the player then decides against the portal, the models are removed at once.
+- applies_to: nec.well-be-back
+  question: How are Victory Points and half strength worked out for Necron units?
+  ruling: Compare only the unit's starting strength with its current strength. Current strength can exceed the starting strength because of recovered models from other units; that is fine.
+- applies_to: nec.well-be-back
+  question: Do Destroyers repair as Destroyers?
+  ruling: Yes. Self-repairing models come back as themselves, unlike the earlier Necron Raider list where they returned as Warriors.
+- applies_to: nec.well-be-back
+  question: Does a Sisters of Battle Divine Guidance wound (a 6 to wound ignores armour) stop self-repair?
+  ruling: Yes. Necrons killed that way count as killed by power weapons and get no roll. The same goes for Tyranid rending claws and Chaos daemonic talons.
+  note: Extends to any attack that denies the armour save through a special rule.
+- applies_to: nec.well-be-back
+  question: Do downed models count as casualties if the game ends before they can roll?
+  ruling: Yes.
+- applies_to: nec.well-be-back
+  question: Can self-repaired models join a nearby unit that is broken, and what happens then?
+  ruling: Yes. The unit stays broken and keeps falling back, now larger. If the extra models take it back above 50% it meets that condition for regrouping.
+  note: Five-part answer condensed. See morale.regroup for the regroup conditions.
+- applies_to: nec.well-be-back
+  question: A unit of 10 grows to 20 through recovered models and then loses 4. Is that 25% for a Morale check?
+  ruling: No check. The unit's current strength is the base.
+  consistent_with: morale.shooting-casualties
+- applies_to: wraiths
+  question: Wraiths keep their invulnerable save against power weapons and monstrous creatures. Do they also get We'll Be Back against them?
+  ruling: No, only with a Resurrection Orb within 6".
+- applies_to: phase-shifter
+  question: A Lord with a Phase Shifter loses his last Wound to a weapon that denies armour saves. Does he get a We'll Be Back roll, since his save was not negated?
+  ruling: No. It is a blanket rule; he needs a Resurrection Orb.
+
+# --- Resurrection Orb ---
+- applies_to: resurrection-orb
+  question: With no same-type model within 6" and no Tomb Spyder, does the Orb allow a We'll Be Back roll?
+  ruling: No. The Orb only overrides the bar on rolling against high-Strength and no-armour-save attacks; the other conditions still apply.
+- applies_to: resurrection-orb
+  question: Can a Lord use his own Orb to get up after a power weapon or double-Toughness hit?
+  ruling: Yes.
+- applies_to: resurrection-orb
+  question: A unit falls back leaving destroyed models behind. Which models must be within 6" of the Orb?
+  ruling: The destroyed models. If they repair they join the nearest unit of their type, probably the one falling back.
+
+# --- Phase Out ---
+- applies_to: nec.phase-out
+  question: Is Phase Out checked as soon as 75% are down, or after We'll Be Back?
+  ruling: After the We'll Be Back rolls, as the rule says.
+- applies_to: nec.phase-out
+  question: With 100 Necron models, when exactly does the army phase out?
+  ruling: When 25% or fewer remain - 25 models or fewer in that example.
+- applies_to: nec.morale
+  question: Do Necrons suffer normal morale effects, such as being unable to regroup below 50%, unless Fearless?
+  ruling: Yes.
+  consistent_with: morale.regroup
+
+# --- Units ---
+- applies_to: tomb-spyders
+  question: Does the enemy score Victory Points for destroying Scarabs created by a Tomb Spyder?
+  ruling: No.
+- applies_to: nec.artificer
+  question: When does a Tomb Spyder create a swarm, and how many per turn?
+  ruling: At the start of the Assault phase, and only one swarm per turn.
+- applies_to: warriors
+  question: Do Warriors in reserve need a Monolith to enter only when using their own Reserves rule?
+  ruling: Yes. If they are using that rule and every Monolith is destroyed, they count as destroyed and can trigger Phase Out for the army on the table.
+- applies_to: nec.warriors-reserves
+  question: What is the order of reserve rolls with a Monolith and Warrior squads that need it?
+  ruling: Roll as normal. A Monolith that is available enters normally; if any Warrior squads are also available, one must then be deployed through its portal.
+- applies_to: destroyers
+  question: Do Necron Warriors block line of sight to Destroyers?
+  ruling: Yes, if they are in base-to-base contact.
+  superseded_by: shooting.line-of-sight
+  note: 4th edition decides this by model Size bands and its own rules for intervening models.
+- applies_to: pariahs
+  question: A Seer Council comes within range of Pariahs. One test or one each?
+  ruling: The unit tests once, on the Leadership of 7 that the Pariahs reduce it to.
+- applies_to: nec.terrifying-visage
+  question: Are Fearless troops affected by Terrifying Visage?
+  ruling: Read as no - Fearless units are not affected.
+  note: "The printed answer is ambiguous: it begins 'No', says this should have been stated because Fearless normally helps only with Morale checks, and ends that 'it should definitely work with Terrifying Visage'. Flagged for the owner to confirm."
+  unclear: true
+
+# --- Monolith ---
+- applies_to: nec.power-matrix
+  question: Can a unit move, go through the portal, and then move again?
+  ruling: No. Emerging counts as the unit's move. A unit that already moved deploys within 2" of the portal; one that has not moved deploys within 2" and may then move normally.
+  consistent_with: vehicles.embarking
+- applies_to: nec.gauss-flux-arc-projectors
+  question: Can the flux arcs fire into close combat or at units out of line of sight?
+  ruling: No. They only engage targets the Monolith could normally shoot.
+- applies_to: monolith
+  question: Are 6s needed to hit a Monolith in close combat?
+  ruling: Yes, as it is a skimmer. Once immobilised and on the ground it is a stationary vehicle and is hit automatically.
+  consistent_with: vehicles.assault
+  note: Two questions merged.
+- applies_to: particle-whip
+  question: Can the AP 1 hit under the template's hole be used to snipe a chosen model?
+  ruling: Not reliably. The template usually scatters, and the owning player chooses casualties, so a character need only be hit if every model is wounded.
+  note: Casualty removal follows the 4th edition rules (shooting.remove-casualties, weapons.blast).
+- applies_to: monolith
+  question: Can the Monolith move and fire its particle whip?
+  ruling: Yes, as its entry states.
+- applies_to: monolith
+  question: Can it fire the particle whip and the gauss flux arcs in the same turn?
+  ruling: No. The whip is ordnance, so no other weapon fires that turn.
+  consistent_with: vehicles.shooting
+- applies_to: nec.living-metal
+  question: Do Ork tankbusta bombs (which double the dice) or super stikkbombz get their bonus against Living Metal?
+  ruling: No. Extra dice and doubled scores are treated alike - no bonus penetration of any kind, including multiple Talos attacks and Tank Hunter skills. The Vindicare turbo-penetrator round does work, as it is not bonus penetration as such.
+
+# --- C'tan ---
+- applies_to: nec.etheric-tempest
+  question: Does Etheric Tempest affect more than one unit?
+  ruling: Yes - every enemy unit with Strength below 4 and a model within 6".
+- applies_to: nec.ctan
+  question: Would the Chaos power Gift of Chaos turn a C'tan into a Chaos Spawn?
+  ruling: Yes, for the rest of the battle, if the invulnerable save is failed.
+- applies_to: nec.ctan
+  question: Can a C'tan hold a table quarter?
+  ruling: No. Independent characters cannot.
+  consistent_with: battle.scoring-units
+- applies_to: nec.ctan
+  question: Is the opponent's permission needed to field a C'tan?
+  ruling: No. The old restriction on special characters does not apply to them.
+- applies_to: nec.deceive
+  question: Does Deceive affect Fearless models?
+  ruling: Yes.
+
+# --- Wargear ---
+- applies_to: disruption-field
+  question: Is the 6 needed on the to-hit roll or the armour penetration roll?
+  ruling: The armour penetration roll, exactly as for gauss weapons.
+- applies_to: necron-lord
+  question: Does a Lord who upgrades to a Warscythe keep the Staff of Light's shooting attack?
+  ruling: No. The Staff is replaced completely.
+- applies_to: nightmare-shroud
+  question: An enemy unit in close combat fails the Nightmare Shroud test and falls back. Can the Necrons it was fighting sweep after it?
+  ruling: No, since it is falling back in the Shooting phase. Those Necrons may shoot it, or assault it if in range.
+- applies_to: gaze-of-flame
+  question: Does Gaze of Flame work if the Lord's unit is assaulted but not the Lord himself?
+  ruling: Only units with at least one model in contact with the Lord are affected.
+- applies_to: lightning-field
+  question: Do the Strength 3 return hits come from wound rolls or from failed saves?
+  ruling: From failed armour saves, that is, wounds actually inflicted.

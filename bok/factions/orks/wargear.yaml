@@ -1,0 +1,99 @@
+# Ork wargear rules (Codex Orks, pp. 34-37). Plain-words summaries; profiles read from page images.
+# The codex entry takes precedence over the rulebook where they differ; anything not listed works as in the rulebook.
+items:
+  - {id: ammo-runt, name: Ammo runt, page: 34, summary: "A Grot model. One Ork in base contact with it may re-roll a single to-hit dice in the Shooting phase; the runt is then removed.", points: ["Cannot be chosen as a casualty from enemy shooting, though blasts and templates affect it normally.", "A runt removed after use does not count for Morale or Victory Points."], profile: {WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}, see_also: [ork.grots-and-squigs]}
+  - {id: attack-squig, name: Attack squig, page: 34, summary: "A squig model that accompanies its character and fights in close combat with its own profile.", profile: {WS: 3, BS: 0, S: 3, T: 3, W: 1, I: 4, A: 2, Ld: 3, Sv: "6+"}, see_also: [ork.grots-and-squigs]}
+  - {id: big-horns-iron-gob, name: Big horns/iron gob, page: 34, summary: "A mob led by a Warboss or Nob with either item adds +1 to its Leadership. Having both gives no further bonus."}
+  - {id: bionik-arm, name: Bionik arm, page: 34, summary: "In close combat the wearer makes one extra automatic Strength 4 hit at Initiative 6 if he is in base contact with an enemy. It also counts as an additional close combat weapon.", points: ["Not usable with mega armour.", "Does not count toward the model's weapon limit (Q&A)."]}
+  - {id: bionik-bonce, name: Bionik bonce, page: 34, summary: "Improves the wearer's armour save by 1. Not usable with mega armour."}
+  - {id: bosspole, name: Bosspole, page: 34, summary: "An Ork mob trying to mob up with the mob that carries it may re-roll a failed Leadership test.", points: ["Carried by the Nob or by another member of his mob, including a Grot but not a squig. The Q&A adds the Banna Wavva Grot to carry it."], see_also: [ork.mobbing-up]}
+  - {id: burna, name: Burna, page: 34, summary: "Either fired in the Shooting phase as a template weapon or used in close combat as a power weapon, never both in the same turn. Rolls 2D6 for armour penetration against vehicles.", see_also: [weapons.template, assault.special-attacks]}
+  - {id: choppa, name: Choppa, page: 34, summary: "In close combat the best armour save an enemy may take against it is 4+. Invulnerable saves are not affected (Q&A).", see_also: [assault.special-attacks]}
+  - {id: cybork-body, name: Cybork body, page: 35, summary: "5+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - id: doks-tools
+    name: Dok's tools
+    page: 35
+    summary: At the end of each enemy Shooting phase the Mad Dok may treat one wounded Ork in his own mob, even one just reduced to zero Wounds. Roll a D6.
+    table:
+      columns: [d6, result]
+      rows:
+        - ["1", "The patient loses 1 Wound; if that leaves him on zero he is removed"]
+        - ["2-5", "No effect; a patient on zero Wounds is removed"]
+        - ["6", "The patient regains 1 Wound, up to his starting number"]
+    points:
+      - The Dok chooses which Ork to treat if several are wounded.
+  - {id: eavy-armour, name: "'Eavy armour", page: 35, summary: "4+ armour save."}
+  - {id: grabba-stik, name: Grabba stik, page: 35, summary: "A Slaver with it may make all his close combat attacks while up to 2\" from an enemy model. Cannot be combined with any other special close combat weapon or attack."}
+  - {id: grot-orderly, name: Grot orderly, page: 35, summary: "Each orderly in base contact with the Mad Dok adds +1 to his Dok's tools roll, to a maximum of +3. A natural 1 still fails and wounds the patient.", profile: {WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}, see_also: [ork.grots-and-squigs]}
+  - {id: grot-oiler, name: Grot oiler, page: 35, summary: "Each oiler in base contact with the Mekboy adds +1 to his Mekboy's tools roll, to a maximum of +3. A natural 1 still fails.", profile: {WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}, see_also: [ork.grots-and-squigs]}
+  - {id: kannon, name: Kannon, page: 35, summary: "A big gun that fires either a frag round or a shell, chosen before rolling to hit.", points: ["Frag: place the small Blast marker in range and line of sight, then roll the Scatter dice and a D6. An arrow moves the marker D6\"; a HIT lands on target, but a HIT with a 6 on the D6 also kills one Gretchin krew.", "Shell: roll to hit normally at BS 2. Against vehicles it counts as an ordnance hit: roll 2D6 for armour penetration and keep the higher dice; a penetrating hit uses the Ordnance damage table."], see_also: [weapons.ordnance, weapons.blast]}
+  - {id: kombi-weapon, name: Kombi-weapons, page: 35, summary: "A shoota joined to a rokkit launcha or skorcha. Each Shooting phase fire one or the other, never both; the second weapon may be fired only once per battle.", points: ["Kustom jobs on a kombi-weapon affect only its shoota."]}
+  - {id: kustom-mega-blasta, name: Kustom mega-blasta, page: 35, summary: "A blast weapon that overheats on a to-hit roll of 1: the Ork carrying it takes a wound (armour save allowed), or the vehicle carrying it takes a glancing hit.", see_also: [weapons.gets-hot, weapons.blast]}
+  - {id: kustom-force-field, name: Kustom force field, page: 35, summary: "Every model within 6\" of the bearer has a 5+ cover save, and vehicles within 6\" count as hull down. No effect in close combat.", points: ["Measured from the Mekboy model even if he is in a vehicle, and a vehicle must be wholly within 6\" (Q&A)."], see_also: [shooting.cover-saves, vehicles.obscured]}
+  - {id: kustom-job-more-dakka, name: "Kustom job: More Dakka", page: 35, summary: "A shoota or slugga becomes Assault 2 instead of rapid fire or pistol. A slugga still counts as a close combat weapon. May be combined with Shootier."}
+  - {id: kustom-job-shootier, name: "Kustom job: Shootier", page: 35, summary: "A shoota or slugga is Strength 5 instead of 4."}
+  - {id: kustom-job-blasta, name: "Kustom job: Blasta", page: 35, summary: "A shoota or slugga is AP 3 at up to 12\" and AP 2 at up to 6\", but gets hot: a to-hit roll of 1 wounds the firer, with armour saves as normal.", points: ["May be combined with the other kustom jobs (Q&A)."], see_also: [weapons.gets-hot]}
+  - {id: lobba, name: Lobba, page: 35, summary: "A big gun that fires as a barrage weapon. If the scatter roll is a HIT together with a 6, the shot hits but one Gretchin krew is killed.", see_also: [weapons.barrage]}
+  - {id: mega-armour, name: Mega armour, page: 35, summary: "2+ armour save, with a built-in shoota and power claw. The wearer always moves as if in difficult terrain, with no further penalty for real difficult terrain.", points: ["A unit with several mega-armoured Orks makes one roll for all of them.", "The built-in weapons cannot be exchanged, but the shoota may become a kombi-weapon and/or take a kustom job.", "The wearer may not use jump packs, bikes, infiltration, bioniks, frag or krak stikkbombz or tankbusta bombz."], see_also: [movement.difficult-terrain]}
+  - {id: mega-boosta, name: Mega boosta, page: 36, summary: "An Ork in mega armour may re-roll the dice for how far he moves. In a mixed unit only models with boostas use the re-roll; the others keep the first result.", points: ["Applies to any move decided by dice, including falling back and assaulting (Q&A)."]}
+  - id: mekboys-tools
+    name: Mekboy's tools
+    page: 36
+    summary: A Mekboy may try to repair a vehicle with an Immobilised or Weapon Destroyed result, or a destroyed big gun. He must reach it in his Movement phase and may not shoot or fight in close combat that turn. Roll a D6 at the end of the turn.
+    table:
+      columns: [d6, result]
+      rows:
+        - ["1", "The repair fails for good; no more attempts unless the vehicle is damaged again"]
+        - ["2-5", "No progress; he may try again next turn"]
+        - ["6", "The weapon or big gun is fixed, or the vehicle is mobile again"]
+    see_also: [vehicles.damage-results]
+  - {id: skorcha, name: Skorcha, page: 36, summary: "A vehicle-mounted flamethrower. The skorcha half of a kombi-weapon carries fuel for one shot.", see_also: [weapons.template]}
+  - {id: squighound, name: Squighound, page: 36, summary: "A squig model. A Slaver in base contact with it may re-roll Leadership tests and Morale checks for the Grot mob or Big Gunz battery he leads.", profile: {WS: 3, BS: 0, S: 3, T: 3, W: 1, I: 2, A: 1, Ld: 2, Sv: "-"}, see_also: [ork.grots-and-squigs, ork.gretchin-mobs]}
+  - {id: super-stikkbombz, name: Super stikkbombz, page: 36, summary: "Used like krak stikkbombz but with armour penetration 10 + 2D6. If the 2D6 roll is a double the attack still counts, and the Mekboy also takes an automatic wound with his armour save allowed.", see_also: [vehicles.grenades]}
+  - {id: stikkbomb-chucka, name: Stikkbomb chucka, page: 36, summary: "Lets an Ork in mega armour use frag stikkbombz, so he strikes simultaneously with troops in cover instead of last. In a turn he uses it he attacks at his basic Strength, not with his power claw.", see_also: [assault.grenades]}
+  - {id: tankbusta-bombz, name: Tankbusta bombz, page: 36, summary: "Used like krak grenades against vehicles and bunkers, with armour penetration 6 + (D6 x 2).", see_also: [vehicles.grenades]}
+  - {id: uge-choppa, name: "'Uge choppa", page: 36, summary: "A two-handed weapon that always strikes last in close combat, adds +2 Strength and limits the enemy's armour save to 4+ at best. No other close combat weapon may be used with it."}
+  - {id: urty-syringe, name: "'Urty syringe", page: 36, summary: "Always wounds on 4+ whatever the target's Toughness. No effect on vehicles, Tyranids, Daemons, Eldar Wraithguard or the Eldar Avatar."}
+  - {id: waaagh-banner, name: Waaagh! banner, page: 36, summary: "Any mob with at least one model within 12\" of the banner may re-roll its Power of the Waaagh! test when it charges. One per army, carried by the Warboss or his bodyguard.", see_also: [ork.power-of-the-waaagh]}
+  - {id: zzap-gun, name: Zzap gun, page: 36, summary: "A big gun that automatically hits a target in range and line of sight. Roll 2D6 for the Strength of the hit, to a maximum of 10; on 11 or 12 it overheats, there is no hit and one Gretchin krew is killed.", points: ["Against vehicles, add a further 2D6 to the Strength rolled for armour penetration.", "Against a squad the owner still chooses the casualty (Q&A).", "Mounted on a Battlewagon, an 11 or 12 only means the gun does not fire (Q&A)."]}
+  - {id: banna-wavva, name: Banna Wavva, page: null, from_qa: true, summary: "A Grot who may carry a bosspole or the Waaagh! banner. He cannot be picked as a casualty from enemy shooting, though blasts and templates affect him, and he is armed with a grot blasta.", profile: {WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}, note: "Added by the Q&A, which gives him the 'Grot statline'; the profile here is the Gretchin one from p. 13."}
+
+vehicle_upgrades:
+  - {id: armour-plates, name: Armour plates, page: 37, summary: "Roll a D6 for each glancing or penetrating hit on the vehicle; on a 6 the hit is ignored. No effect against ordnance hits."}
+  - {id: big-grabber, name: Big grabber, page: 37, summary: "See Ramming attacks below.", rule: ork.ramming-gear}
+  - {id: wrecker-ball, name: Wrecker ball, page: 37, summary: "See Ramming attacks below.", rule: ork.ramming-gear}
+  - {id: reinforced-ram, name: Reinforced ram, page: 37, summary: "See Ramming attacks below.", rule: ork.ramming-gear}
+  - {id: boarding-plank, name: Boarding plank, page: 37, summary: "See Ramming attacks below.", rule: ork.ramming-gear}
+  - {id: bolt-on-big-shoota, name: Bolt-on big shoota, page: 37, summary: "Wartrukks only. One passenger may fire it, provided the wartrukk moves no more than 12\" that turn."}
+  - {id: grot-riggers, name: Grot riggers, page: 37, summary: "At the start of each Ork turn an immobilised vehicle rolls a D6 and may move again on 4+."}
+  - {id: searchlight, name: Searchlight, page: 37, summary: "Under Night Fighting, one enemy unit the vehicle has spotted may be fired at by any other Ork unit in range with a line of fire. A vehicle that used its searchlight can be fired on freely by enemy units in their next turn.", see_also: [battle.mission-special-rules]}
+  - {id: spikes-n-blades, name: "Spikes 'n blades", page: 37, summary: "Not for wartrukks. Each enemy infantry model that attacks the vehicle in close combat and misses takes a Strength 3 hit."}
+  - {id: vehicle-stikkbomb-chucka, name: Stikkbomb chucka (vehicle), page: 37, summary: "The vehicle or Dreadnought may Tank Shock although it is not a tank, if it moves no more than 12\". A real tank fitted with them imposes a further -1 on the Morale check.", points: ["A Dreadnought may only Tank Shock in the Movement phase; in the Assault phase it must charge instead."], see_also: [vehicles.tank-shock]}
+  - {id: turbo-boosta, name: Turbo boosta, page: 37, summary: "In any of its Movement phases the vehicle may add D6\" to its move, in a straight line. For shooting and disembarking it counts the speed it moved before boosting, but if the D6 is 4 or more neither it nor its passengers may shoot or disembark that turn."}
+  - {id: red-paint-job, name: Red paint job, page: 37, summary: "Adds 1\" to every move distance. A fast vehicle may, for example, move 13\" and still fire one weapon or let troops disembark, or move 25\" without firing."}
+
+vehicle_rules:
+  - id: ork.ramming-gear
+    title: Ramming attacks (big grabber, wrecker ball, reinforced ram, boarding plank)
+    page: 37
+    summary: Each of these upgrades gives the vehicle one close combat attack against an enemy vehicle it moved into contact with in its Movement phase, provided it moved no more than 12".
+    points:
+      - The vehicle may shoot as normal, then attacks in the Assault phase.
+      - Each attack hits on 4+ whatever the target's speed and is resolved at Strength 6.
+      - Walkers, skimmers, infantry and anything else with a Weapon Skill cannot be attacked this way.
+    see_also: [vehicles.assault]
+
+unit_equipment:        # fitted to specific units; not bought from the Armoury
+  - {id: jump-pack, name: Jump pack (rokkit pack), page: 10, summary: "Stormboyz move as jump infantry.", see_also: [unit-types.jump-infantry]}
+  - {id: warbike, name: Warbike, page: 14, summary: "The rider moves as a bike; see the Warbike Squadron entry for its special rules.", see_also: [unit-types.bikes]}
+  - {id: close-combat-weapon, name: Close combat weapon, page: 12, summary: "An ordinary close combat weapon.", see_also: [assault.special-attacks]}
+  - {id: power-claw, name: Power claw, page: 7, summary: "Works as the rulebook power fist or claw.", see_also: [assault.special-attacks]}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 15, summary: "As the core rule.", see_also: [vehicles.dreadnought-ccw]}
+  - {id: frag-stikkbombz, name: Frag stikkbombz, page: 7, summary: "Work as frag grenades.", see_also: [assault.grenades, vehicles.grenades]}
+  - {id: krak-stikkbombz, name: Krak stikkbombz, page: 7, summary: "Work as krak grenades.", see_also: [vehicles.grenades]}
+  - {id: big-gun, name: Big gun, page: 14, summary: "A lobba, zzap gun or kannon on a carriage; counts as a vehicle with armour 10 and is destroyed by any glancing or penetrating hit.", see_also: [unit-types.artillery]}
+  - {id: adamantium-skull, name: Adamantium skull, page: 40, summary: "Ghazghkull only; see his entry.", rule: ork.adamantium-skull}
+  - {id: kustom-blasta, name: Kustom blasta, page: 44, summary: "Wazzdakka's bike gun. The book gives it no profile of its own."}
+notes:
+  - No vehicle may take the same upgrade more than once.
+  - Mega armour forbids "bioniks"; the book does not say whether a Cybork body counts as one.

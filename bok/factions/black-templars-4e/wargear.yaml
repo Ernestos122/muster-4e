@@ -1,0 +1,68 @@
+# Black Templars wargear rules (Codex Black Templars 4th ed, pp. 27-29).
+# Plain-words summaries. The book's entries are more detailed than the rulebook's and take precedence where they differ;
+# anything not listed works as the Warhammer 40,000 rulebook describes.
+items:
+  - {id: adamantine-mantle, name: Adamantine mantle, page: 27, summary: "The wearer does not suffer Instant Death from a weapon whose Strength is at least twice his Toughness; he loses a single Wound instead.", see_also: [shooting.instant-death]}
+  - {id: artificer-armour, name: Artificer armour, page: 27, summary: "Upgrade for a model in power armour: armour save becomes 2+."}
+  - {id: auspex, name: Auspex, page: 27, summary: "If enemy Infiltrators set up within 4D6\" of the bearer, he (and his whole unit) takes a free round of shooting at them before the battle begins, or sounds the alarm if Sentries are in use.", see_also: [usr.infiltrate]}
+  - {id: bionics, name: Bionics, page: 27, summary: "When the model fails a save, roll a D6: on a 6 the wound is ignored. No roll against Instant Death or close combat attacks that allow no armour save."}
+  - id: cenobyte-servitor
+    name: Cenobyte Servitors
+    page: 27
+    summary: "Servitors that accompany a Chaplain. Each one adds +1 (maximum +3 per unit) to the dice roll for the distance of a Righteous Zeal move made by any Infantry squad the Chaplain and his Servitors have joined, lead or are attached to."
+    points:
+      - Each takes up one space in a transport vehicle and fights with a single close combat weapon.
+      - A Chaplain with Cenobyte Servitors, and any squad he is attached to, may not choose any Veteran Skills.
+      - If the Chaplain is removed as a casualty, all his Cenobyte Servitors are removed too.
+    profile: {WS: 4, BS: 3, S: 3, T: 4, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+    see_also: [bt4.righteous-zeal]
+  - {id: chainfist, name: Chainfist, page: 27, summary: "A power fist that rolls 2D6 for armour penetration.", see_also: [assault.special-attacks]}
+  - {id: chapter-banner, name: Chapter Banner, page: 27, summary: "Space Marine units with a model within 12\" may re-roll failed Morale checks. If an enemy model charges and contacts the bearer's unit, every member gains Counter-attack and +1 Attack for that turn. Replaces the effect of the Fighting Company Banner.", see_also: [usr.counter-attack]}
+  - {id: combat-shield, name: Combat shield, page: 27, summary: "5+ invulnerable save in close combat. Does not count toward the model's weapon limit."}
+  - {id: combi-weapon, name: Combi-weapons, page: 27, summary: "A bolter joined to a second weapon. Each Shooting phase fire one or the other, never both; the bolter may fire any number of times, the second weapon once per battle.", covers: [combi-meltagun, combi-plasma-gun, combi-flamer]}
+  - {id: crozius-arcanum, name: Crozius arcanum, page: 27, summary: "Counts as a power weapon.", see_also: [assault.special-attacks]}
+  - {id: crusader-seals, name: Crusader seals, page: 27, summary: "When the model makes a Consolidate move caused by Righteous Zeal, the D6 for distance may be re-rolled; the second roll stands. If the model is part of a unit the whole unit benefits.", points: ["Not in the Armoury: characters have them as standard and squads buy them at +2 points per model in their entries.", "Also works on the pre-game move of the vow Abhor the Witch, Destroy the Witch (p. 25)."], see_also: [bt4.righteous-zeal, core.re-rolls]}
+  - {id: cyclone-missile-launcher, name: Cyclone missile launcher, page: 27, summary: "A missile launcher (frag and krak) for a Terminator, who may fire it and his storm bolter in the same Shooting phase."}
+  - {id: fighting-company-banner, name: Fighting Company Banner, page: 28, summary: "Space Marine units with at least one model within 12\" may re-roll any failed Morale check or Pinning test.", note: "Called the Fighting Company Standard in the Command squad entry (p. 33)."}
+  - id: holy-orb-of-antioch
+    name: Holy Orbs of Antioch
+    page: 28
+    summary: "Once per game the bearer may throw it up to 12\" in the Shooting phase instead of firing a weapon, rolling to hit as normal. If it hits, place the small Blast template over a model in the target unit; it wounds on 2+ whatever the Toughness, with AP 3."
+    points:
+      - A vehicle with an Armour Value that is even partly under the template suffers an automatic glancing hit.
+      - The thrower may still charge in the Assault phase.
+    see_also: [weapons.blast, vehicles.damage-tables]
+  - {id: holy-relic, name: Holy relic, page: 28, summary: "Once per battle, in either player's turn, the bearer may reveal it: all Space Marines within 2D6\" gain +1 Attack for the rest of that turn."}
+  - {id: iron-halo, name: Iron Halo, page: 28, summary: "4+ invulnerable save, usable instead of the armour save. One per army; not for models in Terminator armour or with a rosarius."}
+  - {id: jump-pack, name: Jump pack, page: 28, summary: "The model moves as jump infantry and may Deep Strike where the mission allows it. Not for a character who has a Command squad.", see_also: [unit-types.jump-infantry]}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, page: 28, summary: "Upgrade to a weapon the model already carries: re-roll one failed roll to hit per turn (ranged attacks only, if the weapon has one). Its cost is added to the weapon's, but only the 15-point upgrade counts toward the wargear cap. Grenades cannot be master-crafted."}
+  - {id: narthecium, name: Narthecium, page: 28, summary: "Once per turn the Apothecary lets one friendly non-vehicle model within 6\" ignore a failed save of any sort, except against Instant Death or close combat attacks that ignore armour saves.", points: ["Cannot be used while falling back, locked in close combat or pinned."]}
+  - {id: rosarius, name: Rosarius, page: 28, summary: "4+ invulnerable save, usable instead of the armour save."}
+  - {id: sacred-standard, name: Sacred standard, page: 28, summary: "+1 to the Space Marines' combat resolution score in any assault within 6\" of it. Replaces the effect of the Fighting Company Banner.", see_also: [assault.results]}
+  - {id: servo-arm, name: Servo-arm, page: 28, summary: "One additional close combat attack that counts as a power fist; used for battlefield repairs.", see_also: [bt4.blessing-of-the-omnissiah]}
+  - {id: signum, name: Signum, page: 28, summary: "Each turn, re-roll one missed shooting to-hit roll for the Techmarine or any squad he belongs to or has joined."}
+  - {id: space-marine-bike, name: Space Marine bike, page: 28, summary: "Twin-linked bolters and +1 Toughness; the model moves as a bike. Not for a character who has a Command squad.", see_also: [unit-types.bikes]}
+  - {id: storm-shield, name: Storm shield, page: 28, summary: "4+ invulnerable save in close combat only, instead of the armour save. Cannot be combined with a rosarius or Iron Halo save, and the model never gets the +1 Attack for two close combat weapons."}
+  - {id: teleport-homer, name: Teleport homer, page: 28, summary: "Terminators teleporting in by Deep Strike within 6\" of the bearer do not scatter. The homer must be on the table at the start of the turn; no effect on jump packs, drop pods or other transport."}
+  - {id: terminator-armour, name: Terminator armour, page: 29, summary: "2+ armour save and 5+ invulnerable save. The wearer moves and fires heavy weapons, has Terminator Honours for free, may never sweeping advance, and may always start in reserve and arrive by Deep Strike even if the mission does not use it."}
+  - {id: terminator-honours, name: Terminator Honours, page: 29, summary: "+1 Attack, and Leadership raised to 9 if lower. A single-Wound model that took it from its unit entry cannot take it again from the Armoury."}
+  - {id: thunder-hammer, name: Thunder hammer, page: 29, summary: "A power fist. A model wounded but not killed may not attack until Initiative 1 in the next Assault phase; a vehicle hit also suffers Crew Shaken on top of any other result.", see_also: [assault.special-attacks]}
+  # Items that are described only in unit entries
+  - {id: black-sword, name: The Black Sword, page: 31, summary: "See the Emperor's Champion entry.", rule: bt4.black-sword}
+  - {id: armour-of-faith, name: The Armour of Faith, page: 31, summary: "See the Emperor's Champion entry.", rule: bt4.armour-of-faith}
+  - {id: sword-of-the-high-marshals, name: Sword of the High Marshals, page: 44, summary: "See High Marshal Helbrecht's entry.", rule: bt4.sword-of-the-high-marshals}
+  - {id: servo-harness, name: Servo-harness, page: 36, summary: "See the Techmarine entry.", rule: bt4.servo-harness}
+  - {id: hurricane-bolters, name: Hurricane bolters, page: 42, summary: "Three twin-linked bolters.", rule: bt4.hurricane-bolters}
+  - {id: frag-assault-launchers, name: Frag assault launchers, page: 42, summary: "See the Land Raider Crusader entry.", rule: bt4.frag-assault-launchers}
+vehicle_upgrades:
+  - {id: blessed-hull, name: Blessed Hull, page: 29, summary: "Land Raider Crusader only. Weapons with the Lance rule do not reduce its armour to 12; it always counts as 14.", see_also: [weapons.lance]}
+  - {id: dozer-blade, name: Dozer blade, page: 29, summary: "Re-roll a failed Difficult Terrain test, provided the vehicle moves no more than 6\" that turn."}
+  - {id: extra-armour, name: Extra armour, page: 29, summary: "Crew Stunned results count as Crew Shaken."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 29, summary: "A single krak missile with unlimited range, fired once per battle at BS 4. Counts as an additional main weapon."}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, page: 29, summary: "A storm bolter that counts as an additional defensive weapon."}
+  - {id: power-of-the-machine-spirit, name: Power of the Machine Spirit, page: 29, summary: "When Crew Stunned the tank may still move straight ahead up to its maximum speed. The Machine Spirit may also fire one weapon per turn at BS 2, on top of any the vehicle may normally fire and even when shaken or stunned, if it moved no more than 6\"."}
+  - {id: searchlight, name: Searchlight, page: 29, summary: "Under Night Fighting the vehicle still rolls to pick its target, but a unit it fires at is lit up: other Space Marine units ignore Night Fighting when shooting it that phase. The vehicle can itself be targeted freely in the next enemy turn."}
+  - {id: smoke-launchers, name: Smoke launchers, page: 29, summary: "Once per game, after moving any distance, the vehicle may fire them instead of shooting that turn: penetrating hits on it in the enemy's next Shooting phase count as glancing. Usable when Crew Shaken or Stunned.", see_also: [vehicles.smoke-launchers]}
+general:
+  must_be_modelled: true
+  no_vehicle_upgrade_twice: true      # p. 29

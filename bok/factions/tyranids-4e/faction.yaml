@@ -1,0 +1,173 @@
+# Tyranids: period army list, from Codex Tyranids (4th edition, 2005; 64 pages).
+# Second version of the Tyranid list; the 2001 codex is in factions/tyranids/ (same family).
+# Every number was read from the page images (printed pp. 28-48) and checked against the p. 48 reference page.
+# 'Without Number' is a Gaunt Brood option (unit rule tyr4.without-number in units-troops.yaml), not an army-wide rule.
+faction:
+  id: tyranids-4e
+  name: Tyranids
+  family: tyranids
+  source_label: "Codex Tyranids 4th ed."
+  kind: period
+  source:
+    book: codex-tyranids-4e
+    pdf_page_offset: null         # the scan is bound in reverse order: see pdf_page_map
+    pdf_page_map:
+      order: reversed             # PDF page 1 is the back cover, PDF page 66 the front cover
+      rules:
+        - {printed: "1-24", pdf: "65-42", formula: "pdf = 66 - printed"}
+        - {printed: "26-64", pdf: "41-3", formula: "pdf = 67 - printed"}
+      covers: {front_cover: 66, inside_back_cover_showcase: 2, back_cover: 1}
+      checked_by: "Folios read on the page images of printed pp. 24, 27-33, 35-37 and 39-48; the contents page (PDF 65) lists the same sections; PDF 41 opens a new report and carries no folio, PDF 42 (folio 24) ends mid-sentence."
+    missing_pages: [25]           # background only (second page of Forgotten Fleets); p. 24 ends mid-sentence, p. 26 opens a new report
+    spreads: none                 # every PDF page is a single printed page
+  strategy_rating: 1              # "Tyranids" in battle.strategy-ratings; the codex prints none
+  summary_page: 48
+  usage: Stand-alone army list for standard missions; the book prints no allies or opponent's-consent restriction.
+  status: needs_central_check
+  terminology: {unit: brood, weapon: weapon-symbiote / bio-weapon, upgrade: biomorph, psychic_power: hive mind power}
+  force_organisation:
+    chart: standard               # printed p. 34: compulsory 1 HQ, 2 Troops; optional 1 HQ, 4 Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support
+    slot_changes:
+      - {unit: warrior-brood, slots: [HQ, Elites], when: always, rule: tyr4.leader-beasts}
+      - {unit: warrior-brood, slots: [Fast Attack], when: "the brood buys the Winged biomorph"}
+      - {unit: ripper-swarm, slots: [Fast Attack], when: "the swarm buys the Winged biomorph"}
+      - {unit: carnifex, slots: [Elites], when: "game of 1,500 points or more and the Carnifex costs less than 115 points in total", rule: tyr4.shock-troops}
+    retinues:
+      - {unit: tyrant-guard, attached_to: hive-tyrant, uses_slot: false}
+      - {unit: genestealer-brood, attached_to: broodlord, uses_slot: false, unclear: true, note: "The Broodlord's compulsory 5-11 Genestealers are bought from the Troops entry. The book does not say whether they use a Troops choice; read here as a retinue inside the HQ choice."}
+    limits: {broodlord: "0-1", lictors: "0-1", zoanthropes: "0-1", biovores: "0-1", winged-hive-tyrant: "one per army"}
+  files:
+    armoury: Price of every biomorph, weapon-symbiote and hive mind power for each creature type, gathered from the unit entries.
+    wargear: What each biomorph and close combat symbiote does.
+    weapons: Ranged weapon-symbiote profiles, Spore Mine types and the Warp Blast profiles.
+    psychic: Hive mind powers.
+    examples: The book's worked example creatures (kept as a check on the price tables).
+
+page_map:
+  contents: 1
+  background: "2-27 (p. 25 missing from the scan)"
+  army_special_rules: "28-29"
+  ranged_weapon_symbiotes: 30
+  close_combat_biomorphs_and_hive_mind_powers: 31
+  biomorph_enhancements: "32-33"
+  army_list_intro_and_force_organisation: 34
+  army_list: {hq: "35-36", hq_or_elites: 37, elites: 38, troops: "39-41", fast_attack: "42-43", heavy_support: "44-47"}
+  reference: 48
+  collecting_painting_showcase: "49-64 and inside back cover (skipped)"
+
+army_rules:
+  - id: tyr4.synapse
+    title: The Hive Mind and Synapse Creatures
+    page: 28
+    summary: A brood with at least one model within 12" of a Synapse Creature (and the Synapse Creature itself) never falls back and automatically passes every Leadership-based test, except Psychic tests and target-selection tests.
+    range_inches: 12
+    points:
+      - A brood that is already falling back may rally as soon as it comes within synapse range, ignoring the usual conditions for regrouping (such as enemies within 6"). Regrouping still happens only at the start of the turn, so the brood can be run down or trapped before then.
+      - "Broods in synapse range, Synapse Creatures included, ignore Instant Death from weapons whose Strength is double their Toughness. Ripper Swarms do not get this protection."
+      - In the Shooting phase a Synapse Creature may set off every Spore Mine within 24", choosing one mine of each cluster as the starting point. This is its shooting attack, so it cannot also fire or use another power that phase; the rest of its brood may shoot at something else.
+    synapse_creatures: [hive-tyrant, broodlord, warrior-brood, "zoanthropes (only those that buy the power)"]
+    see_also: [usr.fearless, morale.regroup, shooting.instant-death, tyr4.instinctive-behaviour, tyr4.spore-mines]
+
+  - id: tyr4.instinctive-behaviour
+    title: Instinctive Behaviour
+    page: 28
+    summary: A brood that starts its Movement phase with every model more than 12" from a Synapse Creature, and is neither falling back nor locked in combat, must either pass a Leadership test to act freely or Lurk.
+    points:
+      - "To move: take a Leadership test at the start of the brood's Movement phase. Pass and it acts normally; fail and it falls back as if it had failed a Morale check."
+      - "Lurk: the brood stays where it is and may shoot. Unless it is a monstrous creature it adds +1 to any cover save it has. A lurking brood cannot claim objectives or table quarters."
+      - Tyranids fall back toward the nearest Synapse Creature; with none on the table they fall back toward the nearest Tyranid table edge.
+      - Broods are handled one at a time.
+    exempt: [genestealer-brood, broodlord, biovores, ripper-swarm, spore-mine-cluster, lictors, carnifex, hive-tyrant]
+    exempt_note: "Genestealers and Biovores use Brood Telepathy; Ripper Swarms and Spore Mines are Mindless; Lictors, Carnifexes and Hive Tyrants are Fearless (and a Tyrant is itself a Synapse Creature)."
+    see_also: [core.leadership-test, morale.fall-back, shooting.cover-saves, battle.scoring-units, tyr4.synapse]
+
+  - id: tyr4.move-through-cover
+    title: Move Through Cover
+    page: 28
+    summary: Every Tyranid has the rulebook's Move Through Cover rule.
+    see_also: [usr.move-through-cover]
+
+  - id: tyr4.living-ammunition
+    title: Living Ammunition
+    page: 28
+    summary: A weapon with living ammunition may re-roll any failed roll to wound.
+    weapons: [devourer, fleshborer]
+    see_also: [shooting.roll-to-wound, core.re-rolls]
+
+  - id: tyr4.spore-mines
+    title: Spore Mine Clusters
+    page: "28-29"
+    summary: Spore Mines are floating bombs, fired by Biovores, dropped as Fast Attack clusters or grown from spore cysts. Once on the table a cluster drifts at random and blows up when it touches the enemy.
+    points:
+      - "Shooting: a Biovore brood fires one mine per Biovore as a barrage - Range 48\", Heavy 1, Strength and AP set by the mine type bought. Mark the landing point with a Spore Mine model."
+      - "Detonation: if a mine touches an enemy for any reason, or an enemy unit or vehicle fires while within 2\" of it, the cluster explodes at the end of that phase. One mine going off sets off every other mine of its cluster, wherever they are."
+      - "Resolving it: put a Blast marker over the mine in contact, with no scatter, and work it out as a barrage with as many templates as the cluster has mines; then remove the mines."
+      - "A shot that scatters clear of the enemy leaves a mine on the table at that point, with the rest of the cluster placed touching it."
+      - "A mine reduced to 0 Wounds or otherwise killed explodes in the same way. A cluster is one target for shooting."
+      - "Mindless: a cluster is Fearless, and cannot hold table quarters or objectives or count as a scoring unit."
+      - "Movement: each turn a cluster drifts D6\" in the direction of the Scatter dice; on a hit the Tyranid player chooses the direction. Mines may move within 1\" of enemy models and vehicles but never make assault moves."
+    launch_profile: {range: 48, S: varies, AP: varies, type: Heavy 1, traits: [weapons.barrage]}
+    unclear: true
+    note: "The Ld of a Spore Mine is printed as 10 in the Spore Mine Cluster entry (p. 43) and as 5 in the Biovore entry (p. 45) and on the reference page (p. 48). It does not matter in play because clusters are Fearless. Each entry keeps its own printed value."
+    see_also: [weapons.barrage, weapons.multiple-barrage, weapons.blast, core.scatter, usr.fearless, battle.scoring-units, tyr4.synapse]
+
+  - id: tyr4.weapon-symbiotes
+    title: Ranged weapon-symbiotes
+    page: 30
+    summary: A bio-weapon's range and AP are fixed by the weapon, but its Strength and number of shots come from the creature carrying it.
+    points:
+      - "Strength: the creature's own Strength (toxin sacs count) with the weapon's modifier, up to the weapon's printed maximum."
+      - "Assault X: one shot per Attack on the creature's basic profile; Assault 2X fires two per Attack. Bonus attacks from talons, charging or crushing claws never add shots."
+      - A creature with two or more ranged bio-weapons fires only one per Shooting phase; a monstrous creature may fire two.
+      - Two copies of the same ranged symbiote on one creature count as a single twin-linked weapon.
+      - Worked example in the book - a Gaunt (1 Attack) with a devourer fires 2 shots, a Warrior (2 Attacks) fires 4.
+    see_also: [weapons.assault, weapons.twin-linked, unit-types.monstrous-creatures, tyr4.living-ammunition]
+
+  - id: tyr4.biomorphs
+    title: Biomorphs
+    page: "31-32"
+    summary: Biomorphs are grown-in upgrades bought from each creature's own list. They never stop the creature using its weapon-symbiotes, and no creature may take the same biomorph twice.
+    points:
+      - A biomorph that raises a characteristic changes the basic profile rather than acting as a modifier (a Gaunt with Initiative adrenal glands simply has Initiative 5).
+      - Close combat biomorphs work only in an assault, and a creature uses all of them at once rather than choosing one.
+      - Biomorphs and bio-weapons normally have to be shown on the model (p. 34).
+      - "Where an entry prints two prices for a weapon-symbiote, the second applies when the creature also has toxin sacs."
+    see_also: [core.characteristics, tyr4.weapon-symbiotes]
+
+  - id: tyr4.hive-mind-powers
+    title: Hive Mind Powers
+    page: 31
+    summary: Any creature with a hive mind power counts as a psyker. A power needs a Psychic test only if its description says so, and only those powers can be stopped by enemy psykers or wargear.
+    points:
+      - "Powers that need a test: Catalyst, the focused Warp Blast, and extending Catalyst with a bonesword."
+    see_also: [characters.psychic-powers, characters.perils]
+
+  - id: tyr4.fleet-of-claw
+    title: Fleet of Claw / Fleet of Wing
+    page: "39, 40, 43"
+    summary: The rulebook's Fleet rule under Tyranid names - Fleet of Claw for Genestealers and Gaunts, Fleet of Wing for Gargoyles.
+    units_with: [genestealer-brood, gaunt-brood, gargoyle-brood]
+    see_also: [usr.fleet]
+
+  - id: tyr4.brood-telepathy
+    title: Brood Telepathy
+    page: "39, 45"
+    summary: Genestealer and Biovore broods outside synapse range do not use Instinctive Behaviour; they take Morale checks and Pinning tests like ordinary troops.
+    units_with: [genestealer-brood, biovores]
+    see_also: [tyr4.instinctive-behaviour, morale.morale-check, weapons.pinning]
+
+  - id: tyr4.non-scoring
+    title: Non-scoring creatures
+    page: "29, 38, 41, 44"
+    summary: Lictors (Loner), Ripper Swarms (Mindless), Zoanthropes (Living Artillery) and Spore Mine Clusters can never capture table quarters, hold objectives or count as scoring units.
+    units_with: [lictors, ripper-swarm, zoanthropes, spore-mine-cluster]
+    see_also: [battle.scoring-units]
+
+  - id: tyr4.deep-strike
+    title: Deep Strike
+    page: "42, 43"
+    summary: Raveners and Gargoyles may arrive by Deep Strike in missions that use that rule. Spore Mine Clusters (p. 43) and Lictors (p. 38) always arrive by Deep Strike, whatever the mission.
+    units_with: [ravener-brood, gargoyle-brood, spore-mine-cluster, lictors]
+    see_also: [battle.mission-special-rules, tyr4.spore-mines]
+
+examples_note: Worked example creatures printed in the army list are recorded in examples.yaml.

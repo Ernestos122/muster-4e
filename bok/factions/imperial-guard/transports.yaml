@@ -1,0 +1,31 @@
+# Imperial Guard transport (Codex Imperial Guard, p. 45). Numbers read from the page image.
+# A Chimera is always bought as a transport upgrade for another unit (+70 points plus its weapons),
+# uses no Force Organisation slot and may only carry that unit and independent characters who join it.
+units:
+  - id: chimera
+    name: Chimera
+    title: "Chimera (Codex Imperial Guard 2003)"
+    slot: Transport
+    page: 45
+    unit_type: vehicle
+    vehicle: {points: 70, points_note: "Plus weapons: at least 80 with the compulsory turret weapon", front: 12, side: 10, rear: 10, BS: 3, type: [tank], crew: Imperial Guard, transport: 12, fire_points: "Six hull lasguns, plus one model from the top hatch", access_points: "The ramp at the rear of the hull"}
+    equipment: [hull-lasguns]
+    options:
+      - {id: turret-weapon, kind: add, required: true, choices: [{item: multi-laser, points: 10}, {item: heavy-flamer, points: 10}, {item: heavy-bolter, points: 10}]}
+      - {id: hull-weapon, kind: add, choices: [{item: heavy-flamer, points: 5}, {item: heavy-bolter, points: 5}], note: "The entry says it 'may also have' a hull weapon, so this is optional"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [camo-netting, extra-armour, hunter-killer-missile, improved-comms, mine-sweeper, pintle-storm-bolter, pintle-heavy-stubber, rough-terrain-modification, searchlight, smoke-launchers, track-guards]}
+    rules: [vehicles.transports, ig.chimera-fire-points, ig.amphibious]
+    notes:
+      - Carries up to 12 models. Ogryns count as two each.
+      - Units that may buy one are command-platoon, infantry-platoon and heavy-weapons-platoon (for the Command squad), hardened-veterans, ogryns, storm-troopers, techpriest-enginseers, armoured-fist-squad (compulsory) and Last Chancers sub-units.
+    unit_rules:
+      - id: ig.chimera-fire-points
+        title: Chimera fire points
+        page: 45
+        summary: The six lasguns built into the hull may be fired only by passengers. In addition, one passenger may fire his own weapon from the top hatch, but the Chimera then counts as open-topped against shooting attacks in the next enemy turn.
+        see_also: [vehicles.passengers-firing, vehicles.open-topped]
+      - id: ig.amphibious
+        title: Amphibious
+        page: 45
+        summary: A Chimera treats every water feature as clear terrain when it moves.
+        see_also: [vehicles.terrain]

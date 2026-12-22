@@ -1,0 +1,37 @@
+# Blood Angels Troops (Codex Blood Angels, p. 8). All numbers read from page images.
+# Parent unit used unchanged (named on p. 8): tactical-squad.
+units:
+  - id: blood-angels-scout-squad
+    name: Blood Angels Scout Squad
+    slot: Troops
+    page: 8
+    inherits: scout-squad
+    replaces_parent: false          # an extra variant; the full parent Scout squad stays as a 0-1 choice below
+    changes:
+      name: Blood Angels Scout Squad
+      profiles:                     # printed in full; the Scout line is the same as the parent's
+        - {name: Scout, points: 13, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+        - {name: Veteran Scout Sergeant, points: "+13", upgrade_cost: 13, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "4+"}
+      options_removed: [heavy-weapon, sergeant-honours]
+      options_changed:
+        - {id: scout-weapon, kind: swap, who: any, gives_up: [bolt-pistol, close-combat-weapon], choices: [{item: bolter, points: 0}, {item: shotgun, points: 0}]}   # no sniper rifles
+      options_added:
+        - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Scout Sergeant, takes: [terminator-honours], points: 13, unlocks: armoury}
+      transport_removed: [drop-pod]
+      rules_added: [ba.veteran-sergeants]
+    notes:
+      - Size, basic weapons and grenade costs are as the parent Scout squad (Sergeant and 4-9 Scouts; frag +1, krak +2 per model).
+      - Keeps Infiltrate and Move Through Cover.
+      - No heavy weapon and no sniper rifles. No drop pod option is printed.
+      - The veteran upgrade costs the same +13 as the parent's Sergeant honours and gives the same things.
+
+  - id: scout-squad
+    name: Space Marine Scout Squad
+    slot: Troops
+    page: 8
+    inherits: scout-squad
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+    notes:
+      - Only one Scout squad in the army may use the full parent options (ba.scouts).

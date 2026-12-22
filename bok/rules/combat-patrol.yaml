@@ -1,0 +1,99 @@
+# BOK rules reference: Combat Patrol (Warhammer 40,000 4th edition)
+# Short-form 40K from the Dark Millennium section of the rulebook: 400-point
+# patrols, one mission, the full main rules otherwise. The army builder can
+# validate a patrol against patrol.army-limitations.
+#
+# Pages read as images: printed 168-169 (introduction) and 182-183 (rules).
+# Skipped: the quotation box and artwork on p.182, the battle photograph on
+# p.183, and pp.184 onward (Painting Patrols and instant-terrain advice:
+# painting and modelling, no rules).
+
+chapter:
+  id: patrol
+  title: Combat Patrol
+  source: {book: core-rulebook-4e, pages: "168-169, 182-183"}
+  sequence:
+    - {step: 1, rule: patrol.army-limitations, also: [patrol.codex-exceptions]}
+    - {step: 2, rule: patrol.mission}
+
+rules:
+  - id: patrol.overview
+    title: What Combat Patrol is
+    page: "168, 182"
+    summary: A fast game between two small patrols, each of roughly two squads and a light vehicle, meant to finish in about forty minutes or less. It is not a cut-down ruleset; all the normal rules apply to the armies players already own.
+    points:
+      - The rulebook pitches it at lunch-break games, at new players starting with a small force, and at veterans trying out a second army.
+    see_also: [patrol.army-limitations, patrol.mission]
+
+  - id: patrol.army-limitations
+    title: Army limitations
+    page: 182
+    summary: Each patrol is at most 400 points and must obey every restriction in the table. The game uses the Combat Patrol mission and is ideally played on a 4' x 4' area.
+    limits:
+      points_limit: 400
+      troops_compulsory: 1
+      hq_maximum: 1
+      max_wounds_per_model: 2
+      special_characters: false
+      two_plus_saves: false
+      vehicle_total_armour_maximum: 33
+      ordnance_weapons: false
+      table_size: "4' x 4'"
+    table:
+      columns: [restriction, detail]
+      rows:
+        - [Points, "No more than 400 points"]
+        - [Troops, "Must include one Troops choice"]
+        - [HQ, "May include one HQ choice, never more than one (none is compulsory)"]
+        - [Other choices, "Remaining points may be spent anywhere in the Codex"]
+        - [Wounds, "No model may have more than 2 Wounds"]
+        - [Special characters, "Not allowed"]
+        - [Saves, "No 2+ saves"]
+        - [Vehicle armour, "No vehicle whose total Armour Value is greater than 33. Total = Front + Side + Rear, counting the Side value once"]
+        - [Ordnance, "No ordnance weapons"]
+        - [Mission, "Games use the Combat Patrol mission"]
+        - [Table, "Ideally a 4' x 4' area"]
+    points:
+      - The printed list gives no other Force Organisation limits; apart from one Troops choice and at most one HQ, points go wherever the player likes.
+      - "The 2+ save ban is printed simply as 'No 2+ Saves', without saying whether it covers invulnerable or cover saves as well as armour."
+    see_also: [battle.choose-forces, battle.force-organisation, vehicles.profile, weapons.ordnance, patrol.codex-exceptions]
+
+  - id: patrol.codex-exceptions
+    title: Exceptions for awkward army lists
+    page: 182
+    summary: The limitations do not fit every Codex, so sensible exceptions are expected as long as they stay within the spirit of the game.
+    points:
+      - "Printed example: an Imperial Guard Armoured Fist squad is a Troops choice that normally needs an Infantry platoon first. In Combat Patrol it may be taken on its own."
+      - If the only Troops selection open to an army includes a compulsory character who breaks a limitation, take the unit without that character and do not pay for him.
+      - "Printed example: a Kroot Carnivore Kindred has a compulsory 3-Wound Shaper, and Carnivores are the only Troops choice of a stand-alone Kroot Mercenary army. Field the Kindred without the Shaper."
+    see_also: [patrol.army-limitations, patrol.beware-oddities]
+
+  - id: patrol.beware-oddities
+    title: Beware oddities
+    page: 182
+    summary: Combat Patrol uses the main rules at a size they were not written for, so odd situations must be settled on the spot using three steps.
+    points:
+      - First ask whether an existing Warhammer 40,000 rule can serve as a precedent.
+      - Then ask what the most reasonable outcome would be.
+      - "Failing that, agree on the two most likely outcomes and roll a D6: 1-3 the first solution applies, 4-6 the second."
+    see_also: [core.dice]
+
+  - id: patrol.mission
+    title: Combat Patrol mission
+    page: 183
+    summary: Two patrols run into each other in disputed ground. Each tries to destroy the other while keeping its own losses down; the higher Victory Points total wins.
+    setup:
+      - Both players roll a D6. The higher scorer chooses his deployment zone.
+      - Units must be deployed within 12" of the table edge.
+      - The higher scorer deploys one unit in his zone, then players alternate one unit at a time until both entire forces are on the table.
+      - Roll for first turn. The highest scorer chooses to go first or second.
+    objectives:
+      - Eliminate the enemy without losing too much of your own strength.
+      - The player with the highest Victory Points total wins the game.
+    special_rules: [battle.mission-special-rules, battle.victory-points]
+    special_rules_printed: [Infiltrate, Victory Points]
+    reserves: None printed; both forces deploy in full at the start.
+    game_length: Six turns
+    unclear: true
+    note: "The set-up says only that the higher scorer chooses 'his deployment zone' and that units deploy within 12\" of 'the table edge'. It does not say that the opponent takes the opposite edge, though that is the evident intent. The mission also says the highest Victory Points total wins, with no mention of the 10% draw band in battle.victory-points."
+    see_also: [battle.mission-special-rules, battle.victory-points, battle.scoring-units, battle.deployment, usr.infiltrate, core.first-turn, patrol.army-limitations]

@@ -1,0 +1,21 @@
+# Cursed Founding Heavy Support (Chapter Approved 2004, p. 5). Vehicles pay for a Chapter Trait only
+# where the trait prints a vehicle price (Apparitions, +10).
+_veh: &veh {limit_added: "0-1", rules_removed: [sm3.drop-pods], rules_added: [cf.ill-fated, cf.chapter-traits]}
+units:
+  - id: devastator-squad
+    name: Devastator Squad
+    title: "Devastator Squad (Chapter Approved 2004)"
+    slot: Heavy Support
+    page: 5
+    inherits: devastator-squad
+    changes:
+      transport_removed: [razorback]
+      rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods]
+      rules_added: [cf.ill-fated, cf.chapter-traits]
+    notes:
+      - May not be mounted in a Razorback.
+  - {id: land-raider, name: Land Raider, title: "Land Raider (Chapter Approved 2004)", slot: Heavy Support, page: 5, limit: "0-1", inherits: land-raider, changes: *veh}
+  - {id: predator-annihilator, name: Predator Annihilator, title: "Predator Annihilator (Chapter Approved 2004)", slot: Heavy Support, page: 5, limit: "0-1", inherits: predator-annihilator, changes: *veh}
+  - {id: predator-destructor, name: Predator Destructor, title: "Predator Destructor (Chapter Approved 2004)", slot: Heavy Support, page: 5, limit: "0-1", inherits: predator-destructor, changes: *veh}
+  - {id: vindicator, name: Vindicator, title: "Vindicator (Chapter Approved 2004)", slot: Heavy Support, page: 5, limit: "0-1", inherits: vindicator, changes: *veh}
+  - {id: whirlwind, name: Whirlwind, title: "Whirlwind (Chapter Approved 2004)", slot: Heavy Support, page: 5, limit: "0-1", inherits: whirlwind, changes: *veh}

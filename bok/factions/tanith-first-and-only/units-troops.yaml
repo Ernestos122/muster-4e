@@ -1,0 +1,83 @@
+# Tanith First-and-Only Troops (Chapter Approved 2003, p. 13). All numbers read from the page image at
+# 150 dpi and re-read on 2x crops of both tables. `platoon` and `sub_unit_of` work as in the parent list.
+units:
+  - id: tanith-infantry-platoon
+    name: Tanith Infantry Platoon
+    slot: Troops
+    slot_note: "One Troops choice made of this Command Section plus 2-5 Tanith Infantry Squads."
+    page: 13
+    unit_type: infantry
+    requires_unit: gaunts-command-hq
+    # The fields below describe the platoon's Command Section: 40 points for the Lieutenant and four Guardsmen.
+    profiles:
+      - {name: Guardsman, points: 0, included: true, printed_points: "-", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Lieutenant, points: 40, points_note: "Whole Command Section", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 5, text: "Command Section: one Lieutenant and four Guardsmen, 40 points"}
+    composition:
+      - {profile: Lieutenant, min: 1, max: 1, role: Officer}
+      - {profile: Guardsman, min: 4, max: 4, note: "One may become a Veteran Sergeant"}
+    equipment: [camo-cloak, lasgun, frag-grenades]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: []
+        gives_up_note: Not stated in the article.
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 8}, {item: plasma-gun, points: 8}, {item: grenade-launcher, points: 8}, {item: long-las, points: 5}]
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Guardsman
+        choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: autocannon, points: 15}]
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 10}
+      - {id: veteran-sergeant, kind: upgrade, who: {models: 1}, applies_to: Guardsman, becomes: Veteran Sergeant, points: 10, unlocks: armoury}
+      - {id: officer-armoury, kind: armoury, who: {named: Lieutenant}}
+    rules: [characters.types, tan.platoon-leadership, tan.camo-cloak, tan.absolute-direction, tan.tanith-knife, tan.infiltrate, ig3.infantry-platoons, ig3.heavy-weapon-teams]
+    platoon:
+      counts_as: One Troops choice
+      command_squad: this entry
+      sub_units:
+        - {unit: tanith-infantry-squad, min: 2, max: 5}
+    notes:
+      - "Smallest platoon: 40 + 2 x 70 = 180 points for 25 models."
+      - The Lieutenant and the Veteran Sergeant each have a free Trademark Item (tan.tanith-knife).
+      - The entry does not offer the lasgun-for-pistol swap or a Chimera, both of which the parent Command Section has.
+
+  - id: tanith-infantry-squad
+    name: Tanith Infantry Squad
+    printed_name: Infantry Squad
+    slot: Troops
+    sub_unit_of: [tanith-infantry-platoon]
+    slot_note: Bought only as part of a Tanith Infantry Platoon (2-5 per platoon).
+    page: 13
+    unit_type: infantry
+    squad_points: 70
+    profiles:
+      - {name: Guardsman, points: 0, included: true, printed_points: "-", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Sergeant, printed_name: Led by Sergeant, points: 70, points_note: "Whole squad", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Veteran Sergeant, printed_name: Led by Vet.S., points: 80, points_note: "Whole squad", upgrade_cost: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 10, max: 10, text: "One Sergeant and nine Guardsmen. 70 points, or 80 led by a Veteran Sergeant"}
+    composition:
+      - {profile: Sergeant, min: 1, max: 1}
+      - {profile: Guardsman, min: 9, max: 9}
+    equipment: [camo-cloak, lasgun, frag-grenades]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: []
+        gives_up_note: Not stated in the article.
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 8}, {item: plasma-gun, points: 8}, {item: grenade-launcher, points: 8}, {item: long-las, points: 5}]
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Guardsman
+        choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: autocannon, points: 15}]
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury}
+    rules: [tan.camo-cloak, tan.absolute-direction, tan.tanith-knife, tan.infiltrate, ig3.infantry-platoons, ig3.heavy-weapon-teams]
+    notes:
+      - Only a Veteran Sergeant may use the Armoury.
+      - No transport option.

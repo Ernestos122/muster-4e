@@ -1,0 +1,16 @@
+# Death Korps of Krieg HQ (Chapter Approved 2003, p. 24). The Command Platoon is the parent entry unchanged
+# apart from the compulsory Commissar.
+units:
+  - id: commissar
+    name: Commissar
+    title: "Commissar (Chapter Approved 2003)"
+    slot: HQ
+    limit: "1-5"
+    page: 24
+    inherits: commissar
+    replaces_parent: true
+    changes:
+      limit: "1-5"
+      rules_added: [dkk.commissars]
+    notes:
+      - The Command HQ and every Command Section must have a Commissar, up to five in all.

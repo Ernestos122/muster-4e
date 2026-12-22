@@ -1,0 +1,294 @@
+page: 16
+source: 'Read from the second Daemonhunters scan (codex-daemonhunters-alt, PDF p. 17). That scan is low resolution: prices are clear, the small footnote numbers are not all legible.'
+rules:
+  max_weapons: 2
+  max_two_handed: 1
+  wargear_points_cap: 100
+  no_duplicate_items: true
+  terminator_armour_only_marked_items: true
+  must_be_modelled: true
+  acolyte_allowance: 15
+  grey_knights_in_power_armour: May only choose items from the Wargear list
+  restriction_notes:
+    1: Inquisitors and Inquisitor Lords only
+    2: Inquisitors, Inquisitor Lords and Grey Knight Heroes only
+    3: Inquisitors, Inquisitor Lords and Grey Knights only
+    4: A storm shield counts as a single-handed weapon
+    5: Grey Knight vehicles only
+  footnotes:
+    id: dh-armoury-footnotes
+    name: Armoury footnote numbers
+    unclear: true
+    note: Which footnote number sits on each item was read from a low-resolution scan; restriction_note values are probable, not certain. The Daemonhammer footnote could not be read.
+  notes:
+  - Nemesis force weapons count as one-handed (Q&A).
+  - Terminator armour and artificer armour are bought outright, not as upgrades to power armour (Q&A).
+  - Weapon prices are not split by Wounds or by Strength; an Inquisitor pays the same as a Grey Knight (Q&A).
+single_handed_weapons:
+- id: anointed-weapon
+  name: Anointed weapon
+  points: 20
+  terminator: true
+  restriction_note: 1
+  army_limit: 1
+- id: bolt-pistol
+  name: Bolt pistol
+  points: 1
+- id: chainfist
+  name: Chainfist
+  points: 30
+  terminator: true
+  requires: terminator-armour
+- id: close-combat-weapon
+  name: Close combat weapon
+  points: 1
+- id: daemonhammer
+  name: Daemonhammer
+  points: 30
+  terminator: true
+  army_limit: 1
+  restriction_note_unread: true
+- id: force-weapon
+  name: Force weapon
+  points: 40
+  terminator: true
+  restriction_note: 2
+- id: hellpistol
+  name: Hellpistol
+  points: 1
+- id: lightning-claw
+  name: Lightning claw (single)
+  points: 25
+  terminator: true
+- id: lightning-claws-pair
+  name: Lightning claws (pair)
+  points: 30
+  terminator: true
+  counts_as_weapons: 2
+- id: needle-pistol
+  name: Needle pistol
+  points: 5
+  restriction_note: 1
+- id: null-rod
+  name: Null rod
+  points: 20
+  terminator: true
+  restriction_note: 1
+- id: plasma-pistol
+  name: Plasma pistol
+  points: 15
+- id: power-fist
+  name: Power fist
+  points: 25
+  terminator: true
+- id: power-weapon
+  name: Power weapon
+  points: 15
+  terminator: true
+- id: storm-shield
+  name: Storm shield
+  points: 10
+  terminator: true
+  restriction_note: 4
+- id: thunder-hammer
+  name: Thunder hammer
+  points: 25
+  terminator: true
+two_handed_weapons:
+- id: bolter
+  name: Bolter
+  points: 1
+- id: combi-flamer
+  name: 'Combi-weapon: bolter-flamer'
+  points: 10
+  terminator: true
+- id: combi-grenade-launcher
+  name: 'Combi-weapon: bolter-grenade launcher'
+  points: 10
+  terminator: true
+- id: combi-plasma-gun
+  name: 'Combi-weapon: bolter-plasma gun'
+  points: 15
+  terminator: true
+- id: combi-meltagun
+  name: 'Combi-weapon: bolter-meltagun'
+  points: 15
+  terminator: true
+- id: combi-needle-pistol
+  name: 'Combi-weapon: bolter-needle pistol'
+  points: 10
+  terminator: true
+- id: eviscerator
+  name: Eviscerator
+  points: 25
+  terminator: true
+  restriction_note: 3
+- id: hellgun
+  name: Hellgun
+  points: 2
+- id: incinerator
+  name: Incinerator
+  points: 20
+  terminator: true
+  restriction_note: 2
+- id: psycannon
+  name: Psycannon
+  points: 30
+  terminator: true
+  restriction_note: 2
+- id: storm-bolter
+  name: Storm bolter
+  points: 10
+  terminator: true
+wargear:
+- id: artificer-armour
+  name: Artificer armour
+  points: 15
+- id: auspex
+  name: Auspex
+  points: 2
+  terminator: true
+- id: bionics
+  name: Bionics
+  points: 10
+  terminator: true
+- id: carapace-armour
+  name: Carapace armour
+  points: 5
+- id: consecrated-scrolls
+  name: Consecrated scrolls
+  points: 5
+  terminator: true
+  restriction_note: 1
+- id: digital-weapons
+  name: Digital weapons
+  points: 10
+  restriction_note: 1
+- id: emperors-tarot
+  name: Emperor's tarot
+  points: 15
+  terminator: true
+  restriction_note: 1
+- id: frag-grenades
+  name: Frag grenades
+  points: 1
+- id: grimoire-of-true-names
+  name: Grimoire of true names
+  points: 10
+  terminator: true
+  restriction_note: 2
+- id: holy-relic
+  name: Holy relic
+  points: 30
+  terminator: true
+  restriction_note: 3
+- id: icon-of-the-just
+  name: Icon of the just
+  points: 25
+  terminator: true
+  restriction_note: 2
+- id: krak-grenades
+  name: Krak grenades
+  points: 2
+- id: master-crafted-weapon
+  name: Master-crafted weapon
+  points: 15
+  terminator: true
+- id: melta-bombs
+  name: Melta bombs
+  points: 5
+- id: power-armour
+  name: Power armour
+  points: 10
+- id: purity-seals
+  name: Purity seals
+  points: 5
+- id: psycannon-bolts
+  name: Psycannon bolts
+  points: 10
+  terminator: true
+  restriction_note: 3
+- id: psychic-hood
+  name: Psychic hood
+  points: 20
+  terminator: true
+  restriction_note: 2
+- id: refractor-field
+  name: Refractor field
+  points: 15
+- id: sacred-incense
+  name: Sacred incense
+  points: 10
+  terminator: true
+  restriction_note: 2
+- id: targeter
+  name: Targeter
+  points: 1
+- id: terminator-armour
+  name: Terminator armour
+  points: 20
+  restriction_note: 1
+  text: Does not include weapons
+- id: teleport-homer
+  name: Teleport homer
+  points: 10
+  terminator: true
+- id: unguents-of-warding
+  name: Unguents of warding
+  points: 10
+  terminator: true
+  restriction_note: 3
+aliases:
+- id: combi-weapon
+  name: Combi-weapon (any of the five)
+  points:
+  - 10
+  - 15
+  note: Kept so existing unit entries resolve; see the five combi-weapons above
+psychic_power_costs:
+  banishment: 20
+  destroy-daemon: 15
+  hammerhand: 10
+  holocaust: 20
+  sanctuary: 15
+  scourging: 20
+  word-of-the-emperor: 10
+vehicle_upgrades:
+- id: blessed
+  name: Blessed
+  points: 10
+  only: Grey Knight vehicles
+- id: dozer-blade
+  name: Dozer blade
+  points: 5
+- id: extra-armour
+  name: Extra armour
+  points: 5
+- id: hunter-killer-missile
+  name: Hunter-killer missile
+  points: 15
+- id: pintle-storm-bolter
+  name: Pintle-mounted storm bolter
+  points: 10
+- id: vehicle-psycannon-bolts
+  name: Psycannon bolts (vehicle)
+  points: 10
+- id: sacred-hull
+  name: Sacred hull
+  points: 15
+- id: searchlight
+  name: Searchlight
+  points: 1
+- id: smoke-launchers
+  name: Smoke launchers
+  points: 3
+vehicle_upgrade_rules:
+  no_duplicate_upgrades: true
+  must_be_modelled: true
+  transports_allowed:
+  - dozer-blade
+  - extra-armour
+  - hunter-killer-missile
+  - pintle-storm-bolter
+  - searchlight
+  - smoke-launchers

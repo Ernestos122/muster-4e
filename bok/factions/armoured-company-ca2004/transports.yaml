@@ -1,0 +1,18 @@
+# Chimera (Chapter Approved 2004, Vehicle Inventory, p. 28). Transport for Storm Troopers and Armoured
+# Fist squads, and one of the Reconnaissance Section's vehicles.
+units:
+  - id: chimera
+    name: Chimera
+    title: "Chimera (Chapter Approved 2004)"
+    slot: Transport
+    page: 28
+    inherits: chimera
+    changes:
+      vehicle_checked: "70 points, armour 12/10/10, BS 3, tank: as the parent"
+      options_changed:
+        - {id: vehicle-upgrades, allowed: [camo-netting, extra-armour, hunter-killer-missile, pintle-heavy-stubber, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers], note: "No mine sweeper or improved comms"}
+      rules_not_printed: [ig.chimera-fire-points, ig.amphibious]
+    notes:
+      - "Turret weapon (compulsory): multi-laser, heavy flamer or heavy bolter, each +10. Optional hull heavy bolter or heavy flamer +5."
+      - Carries 12 models; Ogryns and models in Terminator armour count as two. An independent character who joins a unit that has a Chimera may ride in it.
+      - The article prints no fire point, hull lasgun or amphibious rules for the Chimera. The parent's are kept.

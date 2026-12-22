@@ -1,0 +1,92 @@
+# Blood Angels Troops (Codex Blood Angels 2007 PDF, army list p. 21).
+# Profiles and points checked against the page image and the p. 26 summary.
+# Troops are these two squads only; Scouts are printed under Elites.
+units:
+  - id: assault-squad
+    name: Assault Squad
+    title: "Assault Squad (Codex Blood Angels 2007)"
+    slot: Troops
+    page: 21
+    unit_type: jump-infantry
+    squad_points: 140
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Space Marine, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, sizes_allowed: [5, 10], text: "1 Veteran Sergeant and 4 Space Marines for 140 points; five more Space Marines for +110 points"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Space Marine, min: 4, max: 9}
+    extra_models: {profile: Space Marine, block: 5, points: 110}
+    equipment: [power-armour, jump-pack, bolt-pistol, frag-grenades, krak-grenades, chainsword]
+    options:
+      - {id: plasma-pistols, kind: swap, who: {models: 2}, from_profile: Space Marine, gives_up: [bolt-pistol], takes: [plasma-pistol], points_per_model: 15}
+      - {id: sergeant-plasma-pistol, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - id: sergeant-weapon
+        kind: swap
+        who: {named: Veteran Sergeant}
+        gives_up: [chainsword]
+        choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Veteran Sergeant}, takes: [melta-bombs], points: 5}
+      - {id: sergeant-combat-shield, kind: add, who: {named: Veteran Sergeant}, takes: [combat-shield], points: 10}
+      - {id: remove-jump-packs, kind: swap, who: all, gives_up: [jump-pack], points: 0, effect: "Unit type becomes infantry; unlocks a free Drop Pod or Blood Angels Rhino"}
+    transport:
+      - {unit: drop-pod, points: 0, requires: {option: remove-jump-packs}}
+      - {unit: rhino, points: 0, requires: {option: remove-jump-packs}}
+    rules: [usr.and-they-shall-know-no-fear, ba4.combat-squads, ba4.deep-strike]
+    notes:
+      - The extra five Space Marines come as a block for +110 points; the squad is 5 or 10 strong.
+      - A squad that removes its jump packs gets a Drop Pod or Blood Angels Rhino at no additional cost and pays only for the Rhino's options (p. 25).
+      - The only special weapons are plasma pistols; there are no flamers or meltaguns in this entry.
+      - The Sergeant's combat shield is +10 points here; Veterans pay +5 (p. 20).
+      - A ten-man squad may split into Combat Squads.
+      - Each squad earns one free Death Company model, whose price is built into the squad's cost (p. 14).
+
+  - id: tactical-squad
+    name: Tactical Squad
+    title: "Tactical Squad (Codex Blood Angels 2007)"
+    slot: Troops
+    page: 21
+    unit_type: infantry
+    squad_points: 115
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Space Marine, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, sizes_allowed: [5, 10], text: "1 Veteran Sergeant and 4 Space Marines for 115 points; five more Space Marines for +75 points"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Space Marine, min: 4, max: 9}
+    extra_models: {profile: Space Marine, block: 5, points: 75}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, bolter, power-armour]
+    options:
+      - {id: sergeant-plasma-pistol, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - id: sergeant-weapon
+        kind: swap
+        who: {named: Veteran Sergeant}
+        gives_up: [bolter]
+        choices: [{item: chainsword, points: 0}, {item: power-weapon, points: 15}, {item: power-fist, points: 25}]
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Veteran Sergeant}, takes: [melta-bombs], points: 5}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        from_profile: Space Marine
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        from_profile: Space Marine
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 10}, {item: multi-melta, points: 10}, {item: missile-launcher, points: 10}, {item: plasma-cannon, points: 15}, {item: lascannon, points: 20}]
+        requires: {size_min: 10}
+    transport:
+      - {unit: drop-pod}
+      - {unit: rhino}
+      - {unit: razorback, requires: {size_max: 6}}
+    rules: [usr.and-they-shall-know-no-fear, ba4.combat-squads]
+    notes:
+      - The extra five Space Marines come as a block for +75 points; the squad is 5 or 10 strong.
+      - The heavy weapon is available only to a squad of 10. The special weapon is available at either size.
+      - "The printed Combat Squads example (p. 4) prices a ten-man squad with lascannon and meltagun at 220 points: 115 + 75 + 20 + 10."
+      - A Razorback carries 6, so only a five-man squad fits.
+      - A ten-man squad may split into Combat Squads.
+      - Each squad earns one free Death Company model, whose price is built into the squad's cost (p. 14).

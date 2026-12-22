@@ -1,0 +1,61 @@
+# Blood Angels dedicated transport vehicles (Codex Blood Angels 2007 PDF, p. 25; Rhino description p. 11).
+# Profiles and points checked against the page image and the p. 26 summary.
+# A dedicated transport uses no Force Organisation selection but otherwise acts as a separate unit.
+# The entries print no crew, fire points or access points.
+units:
+  - id: rhino
+    name: Blood Angels Rhino
+    title: "Blood Angels Rhino (Codex Blood Angels 2007)"
+    slot: Transport
+    page: 25
+    description_page: 11
+    unit_type: vehicle
+    vehicle: {points: 40, front: 11, side: 11, rear: 10, BS: 4, type: [tank], transport: 10}
+    equipment: [storm-bolter, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, takes: [hunter-killer-missile], points: 15}
+      - {id: dozer-blade, kind: add, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+    rules: [ba4.repair, ba4.over-charged-engines]
+    notes:
+      - Carries 10 models; may not carry models in Terminator armour.
+      - Free (0 points before options) for a Veteran Assault Squad or Assault Squad that removes its jump packs.
+      - "Offered to: Honour Guard, Death Company, Techmarine, Veteran Assault Squad, Assault Squad, Tactical Squad, Devastator Squad."
+
+  - id: razorback
+    name: Razorback
+    title: "Razorback (Codex Blood Angels 2007)"
+    slot: Transport
+    page: 25
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], transport: 6}
+    equipment: [twin-linked-heavy-bolter, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, takes: [hunter-killer-missile], points: 15}
+      - {id: dozer-blade, kind: add, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+      - {id: lascannon-turret, kind: swap, gives_up: [twin-linked-heavy-bolter], takes: [twin-linked-lascannon], points: 30}
+    rules: []
+    notes:
+      - Carries 6 models; may not carry models in Terminator armour.
+      - It is not listed as having over-charged engines or the Rhino's Repair rule.
+      - "Offered to: Honour Guard, Techmarine, Tactical Squad, Devastator Squad."
+
+  - id: drop-pod
+    name: Drop Pod
+    title: "Drop Pod (Codex Blood Angels 2007)"
+    slot: Transport
+    page: 25
+    unit_type: vehicle
+    vehicle: {points: 50, front: 12, side: 12, rear: 12, BS: 2, type: [open-topped], transport: 10}
+    equipment: [storm-bolter]
+    options: []
+    rules: [ba4.inertial-guidance-system, ba4.drop-pod-landing]
+    notes:
+      - Carries 10 models; a model in Terminator armour counts as two.
+      - May instead carry one Dreadnought, which counts as 10 models.
+      - Free (0 points) for a Veteran Assault Squad or Assault Squad that removes its jump packs.
+      - No weapon options are printed.
+      - "Offered to: Honour Guard, Death Company, Terminator Squad, Furioso Dreadnought, Dreadnought, Techmarine, Veteran Assault Squad, Scout Squad, Assault Squad, Tactical Squad, Devastator Squad."

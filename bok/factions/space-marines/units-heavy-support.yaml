@@ -1,0 +1,114 @@
+# Space Marines Heavy Support (Codex Space Marines 4th ed, pp. 38-40). All numbers read from page images.
+_all_upgrades: &all_upgrades [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, power-of-the-machine-spirit, searchlight, smoke-launchers]
+units:
+  - id: devastator-squad
+    name: Devastator Squad
+    title: "Devastator Squad (Codex Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 38
+    unit_type: infantry
+    profiles:
+      - {name: Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 4}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: multi-melta, points: 20}, {item: plasma-cannon, points: 35}, {item: lascannon, points: 35}]
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 15, unlocks: armoury}
+    transport:
+      - {unit: razorback, requires: {size_max: 6}}
+      - {unit: rhino, requires: {size_max: 10}}
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, sm.drop-pod-assault]
+
+  - id: vindicator
+    name: Vindicator
+    title: "Vindicator (Codex Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 38
+    unit_type: vehicle
+    vehicle: {points: 125, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Two Space Marines}
+    equipment: [demolisher-cannon, storm-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+
+  - id: predator-annihilator
+    name: Predator Annihilator
+    title: "Predator Annihilator (Codex Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 38
+    unit_type: vehicle
+    vehicle: {points: 120, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Two Space Marines}
+    equipment: [twin-linked-lascannon]
+    options:
+      - {id: sponsons, kind: add, choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [lascannon, lascannon], points: 25}]}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+
+  - id: predator-destructor
+    name: Predator Destructor
+    title: "Predator Destructor (Codex Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 39
+    unit_type: vehicle
+    vehicle: {points: 100, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Two Space Marines}
+    equipment: [autocannon]
+    options:
+      - {id: sponsons, kind: add, choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [lascannon, lascannon], points: 25}]}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+
+  - id: whirlwind
+    name: Whirlwind
+    title: "Whirlwind (Codex Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 39
+    unit_type: vehicle
+    vehicle: {points: 85, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Two Space Marines}
+    equipment: [whirlwind-multiple-missile-launcher]
+    options:
+      - {id: missiles, kind: choose, required: true, points: 0, choices: [{item: vengeance-missiles}, {item: castellan-missiles}], note: "Chosen before the game, declared to the opponent, and fixed for the whole game"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    unit_rules:
+      - id: sm.castellan-missiles
+        title: Castellan missiles
+        summary: Fired like a Vengeance missile, at an enemy unit or at empty ground, but instead of wounding it leaves a minefield the size of the large Blast marker for the rest of the game.
+        points:
+          - Any enemy model moving over the minefield sets off a mine on a D6 roll of 4+ and takes a Strength 6, AP - hit.
+          - Vehicles are always hit on rear armour. Skimmers and jump infantry are affected normally.
+
+  - id: land-raider
+    name: Land Raider
+    title: "Land Raider (Codex Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 40
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Three Space Marines, transport: 10, transport_note: "10 Space Marines in power armour or 5 Terminators", fire_points: 0, access_points: "Front assault ramp and two side hatches"}
+    equipment: [twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-lascannon, power-of-the-machine-spirit]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]}
+    notes:
+      - May also be bought as a transport by Terminator squads of five models or fewer.
+    rules: [vehicles.embarking]
+
+  - id: land-raider-crusader
+    name: Land Raider Crusader
+    title: "Land Raider Crusader (Codex Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 40
+    unit_type: vehicle
+    vehicle: {points: 265, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Three Space Marines, transport: 15, transport_note: "15 Space Marines in power armour or 8 Terminators", fire_points: 0, access_points: "Front assault ramp and two side hatches"}
+    equipment: [twin-linked-assault-cannon, multi-melta, hurricane-bolters, hurricane-bolters, frag-assault-launchers, power-of-the-machine-spirit, extra-armour]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]}
+    unit_rules:
+      - id: sm.frag-assault-launchers
+        title: Frag assault launchers
+        summary: A unit that charges in the same turn it disembarks from the Crusader counts as having frag grenades.
+      - id: sm.hurricane-bolters
+        title: Hurricane bolters
+        summary: Each hurricane bolter is three twin-linked bolters.

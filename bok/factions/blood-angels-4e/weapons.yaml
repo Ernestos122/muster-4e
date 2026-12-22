@@ -1,0 +1,59 @@
+# Blood Angels weapons (Codex Blood Angels 2007 PDF, summary p. 26). Read from the page image.
+# The summary is the only place the file prints weapon profiles. It sends the reader to the
+# Warhammer 40,000 rulebook for what the weapon types mean.
+page: 26
+edition_note: "The types are printed without blast sizes for Ordnance and Barrage weapons ('Ord. 1', 'Ord. 1, Barrage'). Under the 4th edition core rules an Ordnance weapon uses the large Blast marker (weapons.ordnance) and a Barrage weapon is also Pinning (weapons.barrage). Rending, Melta, Gets Hot!, Sniper and Twin-linked are the rulebook's; under the BOK that means the 4th edition entries linked in `traits`."
+ranged:
+  - {id: assault-cannon, name: Assault cannon, range: 24, S: 6, AP: 4, type: Heavy 4, traits: [weapons.rending]}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: bolter, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: missile-launcher, name: Missile launcher, modes: [{name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}, {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}], note: "Fires either frag or krak each time it shoots."}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta]}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot]}
+  - {id: shotgun, name: Shotgun, range: 12, S: 4, AP: "-", type: Assault 2}
+  - {id: sniper-rifle, name: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, traits: [weapons.sniper, weapons.pinning]}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+  - {id: typhoon-missile-launcher, name: Typhoon missile launcher, printed_name: Typhoon missile, range: 48, S: 5, AP: 5, type: Heavy 1, traits: [weapons.blast, weapons.twin-linked]}
+  # Described in a character's entry, not in the summary.
+  - {id: perdition-pistol, name: Perdition Pistol, page: 6, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], derived: true, note: "Dante only. No profile is printed: it 'may be fired as if it were a meltagun' and counts as an ordinary pistol in close combat. The values are the meltagun line from the summary."}
+  # Named in army list entries but given no profile or rules anywhere in this file.
+  - {id: cyclone-missile-launcher, name: Cyclone missile launcher, page: 18, range: null, S: null, AP: null, type: null, placeholder: true, needs: "Profile and rules for the Terminator cyclone missile launcher; the file names it (+20 points) and never describes it. The 4th edition Codex Space Marines entry is in factions/space-marines/wargear.yaml."}
+  - {id: hurricane-bolters, name: Hurricane bolters, page: 23, range: null, S: null, AP: null, type: null, placeholder: true, needs: "Profile and rules for the Land Raider Crusader's hurricane bolters; the file names them and never describes them. See factions/space-marines/ for the 4th edition Codex Space Marines version."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 23, range: null, S: null, AP: null, type: null, placeholder: true, needs: "Profile and rules for the hunter-killer missile (+15 points on most vehicles); never described in this file. See factions/space-marines/armoury.yaml."}
+ordnance:
+  - {id: demolisher-cannon, name: Demolisher cannon, printed_name: Demolisher, range: 24, S: 10, AP: 2, type: Ordnance 1, printed_type: "Ord. 1"}
+  - id: whirlwind-missile-launcher
+    name: Whirlwind missile launcher
+    note: "Fires either Vengeance or Incendiary Castellan missiles each time it shoots."
+    modes:
+      - {name: Vengeance, range: "12-48", S: 5, AP: 4, type: Ordnance 1, printed_type: "Ord. 1, Barrage", traits: [weapons.ordnance-barrage]}
+      - {name: Incendiary Castellan, range: "12-48", S: 4, AP: 5, type: Ordnance 1, printed_type: "Ord. 1, Barrage, Ignores Cover", traits: [weapons.ordnance-barrage], special: "Ignores cover saves"}
+twin_linked_variants: [twin-linked-bolters, twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-assault-cannon, twin-linked-autocannon]   # base profile plus weapons.twin-linked
+vehicle_mounts:
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, profile: storm-bolter, points: 5, note: "+10 points on the Baal Predator as printed (p. 24)."}
+combi_weapons:           # a bolter joined to a second weapon that fires once per battle (wargear.yaml: combi-weapon)
+  - {id: combi-flamer, name: Combi-flamer, profiles: [bolter, flamer]}
+  - {id: combi-plasma-gun, name: Combi-plasma gun, profiles: [bolter, plasma-gun]}
+  - {id: combi-meltagun, name: Combi-meltagun, profiles: [bolter, meltagun]}
+close_combat:            # the file explains only the chainfist, chainsword, combat blade and crozius (p. 5); the rest are the rulebook's (assault.special-attacks)
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: chainsword, name: Chainsword, page: 5, core: "Close combat weapon"}
+  - {id: combat-blade, name: Combat blade, page: 5, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon", note: "Printed as 'power sword' in three entries (pp. 17, 18, 22)."}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: chainfist, page: 5, core: "Power fist or claw", note: "Extra effect listed in wargear.yaml"}
+  - {id: lightning-claw, core: "Lightning claw", note: "Single claw"}
+  - {id: lightning-claws-pair, core: "Lightning claw", note: "A pair, bought as one option"}
+  - {id: thunder-hammer, core: "Thunder hammer"}
+  - {id: force-weapon, core: "Force weapon"}
+  - {id: crozius-arcanum, page: 5, core: "Power weapon"}
+  - {id: axe-mortalis, name: The Axe Mortalis, page: 6, core: "Power weapon", note: "Dante only; master-crafted (wargear.yaml)"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}

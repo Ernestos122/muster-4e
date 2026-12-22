@@ -1,0 +1,68 @@
+# Chaos Space Marines wargear rules (Codex Chaos Space Marines 4th ed., Wargear section pp. 81-87, plus the
+# unique items printed on unit and character pages). Plain-words summaries; `page` is the printed page.
+# Ids match factions/chaos-space-marines/wargear.yaml where the item is the same thing; the rules are this
+# book's. Weapon profiles are in weapons.yaml; prices are in each unit entry and gathered in armoury.yaml.
+items:
+  # ---- Icons of Chaos (p. 81) ----
+  - {id: personal-icon, name: Personal Icon, page: 81, summary: "A teleport and summoning beacon with no other effect: Terminator-armoured models and Obliterators Deep Striking within 6\" do not scatter, and Lesser Daemons may arrive within 6\".", rule: csm4.icons-and-deep-strike}
+  - {id: icon-of-chaos-glory, name: Icon of Chaos Glory, page: 81, squad_icon: true, summary: "Beacon as a Personal Icon. The unit may also re-roll failed Morale checks. Lost if the bearer is killed.", rule: csm4.icons-and-deep-strike, see_also: [morale.morale-check]}
+  - {id: icon-of-khorne, name: Icon of Khorne, page: 81, squad_icon: true, summary: "Beacon as a Personal Icon. Every model in the unit, except independent characters who have joined it, has the Mark of Khorne (+1 Attack). Lost if the bearer is killed.", rule: csm4.mark-of-khorne}
+  - {id: icon-of-nurgle, name: Icon of Nurgle, page: 81, squad_icon: true, summary: "Beacon as a Personal Icon. Every model in the unit, except independent characters who have joined it, has the Mark of Nurgle (+1 Toughness). Lost if the bearer is killed.", rule: csm4.mark-of-nurgle}
+  - {id: icon-of-slaanesh, name: Icon of Slaanesh, page: 81, squad_icon: true, summary: "Beacon as a Personal Icon. Every model in the unit, except independent characters who have joined it, has the Mark of Slaanesh (+1 Initiative). Lost if the bearer is killed.", rule: csm4.mark-of-slaanesh}
+  - {id: icon-of-tzeentch, name: Icon of Tzeentch, page: 81, squad_icon: true, summary: "Beacon as a Personal Icon. Every model in the unit, except independent characters who have joined it, has the Mark of Tzeentch (5+ invulnerable save, or +1 to one it already has). Lost if the bearer is killed.", rule: csm4.mark-of-tzeentch}
+
+  # ---- Ranged and close combat (pp. 83-84) ----
+  - {id: combi-weapon, name: Combi-weapon, page: 83, summary: "A bolter with a built-in meltagun, plasma gun or flamer. The bolter may fire every turn; the second weapon fires once per battle, and never in the same turn as the bolter.", points: ["Which second weapon it holds is chosen when it is bought; the price is the same for all three."]}
+  - {id: daemon-weapon, name: Daemon Weapon, page: 84, summary: "Chaos Lords only. Full rules and the five versions (no Mark, Bloodfeeder, Plaguebringer, Deathscreamer, Blissgiver) are on p. 93.", rule: csm4.daemon-weapons}
+  - {id: chainfist, name: Chainfist, page: 84, summary: "Terminator armour only. Exactly a power fist, but it rolls Strength + 2D6 for armour penetration instead of + D6.", see_also: [assault.special-attacks, vehicles.assault]}
+  - {id: lightning-claw, name: Lightning claw, page: 84, summary: "Ignores armour saves and re-rolls failed rolls to wound. A single claw gives no bonus Attack for a second weapon; only a pair does.", see_also: [assault.special-attacks, assault.two-weapons]}
+  - {id: force-weapon, name: Force weapon, page: 84, summary: "As in the rulebook: a power weapon with which the psyker may slay a wounded enemy outright by passing a Psychic test.", see_also: [assault.special-attacks]}
+
+  # ---- Special equipment (p. 85) ----
+  - {id: blight-grenades, name: Blight grenades, page: 38, summary: "Plague Marines (and Typhus). Enemy units that assault the bearers' unit do not gain the bonus Attacks for charging.", rule: csm4.blight-grenades}
+  - {id: chaos-bike, name: Chaos Space Marine bike, page: 85, summary: "The rider follows the rulebook's Bike rules. Each bike is fitted with a twin-linked bolter.", points: ["Chaos Lord or Sorcerer: 30 points. The printed 4(5) Toughness of Chaos Bikers is the bike's +1."], see_also: [unit-types.bikes]}
+  - {id: familiar, name: Familiar, page: 85, summary: "A Sorcerer with a Familiar may be given one psychic power more than normal. It is not a separate model and is removed only when its master dies.", points: ["Sorcerer only, 5 points."]}
+  - {id: frag-grenades, name: Frag grenades, page: 85, summary: "As in the rulebook.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 85, summary: "As in the rulebook.", see_also: [vehicles.grenades]}
+  - {id: meltabombs, name: Meltabombs, printed_name: "Meltabomb / Melta Bombs", page: 85, summary: "As in the rulebook.", see_also: [vehicles.grenades]}
+  - {id: jump-pack, name: Jump pack, page: 85, summary: "The model is Jump Infantry, and may be held in Reserve and arrive by Deep Strike.", see_also: [unit-types.jump-infantry, battle.mission-special-rules]}
+  - {id: wings, name: Wings, page: 85, summary: "The model moves as Jump Infantry, and may be held in Reserve and arrive by Deep Strike.", points: ["Sold with the jump pack as one 20-point option for a Chaos Lord or Sorcerer; a Daemon Prince pays 20 for Wings."], see_also: [unit-types.jump-infantry, battle.mission-special-rules]}
+
+  # ---- Armour (p. 86) ----
+  - {id: power-armour, name: Power armour, page: 86, summary: "3+ armour save."}
+  - {id: terminator-armour, name: Terminator armour, page: 86, summary: "2+ armour save and a 5+ invulnerable save. The wearer may move and fire heavy weapons and may assault after firing rapid fire or heavy weapons, but never makes a Sweeping Advance.", points: ["The wearer may always start in Reserve and arrive by Deep Strike, even when the mission does not use that rule.", "Cannot be carried in a Chaos Rhino; counts as two models in a Chaos Land Raider."], see_also: [shooting.invulnerable-saves, assault.sweeping-advance, battle.mission-special-rules]}
+
+  # ---- Daemonic Steeds (p. 86) ----
+  - {id: daemonic-steed, name: Daemonic Steed, page: 86, summary: "Chaos Lord or Sorcerer with a Mark, 30 points: the steed of that Mark's god. All give +1 Attack.", rule: csm4.daemonic-steeds}
+  - {id: mount-of-slaanesh, name: Mount of Slaanesh, page: 86, steed_of: slaanesh, summary: "+1 Attack; the rider becomes Cavalry instead of Infantry.", see_also: [unit-types.beasts-cavalry]}
+  - {id: disc-of-tzeentch, name: Disc of Tzeentch, page: 86, steed_of: tzeentch, summary: "+1 Attack; the rider becomes Jump Infantry instead of Infantry.", see_also: [unit-types.jump-infantry]}
+  - {id: juggernaut-of-khorne, name: Juggernaut of Khorne, page: 86, steed_of: khorne, summary: "+1 Attack and +1 Strength. The rider cannot be carried in transports, as if he were Cavalry."}
+  - {id: palanquin-of-nurgle, name: Palanquin of Nurgle, page: 86, steed_of: nurgle, summary: "+1 Attack and +1 Wound. The rider cannot ride in a Chaos Rhino and counts as two models in a Chaos Land Raider."}
+
+  # ---- Vehicle armoury (p. 87) ----
+  - {id: daemonic-possession, name: Daemonic Possession, page: 87, vehicle_upgrade: true, summary: "The vehicle ignores Crew Shaken and Crew Stunned results entirely (passengers are still affected as normal), but its BS drops to 3.", see_also: [vehicles.damage-results, vehicles.passenger-damage]}
+  - {id: dirge-caster, name: Dirge Caster, page: 87, vehicle_upgrade: true, summary: "When the vehicle Tank Shocks, the enemy takes a further -1 to its Leadership.", see_also: [vehicles.tank-shock]}
+  - {id: dozer-blade, name: Dozer blade, page: 87, vehicle_upgrade: true, summary: "The vehicle may re-roll a failed Difficult Terrain test, provided it will move no more than 6\" that turn.", see_also: [vehicles.terrain]}
+  - {id: extra-armour, name: Extra armour, page: 87, vehicle_upgrade: true, summary: "Crew Stunned results count as Crew Shaken instead.", see_also: [vehicles.damage-results]}
+  - {id: pintle-combi-weapon, name: Pintle-mounted combi-weapon, page: 87, vehicle_upgrade: true, summary: "An extra weapon with the combi-weapon rules; it may always be fired on top of the vehicle's other weapons if the vehicle moved no more than 6\".", see_also: [vehicles.shooting]}
+  - {id: pintle-twin-linked-bolter, name: Pintle-mounted twin-linked bolter, page: 87, vehicle_upgrade: true, summary: "An extra twin-linked bolter; it may always be fired on top of the vehicle's other weapons if the vehicle moved no more than 6\".", see_also: [vehicles.shooting, weapons.twin-linked]}
+  - {id: searchlight, name: Searchlight, page: 87, summary: "For Night Fighting. The vehicle still rolls to pick its target, but once it has fired at a unit that unit is lit up: other units firing at it this Shooting phase ignore Night Fighting. In the next enemy turn the vehicle itself can be targeted without the Night Fighting roll.", see_also: [battle.mission-special-rules]}
+  - {id: smoke-launchers, name: Smoke launchers, page: 87, summary: "As in the rulebook.", see_also: [vehicles.smoke-launchers]}
+  - {id: havoc-launcher-upgrade, name: Havoc launcher, page: 87, vehicle_upgrade: true, summary: "Pintle weapon option for vehicles (15 points) and a Defiler option (5 points). Profile in weapons.yaml (id havoc-launcher)."}
+
+  # ---- Unit wargear (unit pages) ----
+  - {id: obliterator-weapons, name: Obliterator weapons, page: 35, summary: "One weapon per Shooting phase, the same for the whole squad: lascannon, multi-melta, plasma cannon, twin-linked plasma gun, twin-linked meltagun or twin-linked flamer.", rule: csm4.obliterator-weapons}
+  - {id: inferno-bolts, name: Inferno Bolts, page: 37, summary: "Thousand Sons bolters, the Aspiring Sorcerer's bolt pistol and Ahriman's bolt pistol are AP 3.", rule: csm4.inferno-bolts}
+  - {id: defiler-close-combat-arm, name: Defiler close combat arm, page: 101, summary: "Replaces one of the Defiler's guns at no cost and adds +1 Attack."}
+
+  # ---- Special characters' wargear ----
+  - {id: drachnyen, name: Daemon Sword Drach'nyen, page: 46, unique_to: abaddon-the-despoiler, summary: "With the Talon of Horus it counts as one Daemon Weapon that doubles Abaddon's Strength; see the rule.", rule: csm4.drachnyen-and-talon}
+  - {id: talon-of-horus, name: Talon of Horus, page: 46, unique_to: abaddon-the-despoiler, summary: "With Drach'nyen it lets Abaddon re-roll every failed roll to wound in close combat; see the rule.", rule: csm4.drachnyen-and-talon}
+  - {id: chirurgeon, name: The Chirurgeon, page: 53, unique_to: fabius-bile, summary: "Gives Fabius two extra Attacks and +1 Strength (both already in his profile) and the Feel No Pain rule.", see_also: [usr.feel-no-pain]}
+  - {id: rod-of-torment, name: Rod of Torment, page: 53, unique_to: fabius-bile, summary: "A close combat weapon. Any enemy model that suffers one or more wounds from it suffers Instant Death, whatever its Toughness.", see_also: [shooting.instant-death]}
+  - {id: tyrants-claw, name: The Tyrant's Claw, page: 57, unique_to: huron-blackheart, summary: "A power fist with a built-in heavy flamer.", see_also: [assault.special-attacks]}
+  - {id: manreaper, name: Manreaper, page: 55, unique_to: typhus, summary: "A Daemon Weapon that is also a force weapon; see the rule.", rule: csm4.manreaper}
+  - {id: gorechild, name: Gorechild, page: 48, unique_to: kharn-the-betrayer, summary: "Khârn always hits on 2+ in close combat; a power weapon that adds an extra D6 to armour penetration against vehicles.", rule: csm4.gorechild}
+  - {id: black-staff-of-ahriman, name: The Black Staff of Ahriman, page: 51, unique_to: ahriman, summary: "A force weapon that allows up to three Psychic tests a turn; see the rule.", rule: csm4.black-staff-of-ahriman}
+  - {id: lash-of-torment, name: Lash of Torment, page: 54, unique_to: lucius-the-eternal, summary: "A close combat weapon; models in base contact with Lucius lose 1 Attack (minimum 1).", rule: csm4.lash-of-torment}
+  - {id: armour-of-shrieking-souls, name: Armour of Shrieking Souls, page: 54, unique_to: lucius-the-eternal, summary: "Power armour. Each armour or invulnerable save Lucius passes in close combat deals a Strength 4 hit, ignoring armour saves, to the unit that caused the wound.", rule: csm4.armour-of-shrieking-souls}

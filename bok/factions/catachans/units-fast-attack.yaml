@@ -1,0 +1,60 @@
+# Catachans Fast Attack (Codex Catachans, p. 7). All numbers read from the page image.
+# See units-hq.yaml for the extra fields used.
+units:
+  - id: deathworld-sentinel-squadron
+    name: Deathworld Sentinel Squadron
+    slot: Fast Attack
+    page: 7
+    unit_type: vehicle
+    vehicle: {points: 50, points_note: "Per Sentinel, heavy flamer and rough terrain modification included", WS: 4, BS: 3, S: 5, front: 10, side: 10, rear: 10, I: 3, A: 2, A_base: 1, A_printed: "1(2)", type: [walker, open-topped]}
+    size: {min: 1, max: 3, text: "1-3 Deathworld Sentinels"}
+    equipment: [heavy-flamer, rough-terrain-modification]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [armoured-crew-compartment, camo-netting, extra-armour, hunter-killer-missile, improved-comms, searchlight, smoke-launchers], note: "Prices from the parent Armoury's vehicle upgrade list"}
+    rules: [vehicles.walkers, vehicles.open-topped, vehicles.squadrons, cat.rough-terrain-modification, cat.chainsaw-warriors]
+    unit_rules:
+      - id: cat.rough-terrain-modification
+        title: Rough Terrain Modification
+        page: 7
+        summary: Every Deathworld Sentinel has rough terrain modifications, which let it re-roll the dice for how far it moves through difficult terrain.
+        points:
+          - Ordinary Sentinels that buy the parent upgrade get the same re-roll (Q&A).
+        see_also: [vehicles.terrain, movement.difficult-terrain, core.re-rolls]
+      - id: cat.chainsaw-warriors
+        title: Chainsaw Warriors
+        page: 7
+        summary: The usual modification is a chainsaw, which the crew also use in close combat for +1 Attack. The bonus is already in the profile.
+    notes:
+      - "Attacks are printed '1(2)': 1 base, 2 with the chainsaw (cat.call.sentinel-attacks)."
+      - Not Deathworld Veterans, although WS is 4. They do not infiltrate or treat jungle as clear terrain.
+      - The parent Sentinel's Scouts rule does not apply.
+      - No multi-laser option; the weapon is always a heavy flamer.
+      - The only vehicle a Deathworld Veterans army may field. May also be added to a standard Imperial Guard army as Fast Attack.
+
+  - id: deathworld-patrol
+    name: Deathworld Veterans Patrol
+    slot: Fast Attack
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Deathworld Veteran, printed_name: Deathworld Vet., points: 10, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 4, max: 6, text: "Sergeant and 3-5 Deathworld Veterans at 10 points each (the Sergeant uses the Deathworld Veteran profile)"}
+    composition:
+      - {profile: Deathworld Veteran, min: 4, max: 6, note: "One of them is the Sergeant (cat.call.sergeant-price)"}
+    equipment: [lasgun]
+    options:
+      - {id: sergeant-weapon, kind: swap, who: {named: Sergeant}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: []
+        gives_up_note: Not stated in the book.
+        choices: [{item: flamer, points: 16}, {item: plasma-gun, points: 8}, {item: meltagun, points: 8}, {item: grenade-launcher, points: 4}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 50}
+    rules: [cat.deathworld-veterans, cat.ambush]
+    notes:
+      - "The flamer is printed at +16 points here, twice the plasma gun and meltagun; the Infantry squad pays 8."
+      - Models cost 10 points, one more than in an Infantry squad, for the ability to set ambushes.
+      - Deathworld Veterans armies only; it is not among the units a standard Imperial Guard army may add.

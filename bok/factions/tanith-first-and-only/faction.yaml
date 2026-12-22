@@ -1,0 +1,172 @@
+# Tanith First-and-Only (Gaunt's Ghosts): variant Imperial Guard list from Chapter Approved 2003,
+# "Gaunt's Ghosts in Warhammer 40,000" by Phil Kelly (printed pp. 11-17, PDF pp. 13-19).
+# Four printed entries (Master Snipers, Hardened Veterans, Infantry Platoon with its Infantry Squads) plus
+# the fixed Command HQ of five named characters. It supplements Codex Imperial Guard (1999) - parent folder
+# ../imperial-guard-3e/ - and borrows the Ambush rules of Codex Catachans.
+# All numbers read from the page images at 150 dpi; the platoon tables were re-read on 2x crops and the
+# characters checked against the Characteristics Summary on p. 15 (all five lines agree).
+#
+# Extra fields used in this folder (not in the base schema):
+#   usage                  the two ways the article lets the list be used
+#   requires_unit          a unit that must be in the army before this one can be taken
+#   members                the named models of the Command HQ, with their own equipment and rules
+#   fixed_points           a unit bought at one fixed price with no options
+faction:
+  id: tanith-first-and-only
+  name: Tanith First-and-Only
+  list_name: "Gaunt's Ghosts (Tanith 1st)"
+  kind: period
+  family: imperial-guard
+  source_label: "Chapter Approved 2003"
+  parent: imperial-guard-3e
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: 1
+  strategy_rating_note: Not printed in the article. 1 is the Imperial Guard value in battle.strategy-ratings.
+  list_type: supplement
+  codex_required: ["Codex: Imperial Guard", "Codex: Catachans"]
+  page_map:
+    introduction_and_special_rules: 11
+    elites: 12
+    troops: 13
+    characters: "14-17"
+    characteristics_summary: 15
+  not_extracted:
+    - "Additional characters ('Try Again' Bragg, Major Rawne) are mentioned on p. 14 as published on the Games Workshop website only; no rules are printed in the book."
+
+usage:
+  page: 11
+  opponents_consent: {required: false, note: "The article asks for none. The parent codex requires agreement before any special character is used (ig3.special-characters); Gaunt's Command HQ is made of special characters."}
+  added_to_an_imperial_guard_army:
+    allowed: true
+    recommended: true
+    summary: Tanith units are added to an ordinary Codex Imperial Guard army, which supplies the tanks and heavy troops the Tanith lack.
+    condition: Tanith Infantry Platoons, Tanith Hardened Veterans and Tanith Master Snipers may be taken only if Commissar Gaunt and his Command Platoon have been taken first as an HQ choice.
+  own_army:
+    allowed: true
+    summary: Gaunt's unit serves as the army's Command Platoon and the rest of the army is mostly or wholly Tanith units.
+    note: The article warns that an army of light infantry alone will struggle.
+  command_platoon:
+    summary: Gaunt and the four other characters form a Command Platoon that counts as an HQ choice. It cannot have Heavy Weapons squads attached.
+
+list_changes:
+  uses_parent_units: all
+  removes_parent_units: []
+  new_units: [gaunts-command-hq, tanith-master-snipers, tanith-hardened-veterans, tanith-infantry-platoon, tanith-infantry-squad]
+  notes:
+    - The Tanith entries sit beside the Codex Imperial Guard entries; nothing in the parent list is removed.
+    - Every Tanith unit has the four Tanith 1st special rules (camo-cloak, Absolute Direction, Tanith knife, Infiltrate).
+    - Gaunt's Command HQ takes the place of the compulsory Command Platoon in an all-Tanith army. In a mixed army the article does not say whether the ordinary Command Platoon is still needed; see unclear_values.
+
+army_rules:
+  - id: tan.using-the-list
+    title: Using the Tanith 1st
+    page: 11
+    summary: Tanith units may be added to an Imperial Guard army or form an army of their own, but none of the other Tanith entries may be taken unless Gaunt and his Command Platoon are taken first as an HQ choice.
+    see_also: [battle.force-organisation, ig3.command-platoons]
+
+  - id: tan.camo-cloak
+    title: Camo-cloak
+    page: 11
+    summary: Any Tanith squad adds +1 to any cover save it is allowed (5+ becomes 4+). There is no benefit in the open. In a Night Fight, enemies roll 2D6 x 2, not 2D6 x 3, to spot Tanith troops.
+    see_also: [shooting.cover-saves, usr.stealth]
+
+  - id: tan.absolute-direction
+    title: Absolute Direction
+    page: 11
+    summary: All Tanith units may re-roll failed Reserves rolls. A result on the Alaitoc Ranger Disruption table (Codex Craftworld Eldar) that affects a Tanith unit is ignored on a D6 roll of 4+.
+    see_also: [core.re-rolls, battle.mission-special-rules]
+
+  - id: tan.tanith-knife
+    title: Tanith Knife
+    page: 11
+    summary: A plain knife in game terms. Any Tanith officer able to use the Armoury (Lieutenants and Veteran Sergeants) counts as having a Trademark Item at no cost.
+
+  - id: tan.infiltrate
+    title: Infiltrate
+    page: 11
+    summary: Every Tanith unit, Gaunt and his Command HQ included, may infiltrate in missions that use the Infiltrate rule.
+    see_also: [usr.infiltrate]
+
+  - id: tan.battle-honours
+    title: Battle Honours (Steadfast and Guerrillas)
+    page: "12, 14"
+    summary: Tanith Hardened Veterans and Gaunt's Command HQ always have the Steadfast and Guerrillas honours from the Infantry Battle Honours table of the 3rd edition rulebook (p. 163).
+    points:
+      - "Steadfast: may try to regroup even when below half strength."
+      - "Guerrillas: rolls one extra D6 for difficult terrain and picks the highest."
+    source: "Effects from reference/rulebook-3e/battle-honours.yaml; the article only names them."
+    see_also: [morale.regroup, movement.difficult-terrain, usr.move-through-cover]
+
+  - id: tan.command-hq
+    title: "Gaunt's Command HQ"
+    page: 14
+    summary: Gaunt, Corbec, Dorden, Milo and Larkin are bought together for 231 points as a Command HQ. They use exactly the equipment printed and can be given nothing more. No Heavy Weapon squads may be attached.
+    points:
+      - "Victory points are not scored model by model: the enemy scores half the unit's value for reducing it to half strength or below, and all of it for wiping it out."
+      - The unit has the Guerrillas and Steadfast battle honours.
+    see_also: [battle.victory-points, tan.battle-honours]
+
+  - id: tan.platoon-leadership
+    title: Leadership (Command Section)
+    page: 13
+    summary: Any Imperial Guard squad within 12" of a Command Section may use the Lieutenant's Leadership for all Morale and Pinning tests.
+    see_also: [ig3.officer-leadership, morale.morale-check]
+
+  - id: tan.loners
+    title: Loners
+    page: 12
+    summary: Up to three Tanith Master Snipers are bought as one Elites choice. They do not form a unit and may be set up separately.
+
+  - id: tan.sniper-ambush
+    title: Ambush
+    page: 12
+    summary: Tanith Master Snipers may set up using the Ambush rules of Codex Catachans.
+    see_also: [cat.ambush]
+    note: cat.ambush is defined in ../catachans/faction.yaml.
+
+  - id: tan.camouflage
+    title: Camouflage
+    page: 12
+    summary: Tanith Master Snipers have a 3+ cover save that nothing can improve or reduce. It already includes the camo-cloak.
+    see_also: [shooting.cover-saves]
+
+  - id: tan.master-snipers
+    title: Master Snipers
+    page: 12
+    summary: A Master Sniper may re-roll a failed roll to wound; the second result stands.
+    see_also: [core.re-rolls, weapons.sniper]
+
+  - id: tan.disappear
+    title: Disappear
+    page: 12
+    summary: A Master Sniper never moves. In the owner's Movement phase the model may be removed instead; it cannot come back, but is not counted as killed for victory points.
+    points:
+      - Master Snipers cannot claim table quarters or other objectives.
+      - An attacker does not need to kill them to win the Meat Grinder or Grand Assault missions.
+    see_also: [battle.victory-points, battle.scoring-units]
+
+parent_mismatches:
+  - ref: "Tanith Command Section 40 points; Infantry Squad 70 (80 with Veteran Sergeant)"
+    parent: "infantry-platoon Command Section 35; infantry-squad 60 (70)"
+    note: Five points more for the section and ten more per squad than the parent, with camo-cloaks and frag grenades included. Lascannon and mortar are not offered to Tanith weapons teams; a long-las is.
+  - ref: "Tanith Hardened Veterans: Veteran Trooper 11, Veteran Sergeant 22"
+    parent: "hardened-veterans: Veteran Trooper 10, Veteran Sergeant 20"
+    note: One and two points more than the parent. Honours are Steadfast and Guerrillas where the parent has Hardened Fighters and Steadfast; no lascannon, mortar or plasma pistol; adds the long-las and tube charges.
+  - ref: "'Ambush special rules as described in Codex: Catachans'"
+    parent: none in imperial-guard-3e; cat.ambush in ../catachans/
+    note: A rule from a third book.
+  - ref: "'Alaitoc Ranger Disruption table from Codex: Craftworld Eldar'"
+    parent: "../craftworld-eldar/"
+    note: A rule from a third book.
+  - ref: "'tube charges (count as demolition charge)'"
+    parent: none in imperial-guard-3e; demolition-charge in ../catachans/weapons.yaml
+    note: The profile is in Codex Catachans.
+  - ref: "'Infantry Battle Honours table on page 163 of the Warhammer 40,000 rulebook'"
+    parent: reference/rulebook-3e/battle-honours.yaml
+    note: A 3rd edition rulebook table.
+
+unclear_values:
+  - {page: 11, what: "Whether an Imperial Guard army with Tanith units still needs its own Command Platoon", reading: "Gaunt's Command HQ is the Command Platoon of an all-Tanith army; in a mixed army it is an extra HQ choice beside the parent's compulsory Command Platoon", note: "The text says only that the unit 'counts as an HQ choice' and may be used as the Command Platoon 'if you wish'."}
+  - {page: 12, what: "Tanith Master Snipers '0-2' against 'up to three ... as a single Elites choice'", reading: "0-2 Elites choices, each of 1-3 Snipers", note: "Both statements are printed."}
+  - {page: 12, what: "What the Veteran Officer (+45) of the Hardened Veterans replaces", reading: "An added model, as in the parent entry (ig3.call.veteran-officer)", note: "Printed as 'the squad may include one Veteran Officer'."}
+  - {page: 13, what: "Whether Tanith Infantry Squads may take a second special weapon", reading: "One model only", note: "Printed 'up to one model'."}

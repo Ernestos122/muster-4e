@@ -1,0 +1,62 @@
+# 13th Company Elites (Codex Eye of Terror, p. 35). Profiles and points read from the page image
+# (150 dpi, tables re-read at 220 dpi). The book has no summary page.
+units:
+  - id: wulfen-pack
+    name: Wulfen Pack
+    slot: Elites
+    slot_options: [Elites, Troops]
+    slot_note: Elites normally. If the Wolf Lord bears the Mark of the Wulfen, Wulfen packs are Troops instead and the army may take no Grey Slayers.
+    page: 35
+    unit_type: infantry
+    profiles:
+      - {name: Wulfen, points: 24, WS: 5, BS: 0, S: 5, T: 4, W: 1, I: 5, A: 3, Ld: 10, Sv: "3+", printed: {A: "2+1"}}
+    size: {min: 5, max: 15, text: "5-15 Wulfen"}
+    equipment: [wulfen-claws]
+    options: []
+    rules: [tc.animal-rage, tc.wolf-priest-only, tc.wulfen-lord, tc.move-through-cover, tc.scouts, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    unit_rules:
+      - id: tc.animal-rage
+        title: Animal Rage
+        page: 35
+        summary: At the start of each 13th Company Movement phase every Wulfen pack must move towards the nearest enemy - a normal move plus D6" - instead of moving as it chooses.
+        points:
+          - Difficult terrain does not reduce the extra D6".
+          - Not applied during the army's free Scouts move before the first turn.
+          - With a Wolf Priest in the pack, the player chooses each turn whether the rule applies.
+        see_also: [movement.distance, movement.difficult-terrain, tc.wulfen-kind]
+      - id: tc.wolf-priest-only
+        title: Wolf Priest
+        page: 35
+        summary: The only character who may join a Wulfen pack is a Wolf Priest.
+        see_also: [characters.joining]
+    notes:
+      - "Attacks are printed as 2+1: two, plus one for the claws, which count as a pair of close combat weapons. The 3 recorded here already includes that bonus."
+      - They carry no ranged weapons (BS 0) and have no options, grenades or pack leader.
+      - No transport.
+
+  - id: storm-claws-pack
+    name: Storm Claws Pack
+    slot: Elites
+    slot_note: When taken as the Wolf Lord's bodyguard the pack is part of his HQ choice and uses no Elites slot.
+    page: 35
+    unit_type: infantry
+    profiles:
+      - {name: Storm Claws, points: 21, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Wolf Guard, points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 6, max: 10, text: "6-10 Storm Claws"}
+    equipment: [bolt-pistol, close-combat-weapon, frag-grenades, krak-grenades]
+    options:
+      - id: power-weapon-or-fist
+        kind: swap
+        who: {models: 2}
+        gives_up: [close-combat-weapon]
+        choices: [{item: power-weapon, points: 10}, {item: power-fist, points: 15}]
+      - {id: plasma-pistol, kind: swap, who: {models: 2}, gives_up: [bolt-pistol], takes: [plasma-pistol], points_per_model: 10}
+      - {id: wolf-guard-pack-leader, kind: upgrade, who: {models: 1}, becomes: Wolf Guard, points: 10, unlocks: armoury, column: wolf_guard}
+    led_by: [wolf-lord]
+    rules: [tc.wolf-guard-pack-leaders, tc.bodyguard, tc.move-through-cover, tc.scouts, characters.retinues, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - The pack leader pays the Wolf Guard column of the Space Wolves Armoury and may take the Mark of the Wulfen for 20 points.
+      - The entry does not say whether the two plasma pistols must go to different models from the two power weapons or fists; the parent Grey Hunters entry treats them as separate allowances.
+      - True Grit is not listed for Storm Claws; they carry pistols.
+      - No transport.

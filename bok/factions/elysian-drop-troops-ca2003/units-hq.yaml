@@ -1,0 +1,16 @@
+# Elysian Drop Troops HQ (Chapter Approved 2003, p. 29). The Elysian Veteran Command HQ is a Codex Catachans
+# entry: see list_changes.borrowed_units in faction.yaml.
+units:
+  - id: commissar
+    name: Commissar
+    title: "Commissar (Chapter Approved 2003)"
+    slot: HQ
+    limit: "0-5"
+    page: 29
+    inherits: commissar
+    replaces_parent: true
+    changes:
+      rules_added: [edt.deep-strike]
+    notes:
+      - "The Catachans 'Oops, Sorry Sir' rule does not apply in an Elysian army."
+      - A Commissar attached to a squad with On Time, On Target shares it.

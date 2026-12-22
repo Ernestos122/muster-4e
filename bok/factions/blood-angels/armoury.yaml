@@ -1,0 +1,42 @@
+# Blood Angels Armoury (Codex Blood Angels, p. 4). Read from the page image.
+# This list is added to the parent Space Marine Armoury (factions/space-marines/armoury.yaml).
+# Weapons and vehicle upgrades are bought from the parent lists unchanged.
+# terminator: true marks the items printed with an asterisk, which a model in Terminator armour may take.
+page: 4
+extends: space-marines
+rules:                              # restated on p. 4; same limits as the parent Armoury
+  wargear_points_cap: 100           # per character, Space Marine and Blood Angels wargear together
+  no_duplicate_items: true
+  terminator_armour_only_marked_items: true
+  must_be_modelled: true
+  inherits_parent_rules: [max_weapons, max_two_handed]   # not restated in the supplement
+
+removed_parent_items: [holy-relic, sacred-standard, narthecium]   # replaced by the items below
+
+single_handed_weapons: []           # none added
+two_handed_weapons: []              # none added
+
+wargear:
+  - {id: death-mask, name: Death Mask, points: 10, terminator: true, only: Independent characters}
+  - {id: exsanguinator, name: Exsanguinator, points: 30, only: Sanguinary Priests}
+  - {id: grail, name: Grail, points: 25, terminator: true, only: "Sanguinary High Priest, Standard Bearer or Chaplain", army_limit: 1}
+  - {id: holy-shroud, name: Holy Shroud, points: 45, only: Standard Bearer}
+
+vehicle_upgrades:
+  # Not bought: fitted to every Blood Angels Rhino and Razorback and paid for in their higher cost (p. 8).
+  - {id: over-charged-engine, name: Over-charged engine, points: null, purchasable: false, only: "Rhino, Razorback", rule: ba.over-charged-engines}
+
+# Items the units in this book need that the 4th edition parent Armoury does not sell. Prices read from
+# the page image of the 1998 Codex Space Marines Armoury (codex-space-marines-3e p. 6), which is the
+# Armoury the supplement was written for. Provisional until that codex is extracted.
+parent_1998_items:
+  - {id: force-weapon, name: Force weapon, points: 40, only: Librarians, list: single_handed_weapons, source: "Codex Space Marines 3rd ed. p. 6 (the parent book this supplement was written for); same price in the space-marines-3e list"}
+  - {id: psychic-hood, name: Psychic hood, points: 25, terminator: true, only: Librarians, list: wargear, source: "Codex Space Marines 3rd ed. p. 6 (the parent book this supplement was written for); same price in the space-marines-3e list"}
+  - {id: reductor, name: Reductor, points: 5, only: Sanguinary Priests, list: wargear, source: "Codex Space Marines 3rd ed. p. 6 (the parent book this supplement was written for); same price in the space-marines-3e list", note: "Printed as 'Apothecaries only'"}
+  - {id: servo-arm, name: Servo-arm, points: 30, only: Techmarines, list: wargear, source: "Codex Space Marines 3rd ed. p. 6 (the parent book this supplement was written for); same price in the space-marines-3e list"}
+  - {id: signum, name: Signum, points: 15, only: Techmarines, list: wargear, source: "Codex Space Marines 3rd ed. p. 6 (the parent book this supplement was written for); same price in the space-marines-3e list"}
+
+notes:
+  - "'Sanguinary Priests only' covers the Sanguinary High Priest as well, who may take 'Apothecary only' items (p. 5)."
+  - The reductor is an 'Apothecary only' item; Corbulo carries one. The supplement prints no cost for it.
+  - Every other price comes from the 4th edition parent Armoury, which differs in places from the 1998 one (see parent_mismatches in faction.yaml).

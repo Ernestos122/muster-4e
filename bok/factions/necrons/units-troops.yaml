@@ -1,0 +1,23 @@
+# Necrons Troops (Codex Necrons p. 18). All numbers read from page images and checked against the p. 22 summary.
+units:
+  - id: warriors
+    name: Warriors
+    slot: Troops
+    page: 18
+    unit_type: infantry
+    profiles:
+      - {name: Warrior, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 2, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 10, max: 20}
+    equipment: [gauss-flayer]
+    options:
+      - {id: disruption-fields, kind: add, who: all, takes: [disruption-field], points_per_model: 2}
+    rules: [nec.necron, nec.well-be-back, nec.warriors-reserves]
+    unit_rules:
+      - id: nec.warriors-reserves
+        title: Reserves
+        summary: Warrior units beyond the compulsory minimum of the mission's Force Organisation chart may start the game in reserve, whether or not the mission uses Reserves. When they become available they must enter through a Monolith portal.
+        points:
+          - With no Monolith on the table when they become available, they wait until one is.
+          - Warriors that never reach the table count as destroyed for Victory Points.
+          - "Q&A: if every Monolith is destroyed, Warriors still waiting under this rule count as destroyed and so can push the army into Phase Out."
+        see_also: [battle.mission-special-rules, nec.power-matrix, nec.phase-out]

@@ -1,0 +1,25 @@
+# Daemonhunters Fast Attack (Codex Daemonhunters, p. 29 box). The only Fast Attack entry of its own
+# is the Grey Knights squad taken as a Teleport Attack; allied and inducted Fast Attack is in allies.yaml.
+units:
+  - id: grey-knights-teleport-attack
+    name: Grey Knights Teleport Attack
+    slot: Fast Attack
+    page: 29
+    same_as: grey-knights          # the Troops entry, bought as a Fast Attack choice instead
+    unit_type: infantry
+    profiles:
+      - {name: Grey Knight, points: 25, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Grey Knight Justicar, points: 50, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "1 Grey Knight Justicar and 4-9 Grey Knights"}
+    equipment: [storm-bolter, nemesis-force-weapon]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [storm-bolter, nemesis-force-weapon]
+        choices: [{item: psycannon, points: 25}, {item: incinerator, points: 10}]
+      - {id: justicar-armoury, kind: armoury, who: {named: Grey Knight Justicar}}
+    rules: [dh.grey-knights, usr.fearless, usr.true-grit, dh.gk-deep-strike, dh.aegis, dh.shrouding, dh.rites-of-exorcism, dh.daemonic-infestation, dh.psychic-focus]
+    notes:
+      - Identical to the Troops squad at the same prices; taking it as Fast Attack lets it teleport in by Deep Strike exactly as Grey Knight Terminators do.
+      - A teleport homer lets the squad land without scattering.

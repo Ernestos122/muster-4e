@@ -1,0 +1,315 @@
+# Space Wolves: period army list, from Codex Space Wolves, a 32-page supplement to Codex Space Marines.
+# Every number read from the page images. The supplement was written against the 1998 Codex Space
+# Marines (library id codex-space-marines-3e); the BOK parent is the 4th edition list in
+# factions/space-marines/, so see parent_mismatches at the end.
+#
+# Extra fields used in this faction (not in the base schema):
+#   family (faction)                  the wider army family this list belongs to
+#   force_organisation_changes        how this list alters the standard chart (HQ count by points, 1+ Grey Hunters)
+#   slot_groups / slot_group          several unit entries that together use one Force Organisation choice,
+#                                     with a model cap shared across them (the 0-20 Wolf Guard)
+#   slot_options (on a unit)          a unit that may fill either of two slots (Venerable Dreadnought)
+#   attaches_to / led_by              a model bought on its own and fielded inside another unit
+#   column (on an armoury option)     which of the two Armoury price columns the model pays: wolf_guard or other
+#   one_in (on an option's `who`)     "one model in every N, rounding up" limits
+#   printed / errata (on a value)     the value in the book where the Chapter Approved Q&A corrected it, or where
+#                                     two pages of the book disagree; the data carries the reading used
+#   edition_note (on a rule)          where a 3rd edition mechanic meets the 4th edition core rules
+#   replaces_parent (on `inherits`)   true = this entry takes the place of the parent unit
+faction:
+  id: space-wolves
+  name: Space Wolves
+  kind: period
+  family: space-marines
+  parent: space-marines
+  source: {book: codex-space-wolves, pdf_page_offset: 0}   # PDF page = printed page
+  strategy_rating: 3            # as Space Marines in battle.strategy-ratings; the supplement prints none
+  qa: qa.yaml
+
+list_changes:
+  title: Which parent units a Space Wolves army may use
+  unclear: true
+  note: The book says the army is chosen from both lists and that some of its entries replace parent ones, without naming which (p. 2). Reading used - only the parent units the book points to with "see Codex Space Marines" are available; every other parent unit has a Space Wolves counterpart that takes its place.
+  uses_parent_units:              # named on pp. 8, 10, 11 and 12
+    [dreadnought, rhino, razorback, land-speeder-squadron, attack-bike-squadron, whirlwind,
+     predator-annihilator, predator-destructor, land-raider, vindicator]
+  removes_parent_units:
+    [commander, chaplain, librarian, command-squad, terminator-command-squad, terminator-squad,
+     terminator-assault-squad, veteran-squad, techmarine, tactical-squad, scout-squad, assault-squad,
+     bike-squadron, scout-bike-squadron, devastator-squad,
+     # parent special characters and their squads belong to other Chapters
+     kayvaan-shrike, shrikes-wing, captain-lysander, chaplain-cassius, chief-librarian-tigurius,
+     marneus-calgar, ultramarines-honour-guard, tyrannic-war-veterans, honour-guard-in-squad]
+  replacements:                   # parent unit -> the entry in this folder that fills its role
+    commander: [wolf-lord, wolf-guard-battle-leader]
+    chaplain: wolf-priest
+    librarian: rune-priest
+    command-squad: wolf-guard-bodyguard
+    terminator-command-squad: wolf-guard-bodyguard
+    terminator-squad: wolf-guard-bodyguard
+    terminator-assault-squad: wolf-guard-bodyguard
+    veteran-squad: wolf-guard-bodyguard
+    techmarine: iron-priest
+    tactical-squad: grey-hunters
+    scout-squad: wolf-scouts
+    assault-squad: blood-claws-bike-pack     # with its jump pack option
+    bike-squadron: blood-claws-bike-pack
+    devastator-squad: long-fangs
+  modified_parent_units: [dreadnought]       # has an `inherits` entry in units-elites.yaml
+  new_units:
+    [wolf-lord, wolf-guard-battle-leader, rune-priest, wolf-priest, venerable-dreadnought, wolf-guard-leader,
+     wolf-guard-bodyguard, wolf-scouts, iron-priest, grey-hunters, blood-claws, blood-claws-bike-pack,
+     long-fangs, leman-russ-exterminator, logan-grimnar, ragnar-blackmane, ulrik-the-slayer]
+  parent_units_not_in_supplement:
+    title: Parent units newer than the supplement
+    units: [land-raider-crusader, drop-pod]
+    unclear: true
+    note: Both were added to Codex Space Marines after this book, so it neither lists nor bans them. Reading used - they stay available, the Crusader as a Heavy Support choice only and the drop pod only where a parent unit used unchanged offers it (the Dreadnought). Units printed in this book have no drop pod option; see sw.drop-pods for the book's own drop pod rule.
+  applies_to_all_units: [sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds, sw.mixed-armour, sw.will-not-teleport]
+  parent_rules_replaced:          # the Space Wolves rule is used in place of the parent's (p. 2)
+    sm.atsknf: sw.atsknf
+    sm.teleport: sw.will-not-teleport
+    sm.characters: sw.wolf-guard
+  parent_traits: not_used         # the parent's Chapter traits system (traits.yaml) postdates the supplement
+  parent_armoury: not_used        # Space Wolves buy everything from their own Armoury (armoury.yaml)
+  notes:
+    - Unless the supplement says otherwise, every rule, option and limit of the parent list applies.
+    - Whichever book a unit's entry comes from, it uses the Space Wolves special rules in place of the Space Marines ones.
+
+force_organisation_changes:
+  - slot: HQ
+    rule: sw.retinues
+    count: {exactly_one_per_points: 750, round: up}
+    examples: [{army_points: 1500, hq_units: 2}, {army_points: 2000, hq_units: 3}]
+    note: Replaces the chart's own HQ minimum and maximum. Every other slot follows the chart.
+  - slot: Troops
+    unit: grey-hunters
+    min: 1
+    note: At least one Grey Hunter pack in every army (the entry is headed 1+).
+
+slot_groups:
+  - id: wolf-guard
+    slot: Elites
+    counts_as_choices: 1
+    model_limit: 20
+    units: [wolf-guard-leader, wolf-guard-bodyguard]
+    rule: sw.wolf-guard
+    note: All Wolf Guard in the army, however many models or units, use up one Elites choice between them. The Wolf Guard Battle Leader is not counted in the 20 (Q&A).
+
+army_rules:
+  - id: sw.using-the-list
+    title: Choosing a Space Wolves army
+    page: 2
+    summary: The army is picked from this list together with the Space Marines list, inside the usual Force Organisation chart and points limit.
+    points:
+      - An entry or option printed here that replaces a Space Marines one must be used in its place.
+      - Units taken from the Space Marines list still follow the Space Wolves special rules, not the Space Marines ones.
+    see_also: [battle.force-organisation, sw.retinues]
+
+  - id: sw.atsknf
+    title: And They Shall Know No Fear
+    page: 4
+    summary: As the universal special rule. Space Wolves regroup automatically while falling back, even below half strength, and an enemy that catches them starts a fresh assault instead of destroying them.
+    edition_note: The printed text is the 3rd edition wording (the enemy gets +1 Attack for the new assault). Use the 4th edition core rule.
+    see_also: [usr.and-they-shall-know-no-fear, morale.regroup, assault.sweeping-advance]
+
+  - id: sw.drop-pods
+    title: Drop Pods
+    page: 4
+    summary: In a battle that uses Deep Strike, the player may declare at the start that the whole force is landing by drop pod. Everything that takes part then arrives by Deep Strike.
+    points:
+      - "Only these may take part: Space Marine models in power or Terminator armour, Scouts, Dreadnoughts and Land Speeders. Everything else in the army sits the battle out."
+      - This is the only way models in Terminator armour may Deep Strike (see Will Not Teleport).
+    edition_note: This is the 3rd edition army-wide drop pod rule, with no drop pod model or points cost. The parent list instead sells drop pods as transports (sm.drop-pod-assault); see list_changes.parent_units_not_in_supplement for how the two are reconciled.
+    see_also: [battle.mission-special-rules, sw.will-not-teleport]
+
+  - id: sw.mixed-armour
+    title: Mixed Armour
+    page: 4
+    summary: Space Wolves units can contain models with different armour saves. Use the core Mixed armour rule.
+    points:
+      - A character with Fenrisian Wolves, and an Iron Priest with Thralls, are mixed armour units (Q&A).
+    edition_note: "The printed 3rd edition version differs in detail: the whole unit saves on the majority armour, the owner picks on a tie, and casualties come first from the models whose save was used. The 4th edition core rule is the one to play."
+    see_also: [usr.mixed-armour]
+
+  - id: sw.will-not-teleport
+    title: Will Not Teleport
+    page: 4
+    summary: Space Wolves in Terminator armour may not Deep Strike, unless the entire army is arriving by drop pod.
+    see_also: [sw.drop-pods]
+
+  - id: sw.acute-senses
+    title: Acute Senses
+    page: 4
+    summary: As the universal special rule. Under Night Fighting a Space Wolves unit may re-roll how far it can see and must keep the second roll.
+    points:
+      - In missions with Sentries the army uses four Grey Hunters as its sentries, each spotting at twice its Initiative.
+    see_also: [usr.night-vision]
+
+  - id: sw.blood-feud
+    title: Blood Feud
+    page: 4
+    summary: In close combat against Dark Angels or Thousand Sons, Space Wolves always hit on 3+ whatever the Weapon Skills - and those enemies hit the Space Wolves on 3+ in return.
+    points:
+      - Settle which models in a Chaos army are Thousand Sons before the battle.
+      - Only works against opponents that have a Weapon Skill, so not against vehicles other than Dreadnoughts (Q&A).
+    edition_note: Much the same as Preferred Enemy, but it cuts both ways.
+    see_also: [usr.preferred-enemy, assault.to-hit]
+
+  - id: sw.counter-attack
+    title: Counter-Attack
+    page: 4
+    summary: As the universal special rule. When a unit is charged, its unengaged Space Wolves and Fenrisian Wolves must move up to 6" into base contact with the enemy.
+    points:
+      - Long Fangs never counter-attack.
+      - A model with a wolf pelt gains +1 Attack when it counter-attacks.
+    edition_note: The book also allows a counter-attack against an enemy arriving by sweeping advance, a 3rd edition situation. The 4th edition core rule forbids it against an enemy that arrived by a Consolidation move.
+    see_also: [usr.counter-attack]
+
+  - id: sw.no-matter-the-odds
+    title: No Matter The Odds
+    page: 4
+    summary: Space Wolves ignore the Morale check penalties for being outnumbered in close combat.
+    see_also: [morale.outnumbering, assault.loser-morale]
+
+  - id: sw.true-grit
+    title: True Grit
+    page: 4
+    summary: As the universal special rule, for the units whose entries list it. The model may use its bolter as a bolt pistol in close combat, so it gains the extra Attack if it also has a pistol or close combat weapon.
+    points:
+      - A model doing so gets no bonus Attack for charging.
+    edition_note: The Q&A extended it to combi-weapons; the 4th edition core rule says it does not work with them.
+    see_also: [usr.true-grit, assault.two-weapons]
+
+  - id: sw.fenrisian-wolves
+    title: Fenrisian Wolves
+    page: 4
+    summary: Some characters may be accompanied by Fenrisian Wolves, which form a small unit with their master and stay within 2" of him.
+    points:
+      - Being a unit, they take the 25% casualties Morale check and give up Victory Points at half strength like any other.
+      - The character and his Wolves may join another unit. The Wolves count as part of it and may be removed as casualties in place of the character or of that unit's models.
+      - A Wolf takes up a transport place like a Space Marine in power armour. It may not run alongside a vehicle instead (Q&A).
+      - A character with Wolves may not have a jump pack but may ride a bike; the Wolves keep pace with him whatever his speed.
+      - Wolves have And They Shall Know No Fear, Acute Senses, No Matter The Odds and Counter-Attack.
+      - If their master is killed the Wolves are removed at once. If at least one Wolf was alive at that moment the enemy can neither capture the character nor take anything from his body.
+      - A character with Wolves is a mixed armour unit (Q&A).
+    edition_note: The book also bars the Wolves from the 3rd edition optional Voluntary Fall Back rule, which the 4th edition core rules do not have.
+    see_also: [characters.joining, usr.mixed-armour, vehicles.transports]
+
+  - id: sw.retinues
+    title: Retinues
+    page: 5
+    summary: The number of HQ units is set by the size of the army, not by the Force Organisation chart - exactly one HQ unit for every 750 points, rounding fractions up.
+    points:
+      - A 1,500 point army has exactly two HQ units; a 2,000 point army exactly three.
+      - Every other slot follows the chart for the mission.
+    see_also: [battle.force-organisation]
+
+  - id: sw.wolf-guard
+    title: Wolf Guard
+    page: 8
+    summary: An army may hold at most 20 Wolf Guard models. They are used as pack leaders, as bodyguards for characters, or both, and all of them together fill a single Elites choice.
+    points:
+      - One Wolf Guard leader may be attached to each Space Wolves pack at the start of the battle. He is a member of that pack and cannot leave it.
+      - A bodyguard of 4-9 Wolf Guard is assigned to a character whose entry allows one. Character and bodyguard are then a single unit, and the character is not an independent character.
+      - Wolf Guard pay the cheaper first column in the Armoury.
+      - A Wolf Guard Battle Leader is not one of the 20 and pays the second column (Q&A).
+      - A Wolf Guard in Terminator armour may not lead Blood Claws or Wolf Scouts. Any other unit he leads may never make a sweeping advance (Q&A).
+    see_also: [characters.retinues, characters.types, assault.sweeping-advance]
+
+  - id: sw.headstrong
+    title: Headstrong
+    page: "10-11"
+    summary: Blood Claws must charge if any of their models is within 6" of the enemy, unless an independent character is leading the pack.
+    points:
+      - They must advance after an enemy unit they defeat.
+      - Because they have to charge, they may not stay still to fire their bolt pistols twice at an enemy within 6" (Q&A).
+    edition_note: "\"Advance\" is the 3rd edition after-combat move; the nearest 4th edition reading is that they must attempt a sweeping advance whenever they are allowed one. The book also bars them from the 3rd edition optional Voluntary Fall Back rule, which the 4th edition core rules do not have."
+    see_also: [assault.declare-charges, assault.sweeping-advance, weapons.pistol]
+
+  - id: sw.berserk-charge
+    title: Berserk Charge
+    page: "10-11"
+    summary: Blood Claws gain +2 Attacks when they charge instead of the usual +1.
+    points:
+      - Wolf Guard leaders and characters with the pack get only the normal bonus.
+    see_also: [assault.attacks]
+
+  - id: sw.transport-vehicles
+    title: Transport vehicles
+    page: 10
+    summary: A Rhino, Razorback or Land Raider bought for a squad may only carry that squad and any characters who have joined it.
+    points:
+      - The vehicles themselves are the Space Marines ones.
+      - Models in Terminator armour may only ride in a Land Raider. Models on bikes ride in nothing.
+    see_also: [vehicles.transports, vehicles.embarking]
+
+  - id: sw.special-characters
+    title: Special characters
+    page: "27-29"
+    summary: Each named character is used exactly as printed, takes no extra equipment, counts as one of the army's HQ choices and needs every player's agreement beforehand.
+    points:
+      - Logan Grimnar needs an army of 2,000 points or more; Ragnar Blackmane one of 1,500 points or more. Ulrik the Slayer has no minimum.
+
+# References in the supplement that do not line up with the parent list held in the BOK (4th edition codex).
+# The codex the supplement was written for is in the library as codex-space-marines-3e (1998, PDF page =
+# printed page) but is not extracted as a faction. Where it is cited below, the value was read from its page image.
+true_parent_in_library: codex-space-marines-3e
+parent_mismatches:
+  - ref: Land Speeder Squadron 50, Land Speeder Tornado 65, Land Speeder Typhoon 75 points each (p. 11)
+    parent: land-speeder-squadron (50; Tornado and Typhoon are options of it at +30 or +10, and +20)
+    note: Covered by the single parent unit at its 4th edition costs. The Q&A corrects the quoted Tornado cost to 75 before weapon upgrades.
+  - ref: Whirlwind 75 points (p. 12)
+    parent: whirlwind (85)
+    note: Parent cost used.
+  - ref: Vindicator 120 points (p. 12)
+    parent: vindicator (125)
+    note: Parent cost used.
+  - ref: Predator Annihilator 120, Predator Destructor 100, Land Raider 250, Attack Bike 50 per model, Rhino +50, Razorback +70
+    parent: predator-annihilator, predator-destructor, land-raider, attack-bike-squadron, rhino, razorback
+    note: These quoted costs match the parent.
+  - ref: Dreadnought, "see Codex Space Marines" (p. 8)
+    parent: dreadnought (105 points with an assault cannon included; Venerable upgrade +20)
+    note: The 1998 Dreadnought was 75 points plus a compulsory arm weapon, at exactly the prices printed for the Venerable Dreadnought here (codex-space-marines-3e p. 9), and had no Venerable upgrade. The parent unit is used at its 4th edition cost, without the Venerable options.
+  - ref: Venerable Dreadnought as its own 0-1 entry at 125 points with WS 5, BS 5 and 3 Attacks (p. 7)
+    parent: dreadnought option `venerable` (+20 points, no profile change, rule sm.venerable)
+    title: Parent Venerable upgrade against the Space Wolves Venerable Dreadnought
+    unclear: true
+    note: Two different things share the name. Reading used - Space Wolves use the entry printed here and the parent Dreadnought loses its Venerable upgrade and skill, following the rule that a Space Wolves entry replaces the parent option.
+  - ref: Wolf Scouts - one squad may take "the options included in the Space Marine Scout entry" (p. 9)
+    parent: scout-squad options (shotgun or bolter free, sniper rifle +5, one heavy bolter +5 or missile launcher +10)
+    note: "The 1998 Scout entry offered a sniper rifle +5, bolter or shotgun free, and one heavy weapon from heavy bolter +15, autocannon +20, missile launcher +20, with frag +1 and krak +2 (codex-space-marines-3e p. 10). The parent's 4th edition options and prices are used."
+  - ref: Iron Halo (Belt of Russ, Iron Wolf amulet), reductor (Fang of Morkai), artificer armour (runic armour), psychic hood (runic staff), force weapon (runic weapon), holy relic (Wolf Helm of Russ), sacred standard (wolf totem)
+    parent: wargear.yaml items iron-halo, reductor, artificer-armour, psychic-hood, holy-relic, sacred-standard; weapons.yaml force-weapon
+    note: The 1998 and 4th edition descriptions of these agree, except that the parent reductor has no rule of its own. The 1998 reductor (p. 35) returns 1 Victory Point per slain Space Marine at the end of the battle if its bearer is alive; that is recorded on the Fang of Morkai.
+  - ref: Great Company banner "follows the same rules as a Chapter Banner" (p. 15)
+    parent: chapter-banner (re-roll Morale within 12"; Counter-attack and +1 Attack when charged)
+    note: The 1998 Chapter banner combined a sacred standard and a holy relic (codex-space-marines-3e p. 34), which is what this book's summary page describes. The Great Company banner is recorded with that 1998 effect, not the parent's.
+  - ref: Summary page descriptions of bionics, storm shield and servo-arm (p. 31)
+    parent: bionics, storm-shield, servo-arm
+    note: "The summary gives the 1998 versions: bionics let a killed model stand back up with 1 Wound on a 6 at the start of the next turn; a storm shield's 4+ works against one close combat opponent; a servo-arm hits on 4+ as a power fist and can repair an immobilised vehicle on a 6. The parent's 4th edition descriptions are used."
+  - ref: Vehicle upgrades (dozer blade, extra armour, hunter-killer missile, pintle-mounted storm bolter, searchlight, smoke launchers)
+    parent: armoury.yaml vehicle_upgrades (the same six at the same prices, plus power-of-the-machine-spirit at 30)
+    title: Power of the Machine Spirit for Space Wolves vehicles
+    unclear: true
+    note: The upgrade postdates the supplement and is not in the Space Wolves Armoury, which is the only list Space Wolves may buy from. Reading used - Space Wolves vehicles cannot buy it; the parent Land Raider keeps the one built into it.
+  - ref: Terminator armour at 5 or 15 points, with no bonus Attack and no Terminator honours (p. 14, note 3)
+    parent: terminator-armour (25 points, includes Terminator Honours), terminator-honours (15)
+    note: Space Wolves cannot buy Terminator honours; the extra Attack is already in the profiles of characters and Wolf Guard. Their Terminator armour is cheaper and adds no Attack.
+  - ref: Armoury prices for standard items (for example bolter 1 or 2, bionics 5 or 10, Space Marine bike 20 or 35, jump pack 10 for Wolf Guard only)
+    parent: armoury.yaml (4th edition)
+    note: The Space Wolves Armoury is self-contained and its own prices are used throughout; the parent Armoury is not used at all.
+  - ref: Assault cannon 24", Strength 6, AP 4, Heavy 3; Typhoon missile 48", Strength 5, AP 5, Heavy 1 Blast; Whirlwind Guess 48", Strength 5, AP 4, Ordnance 1 Blast (summary, p. 31)
+    parent: assault-cannon (Heavy 4, rending), typhoon-missile-launcher (twin-linked), vengeance-missiles (G12-48", large blast)
+    title: Weapon profiles printed in the summary that differ from the parent
+    unclear: true
+    note: These are the 3rd edition profiles. Reading used - weapons shared with the parent use the parent's 4th edition profiles, as in the other Space Marine supplements; the printed table is kept in weapons.yaml under printed_summary.
+  - ref: Drop Pods as an army-wide deployment rule (p. 4)
+    parent: sm.drop-pod-assault and the drop-pod transport
+    note: See sw.drop-pods and list_changes.parent_units_not_in_supplement.
+  - ref: Rules added to the parent after the supplement
+    parent: squad special skills, traits.yaml, sm.rites-of-battle, sm.honour-of-the-chapter, sm.litanies-of-hate
+    note: None of these applies. Space Wolves characters are new entries with their own rules, and Chapter traits are not used.
+  - ref: Voluntary Fall Back (Headstrong, Fenrisian Wolves) and "advance" after combat
+    parent: 4th edition core rules
+    note: 3rd edition rulebook mechanics; see the edition notes on sw.headstrong and sw.fenrisian-wolves.

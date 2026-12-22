@@ -1,0 +1,36 @@
+# Eldar transport (Codex Eldar 4th edition, army list p. 63; rules p. 45). Numbers read from the page
+# images and checked against the p. 68 reference page.
+# A Wave Serpent is a dedicated transport bought with a squad and uses no Force Organisation slot.
+# Units whose entries offer one: Warlocks (not on jetbikes), Striking Scorpions, Fire Dragons,
+# Howling Banshees, Wraithguard (5 models plus 1 Warlock), Dire Avengers, Guardians (12 models or
+# fewer, Defender or Storm), Dark Reapers.
+units:
+  - id: wave-serpent
+    name: Wave Serpent
+    title: "Wave Serpent (Codex Eldar 4th ed.)"
+    slot: Transport
+    page: 63
+    rules_page: 45
+    unit_type: vehicle
+    vehicle: {points: 90, front: 12, side: 12, rear: 10, BS: 3, type: [fast, skimmer, tank], transport: 12, access_points: 1, fire_points: 0, transport_note: "A single infantry unit of up to 12 models, or 5 Wraithguard and up to two characters"}
+    equipment: [twin-linked-shuriken-catapults]
+    options:
+      - id: main-weapon
+        kind: choose
+        required: true
+        choices: [{item: twin-linked-shuriken-cannons, points: 10}, {item: twin-linked-scatter-lasers, points: 25}, {item: twin-linked-eldar-missile-launchers, points: 30}, {item: twin-linked-starcannons, points: 35}, {item: twin-linked-bright-lances, points: 45}]
+      - {id: catapults-to-cannon, kind: swap, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 10}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [vectored-engines, star-engines, spirit-stone]}
+    rules: [vehicles.skimmers, vehicles.transports, eld4.energy-field]
+    unit_rules:
+      - id: eld4.energy-field
+        title: Energy Field
+        page: 45
+        summary: A ranged attack that hits the Wave Serpent's front or side arc with a Strength above 8 counts as Strength 8, and ranged attacks never roll more than one D6 for armour penetration (melta at half range and ordnance lose their extra dice).
+        points:
+          - Attacks from the rear, and all close combat attacks, are unaffected.
+        see_also: [vehicles.armour-penetration]
+    notes:
+      - The 90 points do not include the compulsory twin-linked weapon, so the cheapest Wave Serpent is 100 points.
+      - "No holo-field. Upgrades: vectored engines +20, star engines +15, spirit stones +10."
+      - One rear access ramp, no fire points. Capacity is 12 in this codex (10 in the older one).

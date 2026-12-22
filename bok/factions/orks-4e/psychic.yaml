@@ -1,0 +1,74 @@
+# Weirdboy psychic powers (Codex Orks 2008, p. 37; Zogwort's Curse p. 61). Read from the page images.
+# A Weirdboy does not choose or buy powers: he must roll for one every turn. cost is therefore null.
+page: 37
+rules:
+  - At the start of every Ork Shooting phase the Weirdboy must take a Psychic test; if he passes, roll a D6 on the table to see which power goes off. If he fails, no power is rolled for.
+  - His Leadership for the test may be replaced by the size of his mob under Mob Rule.
+  - Frazzle and Zzap count as firing a weapon that phase.
+  - If the Weirdboy is locked in close combat, results 1, 2 and 3 are not applied; instead he counts as armed with a power weapon for that turn.
+  - A Warphead (+30 points, p. 97) may re-roll the D6 each turn to get a different power (p. 36). Old Zogwort is a Warphead.
+table: {dice: D6, rows: [[1, eadbanger], [2, frazzle], [3, zzap], [4, warpath], [5, ere-we-go], [6, waaagh]]}
+powers:
+  - id: eadbanger
+    name: "'Eadbanger"
+    user: Weirdboy
+    roll: 1
+    cost: [null, null]
+    phase: shooting
+    summary: The power backfires. Resolve a Frazzle blast with the template centred on the Weirdboy himself.
+    see_also: [weapons.blast]
+  - id: frazzle
+    name: Frazzle
+    user: Weirdboy
+    roll: 2
+    cost: [null, null]
+    phase: shooting
+    summary: Pick an enemy unit in line of sight. If it is within range it is hit automatically by a blast that causes Pinning.
+    profile: {range: 24, S: 6, AP: 3, type: "Blast, Pinning"}
+    see_also: [weapons.blast, weapons.pinning]
+  - id: zzap
+    name: Zzap
+    user: Weirdboy
+    roll: 3
+    cost: [null, null]
+    phase: shooting
+    summary: Pick an enemy unit in line of sight. If it is within range it is hit automatically by a single melta shot.
+    profile: {range: 36, S: 10, AP: 2, type: "Melta"}
+    see_also: [weapons.melta]
+  - id: warpath
+    name: Warpath
+    user: Weirdboy
+    roll: 4
+    cost: [null, null]
+    phase: shooting
+    summary: Every Ork in the Weirdboy's unit has +1 Attack until the start of the next Ork turn.
+  - id: ere-we-go
+    name: "'Ere We Go"
+    user: Weirdboy
+    roll: 5
+    cost: [null, null]
+    phase: shooting
+    summary: The Weirdboy and any unit he is with are lifted and must be put down anywhere on the table using the Deep Strike rules.
+    points:
+      - It must be used even if the unit is in base contact with the enemy; the enemy models are left where they are.
+    see_also: [battle.mission-special-rules]
+  - id: waaagh
+    name: Waaagh!
+    user: Weirdboy
+    roll: 6
+    cost: [null, null]
+    phase: shooting
+    summary: A Waaagh! (p. 31) is called automatically this turn. It does not use up the army's once-per-game Waaagh! and may even happen on the first turn.
+    points:
+      - Several Waaaghs! in the same turn have no extra effect.
+    rule: ork4.waaagh
+  - id: zogworts-curse
+    name: Zogwort's Curse
+    user: Old Zogwort
+    page: 61
+    cost: [null, null]
+    phase: shooting
+    summary: Old Zogwort may use this instead of rolling on the Weirdboy table. Pick an Independent Character in line of sight; if it is within 18", both players roll a D6. If the Ork player rolls higher, the target is replaced by an angry Squig controlled by its original owner.
+    points:
+      - "The Squig: WS 4, BS 0, S 3, T 2, W 1, I 3, A 1, Ld 5, no save. No wargear or special rules; it is an Independent Character and counts as Infantry."
+    profile: {range: 18}

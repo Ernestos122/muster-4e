@@ -1,0 +1,23 @@
+# Wyrdboy powers (Chapter Approved 2003, p. 5). Read from the page image.
+page: 5
+rules:
+  - A Wyrdboy may use one of his two powers per turn. He has both; neither is bought.
+  - On a roll of 2 or 12 when using a power he suffers an 'Eadbang - one hit of Strength D6 - in place of the usual Perils of the Warp (fo.wyrdboyz).
+  - The article does not restate how a power is cast; the core Psychic test is used (characters.psychic-powers).
+powers:
+  - id: psychic-vomit
+    name: Psychic Vomit
+    cost: [0, null]
+    phase: shooting
+    summary: Place the Flamer template with its narrow end touching the Wyrdboy. Every model even partly under it takes an automatic Strength 4 hit.
+    profile: {range: Template, S: 4, AP: null, type: Template}
+    placeholder: true
+    needs: "The AP of Psychic Vomit, which the article does not print"
+    see_also: [weapons.template]
+  - id: gorkll-get-em
+    name: "Gork'll Get 'Em"
+    cost: [0, null]
+    phase: shooting
+    summary: A giant green fist or foot comes down on the target. It is a shooting attack - the Wyrdboy needs line of sight and rolls to hit as normal.
+    profile: {range: 72, S: 8, AP: "-", type: "Assault 1, Blast"}
+    see_also: [weapons.blast, shooting.roll-to-hit]

@@ -1,0 +1,8 @@
+# Savlar Chem-Dogs armoury addition (Chapter Approved 2003, p. 26). Price read from the page image.
+# The list uses the Codex Imperial Guard armoury (../imperial-guard-3e/armoury.yaml) plus this one item.
+page: 26
+rules:
+  uses: imperial-guard-3e/armoury.yaml
+  who_added: Squad Sergeants, without the Veteran Sergeant upgrade (scd.acquisitions)
+wargear:
+  - {id: archeotech, name: Archeotech, points: 10, max_per_army: 1}

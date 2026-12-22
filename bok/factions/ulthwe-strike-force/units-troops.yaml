@@ -1,0 +1,48 @@
+# Ulthwe Strike Force Troops (Codex Eye of Terror, p. 48). Read from the page image.
+# Black Guardians are the parent Guardian squads with one characteristic raised. The book prints no
+# profile or price for them, so the parent's 8 points per model stands; the profile lines below are the
+# parent Guardian line with the one printed change.
+units:
+  - id: black-guardian-defender-squad
+    name: Black Guardian Defender Squad
+    title: "Black Guardian Defender Squad (Codex Eye of Terror)"
+    slot: Troops
+    page: 48
+    inherits: guardian-defender-squad
+    replaces_parent: true
+    changes:
+      name: Black Guardian Defender Squad
+      profiles_replace:
+        - {replaces: Guardian, name: Black Guardian Defender, points: 8, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+", basis: "Parent Guardian line with BS 4; no line is printed here"}
+      differs: {BS: {parent: 3, here: 4}}
+      options_changed:
+        - {id: warlock, kind: attach, who: {models: 1}, from_units: [seer-council, spear-of-khaine], model: Warlock, text: "May be joined by one Warlock from the Seer Council or the Spear of Khaine"}
+      transport_removed: [wave-serpent]
+      rules_added: [ul.tactical-withdrawal, ul.detaching-warlocks]
+    notes:
+      - Size, weapons, grenades and the heavy weapon platform are as the parent Guardian Defender squad.
+      - "Reading used: the two crew of a heavy weapon platform are Guardians of the squad and share the BS 4."
+      - A Warlock who joins has already been paid for in the Seer Council or Spear of Khaine, and keeps his own profile.
+      - Once the squad falls back from casualties it never rallies.
+
+  - id: black-guardian-storm-squad
+    name: Black Guardian Storm Squad
+    title: "Black Guardian Storm Squad (Codex Eye of Terror)"
+    printed_name: Black Guardian Storm Squads
+    slot: Troops
+    page: 48
+    inherits: guardian-storm-squad
+    replaces_parent: true
+    changes:
+      name: Black Guardian Storm Squad
+      profiles_replace:
+        - {replaces: Guardian, name: Black Guardian Storm Squad, points: 8, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+", basis: "Parent Guardian line with WS 4; no line is printed here"}
+      differs: {WS: {parent: 3, here: 4}}
+      options_changed:
+        - {id: warlock, kind: attach, who: {models: 1}, from_units: [seer-council, spear-of-khaine], model: Warlock, text: "May be joined by one Warlock from the Seer Council or the Spear of Khaine"}
+      transport_removed: [wave-serpent]
+      rules_added: [ul.tactical-withdrawal, ul.detaching-warlocks]
+    notes:
+      - Size, weapons, grenades and special weapons are as the parent Guardian Storm squad.
+      - A Warlock who joins has already been paid for in the Seer Council or Spear of Khaine, and keeps his own profile.
+      - Once the squad falls back from casualties it never rallies.

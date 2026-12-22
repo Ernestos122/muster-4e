@@ -1,0 +1,210 @@
+# BOK rules reference: Weapons (Warhammer 40,000 4th edition)
+# Weapon profiles, the weapon types and the special weapon characteristics.
+# The `example` profiles are the ones the rulebook itself prints; they double as
+# anchor points when converting modern weapon profiles.
+
+chapter:
+  id: weapons
+  title: Weapons
+  source: {book: core-rulebook-4e, pages: "28-32"}
+
+rules:
+  - id: weapons.profile
+    title: Weapon profile
+    page: 28
+    summary: Every ranged weapon has a name, maximum range, Strength, Armour Piercing value (AP) and type.
+    points:
+      - Range is in inches. "Template" means the weapon uses the flamer template instead of a range.
+      - "A 'G' before the range marks a barrage weapon. Two figures (G12\"-48\") are its minimum and maximum range."
+      - To wound, use the weapon's Strength, not the firer's.
+      - The lower the AP, the better the armour it ignores.
+      - A number after the type is the number of shots per Shooting phase (Heavy 3 fires three shots).
+      - A weapon with several firing modes or ammunition types has one profile line for each.
+    see_also: [shooting.saves, weapons.types]
+
+  - id: weapons.types
+    title: Weapon types at a glance
+    page: "28-29"
+    summary: Every weapon is Rapid Fire, Pistol, Assault, Heavy or Ordnance; the type decides how movement affects shooting and whether the unit can still assault.
+    table:
+      columns: [type, if_stationary, if_moved, may_assault_after_firing]
+      rows:
+        - [Rapid Fire, "2 shots up to 12\", or 1 shot beyond 12\" up to maximum range", "2 shots up to 12\"", "No"]
+        - [Pistol, "2 shots up to 12\"", "1 shot up to 12\"", "Yes if it fired once; no if it stayed still to fire twice"]
+        - [Assault, "Listed shots, full range", "Listed shots, full range", "Yes"]
+        - [Heavy, "Listed shots, full range", "Infantry cannot fire", "No"]
+        - [Ordnance, "See weapons.ordnance", "See weapons.ordnance", "No"]
+    see_also: [shooting.moving-and-shooting, vehicles.shooting]
+
+  - id: weapons.rapid-fire
+    title: Rapid Fire weapons
+    page: 29
+    summary: An infantry model fires twice at targets up to 12" away; if it did not move it may instead fire once at a target beyond 12", up to maximum range.
+    points:
+      - A model that wants to charge in the Assault phase may not fire a rapid fire weapon in the Shooting phase.
+    example: {name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire}
+
+  - id: weapons.pistol
+    title: Pistol weapons
+    page: 29
+    summary: A model that moved fires once up to 12"; a model that stayed stationary fires twice up to 12".
+    points:
+      - A model may fire a pistol once and still charge, but not if it stayed stationary to fire twice.
+      - Pistols also count as a weapon for fighting with two weapons in close combat.
+    example: {name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+    see_also: [assault.two-weapons]
+
+  - id: weapons.assault
+    title: Assault weapons
+    page: 29
+    summary: Fire the listed number of shots at any range, moving or not, and the model may still charge in the Assault phase.
+    example: {name: Big shoota, range: 36, S: 5, AP: 5, type: Assault 3}
+
+  - id: weapons.heavy
+    title: Heavy weapons
+    page: 29
+    summary: Fire the listed number of shots at any range, but an infantry unit that moved cannot fire them at all.
+    points:
+      - The whole unit counts as moving if any of its models moved, so one moving model stops the unit's heavy weapons firing.
+      - Infantry units that fire heavy weapons may not charge in the Assault phase (rare units are exceptions).
+      - Vehicles, monstrous creatures, bikes, jetbikes and certain other models move and fire heavy weapons freely.
+    example: {name: Ion cannon, range: 60, S: 7, AP: 3, type: Heavy 3}
+    see_also: [unit-types.monstrous-creatures, unit-types.bikes, vehicles.shooting]
+
+  - id: weapons.ordnance
+    title: Ordnance weapons
+    page: 29
+    summary: Vehicle or emplacement weapons that place the large Blast marker and scatter instead of rolling to hit.
+    points:
+      - Place the large Blast marker with one enemy model under the central hole. It may not cover any of your own models or vehicles (wrecks excepted).
+      - If the hole is beyond maximum range, or there is no line of sight to the target, the shot misses automatically.
+      - Otherwise roll the Scatter dice and a D6. A HIT lands on target; an arrow moves the marker that many inches in that direction.
+      - A moving vehicle rolls two D6 for the scatter distance and uses the higher.
+      - Scatter may carry the marker out of range or out of sight.
+      - A unit that fires ordnance may not charge in the Assault phase.
+    example: {name: Battle cannon, range: 72, S: 8, AP: 3, type: "Ordnance 1, Large Blast"}
+    see_also: [weapons.blast, vehicles.shooting, vehicles.armour-penetration, vehicles.damage-tables, core.scatter]
+
+  - id: weapons.blast
+    title: Blast weapons
+    page: 30
+    summary: Roll to hit as normal; on a hit, place the Blast marker over the target unit with one model under the hole.
+    points:
+      - Models whose bases are completely covered are hit automatically. Partially covered models are hit on a 4+.
+      - A miss has no effect at all.
+      - Casualties may be removed from anywhere in the unit, not only from under the marker.
+      - Several blast weapons are resolved one marker at a time, removing casualties before placing the next.
+      - This rule is for non-ordnance blasts. Ordnance uses weapons.ordnance.
+    see_also: [weapons.large-blast, shooting.remove-casualties]
+
+  - id: weapons.large-blast
+    title: Large blasts
+    page: 30
+    summary: There are two Blast marker sizes; ordnance normally uses the large one and other blast weapons the normal one.
+    points:
+      - A non-ordnance weapon noted as using the large marker gains no other ordnance benefits.
+      - Ordnance firing ammunition without the large marker keeps all its ordnance benefits.
+
+  - id: weapons.gets-hot
+    title: Gets Hot
+    page: 30
+    summary: On a to-hit roll of 1 the weapon overheats; the firing model itself must pass an armour save or take a wound.
+    points:
+      - A weapon firing several shots overheats on a wider range of rolls, equal to the number of shots (two shots, 1 or 2; three shots, 1, 2 or 3).
+      - A shot can both hit and overheat; the hit is still resolved.
+      - Weapons mounted on vehicles never overheat.
+    example: {name: Plasma gun, range: 24, S: 7, AP: 2, type: "Rapid Fire, Gets Hot"}
+
+  - id: weapons.twin-linked
+    title: Twin-linked
+    page: "30-31"
+    summary: Re-roll a miss when rolling to hit. No extra shots, and the pair counts as a single weapon fired.
+    points:
+      - Twin-linked template weapons instead re-roll to wound against each model hit, or re-roll armour penetration against vehicles.
+    see_also: [core.re-rolls, vehicles.shooting]
+
+  - id: weapons.melta
+    title: Melta
+    page: 31
+    summary: Roll an extra D6 for armour penetration against vehicles at half range or less.
+    example: {name: Fusion blaster, range: 12, S: 8, AP: 1, type: "Assault 1, Melta"}
+    see_also: [vehicles.armour-penetration]
+
+  - id: weapons.template
+    title: Template weapons
+    page: 31
+    summary: No roll to hit. Place the template with its narrow end touching the firer's base; every model wholly or partly under it is hit.
+    points:
+      - Cover as many models in the target unit as possible without touching any friendly model.
+      - Against a vehicle, cover as much of it as possible; the firer's position decides which armour facing is hit.
+      - Cover saves are ignored.
+      - Casualties need not come from under the template, but must be within range of the firer.
+      - Several template weapons in one unit are resolved one at a time.
+    example: {name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1}
+
+  - id: weapons.barrage
+    title: Barrage weapons
+    page: "31-32"
+    summary: Indirect fire. No line of sight is needed and the unit never tests for target priority.
+    points:
+      - Place the Blast marker over the target unit with one enemy model under the hole and none of your own models under the marker (wrecks excepted).
+      - If the hole is inside minimum range or beyond maximum range, the shot misses automatically.
+      - Roll the Scatter dice and a D6 if the firer has line of sight; with no line of sight roll two D6 and use the higher. A HIT lands on target, an arrow shifts the marker that many inches.
+      - Scatter can land the shot out of range, out of sight, off the table or on your own troops.
+      - Cover saves are worked out from the centre of the marker, not from the firer.
+      - Barrage weapons are always pinning weapons.
+    example: {name: Mortar, range: "G48", S: 4, AP: 6, type: "Heavy 1, Blast"}
+    see_also: [weapons.pinning, weapons.multiple-barrage, shooting.line-of-sight]
+
+  - id: weapons.multiple-barrage
+    title: Multiple barrages
+    page: 32
+    summary: Several barrage weapons in one unit fire as a salvo around a single ranging shot.
+    points:
+      - Place and scatter the first marker as normal.
+      - Roll a Scatter dice for each further marker. On an arrow, place it touching the ranging marker in that direction.
+      - On a HIT, the firer places it touching any marker of the salvo already on the table.
+
+  - id: weapons.ordnance-barrage
+    title: Ordnance barrages
+    page: 32
+    summary: Use the barrage procedure to see where the shot lands, with all the benefits of ordnance when it hits.
+    points:
+      - May not be fired from a moving vehicle.
+      - The Pinning test they cause is taken at -1 Leadership.
+    see_also: [weapons.barrage, weapons.ordnance, weapons.pinning]
+
+  - id: weapons.pinning
+    title: Pinning weapons
+    page: 32
+    summary: A unit that takes casualties from one enemy unit's pinning weapons must pass a Leadership test or be pinned.
+    points:
+      - A pinned unit may not move, shoot, assault or take any other action in its following turn.
+      - A unit can be made to take several Pinning tests in one turn.
+      - A pinned unit does not take the Morale check for 25% shooting casualties.
+      - If a pinned unit is assaulted, the pinning ends at once and it fights normally.
+    see_also: [core.leadership-test, shooting.casualty-morale]
+
+  - id: weapons.sniper
+    title: Sniper weapons
+    page: 32
+    summary: Hit on 2+ whatever the firer's BS and wound on 4+ whatever the target's Toughness.
+    points:
+      - Against vehicles roll 2D6 for armour penetration, with nothing added for Strength.
+    example: {name: Sniper rifle, range: 36, S: null, AP: 6, type: "Heavy 1, Sniper"}
+    see_also: [vehicles.armour-penetration]
+
+  - id: weapons.rending
+    title: Rending weapons
+    page: 32
+    summary: A to-hit roll of 6 wounds automatically and allows no armour save.
+    points:
+      - Against a vehicle, an armour penetration roll of 6 adds one further D6 to the total. Only one extra dice is ever added.
+    see_also: [vehicles.armour-penetration, assault.special-attacks]
+
+  - id: weapons.lance
+    title: Lance weapons
+    page: 32
+    summary: Treat any vehicle Armour Value above 12 as 12.
+    example: {name: Bright lance, range: 36, S: 8, AP: 2, type: "Heavy 1, Lance"}
+    see_also: [vehicles.armour-penetration]

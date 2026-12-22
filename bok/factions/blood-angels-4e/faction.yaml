@@ -1,0 +1,327 @@
+# Blood Angels: period army list, from Codex Blood Angels as published in White Dwarf
+# (June and July 2007) and released by the publisher as a 28-page PDF.
+# A complete stand-alone list: the text says only this codex and the rulebook are needed, so no parent.
+# The 1998 codex is in factions/blood-angels/ (same family); nothing here was taken from it.
+#
+# READ THIS FIRST: the cover of this file says "Revised and updated for the 5th edition of
+# Warhammer 40,000" and its last page is an FAQ. The original 2007 White Dwarf text is not in the
+# library, so what was changed for the revision cannot be checked. Everything below is this file
+# exactly as it prints. See `printing`, `edition_review` and the `edition_note` on individual rules.
+#
+# The file has a real text layer. Prose was taken from it; every profile, points value, unit size
+# and weapon line was checked against rendered page images (PDF 16-27) and against the summary.
+#
+# Extra fields used in this list (the schema has no word for them):
+#   squad_points            price of the unit as printed (a whole squad, not a per-model price)
+#   extra_models            the printed way to enlarge the squad (a block of five for one price, or a price each)
+#   composition             the models that make up the basic unit
+#   equipment_choice        a weapon every model picks freely at no cost ("bolter or chainsword")
+#   free_models             Death Company: models earned from other units at no cost
+#   slotless                a unit that uses no Force Organisation selection, and what allows it
+#   unique                  "an army can only include one ..."
+#   transport[].points: 0   a dedicated transport the entry gives "at no additional cost"
+#   points_basis: squad     an option priced for the whole squad
+#   edition_note            how the printed wording sits with the 4th edition core rules in bok/rules/
+#   printed_differs         a value this file prints differently somewhere else (description page, list, summary)
+faction:
+  id: blood-angels-4e
+  name: Blood Angels
+  family: space-marines
+  kind: period
+  source_label: "Codex Blood Angels 2007"
+  printing: "PDF revision for 5th edition; the original 2007 White Dwarf text is not in the library"
+  source:
+    book: codex-blood-angels-4e
+    pdf_page_offset: 1             # PDF page = printed page + 1 (PDF 2 = p. 1, PDF 28 = p. 27); the cover is unnumbered
+  strategy_rating: 3               # "Space Marines" in battle.strategy-ratings; the codex prints no rating
+  status: needs_central_check
+  list_usage:
+    own_army: true
+    text: A full army list for a Blood Angels force or one of their Successor Chapters, built on a Battle Company with support from the rest of the Chapter. It replaces the earlier Codex Blood Angels outright; only this codex and the rulebook are needed (p. 1).
+    missions: "Written for the rulebook's Combat Patrol and Standard Missions; other missions that use a Force Organisation chart are allowed with a warning that balance may suffer (p. 14)."
+    successor_chapters: "Use this list unchanged and paint the models in the Successor's colours; the named characters may be fielded under new names as the Successor's own commanders (p. 22)."
+
+printing_details:
+  cover_statement: "As featured in the June and July 2007 editions. Revised and updated for the 5th edition of Warhammer 40,000."
+  file_created: "July 2008 (PDF metadata)"
+  designers_note: "p. 27: the FAQ page was attached to the codex PDF instead of being issued separately, and every question answered by the FAQ of the first on-line edition was worked into the text of this revised edition. Readers are told to replace the older file with this one."
+  consequence: "This is the later of two on-line printings. Differences from the first printing and from the magazine pages are unknown."
+
+# What the "updated for 5th edition" statement amounts to, as far as the text itself shows.
+edition_review:
+  summary: "Read against the 4th edition core rules in bok/rules/, the wording of this file is 4th edition wording almost throughout. No rule was found that needs a mechanic only the 5th edition has."
+  fourth_edition_terms_used:
+    - "Victory Points and 'scoring unit' (Combat Squads, p. 4; FAQ, p. 27)"
+    - "Combat Patrol and Standard Missions, and the Standard Missions Force Organisation chart (p. 14)"
+    - "And They Shall Know No Fear worded as the 4th edition universal special rule, including the 'counts as moving' clause (p. 4)"
+    - "Power of the Machine Spirit firing one extra weapon at BS 2; extra armour turning Crew Stunned into Crew Shaken; dozer blades re-rolling Difficult Terrain tests (p. 5)"
+    - "Storm shield giving its 4+ invulnerable save in close combat only (p. 5)"
+  points_where_the_edition_in_use_matters:
+    - {rule: usr.and-they-shall-know-no-fear, why: "sends the reader to No Retreat!, which works differently in the two editions"}
+    - {rule: ba4.black-rage, why: "says only 'count as Rending'; what Rending does in close combat comes from the rulebook in use"}
+    - {rule: ba4.deep-strike, why: "units are given Deep Strike as a special rule of their own, and Terminators and Drop Pods may 'always' use it; in the 4th edition core rules Deep Strike is switched on by the mission"}
+    - {rule: ba4.combat-squads, why: "values each Combat Squad in Victory Points"}
+    - {rule: ba4.over-charged-engines, why: "'treated as a fast vehicle' takes the fast vehicle rules of the rulebook in use"}
+    - {rule: ba4.death-company, why: "the FAQ values the unit in Victory Points and calls it a scoring unit"}
+    - {rule: weapons, why: "the summary gives Ordnance and Barrage weapons no blast size and sends the reader to the rulebook for weapon types"}
+
+page_map:
+  scan: "28 PDF pages, publisher's PDF with a text layer: cover (PDF 1, unnumbered), pp. 1-27 (PDF 2-28). No page is missing and none is out of order. Several pages also carry leftover White Dwarf page numbers (77, 86-100) beside the codex page number."
+  part_one: "pp. 1-12 (White Dwarf, June 2007): background, special rules, wargear summary, unit and character descriptions"
+  part_two: "pp. 13-26 (White Dwarf, July 2007): the army list and summary"
+  background: "1-3"
+  army_special_rules: 4            # And They Shall Know No Fear, Combat Squads, Over-Charged Engines, Unique Equipment
+  wargear_summary: 5
+  special_characters: {dante: 6, tycho: 6, mephiston: 7, corbulo: 8, lemartes: 8}
+  psychic_powers: 7
+  unit_pages: {death-company: 9, honour-guard: 10, veteran-assault-squad: 10, baal-predator: 11, rhino: 11, furioso-dreadnought: 12}
+  part_two_title_page: 13
+  army_list_intro_and_force_organisation: 14
+  army_list: {hq: "15-17", elites: "18-20", troops: 21, fast_attack: 22, heavy_support: "23-24", dedicated_transports: 25}
+  summary: 26
+  faq: 27
+  not_extracted: "Background (pp. 1-3), the organisation, First Company, army badge and marking boxes, and the Successor Chapter colour schemes. The file has no missions and no armoury."
+  cross_references: "The file's own references use these printed numbers ('see p. 4' for over-charged engines, 'see p. 25' for transports). One does not: the Terminator Squad sends the reader to 'p. 88' for the Drop Pod, a White Dwarf page number left in by mistake; the Drop Pod is on p. 25."
+
+# How the list uses the Force Organisation chart (p. 14 prints the Standard Missions chart:
+# compulsory 1 HQ and 2 Troops; optional 1 more HQ, 4 more Troops, 3 Elites, 3 Fast Attack, 3 Heavy Support).
+force_organisation:
+  chart: battle.force-organisation
+  slotless_units:
+    - {unit: honour-guard, counts_as: HQ, allowance: {per: independent-character, max: 1}, rule: ba4.honour-guard}
+    - {unit: death-company, counts_as: Elites, allowance: {per: army, max: 1}, rule: ba4.death-company}
+    - {unit: techmarine, counts_as: Elites, allowance: {per: "vehicle chosen from Elites or Heavy Support, dedicated transports not counted", max: 1}, rule: ba4.techmarines}
+    - {units: [rhino, razorback, drop-pod], counts_as: Transport, allowance: "one per unit whose entry offers it", rule: ba4.dedicated-transports}
+  unique_models:
+    - {unit: dante, max: 1}
+    - {unit: mephiston, max: 1}
+    - {unit: lemartes, max: 1}
+    - {unit: corbulo, max: 1}
+    - {unit: tycho, max: 1}
+  slot_notes:
+    - "Troops are Assault Squads and Tactical Squads only. The Scout Squad is printed on a page headed Elites (p. 20) and is recorded as Elites."
+    - "Dreadnoughts appear only in Elites; Land Raiders only in Heavy Support (no unit may take one as a dedicated transport)."
+
+# Places where this file disagrees with itself. The unit data carries the army list value; the
+# other reading is kept on the entry under `printed_differs`.
+discrepancies:
+  - {unit: tycho, value: Sv, description_page: "2+ (p. 6)", army_list: "2+ (p. 16)", summary: "3+ (p. 26)", used: "2+", why: "He wears artificer armour, which the wargear summary gives a 2+ save; the summary line is the odd one out."}
+  - {unit: techmarine, profile: Servitor, value: Ld, army_list: "9 (p. 19)", summary: "8 (p. 26)", used: 9, unclear: true, note: "Neither reading can be confirmed from this file; the army list entry is used."}
+  - {unit: furioso-dreadnought, value: S, description_page: "6(10) (p. 12)", army_list: "6 (p. 19)", summary: "no Furioso line; 'Dreadnought' S 6 A 2 (p. 26)", used: "6(10)", why: "The bracketed 10 is the doubled Strength of its Dreadnought close combat weapons; the list simply leaves the bracket out."}
+  - {unit: furioso-dreadnought, value: wargear, description_page: "one close combat weapon fitted with a heavy flamer or storm bolter (p. 12)", army_list: "storm bolter, replaced by a heavy flamer for +5 points (p. 19)", used: army list}
+  - {unit: terminator-squad, value: transport page reference, army_list: "'see p. 88' (p. 18)", used: "p. 25", why: "88 is a White Dwarf page number."}
+  - {unit: baal-predator, value: pintle-mounted storm bolter, army_list: "+10 points (p. 24)", elsewhere: "+5 points on every other vehicle (pp. 23-25)", used: 10, unclear: true, note: "Recorded as printed; it may be a misprint for +5."}
+  - {unit: baal-predator, value: dozer blade, army_list: "not offered (p. 24)", elsewhere: "offered to the Predator, Vindicator, Whirlwind, Rhino and Razorback", used: not offered}
+  - {unit: assault-squad, value: combat shield, army_list: "+10 points for the Veteran Sergeant (p. 21)", elsewhere: "+5 points per model in the Veteran Assault Squad (p. 20)", used: as printed in each entry}
+  - {unit: death-company, value: transport, army_list: "'a Death Company with 10 or fewer models' may take a Rhino or Drop Pod (p. 18)", note: "Bought models stop at a unit of 10, but free models are not capped, so a unit of more than 10 is possible and may not take a transport."}
+  - {unit: librarian, value: psychic powers, description_page: "Librarians 'can have one or more' of the three powers (p. 7)", army_list: "the Librarian has Wings of Sanguinius and Might of Heroes; only Mephiston has Transfixing Gaze (pp. 15-16)", used: army list}
+  - {unit: company-captain, value: weapon name, army_list: "'power sword' in the Terminator armour option and 'power weapon' in the option above it (p. 17)", note: "Also 'power sword' for the Terminator Sergeant (p. 18) and the Bike Squadron Sergeant (p. 22). Treated as the same thing."}
+  - {unit: summary, value: missing lines, note: "The summary (p. 26) has no line for the Veteran Sergeants (A 2, Ld 9), the Scout Veteran Sergeant, the Furioso or the Baal Predator's own page, and gives one line for 'Predator/Baal Predator'. Its page column uses the printed page numbers."}
+  - {unit: weapons, value: profiles never printed, note: "Cyclone missile launcher, hurricane bolters, hunter-killer missile, meltabombs, frag and krak grenades and the close combat weapons other than the chainfist have no rules or profile anywhere in the file."}
+
+army_rules:
+  - id: ba4.and-they-shall-know-no-fear
+    title: And They Shall Know No Fear
+    page: 4
+    summary: The codex reprints the rule in full. A unit with it always passes its test to regroup and may test even when below half strength; a unit caught by a sweeping advance is not wiped out but fights on.
+    points:
+      - Every other condition for regrouping still has to be met.
+      - A unit caught by a sweeping advance comes under No Retreat! in that round of combat and can lose further models to it.
+      - After regrouping the unit moves as normal and does not count as having moved if it stays still.
+      - A unit that includes Servitors keeps the rule while at least one Space Marine is left in it.
+    units_with: [corbulo, tycho, librarian, company-captain, honour-guard, terminator-squad, techmarine, veteran-assault-squad, scout-squad, assault-squad, tactical-squad, bike-squadron, attack-bike-squadron, devastator-squad]
+    units_without: "Dante, Mephiston and the Death Company (Fearless); Lemartes and Chaplains (Honour of the Chapter)."
+    edition_note: "The printed wording is the 4th edition universal special rule, clause for clause, with the Servitor sentence added; use usr.and-they-shall-know-no-fear. It leans on No Retreat!, which the two editions resolve differently (4th: extra wounds for being outnumbered, morale.no-retreat; 5th: wounds for the margin the combat was lost by). The codex does not say which; under the BOK the 4th edition rule applies."
+    see_also: [usr.and-they-shall-know-no-fear, morale.regroup, assault.sweeping-advance, morale.no-retreat]
+
+  - id: ba4.combat-squads
+    title: Combat Squads
+    page: 4
+    summary: A ten-man Veteran Assault, Scout, Tactical, Assault or Devastator Squad may be split into two five-man Combat Squads when it is deployed. From then on the two halves are separate units in every way.
+    points:
+      - The player decides at deployment whether to split and which models go in which half.
+      - Both halves are set up at the same time, but may go in different places.
+      - A unit held in Reserve cannot be split.
+      - Each Combat Squad is worth Victory Points equal to half the whole unit's points value, whichever models it holds.
+      - "Printed example: a ten-man Tactical Squad with lascannon and meltagun costs 220 points, so each half is worth 110. One half destroyed and the other down to two models gives the enemy 165."
+      - A squad that splits still counts as one squad for Death Company purposes (p. 18).
+    units_with: [veteran-assault-squad, scout-squad, tactical-squad, assault-squad, devastator-squad]
+    edition_note: "Victory Points and the half value for a unit below half strength are 4th edition core rules (battle.victory-points, battle.scoring-units); nothing here needs the 5th edition. The ban on splitting a unit in Reserve means a squad arriving by Drop Pod or Deep Strike stays whole."
+    see_also: [battle.deployment, battle.victory-points, battle.scoring-units]
+
+  - id: ba4.over-charged-engines
+    title: Over-Charged Engines
+    page: 4
+    summary: The Baal Predator and the Blood Angels Rhino may try to run their engines hot. Declare it in the Movement phase just before moving the vehicle and roll a D6.
+    table:
+      columns: [d6, result]
+      rows:
+        - ["1", "The engine stalls: the vehicle may not move at all this turn"]
+        - ["2-3", "No boost: the vehicle moves as normal"]
+        - ["4-6", "The vehicle counts as a fast vehicle for the whole turn"]
+    points:
+      - It may be tried in any Movement phase; it is never compulsory.
+      - The Razorback is not listed as having these engines.
+    units_with: [baal-predator, rhino]
+    edition_note: "'Treated as a fast vehicle' brings in the fast vehicle rules of the rulebook in use (how far it may move and what it may fire). Under the BOK these are the 4th edition rules in vehicles.types and vehicles.movement."
+    see_also: [vehicles.types, vehicles.movement, vehicles.shooting]
+
+  - id: ba4.unique-equipment
+    title: Unique equipment
+    page: 4
+    summary: Equipment carried by one character or unit only is explained in that model's entry; equipment shared by several units is in the wargear summary on p. 5.
+
+  - id: ba4.death-company
+    title: The Death Company
+    page: 18
+    summary: An army may field one Death Company. It costs nothing and uses no Force Organisation selection, but counts as an Elites unit. Its size is set by the rest of the army - one free model for every unit of six named kinds.
+    points:
+      - "One free model for each Honour Guard, Terminator Squad, Veteran Assault Squad, Assault Squad, Tactical Squad and Devastator Squad in the army."
+      - The size of those squads does not matter, and a squad that splits into Combat Squads still gives one model, not two.
+      - The player may field fewer than he is entitled to, or none.
+      - Further models may be bought at +30 points each, but only up to a unit of 10 models in total.
+      - The whole unit may have jump packs at +5 points per model.
+      - "Design note (p. 14): the squads that earn a Death Company model cost more than their equivalents in other Space Marine codexes because the price of that model is built into the squad."
+      - "Design note (p. 18): Death Company models carrying power weapons or power fists count them as ordinary close combat weapons; Rending is the compensation."
+      - Scouts, bikes, Land Speeders, characters, Techmarines and vehicles earn no model.
+    earned_from: [honour-guard, terminator-squad, veteran-assault-squad, assault-squad, tactical-squad, devastator-squad]
+    edition_note: "The FAQ (p. 27, qa.yaml) values the unit in Victory Points and calls the free models 'a normal scoring unit worth 0 victory points'. Both terms are 4th edition core rules (battle.victory-points, battle.scoring-units)."
+    see_also: [ba4.black-rage, ba4.combat-squads, battle.force-organisation]
+
+  - id: ba4.black-rage
+    title: Black Rage
+    page: 9
+    summary: Every close combat attack made by a Death Company model counts as Rending. Unless a Blood Angels Chaplain or Brother Corbulo is within 6" of the unit at the start of the Movement phase, it must move as far as it can toward the nearest enemy unit.
+    points:
+      - The compulsory move is checked at the start of each Movement phase.
+      - The entry for the Death Company Dreadnought words the exemption as "a Chaplain or Sanguinary High Priest" (p. 12); Corbulo is the only Sanguinary High Priest in the list.
+      - Lemartes is a Chaplain and so holds the unit back in the same way.
+    units_with: [death-company]
+    edition_note: "The text says only that the attacks 'count as being Rending'. What that does in close combat is taken from the rulebook in use: under the BOK, weapons.rending as the 4th edition prints it. The 5th edition moved the Rending roll from the to-hit dice to the to-wound dice, so the same sentence plays differently there."
+    see_also: [weapons.rending, usr.fearless, usr.feel-no-pain, usr.furious-charge]
+
+  - id: ba4.honour-guard
+    title: Honour Guard
+    page: 17
+    summary: The army may include one Honour Guard for each independent character in it. An Honour Guard uses no Force Organisation selection but is otherwise a separate HQ unit.
+    points:
+      - It is not a retinue; nothing ties it to the character that allowed it.
+      - Each Honour Guard earns one Death Company model.
+    see_also: [characters.types, battle.force-organisation]
+
+  - id: ba4.techmarines
+    title: Techmarines
+    page: 19
+    summary: The army may include one Techmarine for each vehicle chosen from the Elites or Heavy Support sections, dedicated transports not counted. A Techmarine uses no Force Organisation selection but is otherwise a separate Elites unit.
+    points:
+      - Dreadnoughts and Furioso Dreadnoughts are Elites vehicles and so count.
+    see_also: [battle.force-organisation]
+
+  - id: ba4.dedicated-transports
+    title: Dedicated transport vehicles
+    page: 25
+    summary: A unit whose entry offers one may buy a Blood Angels Rhino, Razorback or Drop Pod. The vehicle uses no Force Organisation selection and otherwise acts as a separate unit, under the rulebook's transport vehicle rules.
+    points:
+      - Veteran Assault Squads and Assault Squads that hand in their jump packs get a Rhino or Drop Pod at no extra cost and pay only for the Rhino's options.
+      - Land Raiders are not offered as dedicated transports.
+    see_also: [vehicles.transports]
+
+  - id: ba4.deep-strike
+    title: Deep Strike
+    page: 18
+    summary: Listed as a special rule of the Terminator Squad and the Assault Squad and never explained in the codex. Terminator armour and the Drop Pod's guidance system each say the unit may always be held in Reserve and brought on by the Deep Strike rules.
+    points:
+      - Units with jump packs other than the Assault Squad (Dante, Lemartes, Veteran Assault Squad, Honour Guard, Death Company) are not given the rule.
+      - Land Speeders are not given it either.
+    units_with: [terminator-squad, assault-squad]
+    edition_note: "In the 4th edition core rules Deep Strike is a mission special rule (battle.mission-special-rules), available only when the mission uses it. This codex gives it to units as a rule of their own and says Terminators and Drop Pods may 'always' use it, which overrides the mission. Apply it as printed; the arrival procedure is the rulebook's."
+    see_also: [battle.mission-special-rules, ba4.inertial-guidance-system]
+
+  - id: ba4.inertial-guidance-system
+    title: Inertial Guidance System
+    page: 5
+    summary: A Drop Pod and the unit inside it may always be placed in Reserve and arrive by Deep Strike. If the pod would scatter into impassable terrain or onto another model, the scatter is cut by the least distance needed to avoid it.
+    units_with: [drop-pod]
+    edition_note: "This is ordinary Reserves and Deep Strike with a safer scatter. It is not the 5th edition Space Marine 'Drop Pod Assault' (half the pods arriving on turn one). 'Always' overrides the 4th edition requirement that the mission allow Deep Strike."
+    see_also: [ba4.deep-strike, battle.mission-special-rules, core.scatter]
+
+  - id: ba4.drop-pod-landing
+    title: Drop Pod - Immobile and disembarking
+    page: 25
+    summary: Once it has landed a Drop Pod never moves and counts in every way as a vehicle with an Immobilised result that cannot be repaired. Its passengers must get out at once and may not assault that turn; nobody may embark on it for the rest of the game.
+    units_with: [drop-pod]
+    see_also: [vehicles.damage-results, vehicles.embarking, vehicles.open-topped]
+
+  - id: ba4.rites-of-battle
+    title: Rites of Battle
+    page: 5
+    summary: Every other Blood Angels model in the army may use this model's Leadership for Morale checks, Pinning tests and Leadership tests, but not for Psychic tests.
+    points:
+      - No range is printed; it covers the whole army.
+    units_with: [dante, tycho, company-captain]
+    see_also: [core.leadership-test, morale.morale-check, weapons.pinning]
+
+  - id: ba4.honour-of-the-chapter
+    title: Honour of the Chapter
+    page: 8
+    summary: The Chaplain and any Blood Angels squad he has joined are Fearless.
+    units_with: [lemartes, chaplain]
+    see_also: [usr.fearless, characters.joining]
+
+  - id: ba4.litanies-of-hate
+    title: Litanies of Hate
+    page: 8
+    summary: In a player turn in which he charges, the Chaplain and every member of a Blood Angels squad he has joined may re-roll failed rolls to hit.
+    units_with: [lemartes, chaplain]
+    see_also: [assault.to-hit, core.re-rolls]
+
+  - id: ba4.blessing-of-the-omnissiah
+    title: Blessing of the Omnissiah
+    page: 5
+    summary: Instead of moving, a Techmarine in contact with a vehicle may try to repair an Immobilised or Weapon Destroyed result. Roll a D6; a 6 succeeds.
+    points:
+      - Add 1 to the roll for each Servitor with a servo-arm in his unit.
+      - A Techmarine with a servo-harness may re-roll the dice.
+      - The Honour Guard's Tech-Adept has the rule too, but no servo-arm or Servitors.
+    units_with: [techmarine, honour-guard]
+    see_also: [vehicles.damage-results]
+
+  - id: ba4.repair
+    title: Repair
+    page: 5
+    summary: An immobilised Rhino may roll a D6 in the Shooting phase instead of shooting; on a 6 it is no longer immobilised.
+    units_with: [rhino]
+    see_also: [vehicles.damage-results]
+
+  - id: ba4.power-of-the-machine-spirit
+    title: Power of the Machine Spirit
+    page: 5
+    summary: The vehicle may still move straight ahead when Stunned. If it moves 6" or less it may fire one weapon more than normally allowed, at Ballistic Skill 2, even when Stunned or Shaken.
+    units_with: [land-raider, land-raider-crusader]
+    edition_note: "This is the 4th edition (2007) wording with the BS 2 extra shot, not the later 5th edition version. It works with the 4th edition vehicle damage results as printed."
+    see_also: [vehicles.shooting, vehicles.damage-results]
+
+  - id: ba4.assault-vehicle
+    title: Assault Vehicle
+    page: 5
+    summary: Models that disembark from the vehicle may assault in the same turn.
+    units_with: [land-raider, land-raider-crusader]
+    see_also: [vehicles.embarking, vehicles.transports]
+
+  - id: ba4.venerable-dreadnought
+    title: Venerable Dreadnought
+    page: 5
+    summary: The Dreadnought's controller may make the opponent re-roll the result of a glancing or penetrating hit against it.
+    points:
+      - "+20 points on a Dreadnought or a Furioso Dreadnought (p. 19)."
+    see_also: [vehicles.damage-tables, core.re-rolls]
+
+  - id: ba4.upgrades-must-be-shown
+    title: Upgrades must be shown on the model
+    page: 14
+    summary: An upgrade may only be taken if the model actually has it, and anything a model is shown carrying from the unit's options has to be paid for.
+
+  - id: ba4.successor-chapters
+    title: Successor Chapters
+    page: 22
+    summary: A Successor Chapter army (Flesh Tearers, Blood Drinkers, Angels Sanguine and others) uses this list unchanged. The named characters may stand in for the Successor's own commanders under new names.

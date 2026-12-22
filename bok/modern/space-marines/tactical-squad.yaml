@@ -1,0 +1,41 @@
+id: tactical-squad
+name: Tactical Squad
+source_url: https://wahapedia.ru/wh40k11ed/factions/space-marines/Tactical-Squad
+source_note: Page cites the Space Marines Faction Pack, 11th edition
+retrieved: 2026-12-22
+period_match: {list: space-marines, unit: tactical-squad}
+anchor: true
+stats: {M: 6, T: 4, Sv: "3+", W: 2, Ld: "6+", OC: 2, Inv: null}
+composition: {size: 10, leader: Tactical Sergeant, text: "1 Sergeant and 9 Marines"}
+points: [{models: 10, points: 140}]
+ranged:
+  - [bolt pistol, 12, 1, "3+", 4, 0, 1, [Pistol]]
+  - [boltgun, 24, 2, "3+", 4, 0, 1, []]
+  - [flamer, 12, D6, auto, 4, 0, 1, [Ignores Cover, Torrent]]
+  - [meltagun, 12, 1, "3+", 9, -4, D6, [Melta 2]]
+  - [plasma gun, 24, 1, "3+", "7 (8)", "-2 (-3)", "1 (2)", [Rapid Fire 1, Hazardous when supercharged]]
+  - [grav-gun, 18, 2, "3+", 5, -1, 2, [Anti-Vehicle 2+]]
+  - [heavy bolter, 36, 3, "4+", 5, -1, 2, [Heavy, Sustained Hits 1]]
+  - [missile launcher frag, 48, D6, "4+", 4, 0, 1, [Blast, Heavy]]
+  - [missile launcher krak, 48, 1, "4+", 9, -2, D6, [Heavy]]
+  - [lascannon, 48, 1, "4+", 12, -3, "D6+1", [Heavy]]
+  - [multi-melta, 18, 2, "4+", 9, -4, D6, [Heavy, Melta 2]]
+  - [plasma cannon, 36, D3, "4+", "7 (8)", "-2 (-3)", "1 (2)", [Blast, Heavy, Hazardous when supercharged]]
+  - [grav-cannon, 24, 3, "4+", 6, -1, 3, [Anti-Vehicle 2+, Heavy]]
+  - [storm bolter, 24, 2, "3+", 4, 0, 1, [Rapid Fire 2]]
+  - [combi-weapon, 24, 1, "4+", 4, 0, 1, [Anti-Infantry 4+, Devastating Wounds, Rapid Fire 1]]
+melee:
+  - [close combat weapon, 2, "3+", 4, 0, 1, []]
+  - [Astartes chainsword, 4, "3+", 4, -1, 1, []]
+  - [power weapon, 3, "3+", 5, -2, 1, []]
+  - [power fist, 2, "3+", 8, -2, 2, []]
+  - [thunder hammer, 2, "4+", 8, -2, 2, [Devastating Wounds]]
+  - [twin lightning claws, 4, "3+", 4, -2, 1, [Twin-linked]]
+options:
+  - One Marine may take a special weapon (flamer, grav-gun, meltagun, plasma gun).
+  - One Marine may take a special or heavy weapon (the list above plus heavy bolter, grav-cannon, lascannon, missile launcher, multi-melta, plasma cannon).
+  - The Sergeant may swap pistol and boltgun for two weapons from a sergeant list, or twin lightning claws.
+abilities:
+  - {name: Combat Squads, does: "Before deployment the squad may split into two squads of five."}
+  - {name: Oath of Moment, kind: army-rule}
+keywords: [Infantry, Battleline, Grenades, Imperium, Tactical Squad]

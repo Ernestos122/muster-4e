@@ -1,0 +1,13 @@
+# Dark Angels Elites as amended (Chapter Approved 2004, printed p. 114). Parent entry: ../dark-angels/units-elites.yaml.
+units:
+  - id: deathwing-terminator-squad
+    name: Deathwing Terminator Squad
+    title: "Deathwing Terminator Squad (Chapter Approved update)"
+    slot: Elites
+    page: 114
+    inherits: deathwing-terminator-squad
+    replaces_parent: true
+    changes:
+      points: {Terminator: 47, was: 52}
+    notes:
+      - Deathwing are Stubborn and so are outside the revised Intractable rule.

@@ -1,0 +1,10 @@
+# Necron weapons (Chapter Approved 2002, summary on printed p. 19). Read from the page image at 180 dpi.
+page: 19
+ranged:
+  - {id: gauss-flayer, name: Gauss flayer, range: 24, S: 4, AP: 5, type: Rapid Fire, rule: ncc.gauss-weapons}
+  - {id: gauss-blaster, name: Gauss blaster, range: 24, S: 5, AP: 4, type: Assault 2, rule: ncc.gauss-weapons}
+  - {id: gauss-cannon, name: Gauss cannon, range: 36, S: 6, AP: 4, type: Heavy 3, rule: ncc.gauss-weapons}
+  - {id: heavy-gauss-cannon, name: Heavy gauss cannon, printed_name: Heavy Gauss cannon, range: 36, S: 9, AP: 3, type: Heavy 1, rule: ncc.gauss-weapons, note: "AP 3 as printed in this list."}
+  - {id: staff-of-light, name: Staff of Light, range: 12, S: 5, AP: 3, type: Assault 3, note: "Not listed as a gauss weapon. In the Assault phase it also counts as a power weapon."}
+close_combat:
+  - {id: staff-of-light-melee, name: Staff of Light (in assault), core: "Power weapon"}

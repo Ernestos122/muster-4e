@@ -1,0 +1,14 @@
+# Tyranid Seeding Swarm Fast Attack (Chapter Approved 2003, p. 44). See ../tyranids/units-fast-attack.yaml.
+# Gargoyles are unchanged. Ferocious Troops broods also use Fast Attack choices.
+units:
+  - id: ravener-brood
+    name: Ravener Brood
+    title: "Ravener Brood (Chapter Approved 2003)"
+    slot: Fast Attack
+    limit: "0-1"
+    page: 44
+    inherits: ravener-brood
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      rules_added: [tss.deep-strike]

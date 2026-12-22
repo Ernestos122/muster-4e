@@ -1,0 +1,80 @@
+# Genestealer Invasion Force: a mini-variant of the Genestealer Cult list, printed with part two of the
+# article in Citadel Journal 41 (printed pp. 2-3; PDF pp. 4-5). Read from the page images.
+# It is a supplement to ../genestealer-cult/ (Citadel Journal 40): every entry follows the parent unless it
+# says otherwise, and only the entries named here may be used. The author's nod to the first Genestealer
+# army list. It prints no profiles or points of its own.
+faction:
+  id: genestealer-invasion-force
+  name: Genestealer Invasion Force
+  kind: period
+  family: tyranids
+  source_label: "Citadel Journal 41"
+  parent: genestealer-cult
+  source: {book: citadel-journal-41, pdf_page_offset: 2}   # PDF page = printed page + 2
+  strategy_rating: null
+  strategy_rating_note: "Not printed. The parent's value is a dice roll for campaign use (see ../genestealer-cult/faction.yaml)."
+  list_type: supplement
+  codex_required: "Codex Genestealer Cults (Citadel Journal 40) and, for the Bio options, Codex Tyranids"
+  usage: "A small attack force made up mostly of Genestealers - the brood of a Space Hulk, or a Cult raiding party early in its growth. In games of more than 1,500 points it needs the opponent's agreement beforehand."
+  page_map:
+    background_and_list: "2-3"
+  files:
+    - units-hq.yaml
+    - units-elites.yaml
+    - units-troops.yaml
+    - units-fast-attack.yaml
+    - units-heavy-support.yaml
+
+list_changes:
+  uses_parent_units: [genestealer-patriarch, genestealer-hierarch, genestealer-hybrids, genestealers]
+  removes_parent_units:
+    [genestealer-magus, initiates-bodyguard, genestealer-bodyguard, brood-brothers-comrades, brood-brothers-initiates,
+     sentinel-squadron, brood-brothers-bikers, cult-truckers, brood-brothers-heavy-weapon-teams, leman-russ,
+     captured-predator, captured-rhino, chimera, coven-limousine, cult-truck]
+  modified_parent_units: [genestealer-patriarch, genestealer-hierarch, genestealer-hybrids, genestealers]
+  new_units: []
+  slot_changes:
+    genestealers: [Troops, Fast Attack]          # Elites in the parent
+    genestealer-hybrids: [Elites, Heavy Support]
+  special_characters: "If a special character from the main list is used, he takes the Patriarch's place."
+  notes:
+    - Only the units listed here can be used. Everything else follows the parent list.
+    - There are no bodyguards, no transports and no Brood Brothers.
+
+force_organisation:
+  chart: standard
+  limits:
+    - {unit: genestealer-patriarch, min: 1, max: 1, note: "Compulsory"}
+    - {unit: genestealer-hierarch, min: 0, max: 1}
+
+army_rules:
+  - id: gif.using-the-list
+    title: Choosing an Invasion Force
+    page: "2-3"
+    summary: The army must be led by a Patriarch and may add one Hierarch. Its other choices are Hybrid broods (Elites and Heavy Support) and Purestrain Genestealer broods (Troops and Fast Attack).
+    points:
+      - No bodyguard units and no transports.
+      - "In games of more than 1,500 points the opponent must agree beforehand."
+      - A special character from the main list replaces the Patriarch.
+    see_also: [battle.force-organisation]
+
+  - id: gif.invasion-genestealers
+    title: Invasion Force Genestealers
+    page: 3
+    summary: Purestrain broods in this list do not get the Cult Genestealers' special rules (Master Predator, Hive Mind Link). They keep the same profile, points and rending claws, may take Tyranid Bio options, and may be able to Infiltrate.
+    see_also: [gc.rending-claws, gif.infiltrate]
+
+  - id: gif.infiltrate
+    title: Infiltrate
+    page: 3
+    summary: In a mission that uses the Infiltrate special rule, roll a D6 for each Genestealer brood once it is known that infiltration is allowed. On a 6 that brood may Infiltrate as the mission describes.
+    points:
+      - If the mission does not allow Infiltrate, every brood sets up normally with the rest of the army.
+    see_also: [usr.infiltrate, battle.mission-special-rules]
+
+  - id: gif.bio-options
+    title: Tyranid Bio options
+    page: 3
+    summary: The Patriarch and the Purestrain broods may take any of the Bio options in Codex Tyranids that apply to Genestealers.
+    unclear: true
+    note: "Reading used: the Genestealer Brood upgrades of Codex Tyranids (2001) - scything talons, flesh hooks, implant attack, toxin sacs, extended carapace - at that book's prices. Whether the Patriarch pays the Genestealer price is not said; the same prices are used."

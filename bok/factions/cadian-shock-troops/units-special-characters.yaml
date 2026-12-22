@@ -1,0 +1,59 @@
+# Cadian Shock Troops special character (Codex Eye of Terror, p. 40). Profiles and the points cost read from
+# the page image (150 dpi, statlines re-read at 220 dpi).
+# Creed and Kell are bought together for one price and take one HQ slot; on the table they are two
+# independent characters. Extra fields: paired_with, requires_army, included (as the parent's file).
+units:
+  - id: ursarkar-creed
+    name: Ursarkar E. Creed
+    epithet: Lord Castellan
+    printed_names: ["Lord Castellan Ursarkar E. Creed (page heading)", "Ursarkar Creed (profile table)"]
+    slot: HQ
+    limit: "0-1"
+    special_character: true
+    unique: true
+    requires_army: {points_min: 1500, text: "A Cadian army of at least 1,500 points"}
+    page: 40
+    unit_type: infantry
+    paired_with: {model: Kell, name: Jarran Kell, epithet: Colour Sergeant, bought_together: true, separate_on_table: true}
+    profiles:
+      - {name: Creed, points: 125, points_note: "For Creed and Kell together", WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "4+"}
+      - {name: Kell, points: 0, included: true, full_name: Jarran Kell, epithet: Colour Sergeant, WS: 5, BS: 5, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 8, Sv: "4+", printed: {points: "-"}}
+    size: {min: 2, max: 2, text: "Creed and Kell, always taken together"}
+    composition:
+      - {profile: Creed, min: 1, max: 1}
+      - {profile: Kell, min: 1, max: 1}
+    equipment: []
+    equipment_exceptions:
+      - {who: Creed, equipment: [trademark-item, refractor-field, carapace-armour, matched-hellpistols]}
+      - {who: Kell, equipment: [medallion-crimson, carapace-armour, kells-regimental-banner, power-fist, power-weapon]}
+    equipment_note: Creed's trademark item is his pair of pistols. Kell's power weapon is printed as a power sword. The 4+ saves already include the carapace armour.
+    options:
+      - {id: commandeer-chimera, kind: transport, who: all, points: 0, requires: {army_unit_has_transport: command-platoon}, text: "If the Command Platoon has a Chimera, Creed and Kell may take it for themselves; its first owners go on foot. Must be declared before deployment."}
+    rules: [characters.types, cad.special-characters, cad.iron-discipline, cad.master-strategist, cad.medallion-crimson, cad.kell-bodyguard, ig3.officer-leadership]
+    unit_rules:
+      - id: cad.master-strategist
+        title: Master Strategist
+        page: 40
+        applies_to: Creed
+        summary: Where the choice of mission depends on Strategy Rating, an army that includes Creed always chooses. It may also either win the roll for choice of table edge automatically, or ask for the first-turn dice to be rolled again.
+        differs_from_parent: "Not the same as Macharius's rule of this name (ig3.master-strategist), which lets his army take the first turn."
+        see_also: [battle.strategy-ratings, battle.missions, battle.deployment, core.first-turn]
+      - id: cad.medallion-crimson
+        title: Medallion Crimson
+        page: 40
+        applies_to: Kell
+        summary: The first time Kell suffers a wound from an attack that causes Instant Death, he loses one Wound instead of being killed.
+        see_also: [shooting.instant-death]
+      - id: cad.kell-bodyguard
+        title: Bodyguard
+        page: 40
+        applies_to: Kell
+        summary: At the start of either player's Assault phase, if Kell is within 2" of Creed the two may swap places. Kell then fights Creed's opponents and Creed fights Kell's, if he had any.
+        see_also: [assault.who-fights]
+    notes:
+      - 125 points buys both models. They fill a single HQ slot; the compulsory Command Platoon is still required (the parent reads Macharius and Yarrick the same way).
+      - Both have Iron Discipline.
+      - Kell counts as an Officer in every respect, including lending his Leadership (8) to nearby squads; Creed's is 10.
+      - Kell's banner is the army's one regimental standard, so the Command HQ may not buy another.
+      - Victory Points are worked out from the wounds Creed has lost; Kell is worth nothing to the enemy.
+      - Used exactly as printed, with no other equipment.

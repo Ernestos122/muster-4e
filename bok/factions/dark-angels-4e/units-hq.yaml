@@ -1,0 +1,144 @@
+# Dark Angels HQ (Codex Dark Angels 4th edition, army list pp. 80-81; unit pages 25, 36-39).
+# All numbers read from the page images and checked against the summary on p. 88.
+# The named Masters (Azrael, Belial, Sammael, Ezekiel; army list pp. 79-80) are in units-special-characters.yaml.
+# This codex has no armoury: every option is priced inside the entry. Each entry is priced as printed
+# (one model, or one squad), so `squad_points` is the cost of the basic unit and profile `points` is null
+# where the book gives no per-model price.
+# Extra fields used here: `invulnerable` on a profile (save given by wargear), `squad_points`,
+# `composition`, `requires: {army_includes: ...}` and `army_limit` on options that depend on another unit.
+_combi: &combi [{item: storm-bolter, points: 5}, {item: combi-flamer, points: 10}, {item: combi-plasma-gun, points: 10}, {item: combi-meltagun, points: 10}]
+_termi_combi: &termi_combi [{item: combi-flamer, points: 5}, {item: combi-plasma-gun, points: 5}, {item: combi-meltagun, points: 5}]
+units:
+  - id: interrogator-chaplain
+    name: Interrogator-Chaplain
+    title: "Interrogator-Chaplain (Codex Dark Angels 4th ed.)"
+    slot: HQ
+    page: 80
+    rules_page: 37
+    unit_type: infantry
+    unit_type_note: "Jump infantry with a jump pack; bike with a Space Marine bike."
+    profiles:
+      - {name: Interrogator-Chaplain, points: 120, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, rosarius, crozius-arcanum]
+    options:
+      - {id: pistol, kind: swap, who: all, gives_up: [bolt-pistol], choices: [{item: plasma-pistol, points: 15}, {item: power-fist, points: 25}], excludes: {option: terminator-armour}}
+      - {id: second-weapon, kind: add, who: all, choices: *combi, excludes: {option: terminator-armour}}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points: 5, excludes: {option: terminator-armour}}
+      - {id: mobility, kind: add, who: all, choices: [{item: jump-pack, points: 20}, {item: space-marine-bike, points: 30}], excludes: {option: terminator-armour}}
+      - {id: terminator-armour, kind: swap, who: all, gives_up: [power-armour, bolt-pistol, frag-grenades, krak-grenades], takes: [terminator-armour, storm-bolter], points: 25, text: "Replace all wargear with Terminator armour, storm bolter, rosarius and crozius arcanum."}
+      - {id: terminator-combi, kind: swap, who: all, gives_up: [storm-bolter], choices: *termi_combi, requires: {option: terminator-armour}}
+    rules: [characters.types, da4.honour-of-the-chapter, da4.litanies-of-hate, da4.sacred-standards]
+    notes:
+      - An independent character.
+      - "Jump pack, bike and Terminator armour are alternatives: he takes one at most. In Terminator armour the only further option is the combi-weapon swap."
+      - On a bike he gains the bike's twin-linked bolters and +1 Toughness under the rulebook's bike rules; no bike profile is printed for him.
+      - Each Interrogator-Chaplain in the army lets one Command Squad upgrade its Company Standard to a Sacred Standard (+5 points).
+      - Unlike the Company Master and Librarian, his entry does not list Fearless; Honour of the Chapter gives it to him and to his squad.
+
+  - id: company-master
+    name: Company Master
+    slot: HQ
+    page: 80
+    rules_page: 36
+    unit_type: infantry
+    unit_type_note: Jump infantry with a jump pack.
+    profiles:
+      - {name: Company Master, points: 100, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, iron-halo, chainsword]
+    options:
+      - {id: pistol, kind: swap, who: all, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: close-combat-weapon, kind: swap, who: all, gives_up: [chainsword], choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}, {item: lightning-claw, points: 25}, {item: pair-of-lightning-claws, points: 30}, {item: thunder-hammer, points: 30}]}
+      - {id: second-weapon, kind: add, who: all, choices: *combi}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points: 5}
+      - {id: jump-pack, kind: add, who: all, takes: [jump-pack], points: 20}
+    rules: [characters.types, usr.fearless, da4.rites-of-battle]
+    notes:
+      - An independent character.
+      - His entry offers no bike and no Terminator armour.
+      - Each Company Master in the army lets one Command Squad upgrade a Veteran to a Company Champion (+25 points).
+
+  - id: chaplain
+    name: Chaplain
+    title: "Chaplain (Codex Dark Angels 4th ed.)"
+    slot: HQ
+    page: 80
+    rules_page: 37
+    unit_type: infantry
+    unit_type_note: "Jump infantry with a jump pack; bike with a Space Marine bike."
+    profiles:
+      - {name: Chaplain, points: 100, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, rosarius, crozius-arcanum]
+    options:
+      - {id: pistol, kind: swap, who: all, gives_up: [bolt-pistol], choices: [{item: plasma-pistol, points: 15}, {item: power-fist, points: 25}]}
+      - {id: second-weapon, kind: add, who: all, choices: *combi}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points: 5}
+      - {id: mobility, kind: add, who: all, choices: [{item: jump-pack, points: 20}, {item: space-marine-bike, points: 30}]}
+    rules: [characters.types, da4.honour-of-the-chapter, da4.litanies-of-hate]
+    notes:
+      - An independent character.
+      - His entry offers no Terminator armour.
+      - A plain Chaplain does not unlock a Sacred Standard; only an Interrogator-Chaplain does.
+
+  - id: librarian
+    name: Librarian
+    title: "Librarian (Codex Dark Angels 4th ed.)"
+    slot: HQ
+    page: 81
+    rules_page: 38
+    unit_type: infantry
+    unit_type_note: "Jump infantry with a jump pack; bike with a Space Marine bike."
+    profiles:
+      - {name: Librarian, points: 120, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, psychic-hood, force-weapon]
+    psychic_powers: [force-barrier, hellfire]
+    options:
+      - {id: pistol, kind: swap, who: all, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15, excludes: {option: terminator-armour}}
+      - {id: second-weapon, kind: add, who: all, choices: *combi, excludes: {option: terminator-armour}}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points: 5, excludes: {option: terminator-armour}}
+      - {id: mobility, kind: add, who: all, choices: [{item: jump-pack, points: 20}, {item: space-marine-bike, points: 30}], excludes: {option: terminator-armour}}
+      - {id: terminator-armour, kind: swap, who: all, gives_up: [power-armour, bolt-pistol, frag-grenades, krak-grenades], takes: [terminator-armour, storm-bolter], points: 25, text: "Replace all wargear with Terminator armour, storm bolter, psychic hood and force weapon."}
+      - {id: terminator-combi, kind: swap, who: all, gives_up: [storm-bolter], choices: *termi_combi, requires: {option: terminator-armour}}
+    rules: [characters.types, usr.fearless, da4.psyker, characters.psychic-powers]
+    notes:
+      - An independent character and a psyker. He always has both Librarian powers (Force Barrier and Hellfire) at no extra cost and uses one power per player turn.
+      - "Jump pack, bike and Terminator armour are alternatives. In Terminator armour the only further option is the combi-weapon swap."
+
+  - id: command-squad
+    name: Command Squad
+    title: "Command Squad (Codex Dark Angels 4th ed.)"
+    slot: HQ
+    slot_note: "Uses no Force Organisation selection: one Command Squad may be taken for each independent character in the army. Otherwise a separate HQ unit."
+    page: 81
+    rules_page: 25
+    unit_type: infantry
+    squad_points: 105
+    profiles:
+      - {name: Veteran, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 5, text: "5 Veteran Space Marines"}
+    composition:
+      - {profile: Veteran, min: 5, max: 5}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades]
+    equipment_note: "Each Veteran also has a bolter or a chainsword (free choice per model)."
+    options:
+      - {id: bolter-or-chainsword, kind: add, who: any, required: true, choices: [{item: bolter, points: 0}, {item: chainsword, points: 0}]}
+      - {id: plasma-pistols, kind: swap, who: {models: 2}, gives_up: [bolt-pistol], takes: [plasma-pistol], points_per_model: 15}
+      - {id: power-weapons, kind: swap, who: {models: 2}, gives_up_one_of: [bolter, chainsword], choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]}
+      - {id: melta-bombs, kind: add, who: any, takes: [melta-bombs], points_per_model: 5}
+      - {id: special-weapons, kind: swap, who: {models: 2}, gives_up_one_of: [bolter, chainsword], choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}], note: "The printed sentence has lost its verb ('Up to two Veterans their bolter or chainsword with a flamer...'); read as 'may replace'."}
+      - {id: apothecary, kind: upgrade, who: {models: 1}, becomes: Apothecary, takes: [narthecium-reductor], points: 20}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Standard Bearer, takes: [company-standard], points: 10}
+      - {id: company-champion, kind: upgrade, who: {models: 1}, becomes: Company Champion, gives_up: [chainsword], takes: [power-weapon, combat-shield], points: 25, requires: {army_includes: company-master}, army_limit: "one Command Squad per Company Master in the army"}
+      - {id: sacred-standard, kind: swap, who: {named: Standard Bearer}, gives_up: [company-standard], takes: [sacred-standard], points: 5, requires: {option: standard-bearer, army_includes: interrogator-chaplain}, army_limit: "one Command Squad per Interrogator-Chaplain in the army"}
+      - {id: chapter-banner, kind: swap, who: {named: Standard Bearer}, gives_up: [company-standard], takes: [chapter-banner], points: 15, requires: {option: standard-bearer, army_includes: azrael}, army_limit: "one Standard Bearer in one Command Squad", page: 79}
+    rules: [usr.fearless, da4.command-squads]
+    transport: [{unit: drop-pod}, {unit: rhino}, {unit: razorback}]
+    notes:
+      - The squad is always exactly five Veterans; it cannot be enlarged and does not have Combat Squads.
+      - Its only printed special rule is Fearless; And They Shall Know No Fear is not listed for it.
+      - The entry does not say whether one Veteran may hold two specialist upgrades; each "one Veteran may be upgraded" line is taken as a different model.
+      - The Company Champion gives up a chainsword, so the model chosen must have taken the chainsword rather than the bolter.
+      - The Sacred Standard and the Chapter Banner both replace the Company Standard, so one bearer cannot carry both.

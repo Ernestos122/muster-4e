@@ -1,0 +1,20 @@
+# Steel Legion Fast Attack (Codex Armageddon, p. 28). One parent entry is changed: Sentinels gain a lascannon.
+# Costs read from the page image at 190 dpi. Hellhounds (vehicles) and Rough Riders (exempt from the Chimera
+# rule, p. 29) are used unchanged.
+units:
+  - id: sentinel-squadron
+    name: Sentinel Squadron
+    title: "Sentinel Squadron (Codex Armageddon)"
+    printed_name: Armageddon Sentinels
+    slot: Fast Attack
+    page: 28
+    inherits: sentinel-squadron
+    replaces_parent: true
+    changes:
+      options_changed:
+        - {id: weapon, kind: add, who: any, required: true, choices: [{item: heavy-flamer, points: 5}, {item: multi-laser, points: 10}, {item: lascannon, points: 20}], note: "Each Sentinel must take one"}
+      rules_added: [sl.armageddon-sentinels]
+    notes:
+      - The heavy flamer and multi-laser prices are the parent's; the lascannon at +20 is new.
+      - The option belongs to Sentinels "in any Armageddon force", which the Q&A reads as any Imperial Guard army. It is therefore also open to a plain Codex Imperial Guard army, including the Sentinel squadron attached to a Command Platoon.
+      - A Sentinel squadron is a vehicle unit and needs no Chimera.

@@ -1,0 +1,66 @@
+# Genestealer Cult weapons (Genestealer Cult list).
+# THE ARTICLE PRINTS NO WEAPON PROFILES AND HAS NO SUMMARY PAGE. Its wargear page (p. 15) says that
+# anything it does not describe works as the rulebook says, and it leans on Codex Imperial Guard.
+# Every profile below is therefore copied from the BOK's Codex Imperial Guard (1999) data
+# (../imperial-guard-3e/weapons.yaml, read from that book's p. 7), not read from this article.
+# The exceptions are the heavy stubber (Codex Armageddon p. 30) and the two special-character weapons
+# from part two of the article (Citadel Journal 41, p. 13).
+page: null
+profiles_source:
+  placeholder: true
+  needs: "nothing further if the owner accepts the Codex Imperial Guard (1999) summary as the reference for standard Imperial weapons; otherwise the 3rd edition rulebook weapon list"
+  basis: "bok: imperial-guard-3e/weapons.yaml"
+  name: Standard Imperial weapon profiles (all entries in this file)
+ranged:
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: bolter, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - id: grenade-launcher
+    name: Grenade launcher
+    modes:
+      - {name: Frag, range: 24, S: 3, AP: 6, type: Assault 1, traits: [weapons.blast]}
+      - {name: Krak, range: 24, S: 6, AP: 4, type: Assault 1}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template]}
+  - {id: heavy-stubber, name: Heavy stubber, range: 36, S: 4, AP: 6, type: Heavy 3, source: "Codex Armageddon p. 30 (Hive Gang Militia): a heavy bolter with Strength 4 and AP 6. See ../steel-legion/weapons.yaml"}
+  - {id: flames-of-blood, name: Flames of Blood, range: Template, S: 4, AP: 3, type: Assault 1, traits: [weapons.template], only: Manos the Mad, page: 13, source: "Citadel Journal 41 p. 13"}
+  - {id: eye-of-judgement, name: The Eye of Judgement, range: 12, S: 5, AP: "special", type: Assault 1, special: true, only: Manos the Mad, page: 13, source: "Citadel Journal 41 p. 13", note: "AP printed as 'Auto': hits automatically, and no saves of any kind are allowed. See wargear.yaml."}
+  - {id: lasgun, name: Lasgun, range: 24, S: 3, AP: "-", type: Rapid Fire}
+  - {id: autogun, name: Autogun, range: 24, S: 3, AP: "-", type: Rapid Fire}
+  - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol}
+  - {id: autopistol, name: Autopistol, range: 12, S: 3, AP: "-", type: Pistol}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta]}
+  - id: missile-launcher
+    name: Missile launcher
+    modes:
+      - {name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+  - {id: multi-laser, name: Multi-laser, range: 36, S: 6, AP: 6, type: Heavy 3}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot]}
+  - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+ordnance:
+  - {id: battle-cannon, name: Battle cannon, printed_name: Battlecannon, range: 72, S: 8, AP: 3, type: "Ordnance 1/Blast", traits: [weapons.ordnance, weapons.large-blast]}
+other:
+  - {id: hunter-killer-missile, name: Hunter-killer missile, range: Unlimited, S: 8, AP: 3, type: Heavy 1, note: "A krak missile, once per battle."}
+  - {id: pintle-storm-bolter, name: Pintle storm bolter, printed_name: Pintle Mtd Storm Bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+combi_weapons:         # a bolter plus one single-shot second weapon (wargear.yaml, combi-weapon)
+  - {id: combi-flamer, name: Bolter-flamer, primary: bolter, secondary: flamer, secondary_uses: 1}
+  - {id: combi-grenade-launcher, name: Bolter-grenade launcher, primary: bolter, secondary: grenade-launcher, secondary_uses: 1}
+  - {id: combi-plasma-gun, name: Bolter-plasma gun, primary: bolter, secondary: plasma-gun, secondary_uses: 1}
+  - {id: combi-meltagun, name: Bolter-meltagun, primary: bolter, secondary: meltagun, secondary_uses: 1}
+twin_linked_variants: [twin-linked-autocannon, twin-linked-lascannon]   # base profile plus weapons.twin-linked (Leman Russ and Predator turrets)
+sponson_pairs:         # bought as a pair of side sponsons, one weapon each side
+  - {id: sponson-heavy-bolters, name: Pair of sponson heavy bolters, weapon: heavy-bolter, count: 2}
+  - {id: sponson-heavy-flamers, name: Pair of sponson heavy flamers, weapon: heavy-flamer, count: 2}
+  - {id: sponson-lascannons, name: Pair of sponson lascannons, weapon: lascannon, count: 2}
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: rending-claws, core: "Rending", see_also: [weapons.rending]}

@@ -1,0 +1,111 @@
+# Armoured Company Troops (Chapter Approved 2002, printed pp. 33-34). Read from the page images at 170 dpi, checked against the summary on p. 30.
+# Platoon fields (platoon, sub_unit_of, squad_points, points_basis, applies_to, who.forms) are the parent folder's.
+_guardsman: &guardsman {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+_vet_sergeant: &vet_sergeant {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+_special_choices: &special_choices [{item: flamer, points: 3}, {item: plasma-gun, points: 5}, {item: meltagun, points: 8}, {item: grenade-launcher, points: 12}]
+_team_choices: &team_choices [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: lascannon, points: 15}, {item: autocannon, points: 10}, {item: mortar, points: 10}]
+units:
+  - id: tank-squadron
+    name: Tank Squadron
+    slot: Troops
+    page: 33
+    unit_type: vehicle-crew
+    profiles:
+      - {name: Tank Crew, points: 0, included: true, points_note: "Cost of vehicles", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+", not_in_summary: true}
+    size: {min: 1, max: 3, text: "One to three vehicles"}
+    equipment: []
+    options:
+      - {id: crew-weapon, kind: add, required: true, choices: [{item: laspistol, points: 0}, {item: lasgun, points: 0}]}
+      - {id: vehicle, kind: vehicle, required: true, same_type: true, choices: [{unit: leman-russ}, {unit: leman-russ-exterminator}, {unit: leman-russ-vanquisher}]}
+    squadron_coherency: 6
+    rules: [ac.vehicle-inventory, ac.squadron-formation, vehicles.squadrons]
+    notes:
+      - Every vehicle in the squadron must be the same type; each may have different upgrades.
+      - The squadron costs only its vehicles. It is one Troops choice.
+
+  - id: armoured-fist-platoon
+    name: Armoured Fist Platoon
+    slot: Troops
+    limit: "0-2"
+    slot_note: "One Troops choice made of this Command Section, 1-3 Armoured Fist squads and 0-2 Heavy Weapon squads."
+    page: 33
+    unit_type: infantry
+    # The fields below describe the platoon's Command Section: 35 points for the Lieutenant and four Guardsmen.
+    profiles:
+      - {name: Lieutenant, points: 35, points_note: "Whole Command Section", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, A_in_summary: 2, Ld: 8, Sv: "5+", unclear: true, note: "Attacks 1 in this table, 2 in the summary on p. 30 and in the parent codex."}
+      - *guardsman
+      - *vet_sergeant
+      - {name: Commissar, points: "+40", upgrade_cost: 40, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 5, max: 5, text: "Command Section: Lieutenant and four Guardsmen, plus a Chimera from the vehicle inventory"}
+    composition:
+      - {profile: Lieutenant, min: 1, max: 1, role: Officer}
+      - {profile: Guardsman, min: 4, max: 4, note: "One may become a Veteran Sergeant"}
+      - {profile: Commissar, min: 0, max: 1}
+    equipment: [lasgun]
+    equipment_note: "The Lieutenant has a lasgun and a sword (close combat weapon); the Guardsmen have lasguns."
+    equipment_exceptions:
+      - {model: Lieutenant, equipment: [lasgun, close-combat-weapon]}
+      - {model: Commissar, equipment: [laspistol, close-combat-weapon]}
+    options:
+      - {id: special-weapon, kind: swap, who: {models: 2}, gives_up: [], gives_up_note: "Not stated in the book.", choices: *special_choices}
+      - {id: heavy-weapon-crew, kind: add, who: {models: 2, forms: heavy-weapon-crew}, applies_to: Guardsman, choices: *team_choices}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: officer-armoury, kind: armoury, who: {named: Lieutenant}, officers_only_items: true, wargear_points_cap: 50}
+      - {id: commissar, kind: add, who: {models: 1}, becomes: Commissar, points: 40, unlocks: armoury, officers_only_items: true, wargear_points_cap: 50, rule: ac.commissar}
+      - {id: veteran-sergeant, kind: upgrade, who: {models: 1}, applies_to: Guardsman, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 50}
+    transport:
+      - {unit: chimera, points: 70, required: true, note: "Bought from the vehicle inventory, plus its weapons and upgrades"}
+    platoon:
+      counts_as: One Troops choice
+      command_squad: this entry
+      sub_units:
+        - {unit: armoured-fist-squad, min: 1, max: 3}
+        - {unit: heavy-weapon-squad, min: 0, max: 2}
+    rules: [characters.types, ac.platoon-leadership, ac.commissar, ig3.commissars, ig3.heavy-weapon-teams, ac.vehicle-inventory]
+    notes:
+      - "Smallest platoon: Command Section 35 + one Armoured Fist squad 60 + two Chimeras at 70 each with a compulsory +10 turret weapon = 255 points."
+      - Frag grenades here are +1 point per model; the Armoured Fist squads pay a flat +10.
+      - Special weapons are 'up to two models' here and 'up to one model' in the squads.
+
+  - id: armoured-fist-squad
+    name: Armoured Fist Squad
+    title: "Armoured Fist Squad (Chapter Approved 2002)"
+    slot: Troops
+    sub_unit_of: [armoured-fist-platoon]
+    slot_note: Bought only as part of an Armoured Fist Platoon (1-3 squads); never a choice by itself.
+    page: 34
+    inherits: armoured-fist-squad
+    changes:
+      squad_points: 60
+      limit_per_removed: true          # the parent ties it to Infantry Platoons; here it is a platoon sub-unit
+      options_changed:
+        - {id: special-weapon, who: {models: 1}, choices: *special_choices, note: "Parent: flamer 3, meltagun 8, plasma gun 8, grenade launcher 8"}
+        - {id: heavy-weapon-crew, who: {models: 2, forms: heavy-weapon-crew}, choices: *team_choices, note: "Parent: heavy bolter 10, missile launcher 15, lascannon 20, autocannon 15, mortar 15"}
+      options_removed: [comm-link]
+      rules_added: [ac.platoon-leadership, ac.vehicle-inventory]
+    notes:
+      - "Sergeant and nine Guardsmen for 60 points, mounted in a Chimera from the vehicle inventory. Profiles are the parent's: Guardsman 3 3 3 3 1 3 1 7 5+, Veteran Sergeant 3 3 3 3 1 3 2 8 5+ (both re-read here)."
+      - "Unchanged from the parent: lasguns, Sergeant's laspistol and close combat weapon swap, frag grenades +10 for the squad, Veteran Sergeant +10 with armoury access."
+
+  - id: heavy-weapon-squad
+    name: Heavy Weapon Squad
+    slot: Troops
+    sub_unit_of: [armoured-fist-platoon]
+    limit: "0-2"
+    slot_note: Bought only as part of an Armoured Fist Platoon (0-2 squads); never a choice by itself.
+    page: 34
+    unit_type: infantry
+    squad_points: 35
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen forming three weapon teams, mounted in a Chimera from the vehicle inventory. 35 points plus the three heavy weapons"}
+    equipment: [lasgun]
+    options:
+      - {id: heavy-weapons, kind: add, who: {crews: 3, models_per_crew: 2}, required: true, each_crew_chooses: true, choices: [{item: autocannon, points: 25}, {item: lascannon, points: 30}, {item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}], note: "Compulsory: each of the three teams takes one, priced per team"}
+    transport:
+      - {unit: chimera, points: 70, required: true, note: "Bought from the vehicle inventory, plus its weapons and upgrades"}
+    rules: [ig3.heavy-weapon-teams, ac.vehicle-inventory]
+    notes:
+      - "Cheapest legal squad: 35 + 3 x 15 = 80 points, plus its Chimera."
+      - Unlike the parent's three support squad types, one squad may mix any of the four weapons. No mortar.

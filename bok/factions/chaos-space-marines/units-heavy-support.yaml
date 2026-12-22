@@ -1,0 +1,175 @@
+# Chaos Space Marines Heavy Support (Codex Chaos Space Marines 2002, pp. 34-37). All numbers read from page
+# images and checked against the summary on p. 64.
+# Vehicles take only vehicle upgrades, never personal gifts (Q&A). A god's upgrade dedicates the vehicle.
+_tank_upgrades: &tank_upgrades [blasphemous-rune, coruscating-warp-flame, daemonic-possession, destroyer, dirge-caster, dozer-blade, extra-armour, havoc-launcher, living-vehicle, mutated-hull, parasitic-possession, pintle-combi-bolter, plague-carrier, searchlight, smoke-launchers, warp-amp]
+_walker_upgrades: &walker_upgrades [blasphemous-rune, coruscating-warp-flame, daemonic-possession, destroyer, dirge-caster, extra-armour, havoc-launcher, living-vehicle, mutated-hull, parasitic-possession, plague-carrier, searchlight, smoke-launchers, warp-amp]
+_defiler_upgrades: &defiler_upgrades [blasphemous-rune, coruscating-warp-flame, destroyer, dirge-caster, extra-armour, mutated-hull, parasitic-possession, plague-carrier, searchlight, smoke-launchers, warp-amp]
+units:
+  - id: chaos-havocs
+    name: Chaos Havocs
+    title: "Chaos Havocs (Codex Chaos Space Marines 2002)"
+    slot: Heavy Support
+    page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Space Marine, points: 14, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+13", upgrade_cost: 13, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter, close-combat-weapon]
+    options:
+      - {id: pistol, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol], points: 0}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 4}
+        gives_up: [bolter]
+        choices: [{item: lascannon, points: 35}, {item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: heavy-bolter, points: 15}, {item: plasma-gun, points: 15}, {item: meltagun, points: 15}, {item: flamer, points: 10}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 13, unlocks: armoury, armoury_caps: {total: 75, daemonic_gifts: 50}}
+      - id: mark
+        kind: mark
+        who: all
+        max: 1
+        choices:
+          - {rule: csm.mark.undivided, points_per_model: 1}
+          - {rule: csm.mark.nurgle, points_per_model: 5}
+          - {rule: csm.mark.slaanesh, points_per_model: 5}
+      - {id: veteran-skills, kind: skill, who: all, list: veteran_skills, max: {unmarked: any, marked: 1}, costs: per-model column}
+    transport:
+      - {unit: chaos-rhino, requires: {size_max: 10}}
+    rules: [csm.marks, csm.veteran-skills, csm.marks-and-force-organisation]
+    notes:
+      - Every model has a close combat weapon plus either a bolter or a bolt pistol (Q&A).
+      - Marks of Chaos Undivided, Nurgle or Slaanesh only (table on p. 38). Nurgle Havocs lose the lascannon, autocannon, missile launcher and heavy bolter.
+      - Special weapons cost more here than in a Chaos Space Marine squad (15/15/10 against 10/10/6).
+      - No frag or krak grenade option is printed for this unit.
+
+  - id: chaos-predator
+    name: Chaos Predator
+    title: "Chaos Predator (Codex Chaos Space Marines 2002)"
+    slot: Heavy Support
+    page: 34
+    unit_type: vehicle
+    vehicle: {points: 85, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Chaos Space Marines, printed: {side: 12}, errata: "Q&A v3.0: side armour should be 11, as on the summary"}
+    equipment: []
+    options:
+      - id: turret
+        kind: add
+        required: true
+        choices: [{item: twin-linked-lascannon, points: 35}, {item: autocannon, points: 15}]
+      - id: sponsons
+        kind: add
+        text: A pair of side sponsons, both with the same weapon. Price is for the pair.
+        choices: [{item: heavy-bolter, count: 2, points: 10}, {item: lascannon, count: 2, points: 25}]
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *tank_upgrades}
+    notes:
+      - The 85 points buys the hull only; a turret weapon must be added, so the cheapest Predator is 100 points.
+
+  - id: chaos-dreadnought
+    name: Chaos Dreadnought
+    title: "Chaos Dreadnought (Codex Chaos Space Marines 2002)"
+    slot: Heavy Support
+    page: 35
+    unit_type: vehicle
+    vehicle: {points: 75, front: 12, side: 12, rear: 10, WS: 4, BS: 4, S: "6 (10)", I: 4, A: 3, type: [walker], crew: One Chaos Space Marine}
+    equipment: [dreadnought-close-combat-weapon, twin-linked-bolter]
+    options:
+      - id: second-arm
+        kind: add
+        required: true
+        choices:
+          - {item: twin-linked-autocannon, points: 35}
+          - {item: twin-linked-lascannon, points: 50}
+          - {item: twin-linked-heavy-bolter, points: 30}
+          - {item: multi-melta, points: 40}
+          - {item: plasma-cannon, points: 40}
+          - {items: [dreadnought-close-combat-weapon, twin-linked-bolter], points: 15, id: second-close-combat-arm, stat_mod: {A: 1}}
+      - {id: heavy-flamer, kind: swap, who: {count: 1}, gives_up: [twin-linked-bolter], takes: [heavy-flamer], points: 12}
+      - id: missile-launcher
+        kind: swap
+        gives_up: [dreadnought-close-combat-weapon, twin-linked-bolter]
+        takes: [missile-launcher]
+        points: 10
+        stat_set: {A: 2, S: 6}
+        excludes: {choice: second-close-combat-arm}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *walker_upgrades}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, csm.fire-frenzy]
+    unit_rules:
+      - id: csm.fire-frenzy
+        title: Fire Frenzy
+        page: 35
+        summary: At the start of the Movement phase roll a D6 for each Dreadnought that can still move or has a working weapon.
+        table:
+          columns: [d6, result]
+          rows:
+            - ["1", "Blood Rage. It does not fire. It moves 6+D6\" toward the nearest enemy and must assault it if it can, with double its basic Attacks; already in combat, it fights with double Attacks. If immobilised and not in combat, treat as Fire Frenzy."]
+            - ["2-5", "Moves and shoots normally."]
+            - ["6", "Fire Frenzy. It may not move or assault and fires all its weapons twice at the nearest enemy. With no enemy visible or in range it fires at the nearest visible friendly unit in range instead. With no working weapon or no target at all, treat as Blood Rage."]
+        points:
+          - Doubling applies to the basic Attacks; the +1 for a second close combat arm is added afterwards (Q&A).
+          - With the Destroyer upgrade Blood Rage happens on a 1 or 2.
+    notes:
+      - The Dreadnought costs 75 points plus a compulsory weapon for its second arm.
+      - A second close combat arm with its twin-linked bolter (+15) raises Attacks to 4; the book notes no model is made that way.
+      - A single twin-linked bolter may become a heavy flamer.
+      - Swapping a close combat arm and its bolter for a missile launcher drops Attacks to 2 and Strength to 6, and the Dreadnought no longer counts as having a Dreadnought close combat weapon. Not allowed if a second close combat arm was taken.
+      - No dozer blade or pintle combi-bolter.
+
+  - id: chaos-land-raider
+    name: Chaos Land Raider
+    title: "Chaos Land Raider (Codex Chaos Space Marines 2002)"
+    slot: Heavy Support
+    page: 36
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Chaos Space Marines, transport: 10, fire_points: 0, access_points: "Front ramp and one hatch on each side of the hull (3)"}
+    equipment: [twin-linked-lascannon, twin-linked-lascannon, twin-linked-heavy-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *tank_upgrades}
+    rules: [csm.fire-control, csm.infernal-device]
+    unit_rules:
+      - id: csm.fire-control
+        title: Fire Control
+        page: 36
+        summary: The Land Raider may always fire one weapon more than its speed would normally allow, at BS 2 and at a different target if wished. This extra shot can be fired even when the crew are shaken or stunned.
+      - id: csm.infernal-device
+        title: Infernal Device
+        page: 36
+        summary: When the crew are stunned the Land Raider may still be moved straight ahead, up to its maximum move.
+    notes:
+      - Carries ten Chaos Space Marines or five Terminators. Not Raptors or Obliterators (Q&A).
+      - Passengers cannot fire from it.
+      - Difficult terrain immobilises it as normal.
+      - May be taken as the transport of a Chosen unit or retinue (p. 25); the book prints no separate cost for that, so it costs 250 points.
+
+  - id: chaos-defiler
+    name: Chaos Defiler
+    title: "Chaos Defiler (Codex Chaos Space Marines 2002)"
+    slot: Heavy Support
+    page: 37
+    unit_type: vehicle
+    vehicle: {points: 150, front: 12, side: 12, rear: 10, WS: 2, BS: 4, S: 8, I: 4, A: 2, type: [walker], crew: Bound Daemon}
+    equipment: [battle-cannon, reaper-autocannon, heavy-flamer, daemonic-possession]
+    options:
+      - id: heavy-flamer-replacement
+        kind: swap
+        gives_up: [heavy-flamer]
+        choices: [{item: havoc-launcher, points: 10}, {item: living-vehicle, points: 10}]
+      - id: reaper-replacement
+        kind: swap
+        gives_up: [reaper-autocannon]
+        choices: [{item: twin-linked-heavy-bolter, points: 0}, {item: twin-linked-lascannon, points: 30}]
+      - {id: indirect-fire, kind: add, points: 25, text: "The battle cannon may also fire as a Barrage (Guess) weapon with a range of 36-72\"; Strength and AP unchanged.", printed: {range: "36-60"}, errata: "Q&A v3.0: maximum indirect range is 72\""}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *defiler_upgrades}
+    rules: [vehicles.walkers, csm.defiler]
+    unit_rules:
+      - id: csm.defiler
+        title: Daemon Engine
+        page: 37
+        summary: The Defiler always has Daemonic Possession, so it ignores Crew Shaken and Crew Stunned results. In close combat it counts as a monstrous creature.
+        points:
+          - The battle cannon is move-or-fire even though the Defiler is a walker (Q&A).
+          - The second arm's Attack is already in the profile (Q&A).
+        see_also: [unit-types.monstrous-creatures]
+    notes:
+      - The heavy flamer is two flamers firing as one.
+      - Havoc launcher and Living Vehicle may be fitted only in place of the heavy flamer, at the +10 shown.
+      - The printed "twin-linked heavy bolters" and "twin-linked lascannons" are recorded as one twin-linked weapon each.
+      - No dozer blade or pintle combi-bolter. Buying Daemonic Possession again is pointless.

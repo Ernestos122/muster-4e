@@ -1,0 +1,47 @@
+# Kroot Mercenary Armoury (Chapter Approved 2003, p. 36). All costs read from the page image at 150 dpi.
+page: 36
+rules:
+  who: [Master Shaper, Shaper Council member, Shaper]
+  max_weapons: 2                        # two single-handed, or one single-handed and one two-handed
+  max_two_handed: 1
+  wargear_points_cap: {Master Shaper: 80, Shaper: 40}     # "extra wargear": the cap is stated for wargear, not weapons
+  wargear_points_cap_note: Shaper Council members are Shapers, so 40 points each.
+  restricted_marker: "*"                # items marked with an asterisk: Master Shaper and Shaper Council members only
+  psychic_powers: "The Master Shaper's minor psychic powers (if both players agree) are paid for out of his 80 points (p. 37)."
+  profiles_elsewhere: Weapons not described in the article use the profiles in the Warhammer 40,000 rulebook.
+
+single_handed_weapons:
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: bolt-pistol, name: Bolt pistol, points: 2}
+  - {id: slugga, name: Slugga, points: 1}
+  - {id: splinter-pistol, name: Splinter pistol, points: 1}
+  - {id: shuriken-pistol, name: Shuriken pistol, points: 2}
+  - {id: power-weapon, name: Power weapon, points: 15}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: splinter-rifle, name: Splinter rifle, points: 2}
+  - {id: shuriken-catapult, name: Shuriken catapult, points: 2}
+  - {id: shoota, name: Shoota, points: 2}
+  - {id: meltagun, name: Meltagun, points: 13, restricted: true, only: [Master Shaper, Shaper Council member]}
+  - {id: plasma-gun, name: Plasma gun, points: 15, restricted: true, only: [Master Shaper, Shaper Council member]}
+  - {id: flamer, name: Flamer, points: 6}
+  - {id: storm-bolter, name: Storm bolter, points: 5}
+  - {id: eviscerator, name: Eviscerator, points: 25, note: "Printed with the gloss 'a powerfist with 2D6 armour pen.'"}
+
+wargear:
+  - {id: melta-bombs, name: Melta bombs, points: 6}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: auspex, name: Auspex, points: 2}
+
+totems:
+  - {id: kroothawk-totem, name: Kroothawk totem, points: 25, restricted: true, only: [Master Shaper, Shaper Council member], max_per_army: 1, requires: own_army, note: "All-Kroot Mercenary armies only."}
+  - {id: veneration-charm, name: Veneration charm, points: 15}
+  - {id: mark-of-the-favoured-child, name: Mark of the Favoured Child, points: 25, restricted: true, only: [Master Shaper, Shaper Council member], max_per_army: 1}
+  - {id: surefoot-charm, name: Surefoot charm, points: 10}
+  - {id: blood-of-the-stalker, name: Blood of the Stalker, points: 20}
+
+notes:
+  - The Kroot rifle every Shaper starts with is a two-handed weapon; a character may replace it with armoury weapons or add to it within the weapon limit.
+  - Totems are a wargear heading and count toward the wargear points cap.

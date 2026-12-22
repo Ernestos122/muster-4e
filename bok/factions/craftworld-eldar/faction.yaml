@@ -1,0 +1,141 @@
+# Codex Craftworld Eldar (2000, 3rd edition era): five army list variants for Codex Eldar.
+# A supplement: every army built from it starts from the parent list in ../eldar/ and applies
+# ONE craftworld's changes (craftworlds.yaml). Numbers read from page images and checked
+# against the summary on p. 3.
+faction:
+  id: craftworld-eldar
+  name: Craftworld Eldar (craftworld army list variants)
+  kind: period
+  parent: eldar
+  source:
+    book: codex-craftworld-eldar
+    pdf_page_offset: 0            # PDF page = printed page (folios visible on pp. 2, 3, 9-16)
+  strategy_rating: 3
+  strategy_rating_note: This book prints no Strategy Rating; 3 is the parent's value ("Craftworld Eldar" in battle.strategy-ratings).
+  status: needs_central_check
+  files:
+    - craftworlds.yaml            # the five variants: Force Organisation changes, limits, rules, slot map
+    - units-hq.yaml               # Spiritseer, Wild Rider Chief and Kinsmen, Court of the Young King, Seer Council
+    - units-elites.yaml           # Path-finders
+    - units-troops.yaml           # Black Guardians
+    - units-special-characters.yaml   # empty: the book has no special characters of its own
+    - wargear.yaml                # Family Banner, Path-finder cloak
+    - psychic.yaml                # Augment
+    - fills_for_parent.yaml       # check against the parent entries marked missing_from_scan (nothing found)
+  uses_parent_files: [armoury.yaml, wargear.yaml, weapons.yaml, psychic.yaml, transports.yaml, characters.yaml, qa.yaml]
+  not_extracted:
+    - "Background text (pp. 1-2, 4, 6, 8, 17, 18, 20, 22, 24) and the painting section (pp. 9-16); no rules."
+
+# What the supplement does to the parent list as a whole. The per-craftworld changes are in craftworlds.yaml.
+list_changes:
+  uses_parent_units: all
+  removes_parent_units: []        # nothing is removed for every variant; Ulthwe alone replaces the Farseer entry
+  variants: [cwe.craftworld.iyanden, cwe.craftworld.saim-hann, cwe.craftworld.alaitoc, cwe.craftworld.biel-tan, cwe.craftworld.ulthwe]
+  variant_required: false         # an army may ignore this book and use the plain parent list
+  variants_per_army: 1
+  notes:
+    - Each unit in units-*.yaml carries `craftworld:` naming the one variant that may use it.
+    - Anything a variant does not mention works exactly as in the parent list.
+    - Parent special characters tied to a craftworld (Eldrad, Iyanna, Nuadhu) are listed per variant under `parent_characters`; that link comes from the parent's characters.yaml, not from this book.
+
+# References to the parent book that do not line up with the parent list in the BOK.
+# Every parent cost this book quotes was compared with ../eldar/ and matches (see `verified_against_parent`).
+parent_mismatches:
+  - id: seer-council-warlock-wargear
+    page: 23
+    kind: armoury_access
+    detail: The Seer Council entry lets any Farseer or Warlock take whatever the Armoury allows. In the parent armoury the Wargear list is for Farseers only, so read literally a Council Warlock gets weapons and one power, as any Warlock does.
+    resolution: The parent Q&A (qa.yaml, applies_to runes-of-witnessing, book codex-craftworld-eldar) allows a Warlock to take runes of witnessing. That ruling is recorded on the seer-council unit.
+  - id: detached-warlock-hosts
+    page: 23
+    kind: unit_reference
+    detail: Detached Council Warlocks are said to go to "Guardian and Wraithguard squads" as in the parent list. The parent list also lets a Warlock join a Guardian Jetbike Squadron or a Support Weapon Battery.
+    resolution: Encoded as the three named squad types, with the other two under `lenient_also` (unclear).
+  - id: spiritseer-range
+    page: 5
+    kind: related_rule_differs
+    detail: The Iyanden Spiritseer's Ghostvoice reaches 6". The parent special character Iyanna Arienal has the same effect under the name Spiritseer with a 12" reach (Codex Eldar p. 40).
+    resolution: Both kept as printed; they are different models.
+verified_against_parent:
+  - {page: 5, quote: "close combat weapon 1, shuriken pistol 1, singing spear 18, witch blade 15", parent: armoury.yaml weapons, result: match}
+  - {page: 5, quote: "Wraithsight on Codex Eldar p. 11", parent: wraithguard (page 11), result: match}
+  - {page: 7, quote: "shuriken cannon for a jetbike +20", parent: guardian-jetbike-squadron, result: match}
+  - {page: 21, quote: "Court Exarchs 26 / 32 / 28 / 28", parent: "aspect model + Exarch upgrade: 12+14, 16+16, 17+11, 16+12", result: match}
+  - {page: 21, quote: "Exarch weapons, grenades and warrior power costs", parent: dire-avengers, howling-banshees, fire-dragons, striking-scorpions, result: match}
+  - {page: 23, quote: "Farseer 40, Warlock 11, Guardian 8, Wave Serpent 110", parent: farseer, warlock-bodyguard, guardian squads, wave-serpent, result: match}
+
+# Things written for the 3rd edition rulebook, with the 4th edition rule used instead.
+edition_notes:
+  - {page: 3, text: "The lists expand the Eldar appendix on p. 207 of the 3rd edition rulebook.", maps_to: null}
+  - {page: 5, text: "Independent Characters, rulebook p. 74", maps_to: characters.types}
+  - {page: 19, text: "'All On Your Own' tests, rulebook p. 71", maps_to: morale.last-man-standing}
+  - {page: 19, text: "Missions named as examples: Patrol, Sabotage (3rd edition missions)", maps_to: battle.missions, note: "4th edition has no missions of these names; apply the wording to any mission that limits the units deployed at the start or starts an army off the table (Escalation, Reserves)."}
+  - {page: 7, text: "Difficult Terrain tests for skimmers and jetbikes", maps_to: movement.dangerous-terrain, note: "In 4th edition these units take Dangerous Terrain tests instead; see cwe.expert-pilots."}
+
+army_rules:
+  - id: cwe.using-the-variants
+    title: Using the army list variants
+    page: 3
+    summary: Build the army from Codex Eldar as usual, then apply the changes of one craftworld variant. Whatever the variant does not change keeps its normal rules and limits.
+    points:
+      - A variant may move units to another Force Organisation category, set minimum or maximum numbers, and add or replace units.
+      - The five named craftworlds are examples. Any craftworld, including an invented one, may use any variant.
+      - An army from one of the five named craftworlds may still use the plain Codex Eldar list.
+    see_also: [battle.force-organisation]
+
+  # ---- Saim-Hann (p. 7)
+  - id: cwe.expert-pilots
+    title: Expert Pilots
+    craftworld: cwe.craftworld.saim-hann
+    page: 7
+    summary: The listed Saim-Hann units may re-roll a failed Difficult Terrain test in the Movement phase.
+    applies_to: [wild-rider-chief, wild-rider-kinsmen, guardian-jetbike-squadron, vyper-squadron, wave-serpent, falcon, fire-prism]
+    points:
+      - Movement phase only; nothing is said about the Assault phase.
+    unclear: true
+    note: "Edition mapping. 4th edition gives jetbikes Dangerous Terrain tests instead of Difficult Terrain tests and lets skimmers mostly ignore terrain. Reading used: whenever one of these units has to roll a terrain test in the Movement phase, it may re-roll a failure (the Skilled Rider effect)."
+    see_also: [usr.skilled-rider, movement.dangerous-terrain, unit-types.jetbikes, vehicles.terrain]
+
+  - id: cwe.wild-rider-deployment
+    title: Deployment (Wild Rider Host)
+    craftworld: cwe.craftworld.saim-hann
+    page: 7
+    summary: Whenever a mission tells the army to deploy Troops units, a Saim-Hann army may deploy Fast Attack units in their place.
+    points:
+      - It is one or the other for that step, never Troops and Fast Attack together.
+      - "The book's example is a mission that lets one Troops unit start on the table: the Saim-Hann player picks either a Troops unit or a Fast Attack unit."
+    unclear: true
+    note: "Edition mapping. Written for 3rd edition missions that name which categories start on the table. Reading used for 4th edition: wherever a mission rule singles out Troops units for deployment, the Saim-Hann player may nominate Fast Attack units instead; the normal category-by-category deployment order is unchanged."
+    see_also: [battle.deployment, battle.mission-special-rules]
+
+  # ---- Alaitoc (p. 19)
+  - id: cwe.ranger-disruption
+    title: Ranger Disruption
+    craftworld: cwe.craftworld.alaitoc
+    page: 19
+    summary: After both sides have deployed and before the battle starts, the Alaitoc player rolls one D6 on the Ranger Disruption table for each Rangers unit and each Path-finders unit in the army.
+    points:
+      - Only enemy units on the table can be affected. Units in reserve cannot.
+      - Vehicles (anything with an Armour Value) and units riding in a vehicle are immune.
+      - No unit can be affected more than once.
+      - If a random pick lands on a unit that cannot be affected, pick at random again.
+      - If the enemy army does not start on the table at all, any of its units may be affected unless immune, and a result that would leave a unit pinned puts it in reserve instead.
+    table:
+      columns: [d6, target, effect]
+      rows:
+        - [1, none, "No effect."]
+        - [2, random enemy unit on the table, "Removed from the table; it starts in reserve. If the enemy has no table edge for reserves, it arrives at the centre of a random table edge."]
+        - [3, random enemy unit on the table, "Starts the battle pinned. No effect if the unit is immune to pinning."]
+        - [4, enemy unit on the table chosen by the Eldar player, "Removed from the table; it starts in reserve. If the enemy has no table edge for reserves, it arrives at the centre of a random table edge."]
+        - [5, enemy unit on the table chosen by the Eldar player, "Starts the battle pinned. A unit immune to pinning may not be chosen."]
+        - [6, enemy unit chosen by the Eldar player, "The Rangers or Path-finders unit that rolled shoots once at it, ignoring range and line of sight, before the battle starts. If the shooting pins the target, it starts the battle pinned."]
+    machine:
+      rolls: {per_unit: [rangers, path-finders], dice: D6, when: after deployment}
+      results:
+        1: {effect: none}
+        2: {select: random, effect: to_reserve}
+        3: {select: random, effect: pinned, blocked_by: immune_to_pinning}
+        4: {select: chosen, effect: to_reserve}
+        5: {select: chosen, effect: pinned, blocked_by: immune_to_pinning}
+        6: {select: chosen, effect: free_shooting, ignores: [range, line_of_sight], then: pinned_if_pinning_test_failed}
+    see_also: [weapons.pinning, weapons.sniper, battle.deployment, battle.mission-special-rules]

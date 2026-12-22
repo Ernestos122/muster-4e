@@ -1,0 +1,17 @@
+# Sisters of Battle transport (3rd edition rulebook list, printed p. 258). Read from the page image, checked against the summary on p. 255.
+units:
+  - id: rhino
+    name: Rhino
+    title: "Rhino (3rd ed. rulebook list (Sisters of Battle))"
+    slot: Transport
+    page: 258
+    unit_type: vehicle
+    vehicle: {points: 45, points_in_squad_entries: 50, front: 11, side: 11, rear: 10, BS: 3, type: [tank], type_inferred: true, crew: Battle Sisters, transport: 10}
+    equipment: [storm-bolter]
+    options:
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: [sbr.transports, vehicles.transports]
+    notes:
+      - Carries up to ten Battle Sisters.
+      - The table prints 45 points; the squad entries all charge +50 (see judgement_calls in faction.yaml).
+      - The entry prints no vehicle type line; Tank follows the Space Marine Rhino of the same book as recorded in space-marines-rb3 (not re-read here).

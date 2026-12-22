@@ -1,0 +1,103 @@
+# BOK rules reference: Unit types (Warhammer 40,000 4th edition)
+# Each unit type follows the infantry rules except where listed here.
+# 4th edition has no Movement characteristic: a model's unit type sets how it moves.
+
+chapter:
+  id: unit-types
+  title: Unit Type Rules
+  source: {book: core-rulebook-4e, pages: "53-57"}
+
+summary_table:           # quick comparison; details in the entries below
+  columns: [type, move, assault_move, fall_back, difficult_terrain]
+  rows:
+    - [Infantry, "6\"", "6\"", "2D6\"", "Roll 2D6, move up to the higher"]
+    - [Bikes, "12\"", "6\"", "3D6\"", "Not slowed; Dangerous Terrain test per model"]
+    - [Jetbikes, "12\"", "6\"", "3D6\"", "Fly over freely in the Movement phase; Dangerous Terrain test if moving through it"]
+    - [Monstrous creatures, "6\"", "6\"", "2D6\"", "As infantry, may re-roll the dice"]
+    - [Jump infantry, "12\" (or 6\" on foot)", "6\"", "3D6\"", "Ignored when jumping; Dangerous Terrain test if the move ends in it"]
+    - [Jet pack infantry, "6\" plus 6\" in the Assault phase", "6\"", "3D6\"", "As jump infantry"]
+    - [Artillery, "6\"", "May not charge", "2D6\"", "As infantry; guns also take Dangerous Terrain tests"]
+    - [Beasts and cavalry, "6\" (may use Fleet)", "12\"", "3D6\"", "As infantry; a slowed charge doubles the dice result"]
+
+rules:
+  - id: unit-types.bikes
+    title: Bikes
+    page: 53
+    summary: Non-vehicle models that move up to 12", ignore the slowing effect of difficult terrain and add +1 to Toughness.
+    points:
+      - Each model entering or moving through difficult terrain takes a Dangerous Terrain test, in the Movement and Assault phases.
+      - Each bike fires one weapon per rider (an attack bike with driver and gunner fires two).
+      - Rapid fire weapons may fire once up to maximum range even if the bike moved.
+      - Bikes may fire rapid fire and heavy weapons on the move and still charge in the same turn.
+      - All bikes may use Turbo Boosters.
+      - The +1 Toughness does not count for Instant Death.
+      - Fall back 3D6".
+    see_also: [usr.turbo-boosters, shooting.instant-death, movement.dangerous-terrain]
+
+  - id: unit-types.jetbikes
+    title: Jetbikes
+    page: 54
+    summary: As bikes, but in the Movement phase they may fly over units and difficult terrain without any test.
+    points:
+      - A jetbike may end its move on top of difficult terrain; it then gets no cover save and counts as tall as the terrain for line of sight.
+      - Alternatively it may fly through Area Terrain to claim cover. It is not slowed, but each model takes a Dangerous Terrain test.
+      - In the Assault phase jetbikes cannot fly over difficult terrain. They are not slowed by it but take Dangerous Terrain tests.
+      - Shooting, +1 Toughness, Turbo Boosters and the 3D6" fall back are as for bikes.
+      - "Eldar jetbikes: may always move 6\" in the Assault phase even without assaulting, treating terrain as in the Movement phase."
+    see_also: [unit-types.bikes]
+
+  - id: unit-types.monstrous-creatures
+    title: Monstrous creatures
+    page: 55
+    summary: Huge creatures whose close combat wounds ignore armour saves and who shoot like weapons platforms.
+    points:
+      - May re-roll the Difficult Terrain test.
+      - Automatically pass the Leadership test to shoot at a target other than the closest.
+      - May fire up to two weapons a turn, and move and fire heavy weapons.
+      - All wounds they inflict in close combat ignore armour saves.
+      - Against vehicles in close combat they roll 2D6 + Strength for armour penetration, unless a weapon rule already changes how they attack.
+      - Count as Size 3 and as Large Targets; count as 10 models for outnumbering.
+    see_also: [shooting.large-targets, morale.outnumbering, vehicles.assault, core.model-height]
+
+  - id: unit-types.jump-infantry
+    title: Jump infantry
+    page: 55
+    summary: May move up to 12" in the Movement phase, passing freely over models and terrain; otherwise they fight as infantry.
+    points:
+      - Using the jump move is optional; they may move 6" as normal infantry instead.
+      - A jump move that ends in difficult terrain causes a Dangerous Terrain test.
+      - They assault 6" like infantry and are slowed by difficult terrain when they do.
+      - Fall back 3D6", passing over obstructions, with a Dangerous Terrain test if they end in difficult terrain.
+
+  - id: unit-types.jet-packs
+    title: Jet packs
+    page: 55
+    summary: A jump infantry variant built for shooting - a 6" pack move in the Movement phase plus a free 6" move in the Assault phase.
+    points:
+      - The Assault phase move is allowed even when the unit does not assault.
+      - May fire rapid fire weapons once up to maximum range after moving.
+      - May declare a charge after firing rapid fire weapons.
+
+  - id: unit-types.artillery
+    title: Artillery
+    page: 56
+    summary: A unit of gun models and crew. The guns count as vehicles with Armour 10 and are destroyed by any glancing or penetrating hit.
+    points:
+      - If all the crew are killed, the guns are removed too.
+      - The unit moves as infantry and needs at least one crewman per gun to move at all. Guns take Dangerous Terrain tests in difficult terrain.
+      - To fire a gun, a different crewman must be within 2" of each gun firing. Crew fire no other weapons while any gun remains.
+      - Unless firing a barrage, line of sight is needed from both the gun and a crewman within 2" of it. Range is measured from the gun.
+      - "Shots at the unit are randomised per hit while both crew and guns remain: 1-4 hits the crew, 5-6 hits a gun. Blasts and templates hit whatever they cover."
+      - The unit may not charge while it has guns. In close combat only engaged crew fight; hits are randomised as above, and hit guns automatically if only guns are engaged.
+      - If forced to fall back, guns without a crewman each are destroyed. If the enemy can sweeping advance, the unit is automatically caught and destroyed.
+    see_also: [vehicles.armour-penetration, assault.sweeping-advance]
+
+  - id: unit-types.beasts-cavalry
+    title: Beasts and cavalry
+    page: 57
+    summary: Move as infantry but charge 12" and may use the Fleet special rule.
+    points:
+      - A charge through difficult terrain rolls as for infantry and doubles the result.
+      - Fall back 3D6".
+      - Riders never dismount, and the profile already combines rider and mount.
+    see_also: [usr.fleet]

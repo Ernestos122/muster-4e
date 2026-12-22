@@ -1,0 +1,38 @@
+# Necrons Fast Attack (Chapter Approved 2002, printed p. 23). Read from the page image at 180 dpi, checked against the summary on p. 19.
+units:
+  - id: scarabs
+    name: Necron Scarabs
+    slot: Fast Attack
+    page: 23
+    unit_type: jetbike
+    profiles:
+      - {name: Necron Scarab, points: 6, WS: 4, BS: 0, S: 3, T: 3, W: 1, I: 2, A: 1, Ld: 10, Sv: "4+"}
+    size: {min: 5, max: 10, text: "5-10 Necron Scarabs"}
+    equipment: []
+    options: []
+    counts_for_phase_out: false
+    self_repair: false
+    scoring: false
+    rules: [ncc.scarabs, ncc.self-destruct, unit-types.jetbikes]
+    notes:
+      - No weapons. Toughness 3 is final; the jetbike +1 does not apply.
+      - Not counted for Phase Out and never a scoring unit.
+      - The entry has no 'Necron' rule line, so no self-repair.
+
+  - id: destroyers
+    name: Necron Destroyers
+    slot: Fast Attack
+    page: 23
+    unit_type: jetbike
+    profiles:
+      - {name: Necron Destroyer, points: 50, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 2, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 3, max: 5, text: "Squadron of 3-5 Necron Destroyers"}
+    equipment: [gauss-cannon]
+    options:
+      - {id: heavy-gauss-cannon, kind: swap, who: {models: 1}, gives_up: [gauss-cannon], takes: [heavy-gauss-cannon], points: 10}
+    counts_for_phase_out: true
+    self_repair: {uses: ncc.well-be-back, returns_as: {unit: warriors, model: Necron Warrior, equipment: [gauss-flayer]}}
+    rules: [ncc.necron, ncc.morale, ncc.phase-out, ncc.well-be-back, ncc.destroyers, ncc.gauss-weapons, unit-types.jetbikes]
+    notes:
+      - "Toughness is printed 4(5): the bracketed value includes the jetbike bonus."
+      - One Destroyer per squadron may carry the heavy gauss cannon.

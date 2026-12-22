@@ -1,0 +1,161 @@
+# Eldar Heavy Support (Codex Eldar 4th edition, army list pp. 66-67; unit pages 34, 42-45, 47). All numbers
+# read from the page images and checked against the p. 68 reference page.
+_tank_upgrades: &tank_upgrades [vectored-engines, star-engines, holo-field, spirit-stone]
+units:
+  - id: support-weapon-battery
+    name: Support Weapon Battery
+    title: "Support Weapon Battery (Codex Eldar 4th ed.)"
+    slot: Heavy Support
+    page: 66
+    rules_page: 45
+    unit_type: artillery
+    profiles:
+      - {name: Guardian, points: 20, points_note: "per support weapon including its two Guardian crew, plus the weapon", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Warlock, points: 25, attached: true, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+", invulnerable: "4+", save_note: "Printed 4+ in this entry; the HQ entry prints '-' with rune armour (4+ invulnerable)."}
+    size: {min: 1, max: 3, counts: support weapons, crew_per_weapon: 2, text: "1 to 3 support weapons, each with two Guardian crew"}
+    equipment: [support-weapon, shuriken-catapult]
+    options:
+      - id: weapon
+        kind: choose
+        who: all
+        required: true
+        per: support weapon
+        choices: [{item: d-cannon, points: 30}, {item: vibro-cannon, points: 30}, {item: shadow-weaver, points: 10}]
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 25, text: "May be accompanied by a single Warlock, with the wargear and options of the HQ Warlocks entry"}
+    rules: [unit-types.artillery, eld4.attached-warlock]
+    notes:
+      - Every weapon in the battery must be the same type.
+      - "Cost per weapon with crew: D-cannon 50, vibro cannon 50, shadow weaver 30."
+      - This codex makes support weapons artillery, so the rulebook's artillery rules apply in full (the older codex had its own platform rule).
+      - Each crewman carries a shuriken catapult. No Fleet of Foot and no transport.
+      - Vibro cannons in a battery fire together along one line and add +1 Strength for each cannon after the first (wargear.yaml).
+
+  - id: dark-reapers
+    name: Dark Reapers
+    title: "Dark Reapers (Codex Eldar 4th ed.)"
+    slot: Heavy Support
+    page: 66
+    rules_page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Dark Reaper, points: 35, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "3+", name_note: "The army list entry leaves this line unnamed; the name is from p. 34 and the reference page."}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Dark Reaper, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, text: "3 to 5 Dark Reapers"}
+    equipment: [reaper-launcher]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [reaper-launcher]
+        requires: {option: exarch}
+        choices: [{item: shuriken-cannon, points: 0}, {item: eldar-missile-launcher, points: 10}, {item: tempest-launcher, points: 20}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld4.fast-shot, points: 20}, {rule: eld4.crack-shot, points: 10}]}
+    transport:
+      - {unit: wave-serpent}
+    rules: []
+    unit_rules:
+      - id: eld4.fast-shot
+        kind: exarch-power
+        title: Fast Shot
+        page: 34
+        summary: The Exarch fires one extra shot with his weapon (Heavy 2 becomes Heavy 3).
+        points:
+          - He may not use it in the same turn as Crack Shot.
+    notes:
+      - No Fleet of Foot. The basic Dark Reaper has a 3+ save in this codex.
+      - Crack Shot (shared with Fire Dragons) is in faction.yaml and costs +10 here.
+
+  - id: wraithlord
+    name: Wraithlord
+    title: "Wraithlord (Codex Eldar 4th ed.)"
+    slot: Heavy Support
+    page: 66
+    rules_page: 47
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Wraithlord, points: 90, WS: 4, BS: 4, S: 10, T: 8, W: 3, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: wrist-weapons, kind: choose, required: true, count: 2, points: 0, choices: [{item: flamer}, {item: shuriken-catapult}], text: "One shuriken catapult and one flamer, two shuriken catapults, or two flamers"}
+      - id: main-weapon
+        kind: choose
+        required: true
+        choices: [{item: starcannon, points: 30}, {item: bright-lance, points: 40}, {item: scatter-laser, points: 20}, {item: shuriken-cannon, points: 10}, {item: eldar-missile-launcher, points: 25}, {item: wraithsword, points: 10}]
+      - id: second-weapon
+        kind: add
+        choices: [{item: starcannon, points: 30}, {item: bright-lance, points: 40}, {item: scatter-laser, points: 20}, {item: shuriken-cannon, points: 10}, {item: eldar-missile-launcher, points: 25}]
+        effect: "If it duplicates the first heavy weapon, the two count as a single twin-linked weapon."
+    rules: [unit-types.monstrous-creatures, usr.fearless, eld4.wraithsight]
+    notes:
+      - The 90 points do not include the compulsory weapon, so the cheapest Wraithlord is 100 points (shuriken cannon or wraithsword).
+      - Strength 10 and 2 Attacks are printed outright; this codex gives it no Dreadnought close combat weapons and no bracketed values.
+      - The wraithsword (called a wraithblade on p. 47) lets it re-roll misses in close combat; it cannot be chosen as the second weapon.
+      - Wraithsight applies to Wraithlords in this codex - keep a psyker within 6" or a Spiritseer within 12".
+      - No Fleet of Foot; neither transport can carry it.
+
+  - id: war-walker-squadron
+    name: War Walker Squadron
+    title: "War Walker Squadron (Codex Eldar 4th ed.)"
+    slot: Heavy Support
+    page: 66
+    rules_page: 44
+    unit_type: vehicle
+    vehicle: {points: 30, front: 10, side: 10, rear: 10, BS: 3, WS: 3, S: 5, I: 4, A: 2, type: [walker]}
+    size: {min: 1, max: 3, text: "1 to 3 War Walkers"}
+    equipment: []
+    options:
+      - id: weapons
+        kind: choose
+        who: any
+        required: true
+        count: 2
+        choices: [{item: starcannon, points: 25}, {item: eldar-missile-launcher, points: 20}, {item: scatter-laser, points: 15}, {item: shuriken-cannon, points: 5}, {item: bright-lance, points: 30}]
+      - {id: spirit-stones, kind: add, who: all, takes: [spirit-stone], points_per_model: 5, text: "The entire squadron may be upgraded with spirit stones"}
+    rules: [vehicles.squadrons, vehicles.walkers, usr.scouts]
+    notes:
+      - The 30 points are the bare walker; each walker must add two weapons from the list, so the cheapest armed War Walker is 40 points.
+      - The entry does not say the two weapons must differ.
+      - "Type is printed as Walker only: not open-topped, and no Energy Field rule, unlike the older codex."
+      - Spirit stones are bought for every walker in the squadron or none.
+
+  - id: falcon
+    name: Falcon
+    title: "Falcon (Codex Eldar 4th ed.)"
+    slot: Heavy Support
+    page: 67
+    rules_page: 42
+    unit_type: vehicle
+    vehicle: {points: 115, front: 12, side: 12, rear: 10, BS: 3, type: [fast, skimmer, tank], transport: 6, access_points: 1, fire_points: 0, transport_note: "A single infantry unit of up to 6 models; never a Wraithguard unit"}
+    equipment: [twin-linked-shuriken-catapults, pulse-laser]
+    options:
+      - id: second-weapon
+        kind: choose
+        required: true
+        choices: [{item: shuriken-cannon, points: 5}, {item: scatter-laser, points: 15}, {item: eldar-missile-launcher, points: 20}, {item: starcannon, points: 25}, {item: bright-lance, points: 30}]
+      - {id: catapults-to-cannon, kind: swap, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 10}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *tank_upgrades}
+    rules: [vehicles.skimmers, vehicles.transports]
+    notes:
+      - The 115 points do not include the compulsory second weapon, so the cheapest Falcon is 120 points.
+      - A Heavy Support choice in its own right, not a dedicated transport. One rear access ramp, no fire points.
+      - "Upgrades: vectored engines +20, star engines +15, holo-field +35, spirit stones +10."
+
+  - id: fire-prism
+    name: Fire Prism
+    title: "Fire Prism (Codex Eldar 4th ed.)"
+    slot: Heavy Support
+    page: 67
+    rules_page: 43
+    unit_type: vehicle
+    vehicle: {points: 115, front: 12, side: 12, rear: 10, BS: 4, type: [fast, skimmer, tank]}
+    equipment: [twin-linked-shuriken-catapults, prism-cannon]
+    options:
+      - {id: catapults-to-cannon, kind: swap, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 10}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *tank_upgrades}
+    rules: [vehicles.skimmers]
+    notes:
+      - Ballistic Skill 4, unlike the other Eldar vehicles.
+      - The prism cannon fires focussed or dispersed, and Fire Prisms in line of sight of one another may combine beams (wargear.yaml).
+      - "Upgrades: vectored engines +20, star engines +15, holo-field +35, spirit stones +10."

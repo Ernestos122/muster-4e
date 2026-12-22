@@ -1,0 +1,25 @@
+# Tyranid Seeding Swarm HQ (Chapter Approved 2003, p. 44). Profiles, prices and options are in
+# ../tyranids/units-hq.yaml. Tyranid Warriors (HQ or Elites) are unchanged apart from the army-wide rule.
+units:
+  - id: hive-tyrant
+    name: Hive Tyrant
+    title: "Hive Tyrant (Chapter Approved 2003)"
+    slot: HQ
+    limit: "0-1"
+    page: 44
+    inherits: hive-tyrant
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      rules_added: [tss.deep-strike]
+
+  - id: tyrant-guard
+    name: Tyrant Guard Brood
+    title: "Tyrant Guard Brood (Chapter Approved 2003)"
+    slot: HQ
+    page: 44
+    inherits: tyrant-guard
+    replaces_parent: true
+    changes:
+      slot_note: May only accompany the Hive Tyrant; never an HQ choice of its own.
+      rules_added: [tss.deep-strike]

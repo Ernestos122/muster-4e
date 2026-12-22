@@ -1,0 +1,123 @@
+# Eldar wargear rules (Codex Eldar 4th edition). This book has no wargear chapter: each item is
+# described on the page of the unit that carries it (pp. 22-57). Plain-words summaries; `page` is
+# that page. Ids and names match factions/eldar/wargear.yaml where the item is the same thing
+# (printed_name = this book's spelling where it differs); the rules are this book's.
+items:
+  # ---- Seers (pp. 26-27) ----
+  - {id: rune-armour, name: Rune armour, page: 26, summary: "Worn by every Farseer and Warlock: a 4+ invulnerable save. Their profiles print no armour save.", see_also: [shooting.invulnerable-saves]}
+  - {id: ghosthelm, name: Ghosthelm, page: 26, summary: "When the Farseer suffers a Perils of the Warp attack, it is prevented on a D6 roll of 3+.", see_also: [characters.perils]}
+  - {id: runes-of-warding, name: Runes of warding, page: 26, summary: "Every enemy Psychic test is rolled on 3D6, and the psyker suffers Perils of the Warp on any total of 12 or more. No range limit is given.", see_also: [characters.psychic-powers, characters.perils]}
+  - {id: runes-of-witnessing, name: Runes of witnessing, page: 26, summary: "The Farseer rolls 3D6 for his Psychic tests and discards the highest; the two lowest must be used.", see_also: [characters.psychic-powers, characters.perils]}
+  - {id: spirit-stones, name: Spirit stones, page: 26, summary: "The Farseer may use two psychic powers each turn instead of one, but never the same power twice in a turn.", see_also: [characters.psychic-powers]}
+  - {id: witch-blade, name: Witch blade, printed_name: Witchblade, page: 27, summary: "Carried by every Farseer and Warlock. The codex gives no rules of its own and refers to the rulebook's witchblade.", see_also: [assault.special-attacks]}
+  - {id: singing-spear, name: Singing Spear, page: 27, summary: "Replaces the witchblade. Like a witchblade it wounds on 2+, and against vehicles it counts as Strength 9. It can be thrown (12\", AP 6, Assault 1) and returns to the hand.", points: ["In close combat it needs both hands, so no extra Attack for a second weapon.", "+3 points for a Farseer or Warlock (p. 60)."], see_also: [assault.special-attacks, assault.two-weapons]}
+
+  # ---- Autarch (p. 29) ----
+  - {id: forceshield, name: Forceshield, page: 29, summary: "4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+
+  # ---- Dire Avengers (p. 30) ----
+  - {id: avenger-shuriken-catapult, name: Avenger shuriken catapult, page: 30, summary: "Longer-ranged shuriken catapult (18\"). Profile in weapons.yaml."}
+  - {id: paired-avenger-shuriken-catapults, name: Avenger shuriken catapults (paired), page: 64, summary: "Exarch option: two shuriken catapults that count as a single Avenger shuriken catapult firing Assault 4."}
+  - {id: diresword, name: Diresword, page: 30, exarch_wargear: true, summary: "Power weapon. A model that takes unsaved wounds from it must at once pass a Leadership test for each of those wounds; failing any one kills it outright, however many Wounds it has left.", see_also: [assault.special-attacks, core.leadership-test]}
+  - {id: shimmershield, name: Shimmershield, page: 30, exarch_wargear: true, summary: "The bearer and every member of his unit have a 5+ invulnerable save in close combat.", see_also: [shooting.invulnerable-saves]}
+
+  # ---- Howling Banshees (p. 31) ----
+  - {id: banshee-mask, name: Banshee mask, page: 31, summary: "In the first round of an assault the wearer fights at Initiative 10, and the Initiative bonuses that cover and grenades would give are cancelled.", see_also: [assault.initiative, assault.cover, assault.grenades]}
+  - {id: executioner, name: Executioner, page: 31, exarch_wargear: true, summary: "Two-handed power weapon that adds +2 Strength.", see_also: [assault.special-attacks, assault.two-weapons]}
+  - {id: mirrorswords, name: Mirrorswords, page: 31, exarch_wargear: true, summary: "A pair of blades: the model counts as having an extra hand weapon worth +2 Attacks instead of the usual +1, and its attacks ignore armour saves.", see_also: [assault.two-weapons, assault.special-attacks]}
+  - {id: triskele, name: Triskele, page: 31, exarch_wargear: true, summary: "A power weapon in close combat that can also be thrown as a ranged weapon (12\", S3, AP 2, Assault 3).", see_also: [assault.special-attacks]}
+
+  # ---- Fire Dragons (p. 32) ----
+  - {id: fusion-gun, name: Fusion gun, page: 32, summary: "Melta weapon. Profile in weapons.yaml.", see_also: [weapons.melta]}
+  - {id: firepike, name: Firepike, page: 32, exarch_wargear: true, summary: "Long-barrelled melta weapon with 18\" range. Profile in weapons.yaml.", see_also: [weapons.melta]}
+  - {id: dragons-breath-flamer, name: Dragon's breath flamer, page: 32, exarch_wargear: true, summary: "A stronger flamer (S5, AP 4). Profile in weapons.yaml.", see_also: [weapons.template]}
+
+  # ---- Striking Scorpions (p. 33) ----
+  - {id: mandiblaster, name: Mandiblasters, page: 33, summary: "The model has +1 Attack."}
+  - {id: scorpion-chainsword, name: Scorpion chainsword, page: 33, summary: "One-handed weapon that adds +1 Strength to the model's attacks."}
+  - {id: scorpions-claw, name: Scorpion's Claw, page: 33, exarch_wargear: true, summary: "A power fist with a built-in shuriken catapult. It may be used as both in the same turn.", see_also: [assault.special-attacks]}
+  - {id: chainsabres, name: Chainsabres, page: 33, exarch_wargear: true, summary: "Paired blades: +1 Attack, and the model may re-roll all its failed rolls to hit and to wound.", points: ["The description mentions gauntlets with twin-linked shuriken pistols, but the rules give them no shooting profile."]}
+  - {id: biting-blade, name: Biting Blade, page: 33, exarch_wargear: true, summary: "Two-handed close combat weapon: +1 Strength, plus a further +1 Strength for every hit the model scores when those attacks are resolved (three hits from a Strength 3 Exarch are resolved at Strength 7)."}
+
+  # ---- Dark Reapers (p. 34) ----
+  - {id: reaper-launcher, name: Reaper launcher, page: 34, summary: "Profile in weapons.yaml."}
+  - {id: tempest-launcher, name: Tempest launcher, page: 34, exarch_wargear: true, summary: "Guess-range reaper launcher firing two blasts. Profile in weapons.yaml.", see_also: [weapons.barrage]}
+
+  # ---- Swooping Hawks (p. 35) ----
+  - {id: lasblaster, name: Lasblaster, page: 35, summary: "Profile in weapons.yaml."}
+  - {id: swooping-hawk-wings, name: Swooping Hawk wings, page: 35, summary: "The model moves as if it had a jump pack and may deploy by Deep Strike in missions that allow it.", see_also: [unit-types.jump-infantry, battle.mission-special-rules]}
+  - {id: swooping-hawk-grenade-pack, name: Swooping Hawk grenade pack, page: 35, summary: "Each time the unit arrives by Deep Strike it may place one large blast marker centred on an enemy model anywhere on the table and roll the Scatter dice; an arrow moves it D6\". Hits are Strength 4, AP 5.", see_also: [weapons.large-blast, core.scatter]}
+  - {id: haywire-grenades, name: Haywire grenades, page: 35, summary: "Used against vehicles. The model makes a single attack; if it hits, roll a D6: 1 no effect, 2-5 a glancing hit, 6 a penetrating hit.", see_also: [vehicles.grenades, vehicles.assault]}
+  - {id: hawks-talon, name: Hawk's Talon, page: 35, exarch_wargear: true, summary: "A more powerful lasblaster. Profile in weapons.yaml."}
+  - {id: sunrifle, name: Sunrifle, page: 35, exarch_wargear: true, summary: "Six-shot laser that causes Pinning. Profile in weapons.yaml.", see_also: [weapons.pinning]}
+
+  # ---- Warp Spiders (p. 36) ----
+  - {id: death-spinner, name: Death spinner, page: 36, summary: "Profile in weapons.yaml."}
+  - {id: exarch-death-spinner, name: Exarch death spinner (paired), page: 65, summary: "Exarch option: a second death spinner makes his death spinner an Assault 4 weapon."}
+  - {id: warp-jump-generator, name: Warp jump generator, page: 36, summary: "The unit moves as if it had jump packs. If it is not locked in combat it may also make a second jump in the Assault phase instead of assaulting: pick a direction and move up to 2D6\" that way.", points: ["A model that ends this jump in impassable terrain is destroyed.", "If the 2D6 roll is a double, one model in the unit is removed as a casualty; the rest still move up to the distance rolled.", "The second jump otherwise follows the normal jump infantry rules."], see_also: [unit-types.jump-infantry]}
+  - {id: spinneret-rifle, name: Spinneret rifle, page: 36, exarch_wargear: true, summary: "Single-shot AP 1 weapon that causes Pinning. Profile in weapons.yaml.", see_also: [weapons.pinning]}
+  - {id: powerblades, name: Powerblades, page: 36, exarch_wargear: true, summary: "Forearm blades that leave both hands free: +1 Attack, and the wearer's attacks ignore armour saves.", see_also: [assault.special-attacks]}
+
+  # ---- Shining Spears (p. 37) ----
+  - {id: laser-lance, name: Laser lance, page: 37, summary: "On any turn in which its bearer launches an assault it counts as a Strength 6 power weapon. It can also be fired as a ranged weapon (6\", S6, AP 4, Assault 1, Lance).", see_also: [assault.special-attacks, weapons.lance]}
+  - {id: star-lance, name: Star lance, page: 37, exarch_wargear: true, summary: "Works exactly as a laser lance but at Strength 8, both when fired and on the charge.", see_also: [weapons.lance]}
+
+  # ---- Rangers (p. 38) ----
+  - {id: ranger-long-rifle, name: Ranger long rifle, page: 38, summary: "A sniper rifle. A to-hit roll of 6 makes that shot AP 1; in a Pathfinder unit a to-hit roll of 5 or 6 does.", see_also: [weapons.sniper, weapons.pinning]}
+
+  # ---- Guardians and jetbikes (pp. 39-40) ----
+  - {id: heavy-weapon-platform, name: Heavy weapon platform (anti-grav platform), printed_name: Guardian heavy weapon platform, page: 39, summary: "See the Guardian Defender Squad entry.", rule: eld4.heavy-weapon-platform}
+  - {id: eldar-jetbike, name: Eldar jetbike, page: 40, summary: "Carries twin-linked shuriken catapults, adds +1 to the rider's Toughness and gives him a 3+ armour save. It moves as the rulebook describes for Eldar jetbikes.", see_also: [unit-types.jetbikes]}
+
+  # ---- Vehicles and support weapons (pp. 42-45) ----
+  - {id: pulse-laser, name: Pulse laser, page: 42, summary: "The Falcon's main gun: two shots at Strength 8, AP 2. Profile in weapons.yaml."}
+  - {id: prism-cannon, name: Prism cannon, page: 43, summary: "Fires either a focussed beam (S9, AP 2, blast) or a dispersed beam (S5, AP 4, large blast). Prism cannons that can see one another may give up their own shot to feed another's.", points: ["Choose one prism cannon as the firer; its shot is twin-linked that turn.", "Each contributing cannon adds +1 Strength and improves the AP by 1, to a best of Strength 10, AP 1 (one contributor: S10 AP 1 focussed, or S6 AP 3 dispersed)."], see_also: [weapons.twin-linked, weapons.blast, weapons.large-blast]}
+  - {id: support-weapon, name: Support weapon platform, page: 45, summary: "See the Support Weapon Battery entry; support weapons are artillery.", see_also: [unit-types.artillery]}
+  - {id: d-cannon, name: Distort cannon (D-cannon), page: 45, summary: "Guess-range blast weapon. It always wounds on 2+, and a to-wound roll of 6 causes Instant Death whatever the victim's Toughness. Against a target with an Armour Value roll a D6: 3-4 is a glancing hit, 5-6 a penetrating hit.", see_also: [weapons.barrage, shooting.instant-death, vehicles.armour-penetration]}
+  - {id: vibro-cannon, name: Vibro-cannon, printed_name: Vibro cannon, page: 45, summary: "The battery rolls to hit without choosing a target. If any vibro cannon hits, draw one 36\" line from one of them in any direction: every unit the line crosses takes D6 hits. It is a Pinning weapon.", points: ["The hits are Strength 4, plus 1 for each vibro cannon in the battery after the first (the book's example: three cannons, Strength 6).", "A target with an Armour Value that is hit takes a single glancing hit; no armour penetration roll is made."], see_also: [weapons.pinning]}
+  - {id: shadow-weaver, name: Shadow Weaver, page: 45, summary: "Guess-range blast weapon. Profile in weapons.yaml.", see_also: [weapons.barrage]}
+
+  # ---- Wraith constructs (pp. 46-47) ----
+  - {id: wraithcannon, name: Wraithcannon, page: 46, summary: "Always wounds on 2+, and a to-wound roll of 6 causes Instant Death whatever the victim's Toughness. Against a target with an Armour Value roll a D6: 3-4 is a glancing hit, 5-6 a penetrating hit. Profile in weapons.yaml.", see_also: [shooting.instant-death, vehicles.armour-penetration]}
+  - {id: wraithsword, name: Wraithsword, page: 47, summary: "The Wraithlord may re-roll failed rolls to hit in close combat.", points: ["The army list (p. 66) calls it a wraithsword; the Wraithlord's page (p. 47) calls it a wraithblade."]}
+
+  # ---- Avatar (p. 24) ----
+  - {id: wailing-doom, name: The Wailing Doom, page: 24, summary: "The Avatar's weapon, which can also be fired as a melta weapon (12\", S8, AP 1, Assault 1).", see_also: [weapons.melta]}
+
+  # ---- Harlequins (pp. 48-49) ----
+  - {id: flip-belt, name: Flip belt, page: 48, summary: "The wearer ignores difficult terrain.", see_also: [movement.difficult-terrain]}
+  - {id: holo-suit, name: Holo-suit, page: 48, summary: "5+ invulnerable save. Harlequins have no armour save.", see_also: [shooting.invulnerable-saves]}
+  - {id: harlequins-kiss, name: Harlequin's Kiss, page: 48, summary: "Counts as a close combat weapon, and the close combat attacks of a model armed with one are Rending.", see_also: [weapons.rending, assault.special-attacks]}
+  - {id: fusion-pistol, name: Fusion pistol, page: 48, summary: "Melta pistol with a 6\" range. Profile in weapons.yaml.", see_also: [weapons.melta, weapons.pistol]}
+  - {id: hallucinogen-grenades, name: Hallucinogen grenades, page: 49, summary: "A Shadowseer's whole squad counts as armed with plasma grenades.", see_also: [assault.grenades]}
+  - {id: shrieker-cannon, name: Shrieker cannon, page: 49, summary: "The Death Jester's gun (Assault 3, Pinning). Profile in weapons.yaml.", see_also: [weapons.pinning]}
+
+  # ---- Special characters (pp. 51-57) ----
+  - {id: staff-of-ulthamar, name: Staff of Ulthamar, page: 51, summary: "See Eldrad Ulthran.", rule: eld4.staff-of-ulthamar}
+  - {id: spear-of-twilight, name: The Spear of Twilight, page: 53, summary: "Prince Yriel's weapon: a singing spear that ignores armour saves."}
+  - {id: eye-of-wrath, name: The Eye of Wrath, page: 53, summary: "See Prince Yriel.", rule: eld4.eye-of-wrath}
+  - {id: sword-of-asur, name: Sword of Asur, page: 55, summary: "Asurmen's diresword; it also lets him re-roll his misses in close combat."}
+  - {id: silent-death, name: The Silent Death, page: 55, summary: "Jain Zar's triskele, used at Strength 5."}
+  - {id: scorpions-bite, name: Scorpion's Bite, page: 56, summary: "Karandras's mandiblaster: +2 Attacks instead of +1."}
+  - {id: fire-axe, name: Fire Axe, page: 57, summary: "Fuegan's axe: +1 Strength, and he attacks as a monstrous creature, ignoring armour saves and rolling 2D6+5 for armour penetration.", see_also: [unit-types.monstrous-creatures]}
+  - {id: maugetar, name: The Maugetar, page: 57, summary: "Maugan Ra's weapon: a shuriken cannon with its own profile (36\", S6, AP 5, Assault 4, Pinning, Rending) and a built-in executioner for close combat.", see_also: [weapons.pinning, weapons.rending]}
+
+vehicle_upgrades:      # rules on p. 44; costs in armoury.yaml and the vehicle entries
+  - {id: holo-field, name: Holo-field, page: 44, summary: "Whenever the opponent rolls on a damage table for this vehicle he rolls two dice and must apply the lower result.", see_also: [vehicles.damage-tables]}
+  - {id: spirit-stone, name: Spirit stone, printed_name: Spirit stones, page: 44, summary: "A Crew Stunned result is treated as Crew Shaken instead.", see_also: [vehicles.damage-results]}
+  - {id: star-engines, name: Star engines, page: 44, summary: "Instead of shooting, the vehicle may move a further 12\". Nobody may embark or disembark in a turn it does so.", see_also: [vehicles.movement]}
+  - {id: vectored-engines, name: Vectored engines, page: 44, summary: "If an Immobilised result would make the vehicle crash, it makes a forced landing instead, as though it had not moved that turn.", see_also: [vehicles.skimmers, vehicles.damage-results]}
+notes:
+  - A vehicle may only take the upgrades named in its own army list entry (p. 44).
+  - The crystal targeting matrix and scythes of the older codex are not in this book.
+
+unit_equipment:        # items the codex names but does not describe; they work as in the rulebook
+  - {id: close-combat-weapon, name: Close combat weapon, page: 63, summary: "As the rulebook.", see_also: [assault.special-attacks]}
+  - {id: power-weapon, name: Power weapon, page: 63, summary: "As the rulebook: ignores armour saves.", see_also: [assault.special-attacks]}
+  - {id: plasma-grenades, name: Plasma grenades, page: 62, summary: "Named in the entries but not described in this codex; use the rulebook's assault grenades.", see_also: [assault.grenades]}
+  - {id: melta-bombs, name: Melta bombs, page: 62, summary: "As the rulebook.", see_also: [vehicles.grenades]}
+  - {id: bright-lance, name: Bright lance, page: 22, summary: "Lance weapon; profile in weapons.yaml.", see_also: [weapons.lance]}
+  - {id: eldar-missile-launcher, name: Eldar missile launcher, page: 22, summary: "Fires krak or plasma missiles; the plasma missile is a blast that causes Pinning. Profiles in weapons.yaml.", see_also: [weapons.pinning]}
+  - {id: starcannon, name: Starcannon, page: 22, summary: "Heavy 2 plasma weapon with no overheating rule. Profile in weapons.yaml."}
+  - {id: scatter-laser, name: Scatter laser, page: 22, summary: "Heavy 4. Profile in weapons.yaml."}
+  - {id: shuriken-cannon, name: Shuriken cannon, page: 22, summary: "Assault 3. Profile in weapons.yaml."}

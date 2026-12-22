@@ -1,0 +1,110 @@
+# Witch Hunters Armoury (Codex Witch Hunters, p. 20). Prices and footnote marks read from the
+# page image at 220 and 330 dpi. This book prints one price per item (no split by Wounds).
+#
+# `only:` encodes the five printed footnotes:
+#   inquisitors            = 1  Inquisitors and Inquisitor Lords only
+#   inquisitors-heroines   = 2  Inquisitors, Inquisitor Lords and Adepta Sororitas Heroines only
+#   heroines               = 3  Adepta Sororitas Heroines only
+#   adepta-sororitas       = 4  Adepta Sororitas only
+#   sororitas-vehicles     = 5  Adepta Sororitas vehicles only
+# Other `only:` values are restrictions printed in brackets under the item.
+page: 20
+rules:
+  max_weapons: 2
+  max_two_handed: 1
+  wargear_points_cap: 100          # per model
+  no_duplicate_items: true
+  must_be_modelled: true
+  acolyte_allowance: 15            # each Acolyte Henchman may take up to 15 points of armoury equipment (p. 16)
+  notes:
+    - Henchmen models may be shown carrying their Inquisitor's wargear. It is still his wargear, is not lost if that Henchman dies, and the normal weapon limits still apply.
+    - A Praesidium Protectiva is carried in one hand and takes the place of one single-handed weapon (p. 22).
+    - Only the 15-point master-crafting upgrade counts toward the 100-point cap, not the weapon it is applied to (p. 22).
+    - The page prints the psychic powers as a section of the armoury. It does not say whether they count toward the 100-point wargear cap.
+  who_has_access:                  # from the unit entries
+    - Inquisitor Lord, Inquisitor, Canoness, Palatine, Priest
+    - "Veteran Superior (Celestian, Battle Sister, Seraphim, Dominion, Retributor squads)"
+    - Storm Trooper Veteran
+    - Acolyte Henchman (15 points)
+    - Celestian Banner Bearer in a Heroine's retinue (a banner only)
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 1}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: inferno-pistol, name: Inferno pistol, points: 15, only: inquisitors-heroines}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15}
+  - {id: power-weapon, name: Power weapon, points: 10}
+  - {id: force-weapon, name: Force weapon, points: 40, only: inquisitors}
+  - {id: praesidium-protectiva, name: Praesidium Protectiva, points: 10, only: adepta-sororitas}
+  - {id: brazier-of-holy-fire, name: Brazier of Holy Fire, points: 10}
+
+two_handed_weapons:
+  - {id: blessed-weapon, name: Blessed weapon, points: 30, only: heroines, one_per_army: true}
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: combi-flamer, name: "Combi-weapon: bolter-flamer", points: 10}
+  - {id: combi-plasma-gun, name: "Combi-weapon: bolter-plasma gun", points: 15}
+  - {id: combi-meltagun, name: "Combi-weapon: bolter-meltagun", points: 15}
+  - {id: combi-stake-crossbow, name: "Combi-weapon: bolter-stake crossbow", points: 10}
+  - {id: eviscerator, name: Eviscerator, points: 25}
+  - {id: mancatcher, name: Mancatcher, points: 5, only: Acolyte Henchman}
+  - {id: shotgun, name: Shotgun, points: 1}
+  - {id: storm-bolter, name: Storm bolter, points: 10}
+  - {id: power-stake, name: Power stake, points: 20, only: inquisitors}
+
+wargear:
+  - {id: auspex, name: Auspex, points: 2}
+  - {id: bionics, name: Bionics, points: 10}
+  - {id: book-of-st-lucius, name: Book of St. Lucius, points: 5, only: adepta-sororitas}
+  - {id: carapace-armour, name: Carapace armour, points: 5}
+  - {id: cloak-of-st-aspira, name: Cloak of St. Aspira, points: 20, only: heroines}
+  - {id: digital-weapons, name: Digital weapons, points: 10, only: inquisitors}
+  - {id: excruciators, name: Excruciators, points: 5, only: inquisitors, one_per_army: true}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: hexagrammic-wards, name: Hexagrammic Wards, points: 5, only: inquisitors}
+  - {id: inquisitorial-mandate, name: Inquisitorial Mandate, points: 40, only: inquisitors, one_per_army: true}
+  - {id: jump-pack, name: Jump pack, points: 20, only: heroines}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: liber-heresius, name: Liber Heresius, points: 20, only: inquisitors}
+  - {id: litanies-of-faith, name: Litanies of Faith, points: 25, only: heroines}
+  - {id: mantle-of-ophelia, name: Mantle of Ophelia, points: 15, only: heroines, one_per_army: true}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 15}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: power-armour, name: Power armour, points: 10}
+  - {id: psi-tracker, name: Psi-tracker, points: 15, only: inquisitors, one_per_army: true}
+  - {id: psycannon-bolts, name: Psycannon bolts, points: 10, only: inquisitors}
+  - {id: psychic-hood, name: Psychic hood, points: 20, only: inquisitors}
+  - {id: psyocculum, name: Psyocculum, points: 3, only: inquisitors}
+  - {id: purity-seals, name: Purity seals, points: 5}
+  - {id: rosarius, name: Rosarius, points: 25}
+  - {id: sacred-banner-of-the-order-militant, name: Sacred Banner of the Order Militant, points: 50, only: adepta-sororitas, bearer: Celestian banner bearer, one_per_army: true, army_points_min: 2000}
+  - {id: sacred-standard, name: Sacred Standard, points: 20, only: adepta-sororitas, bearer: Celestian banner bearer}
+  - {id: sarissa, name: Sarissa, points: 5, only: adepta-sororitas, requires: bolter}
+
+psychic_powers:                    # printed on the armoury page; rules in psychic.yaml (p. 14)
+  - {id: divine-pronouncement, name: Divine Pronouncement, points: 30}
+  - {id: hammer-of-the-witches, name: Hammer of the Witches, points: 20}
+  - {id: hammerhand, name: Hammerhand, points: 10}
+  - {id: his-will-be-done, name: His Will Be Done, points: 15}
+  - {id: purgatus, name: Purgatus, points: 15, only: Inquisitor Lord}
+  - {id: scourging, name: Scourging, points: 20}
+  - {id: word-of-the-emperor, name: Word of the Emperor, points: 10}
+
+vehicle_upgrades:
+  - {id: dozer-blade, name: Dozer blade, points: 5}
+  - {id: extra-armour, name: Extra armour, points: 5}
+  - {id: blessed-ammunition, name: Blessed ammunition, points: 10, only: sororitas-vehicles}
+  - {id: holy-promethium, name: Holy Promethium, points: 10, only: Immolator}
+  - {id: holy-icon, name: Holy Icon, points: 10, only: sororitas-vehicles}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, points: 15}
+  - {id: laud-hailer, name: Laud Hailer, points: 10, only: sororitas-vehicles}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, points: 10}
+  - {id: searchlight, name: Searchlight, points: 1}
+  - {id: smoke-launchers, name: Smoke launchers, points: 3}
+vehicle_upgrade_rules:
+  no_duplicate_upgrades: true
+  must_be_modelled: true
+  only_as_listed_in_vehicle_entry: true
+  transports_allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]   # p. 33
+  sororitas_vehicles_add: [blessed-ammunition, holy-icon, laud-hailer]                                                       # p. 33
+  notes:
+    - "Holy Promethium has no footnote mark on p. 20; the 'Immolator only' limit is printed in its description on p. 23."

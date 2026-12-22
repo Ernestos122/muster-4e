@@ -1,0 +1,36 @@
+# Dark Angels Troops (Codex Dark Angels 4th edition, army list p. 84; unit pages 24-25).
+# All numbers read from the page images and checked against the summary on p. 88.
+# The Tactical Squad is the only unit printed under Troops. Deathwing Terminator Squads (units-elites.yaml)
+# become Troops as well if Belial is taken, and Ravenwing Attack Squadrons (units-fast-attack.yaml) if Sammael is.
+units:
+  - id: tactical-squad
+    name: Tactical Squad
+    title: "Tactical Squad (Codex Dark Angels 4th ed.)"
+    slot: Troops
+    page: 84
+    rules_page: 25
+    unit_type: infantry
+    squad_points: 90
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Space Marine, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, allowed: [5, 10], text: "1 Veteran Sergeant and 4 Space Marines, or 1 Veteran Sergeant and 9 Space Marines"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Space Marine, min: 4, max: 9}
+    extra_models: {profile: Space Marine, count: 5, points: 75, all_or_nothing: true}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, bolter]
+    options:
+      - {id: sergeant-pistol, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: sergeant-weapon, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolter], choices: [{item: chainsword, points: 0}, {item: power-weapon, points: 15}, {item: power-fist, points: 25}]}
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Veteran Sergeant}, takes: [melta-bombs], points: 5}
+      - {id: special-weapon, kind: swap, who: {models: 1}, applies_to: Space Marine, gives_up: [bolter], choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}]}
+      - {id: heavy-weapon, kind: swap, who: {models: 1}, applies_to: Space Marine, gives_up: [bolter], choices: [{item: heavy-bolter, points: 10}, {item: multi-melta, points: 10}, {item: missile-launcher, points: 10}, {item: plasma-cannon, points: 15}, {item: lascannon, points: 20}], requires: {size_min: 10}}
+    rules: [da4.atsknf, da4.combat-squads]
+    transport: [{unit: drop-pod}, {unit: rhino}, {unit: razorback}]
+    notes:
+      - The five extra Space Marines are bought as a block for +75 points; the squad is five or ten strong.
+      - The squad is always led by a Veteran Sergeant; there is no plain Sergeant.
+      - The special weapon is available at any size; the heavy weapon only to a ten-man squad.
+      - Every model carries a bolt pistol as well as a bolter.
+      - "The sample army on the inside back cover prices two ten-man squads at 205 and 190 points, which matches these costs."

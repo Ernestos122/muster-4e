@@ -1,0 +1,25 @@
+# Heroes of the Imperium weapons summary (3rd edition rulebook list, printed p. 260). Read from the page image.
+# starred: true = marked * in the summary ("additional special rules, see the Weapons section of the rules").
+# counts_as: the list gives the weapon no profile of its own (p. 261); the numbers are the named weapon's.
+page: 260
+ranged:
+  - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol}
+  - {id: lasgun, name: Lasgun, range: 24, S: 3, AP: "-", type: Rapid Fire}
+  - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, starred: true, traits: [weapons.melta]}
+  - {id: sniper-rifle, name: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, starred: true, traits: [weapons.sniper]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, starred: true, traits: [weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, starred: true, traits: [weapons.gets-hot]}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol, source: "Space Marine weapon summary of the same book (printed p. 169), read from the page image; not in this list's summary"}
+  - {id: bolter, name: Bolter, printed_name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire, source: "Space Marine weapon summary of the same book (printed p. 169), read from the page image; not in this list's summary"}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2, source: "Space Marine weapon summary of the same book (printed p. 169), read from the page image; not in this list's summary"}
+  - {id: psycannon, name: Psycannon, counts_as: bolter, range: 24, S: 4, AP: 5, type: Rapid Fire, page: 261, special: "Wounds Daemons on 2+ whatever their Toughness."}
+  - {id: exitus-rifle, name: Exitus rifle, counts_as: sniper-rifle, range: 36, S: X, AP: 2, type: Heavy 1, traits: [weapons.sniper], page: 261, note: "A sniper rifle with AP 2."}
+  - {id: neural-shredder, name: Neural shredder, counts_as: flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], page: 261}
+  - {id: animus-speculum, name: Animus speculum, counts_as: meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], page: 261}
+  - {id: executioner-pistol, name: Executioner pistol, counts_as: bolt-pistol, range: 12, S: 4, AP: 5, type: Pistol, page: 261}
+close_combat:
+  - {id: close-combat-weapon, name: Close combat weapon, summary: "Wounds at the user's Strength; armour saves as normal."}
+  - {id: power-weapon, name: Power weapon, summary: "Wounds at the user's Strength; no armour save.", also: [ctan-phase-sword, neuro-gauntlet]}
+  - {id: power-fist, name: Power fist, summary: "Doubles the user's Strength (maximum 10); no armour save; always strikes last."}

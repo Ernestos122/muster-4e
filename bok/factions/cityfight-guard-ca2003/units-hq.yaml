@@ -1,0 +1,16 @@
+# Cityfighting Imperial Guard HQ (Chapter Approved 2003, p. 31). The Command Platoon is the parent entry
+# with the army-wide rules (25-point Armoury cap).
+units:
+  - id: commissar
+    name: Commissar
+    title: "Commissar (Chapter Approved 2003)"
+    slot: HQ
+    limit: "0-2"
+    page: 31
+    inherits: commissar
+    replaces_parent: true
+    changes:
+      limit: "0-2"
+      options_changed:
+        - {id: armoury, kind: armoury, who: all, officers_only_items: true, wargear_points_cap: 25}
+      rules_added: [cfg.cityfight-veterans]

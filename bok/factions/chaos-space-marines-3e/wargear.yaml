@@ -1,0 +1,133 @@
+# Chaos wargear, gifts and vehicle upgrades (Codex Chaos Space Marines 1999: wargear pp. 20-21, gifts pp. 28-29).
+# Plain-words summaries; profiles read from page images. Psychic powers are in psychic.yaml.
+# Items not described in the book work as in the Warhammer 40,000 rulebook (p. 20).
+items:
+  # ---------------------------------------------------------------- weapons and wargear (pp. 20-21)
+  - {id: bionics, name: Bionics, page: 20, summary: "A model with bionics that is killed is laid on its side instead of being removed. At the start of the next turn roll a D6: on a 6 it gets back up with 1 Wound, otherwise it is removed."}
+  - {id: chainfist, name: Chainfist, page: 20, summary: "A power fist that rolls 2D6 for armour penetration. Chaos Terminators only.", see_also: [assault.special-attacks]}
+  - {id: chaos-armour, name: Chaos Armour, page: 20, summary: "Upgrade for a model in power armour: armour save becomes 2+. It is not Terminator armour, so Terminator-only items cannot be used with it."}
+  - id: chaos-space-marine-bike
+    name: Chaos Space Marine bike
+    page: 20
+    kind: steed
+    summary: The rider has +1 Toughness and, from the bike's scythes and blades, +1 Attack. The bike carries twin-linked bolters.
+    points:
+      - The twin-linked bolters may be exchanged for a meltagun or a flamer at +10 points each.
+      - A character with a Retinue, or who is part of a unit, may only have a bike if every model in that unit has one.
+    options: [{gives_up: [twin-linked-bolter], choices: [{item: meltagun, points: 10}, {item: flamer, points: 10}]}]
+    see_also: [unit-types.bikes]
+  - {id: close-combat-weapon, name: Close combat weapon, page: 20, summary: "Any ordinary hand weapon. A model with two close combat weapons, or one plus another weapon usable in close combat such as a bolt pistol or power weapon, rolls one extra Attack.", see_also: [assault.two-weapons]}
+  - {id: combi-flamer, name: Combi-flamer, printed_name: "Combi-weapon: bolter-flamer", page: 20, summary: "Each Shooting phase fire either the bolter or the flamer, never both. The bolter may fire every turn; the flamer only once per battle."}
+  - {id: combi-melta, name: Combi-melta, printed_name: "Combi-weapon: bolter-meltagun", page: 20, summary: "Each Shooting phase fire either the bolter or the meltagun, never both. The bolter may fire every turn; the meltagun only once per battle."}
+  - {id: combi-bolter, name: Combi-bolter, printed_name: "Combi-weapon: twin bolter", page: 20, summary: "Counts as a twin-linked bolter and may rapid fire.", see_also: [weapons.twin-linked, weapons.rapid-fire]}
+  - id: jump-pack
+    name: Jump pack
+    page: 20
+    summary: The model moves 12" in the Movement phase and ignores difficult terrain as it does so. It may Deep Strike when the mission allows it; otherwise it deploys normally.
+    points:
+      - A model in a unit may only have one if the whole unit has jump packs.
+      - Not for models in Terminator armour or on a bike.
+    see_also: [unit-types.jump-infantry, battle.mission-special-rules]
+  - {id: lightning-claw, name: Lightning claw, page: 20, summary: "A power weapon that re-rolls failed rolls to wound. The +1 Attack for an extra close combat weapon is gained only if the second weapon is also a lightning claw.", see_also: [assault.special-attacks]}
+  - {id: lightning-claws-pair, name: Pair of lightning claws, page: 20, summary: "Two lightning claws: uses both weapon choices and gives the extra Attack.", see_also: [assault.special-attacks]}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, page: 20, summary: "Upgrade to a weapon the model already carries: re-roll one failed roll to hit per turn made with that weapon. Grenades cannot be master-crafted.", points: ["Its price is added to the weapon's; only the 15-point upgrade counts toward the 100-point limit."]}
+  - {id: power-weapon, name: Power weapon, page: 20, summary: "Swords, axes and maces with a power field: no armour save is allowed against its wounds.", see_also: [assault.special-attacks]}
+  - {id: sorcerers-scroll, name: Sorcerer's scroll, page: 20, summary: "Once per battle the Sorcerer may re-roll a Psychic test."}
+  - {id: sorcerers-staff, name: Sorcerer's staff, page: 20, summary: "Counts as a close combat weapon and adds D6\" to the range of any psychic power the Sorcerer uses, rolled each time. No effect on Stream of Corruption."}
+  - {id: spiky-bits, name: Spiky bits, page: 20, summary: "Re-roll one close combat to-hit dice in each Assault phase."}
+  - {id: teleport-homer, name: Teleport homer, page: 21, summary: "A teleporting Chaos Terminator unit whose Deep Strike template is centred on the bearer does not scatter. The homer must be on the table at the start of that turn; no help to jump packs, drop pods or other arrivals."}
+  - id: terminator-armour
+    name: Terminator armour
+    page: 21
+    summary: 2+ armour save and +1 Attack. The wearer may move and fire heavy weapons, and with rapid fire weapons may move and still fire twice up to 12" or once up to 24".
+    points:
+      - After winning a close combat the wearer may only consolidate, never advance.
+      - May teleport in by Deep Strike when the mission allows it; otherwise deploys normally.
+      - Limits the wearer to Armoury weapons and wargear marked with an asterisk; any Gift may still be taken.
+      - No invulnerable save is printed for it in this book.
+    see_also: [battle.mission-special-rules, assault.sweeping-advance]
+  - {id: frag-grenades, name: Frag grenades, page: 6, summary: "Not described in this book; as the core rules.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 6, summary: "Not described in this book; as the core rules.", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, name: Melta bombs, page: 6, summary: "Not described in this book; as the core rules.", see_also: [vehicles.grenades]}
+
+  # ---------------------------------------------------------------- Chaos gifts (pp. 28-29)
+  - {id: axe-of-khorne, name: Axe of Khorne, page: 28, summary: "Its hits ignore armour saves. Every to-hit roll of 6 earns another attack at once, and further 6s keep earning more; the extra attacks may go against different opponents."}
+  - {id: banner-of-rage, name: Banner of Rage, page: 28, summary: "Once per battle, in any Assault phase including the opponent's: every Chaos model within 2D6\" of the standard has +1 Strength, except models with the Mark of Slaanesh.", points: ["The book gives no duration; read as that Assault phase."]}
+  - id: beast-of-nurgle
+    name: Beast of Nurgle
+    page: 28
+    kind: follower
+    summary: A Beast accompanies the model. It tries to stay within 2" of its master; the two form a unit and must keep coherency.
+    profile: {WS: 3, BS: 0, S: 3, T: 5, W: 2, I: 3, A: D6, Ld: 6, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    points:
+      - Its save is invulnerable.
+      - Roll its D6 Attacks afresh each round of close combat.
+  - id: blight-grenades
+    name: Blight grenades
+    page: 28
+    summary: An enemy unit with at least one model charged by a model carrying blight grenades suffers -1 to hit.
+    points:
+      - The whole enemy unit is affected, not only the models fighting the bearer.
+      - Chaos models in base contact with that enemy unit suffer the same penalty unless they follow Nurgle (Plague Marines, Nurgle Daemons, characters with the Mark of Nurgle).
+      - Several grenade carriers give no extra effect.
+  - {id: blasted-standard, name: Blasted Standard, page: 28, summary: "Once per battle, in any Assault phase after models have moved and before blows are struck: 2D6 hits at Strength 6, AP 4 are shared among enemy models within 6\" of the standard. No model takes a second hit until every enemy model within 6\" has one. Wounds caused count toward the combat result."}
+  - {id: chaos-icon, name: Chaos Icon, page: 28, summary: "Before the battle name one unit that has to be summoned and bind it to the Icon. At the start of any Chaos turn that unit may be brought on automatically, with no summoning roll and no scatter, placed within 6\" of the Icon. It may then move and assault as normal.", see_also: [csm3.summoning]}
+  - {id: collar-of-khorne, name: Collar of Khorne, page: 28, summary: "Force weapons cannot kill the wearer outright. Any psychic power aimed at him, or catching him in its area, fails on a D6 roll of 2+."}
+  - {id: disc-of-tzeentch, name: Disc of Tzeentch, page: 28, kind: steed, summary: "The rider moves as if he had a jump pack. Not for models in Terminator armour, with wings or on a bike.", see_also: [unit-types.jump-infantry]}
+  - {id: doom-siren, name: Doom Siren, page: 28, summary: "A short-range sonic attack fired instead of another weapon in the Shooting phase. Roll its Strength (D6+4) each time it is used. Profile in weapons.yaml."}
+  - {id: juggernaut-of-khorne, name: Juggernaut of Khorne, printed_name: Juggernaut, page: 28, kind: steed, summary: "The rider has +2 Toughness and +2 Attacks. He does not count as cavalry. Not for models in Terminator armour."}
+  - {id: nurgles-rot, name: Nurgle's Rot, page: 28, summary: "After normal attacks in close combat, roll a D6 for every living model, friend or foe, in base contact with the bearer. On a 6 it takes one wound with no armour save; invulnerable saves are allowed.", points: ["No effect on Daemons, vehicles, Talos, Avatars or Wraithguard."]}
+  - {id: plague-banner, name: Plague Banner, page: 28, summary: "Once per battle: D6 wounds are shared among enemy models within 6\" of the standard, no more than one per model, with no armour saves.", points: ["No effect on Daemons, vehicles, Talos, Avatars or Wraithguard."]}
+  - {id: plague-knife, name: Plague Knife, page: 29, summary: "For each wound it causes roll a D6: on a 6 the victim is killed outright however many Wounds it has; on 1-5 it loses 1 Wound.", points: ["The outright kill does not apply to Daemons, vehicles, Talos, Avatars or Wraithguard."]}
+  - {id: plague-sword, name: Plague Sword, page: 29, summary: "No armour saves against its wounds. For each wound roll a D6: on 4+ the victim is killed outright however many Wounds it has; on 1-3 it loses 1 Wound.", points: ["The outright kill does not apply to Daemons, vehicles, Talos, Avatars or Wraithguard."]}
+  - {id: rapturous-standard, name: Rapturous Standard, page: 29, summary: "Every unit with a model within 6\" of the standard automatically passes any Morale check it has to take."}
+  - {id: steed-of-slaanesh, name: Steed of Slaanesh, page: 29, kind: steed, summary: "The rider has +1 Attack and counts as cavalry. Not for models in Terminator armour.", see_also: [unit-types.beasts-cavalry]}
+  - {id: talisman-of-tzeentch, name: Talisman of Tzeentch, page: 29, summary: "While the army includes a model with the talisman, enemy psykers take Psychic tests at -1 Leadership. If both armies have one they cancel out."}
+  - id: chaos-spawn
+    name: Chaos Spawn
+    page: 29
+    kind: created_model
+    summary: Made by the Fleshy Curse power when a spare Spawn model is available. It has the Beast of Nurgle's characteristics and special rules but acts as an independent character on the Chaos side.
+    profile: {WS: 3, BS: 0, S: 3, T: 5, W: 2, I: 3, A: D6, Ld: 6, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    see_also: [characters.types]
+
+  # ---------------------------------------------------------------- abilities bought in unit entries
+  - {id: sorcerer, name: Sorcerer ability, page: 7, summary: "The Chaos Lord becomes a Chaos Sorcerer Lord with the same profile and may buy psychic powers and Sorcerer-only items. Not with the Mark of Khorne.", see_also: [csm3.chaos-psychic-powers]}
+  - {id: wings, name: Wings, page: 8, summary: "12\" assault move that ignores terrain between the model and its target.", rule: csm3.wings}
+
+vehicle_upgrades:               # p. 21
+  - {id: dozer-blade, name: Dozer blade, page: 21, summary: "Re-roll a failed Dangerous Terrain test, provided the vehicle moves no more than 6\" that turn.", see_also: [movement.dangerous-terrain]}
+  - {id: extra-armour, name: Extra armour, page: 21, summary: "Crew Stunned results count as Crew Shaken.", see_also: [vehicles.damage-results]}
+  - {id: havoc-launcher, name: Havoc launcher, printed_name: Havoc missile launcher, page: 21, summary: "An extra missile weapon (profile in weapons.yaml). If a to-hit roll for it is a 1 the launcher is destroyed, with no damage to the vehicle.", points: ["The description says only Chaos Dreadnoughts may take it; see the note in armoury.yaml."]}
+  - {id: pintle-combi-bolter, name: Pintle combi-bolter, printed_name: Pintle-mounted combi-bolter, page: 21, summary: "An extra twin-linked bolter that fires in addition to whatever else the vehicle may fire, so a vehicle that moved fires one weapon plus this.", see_also: [weapons.twin-linked]}
+  - {id: searchlight, name: Searchlight, page: 21, summary: "Only matters under night fighting. One enemy unit the vehicle has spotted may be shot at by any other Chaos Space Marines in range with a line of fire. In the enemy's next turn any enemy unit may fire at the vehicle."}
+  - {id: smoke-launchers, name: Smoke launcher, printed_name: Smoke launchers, page: 21, summary: "Once per game, after moving any distance: the vehicle may not fire that turn, and penetrating hits on it in the enemy's next Shooting phase count as glancing.", see_also: [vehicles.smoke-launchers]}
+
+vehicle_gifts:                  # p. 21
+  - {id: coruscating-warp-flame, name: Coruscating Warp Flame, page: 21, summary: "Each enemy model attacking the vehicle in close combat first takes one hit at Strength D6, AP 4."}
+  - {id: daemonic-possession, name: Daemonic Possession, page: 21, summary: "The vehicle has no crew and ignores Crew Shaken and Crew Stunned results. It can no longer carry passengers. Not for open-topped vehicles.", see_also: [vehicles.damage-results]}
+  - {id: destroyer, name: Destroyer, page: 21, summary: "When the vehicle tank shocks a unit that does not fall back, roll a D6 for each model forced to move out of its way: on 4+ that model takes a wound, with armour saves as normal. Land Raiders, Predators and Rhinos only.", see_also: [vehicles.tank-shock]}
+  - {id: nurgle-infestation, name: Nurgle Infestation, page: 21, summary: "Front, side and rear armour are each raised by 1, to a maximum of 14."}
+  - {id: warp-amp, name: Warp Amp, page: 21, summary: "Enemy models take Morale tests at -1 Leadership within 18\" of the vehicle, -2 within 12\" and -3 within 6\". The army must include a Noise Marine squad. Land Raiders, Predators, Rhinos and Dreadnoughts only."}
+
+notes:
+  - No vehicle may take the same upgrade twice, and every upgrade must be shown on the model.
+  - A vehicle may have one Chaos gift at most.
+
+unit_equipment:                 # fitted to specific units; profiles in weapons.yaml, rules in the unit entry
+  - {id: sonic-blaster, name: Sonic blaster, page: 29, summary: "Noise Marine weapon fired either as Assault 2 or as Heavy 3."}
+  - {id: blastmaster, name: Blastmaster, page: 28, summary: "Noise Marine heavy weapon whose Strength is rolled (D6+4) for each shot."}
+  - {id: body-weapons, name: Obliterator body weapons, page: 17, summary: "See the Obliterator entry.", rule: csm3.body-weapons}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 18, summary: "Doubles the Dreadnought's Strength to 10; a twin-linked bolter is built into the arm.", see_also: [vehicles.dreadnought-ccw]}
+  - {id: daemonic-fire, name: Daemon Fire, printed_name: magical flames, page: 13, summary: "Shooting attack of Tzeentch Daemon and Beast packs. Every model may fire; it hits on 4+ whatever the firer's BS and needs no Psychic test."}
+  # special characters' one-off equipment (rules in units-special-characters.yaml)
+  - {id: talon-of-horus, name: Talon of Horus, page: 22, summary: "See Abaddon.", rule: csm3.talon-of-horus}
+  - {id: drachnyen, name: "Daemon sword Drach'nyen", page: 22, summary: "See Abaddon.", rule: csm3.drachnyen}
+  - {id: chaos-terminator-armour-abaddon, name: Chaos Terminator armour (Abaddon), page: 22, summary: "See Abaddon.", rule: csm3.abaddons-armour}
+  - {id: black-staff-of-ahriman, name: Black Staff of Ahriman, page: 24, summary: "See Ahriman.", rule: csm3.black-staff-of-ahriman}
+  - {id: inferno-bolts, name: Inferno bolts, page: 24, summary: "See Ahriman.", rule: csm3.inferno-bolts}
+  - {id: ctan-phase-knife, name: "C'Tan Phase Knife", page: 25, summary: "Cypher's blade; counts as a power weapon.", see_also: [assault.special-attacks]}
+  - {id: gorechild, name: Gorechild, page: 26, summary: "See Kharn.", rule: csm3.gorechild}
+  - {id: rod-of-torment, name: Rod of Torment, page: 27, summary: "See Fabius Bile.", rule: csm3.rod-of-torment}
+  - {id: xyclos-needler, name: Xyclos Needler, page: 27, summary: "See Fabius Bile.", rule: csm3.xyclos-needler}
+  - {id: chirurgeon, name: Chirurgeon, page: 27, summary: "See Fabius Bile.", rule: csm3.chirurgeon}

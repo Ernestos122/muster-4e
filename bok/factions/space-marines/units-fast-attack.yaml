@@ -1,0 +1,97 @@
+# Space Marines Fast Attack (Codex Space Marines 4th ed, pp. 36-37). All numbers read from page images.
+units:
+  - id: assault-squad
+    name: Assault Squad
+    title: "Assault Squad (Codex Space Marines 4th ed.)"
+    slot: Fast Attack
+    page: 36
+    unit_type: jump-infantry
+    profiles:
+      - {name: Space Marine, points: 22, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolt-pistol, close-combat-weapon, frag-grenades, jump-pack]
+    options:
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 1}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 2}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: flamer, points: 6}, {item: plasma-pistol, points: 5}]
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 15, unlocks: armoury}
+      - {id: remove-jump-packs, kind: swap, who: all, gives_up: [jump-pack], sets_points_per_model: 15, effect: "Unit type becomes infantry"}
+    notes:
+      - With jump packs the squad may Deep Strike where the mission allows it.
+    rules: [usr.and-they-shall-know-no-fear, unit-types.jump-infantry]
+
+  - id: land-speeder-squadron
+    name: Land Speeder Squadron
+    title: "Land Speeder Squadron (Codex Space Marines 4th ed.)"
+    slot: Fast Attack
+    page: 36
+    unit_type: vehicle
+    vehicle: {points: 50, front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer], crew: Two Space Marines}
+    size: {min: 1, max: 3, text: "1-3 Land Speeders; all variants may be mixed"}
+    equipment: [heavy-bolter]
+    options:
+      - {id: multi-melta, kind: swap, who: any, gives_up: [heavy-bolter], takes: [multi-melta], points_per_model: 15}
+      - {id: tornado-assault-cannon, kind: add, who: any, takes: [assault-cannon], points_per_model: 30, requires: {equipment: heavy-bolter}, excludes: {option: typhoon}, becomes: Land Speeder Tornado}
+      - {id: tornado-heavy-flamer, kind: add, who: any, takes: [heavy-flamer], points_per_model: 10, requires: {equipment: multi-melta}, excludes: {option: typhoon}, becomes: Land Speeder Tornado}
+      - {id: typhoon, kind: add, who: any, takes: [typhoon-missile-launcher], points_per_model: 20, excludes: {option: [tornado-assault-cannon, tornado-heavy-flamer]}, becomes: Land Speeder Typhoon}
+    notes:
+      - The squadron may Deep Strike where the mission allows it.
+    rules: [vehicles.squadrons, vehicles.skimmers]
+
+  - id: bike-squadron
+    name: Bike Squadron
+    title: "Bike Squadron (Codex Space Marines 4th ed.)"
+    slot: Fast Attack
+    page: 37
+    unit_type: bike
+    profiles:
+      - {name: Biker, points: 32, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Attack Bike, points: 50, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 2, I: 4, A: 2, Ld: 8, Sv: "3+"}
+    size: {min: 3, max: 5, text: "Sergeant and 2-4 Space Marine Bikers, plus an optional Attack Bike"}
+    equipment: [twin-linked-bolters, frag-grenades]
+    options:
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 1}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 2}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}]
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 15, unlocks: armoury}
+      - {id: attack-bike, kind: add_model, who: {models: 1}, profile: Attack Bike, points: 50, equipment: [heavy-bolter, twin-linked-bolters]}
+      - {id: attack-bike-multi-melta, kind: swap, who: {named: Attack Bike}, gives_up: [heavy-bolter], takes: [multi-melta], points: 15}
+    rules: [usr.and-they-shall-know-no-fear, unit-types.bikes]
+
+  - id: attack-bike-squadron
+    name: Attack Bike Squadron
+    title: "Attack Bike Squadron (Codex Space Marines 4th ed.)"
+    slot: Fast Attack
+    page: 37
+    unit_type: bike
+    profiles:
+      - {name: Attack Bike, points: 50, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 2, I: 4, A: 2, Ld: 8, Sv: "3+"}
+    size: {min: 2, max: 3, text: "2-3 Attack Bikes, each with two Space Marine crew"}
+    equipment: [twin-linked-bolters, heavy-bolter, frag-grenades]
+    options:
+      - {id: multi-melta, kind: swap, who: any, gives_up: [heavy-bolter], takes: [multi-melta], points_per_model: 15}
+    rules: [usr.and-they-shall-know-no-fear, unit-types.bikes]
+
+  - id: scout-bike-squadron
+    name: Scout Bike Squadron
+    title: "Scout Bike Squadron (Codex Space Marines 4th ed.)"
+    slot: Fast Attack
+    page: 37
+    unit_type: bike
+    profiles:
+      - {name: Scout Biker, points: 25, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 3, max: 5, text: "Sergeant and 2-4 Space Marine Scout Bikers"}
+    equipment: [twin-linked-bolters, frag-grenades]
+    options:
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 1}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 2}
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 15, unlocks: armoury}
+    notes:
+      - May not use turbo-boosters for the Scouts move.
+    rules: [usr.and-they-shall-know-no-fear, usr.scouts, unit-types.bikes]

@@ -1,0 +1,55 @@
+# Chaos psychic powers (Codex Chaos Space Marines 1999, p. 29). Costs read from the Armoury page image (p. 6),
+# where each power is sold in the Gifts list of one Chaos power.
+page: 29
+rules:
+  - A Chaos Sorcerer, Chaos Sorcerer Lord or Daemon Prince buys powers from the Gifts list of his own Mark, so each power needs the matching Mark.
+  - Powers count toward the buyer's 100 points of wargear and gifts.
+  - Each use needs a Psychic test, except for a model with the Mark of Tzeentch and for the Lord of Change.
+  - "Greater Daemons have one fixed power at no cost: Great Unclean One - Stream of Corruption; Lord of Change - Flame of Tzeentch; Keeper of Secrets - Fleshy Curse. The Bloodthirster has none."
+  - The book sets no limit on the number of powers known or used in a turn; the core rules apply.
+  - A Sorcerer's staff adds D6" to a power's range (not Stream of Corruption); a Sorcerer's scroll re-rolls one Psychic test per battle.
+see_also: [csm3.chaos-psychic-powers, characters.psychic-powers, characters.perils]
+
+powers:
+  - id: doombolt
+    name: Doombolt
+    printed_name: Doom Bolt
+    cost: 20
+    requires_mark: csm3.mark.undivided
+    page: 29
+    phase: shooting
+    summary: Used in the Shooting phase instead of firing a weapon. Roll to hit and wound as for a normal weapon.
+    profile: {range: 18, S: 5, AP: 4, type: Assault 3}
+  - id: flame-of-tzeentch
+    name: Flame of Tzeentch
+    cost: 30
+    requires_mark: csm3.mark.tzeentch
+    page: 29
+    phase: movement
+    summary: Used in the model's Movement phase instead of moving. Roll to hit and wound as for a normal weapon.
+    profile: {range: 48, S: 9, AP: 2, type: Heavy 1}
+    points:
+      - The Armoury (p. 6) calls it Flames of Tzeentch.
+      - Its buyers always have the Mark of Tzeentch, so in practice no Psychic test is taken.
+  - id: fleshy-curse
+    name: Fleshy Curse
+    cost: 20
+    requires_mark: csm3.mark.slaanesh
+    page: 29
+    phase: assault
+    summary: Used in the Assault phase in place of the Sorcerer's close combat attacks. Choose an enemy model within 2" and take the Psychic test, then roll a D6. If the roll is higher than the victim's Toughness, or is a 6, the victim is slain.
+    points:
+      - No armour or cover save; invulnerable saves are allowed.
+      - If a Chaos Spawn model is to hand the victim becomes a Spawn (profile under chaos-spawn in wargear.yaml) fighting for the Chaos army from that moment. It may attack in that Assault phase if the victim had not already done so.
+      - With no Spawn model the victim is simply removed.
+      - The victim counts as killed for Victory Points even if the Spawn survives.
+  - id: stream-of-corruption
+    name: Stream of Corruption
+    cost: 15
+    requires_mark: csm3.mark.nurgle
+    page: 29
+    phase: assault
+    summary: Used in the model's Assault phase instead of moving; the model may still fight. Place the flamer template with its narrow end touching the user. Every model wholly or partly under it takes 1 wound on a D6 roll of 4+.
+    points:
+      - No armour or cover save; invulnerable saves are allowed.
+      - A Sorcerer's staff does not extend it.

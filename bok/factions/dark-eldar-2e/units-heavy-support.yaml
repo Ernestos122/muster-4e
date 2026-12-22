@@ -1,0 +1,103 @@
+# Dark Eldar Heavy Support (Codex Dark Eldar, second printing, p. 12). All numbers read from page images and checked against the p. 13 summary.
+# See units-hq.yaml for the extra fields used (points_is_upgrade, not_for, gives_up_inferred, unlocks).
+units:
+  - id: scourges
+    name: Dark Eldar Scourges
+    title: "Dark Eldar Scourges (Codex Dark Eldar 2nd printing)"
+    slot: Heavy Support
+    page: 12
+    unit_type: jump-infantry
+    profiles:
+      - {name: Scourge, points: 16, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Sybarite, points: 6, points_is_upgrade: true, upgrade_of: Scourge, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5-10 Dark Eldar Scourges"}
+    equipment: [splinter-rifle]
+    options:
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 4}
+        not_for: character
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: splinter-cannon, points: 20}, {item: dark-lance, points: 25}]
+      - {id: sybarite, kind: upgrade, who: {models: 1}, becomes: Sybarite, points: 6, unlocks: armoury}
+      - {id: sybarite-pistol-and-ccw, kind: swap, who: {named: Sybarite}, requires: {option: sybarite}, gives_up: [splinter-rifle], takes: [splinter-pistol, close-combat-weapon], points: 0}
+    rules: [unit-types.jump-infantry, de.scourge-wings, de.scourge-deep-strike, de.squad-upgrades]
+    unit_rules:
+      - id: de.scourge-wings
+        title: Jump Packs
+        summary: Scourge wings work exactly as jump packs.
+        see_also: [unit-types.jump-infantry]
+      - id: de.scourge-deep-strike
+        title: Deep Strike
+        summary: Scourges may always be held in reserve and arrive by Deep Strike, even in missions that do not normally use Reserves or Deep Strike.
+        see_also: [battle.mission-special-rules]
+    notes:
+      - May not use Fleet of Foot.
+      - Heavy weapons cost twice what Warriors pay (splinter cannon 20, dark lance 25).
+
+  - id: ravager
+    name: Ravager
+    title: "Ravager (Codex Dark Eldar 2nd printing)"
+    slot: Heavy Support
+    page: 12
+    unit_type: vehicle
+    vehicle: {points: 105, front: 11, side: 11, rear: 10, BS: 4, type: [fast, skimmer, open-topped], crew: Dark Eldar Warriors}
+    size: {min: 1, max: 1}
+    equipment: [dark-lance, dark-lance, dark-lance]
+    options:
+      - {id: disintegrator, kind: swap, who: {weapons: 3}, gives_up: [dark-lance], takes: [disintegrator], points_per_weapon: 5, text: "Any of the three dark lances may become a disintegrator at +5 points each."}
+      - id: vehicle-upgrades
+        kind: armoury
+        list: vehicle_upgrades
+        take: any                  # any number of different upgrades, each once per vehicle
+        choices:
+          - {item: horrorfex, points: 5}
+          - {item: night-shield, points: 20}
+          - {item: screaming-jets, points: 10}
+          - {item: scythes, points: 10}
+    rules: [vehicles.types, vehicles.skimmers, vehicles.open-topped]
+    notes:
+      - No transport capacity is listed.
+      - "No upgrade may be taken more than once per vehicle. Scaling nets, slave snares, torture amp and trophy racks are Raider-only ('unavailable' in the Armoury)."
+      - May not use Fleet of Foot.
+
+  - id: talos
+    name: Talos
+    title: "Talos (Codex Dark Eldar 2nd printing)"
+    slot: Heavy Support
+    page: 12
+    army_variant: de.variant.kabal
+    unit_type: infantry
+    unit_type_call:
+      unclear: true
+      note: "The entry gives the Talos no unit type. It has a Wounds profile, moves as a skimmer (de.talos-skimmer) and has its own rules for armour penetration, so it is recorded as a single non-vehicle model rather than a monstrous creature, which would add 2D6 penetration the book does not give it. The Q&A likens it to a walker in close combat and says it is hit normally."
+    profiles:
+      - {name: Talos, points: 100, WS: 5, BS: 3, S: 7, T: 7, W: 3, I: 4, A: D6, Ld: "-", Sv: "3+", ld_note: "Printed as '-' in the entry and 'n/a' in the summary; see Fearless"}
+    size: {min: 1, max: 1}
+    equipment: [talos-sting, talos-claws]
+    options: []
+    rules: [usr.fearless, de.wildfire, de.talos-claws, de.talos-skimmer]
+    unit_rules:
+      - id: de.wildfire
+        title: Wildfire
+        summary: The Talos does not pick a target for its sting. Roll its six shots to hit, then give the first hit to the nearest enemy model, the second to the next nearest, and so on until the hits run out. Models from several units can be hit.
+        points:
+          - Only models in range and in line of sight can be hit, and each only once; hits left over are lost.
+          - Per the Q&A, the exact models hit are the ones removed, and 'model' includes vehicles.
+        see_also: [shooting.choose-target, shooting.remove-casualties]
+      - id: de.talos-claws
+        title: Talos Claws
+        summary: The Talos rolls a D6 for its Attacks each time it fights, +1 if it charged. It rolls to hit and to wound as normal and its attacks allow no armour save.
+        points:
+          - Against a vehicle it makes one Armour Penetration roll only, adding +1 for every hit it scored after the first.
+        see_also: [assault.attacks, vehicles.assault, vehicles.armour-penetration]
+      - id: de.talos-skimmer
+        title: Skimmer
+        summary: The Talos crosses difficult terrain with no penalty. If it starts or ends its move in difficult terrain it takes a wound, with no save, on a D6 roll of 1.
+        see_also: [movement.difficult-terrain, movement.dangerous-terrain]
+    notes:
+      - "The codex's Fearless (never falls back, cannot be pinned, passes every Morale check) matches the universal special rule."
+      - May not use Fleet of Foot.
+      - Per the Q&A, enemies do not need 6s to hit it in close combat for being a skimmer.
+      - Not available to an army led by a Wych Lord.

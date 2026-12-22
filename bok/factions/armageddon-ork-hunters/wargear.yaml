@@ -1,0 +1,15 @@
+# Armageddon Ork Hunters wargear (Chapter Approved 2003, p. 21). Plain-words summaries.
+items:
+  - id: choppa
+    name: Choppa
+    page: 21
+    summary: A captured Ork axe. In close combat an enemy model's saving throw can be no better than 4+ against it. Any model using a choppa counts as Initiative 2.
+    see_also: [assault.special-attacks, assault.saves]
+  - id: shoota
+    name: Shoota
+    page: 21
+    summary: A captured Ork gun. Any model using one counts as Ballistic Skill 2. Profile in weapons.yaml.
+  - id: slugga
+    name: Slugga
+    page: 21
+    summary: A captured Ork pistol. Profile in weapons.yaml. No penalty is printed for it.

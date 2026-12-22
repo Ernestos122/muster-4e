@@ -1,0 +1,118 @@
+# Dark Angels HQ (Codex Dark Angels, pp. 6-7). All numbers read from page images.
+# Extra fields used in this folder (not in the base schema):
+#   replaces        parent unit this full entry takes the place of
+#   printed_points  the cost as printed, where `points` holds a worked total
+#   squad_type      (Command squad) the squad entry the Command squad is built from, chosen by its leader
+#   army_limit      most of this profile or option allowed in one army
+#   from_qa         the value comes from the Q&A, not the book
+units:
+  - id: dark-angels-hero
+    name: Dark Angels Hero
+    title: "Dark Angels Hero (Codex Dark Angels)"
+    slot: HQ
+    replaces: commander
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Leader, points: 50, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 9, Sv: "3+", unclear: true, note: "The p. 3 note gives Terminator Honours to Masters and Grand Masters only, and the sidebar says Leaders are not yet in the Inner Circle, yet the entry (and p. 10) makes every Hero a stubborn member of the Deathwing. Reading used: the Leader is stubborn and his 3 Attacks already include the Honours bonus, so he may not buy Terminator Honours."}
+      - {name: Master, points: 65, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+      - {name: Grand Master, points: 80, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "3+", army_limit: 1, from_qa: true}
+    size: {min: 1, max: 1}
+    equipment: [terminator-honours]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+      - id: master-of-the-deathwing
+        kind: upgrade
+        who: {named: Master or Grand Master}
+        becomes: Master of the Deathwing
+        points: 0
+        army_limit: 1
+        must_take: [terminator-armour]          # bought from the armoury (parent price 25)
+        effect: "If he has a Command squad it must be a Deathwing Command squad"
+        excludes: {option: master-of-the-ravenwing}
+      - id: master-of-the-ravenwing
+        kind: upgrade
+        who: {named: Master or Grand Master}
+        becomes: Master of the Ravenwing
+        army_limit: 1
+        uses_unit: master-of-the-ravenwing     # the special character entry replaces this profile and cost
+        excludes: {option: master-of-the-deathwing}
+    rules: [characters.types, da.stubborn, da.deathwing-honours, da.intractable]
+    notes:
+      - An independent character unless he has a Command squad; Hero and Command squad are one HQ choice.
+      - Terminator Honours are already in the profile; Terminator armour adds no Attack.
+      - The Master of the Ravenwing is not stubborn and ignores Intractable.
+      - Only one Grand Master per army (Q&A).
+
+  - id: dark-angels-librarian
+    name: Dark Angels Librarian
+    title: "Dark Angels Librarian (Codex Dark Angels)"
+    slot: HQ
+    replaces: librarian
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Librarian, points: 85, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [terminator-honours]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+      - {id: psychic-power, kind: psychic, text: "Has Weaken Resolve. No other power is offered."}
+    rules: [characters.types, characters.psychic-powers, da.stubborn, da.deathwing-honours, da.intractable]
+    notes:
+      - An independent character unless he has a Command squad; Librarian and Command squad are one HQ choice.
+      - The entry prints no weapons. A force weapon and psychic hood are bought from the armoury (see librarian_items in armoury.yaml).
+      - In a Ravenwing army he must take a Space Marine bike and has no Command squad.
+
+  - id: interrogator-chaplain
+    name: Interrogator-Chaplain
+    title: "Interrogator-Chaplain (Codex Dark Angels)"
+    slot: HQ
+    replaces: chaplain
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Interrogator-Chaplain, points: 90, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [crozius-arcanum, rosarius, terminator-honours]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+    rules: [characters.types, da.stubborn, da.deathwing-honours, da.intractable]
+    notes:
+      - An independent character unless he has a Command squad; Chaplain and Command squad are one HQ choice.
+      - In a Ravenwing army he must take a Space Marine bike and has no Command squad.
+
+  - id: command-squad
+    name: Dark Angels Command Squad
+    title: "Dark Angels Command Squad (Codex Dark Angels)"
+    slot: HQ
+    slot_note: Taken with a Hero, Librarian or Interrogator-Chaplain; counts as part of that character's HQ choice.
+    page: 7
+    inherits: command-squad
+    changes:
+      size: {min: 4, max: 9, text: "4-9 models, one of whom may be a Sergeant"}
+      squad_type:            # profile, points per model, weapons, options, characters and transports all come from this squad entry
+        - {leader: Master of the Deathwing, units: [deathwing-terminator-squad]}
+        - {leader: Master of the Ravenwing, units: [ravenwing-bike-squadron, ravenwing-land-speeder-squadron]}
+        - {leader: any other, units: [tactical-squad]}
+        - {leader: azrael, units: [deathwing-terminator-squad, ravenwing-bike-squadron, ravenwing-land-speeder-squadron, tactical-squad], page: 18}
+      options_removed: all     # every parent Command squad option gives way to the chosen squad type's own options, plus the three specialists below
+      options_added:
+        - {id: apothecary, kind: upgrade, who: {models: 1}, becomes: Apothecary, takes: [narthecium, reductor], points: 25, unlocks: armoury, placeholder: true, basis: "bok: space-marines command-squad Apothecary (4th edition)", needs: "No price in this book. 1998 parent: free upgrade, narthecium 25 and reductor 5 from the armoury (codex-space-marines-3e pp. 6, 8)", decision: true}
+        - {id: techmarine, kind: upgrade, who: {models: 1}, becomes: Techmarine, takes: [servo-arm, signum], points: 45, unlocks: armoury, placeholder: true, basis: "library: codex-space-marines-3e p. 6 - free upgrade, servo-arm 30 plus signum 15 from the 1998 armoury", needs: "No price in this book and no Techmarine upgrade in the 4th edition parent Command squad", decision: true}
+        - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Standard Bearer, takes: [company-standard], points: 25, unlocks: armoury, placeholder: true, basis: "bok: space-marines command-squad Company Standard Bearer (4th edition)", needs: "No price in this book. 1998 parent: free upgrade, standards bought from the armoury", decision: true}
+      transport: from the chosen squad type
+      rules_added: [da.intractable]
+    notes:
+      - Built from another squad entry - a Deathwing Terminator squad for the Master of the Deathwing, a Ravenwing Bike or Land Speeder squadron for the Master of the Ravenwing, a Tactical squad for anyone else. Azrael may use any of these.
+      - 4-9 models, one of whom may be a Sergeant, with that squad type's profile, weapons, options and transports.
+      - One model may become an Apothecary, one a Techmarine and one a Standard Bearer; each may use the armoury. The book prints no prices for these (provisional - Apothecary 25, Techmarine 45, Standard Bearer 25).
+      - The squad is paid for at the chosen squad type's cost per model.
+      - The squad type's own characters (such as a Veteran Sergeant) are available as well as the three specialists.
+      - A Standard Bearer may carry a Dark Angels Standard or the Chapter banner; Sacred standards and Holy relics are not available.
+      - In a Deathwing or Ravenwing army only the Master of that company may have a Command squad.
+      - A Ravenwing Command squad made of Land Speeders has no specialists and only the speeders' own weapon options; one made of bikes has all the usual options (Q&A).
+      - A Deathwing Command squad of five models or fewer may take a Land Raider (p. 4).

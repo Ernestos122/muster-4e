@@ -1,0 +1,40 @@
+# Dark Angels Fast Attack as amended (Chapter Approved 2004, printed p. 114). Parent entries: ../dark-angels/units-fast-attack.yaml.
+units:
+  - id: ravenwing-bike-squadron
+    name: Ravenwing Bike Squadron
+    title: "Ravenwing Bike Squadron (Chapter Approved update)"
+    slot: Fast Attack
+    page: 114
+    inherits: ravenwing-bike-squadron
+    replaces_parent: true
+    changes:
+      points: {Ravenwing Biker: 40, was: 45}
+      attack_bike: {with_multi-melta: 70, with_heavy-bolter: 55, was: 75}
+    unclear: true
+    note: "The update prices 'Ravenwing bikers' and 'Ravenwing Attack Bikes' without naming units. Reading used: the new prices apply to the attack bike added to a Bike squadron as well as to the Attack Bike squadron, and the Veteran Sergeant stays +15 over a biker (55)."
+
+  - id: ravenwing-attack-bike-squadron
+    name: Ravenwing Attack Bike Squadron
+    title: "Ravenwing Attack Bike Squadron (Chapter Approved update)"
+    slot: Fast Attack
+    page: 114
+    inherits: ravenwing-attack-bike-squadron
+    replaces_parent: true
+    changes:
+      points: {Attack Bike with multi-melta: 70, Attack Bike with heavy bolter: 55, was: 75}
+
+  - id: ravenwing-land-speeder-squadron
+    name: Ravenwing Land Speeder Squadron
+    title: "Ravenwing Land Speeder Squadron (Chapter Approved update)"
+    slot: Fast Attack
+    page: 114
+    inherits: ravenwing-land-speeder-squadron
+    replaces_parent: true
+    changes:
+      points: {Land Speeder: 55, was: 60}
+      options_added:
+        - {id: multi-melta, kind: swap, who: any, gives_up: [heavy-bolter], takes: [multi-melta], points_per_model: 15}
+      options_kept:
+        - {id: assault-cannon, points_per_model: 25, note: "In addition to its other weapon, as in the codex."}
+    notes:
+      - No Typhoon option; Typhoons are not fielded in all-Ravenwing forces.

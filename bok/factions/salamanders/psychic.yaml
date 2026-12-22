@@ -1,0 +1,21 @@
+# Salamanders psychic power (Codex Armageddon, p. 26). Read from the page image.
+# The book prints no cost: the power comes with the Salamanders Librarian.
+page: 26
+rules:
+  - A Salamanders Librarian has Fury of the Salamander. The entry does not say whether he also keeps Smite; see the note on the librarian entry in units-hq.yaml.
+  - Each use needs a Psychic test as normal (characters.psychic-powers).
+powers:
+  - id: fury-of-the-salamander
+    name: Fury of the Salamander
+    page: 26
+    cost: [0, null]
+    phase: shooting
+    summary: Used in the Shooting phase instead of firing a weapon. Choose a direction from the Librarian and draw a straight line 3D6" long; every model the line crosses, friend or foe, takes a Strength 5 hit.
+    points:
+      - The line may not be aimed where it might pass through a unit that is locked in close combat.
+      - Normal saving throws are allowed.
+      - A unit that loses any model to the power takes a Morale check at once and falls back if it fails.
+      - If it passes but has lost 25% or more of its models in that Shooting phase, it still takes the usual check at the end of the phase.
+    profile: {range: "3D6\" line", S: 5, AP: null, type: Psychic line}
+    note: No AP value is printed; "normal saving throws are allowed" is read as armour saves being taken whatever the armour.
+    see_also: [characters.psychic-powers, morale.morale-check, morale.shooting-casualties]

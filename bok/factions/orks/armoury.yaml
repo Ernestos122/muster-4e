@@ -1,0 +1,91 @@
+# Ork Armoury (Codex Orks, p. 7). Every cost read from the page image at high resolution.
+# `only` names the kind of model that may take an item. `requires: mega-armour` marks the
+# items the book lists as "mega armour only". `from_qa: true` marks an item added by the Q&A.
+page: 7
+rules:
+  max_weapons: 2                 # two single-handed, or one single-handed and one two-handed
+  max_two_handed: 1
+  wargear_points_cap: 40         # per character; weapons do not count toward it
+  wargear_points_cap_by_role: {Warboss: 80, Big Mek: 60, Painboss: 60}
+  wargear_points_cap_exceptions:
+    - If the Warboss wears mega armour, each bodyguard Nob who also wears mega armour may take up to 80 points of wargear, the mega armour included.
+  no_duplicate_items: true
+  duplicates_allowed: [ammo-runt, attack-squig, grot-oiler, grot-orderly, squighound]   # Grots and squigs
+  max_grots_and_squigs: 3        # per character, all kinds together
+  must_be_modelled: true
+  characters_keep_mob_equipment: true
+  notes:
+    - A bionik arm is built in and does not count toward the weapon limit (Q&A).
+    - The kustom force field is not a weapon but is listed as two-handed to limit what the Mek carries (Q&A).
+    - Mega armour includes a shoota and a power claw and forbids several items; see wargear.yaml.
+
+restricted_groups:               # `only:` values below, and the profiles that belong to each
+  "Warboss & Nobz": [Warboss, Nob, Big Mek]   # the Big Mek may take Warboss & Nobz items (p. 9)
+  Mekboy: [Mekboy, Big Mek, Mek]              # Mek = the Mek of a Big Gunz battery
+  Mad Dok: [Mad Dok, Painboss]                # the Painboss takes what Mad Doks may take (p. 9)
+  Slaver: [Slaver]
+
+single_handed_weapons:
+  - {id: choppa, name: Choppa, points: 2}
+  - {id: power-claw, name: Power claw, points: 25}
+  - {id: slugga, name: Slugga, points: 1}
+  - {id: urty-syringe, name: "'Urty syringe", points: 5, only: Mad Dok}
+
+two_handed_weapons:
+  - {id: big-shoota, name: Big shoota, points: 12}
+  - {id: burna, name: Burna, points: 10, only: Mekboy}
+  - {id: grabba-stik, name: Grabba stik, points: 5, only: Slaver}
+  - {id: kombi-shoota-rokkit, name: "Kombi weapon: shoota/rokkit launcha", points: 5}
+  - {id: kombi-shoota-skorcha, name: "Kombi weapon: shoota/skorcha", points: 8}
+  - {id: kustom-force-field, name: Kustom force field, points: 20, only: Mekboy}
+  - {id: kustom-mega-blasta, name: Kustom mega-blasta, points: 15, only: Mekboy}
+  - {id: rokkit-launcha, name: Rokkit launcha, points: 8}
+  - {id: shoota, name: Shoota, points: 2}
+  - {id: uge-choppa, name: "'Uge choppa", points: 10}
+
+wargear:
+  - {id: ammo-runt, name: Ammo runt, points: 4, model: true}
+  - {id: attack-squig, name: Attack squig, points: 6, model: true}
+  - {id: big-horns-iron-gob, name: Big horns/iron gob, points: 6, only: "Warboss & Nobz"}
+  - {id: bionik-arm, name: Bionik arm, points: 10, excludes: mega-armour}
+  - {id: bionik-bonce, name: Bionik bonce, points: 10, excludes: mega-armour}
+  - {id: bosspole, name: Bosspole, points: 3, only: "Warboss & Nobz"}
+  - {id: cybork-body, name: Cybork body, points: 10}
+  - {id: doks-tools, name: Dok's tools, points: 1, only: Mad Dok}
+  - {id: eavy-armour, name: "'Eavy armour", points: 8}
+  - {id: frag-stikkbombz, name: Frag stikkbombz, points: 1, excludes: mega-armour}
+  - {id: grot-oiler, name: Grot oiler, points: 6, only: Mekboy, model: true}
+  - {id: grot-orderly, name: Grot orderly, points: 6, only: Mad Dok, model: true}
+  - {id: krak-stikkbombz, name: Krak stikkbombz, points: 2, excludes: mega-armour}
+  - {id: kustom-job-more-dakka, name: "Kustom job: More Dakka", points: 4, group: kustom-job}
+  - {id: kustom-job-blasta, name: "Kustom job: Blasta", points: 3, group: kustom-job}
+  - {id: kustom-job-shootier, name: "Kustom job: Shootier", points: 2, group: kustom-job}
+  - {id: mega-armour, name: Mega armour, points: 30, only: "Warboss & Nobz"}
+  - {id: mega-boosta, name: Mega boosta, points: 10, requires: mega-armour}
+  - {id: mekboys-tools, name: Mekboy's tools, points: 2, only: Mekboy}
+  - {id: squighound, name: Squighound, points: 5, only: Slaver, model: true}
+  - {id: stikkbomb-chucka, name: Stikkbomb chucka, points: 1, requires: mega-armour}
+  - {id: super-stikkbombz, name: Super stikkbombz, points: 5, only: Mekboy}
+  - {id: tankbusta-bombz, name: Tankbusta bombz, points: 3, excludes: mega-armour}
+  - {id: waaagh-banner, name: Waaagh! banner, points: 20, army_limit: 1, note: "Carried by the Warboss or a member of his bodyguard (p. 36)"}
+  - {id: banna-wavva, name: Banna Wavva, points: 3, model: true, from_qa: true, note: "A Grot who may carry a bosspole or Waaagh! banner; added by the Q&A"}
+
+vehicle_upgrades:                # any Ork vehicle except warbikes; no upgrade twice on one vehicle
+  - {id: armour-plates, name: Armour plates, points: 5, points_if_vehicle_over_50: 10, dreadnought: true, note: "5 points for a vehicle worth 50 points or less counting its other upgrades, 10 points for a vehicle worth 51 or more"}
+  - {id: big-grabber, name: Big grabber, points: 5}
+  - {id: boarding-plank, name: Boarding plank, points: 5}
+  - {id: grot-riggers, name: Grot riggers, points: 2}
+  - {id: bolt-on-big-shoota, name: Bolt-on big shoota, points: 10, only: Wartrukk}
+  - {id: red-paint-job, name: Red paint job, points: 3}
+  - {id: reinforced-ram, name: Reinforced ram, points: 5}
+  - {id: searchlight, name: Searchlight, points: 1, dreadnought: true}
+  - {id: spikes-n-blades, name: "Spikes 'n blades", points: 5, not: Wartrukk}
+  - {id: vehicle-stikkbomb-chucka, name: Stikkbomb chucka, points: 3, dreadnought: true}
+  - {id: turbo-boosta, name: Turbo boosta, points: 5}
+  - {id: wrecker-ball, name: Wrecker ball, points: 5}
+
+vehicle_upgrade_rules:
+  no_duplicate_upgrades: true
+  not_for: [warbike-squadron]
+  dreadnought_only_marked_items: true     # Ork Dreadnoughts, and Killer Kans by the Q&A
+  looted_vehicles: Ork vehicle upgrades only, never Imperial ones (Q&A)

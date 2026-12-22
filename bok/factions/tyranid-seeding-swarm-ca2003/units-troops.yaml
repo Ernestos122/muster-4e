@@ -1,0 +1,40 @@
+# Tyranid Seeding Swarm Troops (Chapter Approved 2003, pp. 44-45). See ../tyranids/units-troops.yaml.
+# Each of the three Troops broods may take one of the two free upgrades in faction.yaml (brood_upgrades),
+# which moves it to another Force Organisation slot. Ripper Swarms are not available.
+units:
+  - id: hormagaunt-brood
+    name: Hormagaunt Brood
+    title: "Hormagaunt Brood (Chapter Approved 2003)"
+    slot: Troops
+    page: 44
+    inherits: hormagaunt-brood
+    replaces_parent: true
+    changes:
+      rules_added: [tss.deep-strike]
+      options_added: &brood_upgrades
+        - {id: ferocious, kind: skill, who: all, rule: tss.ferocity, points: 0, uses_slot_of: Fast Attack, excludes: {option: without-number}}
+        - {id: without-number, kind: skill, who: all, rule: tss.without-number, points: 0, uses_slot_of: Heavy Support, excludes: {option: ferocious}}
+
+  - id: termagant-brood
+    name: Termagant Brood
+    title: "Termagant Brood (Chapter Approved 2003)"
+    slot: Troops
+    page: 44
+    inherits: termagant-brood
+    replaces_parent: true
+    changes:
+      rules_added: [tss.deep-strike]
+      options_added: *brood_upgrades
+
+  - id: genestealer-brood
+    name: Genestealer Brood
+    title: "Genestealer Brood (Chapter Approved 2003)"
+    slot: Troops
+    page: 44
+    inherits: genestealer-brood
+    replaces_parent: true
+    changes:
+      rules_added: [tss.deep-strike]
+      options_added: *brood_upgrades
+    notes:
+      - Genestealers have Infiltrate, so in a Battle scenario they may deploy conventionally where the mission allows infiltrators and need not Deep Strike.

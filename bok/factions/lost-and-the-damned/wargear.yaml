@@ -1,0 +1,29 @@
+# The Lost and the Damned wargear (Codex Eye of Terror, pp. 42-45). Plain-words summaries.
+# Anything not listed is the Chaos Space Marines item of the same id (../chaos-space-marines/wargear.yaml).
+items:
+  - id: icon-bearer
+    name: Icon bearer (Chaos icon)
+    page: "42, 44"
+    summary: A Traitor or Mutant carrying a Chaos icon, so that Daemons can be summoned to his unit under the Codex Chaos Space Marines summoning rules.
+    points_text:
+      - One per Traitor squad at +5 points; up to three per Mutant squad at +3 points each.
+    see_also: [ld.icons-and-summoning, csm.chaos-icons, csm.daemon-summoning]
+
+  - {id: scaly, name: Scaly, page: 43, summary: "A Big Mutant squad upgrade at +5 points per model: the save becomes 4+ and Initiative drops by 1."}
+
+  - {id: bloated, name: Bloated, page: 44, kind: blessing, summary: "Mutant blessing, +3 points per model: armour save 4+."}
+  - {id: burly, name: "Burly, brawny and/or goatheaded", page: 44, kind: blessing, counts_as: daemonic-strength, summary: "Mutant blessing, +3 points per model: counts as Daemonic Strength (+1 Strength)."}
+  - {id: horrifying, name: "Horrifying, hypnotic or brightly coloured", page: 44, kind: blessing, counts_as: daemonic-visage, summary: "Mutant blessing, +2 points per model: counts as Daemonic Visage (the enemy's Leadership is reduced by 1 in assaults)."}
+  - {id: leaping, name: "Leaping, floating or winged", page: 44, kind: blessing, counts_as: daemonic-speed, summary: "Mutant blessing, +6 points per model: counts as Daemonic Speed (the squad moves as cavalry).", see_also: [unit-types.beasts-cavalry]}
+
+  - {id: ld-mark-of-khorne, name: Mark of Khorne (Aspiring Champion), page: 43, summary: "10 points. The Champion has 3 Attacks. His unit does not get the Mark.", see_also: [csm.mark.khorne]}
+  - {id: ld-mark-of-nurgle, name: Mark of Nurgle (Aspiring Champion), page: 43, summary: "10 points. Toughness 5, with the original 4 used for Instant Death. His unit does not get the Mark.", see_also: [csm.mark.nurgle, csm.toughness-and-instant-death]}
+  - {id: ld-mark-of-slaanesh, name: Mark of Slaanesh (Aspiring Champion), page: 43, summary: "5 points. Initiative 5. His unit does not get the Mark.", see_also: [csm.mark.slaanesh]}
+  - {id: ld-mark-of-tzeentch, name: Mark of Tzeentch (Aspiring Champion), page: 43, summary: "10 points. He gains the Sorcerer ability. His unit does not get the Mark.", see_also: [csm.mark.tzeentch, csm.chaos-psychic-powers]}
+  - {id: ld-mark-of-chaos-undivided, name: Mark of Chaos Undivided (Aspiring Champion), page: 43, summary: "20 points. Re-roll Morale checks. Unlike the other Marks it also applies to the unit he leads.", see_also: [csm.mark.undivided]}
+
+unit_equipment:        # named in unit entries; no rules of their own
+  - {id: big-mutant-weapons, name: "Teeth, claws, bodyweight and large implements", page: 43, summary: "The Big Mutants' natural weapons; no special effect."}
+  - {id: mutant-weapons, name: Crude weapons (Mutants), page: 44, summary: "Blades, spears, pistols, bombs and clubs that together count as a single close combat weapon."}
+  - {id: hound-teeth, name: Teeth (Chaos Hound), page: 45, summary: "No special effect."}
+  - {id: spawn-appendages, name: "Teeth, claws, tentacles and stingers (Chaos Spawn)", page: 45, summary: "No special effect; the Spawn's Attacks are rolled each Assault phase."}

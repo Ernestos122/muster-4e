@@ -1,0 +1,16 @@
+# Invasion Force Troops (Citadel Journal 41, p. 3). The parent entry is the Elites Genestealers of ../genestealer-cult/units-elites.yaml.
+units:
+  - id: purestrain-genestealer-brood
+    name: Purestrain Genestealer Brood
+    slot: Troops
+    page: 3
+    inherits: genestealers
+    replaces_parent: true
+    changes:
+      slot_changed: {from: Elites, to: Troops}
+      rules_removed: [gc.master-predator, gc.hive-mind-link]
+      rules_added: [gif.invasion-genestealers, gif.infiltrate, gif.bio-options]
+      options_added:
+        - {id: bio-options, kind: add, who: all, max_choices: 1, points_basis: per_model, borrowed_from: "tyranids/genestealer-brood (brood-upgrade)", choices: [{item: scything-talons, points: 6}, {item: flesh-hooks, points: 2}, {item: implant-attack, points: 4}, {item: toxin-sacs, points: 6}, {item: extended-carapace, points: 3}], unclear: true, note: "The article says only 'any of the Bio options from the Tyranid Codex that apply to Genestealers', and was written before that codex was printed. Reading used: the Genestealer Brood upgrades of Codex Tyranids (2001), at its prices and with its one-upgrade limit."}
+    notes:
+      - Same profile and points as the Cult's Genestealers (16 points, save 6+ after the errata), with rending claws.

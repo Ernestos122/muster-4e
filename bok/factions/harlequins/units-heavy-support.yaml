@@ -1,0 +1,23 @@
+# Harlequins Heavy Support (Harlequins list, p. 10). All numbers read from the page image and checked against the p. 12 summary.
+units:
+  - id: venom
+    name: Venom
+    slot: Heavy Support
+    page: 10
+    unit_type: vehicle
+    vehicle: {points: 45, front: 10, side: 10, rear: 10, BS: 3, type: [fast, skimmer, open-topped], transport: 6, transport_extra_independent_characters: 1, transport_note: "6 Harlequins plus one independent character", crew: Harlequins}
+    size: {min: 1, max: 1}
+    equipment: [twin-linked-shuriken-catapults]
+    options:
+      - id: weapon
+        kind: swap
+        gives_up: [twin-linked-shuriken-catapults]
+        choices: [{item: fusion-gun, points: 10}, {item: shuriken-cannon, points: 20}]
+      - {id: holo-field, kind: add, takes: [holo-field], points: 20}
+    rules: [vehicles.skimmers, vehicles.transports, vehicles.open-topped]
+    notes:
+      - A Heavy Support choice in its own right, not a transport bought with a squad; each Venom uses one Heavy Support slot.
+      - The replacement fusion gun or shuriken cannon is a single weapon, not twin-linked.
+      - "Holo-field (+20 points): the opponent rolls two dice on the damage table and applies the lower (wargear.yaml)."
+      - "The points column is headed 'Pts/Model' and no squadron size is given: one Venom per choice."
+      - The article does not say which units may ride in it beyond the capacity; Harlequins on jetbikes obviously cannot.

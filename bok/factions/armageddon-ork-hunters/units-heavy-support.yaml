@@ -1,0 +1,15 @@
+# Armageddon Ork Hunters Heavy Support (Chapter Approved 2003, p. 21). See ../catachans/units-heavy-support.yaml.
+# Booby Traps (a non-unit choice in the parent) are used unchanged. The 0-1 Armoured Support Vehicle comes
+# from Codex Imperial Guard: see group_limits and list_changes.borrowed_units in faction.yaml.
+units:
+  - id: ork-hunters-mortar-squad
+    name: Mortar Heavy Weapons Squad
+    title: "Mortar Heavy Weapons Squad (Chapter Approved 2003)"
+    slot: Heavy Support
+    limit: "0-2"
+    page: 21
+    inherits: deathworld-mortar-squad
+    replaces_parent: true
+    changes:
+      rules_removed: [cat.deathworld-veterans]
+      rules_added: [aoh.jungle-fighters, aoh.ork-hunters, aoh.to-know-the-enemy]

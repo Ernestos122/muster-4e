@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+# source scans and OCR text stay out of the repository
+*.pdf
+text/

@@ -1,0 +1,56 @@
+# Ork ranged weapons (Codex Orks 2008). Profiles read from the page images: the wargear section
+# (pp. 89, 91) and the unit pages (pp. 35-60). The scan has no summary page to check them against.
+# Ids match factions/orks/weapons.yaml where the weapon is the same thing (printed_name = this
+# book's spelling where the id differs); every number is this book's and several differ from 1999.
+page: "89-91"
+ranged:
+  - {id: big-shoota, name: Big shoota, range: 36, S: 5, AP: 5, type: Assault 3, wargear_page: 89}
+  - {id: shoota, name: Shoota, range: 18, S: 4, AP: 6, type: Assault 2, wargear_page: 91}
+  - {id: slugga, name: Slugga, range: 12, S: 4, AP: 6, type: Pistol, wargear_page: 91}
+  - {id: rokkit-launcha, name: Rokkit launcha, range: 24, S: 8, AP: 3, type: Assault 1, wargear_page: 89}
+  - {id: skorcha, name: Skorcha, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], wargear_page: 89}
+  - {id: kustom-mega-blasta, name: Kustom mega-blasta, range: 24, S: 8, AP: 2, type: Assault 1, traits: [weapons.gets-hot], wargear_page: 89}
+  - {id: burna, name: Burna, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], wargear_page: 45, rule: "Either fired in the Shooting phase or used as a power weapon in the assault, never both in one turn."}
+  - {id: deffgun, name: Deffgun, range: 48, S: 7, AP: 4, type: Heavy D3, special: true, wargear_page: 43, rule: "Roll one D3 each Shooting phase, after choosing the target, for the number of shots every deffgun in the unit fires."}
+  - {id: dakkagun, name: Dakkagun, range: 18, S: 5, AP: 5, type: Assault 3, wargear_page: 46, note: "Warbikes carry them twin-linked."}
+  - {id: snazzgun, name: Snazzgun, range: 24, S: 5, AP: D6, type: Assault 1, special: true, wargear_page: 56, rule: "Roll one D6 each Shooting phase, after choosing the target, for the AP of the whole unit's snazzguns. Upgrades: More Dakka = Assault 2; Shootier = Strength 6; Blasta = AP roll -1 (minimum 1) and Gets Hot!."}
+  - {id: grot-blasta, name: Grot blasta, range: 12, S: 3, AP: "-", type: Assault 1, wargear_page: 50}
+  - {id: grotzooka, name: Grotzooka, range: 18, S: 6, AP: 5, type: Heavy 2, traits: [weapons.blast], wargear_page: 53}
+  - id: kannon
+    name: Kannon
+    wargear_page: 51
+    rule: "Declare frag or shell each time it fires."
+    modes:
+      - {name: Frag, range: 36, S: 4, AP: 5, type: Heavy 1, traits: [weapons.blast]}
+      - {name: Shell, range: 36, S: 8, AP: 3, type: Heavy 1}
+  - {id: lobba, name: Lobba, range: G48, S: 5, AP: 5, type: Heavy 1, traits: [weapons.blast, weapons.barrage], printed_range: "G48\"", wargear_page: 51}
+  - {id: zzap-gun, name: Zzap gun, range: 36, S: 2D6, AP: 2, type: Heavy 1, special: true, wargear_page: 51, rule: "Roll 2D6 for Strength each time a battery fires. A roll above 10 kills one Gretchin crewman, but the shot is still fired at Strength 10. A glancing or penetrating hit on a vehicle also inflicts Crew Shaken on top of its other effects."}
+  - {id: da-rippa, name: Da Rippa, range: 24, S: 7, AP: 2, type: Assault 3, traits: [weapons.gets-hot], wargear_page: 57, only: Kaptin Badrukk}
+  - {id: dakkakannon, name: Dakkakannon, range: 24, S: 8, AP: 4, type: Assault 4, wargear_page: 60, only: Wazdakka Gutsmek}
+  - {id: bigbomm, name: Bigbomm, range: "-", S: 4, AP: 5, type: Special, traits: [weapons.large-blast], special: true, wargear_page: 48, rule: "One use per game; see wargear.yaml."}
+ordnance:
+  - {id: shokk-attack-gun, name: Shokk attack gun, range: 60, S: 2D6, AP: 2, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance], special: true, wargear_page: 35, rule: "Counts as a Heavy weapon for moving and assaulting. Roll 2D6 for Strength; doubles or an 11 trigger the mishap chart in wargear.yaml."}
+  - {id: boomgun, name: Boomgun, range: 36, S: 8, AP: 3, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance], wargear_page: 54}
+  - {id: killkannon, name: Killkannon, range: 24, S: 7, AP: 3, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance], wargear_page: 55}
+twin_linked_variants: [twin-linked-shoota, twin-linked-big-shoota, twin-linked-rokkit-launcha, twin-linked-dakkagun]   # base profile plus weapons.twin-linked
+combined:              # two guns in one; see Kombi-weapons in wargear.yaml
+  - {id: kombi-shoota-rokkit, name: Shoota/rokkit kombi-weapon, parts: [shoota, rokkit-launcha]}
+  - {id: kombi-shoota-skorcha, name: Shoota/skorcha kombi-weapon, parts: [shoota, skorcha]}
+grenades:
+  - {id: frag-stikkbombz, name: Stikkbombz, printed_name: Stikkbomb, core: "Frag grenades", wargear_page: 91, see_also: [assault.grenades]}
+  - {id: tankbusta-bombz, name: Tankbusta bombz, armour_penetration: "2D6+6", wargear_page: 42, note: "Otherwise used like krak grenades.", see_also: [vehicles.grenades]}
+close_combat:          # "core" names a row of the rulebook table assault.special-attacks; codex effects are in wargear.yaml
+  - {id: choppa, core: "Close combat weapon", note: "In this codex a choppa is an ordinary close combat weapon (p. 89); the rulebook table's 'heavy close combat weapon' line for Ork choppas belongs to the 1999 list."}
+  - {id: slugga, core: "Close combat weapon", note: "A pistol counts as a close combat weapon."}
+  - {id: big-choppa, core: null, note: "Two-handed, +2 Strength; see wargear.yaml"}
+  - {id: power-claw, printed_name: Power klaw, core: "Power fist or claw"}
+  - {id: buzzsaw, core: "Power fist or claw", note: "Deffkopta upgrade; counts as a power klaw."}
+  - {id: burna, core: "Power weapon", note: "Only in a turn in which it was not fired."}
+  - {id: tankhammer, core: null, note: "Two-handed, Strength 10; see wargear.yaml"}
+  - {id: urty-syringe, core: "Poisoned", note: "Wounds on 4+."}
+  - {id: grot-prod, core: "Poisoned", note: "Wounds on 4+."}
+  - {id: grabba-stik, printed_name: Grabba stikk, core: "Close combat weapon", note: "Also strips an Attack from one enemy; see wargear.yaml"}
+  - {id: nest-of-vipers, core: "Poisoned", note: "Old Zogwort: wounds on 2+, +D6 Attacks; see wargear.yaml"}
+  - {id: morks-teeth, core: "Close combat weapon", note: "Boss Snikrot: extra weapon, re-rolls misses; see wargear.yaml"}
+  - {id: vulchas-klaws, core: "Power fist or claw", note: "Boss Zagstruk, on the charge only, at normal Initiative; see wargear.yaml"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}

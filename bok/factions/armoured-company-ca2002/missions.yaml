@@ -1,0 +1,40 @@
+# Armoured Company mission selection and scenarios (Chapter Approved 2002, printed pp. 27-28). Plain-words summaries.
+# The mission names refer to the missions of the 3rd edition rulebook; under 4th edition use the mission of
+# the same name where one exists and agree the rest with the opponent.
+page: "27-28"
+mission_table:
+  title: Armoured Company Mission Table
+  page: 27
+  roll: D6
+  attacker: "The Armoured Company, unless the result says it must defend"
+  results:
+    - roll: 1
+      roll_again:
+        - {roll: 1, mission: Sabotage, company: defender}
+        - {roll: 2, mission: Ambush, company: defender}
+        - {roll: 3, mission: Strongpoint Attack, company: defender}
+        - {roll: 4, mission: Cleanse}
+        - {roll: 5, mission: Night Fight}
+        - {roll: 6, mission: Recon}
+    - {roll: 2, mission: Take And Hold}
+    - {roll: 3, mission: Bunker Assault}
+    - {roll: 4, mission: Rearguard}
+    - {roll: 5, mission: Breakout}
+    - {roll: 6, mission: Blitz or Armoured Thrust, note: "Roll off to see which player decides."}
+  notes:
+    - Players may simply choose the mission instead of rolling.
+    - Both sides use the Standard Missions Force Organisation chart whatever mission comes up.
+    - Company against Company is always Tank Armageddon.
+missions:
+  - id: ac.mission.tank-armageddon
+    name: Tank Armageddon
+    kind: mission
+    page: 28
+    when: Both sides field Armoured Companies.
+    summary: Set up as for the rulebook's Patrol mission (3rd edition p. 141). Play continues until, at the end of a turn, one side is down to half or fewer of the vehicles it started with; that side loses. If both sides reach that point in the same turn the game is a draw.
+  - id: ac.mission.armoured-thrust
+    name: Armoured Thrust
+    kind: mission
+    page: 28
+    when: Result 6 on the mission table, as the alternative to Blitz.
+    summary: Played with the rules of the Blitz mission, except that the attacker moves on from his own table edge in the first turn and the Fortifications, Infiltrators and Preliminary Bombardment rules are not used.

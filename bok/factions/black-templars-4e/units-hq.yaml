@@ -1,0 +1,195 @@
+# Black Templars HQ (Codex Black Templars 4th ed, pp. 31-33). All numbers read from page images
+# and each profile checked against the p. 48 summary.
+units:
+  - id: commander
+    name: Commander
+    title: "Commander (Codex Black Templars 4th ed.)"
+    slot: HQ
+    page: 31
+    unit_type: infantry
+    profiles:
+      - {name: Marshal, points: 80, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+      - {name: Castellan, points: 65, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [crusader-seals]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}, {unit: terminator-command-squad}]}
+    notes:
+      - A Commander in Terminator armour may not lead a Command squad (p. 33); only models in Terminator armour may be attached to a Terminator Command squad (p. 32).
+      - A Commander with a Command squad may not take a jump pack or a bike (p. 28).
+    rules: [characters.types, bt4.characters, bt4.rites-of-battle, usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity]
+    unit_rules:
+      - id: bt4.rites-of-battle
+        title: Rites of Battle
+        page: 31
+        summary: While a Commander is on the table, every other Black Templars unit may use his Leadership for Morale checks, Pinning tests and Leadership tests.
+        see_also: [morale.morale-check, weapons.pinning, core.leadership-test]
+
+  - id: emperors-champion
+    name: The Emperor's Champion
+    slot: HQ
+    uses_slot: false
+    required_when: {army_points_min: 750}
+    unique: true
+    limit_note: "The book speaks of 'an Emperor's Champion' and 'the Emperor's Champion' throughout; no 0-1 is printed. Recorded as one per army."
+    page: 31
+    unit_type: infantry
+    profiles:
+      - {name: Emperor's Champion, points: 90, WS: 6, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 2, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [black-sword, armour-of-faith, terminator-honours, crusader-seals, frag-grenades, bolt-pistol]
+    equipment_note: The Terminator Honours bonuses are already in the profile. No other equipment may be bought for him.
+    unique_equipment: [{rule: bt4.black-sword}, {rule: bt4.armour-of-faith}]
+    options:
+      - id: vow
+        kind: choose
+        required: true
+        army_choice: vow
+        choices:
+          - {rule: bt4.vow.accept-any-challenge, points: 50}
+          - {rule: bt4.vow.uphold-the-honour, points: 10}
+          - {rule: bt4.vow.suffer-not-the-unclean, points: 35}
+          - {rule: bt4.vow.abhor-the-witch, points: 20}
+    notes:
+      - Compulsory in every army of 750 points or more; optional below that, where an army without him swears no vow.
+      - Takes no HQ choice on the Force Organisation chart, so two other HQ choices may still be taken.
+      - Always an independent character; may never lead, join or be attached to a Command squad.
+    rules: [characters.types, bt4.characters, bt4.chosen-of-the-emperor, bt4.vows, bt4.slayer-of-champions, bt4.black-sword, bt4.armour-of-faith, usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity]
+    unit_rules:
+      - id: bt4.chosen-of-the-emperor
+        title: Chosen of the Emperor
+        page: 31
+        summary: Every Black Templars army of at least 750 points must include an Emperor's Champion. Smaller forces may include him but need not, and without him the army gets no vow.
+        points:
+          - He does not use up an HQ choice.
+      - id: bt4.black-sword
+        title: The Black Sword
+        page: 31
+        kind: unique_wargear
+        counts_as: [power-weapon]
+        summary: A power weapon that adds +2 to the Emperor's Champion's Strength.
+        see_also: [assault.special-attacks]
+      - id: bt4.armour-of-faith
+        title: The Armour of Faith
+        page: 31
+        kind: unique_wargear
+        counts_as: [artificer-armour]
+        summary: Artificer armour (2+ save) that also gives a 4+ invulnerable save in close combat, usable instead of the armour save.
+        see_also: [shooting.invulnerable-saves]
+      - id: bt4.slayer-of-champions
+        title: Slayer of Champions
+        page: 31
+        summary: Before combats are resolved in any Assault phase in which the Champion is fighting an enemy unit that contains one or more independent characters, he must be moved into base contact with one of them.
+        points:
+          - He must stay in coherency with any unit he has joined.
+          - If there is no room, move a friendly model aside to make space for him.
+        see_also: [characters.assault, assault.who-fights]
+
+  - id: chaplain
+    name: Black Templars Chaplain
+    slot: HQ
+    page: 32
+    unit_type: infantry
+    profiles:
+      - {name: Master of Sanctity, points: 110, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+      - {name: Reclusiarch, points: 95, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+      - {name: Cenobyte Servitor, points: 10, optional: true, WS: 4, BS: 3, S: 3, T: 4, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 1, max: 4, text: "One Chaplain, with up to 3 Cenobyte Servitors"}
+    equipment: [crozius-arcanum, rosarius, crusader-seals]
+    equipment_exceptions: [{who: Cenobyte Servitor, equipment: [close-combat-weapon]}]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}, {unit: terminator-command-squad}]}
+      - {id: cenobyte-servitors, kind: add_model, profile: Cenobyte Servitor, item: cenobyte-servitor, points_each: 10, max: 3, note: "Allowed whether or not he has a Command squad. The Armoury (p. 26) lists the same item at 10 points, Chaplains only."}
+    notes:
+      - A Standard Bearer in one Reclusiam Command squad (a Command squad led by a Chaplain) may carry a Holy Relic for +30 points.
+      - A Chaplain with Cenobyte Servitors, and any squad he is attached to, may not choose Veteran Skills (p. 27).
+      - A Chaplain in Terminator armour may not lead or be attached to a Command squad (p. 33); one with a Command squad may not take a jump pack or a bike (p. 28).
+      - A Chaplain may be attached to another character's Command squad, one Chaplain per squad (p. 22).
+    rules: [characters.types, bt4.characters, bt4.unmatched-zeal, bt4.litanies-of-hate, usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity]
+    unit_rules:
+      - id: bt4.unmatched-zeal
+        title: Unmatched Zeal
+        page: 32
+        summary: The Chaplain and every member of a Black Templars unit he has joined, leads or is attached to are Fearless, so they count as passing every Morale check they must take. Their Righteous Zeal moves may be made towards any enemy unit, not only the nearest.
+        see_also: [usr.fearless, bt4.righteous-zeal]
+      - id: bt4.litanies-of-hate
+        title: Litanies of Hate
+        page: 32
+        summary: In a player turn in which he charges into close combat, the Chaplain and all members of a Black Templars Space Marine squad he has joined, leads or is attached to may re-roll failed rolls to hit.
+        see_also: [assault.to-hit, core.re-rolls]
+
+  - id: command-squad
+    name: Command Squad
+    title: "Command Squad (Codex Black Templars 4th ed.)"
+    slot: HQ
+    slot_note: Taken with a Commander or Chaplain; counts as part of that character's HQ choice.
+    page: 33
+    unit_type: infantry
+    profiles:
+      - {name: Initiate, points: 16, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Black Templars Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: multi-melta, points: 20}, {item: plasma-cannon, points: 35}, {item: lascannon, points: 35}, {item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}]
+      - {id: crusader-seals, kind: add, who: all, takes: [crusader-seals], points_per_model: 2}
+      - {id: apothecary, kind: upgrade, who: {models: 1}, becomes: Apothecary, takes: [narthecium], points: 15, excludes: {option: special-weapon}}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Fighting Company Standard Bearer, takes: [fighting-company-banner], points: 25, excludes: {option: special-weapon}}
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Fighting Company Champion, takes: [power-weapon, combat-shield, bolt-pistol], points: 20, excludes: {option: special-weapon}}
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 15, unlocks: armoury}
+      - {id: squad-honours, kind: add, who: any, takes: [terminator-honours], points_per_model: 10, requires: {option: sergeant-honours}}
+      - {id: special-skill, kind: skill, who: all, includes_attached_characters: true, points_per_model: 3, choices: [{rule: usr.furious-charge}, {rule: usr.counter-attack}, {rule: usr.infiltrate, requires: {without: transport}}]}
+    notes:
+      - A model carrying one of the squad's special or heavy weapons cannot be made a specialist.
+      - Specialists with Terminator Honours may take further equipment from the Armoury.
+      - Independent characters in Terminator armour may not lead or be attached to a Command squad, though they may join it during play.
+      - A Standard Bearer may swap the Fighting Company Banner's effect for a Chapter Banner or Sacred Standard from the Armoury, never both (p. 26); in a Reclusiam Command squad he may carry a Holy Relic for +30 points (p. 32).
+      - "The squad-wide options are worded 'all models may take' (crusader seals) and 'the squad may be equipped' (grenades); both are recorded as all or none."
+      - The Rhino limit of ten models is printed without the words 'including attached characters' that the Razorback and Land Raider Crusader limits carry.
+    transport:
+      - {unit: razorback, requires: {size_max: 6, counting: attached characters}}
+      - {unit: rhino, requires: {size_max: 10}}
+      - {unit: land-raider-crusader, requires: {size_max: 15, counting: attached characters}}
+      - {unit: drop-pod, requires: {size_max: 10}}
+    rules: [usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity, bt4.drop-pod-assault]
+
+  - id: terminator-command-squad
+    name: Sword Brethren Terminator Command Squad
+    slot: HQ
+    slot_note: Taken with a Commander or Chaplain; counts as part of that character's HQ choice.
+    page: 32
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 40, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 4, max: 10, text: "Sergeant and 3-9 Sword Brethren Terminators"}
+    equipment: [terminator-armour, storm-bolter, power-fist]
+    equipment_exceptions: [{who: Sergeant, equipment: [terminator-armour, storm-bolter, power-weapon]}]
+    options:
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: assault-cannon, points: 20, gives_up: [storm-bolter]}, {item: heavy-flamer, points: 10, gives_up: [storm-bolter]}, {item: cyclone-missile-launcher, points: 25, gives_up: []}]
+      - {id: chainfist, kind: swap, who: any, gives_up: [power-fist], takes: [chainfist], points_per_model: 5}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Sergeant}}
+      - {id: crusader-seals, kind: add, who: all, takes: [crusader-seals], points_per_model: 2}
+      - {id: special-skill, kind: skill, who: all, includes_attached_characters: true, points_per_model: 3, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}]}
+    notes:
+      - Only characters and models in Terminator armour may be attached to this squad.
+    transport:
+      - {unit: land-raider-crusader, requires: {size_max: 8, counting: attached characters}}
+      - {unit: drop-pod, requires: {size_max: 10}, note: "From Drop Pod Assault (p. 22); the Drop Pod entry itself carries 5 Terminators."}
+    rules: [usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity, bt4.teleport, bt4.drop-pod-assault]
+    unit_rules:
+      - id: bt4.teleport
+        title: Teleport
+        page: 32
+        summary: The squad may always start the game in reserve and arrive by Deep Strike, even when the mission does not use that rule.
+        see_also: [battle.mission-special-rules]

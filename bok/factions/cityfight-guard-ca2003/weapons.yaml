@@ -1,0 +1,13 @@
+# Cityfighting Imperial Guard weapons (Chapter Approved 2003, p. 32). Every other weapon uses the parent
+# profile in ../imperial-guard-3e/weapons.yaml.
+ranged:
+  - id: heavy-stubber
+    name: Heavy stubber
+    page: 32
+    range: 36
+    S: 4
+    AP: 6
+    type: Heavy 3
+    note: "Printed as 'as heavy bolter, but with Strength 4 and AP 6'; range and type are the parent's heavy bolter. Same weapon as steel-legion/weapons.yaml heavy-stubber."
+    only: Ganger Militia
+close_combat: []

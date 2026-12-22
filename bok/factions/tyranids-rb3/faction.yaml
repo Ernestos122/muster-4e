@@ -1,0 +1,132 @@
+# Tyranids: the "get you by" army list printed in the 3rd edition rulebook (1998), printed pp. 188-194.
+# Second version of the Tyranid list in the BOK (after the 2001 codex).
+# Every number was read from the page images of the complete rulebook scan (PDF page = printed page + 2).
+# The list is far simpler than the codex: fixed creatures with fixed-Strength weapons, no biomorph or
+# mutation rules, no Instinctive Behaviour and no hive mind powers. There is no character weapon list,
+# so this folder has no armoury.yaml. Rule ids are shared with the codex list where the rule is the same idea.
+faction:
+  id: tyranids-rb3
+  name: Tyranids
+  kind: period
+  family: tyranids
+  source_label: "3rd ed. rulebook list"
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: 2}
+  strategy_rating: 1            # battle.strategy-ratings; the list prints none
+  pages: {special_rules_weapons_and_summary: 188, hq: 189, elites: 190, troops: "191-192", fast_attack: "192-193", heavy_support: "193-194", appendix: 194}
+  terminology: {unit: brood}
+
+army_rules:
+  - id: tyr.synapse-creature
+    title: Hive Mind and Synapse Creatures
+    page: 188
+    summary: A Tyranid unit with any model within 12" of a Synapse creature automatically passes every Morale check and every test to regroup it has to take, whatever the usual restrictions for casualties or nearby enemies.
+    points:
+      - "Synapse creatures in this list: the Hive Tyrant (p. 189) and Tyranid Warriors (p. 190)."
+      - Units out of range simply use their own Leadership; this list has no Instinctive Behaviour table.
+    see_also: [morale.morale-check, morale.regroup]
+  - id: tyr.hand-weapons
+    title: Tyranid hand-to-hand weapons
+    page: 188
+    summary: Bone swords, lash whips and spine fists are ordinary close combat weapons here - they wound at the user's Strength and armour saves are taken as normal.
+    see_also: [assault.special-attacks]
+  - id: tyr.flesh-hooks
+    title: Flesh hooks
+    page: 188
+    summary: Work as frag grenades. When a model with flesh hooks assaults an enemy in cover, both sides strike at the same time instead of the defender going first.
+    see_also: [assault.grenades, assault.cover]
+  - id: tyr.the-horror
+    title: The Horror (Hive Tyrant)
+    page: 189
+    summary: An enemy unit that wants to assault a Hive Tyrant must first take a normal Morale check. If it fails, it falls back as usual.
+    see_also: [morale.morale-check, morale.fall-back]
+  - id: tyr.monstrous-creatures
+    title: Monstrous Creature
+    page: "189, 193"
+    summary: The Hive Tyrant and Carnifex are monstrous creatures - they roll 2D6 for armour penetration and enemies get no armour save against their close combat attacks.
+    edition_note: The 4th edition monstrous creature rules are the definitive version.
+    see_also: [unit-types.monstrous-creatures]
+  - id: tyr.invulnerable
+    title: Invulnerable
+    page: "189, 193"
+    summary: The Hive Tyrant and Carnifex may take their armour save against every wound, including those from weapons that would pierce the armour or that normally allow no save at all.
+    see_also: [shooting.invulnerable-saves]
+  - id: tyr.lone-hunters
+    title: Operating independently
+    page: "190, 192, 193, 194"
+    summary: Lictors, Zoanthropes and Biovores are bought as one choice of 1-3 models, and Spore Mines as one choice of 1-10. The models do not form a unit and each moves on its own.
+    points:
+      - Each of these entries is 0-1, so one such choice of each per army.
+      - Lictors are also independent characters.
+  - id: tyr.chameleonic-scales
+    title: Chameleonic Scales (Lictors)
+    page: 190
+    summary: A Lictor always counts as being in cover and so always gets its 5+ save. In an assault it strikes first, unless the enemy is the one assaulting and has frag grenades, in which case blows are struck simultaneously.
+    see_also: [shooting.cover-saves, assault.cover, assault.grenades]
+  - id: tyr.deep-strike
+    title: Deep Strike
+    page: "190, 193"
+    summary: Lictors and Gargoyles may set up using the Deep Strike rules when the mission allows them. Otherwise they deploy with the rest of the army.
+    see_also: [battle.mission-special-rules]
+  - id: tyr.infiltrators
+    title: Infiltrators (Lictors)
+    page: 190
+    summary: Lictors may set up using the Infiltrators rule when the mission allows it. Otherwise they deploy normally.
+    points:
+      - If a mission allows both Deep Strike and Infiltrators, declare which of the two each Lictor will use.
+    see_also: [usr.infiltrate, battle.mission-special-rules]
+  - id: tyr.razor-sharp-claws
+    title: Razor-sharp Claws (Genestealers)
+    page: 191
+    summary: No armour save is allowed against wounds caused by a Genestealer.
+    edition_note: The codex list gives Genestealers rending claws instead; this is the rulebook list's own, simpler rule.
+    see_also: [assault.saves]
+  - id: tyr.spore-mines
+    title: Spore Mines
+    page: 192
+    summary: A Spore Mine drifts 2D6" in a random direction in each Tyranid Movement phase and can never assault. If it moves to within 1" of a non-Tyranid model it explodes.
+    points:
+      - "Explosion: centre the large (5\") blast marker on the mine. Models wholly under it are hit automatically, models partly under it on a D6 roll of 4+. Each hit is Strength 5, AP 4."
+      - A mine that loses its Wound or is otherwise killed explodes in the same way.
+      - Mines automatically pass all Morale checks.
+    see_also: [core.scatter, weapons.large-blast]
+  - id: tyr.non-scoring
+    title: Cannot hold ground (Spore Mines)
+    page: "192, 194"
+    summary: Spore Mines cannot be used to capture territory in missions, and the enemy scores no victory points for destroying them.
+    see_also: [battle.scoring-units, battle.victory-points]
+  - id: tyr.leaping
+    title: Bounding Leap (Hormagaunts)
+    page: 192
+    summary: Hormagaunts move 6" like other troops but may assault up to 12". Through difficult terrain they double the distance shown by the dice. They advance and fall back 3D6".
+    see_also: [movement.difficult-terrain, assault.sweeping-advance, morale.fall-back]
+  - id: tyr.winged
+    title: Wings (Gargoyles)
+    page: 193
+    summary: Gargoyles move as if they had jump packs.
+    see_also: [unit-types.jump-infantry]
+  - id: tyr.biovore-spore-mine
+    title: Spore Mine launch (Biovores)
+    page: 194
+    summary: To fire, place a Spore Mine model anywhere within 48" of the Biovore, then roll the Scatter dice and 2D6 and move the mine that far in the direction shown. On a hit it stays where it was placed.
+    points:
+      - If a non-Tyranid model is within 1" of where it lands it explodes at once, as a Spore Mine (large blast, Strength 5, AP 4).
+      - Otherwise it stays on the table and drifts 2D6" at random from the start of the next Tyranid Movement phase, following the Spore Mine rules.
+      - "Printed weapon line: Guess 48\", Strength 5, AP 4, Heavy 1, Ordnance blast."
+      - A Biovore has enough mines for the whole game. Fired mines cannot capture territory either.
+    see_also: [tyr.spore-mines, core.scatter]
+  - id: tyr.appendix-swarms
+    title: Other swarm types (appendix)
+    page: 194
+    summary: Two variant armies, usable only if the opponent agrees.
+    points:
+      - "Mycetic Assault: every unit in the army has Deep Strike and may use it in any mission, whether or not the mission normally allows it. It is all or nothing - every single unit must arrive by Deep Strike."
+      - "Tyranid Infestation: all Troops, Fast Attack and Elites units have Infiltrate. The army may include no Heavy Support, and every Synapse creature costs double points."
+
+judgement_calls:
+  - {page: 190, unclear: true, note: "Lictor Ballistic Skill is printed '-' in its entry and 0 in the summary on p. 188; the entry's '-' is recorded."}
+  - {page: 190, unclear: true, note: "Chameleonic Scales says Lictors 'are always assumed to be in cover and consequently always get their 5+ armour save'. Read as a 5+ save that is always available in the way a cover save is; recorded as printed."}
+  - {page: 190, unclear: true, note: "Tyranid Warriors: one model 'may be armed with' a venom cannon or barbed strangler; whether this replaces the model's compulsory weapon choice is not stated. Read as an addition to it."}
+  - {page: 193, unclear: true, note: "Zoanthrope flesh hooks are '+1 point' for 'the Zoanthrope'; read as +1 per model, each model choosing separately."}
+  - {page: 188, unclear: true, note: "The barbed strangler is printed 'Assault 1, 5\" Blast'; encoded as the large blast marker, which the Spore Mine entry (p. 192) calls 'the large (5\") blast marker'."}
+  - {page: 188, unclear: true, note: "Bio-plasma is listed as a ranged template weapon (Strength 5, AP 4, Assault 1); the Carnifex's 'bio-plasma attack' (p. 193) is read as that weapon."}
+  - {page: 192, unclear: true, note: "Fearless for Spore Mines only says they pass all Morale checks; for Lictors, Rippers and Zoanthropes it adds that they never fall back. All linked to usr.fearless."}

@@ -1,0 +1,21 @@
+# Dark Eldar transport (Codex Dark Eldar, 1998 first printing, p. 10). Numbers read from the page image and checked against the p. 13 summary.
+# A Raider is bought with a squad for +55 points and uses no Force Organisation slot.
+# Units that may take one: Dark Eldar Lord with Retinue (10 models or fewer in all), Wyches (10 or fewer),
+# Grotesques (only with an independent character). A Raider Squad must take one.
+units:
+  - id: raider
+    name: Raider
+    title: "Raider (Codex Dark Eldar 1st printing)"
+    epithet: "Raider (Codex Dark Eldar 3rd ed.)"
+    slot: Transport
+    page: 10
+    unit_type: vehicle
+    vehicle: {points: 55, front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer, open-topped], transport: 10, transport_note: "Up to ten Dark Eldar", crew: Dark Eldar Warriors}
+    equipment: [dark-lance]
+    options:
+      - {id: disintegrator, kind: swap, gives_up: [dark-lance], takes: [disintegrator], points: 5}
+    rules: [vehicles.types, vehicles.skimmers, vehicles.open-topped, vehicles.transports]
+    notes:
+      - This printing lists no vehicle upgrades for the Raider.
+      - May not use Fleet of Foot.
+      - Per the Q&A a squad may move in the Raider, disembark, run with Fleet of Foot in the Shooting phase and still assault.

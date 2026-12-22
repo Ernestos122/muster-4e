@@ -1,0 +1,219 @@
+# Dark Angels named characters (Codex Dark Angels 4th edition, army list pp. 79-80; unit pages 40-46).
+# All numbers read from the page images and checked against the summary on p. 88.
+# The book prints four named characters: Azrael, Belial, Sammael and Ezekiel. Asmodai, Naaman and
+# Bethor appear only in background boxes (pp. 81, 83, 85) and have no rules in this codex.
+# None of the four has a minimum army size or an opponent's-consent rule; each is limited to one per army (p. 79-80).
+# Extra fields: special_character, unique, invulnerable (on a profile), unique_equipment (links to unit_rules),
+# alternate_vehicle (Sammael's Land Speeder), army_effects (what the character unlocks elsewhere in the list).
+units:
+  - id: azrael
+    name: Azrael
+    epithet: Supreme Grand Master
+    slot: HQ
+    page: 79
+    rules_page: 46
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Azrael, printed_name: Grand Master, summary_name: Azrael, rules_page_name: Commander Azrael, points: 225, WS: 5, BS: 5, S: 4, T: 4, W: 4, I: 5, A: 4, Ld: 10, Sv: "2+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, protector, lion-helm, sword-of-secrets, lions-wrath]
+    unique_equipment: [{rule: da4.protector}, {rule: da4.lion-helm}, {rule: da4.sword-of-secrets}, {rule: da4.lions-wrath}]
+    options: []
+    army_effects:
+      - {unit: command-squad, option: chapter-banner, text: "One Standard Bearer in one Command Squad may exchange his Company Standard for the Dark Angels Chapter Banner for +15 points."}
+    rules: [characters.types, usr.fearless, da4.rites-of-battle, da4.unique-individuals]
+    unit_rules:
+      - id: da4.protector
+        title: Protector
+        page: 46
+        summary: Azrael's suit of artificer armour; it gives him his 2+ armour save.
+        counts_as: [artificer-armour]
+      - id: da4.lion-helm
+        title: Lion Helm
+        page: 46
+        summary: Azrael, and every model in a unit he has joined, has a 4+ invulnerable save.
+        points:
+          - The helm is carried by a Helmet Bearer, a separate miniature kept as close to Azrael as possible. The bearer is not a model for game purposes - he is ignored or moved aside for line of sight, charges and so on.
+          - If Azrael is killed the Helmet Bearer is removed too.
+        see_also: [shooting.invulnerable-saves]
+      - id: da4.sword-of-secrets
+        title: Sword of Secrets
+        page: 46
+        summary: A master-crafted power weapon that also lets Azrael strike at Strength 6 in close combat.
+        counts_as: [power-weapon]
+        see_also: [assault.special-attacks]
+      - id: da4.lions-wrath
+        title: Lion's Wrath
+        page: 46
+        summary: A master-crafted combi-plasma gun.
+        counts_as: [combi-plasma-gun]
+      - id: da4.chapter-banner
+        title: Dark Angels Chapter Banner
+        page: 46
+        summary: If Azrael is in the army, one Standard Bearer may carry a Chapter Banner in place of his normal standard. Dark Angels units within 12" of it may re-roll failed Morale and Pinning tests, and every model in the bearer's unit has +1 Attack.
+        see_also: [morale.morale-check, weapons.pinning]
+    notes:
+      - An independent character. He has no options.
+      - Azrael wears power armour (the Protector) and carries a bolt pistol as well as the Lion's Wrath.
+      - "The army list (p. 79) says the Chapter Banner goes to the Standard Bearer of one Command Squad; the unit page (p. 46) says 'any one Standard Bearer'. The army list wording is used for the option."
+
+  - id: belial
+    name: Belial
+    epithet: Master of the Deathwing
+    slot: HQ
+    page: 79
+    rules_page: 43
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Belial, printed_name: Master of the Deathwing, summary_name: Belial, rules_page_name: Master Belial, points: 130, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "2+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [terminator-armour, storm-bolter, sword-of-silence]
+    unique_equipment: [{rule: da4.sword-of-silence}]
+    options:
+      - id: weapons
+        kind: swap
+        who: all
+        gives_up: [storm-bolter, sword-of-silence]
+        choices: [{items: [thunder-hammer, storm-shield], points: 0}, {item: pair-of-lightning-claws, points: 0}]
+        text: "Replace the storm bolter and the Sword of Silence with a thunder hammer and storm shield, or with twin lightning claws, for free."
+    army_effects:
+      - {unit: deathwing-terminator-squad, slots: [Elites, Troops], rule: da4.master-of-the-deathwing, text: "Deathwing Terminator Squads may be taken as Troops as well as Elites."}
+      - {unit: deathwing-terminator-squad, option: standard-bearer, text: "One Deathwing Terminator squad may upgrade one Terminator to a Standard Bearer with the Deathwing Company Banner for +25 points."}
+      - {unit: deathwing-terminator-squad, option: apothecary, text: "The same squad may upgrade one Terminator to an Apothecary with narthecium/reductor for +30 points."}
+    rules: [characters.types, usr.fearless, da4.rites-of-battle, da4.master-of-the-deathwing, da4.deathwing-assault, da4.unique-individuals]
+    unit_rules:
+      - id: da4.sword-of-silence
+        title: Sword of Silence
+        page: 43
+        summary: A master-crafted power weapon.
+        counts_as: [power-weapon]
+      - id: da4.deathwing-company-standard
+        title: Deathwing Company Standard
+        page: 43
+        summary: If Belial is in the army, one Deathwing Terminator may carry a Deathwing Company Standard. Dark Angels units within 12" of it may re-roll failed Morale and Pinning tests, and every model in the bearer's unit has +1 Attack.
+        points:
+          - "Called the Deathwing Company Banner in the army list (p. 79), where it costs +25 points."
+        see_also: [morale.morale-check, weapons.pinning]
+    notes:
+      - An independent character in Terminator armour (2+ save, 5+ invulnerable; may always Deep Strike; may not sweeping advance).
+      - He may join a Deathwing Terminator squad and arrive with it in a Deathwing Assault. Deathwing Assault itself is not listed in his entry; it applies to him through the squad he joins.
+      - Unlike the other Masters, his army list entry gives him no iron halo and no grenades.
+
+  - id: sammael
+    name: Sammael
+    epithet: Master of the Ravenwing
+    slot: HQ
+    page: 79
+    rules_page: 45
+    special_character: true
+    unique: true
+    unit_type: jetbike
+    unit_type_note: "Vehicle (fast skimmer) if he exchanges the jetbike for the Master of the Ravenwing's Land Speeder."
+    profiles:
+      - {name: Sammael, printed_name: Master of the Ravenwing, summary_name: Sammael, rules_page_name: Master Sammael, points: 205, WS: 5, BS: 5, S: 4, T: "4(5)", W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", invulnerable: "4+"}
+    alternate_vehicle:
+      name: Master of the Ravenwing's Land Speeder
+      printed_names: ["Master's Land Speeder", "Master Sammael's Land Speeder"]
+      vehicle: {points: 0, points_note: "Replaces the jetbike at no cost; Sammael still costs 205 points", front: 14, side: 14, rear: 10, BS: 5, type: [fast, skimmer]}
+      equipment: [twin-linked-heavy-bolter, twin-linked-assault-cannon]
+      rules: [da4.shield-of-night, da4.deep-strike, da4.rites-of-battle]
+      not_on_summary: true
+    size: {min: 1, max: 1}
+    equipment: [power-armour, frag-grenades, krak-grenades, bolt-pistol, iron-halo, raven-sword, adamantine-mantle, master-of-the-ravenwings-jetbike]
+    unique_equipment: [{rule: da4.raven-sword}, {rule: da4.adamantine-mantle}, {rule: da4.ravenwing-jetbike}]
+    options:
+      - {id: land-speeder, kind: swap, who: all, gives_up: [master-of-the-ravenwings-jetbike], takes: [master-of-the-ravenwings-land-speeder], points: 0, text: "Replace the jetbike with the Master of the Ravenwing's Land Speeder at no cost; his unit type becomes Vehicle."}
+    army_effects:
+      - {unit: ravenwing-attack-squadron, slots: [Fast Attack, Troops], rule: da4.master-of-the-ravenwing, text: "Ravenwing Attack Squadrons may be taken as Troops as well as Fast Attack."}
+      - {unit: ravenwing-attack-squadron, option: standard-bearer, text: "One Ravenwing Attack Squadron may upgrade one model riding a bike to a Standard Bearer with the Ravenwing Company Banner for +25 points."}
+      - {unit: ravenwing-attack-squadron, option: apothecary, text: "The same squadron may upgrade one biker to an Apothecary with narthecium/reductor for +15 points."}
+    rules: [unit-types.jetbikes, usr.fearless, da4.rites-of-battle, da4.master-of-the-ravenwing, da4.unique-individuals]
+    unit_rules:
+      - id: da4.master-of-the-ravenwings-land-speeder
+        title: Master of the Ravenwing's Land Speeder
+        page: 45
+        summary: Sammael may ride this Land Speeder instead of his jetbike. He then uses the vehicle profile (BS 5, armour 14/14/10, fast skimmer) with a twin-linked heavy bolter and a twin-linked assault cannon.
+        points:
+          - His iron halo and the Raven Sword have no effect while he is in the Land Speeder.
+          - Rites of Battle still applies at Leadership 10.
+          - The army list entry gives the Land Speeder Deep Strike.
+      - id: da4.shield-of-night
+        title: Shield of Night
+        page: 45
+        summary: A defensive field that raises the Land Speeder's front and side armour from 10 to 14. The printed profile already includes it.
+      - id: da4.adamantine-mantle
+        title: Adamantine Mantle
+        page: 45
+        summary: Sammael is immune to the Instant Death rule.
+        see_also: [shooting.instant-death]
+      - id: da4.raven-sword
+        title: The Raven Sword
+        page: 45
+        summary: A master-crafted power weapon.
+        counts_as: [power-weapon]
+      - id: da4.ravenwing-jetbike
+        title: Jetbike
+        page: 45
+        summary: Follows the rulebook's jetbike rules. It carries a plasma cannon and a twin-linked storm bolter.
+        see_also: [unit-types.jetbikes]
+      - id: da4.ravenwing-company-standard
+        title: Ravenwing Company Standard
+        page: 45
+        summary: If Sammael is in the army, one member of a Ravenwing Attack Squadron riding a bike may carry a Ravenwing Company Standard. Dark Angels units within 12" of it may re-roll failed Morale and Pinning tests, and every model in the squadron has +1 Attack.
+        points:
+          - "Called the Ravenwing Company Banner in the army list (p. 79), where it costs +25 points."
+        see_also: [morale.morale-check, weapons.pinning]
+    notes:
+      - "Independent Character is not among Sammael's printed special rules (p. 45 and p. 79 list only Fearless and Rites of Battle), unlike the other three Masters. As printed he is a unit of one and does not earn a Command Squad."
+      - The Toughness of 4(5) is the jetbike's bonus; the Sv 3+ is his power armour and the 4+ invulnerable save is the iron halo.
+      - The entry does not say whether the jetbike has a teleport homer; only Ravenwing bikes are said to (p. 27).
+      - The summary (p. 88) gives page 44 for Sammael; his profile is on p. 45.
+
+  - id: ezekiel
+    name: Ezekiel
+    title: "Ezekiel (Codex Dark Angels 4th ed.)"
+    epithet: Grand Master of Librarians
+    slot: HQ
+    page: 80
+    rules_page: 41
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Ezekiel, printed_name: Chief Librarian, summary_name: Ezekiel, rules_page_name: Grand Master Ezekiel, points: 170, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [frag-grenades, krak-grenades, secrets-shield, deliverer, traitors-bane, book-of-salvation, psychic-hood]
+    unique_equipment: [{rule: da4.secrets-shield}, {rule: da4.deliverer}, {rule: da4.traitors-bane}, {rule: da4.book-of-salvation}]
+    psychic_powers: [force-barrier, hellfire, mind-worm]
+    options: []
+    rules: [characters.types, usr.fearless, da4.psyker, characters.psychic-powers, da4.unique-individuals]
+    unit_rules:
+      - id: da4.secrets-shield
+        title: Secret's Shield
+        page: 41
+        summary: Artificer armour; it gives Ezekiel his 2+ armour save.
+        counts_as: [artificer-armour]
+      - id: da4.deliverer
+        title: Deliverer
+        page: 41
+        summary: A master-crafted bolt pistol.
+        counts_as: [bolt-pistol]
+      - id: da4.traitors-bane
+        title: Traitor's Bane
+        page: 41
+        summary: A master-crafted force weapon.
+        counts_as: [force-weapon]
+      - id: da4.book-of-salvation
+        title: Book of Salvation
+        page: 41
+        summary: Every unit within 12" of Ezekiel is Fearless.
+        points:
+          - The text says "all units"; it is not limited to Dark Angels units.
+        see_also: [usr.fearless]
+    notes:
+      - An independent character and a psyker with all three powers; he uses one power per player turn. He has no options.
+      - His profile prints no invulnerable save; Force Barrier is his only protection of that kind.

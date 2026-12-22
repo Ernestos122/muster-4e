@@ -1,0 +1,65 @@
+# Sisters of Battle: the army list printed in the 3rd edition rulebook (1998), printed pp. 255-259.
+# The earliest Sisters list in the BOK; Codex Witch Hunters (2003) is the later book of the same family.
+# Every number was read from the page images of the complete rulebook scan. In that scan the lists are
+# bound out of printed order: these pages are PDF pp. 241-245 (PDF page = printed page - 14).
+# The list has no armoury and no appendix: characters pick from the short Weapons List (armoury.yaml).
+faction:
+  id: sisters-of-battle-rb3
+  name: Sisters of Battle
+  kind: period
+  family: inquisition
+  source_label: "3rd ed. rulebook list"
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: -14}
+  strategy_rating: 3            # the list prints none; battle.strategy-ratings has no Sisters of Battle line, so the Witch Hunters value is used
+  strategy_rating_note: {unclear: true, note: "Not printed in this list. 3 is the core table's Witch Hunters rating; its 'Other armies' line would give 1."}
+  pages: {weapons_list_and_summary: 255, hq: 256, elites: 257, troops: 257, transport: 258, fast_attack: 258, heavy_support: 259, appendix: null}
+
+army_rules:
+  - id: sbr.weapons-list
+    title: Sisters of Battle Weapons List
+    page: 255
+    summary: Characters allowed "choices from the Sisters of Battle Weapons List" buy them at the prices in armoury.yaml. The Canoness may take up to two, a Veteran Sister Superior one.
+  - id: sbr.combi-weapons
+    title: Combi-weapons
+    page: 255
+    summary: Two weapons joined into one. Each Shooting phase the model picks one of the two to fire, under that weapon's normal rules. Never both at once.
+  - id: sbr.celestian-bodyguard
+    title: Celestian Bodyguard
+    page: 256
+    summary: The Canoness may buy a bodyguard of five to ten Celestians at +11 points each. Canoness and bodyguard are bought together as a single HQ choice.
+    see_also: [characters.retinues]
+  - id: sbr.standard-bearer
+    title: Standard bearer
+    page: 256
+    summary: One bodyguard Celestian may carry a standard for +10 points. Any Sisters of Battle unit with a model within 6 inches of her may add +1 to its Weapon Skill.
+  - id: sbr.jump-packs
+    title: Jump Packs (Seraphim)
+    page: 258
+    summary: Seraphim wear jump packs and may move up to 12 inches in the Movement phase.
+    see_also: [unit-types.jump-infantry]
+  - id: sbr.twin-bolt-pistols
+    title: Two bolt pistols (Seraphim)
+    page: 258
+    summary: A Seraphim's pair of bolt pistols counts as linked, so she may re-roll her misses when shooting them. Twin hand flamers fire together with the effect of a single flamer.
+    see_also: [weapons.twin-linked]
+  - id: sbr.inferno-cannon
+    title: Inferno Cannon (Immolator)
+    page: 259
+    summary: The Immolator's twin heavy flamers count as an inferno cannon. Any squad that takes casualties from it must immediately fall back, as if it had just failed a Morale test.
+    see_also: [morale.fall-back]
+  - id: sbr.transports
+    title: Rhino and Immolator transports
+    page: 258
+    summary: A squad whose entry allows it may ride in a Rhino for +50 points or, where the entry says so and the squad has six models or fewer, in an Immolator for +70 points.
+    points:
+      - A Rhino carries up to ten Battle Sisters; an Immolator carries up to six.
+      - The Immolator is not open-topped, because its crew wear power armour.
+    see_also: [vehicles.transports]
+
+judgement_calls:
+  - {page: 258, unclear: true, note: "The Rhino's own table prints 45 points, but every squad entry (pp. 256, 257, 259) charges +50 points to mount a squad in one. Both are recorded as printed: 45 on the vehicle, 50 on each squad's transport option."}
+  - {page: 258, unclear: true, note: "Seraphim melta bombs are printed '+4 points' without 'per model' (krak grenades in the same sentence are +2 per model); read as per model."}
+  - {page: 259, unclear: true, note: "Retributor krak grenades are printed '+2 points' without 'per model'; read as per model, as in every other squad of the list."}
+  - {page: 257, unclear: true, note: "The Sister Superior has no profile line of her own; she is read as an ordinary squad member (Celestian, Battle Sister or Seraphim profile) until upgraded to Veteran Sister Superior."}
+  - {page: 259, unclear: true, note: "The Immolator is printed under Heavy Support and is also offered as a +70 point transport in the Celestian Bodyguard and Retributor entries. Read as in Codex Witch Hunters: a Heavy Support choice on its own, or a transport that uses no slot."}
+  - {page: 255, unclear: true, note: "Vet. Sis. Superior appears once in the summary with Initiative 4; all four squad tables agree with it, including for Battle Sisters and Seraphim whose own Initiative is 3."}

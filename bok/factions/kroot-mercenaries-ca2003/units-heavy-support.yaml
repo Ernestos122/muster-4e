@@ -1,0 +1,62 @@
+# Kroot Mercenaries Heavy Support (Chapter Approved 2003, p. 40). All numbers read from the page image at 150 dpi.
+units:
+  - id: hunter-kindred
+    name: Hunter Kindred
+    title: "Hunter Kindred (Chapter Approved 2003)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 40
+    unit_type: infantry
+    profiles:
+      - {name: Kroot, points: 8, WS: 4, BS: 3, S: 4, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Shaper, points: "+21", upgrade_cost: 21, upgrade_only: true, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 8, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Kroot"}
+    equipment: [kroot-hunting-rifle]
+    options:
+      - {id: shaper, kind: upgrade, who: {models: 1}, from_profile: Kroot, becomes: Shaper, points: 21, required: true}
+      - {id: shaper-armoury, kind: armoury, who: {named: Shaper}, lists: [single_handed_weapons, two_handed_weapons, wargear, totems], wargear_points_cap: 40, requires: {option: shaper}}
+    rules: [km.eaters-of-the-dead, km.fieldcraft, km.infiltrate]
+    notes:
+      - One Kroot must be upgraded to a Shaper.
+
+  - id: krootox-herd
+    name: Krootox Herd
+    title: "Krootox Herd (Chapter Approved 2003)"
+    slot: Heavy Support
+    page: 40
+    unit_type: infantry
+    profiles:
+      - {name: Kroot, points: 8, WS: 4, BS: 3, S: 4, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Shaper, points: "+21", upgrade_cost: 21, upgrade_only: true, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 8, Sv: "6+"}
+      - {name: Krootox, points: 50, WS: 4, BS: 3, S: 6, T: "3(5)", W: 3, I: 3, A: 3, Ld: 8, Sv: "6+", note: "Toughness printed as 3(5): 5 for wounding, 3 for Instant Death (km.attached-herd)."}
+    size: {min: 15, max: 40, text: "10-20 Kroot plus Krootox: at least half as many Krootox as Kroot, at most one per Kroot"}
+    composition:
+      - {profile: Kroot, min: 10, max: 20}
+      - {profile: Krootox, min: 5, max: 20, ratio: {per: Kroot, min: 0.5, max: 1}}
+    equipment: [kroot-rifle]
+    equipment_by_profile: {Kroot: [kroot-rifle], Shaper: [kroot-rifle], Krootox: [kroot-gun]}
+    options:
+      - {id: shaper, kind: upgrade, who: {models: 1}, from_profile: Kroot, becomes: Shaper, points: 21, required: true}
+      - {id: shaper-armoury, kind: armoury, who: {named: Shaper}, lists: [single_handed_weapons, two_handed_weapons, wargear, totems], wargear_points_cap: 40, requires: {option: shaper}}
+    rules: [km.attached-herd, km.hounds-and-krootox, km.eaters-of-the-dead, km.fieldcraft]
+    notes:
+      - One Kroot must be upgraded to a Shaper.
+      - The herd contains Krootox, so it cannot infiltrate (km.infiltrate).
+      - "Smallest herd: 10 Kroot + 5 Krootox = 330 points before the compulsory Shaper (+21)."
+      - Compare tau-empire - the Krootox Rider there costs 35 points with no save.
+
+  - id: punji-traps
+    name: Punji Traps
+    slot: Heavy Support
+    page: 40
+    unit_type: infantry
+    not_a_unit: true                    # a Force Organisation choice of 1-5 traps, not models; the profile line exists only for the validator
+    profiles:
+      - {name: Punji Pit, points: 15, WS: "-", BS: "-", S: 4, T: "-", W: "-", I: "-", A: "-", Ld: "-", Sv: "-", AP: 6, note: "Only Str 4 and AP 6 are printed."}
+    size: {min: 1, max: 5, text: "1-5 traps as a single Heavy Support choice"}
+    equipment: [punji-pit]
+    rules: [km.punji-traps]
+    notes:
+      - 15 points per trap.
+      - Set up with the booby trap rules on p. 21 of Codex Catachans (cat.booby-traps in ../catachans/faction.yaml).
+      - No cover saves; any unit losing a model to a trap tests for Pinning; small blast centred on the triggering model.

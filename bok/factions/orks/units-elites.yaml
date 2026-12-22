@@ -1,0 +1,110 @@
+# Orks Elites (Codex Orks, pp. 10-11). All numbers read from page images.
+# See units-hq.yaml for the extra fields used (upgrade_cost, groups, required, not_for).
+# The book does not say what a model gives up for a big shoota, rokkit launcha or burna.
+_frag: &frag {id: frag-stikkbombz, kind: add, who: all, takes: [frag-stikkbombz], points_per_model: 1}
+_krak: &krak {id: krak-stikkbombz, kind: add, who: all, takes: [krak-stikkbombz], points_per_model: 2}
+_basic: &basic {id: basic-weapons, kind: swap, who: any, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+units:
+  - id: stormboyz
+    name: Stormboyz
+    title: "Stormboyz (Codex Orks 3rd ed.)"
+    slot: Elites
+    page: 10
+    unit_type: jump-infantry
+    profiles:
+      - {name: Boyz, points: 15, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5-20 Stormboyz"}
+    equipment: [slugga, choppa, jump-pack]
+    options:
+      - *frag
+      - *krak
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"], armoury_excludes: [mega-armour]}
+    rules: [unit-types.jump-infantry, ork.mob-rule, ork.power-of-the-waaagh]
+    notes:
+      - Stormboyz may not mob up.
+
+  - id: kommandos
+    name: Kommandos
+    title: "Kommandos (Codex Orks 3rd ed.)"
+    slot: Elites
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "-"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "-"}
+    size: {min: 5, max: 10, text: "5-10 Kommandos"}
+    equipment: []
+    options:
+      - *basic
+      - {id: special-weapon, kind: swap, who: {models: 1}, not_for: character, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}, {item: burna, points: 6}]}
+      - *frag
+      - *krak
+      - {id: tankbusta-bombz, kind: add, who: all, takes: [tankbusta-bombz], points_per_model: 3}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"], armoury_excludes: [mega-armour]}
+    rules: [usr.infiltrate, ork.slippery, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+    unit_rules:
+      - id: ork.slippery
+        title: Slippery
+        summary: Kommandos roll one extra D6 when they move through difficult ground. This is the same effect as Move Through Cover.
+        see_also: [usr.move-through-cover, movement.difficult-terrain]
+
+  - id: ard-boyz
+    name: "'Ard Boyz"
+    title: "'Ard Boyz (Codex Orks 3rd ed.)"
+    slot: Elites
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 12, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "4+"}
+      - {name: Nob, points: "+16", upgrade_cost: 16, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "4+"}
+    size: {min: 5, max: 20, text: "5-20 'Ard Boyz"}
+    equipment: []
+    options:
+      - *basic
+      - {id: special-weapon, kind: swap, who: {models: 3}, not_for: character, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}, {item: burna, points: 6}]}
+      - *frag
+      - *krak
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 16, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+
+  - id: skarboyz
+    name: Skarboyz
+    title: "Skarboyz (Codex Orks 3rd ed.)"
+    slot: Elites
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 11, WS: 4, BS: 2, S: 4, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+9", upgrade_cost: 9, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5-20 Skarboyz"}
+    equipment: []
+    options:
+      - *basic
+      - {id: special-weapon, kind: swap, who: {models: 3}, not_for: character, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}, {item: burna, points: 8}]}
+      - *frag
+      - *krak
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 9, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+    notes:
+      - The burna is printed at +8 points here, against +6 in every other mob entry. Recorded as printed.
+
+  - id: flash-gitz
+    name: Flash Gitz
+    title: "Flash Gitz (Codex Orks 3rd ed.)"
+    slot: Elites
+    limit: "0-1"
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5-20 Flash Gitz"}
+    equipment: [shoota]
+    options:
+      - {id: kustom-job, kind: add, who: all, choice_points: per_model, choices: [{item: kustom-job-shootier, points: 2}, {item: kustom-job-blasta, points: 3}, {item: kustom-job-more-dakka, points: 4}]}
+      - {id: special-weapon, kind: swap, who: {models: 4}, not_for: character, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}, {item: burna, points: 6}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+    notes:
+      - The whole mob takes the same single kustom job, and every model pays for it, including those that then swap their shoota for another weapon (Q&A).

@@ -1,0 +1,88 @@
+# Eldar HQ (Codex Eldar, pp. 8-9). All numbers read from page images and checked against the p. 5 summary.
+units:
+  - id: avatar
+    name: Avatar of the Bloody-Handed God
+    title: "Avatar of the Bloody-Handed God (Codex Eldar 3rd ed.)"
+    slot: HQ
+    limit: "0-1"
+    page: 8
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Avatar, points: 80, WS: 10, BS: 0, S: 6, T: 6, W: 4, I: 5, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [wailing-doom]
+    options: []
+    rules: [characters.types, unit-types.monstrous-creatures, usr.fearless, eld.inspiring, eld.avatar-invulnerable, eld.avatar-daemon]
+    unit_rules:
+      - id: eld.inspiring
+        title: Inspiring
+        summary: Every Eldar unit with a model within 12" of the Avatar automatically passes any Morale check it has to take while fighting in an assault. While the Avatar itself is in close combat, those units also add +1 to their combat result, as if they had caused one more wound.
+        see_also: [assault.results, assault.loser-morale]
+      - id: eld.avatar-invulnerable
+        title: Invulnerable
+        summary: The Avatar's 5+ save is an invulnerable save, usable against every wound.
+        see_also: [shooting.invulnerable-saves]
+      - id: eld.avatar-daemon
+        title: Daemon
+        summary: The Avatar counts as a Daemon for any weapon or ability with special rules against Daemons.
+    notes:
+      - An independent character. It may not use Fleet of Foot and may not ride in a Wave Serpent or Falcon.
+      - The codex's Monstrous Creature rule (2D6 armour penetration, no armour saves against its close combat attacks) matches the rulebook unit type.
+      - "Its weapon, the Wailing Doom, is described on printed p. 36, which is missing from the scan (unclear)."
+
+  - id: farseer
+    name: Farseer
+    title: "Farseer (Codex Eldar 3rd ed.)"
+    slot: HQ
+    page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Farseer, points: 40, WS: 5, BS: 5, S: 3, T: 4, W: 3, I: 5, A: 1, Ld: 10, Sv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [rune-armour]
+    options:
+      - {id: armoury, kind: armoury, who: all, lists: [weapons, wargear]}
+      - {id: psychic-powers, kind: psychic, list: farseer_psychic_powers, min: 1, max: 4, text: "Must buy between 1 and 4 Farseer psychic powers at the armoury costs: Eldritch Storm 35, Fortune 20, Guide 30, Mind War 15."}
+      - {id: warlock-bodyguard, kind: retinue, choices: [{unit: warlock-bodyguard}]}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10, counting: Farseer and his Warlocks}}
+    rules: [characters.types, characters.psychic-powers, eld.fleet-of-foot, eld.farseer-and-warlocks]
+    unit_rules:
+      - id: eld.farseer-and-warlocks
+        title: Farseer and bodyguard
+        summary: A Farseer on his own is an independent character. While one or more Warlocks accompany him he is not; he and they form a single unit.
+        see_also: [characters.retinues]
+    notes:
+      - On a jetbike (armoury, 30 points) he becomes a jetbike model, may not use Fleet of Foot, and every Warlock in his unit must also be on a jetbike.
+      - The Wave Serpent (+110 points) carries the Farseer and his Warlocks.
+
+  - id: warlock-bodyguard
+    name: Warlock Bodyguard
+    title: "Warlock Bodyguard (Codex Eldar 3rd ed.)"
+    slot: HQ
+    slot_note: Bought with a Farseer, up to 5 Warlocks per Farseer; not a separate HQ choice (confirmed by the Q&A).
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Warlock, points: 11, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Jetbike Warlock, points: 25, points_is_upgrade: true, upgrade_of: Warlock, WS: 4, BS: 4, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 1, max: 5, per: farseer, text: "Up to 5 Warlocks for each Farseer in the army"}
+    equipment: [rune-armour]
+    options:
+      - {id: armoury, kind: armoury, who: any, lists: [weapons], text: "Each Warlock may take up to two weapons from the armoury"}
+      - {id: warlock-power, kind: psychic, who: any, list: warlock_powers, min: 0, max: 1, text: "Each Warlock may buy one Warlock power at the armoury cost: Conceal 20, Destructor 15, Embolden 10, Enhance 15."}
+      - {id: jetbike, kind: upgrade, who: any, becomes: Jetbike Warlock, takes: [eldar-jetbike], points_per_model: 25, mandatory_when: "the Warlock is assigned to a Guardian Jetbike Squadron, or is in the unit of a Farseer who rides a jetbike"}
+    rules: [characters.psychic-powers, eld.fleet-of-foot, eld.warlocks]
+    unit_rules:
+      - id: eld.warlocks
+        title: Warlocks
+        summary: Warlocks are characters but never act alone. Each one either stays in the Farseer's unit or is assigned to a Wraithguard squad, Guardian squad, Guardian Jetbike Squadron or Support Weapon Battery, as those entries allow.
+        points:
+          - Only the Farseer's own unit may hold more than one Warlock; any other unit takes one at most.
+          - Per the Q&A, an assigned Warlock is simply part of that unit (he counts for its size and strength, and is no longer an HQ model).
+          - Every Warlock, wherever he serves, counts against his Farseer's allowance of five.
+        see_also: [characters.types, characters.retinues]
+    notes:
+      - A jetbike Warlock costs 11 + 25 = 36 points. The Guardian Jetbike Squadron entry prints 41; the Q&A confirms 36.
+      - The armoury restricts its Wargear list to Farseers, yet the Q&A lets a Warlock take runes of witnessing; treat that as a ruling for Codex Craftworld Eldar lists.
+      - Jetbike Warlocks may not use Fleet of Foot.

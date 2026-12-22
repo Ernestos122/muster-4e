@@ -1,0 +1,92 @@
+# Necrons Heavy Support (Codex Necrons pp. 20-21). All numbers read from page images.
+# Tomb Spyders and the Monolith were checked against the p. 22 summary; Heavy Destroyers are
+# not listed there separately (the entry names their profile 'Destroyer', with the Destroyer's values).
+units:
+  - id: tomb-spyders
+    name: Tomb Spyders
+    slot: Heavy Support
+    page: 20
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Tomb Spyder, points: 55, WS: 2, BS: 2, S: 6, T: 6, W: 2, I: 2, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 3, text: "1-3 Tomb Spyders as one Heavy Support choice"}
+    operates_as: independent-models     # deployed as one unit, need not be placed together, each acts as its own unit in play
+    equipment: [claws]
+    options:
+      - {id: particle-projector, kind: swap, who: any, gives_up: [claws], takes: [particle-projector], points: 0, stat_change: {A: -1}, note: "One claw is replaced; the entry prints no points cost."}
+    rules: [nec.hover, unit-types.monstrous-creatures, usr.fearless, nec.artificer]
+    notes:
+      - Tomb Spyders do not have the Necron rule - no We'll Be Back, and not counted for Phase Out.
+      - A Spyder within 12" extends the range at which downed Necrons may self-repair (see We'll Be Back).
+      - The particle projector shoots with the Staff of Light profile.
+    unit_rules:
+      - id: nec.hover
+        title: Hover
+        summary: Tomb Spyders move and assault exactly like models on foot, even though they float above the ground.
+      - id: nec.artificer
+        title: Artificer
+        summary: Each Necron turn a Tomb Spyder that is not in close combat may create one Scarab Swarm base, placed in contact with it at the start of the Assault phase. Roll a D6 - on a 1 the Spyder loses a Wound.
+        points:
+          - Swarms made this way form a unit with the Spyder that made them and must stay in coherency with it for the rest of the game.
+          - "Q&A: one swarm per Spyder per turn, and the enemy scores no Victory Points for destroying them."
+        see_also: [nec.scarab-swarms]
+        creates: scarab-swarms
+
+  - id: heavy-destroyers
+    name: Heavy Destroyers
+    slot: Heavy Support
+    page: 20
+    unit_type: jetbike
+    unit_type_note: Counts as a jetbike for movement purposes only; the profile Toughness is used as printed, with no bike bonus.
+    profiles:
+      - {name: Heavy Destroyer, printed_name: Destroyer, points: 65, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 2, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 3, text: "Squadron of 1-3 Heavy Destroyers"}
+    equipment: [heavy-gauss-cannon]
+    options: []
+    rules: [nec.necron, nec.well-be-back, nec.destroyer-jetbikes]
+
+  - id: monolith
+    name: Monolith
+    slot: Heavy Support
+    page: 21
+    unit_type: vehicle
+    vehicle: {points: 235, front: 14, side: 14, rear: 14, BS: 4, type: [tank, skimmer], crew: None, transport_special: true, access_points: "The portal at the front of the model"}
+    equipment: [gauss-flux-arc, power-matrix]
+    options: []
+    rules: [nec.living-metal, nec.ponderous, nec.monolith-deep-strike, nec.gauss-flux-arc-projectors, nec.power-matrix]
+    notes:
+      - The printed Transport entry is 'Special' - the Monolith carries nothing; units pass through its portal instead.
+      - The Monolith does not have the Necron rule and is not counted for Phase Out.
+      - Necron vehicles have no Leadership value.
+      - "Q&A: the particle whip and the gauss flux arcs cannot both fire in one turn, and the flux arcs need line of sight and cannot fire into close combat."
+    unit_rules:
+      - id: nec.living-metal
+        title: Living Metal
+        summary: Nothing improves armour penetration against a Monolith. Weapons that treat Armour Value as lower than it is (bright lances, blasters) use the full value, and weapons or attackers that roll extra penetration dice (chainfists, monstrous creatures, melta) do not get them.
+        points:
+          - Ordnance still rolls 2D6 and keeps the highest.
+          - "Q&A: doubled or bonus penetration of any kind is ignored as well; the Vindicare turbo-penetrator round still works."
+        see_also: [vehicles.armour-penetration, weapons.melta, weapons.lance]
+      - id: nec.ponderous
+        title: Ponderous
+        summary: A skimmer that moves at most 6" a turn and may stay completely still. It does not drift when shaken or stunned, and when immobilised it settles to the ground and fights on without crashing.
+        see_also: [vehicles.skimmers, vehicles.movement]
+      - id: nec.monolith-deep-strike
+        title: Deep Strike
+        summary: The Monolith may Deep Strike if the mission's special rules include it. It is not destroyed for arriving within 1" of the enemy; models in its way are moved the minimum distance needed to make room.
+        see_also: [battle.mission-special-rules, nec.chain-teleportation]
+      - id: nec.gauss-flux-arc-projectors
+        title: Gauss Flux Arc Projectors
+        summary: The flux arcs fire D6 shots at every enemy unit that has a model within 12" of the Monolith. Each 'weapon destroyed' result on the Monolith lowers the shots at each target by 1.
+        see_also: [nec.gauss-weapons, vehicles.damage-results]
+      - id: nec.power-matrix
+        title: Power Matrix
+        summary: The matrix cannot be knocked out by a 'weapon destroyed' result and works even if the Monolith moved or is shaken or stunned. Each Necron turn it is used in one of two ways - as a particle whip in the Shooting phase, or as the portal in the Movement phase.
+        points:
+          - "Portal: one whole unit of Warriors, Immortals, Flayed Ones, Destroyers, Heavy Destroyers or Wraiths, plus any Necron Lord who has joined it, phases out (even from close combat) and re-enters through the portal as if disembarking from a stationary transport, even if the Monolith moved."
+          - "If a Warrior unit is eligible to arrive from reserve it must come through the portal that turn, even if the player would rather fire the whip. Only one Warrior unit per Monolith per turn; the Necron player picks which."
+          - "With no eligible reserves, a unit of the listed types that is at least partly within 18\" of the Monolith may be brought through."
+          - "Models of that unit that failed their We'll Be Back roll at the start of the turn (but were eligible to roll) re-roll once as they emerge. Leave them on their sides until the end of the Movement phase if the portal is to be used."
+          - "Q&A: emerging is the unit's move. A unit that already moved deploys within 2\" of the portal only; one that has not moved deploys within 2\" and may then move normally."
+          - Counts as a teleport move for Chain Teleportation.
+        see_also: [vehicles.embarking, nec.warriors-reserves, nec.well-be-back, nec.chain-teleportation]

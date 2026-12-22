@@ -1,0 +1,221 @@
+# Imperial Guard special characters (Codex Imperial Guard, pp. 50, 52-54). All numbers read from page images.
+# Each must be fielded exactly as printed, with no extra equipment. Extra fields used here:
+#   requires_army          - conditions on the army (minimum points).
+#   also_uses_slots        - further Force Organisation slots the entry takes up at larger sizes.
+#   included: true         - a model whose price is inside another profile's price.
+# See units-hq.yaml for the other extra fields (upgrade_cost, applies_to, who.forms).
+units:
+  - id: creed-and-kell
+    name: Lord Castellan Ursarkar E. Creed and Colour Sergeant Jarran Kell
+    slot: HQ
+    limit: "0-1"
+    special_character: true
+    requires_army: {points_min: 1500, text: "Any Cadian army of at least 1,500 points (ig.call.cadian-army)"}
+    page: 50
+    unit_type: infantry
+    profiles:
+      - {name: Creed, points: 125, points_note: "For both characters", WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "4+"}
+      - {name: Kell, points: 0, included: true, WS: 5, BS: 5, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 8, Sv: "4+"}
+    size: {min: 2, max: 2, text: "Creed and Kell, always taken together as one HQ choice"}
+    equipment: [carapace-armour]
+    equipment_exceptions:
+      - {who: Creed, equipment: [trademark-item, refractor-field, carapace-armour, matched-hellpistols]}
+      - {who: Kell, equipment: [medallion-crimson, carapace-armour, regimental-standard, power-fist, power-weapon]}
+    options: []
+    rules: [characters.types, ig.creed-and-kell, ig.iron-discipline-creed, ig.master-strategist, ig.kell-bodyguard, ig.officer-leadership]
+    notes:
+      - Creed's trademark item is his pair of pistols.
+      - Kell's banner is the 8th Cadian's regimental standard and counts as the one regimental banner the army may have.
+      - Kell is nominally a sergeant but has every privilege of an Officer, including the Leadership rule (his entry calls it Command).
+      - They take one HQ slot of their own; the army still needs its Command Platoon.
+    unit_rules:
+      - id: ig.creed-and-kell
+        title: Creed and Kell
+        page: 50
+        summary: The two are bought together for 125 points and fill one HQ slot. On the table each is an independent character and they may separate and join different units.
+        points:
+          - Victory Points are scored only for wounds on Creed. Kell is worth nothing.
+          - If the Command Platoon has a Chimera, Creed and Kell may take it over, leaving its owners on foot. This must be declared before deployment starts.
+        see_also: [characters.joining, battle.victory-points]
+      - id: ig.iron-discipline-creed
+        title: Iron Discipline (Creed and Kell)
+        page: 50
+        summary: Both have the Iron Discipline ability described in the doctrines (doctrines.yaml, ig.doctrine.iron-discipline), at no cost and whether or not the army uses doctrines.
+      - id: ig.master-strategist
+        title: Master Strategist
+        page: 50
+        summary: Where the mission is chosen by Strategy Rating, an army with Creed always chooses. It may also either win the roll for table edge automatically or ask for the first-turn dice to be re-rolled.
+        see_also: [battle.strategy-ratings, battle.missions, core.first-turn]
+      - id: ig.kell-bodyguard
+        title: Bodyguard
+        page: 50
+        summary: At the start of either player's Assault phase, Kell may swap places with Creed if within 2" of him. Each then fights the other's opponents.
+
+  - id: yarrick
+    name: Commissar Yarrick
+    title: "Commissar Yarrick (Codex Imperial Guard 2003)"
+    slot: HQ
+    limit: "0-1"
+    special_character: true
+    requires_army: {points_min: 2000, text: "An Imperial Guard army of 2,000 points or more"}
+    page: 52
+    unit_type: infantry
+    profiles:
+      - {name: Yarrick, points: 146, WS: 5, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [storm-bolter, master-crafted-weapon, laspistol, carapace-armour, force-field, bale-eye, battle-claw, medallion-crimson]
+    equipment_note: The storm bolter is the master-crafted weapon. The battle claw counts as a power fist.
+    options: []
+    rules: [characters.types, usr.fearless, ig.yarrick-force-field, ig.bale-eye, ig.commissar-leader]
+    notes:
+      - Counts as one of the army's HQ choices.
+      - Fearless here means he never takes Morale checks or Pinning tests and passes this on to any unit he joins.
+    unit_rules:
+      - id: ig.yarrick-force-field
+        title: Force Field
+        page: 52
+        summary: Each time Yarrick is hit, roll a D6 and subtract it from the Strength of the attack. At 0 or less the attack is stopped outright.
+        points:
+          - No effect on attacks that do not use Strength to cause damage.
+      - id: ig.bale-eye
+        title: Bale Eye
+        page: 52
+        summary: Once per Assault phase, at his own Initiative and on top of his normal attacks, Yarrick inflicts one automatic Strength 4, AP - hit on a model in base contact of the Imperial Guard player's choice.
+      - id: ig.commissar-leader
+        title: Leader
+        page: "52-53"
+        summary: Although a Commissar, the character is not an Advisor. He acts as a normal independent character and may join any squad that has no independent character attached already.
+        points:
+          - He never performs a Summary Execution, since any unit he joins is Fearless.
+          - He does execute a Sanctioned Psyker under It's For Your Own Good.
+        see_also: [ig.advisors, ig.summary-execution, ig.its-for-your-own-good]
+
+  - id: gaunt
+    name: Colonel-Commissar Ibram Gaunt
+    slot: HQ
+    limit: "0-1"
+    special_character: true
+    requires_army: {points_min: 1500, text: "An Imperial Guard army of 1,500 points or more"}
+    page: 53
+    unit_type: infantry
+    profiles:
+      - {name: Gaunt, points: 75, WS: 5, BS: 4, S: "3 (4)", T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [sword-of-heironymo, bolt-pistol, camo-cloak, frag-grenades, krak-grenades]
+    options: []
+    rules: [characters.types, usr.fearless, ig.sword-of-heironymo, ig.front-liner, ig.camo-cloak, ig.commissar-leader, ig.gaunt-leadership]
+    notes:
+      - Counts as one of the army's HQ choices.
+      - Fearless here means he never takes Morale checks or Pinning tests and passes this on to any unit he joins.
+      - "Q&A: the sword's trademark item effect only matters for the Morale check his unit takes if he is killed."
+    unit_rules:
+      - id: ig.sword-of-heironymo
+        title: Sword of Heironymo
+        page: 53
+        summary: A master-crafted power weapon that strikes at Strength 4 (the bracketed value in his profile) and also counts as a trademark item.
+        see_also: [assault.special-attacks]
+      - id: ig.front-liner
+        title: Front-liner
+        page: 53
+        summary: If an assault is being fought within 12" of Gaunt at the start of the Imperial Guard turn and he is not in combat himself, he must move towards the nearest such combat and charge the enemy in it if he can.
+        points:
+          - In a round in which Gaunt charges, every Tanith Imperial Guard model in that combat, Gaunt included, has +1 Attack.
+      - id: ig.camo-cloak
+        title: Camo-cloak
+        page: 53
+        summary: Adds +1 to any cover save Gaunt is entitled to. It gives no save in the open.
+        see_also: [shooting.cover-saves]
+      - id: ig.gaunt-leadership
+        title: Leader (Gaunt)
+        page: 53
+        summary: Any Imperial Guard squad within 12" of Gaunt may use his Leadership for all Morale checks and Pinning tests.
+        see_also: [ig.officer-leadership]
+
+  - id: last-chancers
+    name: "Colonel Schaeffer's Last Chancers"
+    title: "Colonel Schaeffer's Last Chancers (Codex Imperial Guard 2003)"
+    slot: HQ
+    limit: "0-1"
+    special_character: true
+    also_uses_slots:
+      - {slot: Troops, count: 1, when: {models_min: 9, models_max: 16}}
+      - {slot: Troops, count: 2, when: {models_min: 17}}
+    slot_note: An HQ choice. With more than 8 models (Schaeffer and Kage included) it also takes one Troops slot; with more than 16, two Troops slots.
+    page: 54
+    unit_type: infantry
+    profiles:
+      - {name: Schaeffer, points: 75, WS: 5, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "4+"}
+      - {name: Kage, points: 35, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 8, Sv: "5+"}
+      - {name: Last Chancer, points: 11, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 6, max: 22, text: "Colonel Schaeffer, Lieutenant Kage and 4-20 Last Chancers"}
+    composition:
+      - {profile: Schaeffer, min: 1, max: 1}
+      - {profile: Kage, min: 1, max: 1}
+      - {profile: Last Chancer, min: 4, max: 20}
+    equipment: [lasgun, frag-grenades, krak-grenades]
+    equipment_exceptions:
+      - {who: Schaeffer, equipment: [power-weapon, plasma-pistol, carapace-armour, bionics, macharian-cross, medallion-crimson, frag-grenades, krak-grenades]}
+      - {who: Kage, equipment: [bolt-pistol, close-combat-weapon, frag-grenades, krak-grenades]}
+    options:
+      - {id: personal-weapon, kind: swap, who: any, applies_to: Last Chancer, gives_up: [lasgun], choices: [{item: shotgun, points: 0}, {items: [laspistol, close-combat-weapon], points: 0}]}
+      - {id: specialist, kind: upgrade, who: any, applies_to: Last Chancer, becomes: Specialist, points_per_model: 5, unlocks: armoury, officers_only_items: true, wargear_points_cap: 15}
+      - id: heavy-weapon-team
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew, crew: "One specialist plus one non-specialist ammunition carrier"}
+        applies_to: Last Chancer
+        requires: {option: specialist}
+        may_be_taken: any number of times
+        choices: [{item: lascannon, points: 25}, {item: missile-launcher, points: 15}, {item: autocannon, points: 15}, {item: heavy-bolter, points: 10}, {item: mortar, points: 10}]
+      - id: special-weapon
+        kind: swap
+        who: any
+        applies_to: Specialist
+        requires: {option: specialist}
+        gives_up: []
+        gives_up_note: Not stated in the book.
+        choices: [{item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: flamer, points: 6}, {item: grenade-launcher, points: 8}, {item: sniper-rifle, points: 10}, {item: demolition-charge, points: 10, max_per_sub_unit: 1}]
+        excludes: {option: heavy-weapon-team}
+      - {id: vox-caster, kind: add, who: any, applies_to: Specialist, requires: {option: specialist}, takes: [vox-caster], points: 5, excludes: {option: [heavy-weapon-team, special-weapon]}}
+      - {id: psyker, kind: upgrade, who: any, applies_to: Specialist, requires: {option: specialist}, becomes: Psyker, points: 5, excludes: {option: [heavy-weapon-team, special-weapon]}, note: "Same profile; one power rolled on the Sanctioned Psyker table (psychic.yaml)"}
+    transport:
+      - {unit: chimera, points: 70, note: "One per sub-unit, up to five"}
+    rules: [characters.types, ig.last-chancers-sub-units, ig.last-chancers-characters, ig.last-chancers-no-doctrines, ig.harsh-discipline, ig.crazy, usr.infiltrate, ig.last-chancers-deep-strike, characters.psychic-powers]
+    notes:
+      - Schaeffer and Kage must be used exactly as printed.
+      - The 5-point specialist upgrade comes on top of the weapon price, so a specialist with a meltagun costs 11 + 5 + 10.
+      - Weapons bought from the specialist lists cannot be master-crafted. The two-weapon, one two-handed limit applies.
+      - "Schaeffer's 'power sword' is recorded as a power weapon."
+      - "Q&A: sub-units count as normal units for table quarters and objectives."
+      - "Q&A: an army made only of Last Chancers, led by Schaeffer, needs no Command Platoon."
+      - "Q&A: a specialist may become a Psyker even if the regiment's doctrines do not include Sanctioned Psykers."
+    unit_rules:
+      - id: ig.last-chancers-sub-units
+        title: Sub-Units
+        page: 54
+        summary: At the start of each game the Last Chancers, Schaeffer and Kage included, are split into at most five sub-units of any size, even a single model.
+        points:
+          - Both members of a heavy weapon team go in the same sub-unit.
+          - No sub-unit may hold more than one demolition charge.
+      - id: ig.last-chancers-characters
+        title: Schaeffer and Kage
+        page: 54
+        summary: Both are independent characters, but each must stay within 2" of the sub-unit he is assigned to and may not leave it. If it is wiped out he acts as a normal independent character.
+        see_also: [ig.officer-and-squad]
+      - id: ig.last-chancers-no-doctrines
+        title: Doctrines (Last Chancers)
+        page: 54
+        summary: The Last Chancers can never be upgraded with doctrines.
+      - id: ig.harsh-discipline
+        title: Harsh Discipline
+        page: 54
+        summary: While Schaeffer is alive, every sub-unit automatically passes all Morale checks, Leadership tests and Pinning tests.
+      - id: ig.crazy
+        title: Crazy
+        page: 54
+        summary: Kage's 5+ save is an invulnerable save. When he attacks a sentry the alarm is raised only on a 6.
+        see_also: [shooting.invulnerable-saves]
+      - id: ig.last-chancers-deep-strike
+        title: Deep Strike (Last Chancers)
+        page: 54
+        summary: A sub-unit with no Chimera may start in reserve and arrive by Deep Strike when the mission allows it. Likewise a sub-unit with no Chimera may Infiltrate when the mission allows.
+        see_also: [battle.mission-special-rules, usr.infiltrate]

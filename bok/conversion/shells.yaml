@@ -1,0 +1,110 @@
+# Shells: standard unit structures. A shell fixes squad size, the leader upgrade,
+# how many special and heavy weapons the unit may take and at which price band,
+# standard extras and transport. Derived from the period Space Marines list; other
+# armies add their own shells or variants as their lists are completed.
+#
+# Price bands (Space Marines, from the 4th edition codex):
+#   squad     - weapon prices in ordinary squads
+#   full      - weapon prices where the unit can mass them or is a command unit
+#   character - Armoury prices; two values = [2+ Wounds, 1 Wound]
+price_bands:
+  space-marines:
+    squad: {heavy-bolter: 5, missile-launcher: 10, multi-melta: 10, lascannon: 15, plasma-cannon: 20, flamer: 6, meltagun: 10, plasma-gun: 10, plasma-pistol: 5, power-weapon: 15, power-fist: 25, lightning-claws-pair: 30}
+    full: {heavy-bolter: 15, missile-launcher: 20, multi-melta: 20, lascannon: 35, plasma-cannon: 35, flamer: 6, meltagun: 10, plasma-gun: 10}
+    character: see factions/space-marines/armoury.yaml
+    extras: {frag-grenades: 1, krak-grenades: 2, krak-grenades-when-frag-built-in: 1, melta-bombs: 2, sergeant-honours: 15, squad-honours-each: 10, skill-per-model: 3, jump-pack-per-model: 7, bike-per-model: 17}
+    vehicle: {sponsons-heavy-bolters: 10, sponsons-lascannons: 25, turret-lascannon-upgrade: 20, multi-melta-swap: 15}
+
+shells:
+  - id: line-squad
+    use_for: Basic troops that hold ground
+    size: [5, 10]
+    leader: "One model is the Sergeant: free pistol and close combat weapon; may buy the leader upgrade, which unlocks the armoury"
+    weapons: {special: 1, heavy: 1, band: squad}
+    extras: [frag-grenades, krak-grenades]
+    transport: [light transport if 10 or fewer, armed transport if 6 or fewer]
+    period_examples: [tactical-squad, scout-squad]
+
+  - id: fire-support-squad
+    use_for: Squads built around heavy weapons
+    size: [5, 10]
+    leader: as line-squad
+    weapons: {heavy: 4, band: full}
+    extras: [frag-grenades, krak-grenades]
+    transport: as line-squad
+    period_examples: [devastator-squad]
+
+  - id: assault-squad
+    use_for: Close combat squads, usually with fast movement
+    size: [5, 10]
+    leader: as line-squad
+    weapons: {special: 2, band: squad, allowed: [flamer, plasma-pistol]}
+    extras: [krak-grenades, melta-bombs]
+    built_in: [bolt-pistol, close-combat-weapon, frag-grenades, movement kit]
+    period_examples: [assault-squad]
+
+  - id: elite-squad
+    use_for: Veterans and specialists; one notch above a line squad
+    size: [5, 10]
+    leader: as line-squad, and every model may then buy the leader upgrade at the squad price
+    weapons: {special: 1, heavy: 1, band: squad, also_allowed: [power-weapon, power-fist, lightning-claws-pair]}
+    extras: [frag-grenades, krak-grenades]
+    built_in: [one skill chosen from the unit's skill list]
+    period_examples: [veteran-squad]
+
+  - id: heavy-infantry-squad
+    use_for: Terminator-class infantry
+    size: [5, 10]
+    leader: Sergeant has armoury access at no upgrade cost
+    weapons: {heavy: 2, prices: {assault-cannon: 20, heavy-flamer: 10, cyclone-missile-launcher: 25}}
+    extras: [skill at skill-per-model]
+    transport: [heavy transport if 5 or fewer]
+    period_examples: [terminator-squad, terminator-assault-squad]
+
+  - id: retinue
+    use_for: Bodyguards and command squads bought with a character
+    size: [5, 10]
+    weapons: {special_or_heavy: 2, band: full}
+    specialists: "Up to three named specialists at 20-25 points each"
+    extras: [frag-grenades, krak-grenades, skill at skill-per-model]
+    period_examples: [command-squad, terminator-command-squad]
+
+  - id: mounted-squadron
+    use_for: Bikes and similar
+    size: [3, 5]
+    leader: as line-squad
+    weapons: {special: 2, band: squad}
+    extras: [krak-grenades, melta-bombs, one heavy support model]
+    period_examples: [bike-squadron, scout-bike-squadron, attack-bike-squadron]
+
+  - id: character
+    use_for: Independent characters
+    size: [1, 1]
+    tiers: "Two tiers per role; the upper tier is +1 Wound and +1 Leadership for +15 points"
+    weapons: armoury access (character band, 100-point wargear cap)
+    extras: [may lead a retinue]
+    period_examples: [commander, chaplain, librarian]
+
+  - id: minor-character
+    use_for: Single specialists who may bring a few helpers
+    size: [1, 5]
+    period_examples: [techmarine]
+
+  - id: vehicle
+    use_for: Tanks, transports, skimmers
+    size: [1, 1]
+    weapons: fixed armament with one or two swaps; sponsons as a paired purchase
+    extras: vehicle upgrade list
+    period_examples: [drop-pod, rhino, razorback, predator-destructor, predator-annihilator, vindicator, whirlwind, land-raider, land-raider-crusader]
+
+  - id: vehicle-squadron
+    use_for: Light vehicles fielded in groups
+    size: [1, 3]
+    period_examples: [land-speeder-squadron]
+
+  - id: walker
+    use_for: Dreadnought-class walkers
+    size: [1, 1]
+    weapons: one arm swap per arm
+    extras: [veteran upgrade at 20 points, limited vehicle upgrades]
+    period_examples: [dreadnought]

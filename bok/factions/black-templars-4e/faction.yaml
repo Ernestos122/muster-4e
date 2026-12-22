@@ -1,0 +1,226 @@
+# Black Templars: period army list from Codex Black Templars (4th edition, 2005).
+# A complete stand-alone list: every entry, the armoury and the wargear rules are printed in this book.
+# The older, shorter list from Codex Armageddon is in ../black-templars/ (same family, different numbers).
+# Every number was read from the page images (pp. 22-48) and each profile checked against the p. 48 summary.
+#
+# Extra fields used in this folder (not in the base schema):
+#   army_choices              a choice made once for the whole army (the Vow, paid for on the Emperor's Champion)
+#   composition / applies_to  units built from more than one profile (Initiates and Neophytes, Techmarine and Servitors)
+#   uses_slot: false          a unit that takes no Force Organisation choice (the Emperor's Champion)
+#   required_when             when a unit is compulsory (Emperor's Champion at 750 points or more)
+#   points_each / max         an option bought several times for one model (Cenobyte Servitors)
+#   edition_note              where the book leans on something the 4th edition core rules do not define
+#   army_choice               on the Emperor's Champion's vow option: points at the army_choices entry it pays for
+#   retinue_changes           how a special character's Command squad differs from the normal entry (Helbrecht)
+#   included_models           models that come with a character at no extra cost (Grimaldus's Cenobyte Servitors)
+#   max_rule                  a composition limit that depends on another profile's count (Neophytes <= Initiates)
+#
+# Page map and scan relation re-verified against the page images (page-number strips of PDF pp. 51-66).
+# The book never sends the reader to Codex Space Marines, so there is no parent list. One slip: the Rhino entry
+# (p. 38) prices its upgrades from "the Space Marines Armoury"; this book's own list on p. 26 is used.
+faction:
+  id: black-templars-4e
+  name: Black Templars
+  kind: period
+  family: space-marines
+  source_label: "Codex Black Templars 4th ed."
+  source:
+    book: codex-black-templars-4e
+    pdf_page_offset: 2            # PDF page = printed page + 2 for printed pp. 1-53 (all the rules); see page_map.scan
+  strategy_rating: 3
+  strategy_rating_note: Not printed in this book. 3 is the Space Marines value in battle.strategy-ratings.
+  list_type: stand-alone          # needs only the Warhammer 40,000 rulebook (back cover)
+  usage: "A full Codex army for Standard Missions and any other scenario (p. 30). No other Codex is needed and no opponent's consent is asked for, except for the special characters' 1,500 point minimum and drop pods in non-standard missions."
+  allies_restriction: bt4.abhor-the-witch
+  status: needs_central_check
+
+page_map:
+  introduction: 2
+  background: "4-21"              # history, organisation, Crusades: no rules
+  space_marine_special_rules: 22  # And They Shall Know No Fear, Drop Pod Assault, Black Templars characters
+  black_templars_special_rules: 23
+  vows: "24-25"
+  armoury: 26
+  wargear: "27-29"
+  vehicle_upgrades: 29
+  army_list_intro_and_force_organisation: 30
+  army_list: {hq: "31-33", elites: "34-36", troops: 37, transport: 38, fast_attack: "39-40", heavy_support: "41-42"}
+  land_raider_crusader_background: 43   # no rules
+  special_characters: {high-marshal-helbrecht: 44, chaplain-grimaldus: "46-47"}   # p. 45 is a full-page picture
+  summary: 48
+  hobby_section: "49-64"          # painting, insignia, model showcase: no rules
+  scan:
+    pdf_pages: 68
+    relation:
+      - {pdf: 1, printed: front cover}
+      - {pdf: 2, printed: inside front cover}
+      - {pdf: "3-55", printed: "1-53", offset: 2}
+      - {pdf: "56-59", printed: "56-59", offset: 0}
+      - {pdf: "60-61", printed: "58-59", note: "the same two pages scanned a second time"}
+      - {pdf: "62-66", printed: "60-64", offset: 2}
+      - {pdf: 67, printed: fold-out galaxy map and Chapter organisation chart (inside back cover), note: "landscape spread, no game rules"}
+      - {pdf: 68, printed: back cover}
+    missing_pages:
+      - {printed: [54, 55], what: "hobby section, between Headquarters (pp. 52-53) and Troops (pp. 56-57); by position the Elites model photographs", rules_lost: none}
+    ocr_note: "The text layer is empty for most pages (only 14 of 68 have any); everything was read from page images."
+
+army_choices:
+  - id: vow
+    title: Vow
+    page: "23-25, 31"
+    required_when: the army includes an Emperor's Champion
+    choose: 1
+    paid_by: emperors-champion    # the cost is added to the Champion's points
+    options:
+      - {rule: bt4.vow.accept-any-challenge, points: 50}
+      - {rule: bt4.vow.uphold-the-honour, points: 10}
+      - {rule: bt4.vow.suffer-not-the-unclean, points: 35}
+      - {rule: bt4.vow.abhor-the-witch, points: 20}
+    note: An army without an Emperor's Champion (only possible below 750 points) swears no vow. The vow stays in force if the Champion is killed.
+
+army_rules:
+  - id: bt4.atsknf
+    title: And They Shall Know No Fear
+    page: 22
+    summary: As the universal special rule. Units that include Servitors of any type keep it while at least one Space Marine remains in the unit.
+    points:
+      - Space Marines still take Last Man Standing tests, but always regroup after each Fall Back move.
+    see_also: [usr.and-they-shall-know-no-fear, morale.last-man-standing]
+
+  - id: bt4.drop-pod-assault
+    title: Drop Pod Assault
+    page: 22
+    summary: A Command squad, Sword Brethren squad, Dreadnought, Crusader squad or any kind of Terminator squad of ten models or fewer may take a drop pod as its only transport and arrive by Deep Strike.
+    points:
+      - Black Templars Assault squads may not take drop pods.
+      - Such units start in reserve and arrive by drop pod even in missions without Reserves or Deep Strike.
+      - Place the pod anywhere not in impassable terrain or within 1" of an enemy, then roll the Scatter dice; it scatters 2D6" unless a HIT is rolled.
+      - Scatter is reduced by the minimum needed to avoid impassable terrain or enemy models.
+      - Passengers must disembark at once. They may not move further or assault that turn, and shoot counting as moved.
+      - Allowed in Standard Missions without the opponent's agreement; in other missions only with it.
+    units: [command-squad, terminator-command-squad, sword-brethren-squad, sword-brethren-terminator-squad, sword-brethren-terminator-assault-squad, dreadnought, crusader-squad]
+    note: The rule allows a drop pod for any listed unit of up to ten models, while the Drop Pod entry (p. 38) carries 10 Space Marines, 5 Terminators or 1 Dreadnought. Both are recorded as printed.
+    see_also: [battle.mission-special-rules, core.scatter]
+
+  - id: bt4.characters
+    title: Black Templars characters
+    page: 22
+    summary: A Commander, Chaplain or Emperor's Champion can act alone as an independent character. A Commander or Chaplain can instead lead a Command squad, and a Chaplain can be attached to another character's Command squad.
+    points:
+      - The Emperor's Champion can only ever act independently; he never leads or is attached to a Command squad.
+      - A character leading a Command squad is a member of it, cannot leave, and together they are a single HQ choice. If the squad is destroyed he acts independently.
+      - Only one Chaplain can be attached to any one Command squad. Leader, squad and attached Chaplain are still one HQ choice, and the attached Chaplain cannot leave.
+      - If that unit is destroyed, the leader and the attached Chaplain act independently.
+      - A character leading or attached to a squad still counts as an independent character in close combat.
+    see_also: [characters.types, characters.joining, characters.assault, characters.retinues]
+
+  - id: bt4.righteous-zeal
+    title: Righteous Zeal
+    page: 23
+    summary: Black Templars infantry test Morale for any shooting casualty at all, and a unit that passes a Morale check surges towards the nearest visible enemy instead of standing its ground.
+    points:
+      - "In the Shooting phase, an Infantry unit (not Jump Infantry) that is not pinned or falling back takes a Morale check if enemy shooting causes it any casualties, not only at 25% losses."
+      - "Whenever an Infantry unit, with any attached characters, is called on to take a Morale check and passes, it must move towards the nearest visible enemy unit. The move is the same as a Consolidate move after a Massacre (D6\") and follows the normal rules for one."
+      - A unit that fails the check falls back as normal.
+      - All other Black Templars units (jump infantry, bikes, vehicles) test Morale and fall back in the normal way.
+      - Every Black Templars unit takes Pinning tests as normal.
+      - Passing a Last Man Standing test, or the test for being Tank Shocked, gives no Righteous Zeal move.
+      - Crusader seals allow the D6 to be re-rolled; each Cenobyte Servitor with a Chaplain adds +1 (maximum +3); a Chaplain lets the move go towards any enemy unit.
+      - A Techmarine gains nothing from this rule when one of his Servitors is killed (p. 36).
+    applies_to: infantry
+    see_also: [morale.morale-check, morale.shooting-casualties, assault.consolidation, morale.fall-back, morale.last-man-standing, vehicles.tank-shock, crusader-seals, cenobyte-servitor, bt4.unmatched-zeal]
+
+  - id: bt4.abhor-the-witch
+    title: Abhor the Witch
+    page: 23
+    summary: Black Templars never fight beside psykers. No model with psychic powers may be taken as an ally, and the army will not act as allies to any army that contains one.
+    points:
+      - The one exception is Grey Knights Space Marines.
+      - The list itself has no Librarians and no psychic powers.
+
+  - id: bt4.vows
+    title: Vows
+    page: 23
+    summary: An Emperor's Champion leads the army in an oath before battle. He must pick one of the four vows and its points cost is added to his own.
+    points:
+      - The vow binds the whole army as its own entry describes.
+      - The army keeps the benefits of its vow if the Emperor's Champion is killed.
+      - "Costs (p. 31): Accept Any Challenge +50, Uphold the Honour of the Emperor +10, Suffer Not the Unclean to Live +35, Abhor the Witch, Destroy the Witch +20."
+    see_also: [bt4.vow.accept-any-challenge, bt4.vow.uphold-the-honour, bt4.vow.suffer-not-the-unclean, bt4.vow.abhor-the-witch, bt4.chosen-of-the-emperor]
+
+  - id: bt4.vow.suffer-not-the-unclean
+    title: "Vow: Suffer Not the Unclean to Live"
+    page: 24
+    points_cost: 35
+    summary: Black Templars add +1 to their Strength when rolling to wound in close combat, but strike at -1 Initiative (to a minimum of 1).
+    points:
+      - Dreadnoughts are bound by the vow. Neophytes are not.
+      - Sweeping Advance rolls use the normal Initiative value.
+      - The Strength bonus does not add to the one from Furious Charge.
+    see_also: [assault.to-wound, assault.initiative, assault.sweeping-advance, usr.furious-charge]
+
+  - id: bt4.vow.uphold-the-honour
+    title: "Vow: Uphold the Honour of the Emperor"
+    page: 24
+    points_cost: 10
+    summary: No unit may claim a cover save. In return every model has a 6+ invulnerable save at all times, usable in place of its armour save.
+    points:
+      - All units are immune to Pinning. The only way one can be pinned is by being entangled.
+      - Vehicles are not affected by this vow.
+    see_also: [shooting.cover-saves, shooting.invulnerable-saves, weapons.pinning, vehicles.passenger-damage]
+
+  - id: bt4.vow.abhor-the-witch
+    title: "Vow: Abhor the Witch, Destroy the Witch"
+    page: 25
+    points_cost: 20
+    summary: If the enemy army has a psyker, every Black Templars unit lunges D6" towards the enemy before the game starts, and enemy psychic powers aimed at the army fail on a 5+.
+    points:
+      - Applies to every Black Templars unit, vehicles included.
+      - "Timing: after deployment, before Scout moves and before rolling for the first turn."
+      - Models able to Infiltrate must set up with the rest of the army.
+      - "If the enemy army includes a psyker, on the table or not, each unit makes a D6\" Consolidate move towards the nearest visible enemy unit. Crusader seals work on this move as normal, even for a unit or model inside a vehicle."
+      - If the Concealment mission rule is in use, the army loses its benefit at once.
+      - "A psychic power that targets a Black Templars unit or character, or catches one in its area of effect, is nullified on a D6 roll of 5+. Roll once per power, however many units it affects."
+      - Minor psychic powers have no effect at all on Black Templars units or characters.
+    edition_note: Minor psychic powers are not defined in the 4th edition core rules; they come from other Codexes and Chapter Approved lists. Where an opponent's list has none, that line does nothing.
+    see_also: [assault.consolidation, usr.infiltrate, usr.scouts, battle.deployment, battle.mission-special-rules, characters.psychic-powers, crusader-seals]
+
+  - id: bt4.vow.accept-any-challenge
+    title: "Vow: Accept Any Challenge, No Matter the Odds"
+    page: 25
+    points_cost: 50
+    summary: Any unit that is able to declare a charge and is within range of an enemy unit at the start of its Assault phase must charge. In close combat Black Templars units count as having Preferred Enemy against the whole enemy army.
+    points:
+      - A unit that fired Rapid Fire or Heavy weapons cannot charge and so is not forced to.
+      - Neophytes get no benefit and roll to hit normally. A unit with only Neophytes left is no longer bound by the vow.
+      - Dreadnoughts are bound by the vow.
+    see_also: [assault.declare-charges, usr.preferred-enemy, assault.to-hit]
+
+  - id: bt4.mixed-armour
+    title: Mixed Armour
+    page: 23
+    summary: Squads that mix Initiates (3+) and Neophytes (4+) use the rulebook's Mixed Armour rule.
+    see_also: [usr.mixed-armour]
+
+  - id: bt4.kill-them-all
+    title: Kill Them All
+    page: 23
+    summary: A Black Templars Infantry, Jump Infantry or Bike unit takes its Leadership test to shoot at anything other than the closest enemy unit with a -1 modifier.
+    points:
+      - Vehicles are not affected and use the normal target priority rules.
+    applies_to: [infantry, jump-infantry, bike]
+    see_also: [shooting.choose-target]
+
+  - id: bt4.no-pity
+    title: No Pity! No Remorse! No Fear!
+    page: 23
+    summary: While in an assault, all Black Templars units are Fearless.
+    see_also: [usr.fearless, morale.no-retreat]
+
+  - id: bt4.transport-vehicles
+    title: Transport vehicles
+    page: 38
+    summary: A transport bought with a unit takes no Force Organisation choice, may only carry the unit it was bought with, and otherwise acts as a separate unit.
+    points:
+      - A Land Raider Crusader bought as a transport does not count as a dedicated transport for holding objectives or for Victory Points; treat it as an ordinary vehicle.
+    see_also: [vehicles.transports, battle.scoring-units, battle.victory-points]

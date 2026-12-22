@@ -1,0 +1,42 @@
+# Kroot Mercenary Armoury (Chapter Approved 2004, p. 34). Prices read from the page image at 160 dpi and
+# found identical to the 2003 printing.
+page: 34
+rules:
+  who: "Shapers and Master Shapers only."
+  max_weapons: 2
+  max_two_handed: 1
+  wargear_points_cap: {master_shaper: 80, shaper: 40}
+  starred_items: "Items marked restricted: true may be taken only by a Master Shaper or a Shaper Council member."
+  notes:
+    - Two single-handed weapons, or one single-handed and one two-handed.
+    - Weapons the list does not describe use the profiles in the Warhammer 40,000 rulebook.
+    - The Master Shaper may spend part of his 80 points on Minor Psyker Powers if both players agree (km.kroot-shamans).
+single_handed_weapons:
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: bolt-pistol, name: Bolt pistol, points: 2}
+  - {id: slugga, name: Slugga, points: 1}
+  - {id: splinter-pistol, name: Splinter pistol, points: 1}
+  - {id: shuriken-pistol, name: Shuriken pistol, points: 2}
+  - {id: power-weapon, name: Power weapon, points: 15}
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: splinter-rifle, name: Splinter rifle, points: 2}
+  - {id: shuriken-catapult, name: Shuriken catapult, points: 2}
+  - {id: shoota, name: Shoota, points: 2}
+  - {id: meltagun, name: Meltagun, points: 13, restricted: true}
+  - {id: plasma-gun, name: Plasma gun, points: 15, restricted: true}
+  - {id: flamer, name: Flamer, points: 6}
+  - {id: storm-bolter, name: Storm bolter, points: 5}
+  - {id: eviscerator, name: Eviscerator, points: 25, note: "Printed as 'a powerfist with 2D6 armour pen.'"}
+wargear:
+  - {id: melta-bombs, name: Melta bombs, points: 6}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: auspex, name: Auspex, points: 2}
+totems:
+  - {id: kroothawk-totem, name: Kroothawk totem, points: 25, restricted: true, one_per_army: true, all_kroot_army_only: true}
+  - {id: veneration-charm, name: Veneration charm, points: 15}
+  - {id: mark-of-the-favoured-child, name: Mark of the Favoured Child, points: 25, restricted: true, one_per_army: true}
+  - {id: surefoot-charm, name: Surefoot charm, points: 10}
+  - {id: blood-of-the-stalker, name: Blood of the Stalker, points: 20}
+unit_only_items: [kroot-rifle, kroot-gun, kroot-hunting-rifle, wings, hyperactive-nymune-organ]

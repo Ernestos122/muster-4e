@@ -1,0 +1,224 @@
+# Black Templars: period army list from Codex Armageddon (2000), pp. 21-24. A supplement list: it is used
+# together with Codex Space Marines (3rd edition), which is the parent folder ../space-marines-3e/.
+# Every number was read from the page images (112 dpi, tables re-read at 190 dpi).
+# The book has no summary page, so profiles could not be cross-checked against one.
+#
+# Extra fields used in this folder (not in the base schema):
+#   army_choices              a choice made once for the whole army (the Vow)
+#   army_options              an option every unit of the army gains (purity seals)
+#   composition / applies_to  units built from two profiles (Initiates and Neophytes), as in the Ork lists
+#   replaces_parent           on an `inherits` entry: true = takes the place of the parent unit
+#   uses_slot: false          a compulsory unit that takes no Force Organisation choice (Emperor's Champion)
+#   edition_note              where a 3rd edition mechanic meets the 4th edition core rules (the core rules win)
+faction:
+  id: black-templars
+  name: Black Templars
+  kind: period
+  family: space-marines
+  source_label: "Codex Armageddon"
+  parent: space-marines-3e
+  source: {book: codex-armageddon, pdf_page_offset: 0}   # PDF page = printed page for pp. 1-29
+  strategy_rating: 3
+  strategy_rating_note: Not printed in this book. 3 is the Space Marines value in battle.strategy-ratings.
+  list_type: supplement         # "used with a standard army list from another Codex" (p. 9); not a stand-alone list
+  codex_required: "Codex: Space Marines (p. 9 table)"
+  usage: "May be used for Armageddon campaign battles and for ordinary games alike (p. 9). No opponent's consent is asked for."
+  qa: qa.yaml
+  page_map:
+    using_the_new_lists: 9
+    special_rules: 21
+    army_list_box: 22
+    hq: 22
+    troops: 23
+    fast_attack: 23
+    heavy_support: 24
+    painting_guide: 15          # no rules
+  pages_from_second_scan:
+    - {pages: [31], scan: codex-armageddon-complete, pdf_pages: [33], added: "2026-12-22", what: "Gaming Ideas", note: "No rules for this list. It says the book's lists may be used in any game, without needing the opponent's permission, and not only in games set on Armageddon."}
+
+list_changes:
+  # The box on p. 22 names every entry the army may use. Anything not named there is not available.
+  uses_parent_units:
+    [chaplain, command-squad, terminator-squad, terminator-assault-squad, dreadnought, veteran-squad,
+     attack-bike-squadron, land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon,
+     predator-annihilator, predator-destructor, vindicator, land-raider, whirlwind, rhino, razorback]
+  removes_parent_units:
+    [commander, librarian, tactical-squad, scout-squad, assault-squad, bike-squadron, scout-bike-squadron,
+     devastator-squad,
+     # parent special characters of other Chapters
+     marneus-calgar, chief-librarian-tigurius, captain-cortez, chaplain-xavier, veteran-sergeant-lysander]
+  replacements:                   # parent unit -> the entry in this folder that takes its place
+    commander: black-templars-marshal
+    tactical-squad: black-templars-squad
+    assault-squad: black-templars-assault-squad
+    bike-squadron: black-templars-bike-squadron
+    emperors-champion: emperors-champion
+  modified_parent_units: [chaplain, command-squad, veteran-squad, emperors-champion]   # have an `inherits` entry here
+  new_units: [black-templars-marshal, black-templars-squad, black-templars-assault-squad, black-templars-bike-squadron, land-raider-crusader]
+  parent_units_named_unchanged:
+    [terminator-squad, terminator-assault-squad, dreadnought, attack-bike-squadron, land-speeder-squadron,
+     land-speeder-tornado, land-speeder-typhoon, predator-annihilator, predator-destructor, vindicator,
+     land-raider, whirlwind]
+  no_veteran_sergeants: true      # footnote to the list box, p. 22
+  notes:
+    - Unless this list says otherwise, every rule, option and limit of the parent list applies (p. 9).
+    - An entry printed here that replaces a parent entry or option must be used in its place (p. 9).
+    - There are no Librarians, Scouts or Devastators in the list. Neophytes, fielded inside Initiate squads, take the place of Scouts.
+    - No Black Templars unit has a Veteran Sergeant, so the parent option `sergeant-honours` is not available to any unit.
+    - Rhinos and Razorbacks are bought as in the parent list; the Black Templars squad entry quotes the same +50 and +70.
+
+army_choices:
+  - id: vow
+    title: Vow
+    page: 21
+    required: true
+    choose: 1
+    when: After the mission is determined, before either army sets up.
+    options: [bt.vow.accept-any-challenge, bt.vow.uphold-the-honour, bt.vow.suffer-not-the-unclean, bt.vow.be-pure]
+    note: Vows do not affect Black Templars vehicles unless the vow says so.
+
+army_options:
+  - id: purity-seals
+    kind: add
+    who: any
+    takes: [purity-seals]
+    points_per_model: 2
+    applies_to_units: all non-vehicle units
+    excludes_profiles: [Neophyte, Neophyte Biker]
+    page: 21
+    note: Characters already have purity seals free. Parent Armoury price for anyone else would be 5; this +2 replaces it.
+
+army_rules:
+  - id: bt.using-the-list
+    title: Choosing a Black Templars army
+    page: "9, 22"
+    summary: The army is picked from the entries named in the list box - some from Codex Space Marines, the rest printed here - inside the normal Force Organisation chart and points limit.
+    points:
+      - One Emperor's Champion must be included. He takes no Force Organisation choice.
+      - A Marshal or a Chaplain fills the compulsory HQ choice as usual.
+      - Command squad members may swap their bolters for a bolt pistol and close combat weapon.
+      - No unit has a Veteran Sergeant.
+    see_also: [battle.force-organisation]
+
+  - id: bt.righteous-zeal
+    title: Righteous Zeal
+    page: 21
+    summary: Black Templars never fall back. A unit that would have to fall back instead makes a move of the same distance towards the nearest enemy unit.
+    points:
+      - "Distance: what the fall back move would have been - normally 2D6\", halved through difficult terrain, 3D6\" for jump pack units and the like."
+      - If the move brings the unit into contact with an enemy unit, it is treated as a sweeping advance into them. The Templars count as assaulting; enemy units that have not yet fired may still shoot at them, and unengaged enemy models may assault them.
+      - The rule also covers Morale checks taken during the Shooting phase itself, not only those at its end.
+      - In close combat Black Templars pass every Morale check automatically.
+      - They may never choose to fall back voluntarily.
+    edition_note: Under the 4th edition core rules a sweeping advance no longer carries a unit into a fresh enemy. The nearest reading is that a zealous move ending in contact starts a new assault in which the Templars count as having charged. Automatic passes in close combat mean the 4th edition No Retreat rule applies to them when they lose a combat.
+    see_also: [morale.fall-back, morale.morale-check, assault.sweeping-advance, morale.no-retreat, usr.fearless, usr.and-they-shall-know-no-fear]
+
+  - id: bt.purity-seals
+    title: Purity Seals
+    page: 21
+    summary: Every Black Templars character has purity seals at no cost. Any other model except a Neophyte may be given them for +2 points.
+    points:
+      - One surviving model with seals gives the benefit to its whole unit.
+      - "Benefit for this army: roll one extra dice for the Righteous Zeal move towards the enemy and discard any one dice of your choice. (The parent item does this for fall back moves, which Templars never make.)"
+    see_also: [purity-seals, bt.righteous-zeal]
+
+  - id: bt.mixed-armour
+    title: Mixed Armour
+    page: 21
+    summary: A squad of Initiates (3+) and Neophytes (4+) takes all its saves on the armour of whichever type is in the majority, and removes casualties from that type first.
+    points:
+      - More Initiates than Neophytes - save on 3+ and remove Initiates first.
+      - More Neophytes than Initiates - save on 4+ and remove Neophytes first.
+      - Equal numbers - use the Initiates' 3+.
+      - "Q&A: this applies to shooting only, as with Orks and Space Wolves."
+    edition_note: The 4th edition rulebook has its own Mixed Armour rule, which is the definitive one. It also starts with the majority type, but on a tie it uses the worse armour, where this book uses the better.
+    superseded_by: usr.mixed-armour
+    see_also: [usr.mixed-armour, shooting.remove-casualties]
+
+  - id: bt.vows
+    title: Vows
+    page: 21
+    summary: Before each battle the army swears one of four vows. It is chosen once the mission is known and before either side deploys, and it lasts the whole battle.
+    points:
+      - A vow does not affect Black Templars vehicles unless its text says so.
+      - Neophytes are bound more loosely than Initiates; each vow says how.
+    see_also: [bt.vow.accept-any-challenge, bt.vow.uphold-the-honour, bt.vow.suffer-not-the-unclean, bt.vow.be-pure]
+
+  - id: bt.vow.accept-any-challenge
+    title: "Vow: Accept Any Challenge, No Matter The Odds"
+    page: 21
+    summary: Units must assault whenever an enemy is in reach and must follow up when they win, and in return they hit on 3+ in close combat whatever the enemy's Weapon Skill.
+    points:
+      - Any unit with an enemy in assault range at the start of the Assault phase must assault.
+      - A unit that wins a combat must make an advance move if it would normally be allowed one.
+      - The 3+ to hit has no effect against vehicles that have no Weapon Skill.
+      - Neophytes roll to hit normally. A unit reduced to Neophytes alone is no longer bound by the vow.
+      - Dreadnoughts are bound by this vow.
+      - "Q&A: Terminators do not gain a sweeping advance from this vow."
+    edition_note: "'Advance' is the 3rd edition after-combat move. Under the 4th edition core rules read it as: the unit must attempt a sweeping advance whenever it is allowed one."
+    see_also: [assault.declare-charges, assault.to-hit, assault.sweeping-advance]
+
+  - id: bt.vow.uphold-the-honour
+    title: "Vow: Uphold The Honour Of The Emperor"
+    page: 21
+    summary: Black Templars units give up all benefit of cover, both for saves and when they are assaulted, and gain a 6+ invulnerable save.
+    points:
+      - Neophytes may use cover as normal and do not get the invulnerable save.
+    see_also: [shooting.cover-saves, shooting.invulnerable-saves, assault.cover]
+
+  - id: bt.vow.suffer-not-the-unclean
+    title: "Vow: Suffer Not The Unclean To Live"
+    page: 21
+    summary: In close combat Black Templars add +1 to their rolls to wound but strike at -1 Initiative.
+    points:
+      - A roll of 1 to wound still fails.
+      - Neophytes strike and wound normally.
+    see_also: [assault.to-wound, assault.initiative]
+
+  - id: bt.vow.be-pure
+    title: "Vow: Be Pure In Mind, Body And Soul"
+    page: 21
+    summary: If an enemy psyker is on the table at the start of the Black Templars' first Movement phase, every unit - vehicles included - must first surge 2D6" towards the enemy before making its normal move.
+    points:
+      - Roll 2D6" separately for each unit. The unit moves the full distance and, if possible, ends nearer the enemy than it began.
+      - After the surge each unit makes its normal move with no restriction.
+      - Every unit counts as having moved when it shoots that turn. Vehicles count as having moved under 6" unless their normal move takes them over 6".
+      - The surge happens in the first turn of the game only.
+    see_also: [movement.random, shooting.moving-and-shooting, vehicles.shooting]
+
+  - id: bt.deep-strike
+    title: Deep Strike (jump packs)
+    page: 23
+    summary: Black Templars models with jump packs may deploy by Deep Strike where the mission uses that rule.
+    see_also: [battle.mission-special-rules, sm3.deep-strike]
+
+  - id: bt.crusader-other-chapters
+    title: Land Raider Crusaders in other Chapters
+    page: 24
+    summary: Any other Space Marine Chapter may field the Land Raider Crusader printed here, but no more than one per army. Black Templars have no such limit.
+
+# Costs this list quotes from Codex Space Marines, compared with ../space-marines-3e/.
+verified_against_parent:
+  - {page: 22, quote: "Emperor's Champion 105, profile and wargear", parent: "emperors-champion (p. 39)", result: match}
+  - {page: 22, quote: "Marshal 45 / High Marshal 60", parent: "commander: Commander 45 / Force Commander 60, same profiles", result: match}
+  - {page: 23, quote: "Initiate 15; heavy bolter +5, missile launcher +10, lascannon +15; flamer +6, meltagun +10, plasma gun +6; frag +1, krak +2", parent: tactical-squad, result: match}
+  - {page: 23, quote: "Rhino +50, Razorback +70", parent: "rhino, razorback", result: match}
+  - {page: 23, quote: "Assault Initiate 25; krak +2, melta bombs +4; plasma pistol +5", parent: assault-squad, result: match}
+  - {page: 23, quote: "Initiate Biker 35; flamer +3, meltagun +10, plasma gun +6", parent: bike-squadron, result: match}
+  - {page: 24, quote: "dozer blade +5, hunter-killer +15, pintle storm bolter +10, searchlight +1, smoke launchers +3", parent: armoury.yaml vehicle_upgrades, result: match}
+
+parent_mismatches:
+  - ref: Land Raider Crusader
+    parent: none
+    note: Not in the 3rd edition Codex Space Marines; this book introduces it. Recorded here as a new unit. (The 4th edition list in ../space-marines/ has its own later version at a different cost.)
+  - ref: "Purity seals at +2 points per model, free for characters"
+    parent: purity-seals (Armoury, 5 points, characters only)
+    note: The Black Templars price and availability replace the parent's.
+  - ref: "'Black Templars units don't have Veteran Sergeants'"
+    parent: option sergeant-honours on command-squad and veteran-squad, and squad-honours, which depends on it
+    title: Squad-wide Terminator Honours without a Veteran Sergeant
+    unclear: true
+    note: The parent lets a Command or Veteran squad buy Terminator Honours for every model only if its Sergeant is a Veteran Sergeant. Reading used - with no Veteran Sergeants the squad-wide honours cannot be bought either. Terminator Sergeants are not Veteran Sergeants and keep their Armoury access.
+  - ref: Emperor's Champion as a special character needing the opponent's consent
+    parent: emperors-champion (restrictions.opponent_consent)
+    note: In this list he is compulsory and needs no consent, even when special characters are otherwise not in use.

@@ -1,0 +1,76 @@
+# Imperial Guard: the army list printed in the 3rd edition rulebook (1998), printed pp. 236-245.
+# Third version of the Imperial Guard list in the BOK (after the 1999 and 2003 codexes).
+# Every number was read from the page images of the complete rulebook scan. In that scan the lists are
+# bound out of printed order: these pages are PDF pp. 222-231 (PDF page = printed page - 14).
+faction:
+  id: imperial-guard-rb3
+  name: Imperial Guard
+  kind: period
+  family: imperial-guard
+  source_label: "3rd ed. rulebook list"
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: -14}
+  strategy_rating: 1            # battle.strategy-ratings; the list prints none
+  pages: {officers_wargear_and_special_rules: 236, summary: 237, hq: 238, elites: 239, troops: "240-242", fast_attack: "242-243", heavy_support: "243-245", appendix: 245}
+
+army_rules:
+  - id: igr.command-structure
+    title: Imperial Guard Command Structure
+    page: 236
+    summary: Any Imperial Guard squad within 12 inches of a Command HQ or a Command Section may use that officer's Leadership for all its Leadership tests.
+    points:
+      - Only one Colonel may be chosen in an army of up to 3,000 points, however many HQ choices the scenario allows.
+    see_also: [morale.checks]
+  - id: igr.infantry-platoons
+    title: Imperial Guard Infantry Platoons
+    page: 236
+    summary: Infantry are bought as platoons - one Command Section and one to five Infantry squads. The whole platoon is a single Troops choice, but each squad and the Command Section deploy and fight as separate units.
+  - id: igr.weapon-teams
+    title: Imperial Guard Weapon Teams
+    page: 236
+    summary: A heavy weapon is crewed by two men, one firing and one carrying ammunition. The second man makes no difference to how the weapon moves or fires, and he may fire his own weapon in the same Shooting phase.
+  - id: igr.officers-wargear-list
+    title: Imperial Guard Officers Wargear List
+    page: 236
+    summary: Officers and characters allowed "choices from the Officers Wargear List" buy them at the prices in armoury.yaml. Frag and krak grenades may be taken on top of the normal allowance.
+  - id: igr.inspirational-leader
+    title: Inspirational Leader (Commissar)
+    page: 238
+    summary: A Commissar bought as an HQ choice must lead one of your Imperial Guard squads and cannot leave it during the battle. No more than one Commissar per squad.
+  - id: igr.regimental-standard
+    title: Regimental standard
+    page: 238
+    summary: Imperial Guard units with models within 12 inches of the standard bearer may re-roll failed Morale checks.
+    see_also: [morale.checks]
+  - id: igr.infiltrators
+    title: Infiltrators (Ratlings)
+    page: 239
+    summary: Ratlings may set up using the Infiltrators rule when the mission allows it. Otherwise they deploy normally.
+    see_also: [battle.infiltrators]
+  - id: igr.hunting-lance
+    title: Hunting Lance and Cavalry
+    page: 242
+    summary: Rough Riders are Cavalry. A model with a hunting lance doubles its Initiative when working out who strikes first; it wounds at the user's Strength and armour saves are taken as normal.
+    see_also: [unit-types.cavalry]
+  - id: igr.inferno-cannon
+    title: Inferno Cannon
+    page: 243
+    summary: Any squad that takes casualties from an inferno cannon hit must immediately fall back, as if it had just failed a Morale test.
+    see_also: [morale.fall-back]
+  - id: igr.chimera-transport
+    title: Chimera transport
+    page: 242
+    summary: A squad whose entry allows it may buy a Chimera for +95 points. It carries a full squad and one further passenger, and does not use a Force Organisation choice.
+  - id: igr.appendix-formations
+    title: Other company types (appendix)
+    page: 245
+    summary: Four variant detachments, usable only if the opponent agrees.
+    points:
+      - "Armoured Company: Leman Russ battle tanks may be taken as HQ and Troops as well as Heavy Support; nothing but armoured vehicles may be used."
+      - "Mechanised Infantry Company: Mortar, Anti-tank and Fire Support squads may also be mounted in Chimeras; every squad in the army must be in a Chimera, and foot troops with no such option may not be taken."
+      - "Rough Rider Company: Rough Rider squads are taken as platoons, led by a mounted Command Section (hunting lances, chainswords and laspistols) at +5 points per model, and a Command HQ at the same cost. No unmounted models. Mounted troops cannot use special or heavy weapons; optionally, mounted Mortar, Fire Support and Anti-tank squads cost +5 points per model and all their weapons, and any special weapons taken by Command units, become heavy weapons that cannot move and fire."
+      - "Storm Trooper Commando Force: every choice (HQ, Elites, Troops, Fast Attack, Heavy Support) must be a Storm Trooper squad. One squad may be led by a Colonel for +65 points. Allies from the Heroes of the Imperium list are allowed."
+
+judgement_calls:
+  - {page: 243, unclear: true, note: "The Anti-tank squad's cost column is headed Points/model but 30 is clearly the squad price, as for the Fire Support squad on p. 241; read as 30 per squad plus weapons."}
+  - {page: 240, unclear: true, note: "Infantry squad and Armoured Fist frag grenades are a flat +10 points for the squad; Command units and Rough Riders pay +1 per model. Both as printed."}
+  - {page: 238, unclear: true, note: "The Command HQ table gives Guardsmen as 'free': the 65 or 50 points buys the officer and his four Guardsmen."}

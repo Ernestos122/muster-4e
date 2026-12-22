@@ -1,0 +1,132 @@
+# Speed Freeks HQ (Codex Armageddon, p. 11). Numbers read from the page image at 190 dpi.
+# Two new entries (Nobz Warbike Mob; Kult of Speed Warboss from White Dwarf 270); the Warboss, the Big Mek and their bodyguards are the parent's with a
+# compulsory transport. Profiles, costs and options of those four are in ../orks/units-hq.yaml.
+# The Painboss is not in the list.
+units:
+  - id: warboss
+    name: Warboss
+    title: "Warboss (Codex Armageddon)"
+    slot: HQ
+    limit: "0-1"
+    page: 11
+    inherits: warboss
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      limit_note: "The parent makes the Warboss compulsory. Here the army must be led by a Warboss or a Big Mek, and may have both."
+      transport_added:
+        - {unit: wartrukk, points: 30, requires: {size_max: 10}}
+        - {unit: battlewagon, points: 120, requires: {size_max: 20}}
+      transport_required: true
+      rules_added: [sf.mount-up, sf.mobbing-up]
+    notes:
+      - He must ride in a wartrukk (+30 points, 10 models) or a Battlewagon (+120 points, 20 models), with or without a bodyguard. The size limits count him, his bodyguard and their Grots and squigs.
+      - A transport Battlewagon does not count against the 0-1 Heavy Support Battlewagon (Q&A).
+      - He may not ride in a looted vehicle in place of buying a wartrukk or Battlewagon (Q&A).
+      - "Q&A: he may ride a warbike using the rule in White Dwarf 270 (p. 89). That is the separate entry kult-of-speed-warboss below."
+
+  - id: warboss-bodyguard
+    name: Warboss's Bodyguard
+    title: "Warboss's Bodyguard (Codex Armageddon)"
+    slot: HQ
+    page: 11
+    inherits: warboss-bodyguard
+    replaces_parent: true
+    changes:
+      transport_changed:
+        - {unit: wartrukk, points: 30, requires: {size_max: 10, counting: "the Warboss, his bodyguard and all their Grots and squigs"}}
+        - {unit: battlewagon, points: 120, requires: {size_max: 20, counting: "the Warboss, his bodyguard and all their Grots and squigs"}}
+      transport_note: One vehicle for the Warboss and his bodyguard together; it is the Warboss's compulsory transport, not a second one.
+      rules_added: [sf.mount-up, sf.mobbing-up]
+      rules_removed: [ork.mobbing-up]
+
+  - id: big-mek
+    name: Big Mek
+    title: "Big Mek (Codex Armageddon)"
+    slot: HQ
+    limit: "0-1"
+    page: 11
+    inherits: big-mek
+    replaces_parent: true
+    changes:
+      transport_added:
+        - {unit: wartrukk, points: 30, requires: {size_max: 10}}
+        - {unit: battlewagon, points: 120, requires: {size_max: 20}}
+      transport_required: true
+      rules_added: [sf.mount-up, sf.mobbing-up]
+    notes:
+      - May lead the army in place of a Warboss.
+      - He must ride in a wartrukk (+30 points) or a Battlewagon (+120 points), with or without a bodyguard.
+
+  - id: big-mek-bodyguard
+    name: Big Mek's Bodyguard
+    title: "Big Mek's Bodyguard (Codex Armageddon)"
+    slot: HQ
+    page: 11
+    inherits: big-mek-bodyguard
+    replaces_parent: true
+    changes:
+      transport_changed:
+        - {unit: wartrukk, points: 30, requires: {size_max: 10}}
+        - {unit: battlewagon, points: 120, requires: {size_max: 20}}
+      transport_note: One vehicle for the Big Mek and his bodyguard together.
+      rules_added: [sf.mount-up, sf.mobbing-up]
+      rules_removed: [ork.mobbing-up]
+
+  - id: kult-of-speed-warboss
+    name: Kult of Speed Warboss
+    epithet: Warboss on a warbike
+    slot: HQ
+    limit: "0-1"
+    page: 89
+    pdf_page: 93
+    source: "White Dwarf 270 (UK), Chapter Approved, p. 89. Added to the HQ choices of the Speed Freeks list"
+    unit_type: bike
+    profiles:
+      - {name: Warboss, points: 105, WS: 5, BS: 2, S: 5, T: "4(5)", W: 3, I: 4, A: 4, Ld: 9, Sv: "6+/5+"}
+    size: {min: 1, max: 1}
+    equipment: [warbike, twin-linked-big-shoota]
+    options:
+      - {id: armoury, kind: armoury, who: any, groups: ["Warboss & Nobz"], armoury_excludes: [mega-armour]}
+      - {id: bodyguard, kind: retinue, unit: nobz-warbike-mob, note: "A Nobz Warbike Mob may be his bodyguard. It then takes no HQ choice of its own, and he and the mob are one unit."}
+    rules: [characters.types, unit-types.bikes, sf.warbikes, ork.short-ranged, ork.hard-to-hit, ork.speed-freeks, ork.power-of-the-waaagh, sf.one-warboss, sf.warboss-fights-from-the-saddle, sf.nobz-instant-death]
+    unit_rules:
+      - id: sf.one-warboss
+        title: One Warboss
+        page: 89
+        summary: No Ork army may field more than one Warboss of any type, so this entry and the ordinary Warboss cannot both be taken.
+      - id: sf.warboss-fights-from-the-saddle
+        title: Characters on warbikes
+        page: 89
+        summary: A character on a warbike fights normally from its back; he does not have to use the Psycho Blastas rule.
+        see_also: [ork.psycho-blastas]
+    notes:
+      - "105 points with warbike and twin-linked big shootas. Any Ork Armoury equipment except mega armour."
+      - An independent character unless he has a bodyguard.
+      - "All warbike special rules apply, the 5+ save among them (the second value in his Sv). He suffers instant death from an unsaved wound of Strength 8 or more."
+      - Unlike the ordinary Speed Freeks Warboss he needs no wartrukk or Battlewagon.
+
+  - id: nobz-warbike-mob
+    name: Nobz Warbike Mob
+    slot: HQ
+    page: 11
+    unit_type: bike
+    profiles:
+      - {name: Nobz, points: 45, WS: 4, BS: 2, S: 4, T: "4 (5)", W: 2, I: 3, A: 3, Ld: 7, Sv: "6+/5+"}
+    size: {min: 3, max: 5, text: "3-5 Nobz warbikes"}
+    equipment: [warbike, twin-linked-big-shoota]
+    options:
+      - {id: armoury, kind: armoury, who: any, groups: ["Warboss & Nobz"], armoury_excludes: [mega-armour]}
+    rules: [unit-types.bikes, sf.warbikes, ork.short-ranged, ork.hard-to-hit, ork.speed-freeks, ork.psycho-blastas, ork.power-of-the-waaagh, sf.nobz-instant-death]
+    unit_rules:
+      - id: sf.nobz-instant-death
+        title: Nobz on warbikes and instant death
+        page: 11
+        summary: A Nob on a warbike is killed outright by an unsaved wound from a hit of Strength 8 or more. The bike's extra point of Toughness does not protect him from instant death.
+        consistent_with: shooting.instant-death
+        see_also: [shooting.instant-death]
+    notes:
+      - An HQ choice in its own right, but it cannot be the army's leader - that must be a Warboss or a Big Mek.
+      - Every Nob may buy from the Ork Armoury; none may take mega armour.
+      - The second save value (5+) is the warbikes' Hard to Hit cover save, not armour.
+      - No option to strip the big shootas is printed for this mob.

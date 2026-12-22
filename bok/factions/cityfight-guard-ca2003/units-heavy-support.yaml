@@ -1,0 +1,8 @@
+# Cityfighting Imperial Guard Heavy Support (Chapter Approved 2003, p. 31). The parent entries with a 0-1
+# limit on each tank type. The Vanquisher is already 0-1 in the parent.
+units:
+  - {id: leman-russ, name: Leman Russ Battle Tank, title: "Leman Russ Battle Tank (Chapter Approved 2003)", slot: Heavy Support, limit: "0-1", page: 31, inherits: leman-russ, replaces_parent: true, changes: {limit: "0-1"}}
+  - {id: leman-russ-exterminator, name: Leman Russ Exterminator, title: "Leman Russ Exterminator (Chapter Approved 2003)", slot: Heavy Support, limit: "0-1", page: 31, inherits: leman-russ-exterminator, replaces_parent: true, changes: {limit: "0-1"}}
+  - {id: leman-russ-demolisher, name: Leman Russ Demolisher, title: "Leman Russ Demolisher (Chapter Approved 2003)", slot: Heavy Support, limit: "0-1", page: 31, inherits: leman-russ-demolisher, replaces_parent: true, changes: {limit: "0-1"}}
+  - {id: basilisk, name: Basilisk, title: "Basilisk (Chapter Approved 2003)", slot: Heavy Support, limit: "0-1", page: 31, inherits: basilisk, replaces_parent: true, changes: {limit: "0-1"}}
+  - {id: griffon, name: Griffon, title: "Griffon (Chapter Approved 2003)", slot: Heavy Support, limit: "0-1", page: 31, inherits: griffon, replaces_parent: true, changes: {limit: "0-1"}}

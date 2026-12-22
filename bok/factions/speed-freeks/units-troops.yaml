@@ -1,0 +1,84 @@
+# Speed Freeks Troops (Codex Armageddon, p. 11 list box). No Troops entry is printed in this book.
+# Warbikes, buggies and Trukk Boyz move here from Fast Attack; Tankbustas and Burna Boyz drop to 0-1 and
+# must ride in a wartrukk. Profiles, costs and options are in ../orks/units-fast-attack.yaml and
+# ../orks/units-troops.yaml. Slugga Boyz, Shoota Boyz, Stikk Bommas and Gretchin are not in the list.
+units:
+  - id: warbike-squadron
+    name: Warbike Squadron
+    title: "Warbike Squadron (Codex Armageddon)"
+    slot: Troops
+    page: 11
+    inherits: warbike-squadron
+    replaces_parent: true
+    changes:
+      slot: Troops
+      rules_added: [sf.warbikes]
+    notes:
+      - A Troops choice here; Fast Attack in Codex Orks. Nothing else changes.
+      - "Q&A: the psycho blasta attack may be passed up in favour of fighting normally."
+
+  - id: warbuggies-wartraks
+    name: Warbuggies/Wartraks
+    title: "Warbuggies/Wartraks (Codex Armageddon)"
+    slot: Troops
+    page: 11
+    inherits: warbuggies-wartraks
+    replaces_parent: true
+    changes:
+      slot: Troops
+      required_upgrades: [{item: grot-riggers, points: 2, per: vehicle}]
+      upgrades_added: [armoured-top, force-field]
+    notes:
+      - A Troops choice here; Fast Attack in Codex Orks.
+      - Each vehicle must buy Grot riggers, so the cheapest buggy is 30 + 8 + 2 = 40 points.
+
+  - id: trukk-boyz
+    name: Trukk Boyz
+    title: "Trukk Boyz (Codex Armageddon)"
+    slot: Troops
+    page: 11
+    inherits: trukk-boyz
+    replaces_parent: true
+    changes:
+      slot: Troops
+      rules_added: [sf.mount-up, sf.mobbing-up]
+      rules_removed: [ork.mobbing-up]
+    notes:
+      - A Troops choice here; Fast Attack in Codex Orks. Their compulsory wartrukk is as the parent's, plus Grot riggers.
+
+  - id: tankbustas
+    name: Tankbustas
+    title: "Tankbustas (Codex Armageddon)"
+    slot: Troops
+    limit: "0-1"
+    page: 11
+    inherits: tankbustas
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      transport_added:
+        - {unit: wartrukk, points: 30, requires: {size_max: 10}}
+      transport_required: true
+      rules_added: [sf.mount-up, sf.mobbing-up]
+      rules_removed: [ork.mobbing-up]
+    notes:
+      - 0-1 here (0-2 in Codex Orks). Must ride in a wartrukk at +30 points; no Battlewagon option.
+
+  - id: burna-boyz
+    name: Burna Boyz
+    title: "Burna Boyz (Codex Armageddon)"
+    slot: Troops
+    limit: "0-1"
+    page: 11
+    inherits: burna-boyz
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      transport_added:
+        - {unit: wartrukk, points: 30, requires: {size_max: 10}}
+      transport_required: true
+      rules_added: [sf.mount-up, sf.mobbing-up]
+      rules_removed: [ork.mobbing-up]
+    notes:
+      - 0-1 here (0-2 in Codex Orks). Must ride in a wartrukk at +30 points; no Battlewagon option.
+      - The wartrukk carries 10 models, so a mob led by a Mekboy can have at most nine Burna Boyz.

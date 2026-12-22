@@ -1,0 +1,34 @@
+# Armageddon Ork Hunters HQ (Chapter Approved 2003, p. 21). Profiles, prices and options are in
+# ../catachans/units-hq.yaml; only what the article changes is recorded here.
+units:
+  - id: ork-hunters-command-hq
+    name: Ork Hunters Command HQ
+    slot: HQ
+    limit: "1"
+    page: 21
+    inherits: deathworld-command-hq
+    replaces_parent: true
+    changes:
+      name: Ork Hunters Command HQ
+      rules_removed: [cat.deathworld-veterans]
+      rules_added: [aoh.jungle-fighters, aoh.ork-hunters, aoh.to-know-the-enemy]
+      options_removed: [straken]
+      options_added:
+        - {id: ork-weapons, kind: add, who: {named: Officer}, choices: [{item: choppa, points: 2}, {item: slugga, points: 1}, {item: shoota, points: 1}], note: "Characters only, in addition to the Codex Imperial Guard armoury."}
+    notes:
+      - Straken is not part of this list.
+
+  - id: commissar
+    name: Commissar
+    title: "Commissar (Chapter Approved 2003)"
+    slot: HQ
+    limit: "0-5"
+    page: 21
+    inherits: commissar
+    replaces_parent: true
+    changes:
+      options_added:
+        - {id: ork-weapons, kind: add, who: {models: 1}, choices: [{item: choppa, points: 2}, {item: slugga, points: 1}, {item: shoota, points: 1}], unclear: true, note: "Offered to 'Armageddon Ork Hunters characters'; whether a Commissar counts is not stated."}
+    notes:
+      - "Printed as '0-5 Commissars (see Codex Imperial Guard)'."
+      - "The Catachans 'Oops, Sorry Sir' rule is read as still applying (see unclear_values in faction.yaml)."

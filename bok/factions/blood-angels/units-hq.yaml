@@ -1,0 +1,218 @@
+# Blood Angels HQ (Codex Blood Angels, pp. 5-6). All numbers read from page images.
+# `inherits` entries change a parent Space Marines unit; `changes` holds only what differs.
+# Blood Angels characters take wargear from the Space Marine and Blood Angels Armouries together.
+units:
+  - id: commander
+    name: Blood Angels Hero
+    slot: HQ
+    page: 5
+    inherits: commander
+    replaces_parent: true
+    changes:
+      name: Blood Angels Hero
+      profiles:                     # replace the parent's Captain and Master
+        - {name: Leader, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+        - {name: Commander, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+        - {name: Force Commander, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", printed: {Ld: 9}, errata: "Q&A v1.0: the printed Ld 9 is a mistake; a Force Commander is Ld 10"}
+      options_removed: [command-squad]
+      options_added:
+        - {id: honour-guard, kind: retinue, choices: [{unit: honour-guard}]}
+      armoury_lists: [space-marines, blood-angels]
+    notes:
+      - Treated as the parent Commander in every way the supplement does not change.
+      - The three printed profiles and costs are the same as the 1998 Codex Space Marines Heroes, whose Force Commander is Ld 10 (codex-space-marines-3e p. 7).
+      - May be accompanied by an Honour Guard instead of a Command squad; together they are one HQ choice.
+
+  - id: chaplain
+    name: Blood Angels Chaplain
+    slot: HQ
+    page: 5
+    inherits: chaplain
+    replaces_parent: true
+    changes:
+      name: Blood Angels Chaplain
+      profiles:                     # replaces the parent's Reclusiarch and Master of Sanctity
+        - {name: Chaplain, points: 180, points_note: "Includes his D3+3 Death Company Space Marines", WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+      options_removed: [command-squad]
+      options_added:
+        - {id: death-company, kind: retinue, required: true, points: 0, choices: [{unit: death-company}], models: "D3+3"}
+      armoury_lists: [space-marines, blood-angels]
+      rules_added: [ba.chaplain-death-company]
+    notes:
+      - Never has an Honour Guard.
+      - Carries the parent Chaplain's crozius arcanum and rosarius. The 1998 Chaplain cost 70 points with both included (codex-space-marines-3e p. 7), so 110 of the 180 points are the Death Company.
+      - If the Death Company take jump packs the Chaplain must have one too. The entry gives no free pack; Lemartes pays +20 points for his, the parent Armoury price.
+      - Two Chaplains taken as two HQ choices, with both their Death Company contingents, form a single unit (Q&A).
+    unit_rules:
+      - id: ba.chaplain-death-company
+        title: Death Company
+        page: 5
+        summary: The Chaplain is always accompanied by D3+3 Death Company Space Marines, who are joined by any others generated before the battle.
+        see_also: [ba.death-company]
+
+  - id: librarian
+    name: Blood Angels Librarian
+    slot: HQ
+    page: 5
+    inherits: librarian
+    replaces_parent: true
+    changes:
+      name: Blood Angels Librarian
+      profiles:                     # replaces the parent's Codicier and Epistolary
+        - {name: Librarian, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+      equipment: []                 # replaces the parent's force weapon and psychic hood; see equipment_basis
+      options_removed: [command-squad, psychic-power]
+      options_added:
+        - {id: honour-guard, kind: retinue, choices: [{unit: honour-guard}]}
+        - id: psychic-power
+          kind: psychic
+          text: "Has Quickening in place of the normal Librarian power."
+          powers: [quickening]
+          title: Blood Angels Librarian and the parent power list
+          unclear: true
+          note: The supplement gives the Librarian Quickening and nothing else; the 1998 codex had no list of powers to buy. Reading used - Quickening only, and the 4th edition parent's purchasable powers are not available.
+      armoury_lists: [space-marines, blood-angels]
+      armoury_also_allowed: [force-weapon, psychic-hood]     # 'Librarians only' items, priced in armoury.yaml (parent_1998_items)
+    equipment_basis:
+      title: Blood Angels Librarian starting equipment
+      source: "Codex Space Marines 3rd ed. p. 7: the 60-point Librarian has no standard equipment; force weapon (40) and psychic hood (25) are bought from the Armoury, p. 6. Confirmed against the space-marines-3e list"
+    notes:
+      - Treated as the parent Librarian in every way the supplement does not change.
+      - The printed profile and cost are the same as the 1998 Codex Space Marines Librarian.
+      - A Librarian who joins the Death Company still takes Psychic tests normally (Q&A).
+
+  - id: sanguinary-high-priest
+    name: Sanguinary High Priest
+    slot: HQ
+    limit: "0-1"
+    page: 5
+    unit_type: infantry
+    profiles:
+      - {name: High Priest, points: 75, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all, lists: [space-marines, blood-angels], also_allowed: "'Apothecary only' items (exsanguinator, reductor)"}
+      - {id: honour-guard, kind: retinue, choices: [{unit: honour-guard}]}
+    rules: [characters.types, ba.sanguinius-chosen, ba.honour-guard]
+    notes:
+      - An independent character unless accompanied by an Honour Guard; with one, they are a single HQ choice.
+      - May lead the Death Company if he has no Honour Guard.
+      - The book prints no starting equipment; everything is bought from the Armouries.
+    unit_rules:
+      - id: ba.sanguinius-chosen
+        title: Sanguinius' Chosen
+        page: 5
+        summary: Blood Angels models within 6" of the High Priest re-roll missed close combat to-hit rolls in a turn in which they charge.
+        points:
+          - No effect when the Blood Angels are charged, or in later rounds of a combat.
+
+  - id: honour-guard
+    name: Blood Angels Honour Guard
+    slot: HQ
+    slot_note: Taken with a Hero, Librarian or Sanguinary High Priest (or Dante, Corbulo, Mephiston, Tycho); counts as part of that character's HQ choice. Replaces the Space Marine Command squad.
+    page: 6
+    led_by: [commander, librarian, sanguinary-high-priest, dante, corbulo, mephiston, tycho]
+    unit_type: infantry
+    profiles:
+      - {name: Veteran Space Marine, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+12", upgrade_cost: 12, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Veteran Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: flamer, points: 3}, {item: plasma-gun, points: 6}, {items: [plasma-pistol, close-combat-weapon], points: 5}, {item: meltagun, points: 10}]
+      - {id: power-weapon, kind: swap, who: any, gives_up: [close-combat-weapon], takes: [power-weapon], points_per_model: 10, requires: {equipment: close-combat-weapon}}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4}
+      - {id: veteran-sergeant, kind: upgrade, who: {models: 1}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 12, unlocks: armoury}
+      - id: sanguinary-priest
+        kind: upgrade
+        who: {models: 1}
+        becomes: Sanguinary Priest
+        points: 0
+        points_note: &free_upgrade "No cost is printed, here or for the same upgrades in the 1998 Command squad entry (codex-space-marines-3e p. 8). The upgrade is free; the specialist's gear is bought from the Armouries"
+        unlocks: armoury
+        also_allowed: "'Apothecary only' items (exsanguinator, reductor)"
+      - id: techmarine
+        kind: upgrade
+        who: {models: 1}
+        becomes: Techmarine
+        points: 0
+        points_note: *free_upgrade
+        unlocks: armoury
+        also_allowed: "'Techmarines only' items (servo-arm, signum)"
+      - id: standard-bearer
+        kind: upgrade
+        who: {models: 1}
+        becomes: Standard Bearer
+        points: 0
+        points_note: *free_upgrade
+        unlocks: armoury
+        also_allowed: "'Standard Bearer only' items (holy-shroud, grail, chapter-banner)"
+      - {id: squad-honours, kind: add, who: all, except: Veteran Sergeant, takes: [terminator-honours], points_per_model: 10, requires: {option: veteran-sergeant, leader_has: terminator-honours}}
+      - {id: jump-packs, kind: add, who: all, takes: [jump-pack], points_per_model: 10, requires: {without: transport, leader_has: jump-pack}, effect: "Unit type becomes jump-infantry; may Deep Strike"}
+    transport:
+      - {unit: rhino, points: 65, printed: {points: 50}, errata: "Q&A v1.0: should be the Blood Angels Rhino cost of 65; it has the over-charged engine"}
+      - {unit: razorback, points: 85, printed: {points: 70}, errata: "Q&A v1.0: should be the Blood Angels Razorback cost of 85; it has the over-charged engine"}
+      - {unit: land-raider, points: 250}
+    rules: [usr.and-they-shall-know-no-fear, ba.honour-guard, ba.veteran-sergeants]
+    notes:
+      - The Sanguinary Priest, Techmarine and Standard Bearer may each take equipment from both Armouries. They have no profile of their own and use the Veteran Space Marine line.
+      - Their restricted items (reductor, servo-arm, signum) are not sold in the 4th edition parent Armoury; armoury.yaml carries provisional 1998 prices for them.
+      - Weapon and upgrade costs here match the 1998 Command squad (Bodyguard 18, Veteran Sergeant +12, flamer +3, plasma gun +6, meltagun +10).
+      - A Techmarine with a jump pack may not have a servo-arm.
+      - "Squad Terminator Honours need two things: a Veteran Sergeant in the squad, and a leading Hero, Librarian or Sanguinary High Priest who has Terminator Honours himself."
+      - Jump packs need a leading character who has a jump pack, and a squad without a transport.
+      - The book does not limit the transports by squad size; the parent vehicle capacities apply (Rhino 10, Razorback 6, Land Raider 10).
+      - No drop pod option is printed for this unit.
+
+  - id: death-company
+    name: Death Company
+    title: "Death Company (Codex Blood Angels)"
+    slot: HQ
+    slot_note: Printed in the HQ section. Costs no points and uses no Force Organisation choice of its own; with a Chaplain it is part of his HQ choice. Deploys as Elites where a mission deploys by slot.
+    deploys_as: Elites
+    limit: "1 per army"
+    page: 6
+    led_by: [chaplain, lemartes, sanguinary-high-priest]
+    unit_type: infantry
+    profiles:
+      - {name: Death Company, points: 0, points_note: "Printed as 'free'", WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 0, max: null, text: "Random: one or more models from each squad that rolls 4+, plus D3+3 if the army has a Chaplain"}
+    generated:
+      rule: ba.death-company
+      when: Before deployment
+      per_squad_d6: {"1-3": 0, "4-5": 1, "6": "1 and roll again"}
+      with_chaplain: "D3+3 extra models"
+      with_lemartes: "D3+3 extra models for +120 points"
+    equipment: [frag-grenades]
+    options:
+      - {id: weapons, kind: choose, who: any, required: true, points: 0, choices: [{item: bolter}, {items: [bolt-pistol, close-combat-weapon]}]}
+      - {id: veteran-sergeant-weapons, kind: choose, who: {named: Veteran Sergeant}, points: 0, choices: [{items: [bolt-pistol, power-weapon]}, {items: [bolt-pistol, power-fist]}], requires: {origin: "a Veteran Sergeant who joined the Death Company"}}
+      - {id: jump-packs, kind: add, who: all, takes: [jump-pack], points_per_model: 0, excludes: {option: rhino}, effect: "Unit type becomes jump-infantry; may Deep Strike"}
+      - {id: rhino, kind: transport, who: all, points: 0, choices: [{unit: rhino}], excludes: {option: jump-packs}}
+    rules: [ba.death-company, ba.red-thirst, usr.fearless, ba.ignore-injury]
+    notes:
+      - "Fearless as printed is wider than the 4th edition rule: the unit passes every Leadership test it has to take, not only Morale checks, and ignores anything that would make it fall back automatically. A character who joins shares this, but still takes Psychic tests (Q&A). The 4th edition rule is the definitive one."
+      - Choose jump packs or the Rhino before each game, after generating the unit. Only one Rhino is ever given; models that do not fit in it are lost (Q&A).
+      - The free Rhino is a Blood Angels Rhino with over-charged engines.
+      - Jump packs let the unit Deep Strike where the mission allows it.
+    unit_rules:
+      - id: ba.red-thirst
+        title: The Red Thirst
+        page: 6
+        summary: Only a Blood Angels Chaplain, or a Sanguinary High Priest without an Honour Guard, may lead the Death Company. Without one of them it must move towards the nearest enemy unit as fast as it can and must assault if able.
+      - id: ba.ignore-injury
+        title: Ignore injury
+        page: 6
+        summary: When a Death Company model loses a wound roll a D6; on 4+ the wound is ignored.
+        points:
+          - No roll against weapons that cause Instant Death.
+          - No roll against close combat weapons that allow no armour save, such as power weapons, power fists and Dreadnought close combat weapons.
+        edition_note: Works the same way as 4th edition Feel No Pain.
+        see_also: [usr.feel-no-pain, shooting.instant-death]

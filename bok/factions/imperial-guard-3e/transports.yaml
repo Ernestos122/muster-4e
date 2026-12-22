@@ -1,0 +1,35 @@
+# Imperial Guard transport (Codex Imperial Guard 3rd ed., 1999, p. 17). Numbers read from the page image.
+# A Chimera is always bought as a transport upgrade for another unit (+70 points plus its weapons),
+# uses no Force Organisation slot and may only carry that unit and independent characters who join it.
+units:
+  - id: chimera
+    name: Chimera
+    title: "Chimera (Codex Imperial Guard 1999)"
+    slot: Transport
+    page: 17
+    unit_type: vehicle
+    vehicle:
+      points: 70
+      points_note: "Plus weapons: at least 80 with the compulsory turret weapon"
+      front: 12
+      side: 10
+      rear: 10
+      BS: 3
+      type: [tank]
+      crew: Imperial Guard
+      transport: 12
+    missing_data:
+      - name: Chimera fire points and access points
+        fire_points: "Six hull lasguns, plus one model from the top hatch"
+        access_points: "The ramp at the rear of the hull"
+        source: "Not printed in the 1999 codex; Codex Armageddon p. 29 prints them for the same vehicle (see the steel-legion list), and the 2003 codex agrees"
+    equipment: []
+    options:
+      - {id: turret-weapon, kind: add, required: true, choices: [{item: multi-laser, points: 10}, {item: heavy-flamer, points: 10}, {item: heavy-bolter, points: 10}]}
+      - {id: hull-weapon, kind: add, choices: [{item: heavy-bolter, points: 5}, {item: heavy-flamer, points: 5}], note: "Optional: the entry says it 'may also have' a hull weapon"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [camo-netting, extra-armour, hunter-killer-missile, improved-comms, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers]}
+    rules: [vehicles.transports]
+    notes:
+      - Carries up to twelve models. Ogryns and models in Terminator armour count as two each.
+      - Units that may buy one are command-platoon (the Command HQ), infantry-platoon (the Command Section), hardened-veterans, storm-troopers, ogryns, armoured-fist-squad (compulsory) and last-chancers.
+      - No mine sweeper or crew escape mechanism for a Chimera in this book.

@@ -1,0 +1,14 @@
+# Invasion Force Fast Attack (Citadel Journal 41, p. 3).
+units:
+  - id: additional-purestrain-genestealer-broods
+    name: Additional Purestrain Genestealer Broods
+    slot: Fast Attack
+    page: 3
+    inherits: genestealers
+    same_as: purestrain-genestealer-brood
+    changes:
+      slot_changed: {from: Elites, to: Fast Attack}
+      rules_removed: [gc.master-predator, gc.hive-mind-link]
+      rules_added: [gif.invasion-genestealers, gif.infiltrate, gif.bio-options]
+    notes:
+      - Chosen exactly as the Troops entry (units-troops.yaml), Bio options included; only the Force Organisation slot differs.

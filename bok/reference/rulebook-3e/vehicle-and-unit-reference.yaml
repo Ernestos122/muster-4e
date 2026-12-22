@@ -1,0 +1,66 @@
+# Unit and vehicle reference values printed in the scanned part of the 3rd edition rulebook
+# (pp. 1-163). The army lists (p. 166 onwards) are NOT in the scan, so there are no army-list
+# profile tables here: only the examples and charts printed in the rules and battles sections.
+# Every number was read from the page image. Where a codex in the BOK gives a value for the
+# same unit, the codex is authoritative: these are rulebook examples.
+source: {book: core-rulebook-3e, pdf_page_offset: 0}
+
+# Full characteristic profiles (p. 39: the only two complete statlines in the scan).
+unit_profiles:
+  - {id: dark-eldar-warrior, name: Dark Eldar, army: dark-eldar, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+", points: null, page: 39, note: "Row label is 'Dark Eldar'; the text calls it a Dark Eldar warrior in mesh armour."}
+  - {id: space-marine, name: Space Marine, army: space-marines, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+", points: null, page: 39}
+
+# Single characteristics stated in rules examples (not full profiles).
+partial_profiles:
+  - {id: space-marine-commander, name: Space Marine commander, army: space-marines, T: 4, W: 2, page: 53, note: "From the instant death example."}
+  - {id: ork-nob, name: Ork Nob, army: orks, T: 4, W: 2, page: 53, note: "From the multiple wounds example."}
+  - {id: ork-average, name: "Orks (typical warrior)", army: orks, Ld: 7, Sv: "6+", page: "39, 54", note: "Leadership 7 described as average for Orks (p. 39); 'Orks (save 6)' in the cover example (p. 54)."}
+  - {id: human-average, name: "Human warriors (typical)", army: null, Ld: 7, page: 39, note: "Leadership 7 described as average for human warriors."}
+
+# ARMOUR VALUES table (p. 86), read at 200 dpi. The table prints no army names: `army` is our
+# attribution from the vehicle name. The table's second panel (the D6 score a Strength 9
+# lascannon needs to penetrate each facing) agrees with every value below, which confirms the read.
+vehicle_armour:
+  - {id: land-raider, name: Land Raider, army: space-marines, front: 14, side: 14, rear: 14, lascannon_to_penetrate: {front: "6", side: "6", rear: "6"}, points: null, page: 86}
+  - {id: leman-russ, name: Leman Russ, army: imperial-guard, front: 14, side: 12, rear: 10, lascannon_to_penetrate: {front: "6", side: "4+", rear: "2+"}, points: null, page: 86}
+  - {id: chimera, name: Chimera, army: imperial-guard, front: 12, side: 10, rear: 10, lascannon_to_penetrate: {front: "4+", side: "2+", rear: "2+"}, points: null, page: 86}
+  - {id: rhino, name: Rhino, army: space-marines, front: 11, side: 11, rear: 10, lascannon_to_penetrate: {front: "3+", side: "3+", rear: "2+"}, points: null, page: 86}
+  - {id: predator, name: Predator, army: space-marines, front: 13, side: 11, rear: 10, lascannon_to_penetrate: {front: "5+", side: "3+", rear: "2+"}, points: null, page: 86, note: "Also shown on the p. 86 facing diagram (front 13, side 11, rear 10) and in the p. 85 example."}
+  - {id: land-speeder, name: Land Speeder, army: space-marines, front: 10, side: 10, rear: 10, lascannon_to_penetrate: {front: "2+", side: "2+", rear: "2+"}, points: null, page: 86}
+  - {id: dreadnought, name: Dreadnought, army: space-marines, front: 12, side: 12, rear: 10, lascannon_to_penetrate: {front: "4+", side: "4+", rear: "2+"}, points: null, page: 86, note: "Row says only 'Dreadnought'; attributed to Space Marines because the vehicle pages illustrate the Space Marine Dreadnought. It may not apply to other armies' Dreadnoughts."}
+  - {id: war-buggy-trak, name: War Buggy/Trak, army: orks, front: 10, side: 10, rear: 10, lascannon_to_penetrate: {front: "2+", side: "2+", rear: "2+"}, points: null, page: 86}
+  - {id: falcon, name: Falcon Grav Tank, army: eldar, front: 12, side: 12, rear: 10, lascannon_to_penetrate: {front: "4+", side: "4+", rear: "2+"}, points: null, page: 86}
+  - {id: wave-serpent, name: Wave Serpent, army: eldar, front: 14, side: 14, rear: 10, lascannon_to_penetrate: {front: "6", side: "6", rear: "2+"}, points: null, page: 86, note: "14/14/10 is what this table prints (both panels agree). Use the Eldar codex value where it differs."}
+  - {id: vyper, name: Vyper, army: eldar, front: 10, side: 10, rear: 10, lascannon_to_penetrate: {front: "2+", side: "2+", rear: "2+"}, points: null, page: 86}
+
+# Fixed defences with armour values (Battles Book).
+fortification_armour:
+  - {id: bunker, name: Bunker, front: 13, side: 13, rear: 13, page: 133, note: "Counts as an immobile vehicle; uses its own damage tables."}
+  - {id: tank-trap, name: Tank trap section, front: 10, side: 10, rear: 10, page: 135, note: "Any penetrating hit removes the section; glancing hits have no effect."}
+
+# VEHICLE LEADERSHIP VALUES (p. 162). Used in the campaign rules when a vehicle has to take a
+# Leadership test for a change of equipment; vehicles have no Ld on their own profiles.
+vehicle_leadership:
+  - {army: chaos-space-marines, name: Chaos, Ld: 8, page: 162}
+  - {army: dark-eldar, name: Dark Eldar, Ld: 8, page: 162}
+  - {army: eldar, name: Eldar, Ld: 8, page: 162}
+  - {army: imperial-guard, name: Imperial Guard, Ld: 7, page: 162}
+  - {army: orks, name: Orks, Ld: 7, page: 162}
+  - {army: sisters-of-battle, name: Sisters of Battle, Ld: 8, page: 162}
+  - {army: space-marines, name: Space Marines, Ld: 8, page: 162}
+vehicle_leadership_note: "Tyranids are not on the list (the table has seven rows)."
+
+# Example unit costs from the experience rules (p. 161). These are worked examples, not
+# army-list entries, but they are the only points values printed in the scan.
+example_unit_points:
+  - {name: "10 Imperial Guard", army: imperial-guard, models: 10, points: 50, per_1000_experience: 5, by_experience_band: [50, 55, 60, 65], page: 161}
+  - {name: "10 Eldar Guardians", army: eldar, models: 10, points: 80, per_1000_experience: 8, by_experience_band: [80, 88, 106, 114], page: 161, unclear: true, note: "Read clearly as 80, 88, 106, 114. The last two do not follow the stated +8 per band (which gives 96 and 104): recorded as printed; looks like a misprint in the book."}
+  - {name: "10 Orky Bommas", army: orks, models: 10, points: 100, per_1000_experience: 10, by_experience_band: [100, 110, 120, 130], page: 161, note: "Unit name as printed."}
+  - {name: "10 Space Marines", army: space-marines, models: 10, points: 150, per_1000_experience: 15, by_experience_band: [150, 165, 180, 195], page: 161}
+example_unit_points_note: "Bands are 0-999, 1,000-1,999, 2,000-2,999 and 3,000-3,999 experience points; cost rises 10% of the basic cost per band."
+
+# Profile tables the scan does not contain.
+not_in_scan:
+  - {id: army-list-profiles, what: "Unit statlines, vehicle profiles and points for all nine army lists", placeholder: true, needs: "3rd edition rulebook army lists (printed p. 166 onwards), not in this scan"}
+
+counts: {unit_profiles: 2, partial_profiles: 4, vehicle_armour: 11, fortification_armour: 2, vehicle_leadership: 7, example_unit_points: 4}

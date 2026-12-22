@@ -1,0 +1,99 @@
+# Genestealer Cult Elites (Genestealer Cult list, p. 9). All numbers read from the page image
+# (100 dpi scan, tables and cost lines checked at 400% zoom).
+units:
+  - id: genestealers
+    name: Genestealers
+    slot: Elites
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Genestealer, points: 16, WS: 6, BS: 0, S: 4, T: 4, W: 1, I: 6, A: 2, Ld: 10, Sv: "6+", printed_Sv: "5+", errata: "Citadel Journal 41 p. 3 (errata to part one): the save should be 6+, not the 5+ printed on p. 9"}
+    size: {min: 3, max: 12, text: "3-12 Purestrain Genestealers"}
+    equipment: [rending-claws]
+    options: []
+    rules: [gc.rending-claws, gc.master-predator, gc.hive-mind-link]
+    unit_rules:
+      - id: gc.master-predator
+        title: Master Predator
+        summary: In the Shooting phase the brood either moves an extra D6", ignoring terrain modifiers, or stays where it is and gains a 5+ cover save even in the open. It also rolls an extra D6 when moving through terrain.
+        points:
+          - The cover save is not available while the brood is in close combat.
+          - "A brood that takes the cover save counts as being in cover, so it gets the defender's benefit of cover if assaulted in that turn or the next."
+          - "The extra move works like Fleet (usr.fleet)."
+          - Not for the Patriarch or his bodyguard (gc.patriarch-bulk).
+        unclear: true
+        note: "'Remain stationary' is not defined. Reading used: the brood did not move in that turn's Movement phase and does not run."
+        see_also: [usr.fleet, usr.move-through-cover, shooting.cover-saves, assault.cover, movement.difficult-terrain]
+      - id: gc.hive-mind-link
+        title: Hive Mind Link
+        summary: When the Reserves rules are in use, the Cult player brings each Genestealer brood on in any turn after the first that he chooses, without rolling.
+        points:
+          - A brood not brought on by the end of the game counts as destroyed for victory purposes.
+          - Not for the Patriarch or his bodyguard (gc.patriarch-bulk).
+        see_also: [battle.mission-special-rules, battle.victory-points]
+    notes:
+      - Genestealer broods never ride in Cult vehicles (gc.transport-restrictions).
+      - Genestealer broods do not test for They Killed the Father, and Our Father Watches Us names Brood Brother units only.
+      - "Minimum brood is 3 here; Codex Tyranids (2001) has 6-12 at the same 16 points."
+
+  - id: genestealer-hybrids
+    name: Genestealer Hybrids
+    slot: Elites
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Hybrid Neophyte, points: 12, WS: 4, BS: 2, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 8, Sv: "5+"}
+      - {name: Hybrid Acolyte, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 20, text: "5-20 Genestealer Hybrids, any mix of Acolytes and Neophytes"}
+    composition:
+      - {profile: Hybrid Neophyte, min: 0, max: 20}
+      - {profile: Hybrid Acolyte, min: 0, max: 20}
+    equipment: [flak-armour]
+    options:
+      - id: basic-weapon
+        kind: add
+        who: any
+        required: true
+        note: "Lasgun, autogun or shotgun; any member may instead carry a close combat weapon and a laspistol or autopistol, free"
+        choices:
+          - {item: lasgun, points: 0}
+          - {item: autogun, points: 0}
+          - {item: shotgun, points: 0}
+          - {items: [close-combat-weapon, laspistol], points: 0}
+          - {items: [close-combat-weapon, autopistol], points: 0}
+      - id: bolt-pistol
+        kind: swap
+        who: any
+        gives_up: []
+        gives_up_one_of: [laspistol, autopistol]
+        requires: {basic_weapon_includes: pistol}
+        choices: [{item: bolt-pistol, points: 2}]
+      - id: special-or-heavy-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up_basic_weapon: true
+        choices:
+          - {item: lascannon, points: 35}
+          - {item: autocannon, points: 25}
+          - {item: multi-melta, points: 40, max_per_unit: 1}
+          - {item: missile-launcher, points: 25}
+          - {item: plasma-cannon, points: 40, max_per_unit: 1}
+          - {item: heavy-stubber, points: 15}
+          - {item: heavy-bolter, points: 20}
+          - {item: flamer, points: 9}
+          - {item: grenade-launcher, points: 12}
+          - {item: plasma-gun, points: 14}
+          - {item: meltagun, points: 14}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: leader, kind: upgrade, who: {models: 1}, becomes: Unit Leader, points: 0, unlocks: armoury, wargear_points_cap: 25, note: "No cost and no change of profile are printed; the leader gains Armoury access"}
+    transport:
+      - {unit: cult-truck, points: 20, requires: {size_max: 12}}
+    rules: [gc.they-killed-the-father, gc.upgrades-go-to-squad-members]
+    notes:
+      - "Heavy weapons here are carried by single models; the entry does not mention two-man teams."
+      - "The grenade line reads 'Frag Grenades or Krak Grenades' after 'any of the following'; both are encoded as separate options."
+      - Our Father Watches Us is worded for Brood Brother units; the Hybrids entry is not one of them, but They Killed the Father does name Hybrid broods.
+      - "Unlike the Brood Brother units, the leader here is one of the unit's own Hybrids, not an added model (compare gc.hybrid-leaders)."
+    unclear: true
+    note: "The grenade wording mixes 'any of' with 'or'. Reading used: the unit may take either or both, as in the other entries."

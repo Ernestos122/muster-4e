@@ -1,0 +1,11 @@
+# Cadian Shock Troops weapons (Codex Eye of Terror, pp. 37-38). Profiles read from the page images.
+# Only what this book prints is listed; every other weapon uses the profile in
+# ../imperial-guard-3e/weapons.yaml.
+ranged:
+  - {id: demolition-charge, name: Demolition charge, page: 37, range: 6, S: 8, AP: 2, type: Ordnance, printed: {notes: Ordnance}, traits: [weapons.ordnance], one_shot: true, may_move_and_fire: true,
+     note: "Uses the ordnance blast marker and scatters. One per unit per turn; one-shot (wargear.yaml)"}
+  - {id: lightning-arc, name: Lightning arc (psychic power), page: 38, range: 24, S: 3, AP: 6, type: "Heavy D6", psychic: true, note: "Sanctioned Psyker power 4; needs a Psychic test"}
+referenced:
+  - {id: matched-hellpistols, name: Two matched hellpistols (Creed), page: 40, profile_as: hellpistol, traits: [weapons.twin-linked], note: "Fire as a twin-linked hellpistol; no separate profile is printed"}
+close_combat:
+  - {id: psychic-lash, page: 38, psychic: true, note: "Sanctioned Psyker power 5: D3 attacks at Strength 3, wounds ignore armour saves"}

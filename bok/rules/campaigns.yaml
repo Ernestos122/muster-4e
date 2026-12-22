@@ -1,0 +1,400 @@
+# BOK rules reference: Campaigns (Warhammer 40,000 4th edition rulebook,
+# printed pp. 230-257). Campaign formats, master rosters, Experience Points,
+# Battle Honours tables and the Battle of Phoenix Island node campaign.
+# The Experience system is what a campaign tracker needs: awards per battle,
+# the 1,000-point battle honour threshold and the 3,000-point Elite threshold.
+
+chapter:
+  id: campaign
+  title: Campaigns
+  source: {book: core-rulebook-4e, pages: "230-257"}
+  sequence:
+    - {step: 1, rule: campaign.overview}
+    - {step: 2, rule: campaign.rosters}
+    - {step: 3, rule: campaign.earning-experience}
+    - {step: 4, rule: campaign.effects-of-experience}
+    - {step: 5, rule: campaign.battle-honours}
+  skipped_pages:
+    - {pages: "238-241", reason: "Showcase campaign armies (Blackfang task force, Waaagh! Gazbag): army photographs and equipment lists, no rules"}
+    - {pages: "245 (lower half)", reason: "Blank unit roster card for photocopying; its fields are listed in campaign.unit-roster-card"}
+    - {pages: "246 (lower half), 247, 249", reason: "Campaign modelling: example models for each battle honour"}
+    - {pages: "250 (top)", reason: "Phoenix Island background text"}
+    - {pages: "254-255", reason: "Example Ork and Imperial Guard armies for Phoenix Island: photographs and equipment lists"}
+    - {pages: "256-257", reason: "Phoenix Island multi-purpose terrain: modelling article"}
+
+rules:
+  # ----------------------------------------------------------- campaign types
+  - id: campaign.overview
+    title: Campaign types
+    page: 230
+    summary: A campaign links games so that each result matters; the book describes five formats and a set of optional tools (master rosters, Experience Points, battle honours) to mix as the players like.
+    table:
+      columns: [type, how_it_runs, rule]
+      rows:
+        - [Narrative, "Players or a referee decide after each game what happens next", campaign.narrative]
+        - [Tree, "A flow diagram drawn beforehand; each result picks the next battle", campaign.tree]
+        - [Map-based, "Forces are moved on a shared map in regular phases; markers that clash fight a battle", campaign.map-based]
+        - [Rolling, "Three to five linked games over ground that scrolls with the winner's advance", campaign.rolling]
+        - [Node, "A tree laid over a map; battles are fought for key points joined by routes", campaign.node]
+    points:
+      - The type of game can change from battle to battle - a Kill-team prologue, then Combat Patrol or full-size games.
+      - The Experience system can be used without master rosters, and the other way round.
+      - A 5,000 point master roster per player is the book's example for a node-map campaign.
+    see_also: [campaign.rosters, campaign.earning-experience, campaign.phoenix-island, killteam.overview, patrol.overview]
+
+  - id: campaign.narrative
+    title: Narrative campaigns
+    page: 231
+    summary: The simplest format - after each game the players or a referee decide how the story develops and what the next battle is.
+    points:
+      - The first game should be balanced but leave room for different developments depending on who wins.
+      - A result can be rewarded in the next game, for example with a deployment advantage or extra points.
+      - It runs for as long as the players want or until the story reaches a natural end; invented missions are encouraged.
+    see_also: [campaign.overview]
+
+  - id: campaign.tree
+    title: Tree campaigns
+    page: 232
+    summary: The battles follow a pre-drawn diagram; the result of each game decides which branch is played next until one player reaches a victory box.
+    points:
+      - Draw the diagram of battles before the campaign starts. Paths may cross, overlap and loop back.
+      - A branch can carry a modifier for the next game, such as an extra Heavy Support slot for the defender.
+    table:
+      name: Sample tree campaign
+      columns: [game, mission, if_attacker_wins, if_defender_wins]
+      rows:
+        - [1, Cleanse, "Play Meat Grinder", "Play Take and Hold"]
+        - ["2 (after an attacker win)", Meat Grinder, "Major Attacker Victory", "Narrow Attacker Victory"]
+        - ["2 (after a defender win)", Take and Hold, "Narrow Defender Victory", "Major Defender Victory"]
+    see_also: [campaign.overview, battle.missions, missions.meat-grinder]
+
+  - id: campaign.map-based
+    title: Map-based campaigns
+    page: "233-234"
+    summary: All players place their forces on one shared map; moving into another player's territory triggers a battle, usually for control of that territory.
+    points:
+      - A campaign co-ordinator (Games Master) produces the map and the rules and guides the campaign; he normally plays as well.
+      - "The map: take any real map, divide it into sections along natural boundaries and name each one."
+      - Spread the starting positions out and leave plenty of unclaimed or GM-controlled sections so early moves need not be confrontational.
+      - "Turn structure: break the campaign into weekly or fortnightly phases with one move per player per phase. When two players' markers clash they play a game."
+      - "Winning: agree a simple measure, such as most territories held, or Victory Points for key locations counted after a set number of turns."
+      - Key locations can carry their own text and special rule.
+      - Hand out the rules and a copy of the map before the start, keep the master map somewhere central, and end the campaign with a large finale game once it looks ready to finish.
+    see_also: [campaign.overview, campaign.vogen-example]
+
+  - id: campaign.vogen-example
+    title: "Example map-based campaign: The Battle for Vogen"
+    page: 235
+    summary: A city map where every location is worth Victory Points and some carry special rules; players expand one pin a week from a home base.
+    points:
+      - Each player is given a home location. Once a week he places one pin in a location adjacent to one he controls.
+      - Placing a pin in an occupied location means a battle against its owner. The winner controls the location and its Victory Points.
+      - A player with no territories left is out of the campaign.
+      - Locations are worth more the more important and central they are. Whoever holds the most Victory Points at the end wins.
+    table:
+      columns: [location, victory_points, special_rule]
+      rows:
+        - [Palace of Peace, 10, "None printed; the main prize"]
+        - [Angel Square, "on map", "If it falls to Chaos, every Imperial player suffers -1 Leadership in the following battle"]
+        - [Gibbet Hill, 5, "The controller may use Preliminary Bombardment in every game he plays"]
+        - [Gun tower (each location), 2, "Lascannon and heavy bolter sentry guns, elevated 8\". Once the location is claimed they fire at the nearest enemy target every turn"]
+        - [Sniper's Alley South, 2, "None"]
+        - [Sniper's Alley North, 4, "Imperial players may use a Vindicare Assassin in any game played here at no points cost"]
+        - [Spaceport Complex, 0, "A player with a pin here may place new pins in any unnamed location, adjacent or not, but never in a named one. He may also Deep Strike any units he keeps in reserve when the mission uses Reserves"]
+    unclear: true
+    note: The other locations and their Victory Point values are printed only as tiny labels on the map and were not transcribed. The sentry guns have no firing profile on this page.
+    see_also: [campaign.map-based, missions.preliminary-bombardment, battle.mission-special-rules]
+
+  - id: campaign.rolling
+    title: Rolling campaigns
+    page: 236
+    summary: A series of three to five linked games in which the table scrolls forward with the winner's advance.
+    points:
+      - Recon is the recommended mission, since the aim is to take ground.
+      - The first game is played as normal. Afterwards sketch a map of the table showing the terrain and how far the winning side advanced.
+      - In the next game the terrain is rolled along - the limit of the winner's advance becomes the front line of his deployment zone, and new terrain is laid in the newly revealed area.
+      - "Optional reinforcements: each side earns points to spend after a game, the winner more than the loser. The example is 500 points for the winner and 250 for the loser in a 1,500 point game."
+      - "Optional master roster: for example 5,000 points, with 1,500 fielded per game; troops lost are gone for good."
+      - After the last game the side with the most victories, or the one that reached a pre-agreed objective, wins.
+    see_also: [campaign.overview, campaign.rosters, battle.missions]
+
+  - id: campaign.node
+    title: Node campaigns
+    page: 237
+    summary: Strategically important points on a map are the nodes, joined by routes; battles are fought for nodes and the campaign is normally won when an agreed number of them belong to one player.
+    points:
+      - Each node may have its own mission or choice of missions and its own terrain. A variety of missions per node avoids repetition at bottlenecks.
+      - "Routes may be hard to cross: a player wanting to use such a route must roll equal to or over a set number on a D6, or his army does not move."
+      - "Certain armies may get a bonus on a route roll or ignore it. The examples are +1 for an Imperial Guard army mounted entirely in Chimeras, and no roll at all for a Space Marine army deploying entirely by Drop Pod."
+      - In each campaign phase every player makes one move and the resulting battles are fought, as in a map-based campaign.
+      - The players may roll for who moves first each phase using their armies' Strategy Ratings.
+      - Two players can design a node campaign between them without a referee.
+    see_also: [campaign.map-based, campaign.tree, campaign.phoenix-island, battle.strategy-ratings]
+
+  - id: campaign.rosters
+    title: Campaign master rosters
+    page: 237
+    summary: Each side writes a master roster with more points than any one game needs and picks each battle's army from it.
+    points:
+      - "Size depends on the campaign's length: 50% more than the points limit of each game for a campaign of three to five games; many thousands of points for an open-ended one."
+      - The master roster does not have to follow the Force Organisation chart (it could hold three HQs), but every army picked from it for a game does.
+      - Units can be rested, kept back for key missions or swapped for others of similar cost; the roster works together with Experience Points, unit changes and retraining.
+    see_also: [battle.force-organisation, campaign.earning-experience, campaign.changing-a-unit, campaign.retraining]
+
+  # ---------------------------------------------------------- experience points
+  - id: campaign.experience-transports
+    title: "Experience: transport vehicles"
+    page: 242
+    summary: A vehicle bought as a unit's dedicated transport earns no Experience Points and no battle honours of its own.
+    points:
+      - A vehicle chosen as a unit in its own right earns Experience like any other vehicle and rolls on the vehicle table.
+    see_also: [vehicles.transports, campaign.honours-vehicles]
+
+  - id: campaign.experience-independent-characters
+    title: "Experience: independent characters"
+    page: 242
+    summary: Independent characters earn Experience Points in the same way as units.
+    points:
+      - Awards earned while the character was joined to a unit are the same for him as for that unit.
+      - A character with a bodyguard or retinue counts as part of that unit for Experience and battle honours; all results apply to the character and unit as a whole.
+    see_also: [characters.joining, characters.retinues]
+
+  - id: campaign.earning-experience
+    title: Earning Experience Points
+    page: "242-243"
+    summary: After each battle every unit totals a set of cumulative awards and penalties.
+    table:
+      columns: [event, experience, condition]
+      rows:
+        - [Fought in battle, "+150", "Every battle the unit takes part in"]
+        - [On winning side, "+50", "The unit's side won the battle"]
+        - [Broke an enemy in assault, "+100", "The unit forced an enemy unit to fall back after an assault, wiped it out, destroyed it in a Sweeping Advance, or destroyed a vehicle in an assault"]
+        - [Reduced to half strength / vehicle damaged, "-D3 x 100", "The unit ended at 50% or less of its original numbers, or is a vehicle with lasting damage (immobilised, or a main or ordnance weapon destroyed). Deducted from this battle's awards only; it cannot take the unit below the total it had before the battle"]
+        - [Wiped out / vehicle destroyed, "-100 from total", "The unit was wiped out, fell back off the table, or is a destroyed vehicle. It gains nothing from this battle and also loses 100 from the total it had at the start of the battle, which can go below 0"]
+        - [Acting beyond the call of duty, "+D6 x 10", "At the end of the battle each player may nominate one unit in his own army"]
+        - [Regrouping, "+50", "The unit passed a Leadership test to regroup after failing a Morale check"]
+        - [Achieving mission objectives, "+100", "The unit counted as a scoring unit for deciding the winning side"]
+    points:
+      - All awards are cumulative with one another.
+      - "Printed example: +150 fighting, +50 winning, +100 objective, -200 half strength (D3 roll of 2), +40 beyond the call of duty (D6 roll of 4) gives +140 for the battle."
+      - Units can lose Experience as well as gain it.
+    note: "The printed heading of the fourth row is \"Reduced to half strength/vehicle destroyed\", but its text covers damaged vehicles; destroyed vehicles are covered by the fifth row."
+    see_also: [campaign.experience-by-mission, campaign.effects-of-experience, assault.sweeping-advance, morale.regroup, battle.scoring-units]
+
+  - id: campaign.experience-by-mission
+    title: Experience in different missions
+    page: 243
+    summary: Six missions give an extra Experience award tied to their own objective.
+    table:
+      columns: [mission, award, condition]
+      rows:
+        - [Rescue, "+200", "The unit is in possession of the objective at the end of the game"]
+        - [Meat Grinder, "+150", "Every surviving unit on the winning side that counts as a scoring unit"]
+        - [Bunker Assault, "+100", "Every scoring unit occupying an uncontested bunker at the end of the battle"]
+        - [Sabotage, "+100", "The unit that destroys the objective"]
+        - [Strongpoint Attack, "+100", "Every scoring unit occupying an uncontested bunker at the end of the battle"]
+        - [Breakout, "+100", "Every unit that leaves the table by a short table edge"]
+    points:
+      - "Meat Grinder: a unit brought back by Sustained Attack is a different unit for campaign purposes; the original counts as wiped out."
+      - "Meat Grinder: if the attacker loses, none of his units gain any Experience at all, though they can still lose it."
+    note: "The book heads the fifth entry \"Strongpoint Assault\"; the mission is printed as Strongpoint Attack."
+    see_also: [campaign.earning-experience, missions.rescue, missions.meat-grinder, missions.bunker-assault, missions.sabotage, missions.strongpoint-attack, missions.breakout, missions.sustained-attack]
+
+  - id: campaign.effects-of-experience
+    title: Effects of Experience Points
+    page: 243
+    summary: A unit gains one battle honour for every 1,000 Experience Points it earns and loses one each time its total drops back below a 1,000-point threshold.
+    points:
+      - For each battle honour gained, roll one D6 on the Battle Honours table for the unit's type.
+      - When the total falls below a 1,000-point threshold, one battle honour chosen at random is lost.
+      - "Printed example: a unit on 2,050 with two honours loses 100, dropping to 1,950; the players dice between its two honours and one is lost."
+    see_also: [campaign.battle-honours, campaign.honours-infantry, campaign.honours-vehicles, campaign.becoming-elite]
+
+  - id: campaign.becoming-elite
+    title: Becoming Elite
+    page: 243
+    summary: A Troops, Fast Attack or Heavy Support unit with 3,000 or more Experience Points counts as an Elites choice in later battles.
+    points:
+      - It counts as Elites for choosing the army, for deployment and so on.
+    see_also: [battle.force-organisation, battle.deployment, campaign.effects-of-experience]
+
+  - id: campaign.battle-honour-cost
+    title: "Optional: points cost for battle honours"
+    page: 243
+    summary: Normally Experience costs nothing; where players drop in and play unequal numbers of games, each battle honour may be charged at 10% of the unit's points value.
+    points:
+      - "Printed example: a 120 point unit with two battle honours costs 144 points."
+      - The designers note that charging points can discourage use of the system because army lists change often.
+    see_also: [campaign.effects-of-experience, core.points-values]
+
+  - id: campaign.changing-a-unit
+    title: Changing a unit
+    page: 244
+    summary: Each change made to a unit between battles needs a standard Leadership test; a failed test costs the unit Experience Points.
+    table:
+      name: Experience lost for changes
+      columns: [change_made, experience_lost_if_ld_test_failed]
+      rows:
+        - [Change in numbers, "-100 for each squad member added or taken away"]
+        - [Weapons/equipment change, "-100 for each weapon or piece of equipment changed"]
+        - [Transport change, "-100 for a transport vehicle added or taken away"]
+        - [Change of leader, "-D3 x 100 for changing a squad leader (adding or removing an Exarch, Veteran Sergeant, Shas'ui and so on)"]
+    points:
+      - Test once for every change - each new member, a different leader and so on. A passed test means that change has no effect.
+      - Vehicles test on the Leadership value in the Vehicle Leadership table.
+      - Losses from casualties are already covered by the half-strength and wiped-out penalties.
+    see_also: [core.leadership-test, campaign.vehicle-leadership, campaign.retraining, campaign.earning-experience]
+
+  - id: campaign.vehicle-leadership
+    title: Vehicle Leadership
+    page: 244
+    summary: The Leadership value a vehicle uses when testing for a change.
+    table:
+      columns: [army, leadership]
+      rows:
+        - [Chaos Space Marines, 9]
+        - [Dark Eldar, 8]
+        - [Eldar, 8]
+        - [Imperial Guard, 7]
+        - [Lost and the Damned, 6]
+        - [Orks, 7]
+        - [Sisters of Battle, 8]
+        - [Space Marines, 8]
+        - [Tau, 7]
+    note: Only these nine armies are listed. Tyranids, Necrons, the Inquisition armies and armies converted from later editions have no printed value and need one assigned.
+    see_also: [campaign.changing-a-unit]
+
+  - id: campaign.retraining
+    title: Retraining
+    page: 244
+    summary: After failing the Leadership test for a change, the unit may sit out battles instead of losing Experience - each battle missed cancels 100 points of the loss.
+    points:
+      - The choice is made immediately, once the amount to be lost is known.
+      - "Printed example: a squad that would lose 100 Experience Points misses its next battle and keeps its total."
+    see_also: [campaign.changing-a-unit, campaign.rosters]
+
+  - id: campaign.experience-and-codexes
+    title: Experience and Codexes
+    page: 244
+    summary: A codex may override or add to the Experience rules for its army.
+    points:
+      - Necrons do not gain battle honours.
+      - Codex Daemonhunters awards any Daemonhunters unit +400 Experience Points for slaying a Greater Daemon.
+      - Battlezone codexes such as Cityfight may add battle honours for campaigns in that environment; units can normally use those as well as the tables here.
+    note: Depends on the individual codexes and on Codex Battlezone Cityfight for the details.
+    see_also: [campaign.battle-honours]
+
+  # -------------------------------------------------------------- battle honours
+  - id: campaign.battle-honours
+    title: Battle honours
+    page: "244-245"
+    summary: Every battle honour is a re-roll that the unit may use once per battle.
+    points:
+      - A unit rolls on the appropriate table once it has accumulated 1,000 Experience Points, and again for each further 1,000.
+      - The re-roll applies to the entire unit. All dice of the type specified are re-rolled, including successful ones, and the second result stands.
+      - A re-roll can never be re-rolled. A unit that already re-rolls that type of dice (twin-linked weapons, a special ability) gains nothing extra on those dice.
+      - The same honour can be rolled more than once. Each copy is a separate use, applied to a different test or roll.
+      - Re-rolls were chosen so that honours make a unit more reliable without changing its role.
+    note: "The general rule says all dice of the type are re-rolled, even successes, while several table entries speak of re-rolling a failed roll. The general rule is printed as applying in every case."
+    see_also: [core.re-rolls, campaign.effects-of-experience, campaign.honours-infantry, campaign.honours-vehicles, weapons.twin-linked]
+
+  - id: campaign.honours-infantry
+    title: "Battle Honours: infantry, bikes and cavalry"
+    page: 246
+    summary: All non-vehicle units roll a D6 on this table for each battle honour.
+    table:
+      columns: [d6, honour, effect]
+      rows:
+        - [1, Street Fighters, "The unit may re-roll a Difficult or Dangerous Terrain test. Jetbikes re-roll this result"]
+        - [2, Grizzled Veterans, "The unit may re-roll failed To Wound rolls from a single player turn of close combat or shooting"]
+        - [3, Seasoned Campaigner, "The unit may re-roll a failed Morale check. Fearless units re-roll this result"]
+        - [4, Tank Killers, "The unit may re-roll a failed Armour Penetration roll"]
+        - [5, Natural Survivors, "If the unit is the loser in an assault, it may re-roll its test to break off"]
+        - [6, Rapid Deployment, "If held in reserve, the unit may re-roll its Reserves roll"]
+    points:
+      - "\"Re-roll this result\" means the unit rolls again on the table for a different honour."
+      - Each honour is used once per battle.
+    note: "The \"test to break off\" is the D6 + Initiative roll a unit falling back from combat makes against a sweeping advance (assault.sweeping-advance)."
+    see_also: [campaign.battle-honours, movement.difficult-terrain, movement.dangerous-terrain, assault.sweeping-advance, morale.morale-check, vehicles.armour-penetration, battle.mission-special-rules, usr.fearless, unit-types.jetbikes]
+
+  - id: campaign.honours-vehicles
+    title: "Battle Honours: vehicles"
+    page: 248
+    summary: All vehicle units roll a D6 on this table for each battle honour.
+    table:
+      columns: [d6, honour, effect]
+      rows:
+        - [1, Terrifying, "The owning player may make an enemy unit Tank Shocked by the vehicle re-roll its Morale check. Walkers re-roll this result"]
+        - [2, Hardened Crew, "The owning player may have the result of a glancing hit scored against the vehicle re-rolled"]
+        - [3, Reinforced Armour, "The owning player may have the result of a penetrating hit scored against the vehicle re-rolled"]
+        - [4, Skilled Gunnery, "The vehicle may re-roll a failed To Hit roll, or may re-roll the Scatter dice"]
+        - [5, Skilled Pilot, "The vehicle may re-roll a Dangerous Terrain test. Skimmers re-roll this result"]
+        - [6, Tank Killers, "The vehicle may re-roll a failed Armour Penetration roll"]
+    points:
+      - "\"Re-roll this result\" means the vehicle rolls again on the table for a different honour."
+      - Each honour is used once per battle.
+      - Dedicated transports never roll on this table.
+    see_also: [campaign.battle-honours, campaign.experience-transports, vehicles.tank-shock, vehicles.damage-tables, vehicles.armour-penetration, vehicles.walkers, vehicles.skimmers, movement.dangerous-terrain, core.scatter]
+
+  - id: campaign.unit-roster-card
+    title: Unit roster card
+    page: 245
+    summary: Each squad and vehicle in a campaign army gets a roster card recording its profile, Experience Points and battle honours.
+    points:
+      - "Top line: unit name, unit type, points cost, Experience Points."
+      - "Troop lines: number, troop type, WS, BS, S, T, W, I, A, Ld, Save, Special."
+      - "Vehicle lines: number, vehicle type, BS, front, side and rear armour, Special. Dreadnoughts may use either section."
+      - "Weapon lines: weapon, range, Strength, AP, shots, special rules."
+      - Alter the card when the unit's composition changes and make a new card for each unit added.
+    see_also: [campaign.earning-experience, campaign.changing-a-unit]
+
+  # -------------------------------------------------------------- Phoenix Island
+  - id: campaign.phoenix-island
+    title: "Battle of Phoenix Island: playing the campaign"
+    page: "250-251"
+    summary: A two-player node campaign, written for Imperial Guard or Space Marines against Orks, that ends when one player holds every node.
+    points:
+      - It can be adapted to any other pair of armies.
+      - The campaign starts with some nodes already held by each side (see campaign.phoenix-island-nodes).
+      - At the start of each campaign turn the players make a Strategy Rating roll to decide who acts first.
+      - "On his go a player either moves into and occupies one adjacent unclaimed node, or declares an attack on an adjacent node held by the enemy. Each player moves or attacks only once per campaign turn."
+      - If a battle is drawn both sides withdraw and the node becomes unoccupied.
+      - Each node lists the missions fought there and its terrain.
+      - "A route may carry a difficulty number: the player must roll equal to or higher than it to cross. On a failure the route cannot be crossed this turn and no battle is fought."
+      - Routes themselves cannot be occupied.
+    note: The book does not say which player is the attacker in attacker/defender missions; the player attacking the node is the natural choice.
+    see_also: [campaign.node, campaign.phoenix-island-nodes, campaign.phoenix-island-routes, battle.strategy-ratings]
+
+  - id: campaign.phoenix-island-nodes
+    title: "Battle of Phoenix Island: nodes"
+    page: "252-253"
+    summary: Ten nodes, each with a starting owner, a D6 table of missions and a terrain note.
+    table:
+      columns: [node, name, starts_held_by, mission_by_d6, terrain]
+      rows:
+        - ["1", Ork Rok Drop Sites, Orks, "1-2 Strongpoint Attack; 3-6 Bunker Assault", "Heavily fortified, with traps scattered about"]
+        - ["2", Heliopolis Bridge, Orks, "1-4 Patrol; 5-6 Take and Hold", "Largely open; scant cover from wreckage and debris"]
+        - ["2a", Heliopolis Bridge North, Orks, "1-4 Blitz; 5-6 Sabotage", "Not printed separately"]
+        - ["2b", Heliopolis Bridge South, Uncontested, "1-4 Seek and Destroy; 5-6 Blitz", "As the Organising a Battle guidance"]
+        - ["3", Victorinius Spaceport, Imperial, "1-4 Patrol; 5-6 Secure and Control", "As many wrecked or damaged fortifications as possible"]
+        - ["4", Ibis Reef Harbour, Imperial, "1-4 Patrol; 5 Cleanse; 6 Seek and Destroy", "As many fortifications, trenches and vehicle traps as possible"]
+        - ["5", Nadala Gorge Ore Mine, Orks, "Always Night Fight", "Polluted wasteland: chemical drifts, acid pools, corroded machinery"]
+        - ["6", Valkyrie Bay Refinery, Uncontested, "1-2 Strongpoint Attack; 3-5 Sabotage; 6 Bunker Assault", "The most densely set up table: chimneys and storage tanks; a storage tank makes the Sabotage objective"]
+        - ["7", Jabiru Quay, Imperial, "1-3 Patrol; 4-5 Cleanse; 6 Sabotage", "Industrial sprawl with plenty of cover"]
+        - ["8", Phoenix Island Mineral Storage Facility, Imperial, "1-2 Seek and Destroy; 3-4 Take and Hold; 5-6 Cleanse", "Fairly built up, with lots of cover from fuel drums"]
+    points:
+      - "Start: Orks hold four nodes (1, 2, 2a, 5), the Imperium four (3, 4, 7, 8), and two are uncontested (2b, 6)."
+      - Roll the D6 for the mission each time a battle is fought at the node.
+    see_also: [campaign.phoenix-island, battle.missions, battle.terrain, missions.patrol, missions.night-fight, missions.bunker-assault, missions.strongpoint-attack, missions.sabotage, missions.blitz]
+
+  - id: campaign.phoenix-island-routes
+    title: "Battle of Phoenix Island: map and routes"
+    page: 251
+    summary: The campaign map shows the ten nodes joined by dashed routes, with hazard symbols scattered over the island.
+    points:
+      - "The map key names five hazards: chemical or poison oil spills, ash clouds, toxic fumes, lethal metal waste and radiation. No rules for them are printed."
+      - No route difficulty numbers can be seen on the map.
+      - "Routes that can be made out on the scan (to be checked against a printed copy): 1 to 2a, 2a to 2, 2 to 2b, 2b to 6, 6 to 3, 6 to 7, 3 to 5, 5 to 8, 7 to 8. A further dashed line runs from the bridge near 2a down to 6, and node 4 appears to join the network near 3 or 5."
+    unclear: true
+    note: The routes are faint white dashes on a parchment-coloured map and could not be read with certainty. Adjacency and any route difficulty numbers must be confirmed from a physical copy or set by the players.
+    see_also: [campaign.phoenix-island, campaign.phoenix-island-nodes, campaign.node]

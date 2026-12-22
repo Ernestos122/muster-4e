@@ -1,0 +1,24 @@
+# Dark Angels transports (Codex Dark Angels, p. 8). The book reprints the Rhino and Razorback profile lines
+# and says they follow every rule and option of the parent entries. Read from the page image; both match the parent.
+units:
+  - id: rhino
+    name: Dark Angels Rhino
+    slot: Transport
+    page: 8
+    inherits: rhino
+    changes:
+      rules_added: [da.intractable]
+    printed: {points: 50, front: 11, side: 11, rear: 10, BS: 4}      # same as the parent entry
+    notes:
+      - As the parent entry; the reprinted profile and cost match it. Intractable applies.
+
+  - id: razorback
+    name: Dark Angels Razorback
+    slot: Transport
+    page: 8
+    inherits: razorback
+    changes:
+      rules_added: [da.intractable]
+    printed: {points: 70, front: 11, side: 11, rear: 10, BS: 4}      # same as the parent entry
+    notes:
+      - As the parent entry; the reprinted profile and cost match it. Intractable applies.

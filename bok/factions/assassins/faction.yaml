@@ -1,0 +1,179 @@
+# Officio Assassinorum: period list from Codex Assassins (1999, written for 3rd edition).
+# A 12-page add-on book: one Elites entry (an Imperial Assassin of one of four Temples)
+# that an Imperial army may add. It is not a stand-alone army.
+# Every number was read from the page images. Rules text is summarised in plain words.
+faction:
+  id: assassins
+  name: Officio Assassinorum (Codex Assassins)
+  kind: period
+  list_type: attachment            # extra field: a single entry added to another army, not an army of its own
+  source:
+    book: codex-assassins
+    pdf_page_offset: 0             # PDF page = printed page (PDF page 1 is the unnumbered title page, page 9 an unnumbered full-page picture)
+  strategy_rating: null            # not an army; the host army's Strategy Rating is used (battle.strategy-ratings)
+  strategy_rating_note: Not applicable. The Assassin fights as part of a host army and uses that army's rating.
+  files:
+    - units-elites.yaml            # the four Temple Assassins
+    - wargear.yaml
+    - weapons.yaml
+    - missions.yaml                # the Assassination! mission and the variant games of p. 8
+    - qa.yaml
+  not_extracted:
+    - "Background fiction on pp. 2, 4-7 and 12 and the sidebar stories on pp. 3, 8, 10 and 12: no game content."
+
+# How the entry joins another army (extra block; the army builder needs it to offer the unit to host lists).
+attachment:
+  page: "2-3"
+  slot: Elites                     # uses one of the host army's Elites selections
+  army_limit: 1                    # one Assassin per army, of any Temple, even when the army has several detachments
+  limit_group: imperial-assassin   # the four unit entries share this limit
+  hosts:
+    - {name: Space Marines, faction: space-marines}
+    - {name: Imperial Guard, faction: imperial-guard}
+    - {name: Sisters of Battle}          # no faction folder in the BOK yet
+  hosts_wider:
+    unclear: true
+    note: "Page 3 names exactly three host armies (Space Marines, Imperial Guard, Sisters of Battle). Page 2 is looser: any Imperial army, with those three given as examples. Reading used: the three named armies are always allowed; any other Imperial army is allowed on the strength of page 2. A non-Imperial army needs a story reason and the opponent's agreement (pp. 2 and 8)."
+  prerequisites: none              # no Inquisitor or other unit is needed (compare Codex Daemonhunters)
+  options: none                    # equipment is fixed by the Temple; no Armoury access
+
+army_rules:
+  - id: asn.inclusion
+    title: Including an Assassin
+    page: "2-3"
+    summary: A Space Marine, Imperial Guard or Sisters of Battle army may include one Imperial Assassin as one of its Elites choices.
+    points:
+      - Never more than one Assassin in the army, whatever the Temple and however many detachments the army has.
+      - Page 2 widens this to any Imperial army. Other armies need a good reason; page 8 suggests a separate player controls the Assassin in that case.
+      - The Assassin costs 50 points plus a Temple supplement - Vindicare +60, Callidus +70, Eversor +45, Culexus +55.
+    see_also: [battle.force-organisation, battle.choose-forces]
+
+  - id: asn.independent-character
+    title: Independent Character
+    page: 3
+    summary: An Assassin is an independent character but can never join another unit; he always fights on his own.
+    points:
+      - All other independent character rules apply, including the 4th edition limits on shooting at a lone character.
+    see_also: [characters.types, characters.joining, characters.shooting, characters.assault]
+
+  - id: asn.infiltrators
+    title: Infiltrators
+    page: 3
+    summary: As the universal special rule Infiltrate. The Assassin may deploy as an infiltrator when the mission allows it and otherwise deploys with the rest of the army.
+    see_also: [usr.infiltrate, battle.mission-special-rules]
+
+  - id: asn.fearless
+    title: Fearless
+    page: 3
+    summary: As the universal special rule. The Assassin never falls back, passes every Morale check automatically and cannot be pinned.
+    points:
+      - The book spells out that this covers attacks that force a fall back with no test.
+      - The 4th edition version is the definitive one, so No Retreat! applies when he loses a combat while heavily outnumbered.
+    see_also: [usr.fearless, morale.no-retreat]
+
+  - id: asn.dodge
+    title: Dodge
+    page: 3
+    summary: The Assassin's 4+ save is an invulnerable save.
+    see_also: [shooting.invulnerable-saves]
+
+  - id: asn.temple
+    title: Temple
+    page: 3
+    summary: Each Assassin belongs to one of the four Temples, chosen when the army is picked. The Temple fixes his wargear, special rules and price.
+    points:
+      - He may not swap equipment or take any extra wargear.
+    table:
+      columns: [temple, supplement, total_points, page]
+      rows:
+        - [Vindicare, 60, 110, 4]
+        - [Culexus, 55, 105, 5]
+        - [Callidus, 70, 120, 6]
+        - [Eversor, 45, 95, 7]
+
+# Comparison with the Officio Assassinorum Operative in Codex Daemonhunters (2003, pp. 26-28),
+# as held in factions/daemonhunters/ and checked against that book's page images.
+# Summary: profile and total costs are identical; the differences are in who may take one and in a few rules.
+differences_from_daemonhunters:
+  - topic: Profile
+    kind: profile
+    difference: none
+    detail: "Both books print WS 5, BS 5, S 4, T 4, W 2, I 5, A 3, Ld 10, Sv 4+ (invulnerable)."
+  - topic: Points cost
+    kind: cost
+    difference: presentation only
+    codex_assassins: "50 points plus a Temple supplement (Vindicare +60, Callidus +70, Eversor +45, Culexus +55)."
+    daemonhunters: "Totals printed directly: Vindicare 110, Callidus 120, Eversor 95, Culexus 105."
+    detail: The totals are the same in both books.
+  - topic: Who may take an Assassin
+    kind: rule
+    difference: substantive
+    codex_assassins: "Any Space Marine, Imperial Guard or Sisters of Battle army (p. 3; any Imperial army by p. 2), with no prerequisite."
+    daemonhunters: "Only a force that also contains an Inquisitor Lord or Inquisitor (dh.requires-inquisitor)."
+  - topic: One Assassin per army
+    kind: rule
+    difference: none
+    detail: Both limit the army to a single Assassin (0-1 Elites). Codex Assassins adds that this holds across detachments; Daemonhunters says for any force for any reason.
+  - topic: Independence
+    kind: rule
+    difference: substantive
+    codex_assassins: "An independent character who can never join a unit (asn.independent-character). Nothing is said about vehicles or mission objectives."
+    daemonhunters: "Rule called Independent: may not join units or ride in vehicles, cannot capture table quarters or hold objectives, and does not count as a survivor in Meat Grinder (dh.operates-independently). The words independent character are not used."
+  - topic: Fearless
+    kind: wording
+    difference: wording only
+    detail: Codex Assassins adds that Assassins never fall back; Daemonhunters only says they pass all Morale checks and cannot be pinned. Both map to usr.fearless.
+  - topic: Infiltrate and the invulnerable save
+    kind: wording
+    difference: names only
+    detail: "Codex Assassins calls them Infiltrators and Dodge; Daemonhunters calls them Infiltrate and Invulnerable. Same effect."
+  - topic: Fixed equipment
+    kind: rule
+    difference: minor
+    codex_assassins: "States outright that an Assassin may not change equipment or take extra wargear (asn.temple)."
+    daemonhunters: Gives no options but does not state the ban.
+  - topic: Exitus rifle - Shield-breaker round
+    kind: rule
+    difference: substantive
+    codex_assassins: "Ignores only invulnerable saves that come from wargear (a Rosarius, Terminator armour). A save that is part of the model's own profile, such as a Greater Daemon's, still works."
+    daemonhunters: Ignores any invulnerable save.
+  - topic: Exitus rifle - weapon type
+    kind: rule
+    difference: none in play
+    detail: "Neither entry prints a type. Codex Assassins confirms Heavy 1 in passing on p. 8; the Daemonhunters data took Heavy 1 from the core sniper rifle."
+  - topic: Culexus - Life Drain
+    kind: rule
+    difference: substantive
+    codex_assassins: No limit on how many psykers it is used against.
+    daemonhunters: Adds that it can affect only one psyker per turn.
+  - topic: Culexus - Etherium
+    kind: wording
+    difference: wording only
+    detail: Daemonhunters adds the words that a unit failing the test may not target the Assassin; the effect is the same.
+  - topic: Callidus - C'tan phase sword
+    kind: wording
+    difference: wording only
+    codex_assassins: "No armour saves are allowed, not even invulnerable saves."
+    daemonhunters: "No saves are allowed, not even invulnerable saves."
+  - topic: Callidus - Poison blades
+    kind: wording
+    difference: minor
+    detail: Codex Assassins says the extra attack is rolled after any consolidation moves and is exactly one Attack; Daemonhunters drops the timing note. Both wound on 4+ with normal armour saves.
+  - topic: Vindicare spy mask and stealth suit, Culexus animus speculum, psyk-out grenades, Psychic Abomination, Soulless, Psyker Assassin; Callidus neural shredder, polymorphine, Jump Back, A Word in Your Ear; all Eversor wargear and rules
+    kind: rule
+    difference: none
+    detail: Same numbers and effects in both books (all weapon profiles identical).
+  - topic: Missions
+    kind: content
+    difference: Codex Assassins only
+    detail: "Codex Assassins has the Assassination! mission and four variant games (missions.yaml). Daemonhunters has none for Assassins."
+  - topic: Which book applies
+    kind: ruling
+    difference: both valid
+    detail: "The Daemonhunters Q&A rules that Codex Daemonhunters does not replace Codex Assassins. An army with allied Daemonhunters may not also take an Assassin from this book unless it is in a separate detachment (see factions/daemonhunters/qa.yaml)."
+
+# How this folder encodes the same models differently from factions/daemonhunters/ (data shape, not rules).
+encoding_notes_vs_daemonhunters:
+  - "Here each Temple is its own unit entry sharing `limit_group: imperial-assassin`; Daemonhunters uses one unit with `profile_choice: temple` and a `temples` block."
+  - "Here the exitus rifle carries weapons.pinning as well as weapons.sniper (it is treated as a sniper rifle, and p. 8 describes its targets being pinned); the Daemonhunters entry lists weapons.sniper only."
+  - "Rule ids differ: asn.marksman here is dh.vindicare-marksman there, and so on."

@@ -1,0 +1,66 @@
+# Catachans HQ (Codex Catachans, p. 3). All numbers read from the page image.
+# Extra fields are the parent's (../imperial-guard-3e/units-hq.yaml): upgrade_cost, applies_to,
+# who: {models: 2, forms: heavy-weapon-crew} (two models crew one heavy weapon, priced per team),
+# officers_only_items, uses_slot. Unlike the parent, units here are priced per model.
+units:
+  - id: deathworld-command-hq
+    name: Deathworld Veteran Command HQ
+    slot: HQ
+    limit: "1"
+    limit_note: "Headed '1 Deathworld Veteran Command HQ': every Deathworld Veterans army has exactly one."
+    page: 3
+    unit_type: infantry
+    profiles:
+      - {name: Colonel, points: 50, WS: 5, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "5+"}
+      - {name: Captain, points: 35, WS: 5, BS: 4, S: 3, T: 3, W: 2, I: 3, A: 3, Ld: 8, Sv: "5+"}
+      - {name: Deathworld Veteran, printed_name: Deathworld Vet., points: 9, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+    size: {min: 3, max: 5, text: "One Officer (Colonel or Captain) and 2-4 Deathworld Veterans, each bought per model"}
+    composition:
+      - {profile_one_of: [Colonel, Captain], min: 1, max: 1, role: Officer, note: "Straken may take the Officer's place (option straken)"}
+      - {profile: Deathworld Veteran, min: 2, max: 4, note: "One may become a Medic"}
+    equipment: [lasgun]
+    equipment_note: "Every model has either a lasgun, or a laspistol and close combat weapon."
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 4}
+        applies_to: Deathworld Veteran
+        gives_up: []
+        gives_up_note: The model's lasgun, or laspistol and close combat weapon (not stated in the book).
+        choices: [{item: flamer, points: 12}, {item: plasma-gun, points: 12}, {item: meltagun, points: 12}, {item: grenade-launcher, points: 6}]
+        excludes: {option: heavy-weapon-crew}
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Deathworld Veteran
+        choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: heavy-flamer, points: 15}, {item: mortar, points: 15}]
+        excludes: {option: special-weapon}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: officer-armoury, kind: armoury, who: {named: Officer}, officers_only_items: true, wargear_points_cap: 50, note: "The parent Imperial Guard Armoury"}
+      - {id: medic, kind: upgrade, who: {models: 1}, applies_to: Deathworld Veteran, becomes: Medic, takes: [medi-pack], points: 10}
+      - {id: comm-link, kind: add, who: {models: 1}, applies_to: Deathworld Veteran, takes: [comm-link], points: 15}
+      - {id: straken, kind: upgrade, who: {named: Officer}, choices: [{unit: straken, points: 130}], note: "Colonel 'Iron Hand' Straken leads the Command HQ in place of the Colonel or Captain (cat.call.straken-command-hq-price). Deathworld Veterans armies from Catachan only, with the opponent's consent."}
+    rules: [characters.types, cat.deathworld-veterans, cat.command-leadership, cat.heavy-weapon-teams, ig3.upgrades-go-to-troopers]
+    notes:
+      - The Officer is an upgrade character, part of the squad.
+      - Special weapons cost 12 points here (grenade launcher 6), against 8 and 4 in an Infantry squad.
+      - No Veteran Sergeant, Standard Bearer or transport option, unlike the parent Command HQ.
+      - The Deathworld Veteran upgrade (+1 WS, +3 points) is already in the printed profiles and prices.
+      - The first Commissar in the army joins this squad (ig3.advisors).
+
+  # ------------------------------------------------------------------ Parent entry with one added rule
+  - id: commissar
+    name: Commissar
+    title: "Commissar (Codex Catachans)"
+    slot: HQ
+    page: 3
+    inherits: commissar
+    replaces_parent: true
+    changes:
+      rules_added: [cat.oops-sorry-sir]
+    notes:
+      - "Headed 'Commissars - see Codex: Imperial Guard'. Profile, price, limit and options are the parent's."
+      - "Before set-up roll a D6 for each Commissar: on a 1 he cannot be used (cat.oops-sorry-sir)."
+      - The summary on p. 17 repeats the parent Commissar profile unchanged (WS 4), so he is not a Deathworld Veteran.
+      - "Who he may be attached to in this list: cat.call.commissar-assignment."

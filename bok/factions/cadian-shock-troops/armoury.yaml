@@ -1,0 +1,19 @@
+# Cadian Shock Troops Armoury (Codex Eye of Terror, pp. 37-40). Read from the page images.
+# Cadians buy wargear and vehicle upgrades from the Imperial Guard Armoury
+# (../imperial-guard-3e/armoury.yaml) under its own rules. This file holds only what the book adds.
+page: 37
+uses_parent_armoury: true
+rules:
+  parent_rules_apply: true
+  extra_armoury_users: [Sanctioned Psyker, Veteran Kasrkin Sergeant]
+  notes:
+    - A Sanctioned Psyker may use the Armoury but is not an Officer, so items marked for Officers and Commissars only are closed to him (p. 37).
+    - The Veteran Kasrkin Sergeant uses the Armoury like any Veteran Sergeant (p. 39).
+    - Creed and Kell take nothing beyond what is printed for them.
+
+abilities:                          # bought in unit entries, not Armoury purchases; listed so their ids resolve
+  - {id: iron-discipline, name: Iron Discipline, points: 5, page: 37, only: [Colonel, Captain, Lieutenant], rule: cad.iron-discipline}
+  - {id: sharpshooters, name: Sharpshooters, points: 10, points_basis: squad, page: 37, rule: cad.sharpshooters}
+
+unit_entry_prices:                  # weapons whose only price is in a unit entry of this book
+  - {id: demolition-charge, name: Demolition charge, points: 10, page: 39, only: Special Weapons squad, max_per_unit: 1}

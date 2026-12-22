@@ -1,0 +1,32 @@
+# Armageddon Ork Hunters Elites (Chapter Approved 2003, p. 21). See ../catachans/units-elites.yaml for the
+# base entries.
+units:
+  - id: ork-hunters-fire-sweep-team
+    name: Ork Hunters Fire Sweep Team
+    slot: Elites
+    page: 21
+    inherits: deathworld-assault-team
+    replaces_parent: true
+    changes:
+      name: Ork Hunters Fire Sweep Team
+      rules_removed: [cat.deathworld-veterans]
+      rules_added: [aoh.jungle-fighters, aoh.ork-hunters, aoh.to-know-the-enemy]
+      options_added:
+        - {id: choppa, kind: add, who: any, takes: [choppa], points_per_model: 2}
+        - {id: sergeant-ork-weapons, kind: add, who: {named: Veteran Sergeant}, choices: [{item: choppa, points: 2}, {item: slugga, points: 1}, {item: shoota, points: 1}], requires: {option: veteran-sergeant}}
+    notes:
+      - A model fighting with its choppa counts as Initiative 2, which the To know the enemy bonus then doubles.
+
+  - id: ogryns
+    name: Ogryns
+    title: "Ogryns (Chapter Approved 2003)"
+    slot: Elites
+    page: 21
+    inherits: ogryns
+    inherits_from_list: imperial-guard-3e
+    replaces_parent: true
+    changes:
+      slot: Elites
+      limit: null
+    notes:
+      - "Printed as 'Ogryns (see Codex Imperial Guard)' under Elites: the Codex Imperial Guard entry, not the Troops 0-1 version of Codex Catachans (see parent_mismatches)."

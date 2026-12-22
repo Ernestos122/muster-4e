@@ -1,0 +1,208 @@
+# Dark Angels: period army list, from Codex Dark Angels (1999), a supplement to Codex Space Marines.
+# The book was written against the 1998 Codex Space Marines (library id codex-space-marines-3e);
+# the BOK parent is the 4th edition list in factions/space-marines/. Differences are in parent_mismatches.
+# All numbers read from page images. Rules are plain-words summaries.
+faction:
+  id: dark-angels
+  name: Dark Angels
+  kind: period
+  parent: space-marines
+  source: {book: codex-dark-angels, pdf_page_offset: 0}   # PDF page = printed page
+  strategy_rating: 3            # as Space Marines (battle.strategy-ratings); the book prints none
+  also_covers: "Unforgiven successor Chapters (Angels of Absolution, Angels of Redemption, Angels of Vengeance) and Chapters of the player's own devising (p. 3)"
+  qa: qa.yaml
+
+list_changes:
+  # Parent entries the book points to with "see Codex: Space Marines" (pp. 7-9), plus two it could not have named.
+  uses_parent_units: [dreadnought, tactical-squad, scout-squad, rhino, razorback, assault-squad, scout-bike-squadron, devastator-squad, whirlwind, predator-annihilator, predator-destructor, land-raider, vindicator, land-raider-crusader, drop-pod]
+  removes_parent_units: [commander, chaplain, librarian, terminator-command-squad, terminator-squad, terminator-assault-squad, veteran-squad, techmarine, bike-squadron, attack-bike-squadron, land-speeder-squadron]
+  replacements:               # parent unit -> the entry in this folder that takes its place
+    commander: dark-angels-hero
+    chaplain: interrogator-chaplain
+    librarian: dark-angels-librarian
+    terminator-command-squad: command-squad
+    terminator-squad: deathwing-terminator-squad
+    terminator-assault-squad: deathwing-terminator-squad
+    bike-squadron: ravenwing-bike-squadron
+    attack-bike-squadron: ravenwing-attack-bike-squadron
+    land-speeder-squadron: ravenwing-land-speeder-squadron
+  applies_to_all_units: [da.intractable]     # every character, unit and vehicle except Ravenwing ones
+  parent_rules_kept: [sm.atsknf, sm.drop-pod-assault]
+  parent_unit_limits: {land-raider-crusader: "0-1"}    # Q&A ruling
+  notes:
+    - Everything not changed here follows the parent list - its rules, options and limits (p. 3).
+    - The Elites section lists only Deathwing Terminators and the Dreadnought, so the parent's Terminator, Terminator Assault and Veteran squads are treated as not available.
+    - Parent Veteran Sergeants are the parent option sergeant-honours; every squad that has it gains the Deathwing upgrade in da.veteran-sergeants.
+    - The parent's Chapter traits (traits.yaml) and special characters belong to the 4th edition codex and are not part of this list.
+    - Vehicle upgrades come from the parent armoury unchanged (p. 4).
+
+army_rules:
+  - id: da.deathwing-honours
+    title: Deathwing members and Terminator Honours
+    page: 3
+    summary: Masters, Grand Masters, Librarians, Interrogator-Chaplains and Veteran Sergeants already have Terminator Honours, with the extra Attack built into their profiles.
+    points:
+      - They may not buy Terminator Honours again.
+      - They gain no further Attack from wearing Terminator armour.
+
+  - id: da.allies
+    title: Allies
+    page: 5
+    summary: Outside special scenarios and campaign games, Dark Angels do not fight in an army that has detachments containing Ogryns, Ratlings or any non-human race, and take no allies from the Heroes of the Imperium list.
+    points:
+      - Assassins count as barred allies in the same way (Q&A).
+    note: The Heroes of the Imperium list is a 3rd edition rulebook list; it is not in the 4th edition core rules.
+
+  - id: da.stubborn
+    title: Stubborn
+    page: 5
+    core: usr.stubborn
+    summary: As the universal special rule. Models marked stubborn pass every Morale check automatically, even one they would normally fail automatically, but still test for pinning.
+    points:
+      - A stubborn character passes the rule to a unit he leads for as long as he is part of it.
+      - The book also bars stubborn models from choosing to fall back out of close combat. That choice was a 3rd edition optional rule and does not exist in 4th edition.
+      - In 4th edition a unit that cannot fall back takes No Retreat! wounds when it loses a combat while outnumbered.
+    see_also: [usr.stubborn, usr.fearless, morale.no-retreat]
+
+  - id: da.intractable
+    title: Intractable
+    page: 5
+    summary: At the start of the Dark Angels turn, roll a D6 for each character, unit or vehicle that has an enemy model within 24", in sight and in range of at least one of its weapons. On a 1 it refuses to move that turn.
+    points:
+      - A unit that refuses does not move in the Movement or Assault phase. It may shoot as normal.
+      - It counts as stubborn for the rest of that turn and the whole of the next enemy turn.
+      - Ravenwing units and characters never roll.
+      - An affected unit that wins a combat never makes a sweeping advance; it consolidates instead (Q&A).
+    see_also: [da.stubborn, assault.sweeping-advance, assault.consolidation]
+    amended_in: dark-angels-update
+    amended_note: "This is the 1999 text. The official Codex Update replaces the rule outright (dau.intractable in ../dark-angels-update/)."
+
+  - id: da.ravenwing
+    title: The Ravenwing
+    page: 5
+    summary: Ravenwing bikes, attack bikes and Land Speeders re-roll a failed Difficult Terrain test and can jink for a 6+ invulnerable save against shooting.
+    points:
+      - The jink save needs the model to have moved in its previous Movement phase, and is taken instead of the armour save.
+      - Land Speeders get the jink save even though vehicles normally have no save.
+      - Ravenwing units and characters ignore Intractable.
+    see_also: [usr.skilled-rider, unit-types.bikes, shooting.invulnerable-saves]
+    unclear: true
+    note: "Two readings used. (1) In 4th edition bikes take Dangerous Terrain tests in difficult terrain rather than Difficult Terrain tests, so the re-roll is applied to those, as Skilled Rider. (2) The book does not say which hits a Land Speeder saves against; the Master of the Ravenwing's speeder (p. 19) saves against glancing and penetrating hits, and the same is assumed here."
+
+  - id: da.hunting-the-fallen
+    title: Hunting the Fallen
+    page: 5
+    summary: At the start of every mission, except against Tyranids or Necrons, roll a D6. On a 6 one randomly chosen enemy character knows something about the Fallen and the Dark Angels try to take him alive.
+    points:
+      - Any character qualifies, including squad upgrades such as a Veteran Sergeant.
+      - If a Dark Angel kills him in close combat he is captured. He still counts as killed for every game purpose.
+      - Where the mission uses Victory Points, the capture is worth D6 x 10 extra points. In other missions the Dark Angels player claims a moral victory whatever the result.
+      - If he is not captured, the opponent gets those Victory Points instead.
+      - "Against Cypher and his Fallen Angels the roll is skipped: each Fallen Angel captured is worth D6 x 10 Victory Points and each one not captured gives them to the opponent. Cypher must be killed in close combat and fail his final save to be captured."
+    see_also: [battle.victory-points]
+    note: Cypher's own rules are in Codex Chaos Space Marines.
+
+  - id: da.veteran-sergeants
+    title: Veteran Sergeants
+    page: 9
+    summary: A Veteran Sergeant has Terminator Honours (the extra Attack is already counted) and may take equipment from the Space Marine and Dark Angels armouries. For +5 points he is also a member of the Deathwing and stubborn.
+    points:
+      - A stubborn Veteran Sergeant makes the squad he leads stubborn for as long as he is alive.
+      - In the parent list this is the option sergeant-honours; the +5 point upgrade is added to each squad that has it.
+    see_also: [da.stubborn, da.deathwing-honours]
+
+army_variants:
+  - id: da.deathwing-army
+    name: Deathwing army
+    page: 4
+    summary: A force drawn only from the 1st Company - Terminators, Dreadnoughts and Land Raiders.
+    required_hq: [{unit: dark-angels-hero, option: master-of-the-deathwing}]
+    allowed_hq: [interrogator-chaplain, dark-angels-librarian]
+    command_squad: Only the Master of the Deathwing may have one.
+    allowed_units:
+      - {unit: deathwing-terminator-squad, slots: [Elites, Troops, Fast Attack, Heavy Support], note: "Choose the slot for each squad and keep a record, since some missions hold certain slots in reserve"}
+      - {unit: dreadnought, slots: [Elites]}
+      - {unit: land-raider, slots: [Heavy Support, Transport], note: "As a transport for a Terminator or Command squad of five models or fewer it still costs 250 points but uses no Heavy Support choice"}
+      - {unit: land-raider-crusader, slots: [Heavy Support, Transport], limit: "0-1", from_qa: true, note: "Counts as a Land Raider; one at most"}
+    notes:
+      - No other type of character is allowed.
+      - Terminators with a Land Raider transport may not Deep Strike.
+
+  - id: da.ravenwing-army
+    name: Ravenwing army
+    page: 4
+    summary: A force drawn only from the 2nd Company - bikes, attack bikes and Land Speeders.
+    required_hq: [{unit: master-of-the-ravenwing}]
+    allowed_hq: [interrogator-chaplain, dark-angels-librarian]
+    hq_requirements: [{units: [interrogator-chaplain, dark-angels-librarian], must_take: space-marine-bike}]
+    command_squad: Only the Master of the Ravenwing may have one.
+    allowed_units:
+      - {unit: ravenwing-bike-squadron, slots: [Troops], normal_slot: Fast Attack}
+      - {unit: ravenwing-attack-bike-squadron, slots: [Heavy Support], normal_slot: Fast Attack}
+      - {unit: ravenwing-land-speeder-squadron, slots: [Fast Attack], normal_slot: Fast Attack}
+    notes:
+      - No other type of character is allowed as an HQ choice. Squad upgrades such as Veteran Sergeants are a separate matter (see the Q&A).
+      - The Master of the Ravenwing needs no opponent's consent in this army.
+    amended_in: dark-angels-update
+    amended_note: "The Codex Update changes Ravenwing costs, adds a multi-melta option for Land Speeders, defines the Master's Command squadron and adds a bike-mounted Master. See ../dark-angels-update/."
+
+# References that do not line up with the 4th edition parent list in the BOK.
+# 3rd edition figures quoted here were read from page images of codex-space-marines-3e.
+parent_mismatches:
+  - id: hq-characters
+    supplement: "Prints its own Hero, Librarian and Interrogator-Chaplain entries (p. 6-7), each about 20-25 points above the 1998 parent entries (Leader 30, Commander 45, Force Commander 60, Librarian 60, Chaplain 70)."
+    parent: "4th edition Commander (Captain 60, Master 75), Chaplain (85, 100) and Librarian (100, 115) have different profiles and extra rules: Rites of Battle, Honour of the Chapter, Litanies of Hate and attached characters."
+    handling: Dark Angels entries are full entries that replace the three parent characters. The 4th edition extra rules are not given to them.
+  - id: librarian-gear-and-powers
+    supplement: "The Librarian has only Weaken Resolve and prints no weapons. In the 1998 armoury a force weapon cost 40 points and a psychic hood 25, both Librarians only."
+    parent: "The 4th edition Librarian has a force weapon and psychic hood built in and a list of six powers; its armoury sells neither item."
+    handling: Both items are offered in armoury.yaml at the 1998 prices, marked as placeholders. The parent power list is not used.
+  - id: command-squad
+    supplement: "A Command squad is 4-9 models built from another squad type (Tactical, Deathwing Terminator, Ravenwing), with one Apothecary, one Techmarine and one Standard Bearer as upgrades. No prices are printed; in the 1998 parent the upgrades were free and their gear came from the armoury (narthecium 25, reductor 5, servo-arm 30, signum 15)."
+    parent: "4th edition has two fixed Command squad entries with priced Apothecary (+25), Company Standard Bearer (+25) and Company Champion (+20), and no Techmarine; the Techmarine is an Elites unit."
+    handling: Encoded as an inherits entry on command-squad with a squad_type table. Specialist prices are provisional placeholders.
+  - id: terminators
+    supplement: "Deathwing Terminators are 52 points (1998 parent 42) and merge the assault weapons into one entry. The Cyclone launcher is +20 and replaces the power fist."
+    parent: "4th edition Terminators are 40 points; the Cyclone is +25 and replaces nothing; squads may buy Furious Charge or Tank Hunters."
+    handling: Deathwing entry recorded as printed. The 4th edition skills are not offered.
+  - id: elites-not-listed
+    supplement: "Elites lists only Deathwing Terminators and the Dreadnought. The 1998 parent also had a Veteran squad, which this book leaves out."
+    parent: "4th edition has Veteran squad and Techmarine entries in Elites."
+    handling: Both treated as removed.
+    unclear: true
+    note: "The book never says 'may not take'; removal is inferred from the list of entries. A more lenient reading keeps both."
+  - id: ravenwing-bikes
+    supplement: "Ravenwing biker 45 (1998 parent 35), flamer +3, plasma gun +6, attack bike 75 with multi-melta, 1 Wound and a 2+ save (1998 parent 50 plus 15 for the multi-melta, same profile)."
+    parent: "4th edition biker 32 with frag grenades, flamer +6, plasma gun +10, grenade options; attack bike 50, 2 Wounds, 3+ save, multi-melta +15."
+    handling: Ravenwing entries recorded as printed, including the attack bike's 1 Wound and 2+ save.
+  - id: ravenwing-land-speeders
+    supplement: "Land Speeder 60 with heavy bolter, assault cannon in addition for +25. No multi-melta, heavy flamer or Typhoon option."
+    parent: "4th edition Land Speeder 50; multi-melta +15, Tornado assault cannon +30, Typhoon +20."
+    handling: Recorded as printed. The Codex Update adds a multi-melta option and lowers the cost to 55; see ../dark-angels-update/.
+  - id: armoury-relics
+    supplement: "Dark Angels may not take Holy Relics or Sacred Standards; five Dark Angels items stand in for them. All eight Dark Angels items are unique."
+    parent: "The 4th edition armoury has a relics list (one item per army) with different prices from 1998 (Holy relic 30 against 40, Chapter banner 25 against 60) and adds the Adamantine mantle."
+    handling: Parent prices are used for parent items. holy-relic and sacred-standard are removed.
+  - id: veteran-sergeants
+    supplement: "Refers to Veteran Sergeant upgrades (+15 in the Ravenwing entry)."
+    parent: "4th edition has Terminator Honours for the Sergeant at +15 (+13 for Scouts), option id sergeant-honours."
+    handling: Treated as the same upgrade.
+  - id: drop-pods
+    supplement: "Says the parent's Drop Pod rule applies to Dark Angels. In 1998 that was a special rule with no vehicle."
+    parent: "4th edition Drop Pod is a 30-point transport."
+    handling: The 4th edition Drop Pod is available to the parent squads that may take it.
+  - id: land-raider-crusader
+    supplement: "Not in the book. The Q&A allows it as a Land Raider, one at most."
+    parent: "4th edition Heavy Support entry, 265 points."
+    handling: Available with limit 0-1.
+  - id: wargear-page-reference
+    supplement: "Book of Salvation points to Holy relic rules on p. 34 of Codex Space Marines (1998)."
+    parent: "4th edition Holy relic is on p. 23; the Dark Angels text adds that the bearer may not move in the turn he reveals it."
+    handling: The Dark Angels wording is summarised in wargear.yaml.
+  - id: matching-values
+    supplement: "Rhino 50 (11/11/10, BS 4), Razorback 70 (11/11/10, BS 4), Land Raider 250, Terminator armour and the bike as armoury items."
+    parent: "Same values in the 4th edition list (bike 30, the figure the Q&A also uses)."
+    handling: No change needed.
+
+missing_sources:
+  - {name: "White Dwarf 266 Dark Angels amendments", found_in: "Chapter Approved 2003 pp. 100-101 and Chapter Approved 2004 pp. 114-115 (reprints)", extracted_to: ../dark-angels-update/}

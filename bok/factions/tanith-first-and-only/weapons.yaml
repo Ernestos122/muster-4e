@@ -1,0 +1,9 @@
+# Tanith First-and-Only weapons (Chapter Approved 2003). The article prints no weapon table. The long-las
+# "counts as a sniper rifle", so its line repeats the parent's sniper rifle (../imperial-guard-3e/weapons.yaml).
+# Larkin's rifle is described in words on p. 17. Tube charges count as the Codex Catachans demolition charge.
+ranged:
+  - {id: long-las, name: Long-las, page: 12, range: 36, S: X, AP: 6, type: Heavy 1, traits: [weapons.sniper, weapons.pinning], basis: "bok: imperial-guard-3e/weapons.yaml sniper-rifle", note: "Printed only as 'counts as sniper rifle'"}
+  - {id: customised-long-las, name: Customised long-las (Larkin), page: 17, range: 36, S: X, AP: 6, type: Heavy 1, type_basis: "bok: imperial-guard-3e/weapons.yaml sniper-rifle (the article gives range and AP only)", special: true, rule: "Hits on 2+; wounds on 4+ with a re-roll; a to-hit roll of 5+ ignores cover and armour saves. Larkin may move and fire it (tan.marksman)."}
+  - {id: tube-charges, name: Tube charges, page: 12, range: 6, S: 8, AP: 2, type: Ordnance, uses: 1, basis: "bok: catachans/weapons.yaml demolition-charge", note: "Printed only as 'count as demolition charge'. May move and fire, one shot only; see the Catachans wargear entry for the one-per-unit-per-turn limit."}
+close_combat:
+  - {id: sword-of-heironymo, name: Sword of Heironymo, page: 14, note: "Master-crafted power sword, Strength 4"}

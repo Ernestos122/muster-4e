@@ -1,0 +1,73 @@
+# Steel Legion Troops (Codex Armageddon, pp. 28-29). The book prints no Troops entries on the surviving pages:
+# the Infantry Platoon and its squads are the parent's with the Chimera made compulsory, and the Armoured Fist
+# squad (already mounted) is used unchanged. The Hive Gang Militia entry is on printed page 30, read from the
+# complete scan of the book added on 2026-12-22 (the first scan lacks that page).
+units:
+  - id: infantry-platoon
+    name: "Infantry Platoon"
+    title: "Infantry Platoon (Codex Armageddon)"
+    slot: Troops
+    page: 29
+    inherits: infantry-platoon
+    replaces_parent: true
+    changes:
+      transport_changed:
+        - {unit: chimera, points: 70, required: true, note: "Optional in the parent entry; compulsory here"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "The Command Section's optional Chimera becomes compulsory, and every Infantry squad in the platoon needs its own."
+
+  - id: infantry-squad
+    name: "Infantry Squad"
+    title: "Infantry Squad (Codex Armageddon)"
+    slot: Troops
+    page: 29
+    inherits: infantry-squad
+    replaces_parent: true
+    changes:
+      transport_added:
+        - {unit: chimera, points: 70, required: true, note: "Not offered in the parent entry; bought under the p. 29 rule at +70 points plus weapons and upgrades"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "The parent Infantry squad has no transport option, so the Chimera is bought under the general rule on p. 29."
+      - "With its Chimera the squad costs at least 60 + 70 + 10 = 140 points, the same as the parent's Armoured Fist squad."
+
+  - id: hive-gang-militia
+    name: Hive Gang Militia
+    slot: Troops
+    slot_basis: "The entry is printed under the heading Defence Force Troops; the Q&A confirms they count as Troops."
+    page: 30
+    source: "Printed p. 30, read from the complete scan of Codex Armageddon (the first scan lacks the page)"
+    availability: Armageddon Planetary Defence forces only (pp. 28, 30).
+    unit_type: infantry
+    profiles:
+      - {name: Hive Ganger, points: 4, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 5, Sv: "-"}
+      - {name: Gang Leader, points: 35, WS: 4, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 8, Sv: "-"}
+    size: {min: 6, max: 21, text: "One Gang Leader and 5-20 Gangers"}
+    composition:
+      - {profile: Gang Leader, min: 1, max: 1}
+      - {profile: Hive Ganger, min: 5, max: 20}
+    equipment: []
+    equipment_note: "Each model counts as armed with one of: laspistol or autopistol plus close combat weapon; shotgun; lasgun; autogun. Weapons may be mixed freely within the unit, at no cost."
+    options:
+      - id: basic-weapon
+        kind: choice
+        who: all
+        per_model: true
+        choices: [{items: [laspistol, close-combat-weapon], points: 0}, {items: [autopistol, close-combat-weapon], points: 0}, {item: shotgun, points: 0}, {item: lasgun, points: 0}, {item: autogun, points: 0}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 8}, {item: heavy-stubber, points: 8}, {item: grenade-launcher, points: 8}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        note: "A different model from the one with the special weapon. The entry does not ask for a two-man crew."
+        choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: lascannon, points: 20}, {item: plasma-cannon, points: 20, printed_name: heavy plasma gun, unclear: true, note: "Printed as 'heavy plasma gun', a name the Guard list does not use; read here as the plasma cannon."}]
+      - {id: leader-armoury, kind: armoury, who: {named: Gang Leader}, list: imperial-guard-3e armoury, note: "May take items normally restricted to Officers."}
+    rules: [sl.hive-gang-militia]
+    notes:
+      - "No armour save is printed for either profile."
+      - "They can never have Chimeras, so they cannot be part of a Mechanised Infantry Company."
+      - "The book suggests Necromunda gang models to represent them."
+

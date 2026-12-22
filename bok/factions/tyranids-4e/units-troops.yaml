@@ -1,0 +1,169 @@
+# Tyranids Troops (Codex Tyranids 4th edition, printed pp. 39-41). Numbers read from the page images
+# and checked against the p. 48 reference page. Extra option fields are explained in units-hq.yaml.
+units:
+  - id: genestealer-brood
+    name: Genestealer Brood
+    title: "Genestealer Brood (Codex Tyranids 4th ed.)"
+    slot: Troops
+    page: 39
+    unit_type: infantry
+    profiles:
+      - {name: Genestealer, points: 16, WS: 6, BS: 0, S: 4, T: 4, W: 1, I: 6, A: 2, Ld: 10, Sv: "5+"}
+    size: {min: 6, max: 12, text: "6-12 Genestealers"}
+    size_as_retinue: {min: 5, max: 11, of: broodlord}
+    equipment: [rending-claws]
+    options:
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: null
+        points_basis: per_model
+        list: genestealer_biomorphs
+        choices:
+          - {item: acid-maw, points: 4, one_of_group: genestealer-starred}
+          - {item: extended-carapace, points: 4}
+          - {item: feeder-tendrils, points: 1, one_of_group: genestealer-starred}
+          - {item: flesh-hooks, points: 1, one_of_group: genestealer-starred}
+          - {item: implant-attack, points: 3}
+          - {item: scything-talons, points: 4, max_sets: 1}
+          - {item: scuttlers, points: 3}
+          - {item: toxin-sacs, points: 3}
+    rules: [tyr4.fleet-of-claw, tyr4.brood-telepathy, tyr4.biomorphs, tyr4.move-through-cover]
+    notes:
+      - Upgrades are bought for the whole brood and paid for every model.
+      - A brood may have no more than one of acid maw, feeder tendrils and flesh hooks, and only one set of scything talons.
+      - "As printed, implant attack carries no asterisk in this entry (it does in the Broodlord's), so it may be combined with the starred biomorphs."
+      - A Broodlord's retinue of 5-11 Genestealers is bought from this entry (p. 36).
+      - "Printed example, Ymgarl Genestealer: feeder tendrils, scuttlers, toxin sacs = 23 points; WS 6 BS 0 S 5 T 4 W 1 I 6 A 2 Ld 10 Sv 5+."
+
+  - id: gaunt-brood
+    name: Gaunt Brood
+    slot: Troops
+    page: 40
+    unit_type: infantry
+    profiles:
+      - {name: Gaunt, points: 4, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 5, Sv: "6+"}
+    size: {min: 8, max: 32, text: "8-32 Gaunts"}
+    equipment: []
+    options:
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: null
+        points_basis: per_model
+        list: gaunt_biomorphs
+        choices:
+          - {item: adrenal-glands-i, points: 1}
+          - {item: adrenal-glands-ws, points: 1}
+          - {item: extended-carapace, points: 1}
+          - {item: flesh-hooks, points: 1}
+          - {item: scuttlers, points: 2}
+          - {item: toxin-sacs, points: 2}
+      - id: weapon-symbiote
+        kind: choose
+        who: all
+        required: true
+        count: 1
+        points_basis: per_model
+        list: gaunt_weapon_symbiotes
+        choices:
+          - {item: devourer, points: 3, points_with_toxin_sacs: 4}
+          - {item: fleshborer, points: 2, points_with_toxin_sacs: 3}
+          - {item: spinefists, points: 1, points_with_toxin_sacs: 2, printed_name: Spinefist}
+      - id: without-number
+        kind: skill
+        who: all
+        points_per_model: 3
+        rule: tyr4.without-number
+        requires: {model_cost_max: 8, cost_counts: "Gaunt with its biomorphs and weapon-symbiote, before the +3"}
+    rules: [tyr4.fleet-of-claw, tyr4.without-number, tyr4.weapon-symbiotes, tyr4.biomorphs, tyr4.instinctive-behaviour, tyr4.move-through-cover]
+    notes:
+      - The brood buys biomorphs per model and must then take one weapon-symbiote; every Gaunt in the brood is equipped identically.
+      - "Printed examples: Spinegaunt = Gaunt + spinefists, 5 points; Termagant = Gaunt + fleshborer + Without Number, 9 points. Both keep the basic Gaunt profile."
+    unit_rules:
+      - id: tyr4.without-number
+        title: Without Number
+        page: 40
+        summary: A Gaunt brood whose models cost 8 points or less each may buy this rule for +3 points per model. When the brood is removed from play, a replacement brood may enter at the start of the next Tyranid turn.
+        points:
+          - The replacement moves on from the Tyranid player's own board edge and has exactly the same profile and weapons as the brood it replaces.
+          - Victory Points are counted for the original brood and each replacement as if they were entirely separate broods.
+          - The printed Termagant example (4 + 2 + 3 = 9 points) shows the 8-point limit is checked before the +3 is added.
+        cost: {points_per_model: 3, model_cost_max: 8}
+        see_also: [battle.victory-points]
+
+  - id: hormagaunt-brood
+    name: Hormagaunt Brood
+    title: "Hormagaunt Brood (Codex Tyranids 4th ed.)"
+    slot: Troops
+    page: 41
+    unit_type: beasts-cavalry
+    profiles:
+      - {name: Hormagaunt, points: 10, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 4, A: "1+1", Ld: 5, Sv: "6+"}
+    size: {min: 8, max: 32, text: "8-32 Hormagaunts"}
+    equipment: [scything-talons, leaping]
+    options:
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: null
+        points_basis: per_model
+        list: hormagaunt_biomorphs
+        choices:
+          - {item: adrenal-glands-i, points: 1}
+          - {item: adrenal-glands-ws, points: 1}
+          - {item: extended-carapace, points: 1}
+          - {item: flesh-hooks, points: 1}
+          - {item: toxin-sacs, points: 2}
+    rules: [unit-types.beasts-cavalry, tyr4.biomorphs, tyr4.instinctive-behaviour, tyr4.move-through-cover]
+    notes:
+      - Beasts (rulebook p. 57) that also have the leaping biomorph.
+      - Biomorphs are bought per model and the whole brood must be equipped identically.
+      - The printed Attacks of 1+1 include the scything talons.
+
+  - id: ripper-swarm
+    name: Ripper Swarm
+    title: "Ripper Swarm (Codex Tyranids 4th ed.)"
+    slot: Troops
+    slot_note: A swarm that buys the Winged biomorph is a Fast Attack choice instead.
+    page: 41
+    unit_type: infantry
+    unit_type_note: Swarm bases. Jump infantry if Winged.
+    profiles:
+      - {name: Ripper Swarm, points: 10, WS: 3, BS: 1, S: 3, T: 3, W: 3, I: 2, A: 3, Ld: 10, Sv: "6+"}
+    size: {min: 3, max: 10, text: "3-10 Ripper bases"}
+    equipment: []
+    options:
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: null
+        points_basis: per_model
+        list: ripper_biomorphs
+        choices:
+          - {item: adrenal-glands-ws, points: 2}
+          - {item: adrenal-glands-i, points: 2}
+          - {item: enhanced-senses, points: 1}
+          - {item: extended-carapace, points: 1}
+          - {item: flesh-hooks, points: 1}
+          - {item: leaping, points: 4}
+          - {item: toxin-sacs, points: 3}
+          - {item: winged, points: 10, changes_slot: Fast Attack, excludes_items: [extended-carapace, leaping]}
+      - id: spinefists
+        kind: add
+        who: all
+        points_basis: per_model
+        list: ripper_bio_weapons
+        choices: [{item: spinefists, points: 1, points_with_toxin_sacs: 2}]
+    rules: [tyr4.mindless-rippers, usr.swarms, tyr4.non-scoring, tyr4.weapon-symbiotes, tyr4.biomorphs, tyr4.move-through-cover]
+    notes:
+      - Prices are per base, and the whole swarm must be equipped identically.
+      - Their jaws and claws are ordinary close combat attacks; spinefists are their only ranged option.
+      - Winged Rippers may not take extended carapaces (entry footnote), nor leaping (p. 33).
+      - Ripper Swarms are not protected from Instant Death by synapse (p. 28).
+    unit_rules:
+      - id: tyr4.mindless-rippers
+        title: Mindless (Ripper Swarms)
+        page: 41
+        summary: Ripper Swarms are Fearless and do not use Instinctive Behaviour. They never capture table quarters, hold objectives or count as scoring units.
+        see_also: [usr.fearless, tyr4.instinctive-behaviour, battle.scoring-units]

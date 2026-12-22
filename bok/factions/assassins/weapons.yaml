@@ -1,0 +1,63 @@
+# Assassin weapons (Codex Assassins, pp. 4-7). Profiles read from the page images.
+# The book has no summary page; each profile is printed once, in its Temple's wargear box.
+page: "4-7"
+ranged:
+  - id: exitus-rifle
+    name: Exitus rifle
+    page: 4
+    range: 36
+    S: X
+    AP: 2
+    type: Heavy 1
+    traits: [weapons.sniper, weapons.pinning]
+    special: "Hits on 2+, wounds on 4+. Three single-use special rounds; see special_rounds."
+    note: "The entry (p. 4) prints range, to-hit, to-wound and AP and says the rifle is treated as a sniper rifle. Heavy 1 is stated on p. 8. Pinning comes with being treated as a sniper rifle, and p. 8 describes its targets being pinned."
+    special_rounds:          # one of each per battle; declared before rolling to hit, one at a time
+      - {id: shield-breaker, name: Shield-breaker, uses: 1, effect: "Ignores invulnerable saves given by the target's wargear; saves that are part of its own profile still apply."}
+      - {id: turbo-penetrator, name: Turbo-penetrator, uses: 1, effect: "A wounded model loses 2 Wounds. Armour Penetration 3D6 against a vehicle."}
+      - {id: hellfire, name: Hellfire, uses: 1, effect: "Wounds on 2+ instead of 4+."}
+  - {id: exitus-pistol, name: Exitus pistol, page: 4, range: 12, S: 5, AP: 2, type: Pistol}
+  - id: animus-speculum
+    name: Animus speculum
+    page: 5
+    range: 12
+    S: 5
+    AP: 1
+    type: Assault 2
+    special: "+1 shot for every psyker within 12\" of the Culexus (one psyker makes it Assault 3)."
+  - id: neural-shredder
+    name: Neural shredder
+    page: 6
+    range: Template
+    S: X
+    AP: 1
+    type: Assault 1
+    traits: [weapons.template]
+    special: "To wound, Strength 8 is compared with the target's Leadership instead of Toughness; a 1 always fails. Against vehicles roll a D3 on the Glancing Hits table."
+    wounds_against: {strength: 8, characteristic: Ld}     # extra field for the builder and rules site
+  - id: executioner-pistol
+    name: Executioner pistol
+    page: 7
+    special: "Fire one mode or the other each turn, never both."
+    modes:
+      - {name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+      - {name: Needle pistol, range: 12, S: X, AP: 6, type: Pistol, special: "Always wounds on 4+. Armour Penetration D6 against vehicles."}
+thrown:                      # full rule in wargear.yaml
+  - id: psyk-out-grenades
+    decision: true
+    name: Psyk-out grenades
+    page: 5
+    range: 6
+    S: null                  # not used: the grenade never rolls to wound
+    AP: null                 # none printed; saves are taken as normal
+    type: null
+    placeholder: true
+    needs: "A weapon type for psyk-out grenades. Neither Codex Assassins (p. 5) nor Codex Daemonhunters (p. 27) prints one. It decides whether the Culexus may charge after throwing one; it replaces his Assault weapon's shot, which suggests he may."
+    special: "Roll to hit. A psyker hit takes a Leadership test on 2D6 and loses 1 Wound per point failed by."
+close_combat:                # `core` names a row of assault.special-attacks; the others are in wargear.yaml
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: ctan-phase-sword, name: C'tan phase sword, page: 6, special: "No armour or invulnerable save against its hits."}
+  - {id: neuro-gauntlet, name: Neuro-gauntlet, page: 7, special: "Hits wound on 4+ with no armour save; invulnerable saves apply. Glancing hit on a vehicle on a 6."}
+  - {id: poison-blades, name: Poison blades, page: 6, special: "One extra Attack at the end of the Assault phase, wounding on 4+; armour saves apply."}
+grenades:
+  - {id: melta-bombs, core: vehicles.grenades}

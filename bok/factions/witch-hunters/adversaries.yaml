@@ -1,0 +1,192 @@
+# The Adversaries of the Witch Hunter (Codex Witch Hunters, pp. 39-41).
+# These units are NOT part of the Witch Hunters army. They are extra choices for the OPPONENT
+# of a Witch Hunters army. Statlines read from page images at 220 dpi (Rogue Psyker and Apostate
+# Cardinal re-checked at 400 dpi).
+for: opponent
+page: "39-41"
+who_may_use:
+  summary: Any army fighting a Witch Hunters army may add these units and powers, treated as part of that army, except as noted.
+  points:
+    - Only usable against a Witch Hunters army.
+    - They can never fill compulsory Force Organisation choices. A Rogue Psyker or Apostate Cardinal is an extra HQ choice; Mutants and Traitors are Troops choices, taken once the army's own compulsory HQ and Troops are filled.
+    - A Chaos Space Marine or Lost and the Damned army may use only the Rogue Psyker from this section, and takes its Traitors and Mutants from Codex Eye of Terror instead.
+    - Necron armies may not use any of the HQ rules.
+    - A character with the Mark of Khorne may not use the HQ rules.
+    - Any ordinary human-sized models may represent the Rogue Psyker and the Apostate Cardinal.
+
+psychic_apocalypse:
+  id: wh.adv.psychic-apocalypse
+  title: Psychic Apocalypse
+  slot: HQ
+  limit: "0-1"
+  page: 40
+  points_cost: 0
+  summary: One HQ character in the army facing the Witch Hunters, who has no psychic powers of his own and is not a Necron, may roll a D6 for a free psychic power. It does not use up an HQ choice and is optional.
+  table:
+    columns: [d6, power]
+    rows:
+      - ["1-2", brain-flayer]
+      - ["3-4", soul-shrive]
+      - ["5-6", puppet-dance]
+  points:
+    - The power needs a Psychic test each time it is used.
+
+powers:                            # Adversaries Psychic Powers, p. 40
+  - id: brain-flayer
+    name: Brain Flayer
+    page: 40
+    phase: shooting
+    summary: Used instead of shooting. Pick any enemy model within 18" and in line of sight. Both players roll a D6 and add their model's Leadership; the loser loses one Wound for each point of difference, with no armour save. Invulnerable saves may be taken against each wound.
+    points:
+      - As worded, the psyker himself loses the Wounds if the target wins the roll-off.
+  - id: soul-shrive
+    name: Soul Shrive
+    page: 40
+    phase: shooting
+    summary: Used instead of shooting, against any enemy unit within 18". Roll a D6 each time it is used; on a 6 the attacks are AP 3, and on a 1 the opponent chooses one of the psyker's own units, a valid shooting target, to be hit instead.
+    profile: {range: 18, S: 4, AP: "-", type: "Assault 2D6"}
+    points:
+      - Losses to a unit of his own side hit on a roll of 1 do not cause a Morale check.
+  - id: puppet-dance
+    name: Puppet Dance
+    page: 40
+    phase: assault
+    summary: Used in the psyker's Assault phase instead of assaulting. One enemy unit within 12" and in line of sight at once fights a round of close combat attacks against itself, before any other assault, using whichever of its valid weapon options the psyker's player picks.
+    points:
+      - If the unit is already in close combat, its survivors then fight on as normal in that Assault phase.
+      - Independent characters with the unit are immune.
+
+rules:
+  - id: wh.adv.false-dominion
+    title: False Dominion
+    page: 40
+    summary: The Apostate Cardinal may take a Leadership test at the start of his turn. If he passes, every friendly squad with a model within 12" of him passes all Morale checks and Pinning tests, even ones that would fail automatically, until the start of his player's next turn.
+  - id: wh.adv.the-flock
+    title: The Flock
+    page: 40
+    summary: In an army with an Apostate Cardinal as an HQ choice, Traitor units do not count against the maximum number of Troops choices, so any number may be added on top of the normal six.
+  - id: wh.adv.mutations
+    title: Mutations
+    page: 41
+    summary: Mutants already have +1 Toughness and +1 Attack in their profiles (the bracketed values). A squad may also buy mutations from the list below; each is paid per model, applies to the whole squad and can be taken only once.
+    table:
+      columns: [mutation, points_per_model, effect]
+      rows:
+        - [Bloated, 3, "Armour save becomes 4+"]
+        - ["Burly, brawny and/or goatheaded", 3, "+1 Strength (counts as Daemonic Strength)"]
+        - ["Horrifying, hypnotic or brightly coloured", 2, "Enemy suffers -1 Leadership in assaults (counts as Daemonic Visage)"]
+        - ["Leaping, floating or winged", 6, "Moves as cavalry (counts as Daemonic Speed)"]
+    points:
+      - They are treated as the equivalent Daemonic Gifts of Codex Chaos Space Marines.
+    unclear: true
+    note: "The text says 'one of the following mutations is also available' and then speaks of 'any mutations chosen', none more than once. Reading used: a squad may combine several different mutations, each bought once."
+    see_also: [unit-types.beasts-cavalry]
+
+units:
+  - id: rogue-psyker
+    name: Rogue Psyker
+    slot: HQ
+    limit: "0-1"
+    page: 40
+    unit_type: infantry
+    profiles:
+      - {name: Rogue Psyker, points: 20, WS: 2, BS: 2, S: 2, T: 3, W: 5, I: 3, A: 1, Ld: 9, Sv: "-", note: "As printed, checked at 400 dpi. Five Wounds on a 20-point model looks like a misprint, but nothing in this book corrects it."}
+    size: {min: 1, max: 1}
+    equipment: [laspistol]
+    options:
+      - id: pistol-upgrade
+        kind: swap
+        gives_up: [laspistol]
+        choices: [{item: bolt-pistol, points: 2}, {item: plasma-pistol, points: 15}, {item: shotgun, points: 0}, {item: lasgun, points: 0}, {item: bolter, points: 2}]
+      - {id: close-combat-weapon, kind: add, takes: [close-combat-weapon], points: 1}
+      - {id: power-weapon, kind: swap, gives_up: [close-combat-weapon], takes: [power-weapon], points: 15, requires: {option: close-combat-weapon}}
+      - {id: psychic-powers, kind: psychic, required: true, min: 1, points_each: 20, from: [brain-flayer, soul-shrive, puppet-dance], text: "Any number of Adversaries Psychic Powers at +20 points each; at least one must be bought."}
+      - {id: enhancer, kind: add, points: 15, text: "An enhancer (spook dispenser, xeno artefact or familiar): the psyker may use two powers per turn instead of one."}
+    rules: [characters.types, characters.psychic-powers]
+    notes:
+      - An independent character.
+      - Powers need a Psychic test; one power per turn without an enhancer.
+      - The profile has no armour save.
+
+  - id: apostate-cardinal
+    name: Apostate Cardinal
+    slot: HQ
+    limit: "0-1"
+    page: 40
+    unit_type: infantry
+    profiles:
+      - {name: Apostate Cardinal, points: 115, WS: 3, BS: 3, S: 3, T: 3, W: 3, I: 3, A: 1, Ld: 10, Sv: "6+", Inv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [rosarius, inquisitorial-mandate, close-combat-weapon]
+    options:
+      - {id: retinue, kind: retinue, text: "0-5 Pontifex Guard, each with the cost, profile and options of a Crusader Henchman (20 points, units-hq.yaml); Crusader models may represent them.", size: {min: 0, max: 5}}
+    rules: [characters.types, characters.retinues, wh.adv.false-dominion, wh.adv.the-flock]
+    notes:
+      - His Pledge of Deliverance works exactly as an Inquisitorial Mandate.
+      - The 4+ invulnerable save is not on his profile; it is added here from his Rosarius.
+      - An independent character unless he has a retinue; if it is destroyed he becomes one again.
+
+  - id: mutants
+    name: Mutants
+    slot: Troops
+    page: 41
+    unit_type: infantry
+    profiles:
+      - {name: Mutant, points: 8, WS: 3, BS: 2, S: 3, T: 3, T_with_mutation: 4, W: 1, I: 3, A: 1, A_with_mutation: 2, Ld: 7, Sv: "5+"}
+      - {name: Mutant Boss, points: 18, WS: 3, BS: 2, S: 3, T: 3, T_with_mutation: 4, W: 2, I: 3, A: 2, A_with_mutation: 3, Ld: 8, Sv: "5+", upgrade_only: true, printed_points: "+10"}
+    size: {min: 15, max: 30}
+    equipment: [close-combat-weapon, frag-grenades]
+    options:
+      - id: guns
+        kind: swap
+        who: all
+        gives_up: [close-combat-weapon]
+        choices: [{item: firearms, points_per_model: 0}, {item: autopistol, points_per_model: 1}, {item: laspistol, points_per_model: 1}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: special-weapon
+        kind: add
+        who: {models: 2}
+        choices: [{item: flamer, points: 3, note: "a 'flamer equivalent'"}, {item: heavy-stubber, points: 5}]
+      - {id: boss, kind: upgrade, who: {models: 1}, becomes: Mutant Boss, points: 10, text: "May buy up to 15 points of weapons and wargear from the Chaos Space Marines armoury; no Marks, Gifts or other items."}
+      - {id: mutations, kind: skill, who: all, rule: wh.adv.mutations}
+    rules: [wh.adv.mutations]
+    notes:
+      - The profiles print Toughness 3(4) and Attacks 1(2) or 2(3); the bracketed values include the mutations every Mutant already has.
+      - Their assorted hand weapons count as a single close combat weapon.
+      - "The pistol option reads 'replace their close combat weapons with an autopistol or laspistol for +1 point per model'; whether the close combat weapon is kept alongside the pistol is not stated."
+
+  - id: traitors
+    name: Traitors
+    slot: Troops
+    page: 41
+    unit_type: infantry
+    profiles:
+      - {name: Traitor, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 6, Sv: "5+"}
+      - {name: Agitator, points: 18, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 7, Sv: "5+", upgrade_only: true, printed_points: "+10"}
+    size: {min: 5, max: 15}
+    equipment: [lasgun, frag-grenades]
+    options:
+      - id: sidearm
+        kind: swap
+        who: any
+        gives_up: [lasgun]
+        choices: [{item: autogun, points: 0}, {item: shotgun, points: 0}, {items: [laspistol, close-combat-weapon], points: 0}, {items: [autopistol, close-combat-weapon], points: 0}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [lasgun]
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}, {item: sniper-rifle, points: 5}, {item: plasma-gun, points: 10}, {item: heavy-stubber, points: 10}, {item: grenade-launcher, points: 10}]
+      - id: weapon-team
+        kind: swap
+        who: {models: 2, forms: weapon team}
+        choices: [{item: heavy-bolter, points: 10}, {item: lascannon, points: 20}, {item: mortar, points: 15}, {item: autocannon, points: 15}, {item: missile-launcher, points: 15}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: agitator, kind: upgrade, who: {models: 1}, becomes: Agitator, points: 10, text: "May buy up to 15 points of weapons and wargear from the Chaos Space Marines armoury; no Marks, Gifts or other items."}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}, note: "Counts as BS 3; upgrades come from Codex Chaos Space Marines."}
+      - {unit: chimera, points: 70, requires: {size_max: 12}, note: "Upgrades come from Codex Imperial Guard."}
+    rules: [usr.infiltrate, wh.adv.the-flock]
+    notes:
+      - A squad mounted in a transport becomes a Fast Attack choice instead of Troops.
+      - May use Infiltrate where the mission allows it.
+      - The special weapon is for one model; a weapon team is two Traitors with one heavy weapon.

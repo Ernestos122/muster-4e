@@ -1,0 +1,86 @@
+# Dark Eldar HQ (3rd edition rulebook list, printed pp. 183-184). Read from page images, checked against the summary on p. 182.
+# Profile `name` follows the codex list in the BOK; `printed_name` is this book's own row label where it differs.
+_weapons_list: &weapons_list [close-combat-weapon, power-weapon, splinter-pistol, splinter-rifle]
+units:
+  - id: dark-eldar-lord
+    name: Dark Eldar Lord
+    title: "Dark Eldar Lord (3rd ed. rulebook list)"
+    slot: HQ
+    limit: "0-1"
+    page: 183
+    unit_type: infantry
+    profile_choice: one
+    profiles:
+      - {name: Archon, points: 60, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 7, A: 3, Ld: 9, Sv: "5+"}
+      - {name: Dracon, points: 35, WS: 5, BS: 5, S: 3, T: 3, W: 2, I: 6, A: 2, Ld: 9, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [splinter-pistol]
+    options:
+      - {id: lord-weapons, kind: armoury, list: weapons, max_items: 2, allowed: *weapons_list, text: "Up to two weapons from the Dark Eldar Weapons List."}
+    retinue: {unit: dark-eldar-retinue}
+    rules: [characters.types, der.weapons-list, der.lord-and-retinue, der.raider-transport]
+    notes:
+      - An independent character unless he takes a retinue.
+      - The +35 Haemonculus and the +35 Raider are bought through the retinue entry.
+
+  - id: dark-eldar-retinue
+    name: Dark Eldar Retinue
+    title: "Dark Eldar Retinue (3rd ed. rulebook list)"
+    printed_name: Dark Eldar Lord's Retinue
+    slot: HQ
+    uses_slot: false
+    led_by: [dark-eldar-lord]
+    page: 183
+    unit_type: infantry
+    profiles:
+      - {name: Warrior, printed_name: Dark Eldar, points: 8, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Incubi, printed_name: Incubus, points: 25, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Haemonculus, points: 35, added_model: true, max: 1, WS: 4, BS: 4, S: 3, T: 4, W: 2, I: 4, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5-10 Dark Eldar, any mix of Warriors and Incubi, plus up to one Haemonculus"}
+    composition:
+      - {profile: Warrior, min: 0, max: 10}
+      - {profile: Incubi, min: 0, max: 10}
+      - {profile: Haemonculus, min: 0, max: 1, outside_size: true}
+    equipment: []                  # by model type; see equipment_by_profile
+    equipment_by_profile:
+      Warrior: [splinter-rifle]
+      Incubi: [splinter-pistol, power-weapon]
+      Haemonculus: [haemonculus-flamer, poisoned-blades, frag-grenades, krak-grenades]
+    options:
+      - id: warrior-heavy-weapon
+        kind: swap
+        who: {models: 2, profile: Warrior}
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: splinter-cannon, points: 10}, {item: lascannon, points: 15}]
+      - id: incubi-shredder
+        kind: swap
+        who: {models: 2, profile: Incubi}
+        gives_up: []
+        gives_up_not_stated: true
+        choices: [{item: shredder, points: 10}]
+      - {id: haemonculus, kind: add_model, who: {models: 1}, adds: Haemonculus, points: 35, equipment: [haemonculus-flamer, poisoned-blades, frag-grenades, krak-grenades]}
+    transport:
+      - {unit: raider, points: 35, requires: {size_max: 10, counting: "the Lord and his retinue"}}
+    rules: [der.lord-and-retinue, der.haemonculus-flamer, der.haemonculi-blades, der.raider-transport]
+    notes:
+      - Bought only to accompany the Dark Eldar Lord; Lord and retinue are one HQ choice.
+      - Incubi "count as" armed with a splinter pistol and a power weapon. There is no Incubi Master.
+      - A lascannon costs +15 here, +20 in a Warrior Squad, +10 in a Raider Squad and +25 for Scourges; all as printed.
+
+  - id: haemonculus
+    name: Haemonculus
+    title: "Haemonculus (3rd ed. rulebook list)"
+    slot: HQ
+    page: 184
+    unit_type: infantry
+    profiles:
+      - {name: Haemonculus, points: 35, WS: 4, BS: 4, S: 3, T: 4, W: 2, I: 4, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 3, text: "1-3 Haemonculi as a single HQ choice"}
+    acts_as: individual-characters   # each one joins a different squad
+    equipment: [haemonculus-flamer, poisoned-blades, frag-grenades, krak-grenades]
+    options: []
+    rules: [der.haemonculi, der.haemonculus-flamer, der.haemonculi-blades]
+    notes:
+      - Each Haemonculus must join a different squad in the army.
+      - No options and no access to the Weapons List.

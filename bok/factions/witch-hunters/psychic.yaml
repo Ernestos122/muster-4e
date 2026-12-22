@@ -1,0 +1,60 @@
+# Ordo Hereticus psychic powers (Codex Witch Hunters, p. 14; prices repeated on p. 20; summary p. 48).
+# Costs read from the page image.
+page: 14
+rules:
+  - An Inquisitor or Inquisitor Lord may buy one power. Each Familiar in his retinue lets him buy one more.
+  - A psyker uses only one major power in a player turn.
+  - Each use needs a Psychic test in the phase the power is used.
+  - Purgatus may only be bought by an Inquisitor Lord.
+  - Adepta Sororitas Heroines, Priests and squad leaders have no access to these powers; Acts of Faith (faith.yaml) are a separate system.
+powers:
+  - id: divine-pronouncement
+    name: Divine Pronouncement
+    cost: 30
+    phase: shooting
+    summary: Used instead of firing a weapon. One enemy unit within 18" and not in close combat takes a Morale check as if it had just lost 25% of its models to shooting; if the Inquisitor's Leadership is higher than the unit's, the unit's Leadership is lowered by the difference for the test. If it fails it falls back at once.
+    points:
+      - No effect on Fearless units or others that ignore Morale checks.
+    see_also: [shooting.casualty-morale, morale.fall-back]
+  - id: hammer-of-the-witches
+    name: Hammer of the Witches
+    cost: 20
+    phase: shooting
+    summary: Used instead of firing a weapon; needs no line of sight and may be used while the Inquisitor is locked in an assault. Roll a D6. That many enemy psykers, starting with the one closest to him and working outward, must each pass a Leadership test or suffer a Perils of the Warp attack.
+    points:
+      - If the roll is higher than the number of enemy psykers on the table, each is attacked once and the rest is wasted.
+    see_also: [characters.perils]
+  - id: hammerhand
+    name: Hammerhand
+    cost: 10
+    phase: assault
+    summary: Used at the start of any Assault phase. The psyker's basic Strength is doubled until his next turn begins and he counts as having an extra close combat weapon.
+    points:
+      - Does not ignore armour saves or change the order of attacks.
+      - Until his next turn begins he may use no weapons, so no power weapon or other special close combat attack.
+  - id: his-will-be-done
+    name: His Will Be Done
+    cost: 15
+    phase: assault
+    summary: Used in the Assault phase before the Inquisitor makes any attacks. Each unsaved wound he inflicts counts as two when working out who won the assault.
+    see_also: [assault.results]
+  - id: purgatus
+    name: Purgatus
+    cost: 15
+    only: Inquisitor Lord
+    phase: shooting
+    summary: Used instead of firing a weapon. Pick any enemy independent character within 24" and in line of sight who is not locked in an assault. Both players roll a D6 and add their model's Leadership; if the Lord's total is higher, the target's Leadership drops by 3 for the rest of the game.
+    points:
+      - On a tie or a lower total nothing happens.
+      - It can only succeed once against any one target.
+  - id: scourging
+    name: Scourging
+    cost: 20
+    phase: shooting
+    summary: Used in the psyker's Shooting phase instead of firing a weapon. Roll to hit, wound and save as normal; invulnerable saves may not be taken.
+    profile: {range: 18, S: 5, AP: 5, type: "Assault D6"}
+  - id: word-of-the-emperor
+    name: Word of the Emperor
+    cost: 10
+    phase: enemy-assault
+    summary: Used at the start of the enemy Assault phase, even if the psyker is locked in combat. Each enemy unit wanting to charge the psyker or his unit must pass a Leadership test or may not assault at all that turn.

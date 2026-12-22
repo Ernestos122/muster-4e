@@ -1,0 +1,38 @@
+# Chaos Space Marines Fast Attack (3rd edition rulebook list, printed p. 233). Read from the page image, checked against the summary on p. 226.
+# One Daemonic Beasts entry covers every kind of beast, so it is one unit here (daemonic-beasts).
+units:
+  - id: daemonic-beasts
+    name: Daemonic Beasts
+    slot: Fast Attack
+    page: 233
+    unit_type: beasts-cavalry
+    summoned: true
+    profiles:
+      - {name: Beast, points: 12, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 5, A: 1, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, unclear: true, note: "The entry (p. 233) prints Sv 5+; the summary (p. 226) prints 4+ for 'Beast'. The entry's 5+ is used."}
+    size: {min: 5, max: 10, text: "5-10 Beasts"}
+    equipment: []
+    options: []
+    rules: [unit-types.beasts-cavalry, csr.summoned, csr.summoning, csr.invulnerable]
+    notes:
+      - "Covers every kind of Daemonic Beast (the entry names Flamers of Tzeentch, Flesh Hounds of Khorne and Fiends of Slaanesh); all use this one profile."
+      - Treated as Cavalry.
+
+  - id: chaos-bikers
+    name: Chaos Space Marine Bikers
+    title: "Chaos Space Marine Bikers (3rd ed. rulebook list)"
+    slot: Fast Attack
+    page: 233
+    unit_type: bike
+    profiles:
+      - {name: Chaos Biker, points: 35, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, printed_name: Aspiring Champion Biker, points: "+12", upgrade_cost: 12, upgrade_only: true, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 3, max: 5, text: "3-5 Chaos Space Marine bikers"}
+    equipment: [chaos-space-marine-bike, twin-linked-bolter, bolt-pistol, close-combat-weapon]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1, unclear: true, note: "Printed '+1 point' without 'per model'; read as per model, like every other squad in the list."}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 12, unlocks: armoury, max_items: 1}
+    rules: [unit-types.bikes, csr.champions-wargear-list]
+    notes:
+      - Each bike carries twin-linked bolters; each rider has a bolt pistol and a close combat weapon.
+      - No special weapons are printed for Bikers in this list.

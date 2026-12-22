@@ -1,0 +1,26 @@
+# Psychic power added by Codex Craftworld Eldar (p. 23). Cost read from the page image.
+# cost is [points, null], as in the parent psychic.yaml. All other powers are the parent's.
+page: 23
+rules:
+  - Only a Warlock who is in the Ulthwe Seer Council may buy and use Augment.
+  - It takes the place of his one Warlock power from the parent list.
+powers:
+  - id: augment
+    name: Augment
+    user: Warlock
+    craftworld: cwe.craftworld.ulthwe
+    only_in: seer-council
+    cost: [5, null]
+    psychic_test: true
+    phase: when a Farseer of the Council uses a power
+    summary: When a Farseer in the Seer Council successfully uses a psychic power, a Warlock in the Council may take a Psychic test; if he passes, the range of that Farseer power is doubled.
+    points:
+      - Unlike the other Warlock powers, Augment needs a Psychic test.
+      - A Warlock may use Augment once per turn.
+      - A Farseer power can be augmented only once per turn; ranges are never doubled twice.
+      - If one Warlock fails, another Warlock may try to augment the same power.
+      - The Warlock must be in the Seer Council when he uses it; a detached Warlock cannot.
+    see_also: [characters.psychic-powers, characters.perils]
+    notes:
+      - "Parent Q&A: a Warlock may take runes of witnessing to help with powers such as Augment."
+      - The Farseer powers whose ranges it would double are on the parent's missing printed p. 37, so their ranges are not in the BOK yet.

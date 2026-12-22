@@ -1,0 +1,39 @@
+# Tau ranged weapons (Codex Tau Empire summary, printed p. 48). Read from the page image and
+# checked against the Armoury entries (pp. 25-31). The two Special Issue weapons are not on the
+# summary page; their profiles come from pp. 25-26.
+page: 48
+ranged:
+  - {id: burst-cannon, name: Burst cannon, range: 18, S: 5, AP: 5, type: Assault 3}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], note: "Summary note: ignores cover"}
+  - {id: ion-cannon, name: Ion cannon, range: 60, S: 7, AP: 3, type: Heavy 3}
+  - {id: kroot-rifle, name: Kroot rifle, range: 24, S: 4, AP: 6, type: Rapid Fire, note: "Counts as an additional close combat weapon (wargear.yaml)"}
+  - {id: kroot-gun, name: Kroot gun, range: 48, S: 7, AP: 4, type: Rapid Fire}
+  - {id: markerlight, name: Markerlight, range: 36, S: null, AP: null, type: Heavy 1, rule: tau.markerlight, note: "Strength and AP printed as n/a; a hit places a counter"}
+  - {id: networked-markerlight, name: Networked markerlight, range: 36, S: null, AP: null, type: Heavy 1, rule: tau.markerlight, note: "Markerlight profile; fired before the rest of its own unit (wargear.yaml)"}
+  - {id: missile-pod, name: Missile pod, range: 36, S: 7, AP: 4, type: Assault 2}
+  - {id: plasma-rifle, name: Plasma rifle, range: 24, S: 6, AP: 2, type: Rapid Fire}
+  - {id: pulse-rifle, name: Pulse rifle, range: 30, S: 5, AP: 5, type: Rapid Fire}
+  - {id: pulse-carbine, name: Pulse carbine, range: 18, S: 5, AP: 5, type: Assault 1, traits: [weapons.pinning]}
+  - {id: pulse-pistol, name: Pulse pistol, range: 12, S: 5, AP: 5, type: Pistol}
+  - {id: fusion-blaster, name: Fusion blaster, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta]}
+  - {id: railgun, name: Railgun (battlesuit), range: 72, S: 10, AP: 1, type: Heavy 1, note: "The Broadside's weapon; solid shot only"}
+  - id: hammerhead-railgun
+    name: Railgun (Hammerhead)
+    page: 30
+    modes:
+      - {name: Solid shot, range: 72, S: 10, AP: 1, type: Heavy 1}
+      - {name: Submunition, range: 72, S: 6, AP: 4, type: Heavy 1, traits: [weapons.large-blast]}
+    note: "Submunitions are only available to the vehicle-mounted railgun"
+  - {id: rail-rifle, name: Rail rifle, range: 36, S: 6, AP: 3, type: Heavy 1, traits: [weapons.pinning]}
+  - {id: seeker-missile, name: Seeker missile, range: Unlimited, S: 8, AP: 3, type: Heavy 1, note: "One shot; launched by a markerlight counter at BS 5 (wargear.yaml)"}
+  - {id: smart-missile-system, name: Smart missile system, range: 24, S: 5, AP: 5, type: Heavy 4, note: "No line of sight needed (wargear.yaml)"}
+  - {id: neutron-blaster, name: Vespid neutron blaster, range: 12, S: 5, AP: 3, type: Assault 1}
+  # Special Issue weapons, not on the summary page
+  - {id: airbursting-fragmentation-projector, name: Airbursting fragmentation projector, page: 25, range: "G18", S: 4, AP: 5, type: Assault 1, traits: [weapons.large-blast, weapons.barrage], note: "No cover saves. No penalty for moving and firing. Cannot use markerlight counters"}
+  - {id: cyclic-ion-blaster, name: Cyclic ion blaster, page: 26, range: 18, S: 3, AP: 4, type: Assault 5, note: "To-wound rolls of 6 count as AP 1 whatever the target's Toughness (wargear.yaml)"}
+twin_linked_variants: [twin-linked-burst-cannon, twin-linked-flamer, twin-linked-fusion-blaster, twin-linked-missile-pod, twin-linked-plasma-rifle, twin-linked-pulse-carbine, twin-linked-railgun]   # base profile plus weapons.twin-linked
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: honour-blade, core: null, note: "Two-handed, +2 Strength; see wargear.yaml"}
+  - {id: dawn-blade, core: null, note: "Commander Farsight only; see tau.dawn-blade"}
+  - {id: paradox-of-duality, core: "Close combat weapon", note: "Aun'Va only; further effects in tau.paradox-of-duality"}

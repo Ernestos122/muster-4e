@@ -1,0 +1,182 @@
+# Imperial Guard special characters (Codex Imperial Guard 3rd ed., 1999, pp. 22, 24-26). All numbers read from page images.
+# Each may only be used when every player has agreed to special characters beforehand, and must be fielded
+# exactly as printed with no extra equipment (ig3.special-characters). Extra fields used here:
+#   requires_army   - conditions on the army (minimum points).
+#   included: true  - a model whose price is inside the unit's fixed price.
+#   members         - the named, individually equipped models of the Last Chancers.
+# See units-hq.yaml for the other extra fields (squad_points, uses_slot, printed_name).
+units:
+  - id: macharius
+    name: Lord Commander Solar Macharius
+    slot: HQ
+    limit: "0-1"
+    special_character: true
+    requires_army: {points_min: 2000, text: "An Imperial Guard army of 2,000 points or more"}
+    page: 22
+    unit_type: infantry
+    profiles:
+      - {name: Macharius, points: 173, WS: "D3+2", BS: 4, S: 3, T: 3, W: 4, I: 4, A: "D3+1", Ld: 10, Sv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, power-weapon, master-crafted-weapon, carapace-armour, trademark-item, helm-of-macharius]
+    equipment_note: Both the bolt pistol and the power weapon are master-crafted. The trademark item is his crimson cloak. The 4+ save already includes the carapace armour.
+    options: []
+    rules: [characters.types, ig3.special-characters, ig3.commanding-presence, ig3.ferocious-charge, ig3.old-war-wounds, ig3.master-strategist]
+    notes:
+      - Counts as one of the army's HQ choices. The army still takes its Command Platoon; Macharius is the senior officer on the field (ig3.call.macharius-and-command-platoon).
+      - He is an independent character.
+      - The Helm of Macharius gives a 3+ invulnerable save.
+    unit_rules:
+      - id: ig3.commanding-presence
+        title: Commanding Presence
+        page: 22
+        summary: Any Imperial Guard unit within 12" of Macharius takes Morale checks and Pinning tests on his Leadership of 10.
+        see_also: [ig3.officer-leadership]
+      - id: ig3.ferocious-charge
+        title: Ferocious Charge
+        page: 22
+        summary: When he charges, Macharius gains +D3 Attacks in place of the usual +1.
+        see_also: [assault.attacks]
+      - id: ig3.old-war-wounds
+        title: Old War Wounds
+        page: 22
+        summary: His Weapon Skill (D3+2) and Attacks (D3+1) are rolled once at the start of the battle.
+      - id: ig3.master-strategist
+        title: Master Strategist
+        page: 22
+        summary: If Macharius is in the army, its player may choose to take the first turn in any mission where that would normally be decided at random.
+        see_also: [core.first-turn]
+
+  - id: yarrick
+    name: Commissar Yarrick
+    title: "Commissar Yarrick (Codex Imperial Guard 1999)"
+    slot: HQ
+    limit: "0-1"
+    special_character: true
+    requires_army: {points_min: 2000, text: "An Imperial Guard army of 2,000 points or more"}
+    page: 24
+    unit_type: infantry
+    profiles:
+      - {name: Yarrick, points: 171, WS: 4, BS: 4, S: 3, T: 4, W: 3, I: 4, A: 3, Ld: 10, Sv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [storm-bolter, laspistol, master-crafted-weapon, carapace-armour, force-field, bale-eye, battle-claw]
+    equipment_note: Both the storm bolter and the laspistol are master-crafted. The battle claw counts as a power fist. The 4+ save already includes the carapace armour.
+    options: []
+    rules: [characters.types, ig3.special-characters, ig3.yarrick-fearless, ig3.yarrick-force-field, ig3.bale-eye, ig3.iron-will, ig3.yarrick-independent]
+    notes:
+      - Counts as one of the army's HQ choices. Other Commissars may be taken as normal.
+    unit_rules:
+      - id: ig3.yarrick-force-field
+        title: Force Field
+        page: 24
+        summary: Each time Yarrick is hit, roll a D6 and subtract it from the Strength of the attack. At 0 or less the attack is stopped outright.
+        points:
+          - No effect on attacks that do not use Strength to cause damage.
+      - id: ig3.bale-eye
+        title: Bale Eye
+        page: 24
+        summary: When Yarrick attacks in close combat the Bale Eye also strikes, causing one automatic Strength 4 hit on top of his normal attacks.
+      - id: ig3.yarrick-independent
+        title: Independent Character (Yarrick)
+        page: 24
+        summary: Yarrick is an independent character, not an Advisor. He is not assigned to an Officer or Sergeant and never executes anyone in a squad he joins.
+        see_also: [characters.types, ig3.advisors, ig3.commissars]
+      - id: ig3.yarrick-fearless
+        title: Fearless (Yarrick)
+        page: 24
+        summary: Yarrick never takes Morale checks or Pinning tests, and any unit he joins gains the same immunity.
+        points:
+          - Close to the core Fearless rule, which is the definitive wording for 4th edition play.
+        see_also: [usr.fearless]
+      - id: ig3.iron-will
+        title: Iron Will
+        page: 24
+        summary: When Yarrick loses his last Wound, even to an attack that kills outright, lay him on his side instead of removing him. At the start of the next Imperial Guard turn roll a D6 - on 4+ he stands up with 1 Wound, on 1-3 he is removed as a casualty.
+        see_also: [shooting.instant-death]
+
+  - id: nork-deddog
+    name: Nork Deddog
+    printed_name: "Nork Deddog, Ogryn Bodyguard"
+    slot: HQ
+    uses_slot: false
+    limit: "0-1"
+    special_character: true
+    attached_to: {unit: command-platoon, text: "Added to the Command HQ of the most senior Officer as an extra member of that unit"}
+    page: 25
+    unit_type: infantry
+    profiles:
+      - {name: Nork Deddog, points: 55, WS: 5, BS: 4, S: 5, T: 4, W: 3, I: 4, A: 2, Ld: 9, Sv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [ripper-gun, frag-grenades, carapace-armour]
+    equipment_note: The 4+ save already includes the carapace armour.
+    options: []
+    rules: [ig3.special-characters, ig3.very-loyal, ig3.nork-bodyguard]
+    notes:
+      - No minimum army size is printed for Nork.
+      - The book does not say whether he counts as two models in a Chimera, as ordinary Ogryns do.
+    unit_rules:
+      - id: ig3.very-loyal
+        title: Very Loyal
+        page: 25
+        summary: While his commander lives, Nork must stay within 2" of him whenever that is possible.
+      - id: ig3.nork-bodyguard
+        title: Bodyguard
+        page: 25
+        summary: While Nork is within 2" of his commander, any shooting hit on the commander may be taken on Nork instead.
+        points:
+          - In the Assault phase, after models have moved and before any combat is fought, the two may swap places if within 2" of each other. Each then fights the other's opponents.
+
+  - id: last-chancers
+    name: "Colonel Schaeffer's Last Chancers"
+    title: "Colonel Schaeffer's Last Chancers (Codex Imperial Guard 1999)"
+    slot: Elites
+    limit: "0-1"
+    special_character: true
+    replaces: {unit: hardened-veterans, text: "Taken as the one Hardened Veteran squad the army is allowed; counts as an Elites choice"}
+    page: 26
+    unit_type: infantry
+    squad_points: 291
+    profiles:
+      - {name: Schaeffer, points: 0, included: true, WS: 4, BS: 4, S: 3, T: 4, W: 3, I: 4, A: 3, Ld: 9, Sv: "4+"}
+      - {name: Last Chancer, points: 0, included: true, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 12, max: 12, text: "Colonel Schaeffer and his eleven Last Chancers, 291 points for the squad"}
+    composition:
+      - {profile: Schaeffer, min: 1, max: 1}
+      - {profile: Last Chancer, min: 11, max: 11, note: "Eleven named models, each with fixed equipment (members)"}
+    equipment: [laspistol, frag-grenades, krak-grenades]
+    equipment_note: Every model has a laspistol, frag grenades and krak grenades on top of the equipment in its own line below.
+    members:
+      - {name: Colonel Schaeffer, profile: Schaeffer, equipment: [plasma-pistol, power-weapon, carapace-armour], note: "The 4+ save already includes the carapace armour"}
+      - {name: "'Hero'", profile: Last Chancer, equipment: [lasgun, laspistol, close-combat-weapon]}
+      - {name: "'Ox'", profile: Last Chancer, equipment: [heavy-bolter]}
+      - {name: "'Brains'", profile: Last Chancer, equipment: [lasgun, comm-link]}
+      - {name: "'Demolition Man'", profile: Last Chancer, equipment: [lasgun, melta-bombs]}
+      - {name: "'Shiv'", profile: Last Chancer, equipment: [plasma-pistol, mono-filament-knife], note: "The knife counts as a power weapon"}
+      - {name: "'Scope'", profile: Last Chancer, equipment: [needle-sniper-rifle]}
+      - {name: "'Grease Monkey'", profile: Last Chancer, equipment: [bolt-pistol]}
+      - {name: "'Rocket Girl'", profile: Last Chancer, equipment: [missile-launcher]}
+      - {name: "'Fingers'", profile: Last Chancer, equipment: [lasgun], note: "Carries the missiles for Rocket Girl's launcher"}
+      - {name: "'Animal'", profile: Last Chancer, equipment: [meltagun, surveyor, close-combat-weapon], note: "The surveyor is printed as a scanner"}
+      - {name: "'Warrior Woman'", profile: Last Chancer, equipment: [lasgun, close-combat-weapon], note: "Sword and knife: counts as two close combat weapons"}
+    options: []
+    transport:
+      - {unit: chimera, points: 70}
+    rules: [ig3.special-characters, ig3.last-chancers-single-unit, ig3.harsh-discipline, ig3.combat-master, ig3.battle-honours]
+    notes:
+      - The squad has the Hardened Fighters and Steadfast Battle Honours, whose effects are not printed in this book (ig3.battle-honours is a placeholder).
+      - The book does not say whether Ox's heavy bolter and Rocket Girl's missile launcher follow the two-man team rule; Fingers is described as carrying the missiles.
+      - "In the later printing the Last Chancers are a buildable HQ choice; here they are one fixed 12-model Elites squad."
+    unit_rules:
+      - id: ig3.last-chancers-single-unit
+        title: Single Unit
+        page: 26
+        summary: Schaeffer and the Last Chancers are one unit, and the Colonel may never leave it.
+      - id: ig3.harsh-discipline
+        title: Harsh Discipline
+        page: 26
+        summary: While Schaeffer is alive the squad automatically passes every Morale check and Pinning test it has to take.
+        see_also: [morale.morale-check, weapons.pinning]
+      - id: ig3.combat-master
+        title: Combat Master
+        page: 26
+        summary: Enemies subtract 1 from their dice rolls to hit Schaeffer. The rule describes him as a master of close combat.
+        see_also: [assault.to-hit]

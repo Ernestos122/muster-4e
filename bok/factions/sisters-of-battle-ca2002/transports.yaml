@@ -1,0 +1,22 @@
+# Sisters of Battle transport (Chapter Approved 2002, printed p. 13). Read from the page image, checked against the summary on p. 9.
+units:
+  - id: rhino
+    name: Rhino
+    title: "Rhino (Chapter Approved 2002)"
+    slot: Transport
+    page: 13
+    unit_type: vehicle
+    vehicle: {points: 40, points_in_summary: 45, front: 11, side: 11, rear: 10, BS: 3, type: [tank], crew: "Sister of Battle/Attendants", transport: 10, fire_points: 1, access_points: 3}
+    equipment: [storm-bolter]
+    options:
+      - id: vehicle-upgrades
+        kind: add
+        who: all
+        multiple: true
+        choices: [{item: dozer-blade, points: 5}, {item: extra-armour, points: 5}, {item: holy-icon, points: 10}, {item: hunter-killer-missile, points: 10}, {item: pintle-storm-bolter, points: 6}, {item: searchlight, points: 1}, {item: smoke-launchers, points: 3}]
+    rules: [sbc.transports, vehicles.transports]
+    notes:
+      - Carries up to ten models.
+      - The entry and every squad entry print 40 points; the summary prints 45 (see judgement_calls in faction.yaml).
+      - "Fire points and access points are from the annual's Transport Vehicles article (printed p. 72), to which the entry refers: one roof hatch that two passengers may fire from without making the Rhino open-topped, and three access points (two side hatches and the rear ramp)."
+      - "The same article lets an immobilised Rhino's driver attempt a repair in a later Shooting phase instead of firing: on a D6 roll of 6 it may move again."

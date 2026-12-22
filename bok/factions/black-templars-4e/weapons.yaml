@@ -1,0 +1,38 @@
+# Black Templars ranged weapons (Codex Black Templars 4th ed summary, p. 48). Read from the page image.
+page: 48
+ranged:
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: bolter, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: assault-cannon, name: Assault cannon, range: 24, S: 6, AP: 4, type: Heavy 4, traits: [weapons.rending]}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta]}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta]}
+  - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2}
+  - {id: missile-launcher, name: Missile launcher, modes: [{name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}, {name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: deathwind-launcher, name: Deathwind launcher, range: 12, S: 5, AP: 6, type: Heavy 1, traits: [weapons.large-blast], page: 38}
+  - {id: typhoon-missile-launcher, name: Typhoon multiple missile launcher, range: 48, S: 5, AP: 5, type: Heavy 1, traits: [weapons.blast, weapons.twin-linked], page: 39}
+ordnance:
+  - {id: demolisher-cannon, name: Demolisher cannon, range: 24, S: 10, AP: 2, type: Ordnance 1, traits: [weapons.large-blast]}
+grenades_and_special:      # profiles given in wargear descriptions, not in the summary
+  - {id: holy-orb-of-antioch, name: Holy Orb of Antioch, page: 28, range: 12, S: null, wounds_on: "2+", AP: 3, type: "Thrown, one use", traits: [weapons.blast], note: "Glances vehicles automatically; see wargear.yaml"}
+  - {id: plasma-cutter, name: Plasma cutter (servo-harness), page: 36, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot, weapons.twin-linked], note: "Counts as a twin-linked plasma pistol; no profile of its own is printed"}
+twin_linked_variants: [twin-linked-bolters, twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-assault-cannon]   # base profile plus weapons.twin-linked
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: chainfist, core: "Power fist or claw", note: "Extra effect listed in wargear.yaml"}
+  - {id: lightning-claw, core: "Lightning claw"}
+  - {id: thunder-hammer, core: "Thunder hammer"}
+  - {id: crozius-arcanum, core: "Power weapon"}
+  - {id: black-sword, core: "Power weapon", note: "+2 Strength; see bt4.black-sword"}
+  - {id: sword-of-the-high-marshals, core: "Power weapon", note: "Master-crafted, +D3 Attacks in the first round; see bt4.sword-of-the-high-marshals"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}

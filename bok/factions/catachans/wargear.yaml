@@ -1,0 +1,25 @@
+# Catachan wargear rules (Codex Catachans, pp. 2 and 22). Plain-words summaries.
+# Anything not listed here uses the parent entry in ../imperial-guard-3e/wargear.yaml (p. 2 says so).
+items:
+  - id: demolition-charge
+    name: Demolition charge
+    page: 2
+    summary: A thrown one-shot explosive, used in the Shooting phase in place of the model's normal shot. It is resolved like an ordnance shot with a 6" range, and the thrower may have moved that turn.
+    points:
+      - Only one model in a unit may use a demolition charge in a turn, however many the unit carries.
+      - Place the large Ordnance Blast marker and roll for scatter as usual. At 6" a bad scatter can land on the thrower's own unit.
+      - "One use: a thrower who survives is swapped for a Catachan model with a lasgun. If no such model is to hand he is removed instead."
+      - "Profile (also on p. 17): range 6\", Strength 8, AP 2, Ordnance."
+    edition_note: Under the 4th edition core rules an ordnance shot scatters on the Scatter dice and a D6 (weapons.ordnance). Whether "can move" also means the 2D6-pick-the-highest scatter of a moving vehicle is not something this book addresses.
+    see_also: [weapons.ordnance, weapons.large-blast, core.scatter]
+
+  # Special characters' equipment (p. 22); the rules are with the units.
+  - {id: unique-bionics, name: Unique Bionics, page: 22, summary: "Straken's bionic arm and chest unit. See Colonel 'Iron Hand' Straken.", rule: cat.unique-bionics, only: Straken}
+  - {id: ripper-pistol, name: Ripper pistol, page: 22, summary: "See Sly Marbo. Profile in weapons.yaml.", rule: cat.ripper-pistol, only: Sly Marbo}
+  - {id: envenomed-blade, name: Envenomed blade, page: 22, summary: "Sly Marbo's knife: counts as a power weapon and re-rolls failed rolls to wound in close combat.", rule: cat.envenomed-blade, only: Sly Marbo, see_also: [assault.special-attacks]}
+
+  # Booby traps (pp. 8, 21): bought as a Heavy Support choice, not carried by models.
+  - {id: plasma-charge, name: Plasma Charge, page: 8, summary: "Booby trap. Hits the model that set it off automatically.", rule: cat.booby-traps}
+  - {id: shredder-mine, name: Shredder Mine, page: 8, summary: "Booby trap. A Flamer template laid from a point D6\" from the triggering model.", rule: cat.booby-traps}
+  - {id: spring-mine, name: Spring Mine, page: 8, summary: "Booby trap. Large Ordnance Blast marker centred on the triggering model, then scattered.", rule: cat.booby-traps}
+  - {id: trap, name: Trap, page: 8, summary: "Booby trap. Small Blast marker centred on the triggering model.", rule: cat.booby-traps}

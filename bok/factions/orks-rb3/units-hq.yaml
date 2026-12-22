@@ -1,0 +1,62 @@
+# Orks HQ (3rd edition rulebook list, printed p. 248). Read from the page image, checked against the summary on p. 247.
+# Conventions as in the codex Ork files: a Nob replaces one mob member; `points` keeps the printed "+N"
+# and `upgrade_cost` is the same number. `composition` says how many of each profile a unit may hold.
+_nobz_list: &nobz_list [power-claw, big-choppa, frag-and-krak-stikkbombz, slugga-and-choppa, shoota, big-shoota, eavy-armour, mega-armour]
+units:
+  - id: warboss
+    name: Warboss
+    title: "Warboss (3rd ed. rulebook list)"
+    slot: HQ
+    limit: "0-1"
+    limit_note: The army may only ever have a single HQ choice, the Warboss (p. 246).
+    page: 248
+    unit_type: infantry
+    profiles:
+      - {name: Warboss, points: 60, WS: 5, BS: 2, S: 5, T: 4, W: 3, I: 4, A: 4, Ld: 9, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: basic-weapons, kind: choose, who: {named: Warboss}, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+      - {id: nobz-wargear, kind: armoury, who: {named: Warboss}, text: "up to two choices from the Ork Nobz Wargear List", list: weapons, max_items: 2, allowed: *nobz_list}
+    retinue: {unit: warboss-bodyguard}
+    rules: [characters.types, orr.one-boss, orr.nobz-wargear-list, orr.warboss-bodyguard, orr.ork-mobs]
+    notes:
+      - Independent character unless accompanied by his bodyguard.
+
+  - id: warboss-bodyguard
+    name: Warboss's Bodyguard
+    title: "Warboss's Bodyguard (3rd ed. rulebook list)"
+    slot: HQ
+    uses_slot: false
+    slot_note: Bought with the Warboss; part of his HQ choice and one unit with him.
+    page: 248
+    unit_type: infantry
+    profiles:
+      - {name: Nob, printed_name: Nobz, points: 20, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+      - {name: Mekboy, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Mad Dok, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Gretchin, points: 3, WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
+    size: {min: 5, max: 28, text: "5-10 Nobz, plus up to 2 Mekboyz, up to 2 Mad Doks and up to one Gretchin per Ork"}
+    composition:
+      - {profile: Nob, min: 5, max: 10}
+      - {profile: Mekboy, min: 0, max: 2}
+      - {profile: Mad Dok, min: 0, max: 2}
+      - {profile: Gretchin, min: 0, max_per_ork: 1}
+    equipment: []
+    equipment_exceptions:
+      - {who: Mad Dok, equipment: [slugga, close-combat-weapon]}
+      - {who: Gretchin, equipment: [grot-blasta]}
+    options:
+      - {id: nob-weapons, kind: choose, who: {named: Each Nob}, applies_to: Nob, required: true, choices: [{items: [slugga, choppa], points: 0}, {items: [shoota], points: 0}]}
+      - {id: mekboy-weapons, kind: choose, who: {named: Each Mekboy}, applies_to: Mekboy, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+      - {id: nobz-wargear, kind: armoury, who: {named: Each Nob}, applies_to: Nob, text: "one choice from the Ork Nobz Wargear List", list: weapons, max_items: 1, allowed: *nobz_list}
+      - {id: mad-dok-wargear, kind: armoury, who: {named: Each Mad Dok}, applies_to: Mad Dok, text: "one choice from the Ork Nobz Wargear List", list: weapons, max_items: 1, allowed: *nobz_list}
+      - {id: mekboy-wargear, kind: armoury, who: {named: Each Mekboy}, applies_to: Mekboy, text: "one choice from the Ork Nobz Wargear List or the Ork Mekboyz Wargear List", list: [weapons, mekboyz], max_items: 1, allowed: [power-claw, big-choppa, frag-and-krak-stikkbombz, slugga-and-choppa, shoota, big-shoota, eavy-armour, mega-armour, kustom-force-field, kustom-blasta]}
+      - {id: waaagh-banner, kind: add, who: any, takes: [waaagh-banner], points: 20}
+    transport:
+      - {unit: wartrukk, points: 30, requires: {size_max: 9, counting: "the bodyguard; the trukk carries the Warboss and a bodyguard of up to nine models"}}
+    rules: [orr.warboss-bodyguard, orr.mad-dok, orr.waaagh-banner, orr.nobz-wargear-list, orr.mekboyz-wargear-list, orr.ork-mobs, orr.mobbing-up, orr.wartrukk-transport]
+    notes:
+      - Nobz cost +20 points each, Mekboyz and Mad Doks +10 each, Gretchin +3 each.
+      - A Mekboy takes one choice in all, from the Nobz list or the Mekboyz list.
+      - The banner is priced at +20 per model carrying one; the entry allows any model to carry one.

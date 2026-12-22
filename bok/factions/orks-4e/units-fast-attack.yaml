@@ -1,0 +1,98 @@
+# Ork Fast Attack (Codex Orks 2008, army list p. 101; unit pages 46-49). All numbers read from the
+# page images. Boss Zagstruk (an 85-point leader for one Stormboyz mob) is in units-special-characters.yaml.
+units:
+  - id: stormboyz
+    name: Stormboyz
+    title: "Stormboyz (Codex Orks 4th ed.)"
+    slot: Fast Attack
+    page: 101
+    rules_page: 47
+    unit_type: jump-infantry
+    profiles:
+      - {name: Stormboy, printed_name: Stormboyz, points: 12, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: 10, points_is_upgrade: true, upgrade_of: Stormboy, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5 to 20 Stormboyz"}
+    equipment: [slugga, choppa, rokkit-pack, frag-stikkbombz]
+    options:
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 10, excludes: {option: boss-zagstruk}}
+      - {id: nob-weapon, kind: swap, who: {named: Nob}, gives_up: [choppa], requires: {option: nob}, choices: [{item: big-choppa, points: 5}, {item: power-claw, points: 25}]}
+      - {id: nob-eavy-armour, kind: add, who: {named: Nob}, takes: [eavy-armour], points: 5, requires: {option: nob}}
+      - {id: nob-bosspole, kind: add, who: {named: Nob}, takes: [bosspole], points: 5, requires: {option: nob}}
+      - {id: boss-zagstruk, kind: upgrade, choices: [{unit: zagstruk, points: 85}], limit_per_army: 1, excludes: {option: nob}, unclear: true, text: "Instead of a Nob, one mob may be led by Boss Zagstruk"}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh]
+    rules_unclear:
+      - {rule: ork4.waaagh, unclear: true, note: "The unit page (p. 47) lists Mob Rule, Furious Charge and Waaagh!; the army list entry (p. 101) lists only Furious Charge and Mob Rule. The unit page is followed. Waaagh! only helps infantry units, so it matters only if jump infantry are counted as infantry."}
+    notes:
+      - "Rokkit packs count as jump packs. Each time the mob uses them to move or fall back roll a D6: add the roll in inches to the move, and on a 1 remove one Stormboy as a casualty."
+      - "Whether Boss Zagstruk is added to the mob or replaces one Stormboy is not stated; he is recorded as an extra 85-point model in place of the Nob upgrade."
+
+  - id: warbuggies
+    name: Warbuggies
+    slot: Fast Attack
+    page: 101
+    rules_page: 49
+    unit_type: vehicle
+    vehicle: {points: 30, front: 10, side: 10, rear: 10, BS: 2, type: [fast, open-topped]}
+    size: {min: 1, max: 3, text: "1 to 3 Warbuggies (vehicle squadron)"}
+    equipment: [twin-linked-big-shoota]
+    options:
+      - {id: weapon, kind: swap, who: any, gives_up: [twin-linked-big-shoota], choices: [{item: twin-linked-rokkit-launcha, points: 5}, {item: skorcha, points: 10, becomes: Skorcha, also: [trakk-units]}]}
+      - {id: red-paint-job, kind: add, who: any, takes: [red-paint-job], points_per_model: 5}
+      - {id: grot-riggers, kind: add, who: any, takes: [grot-riggers], points_per_model: 5}
+      - {id: armour-plates, kind: add, who: any, takes: [armour-plates], points_per_model: 10}
+      - {id: wartrakk, kind: upgrade, who: any, becomes: Wartrakk, takes: [trakk-units], points_per_model: 5}
+    rules: [vehicles.squadrons, vehicles.open-topped]
+    notes:
+      - "The unit page (p. 49) gives one profile for Warbuggy, Wartrakk and Skorcha: BS 2, armour 10/10/10, fast, open-topped."
+      - "A Skorcha (+10) swaps the twin-linked big shoota for a skorcha and has trakk units; a Wartrakk (+5) keeps its gun and gains trakk units. Trakk units allow Dangerous Terrain tests to be re-rolled."
+      - "Whether a Skorcha must also pay the +5 Wartrakk upgrade is not stated; p. 49 says the Skorcha upgrade already includes the trakk units."
+
+  - id: warbikers
+    name: Warbikers
+    slot: Fast Attack
+    page: 101
+    rules_page: 46
+    unit_type: bike
+    profiles:
+      - {name: Warbiker, points: 25, WS: 4, BS: 2, S: 3, T: "4(5)", W: 1, I: 2, A: 2, Ld: 7, Sv: "4+"}
+      - {name: Nob, points: 10, points_is_upgrade: true, upgrade_of: Warbiker, WS: 4, BS: 2, S: 4, T: "4(5)", W: 1, I: 3, A: 3, Ld: 7, Sv: "4+", note: "Printed with 1 Wound on p. 101; every other Nob in the book has 2. Recorded as printed."}
+    size: {min: 3, max: 12, text: "3 to 12 Warbikes"}
+    equipment: [choppa, warbike, slugga, twin-linked-dakkagun]
+    options:
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 10}
+      - {id: nob-weapon, kind: swap, who: {named: Nob}, gives_up: [choppa], requires: {option: nob}, choices: [{item: big-choppa, points: 5}, {item: power-claw, points: 25}]}
+      - {id: nob-bosspole, kind: add, who: {named: Nob}, takes: [bosspole], points: 5, requires: {option: nob}}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.exhaust-cloud, unit-types.bikes]
+    unit_rules:
+      - id: ork4.exhaust-cloud
+        title: Exhaust Cloud
+        page: 46
+        summary: Warbikers always have a 4+ cover save from the smoke their bikes throw out.
+        see_also: [shooting.cover-saves]
+    notes:
+      - "No Waaagh! rule: neither the unit page nor the army list entry gives it to Warbikers."
+      - "The army list prints 'Dakkagun' in the wargear; p. 46 says warbikes mount twin-linked dakkaguns (18\", S5, AP 5, Assault 3)."
+      - Toughness 5 is used for everything except Instant Death, which uses 4.
+      - May be taken as Troops choices if Wazdakka Gutsmek is in the army (Da Bike Boss).
+      - The Nob has no 'eavy armour option (the bike already gives a 4+ save).
+
+  - id: deffkoptas
+    name: Deffkoptas
+    slot: Fast Attack
+    page: 101
+    rules_page: 48
+    unit_type: jetbike
+    profiles:
+      - {name: Deffkopta, points: 35, WS: 4, BS: 2, S: 3, T: "4(5)", W: 2, I: 2, A: 2, Ld: 7, Sv: "4+"}
+    size: {min: 1, max: 5, text: "1 to 5 Deffkoptas"}
+    equipment: [choppa, twin-linked-big-shoota]
+    options:
+      - {id: weapon, kind: swap, who: any, gives_up: [twin-linked-big-shoota], choices: [{item: twin-linked-rokkit-launcha, points: 10}, {item: kustom-mega-blasta, points: 5}]}
+      - {id: bigbomm, kind: add, who: any, takes: [bigbomm], points_per_model: 15}
+      - {id: buzzsaw, kind: add, who: any, takes: [buzzsaw], points_per_model: 25}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh, usr.scouts, usr.hit-and-run, unit-types.jetbikes]
+    rules_unclear:
+      - {rule: ork4.waaagh, unclear: true, note: "Listed on the unit page (p. 48) but not in the army list entry (p. 101). The unit page is followed; as jetbikes the unit gains nothing from a Waaagh! anyway."}
+    notes:
+      - Jetbikes in all respects, with the Scouts and Hit and Run universal special rules.
+      - A buzzsaw counts as a power klaw; the bigbomm is a one-use large blast (wargear.yaml).

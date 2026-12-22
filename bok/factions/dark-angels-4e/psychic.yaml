@@ -1,0 +1,46 @@
+# Dark Angels Librarian psychic powers (Codex Dark Angels 4th edition, p. 39). Read from the page image.
+# The powers cost nothing: every Librarian has Force Barrier and Hellfire, and Ezekiel also has Mind Worm.
+# cost is [points, null]; the second slot is unused and kept for format compatibility.
+page: 39
+rules:
+  - Every Dark Angels Librarian has Force Barrier and Hellfire. Ezekiel also has Mind Worm.
+  - The powers follow the rulebook's psychic power rules (a Psychic test each time, with the risk of Perils of the Warp).
+  - A Librarian may use only one psychic power per player turn.
+powers:
+  - id: force-barrier
+    name: Force Barrier
+    user: Librarian, Ezekiel
+    cost: [0, null]
+    phase: when wounded
+    summary: A special invulnerable save taken by Psychic test. When the Librarian suffers a wound he may either take his normal save or use this power - a passed Psychic test saves the wound as an invulnerable save would, a failed one means he is wounded.
+    points:
+      - Using it is his one power for that player turn, so it can stop at most one wound per player turn.
+      - Attacks that ignore invulnerable saves cannot be stopped.
+      - It is used instead of the normal save, not as well as it.
+    see_also: [shooting.invulnerable-saves, characters.psychic-powers]
+  - id: hellfire
+    name: Hellfire
+    user: Librarian, Ezekiel
+    cost: [0, null]
+    phase: shooting
+    summary: Used in the Librarian's Shooting phase instead of firing a weapon, after a passed Psychic test. A template attack whose Strength is 2D6-2 and whose AP is a D6.
+    profile: {range: Template, S: "2D6-2", AP: D6, type: Assault 1}
+    unclear: true
+    note: "The range cell lies in the binding blur on p. 39; it reads as 'Template' and the power is not on the summary, so there is no second source."
+    points:
+      - Roll once for Strength and once for AP each time the power is used, not separately for each model hit.
+      - A Strength of 0 means the attack has no effect.
+    see_also: [weapons.template, characters.psychic-powers]
+  - id: mind-worm
+    name: Mind Worm
+    user: Ezekiel
+    cost: [0, null]
+    phase: shooting
+    summary: Used in the Shooting phase instead of firing a weapon, after a passed Psychic test. Pick one enemy model within 18" and in line of sight - it must pass a Leadership test or be removed from play, counting as killed for victory points.
+    profile: {range: 18, type: Heavy}
+    points:
+      - It counts as a heavy weapon, so it cannot be used if he has moved, and he cannot assault in the turn he uses it.
+      - A model that passes the test is unaffected.
+      - Models with no Leadership value are immune; anything that has one can be affected.
+      - The text allows no save of any kind and does not exempt characters or multi-wound models.
+    see_also: [core.leadership-test, weapons.heavy, characters.psychic-powers]

@@ -1,0 +1,26 @@
+# Feral Ork transport (Chapter Approved 2004, p. 15). Numbers read from the page image.
+# A Junkatrukk is bought with a Junkas mob for +30 points and uses no Force Organisation slot.
+units:
+  - id: junkatrukk
+    name: Junkatrukk
+    title: "Junkatrukk (Chapter Approved 2004)"
+    slot: Transport
+    page: 15
+    unit_type: vehicle
+    vehicle: {points: 30, front: 10, side: 10, rear: 10, BS: 3, type: [fast, open-topped], transport: 10, transport_inferred: true, transport_note: "Capacity is not printed; the only unit that rides in one is 5-10 Junkas"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: weapon, kind: add, choices: [{item: big-shoota, points: 12}, {item: rokkit-launcha, points: 10}, {item: burna, points: 8}], note: "'May be armed with one of the following' - optional, unlike the parent Wartrukk's compulsory gun"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [armour-plates, big-grabber, boarding-plank, bolt-on-big-shoota, reinforced-ram, vehicle-stikkbomb-chucka, wrecker-ball]}
+    rules: [vehicles.transports, vehicles.open-topped, fo.mechanical-failure]
+    unit_rules:
+      - id: fo.mechanical-failure
+        title: Mechanical failure
+        page: 15
+        summary: Before the Junkatrukk moves each turn roll a D6. On a 1 something has broken and the vehicle may not move that turn while the crew fix it.
+    notes:
+      - "Available to: Junkas only, who must take one."
+      - BS 3, one better than the parent Wartrukk; same armour and price.
+      - A stikkbomb chucka needs a Pigdok in the army.
+      - Whether it may still shoot in a turn it fails the roll is not stated; only movement is ruled out.

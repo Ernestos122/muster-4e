@@ -1,0 +1,142 @@
+# Eldar Fast Attack (Codex Eldar 4th edition, army list p. 65; unit pages 35-37, 41). All numbers read
+# from the page images and checked against the p. 68 reference page.
+units:
+  - id: shining-spears
+    name: Shining Spears
+    title: "Shining Spears (Codex Eldar 4th ed.)"
+    slot: Fast Attack
+    page: 65
+    rules_page: 37
+    unit_type: jetbike
+    profiles:
+      - {name: Shining Spear, points: 35, WS: 4, BS: 4, S: 3, T: "3(4)", W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Shining Spear, WS: 5, BS: 5, S: 3, T: "3(4)", W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, text: "3 to 5 Shining Spears"}
+    equipment: [eldar-jetbike, twin-linked-shuriken-catapults, laser-lance]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - {id: exarch-shuriken-cannon, kind: swap, who: {named: Exarch}, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 15, requires: {option: exarch}}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [laser-lance]
+        requires: {option: exarch}
+        choices: [{item: power-weapon, points: 0}, {item: star-lance, points: 15}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld4.skilled-rider, points: 10}, {rule: eld4.withdraw, points: 25}]}
+    rules: [unit-types.jetbikes]
+    unit_rules:
+      - id: eld4.skilled-rider
+        kind: exarch-power
+        title: Skilled Rider
+        page: 37
+        summary: The Exarch and his squad have the Skilled Rider universal special rule.
+        see_also: [usr.skilled-rider]
+    notes:
+      - The twin-linked shuriken catapults are on the jetbike; the rider carries the laser lance.
+      - The laser lance is a Strength 6 power weapon only on a turn the model charges, and may be fired (6", Lance).
+      - Withdraw (shared with Warp Spiders) is in faction.yaml and costs +25 here.
+      - No Fleet of Foot and no transport.
+
+  - id: warp-spiders
+    name: Warp Spiders
+    title: "Warp Spiders (Codex Eldar 4th ed.)"
+    slot: Fast Attack
+    page: 65
+    rules_page: 36
+    unit_type: jump-infantry
+    profiles:
+      - {name: Warp Spider, points: 22, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Warp Spider, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5 to 10 Warp Spiders"}
+    equipment: [death-spinner, warp-jump-generator]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [death-spinner]
+        requires: {option: exarch}
+        choices: [{item: exarch-death-spinner, points: 5, effect: "An additional death spinner; the pair fires as one Assault 4 weapon"}, {item: spinneret-rifle, points: 5}]
+      - {id: exarch-powerblades, kind: add, who: {named: Exarch}, takes: [powerblades], points: 10, requires: {option: exarch}}
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld4.surprise-assault, points: 10}, {rule: eld4.withdraw, points: 15}]}
+    rules: [unit-types.jump-infantry]
+    unit_rules:
+      - id: eld4.surprise-assault
+        kind: exarch-power
+        title: Surprise Assault
+        page: 36
+        summary: The Exarch and his squad may always arrive by Deep Strike, whatever mission is being played.
+        see_also: [battle.mission-special-rules]
+    notes:
+      - A Fast Attack choice in this codex (Elites in the older one).
+      - The army list entry names only the death spinner as wargear; the warp jump generator that makes them jump infantry is described on p. 36.
+      - Not locked in combat, the unit may make a second 2D6" jump in the Assault phase instead of assaulting; a double loses one model (see warp-jump-generator in wargear.yaml).
+      - No Fleet of Foot and no Wave Serpent option.
+
+  - id: swooping-hawks
+    name: Swooping Hawks
+    title: "Swooping Hawks (Codex Eldar 4th ed.)"
+    slot: Fast Attack
+    page: 65
+    rules_page: 35
+    unit_type: jump-infantry
+    profiles:
+      - {name: Swooping Hawk, points: 21, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Swooping Hawk, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5 to 10 Swooping Hawks"}
+    equipment: [lasblaster, plasma-grenades, haywire-grenades, swooping-hawk-grenade-pack, swooping-hawk-wings]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        requires: {option: exarch}
+        choices: [{item: power-weapon, points: 10, gives_up: []}, {item: hawks-talon, points: 10, gives_up: [lasblaster]}, {item: sunrifle, points: 15, gives_up: [lasblaster]}]
+        unclear: true
+        note: "Printed as 'a power weapon for +10 points or replace his lasblaster for a hawk's talon for +10 points or a sunrifle at +15 points'. Encoded as one choice of three; the wording could also allow the power weapon alongside a replacement gun (Baharroth carries both)."
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld4.skyleap, points: 15}, {rule: eld4.intercept, points: 5}]}
+    rules: [unit-types.jump-infantry, eld4.fleet-of-foot]
+    unit_rules:
+      - id: eld4.skyleap
+        kind: exarch-power
+        title: Skyleap
+        page: 35
+        summary: In its Movement phase the player may take the squad off the table and put it into reserve. From its following turn it comes back by Deep Strike, rolling as if it had been in reserve since the start of the game, even in missions without Deep Strike or Reserves.
+        points:
+          - If the squad was locked in combat when it left, the enemy may consolidate 3".
+          - "The book's example: a squad that leaves on turn 2 returns on turn 3 on a roll of 3+."
+          - The grenade pack works "any time" the unit Deep Strikes (p. 35), which includes each return from a Skyleap.
+        see_also: [battle.mission-special-rules, assault.consolidation]
+      - id: eld4.intercept
+        kind: exarch-power
+        title: Intercept
+        page: 35
+        summary: In an assault the Exarch and his squad never need worse than 4+ to hit a vehicle, however fast it moved.
+        see_also: [vehicles.assault]
+    notes:
+      - The wings are not in the army list entry's wargear line; p. 35 describes them and the unit type is Jump Infantry. They also allow Deep Strike where the mission permits.
+      - Every model carries plasma and haywire grenades as standard.
+      - No Wave Serpent option.
+
+  - id: vyper-squadron
+    name: Vyper Squadron
+    title: "Vyper Squadron (Codex Eldar 4th ed.)"
+    slot: Fast Attack
+    page: 65
+    rules_page: 41
+    unit_type: vehicle
+    vehicle: {points: 45, front: 10, side: 10, rear: 10, BS: 3, type: [fast, skimmer, open-topped]}
+    size: {min: 1, max: 3, text: "1-3 Vypers"}
+    equipment: [twin-linked-shuriken-catapults]
+    options:
+      - id: main-weapon
+        kind: choose
+        who: any
+        required: true
+        choices: [{item: eldar-missile-launcher, points: 20}, {item: scatter-laser, points: 15}, {item: starcannon, points: 25}, {item: shuriken-cannon, points: 5}, {item: bright-lance, points: 30}]
+      - {id: catapults-to-cannon, kind: swap, who: any, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points_per_model: 10}
+      - {id: vehicle-upgrades, kind: armoury, who: any, list: vehicle_upgrades, allowed: [vectored-engines, star-engines, holo-field, spirit-stone]}
+    rules: [vehicles.squadrons, vehicles.skimmers, vehicles.open-topped]
+    notes:
+      - Points are per Vyper. The 45 points do not include the compulsory main weapon, so the cheapest Vyper is 50 points.
+      - "Upgrades per Vyper: vectored engines +20, star engines +15, holo-field +35, spirit stones +10."

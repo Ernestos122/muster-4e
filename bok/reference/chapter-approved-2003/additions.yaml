@@ -1,0 +1,491 @@
+# Single units, characters, wargear, psychic powers, mission rules and codex updates from Chapter Approved
+# 2003 (the Warhammer 40,000 Annual 2003). Every profile, points value and price was read from page
+# images rendered at 150 dpi (the scan's native resolution); sideways correction strips were rotated and
+# enlarged before reading. Rules are summarised in plain words. `page` is the printed page
+# (PDF page = printed + 2).
+# `for_list` is the BOK list an entry belongs to. The corrections were written against the 3rd edition
+# codexes; `bok_value` / `bok_note` on a change says what the BOK's folder for that book holds today,
+# where it was checked. Nothing here has been applied to any faction folder.
+# `status_label` repeats the banner printed on the article ("Trial Rules") where there is one.
+# The Dark Angels / Ravenwing update (pp. 100-101) is handled centrally and is not in this file.
+source: {book: chapter-approved-2003, pdf_page_offset: 2}
+additions:
+
+  # ---------------------------------------------------------------- Space Marines: the Emperor's Champion
+  - id: emperors-champion-ca2003
+    kind: character
+    name: Emperor's Champion
+    for_list: space-marines-3e
+    also_for: [black-templars, "any Space Marine army"]
+    page: 76
+    slot: HQ
+    uses_slot: false
+    unit_type: infantry
+    special_character: true
+    independent_character: true
+    profiles:
+      - {name: Emperor's Champion, points: 105, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [artificer-armour, terminator-honours, purity-seals, iron-halo, bolt-pistol, master-crafted-weapon, black-sword]
+    equipment_note: The bolt pistol is master-crafted. The Terminator honours bonus is already in the profile. He cannot be bought any extra equipment.
+    summary: Opens the Black Templars' champion to every Chapter - any Space Marine army may include one at this cost. All the Black Templars Champion's rules apply to him.
+    usage:
+      - Any Space Marine army may include an Emperor's Champion.
+      - A Black Templars army MUST take one, even when the players have agreed not to use special characters.
+      - He takes no Force Organisation slot but counts as an HQ choice for deployment.
+      - "In a Chapter other than the Black Templars he ignores that Chapter's own rules on fighting ability or battlefield behaviour (Space Wolves Counter-attack, Blood Angels Black Rage and the like); in a Black Templars army all their normal rules apply to him. Chapter rules that affect the mission (the Salamanders' Never Give Up, for example) always apply."
+    unit_rules:
+      - {title: The Black Sword, summary: "A power sword used with one hand or two. One-handed it is a power weapon with +1 Strength and may be used together with his bolt pistol; two-handed it counts as a power fist.", see_also: [assault.special-attacks]}
+      - {title: Challenge, summary: "When the Champion is in combat he may issue a challenge before any attacks are made. The opponent must pick an enemy character in the same combat to fight him (base contact is not needed beforehand); the challenge must be accepted if such a character is there. The two are moved into contact and fight as normal, and no other model may attack either of them. In the combat they are part of, only the wounds these two inflict on each other decide which side has won.", see_also: [assault.results, characters.assault]}
+      - {title: Always an Independent Character, summary: "He always fights as an independent character and may never be accompanied by a Command squad.", see_also: [characters.types]}
+    bok_note: "Same profile, price and wargear as space-marines-3e `emperors-champion` (Codex Space Marines p. 39), which restricts him to the Black Templars and to games where special characters are agreed. The corrected p. 39 text is under sm-codex-corrections below."
+
+  # ---------------------------------------------------------------- Minor psychic powers
+  - id: minor-psyker-powers
+    kind: psychic
+    name: "Psyker Minor Powers (It's All in the Mind)"
+    author: Andy Chambers
+    for_list: any
+    page: "60-63"
+    status_label: Trial Rules
+    usage: Optional. Both players must agree beforehand; not recommended for tournaments unless the organisers say otherwise.
+    summary: Extra, weaker powers that a psyker may buy on top of the major power or powers in his army list. Each purchase is a roll on one of five discipline tables.
+    who_may_take:
+      - Space Marine Librarians
+      - Chaos Sorcerers and Sorcerer Lords
+      - Daemon Princes and Greater Daemons (not with the Mark of Khorne)
+      - Inquisitors with psychic abilities
+      - Ork Weirdboyz
+      - {name: Kroot Master Shaper, source: "kroot-mercenaries-ca2003, p. 37", note: "If both players agree; paid from his wargear allowance."}
+    who_may_not: [Eldar Farseers, Eldar Warlocks]
+    buying:
+      cost_per_roll: 10
+      placeholder: true
+      needs: "The points cost of one roll on a minor power table. The figure sits in the page gutter on printed p. 61 and cannot be read (two characters before the word 'points')."
+      basis: "bok: chaos-space-marines/armoury.yaml minor-psychic-power (10 points in the 2002 Codex Chaos Space Marines, which adopted these powers). Provisional."
+      points:
+        - The cost counts against the character's wargear allowance; there is no other limit on the number of powers.
+        - The buyer chooses the discipline; the power itself is rolled on that table in front of the opponent before the game.
+        - The roll is paid for whatever it gives, including the 'no usable power' result.
+        - If a power already held is rolled again, choose a different discipline and roll again.
+    using:
+      - A psyker uses at most one psychic power per phase, major or minor.
+      - A power with a lasting effect must be ended before he uses another.
+      - Unless a power says otherwise it is used only in the owner's own turn.
+      - Powers used before the game starts do not stop him using other powers in the first turn.
+      - "Psychic Test 'yes': a Leadership test is needed, with Perils of the Warp on a 2 or 12. A model with the Mark of Tzeentch must still test for minor powers but does not suffer Perils."
+      - A power that raises or lowers a characteristic cannot take it above 10 or below 1.
+      - Line of sight to the target is needed. A power with a range may be used on the psyker himself where that makes sense.
+      - "Range 'battlefield': may be used even when the psyker is not on the table (in reserve, for example)."
+    see_also: [characters.psychic-powers, characters.perils]
+    disciplines:
+      - id: telekinetic
+        name: Telekinetic
+        page: 60
+        powers:
+          - {roll: 1, name: No usable power}
+          - {roll: 2, name: Thunderclap, phase: own shooting, psychic_test: true, range: 12, effect: "One enemy unit must take a Pinning test at once. Not usable on units in close combat."}
+          - {roll: 3, name: Force Bubble, phase: enemy shooting, psychic_test: true, range: self, effect: "The psyker's armour save becomes 2+ for that phase."}
+          - {roll: 4, name: Protect, phase: enemy shooting, psychic_test: true, range: 12, effect: "One squad (not a vehicle) gains a 6+ invulnerable save for that phase; models with their own invulnerable save use that."}
+          - {roll: 5, name: Holocaust, phase: own assault, psychic_test: true, range: self, effect: "Small blast marker over the psyker: every model under or touching it, friend, foe and the psyker himself, takes a Strength 4 hit with normal armour saves. He may not attack in close combat that phase.", on_failure: "He takes one wound with no save and may not attack."}
+          - {roll: 6, name: Flamewall, phase: own movement, psychic_test: true, range: 12, effect: "Place a wall 1\" wide, up to 4\" long and 3\" tall, not on enemy models or between units in an assault. Fire through it treats targets beyond as in cover; any model crossing it takes a Strength 4 hit with normal saves. Lasts to the end of the opponent's next turn, or until the psyker uses another power.", on_failure: "The wall is placed on the psyker and he takes one wound with no save."}
+      - id: movement
+        name: Movement
+        page: 61
+        powers:
+          - {roll: 1, name: Supernaturally Quick, phase: any, psychic_test: true, range: self, effect: "+1 Initiative (maximum 10) for that phase."}
+          - {roll: 2, name: Tangle, phase: enemy movement, psychic_test: true, range: 12, effect: "One enemy squad on foot (not vehicles, jump packs, bikes or cavalry) moving in the open counts as moving in difficult terrain for that phase."}
+          - {roll: 3, name: Fleetfoot, phase: own shooting, psychic_test: true, range: 12, effect: "One friendly squad or independent character on foot may move up to D6\", ignoring difficult terrain, if it does not shoot. A unit that already has Fleet of Foot may re-roll its distance instead."}
+          - {roll: 4, name: Leap, phase: own movement, psychic_test: true, range: self, effect: "The psyker moves up to 12\" as if he had a jump pack.", on_failure: "He cannot move that phase."}
+          - {roll: 5, name: Read Minds, phase: deployment, psychic_test: true, range: battlefield, effect: "If the test is passed during deployment, one unit is held back and deployed after everything else, infiltrators included."}
+          - {roll: 6, name: Relentless, phase: own shooting, psychic_test: true, range: 6, effect: "One squad in range counts as stationary for rapid fire and pistol weapons even if it moved.", on_failure: "The psyker may not shoot that phase."}
+        note: This is the one table with no 'no usable power' result.
+      - id: enhancements
+        name: Enhancements
+        page: 62
+        powers:
+          - {roll: 1, name: No usable power}
+          - {roll: 2, name: Iron Fist, phase: either assault, psychic_test: true, range: self, effect: "+1 Strength (maximum 10) for that phase, added after all other bonuses and doubling."}
+          - {roll: 3, name: Warp Shifting, phase: either assault, psychic_test: true, range: self, effect: "Enemy close combat attacks against the psyker hit only on 4+ that phase, whatever the Weapon Skills or special rules."}
+          - {roll: 4, name: Shield, phase: either assault, psychic_test: true, range: self, effect: "His armour save is one better, to a best of 2+, for that phase."}
+          - {roll: 5, name: Blessing of the Machine God, phase: own shooting, psychic_test: true, range: self, effect: "His ranged weapon counts as master-crafted for the phase and may re-roll to hit. Weapons only, not psychic artefacts.", on_failure: "The weapon does not fire."}
+          - {roll: 6, name: Iron Arm, phase: either assault, psychic_test: true, range: self, effect: "He counts as armed with a power fist and a close combat weapon for the phase.", on_failure: "He fights with his normal weapons at -1 Attack (minimum 1)."}
+      - id: will
+        name: Will
+        page: 62
+        powers:
+          - {roll: 1, name: No usable power}
+          - {roll: 2, name: Sense Minds, phase: any, psychic_test: false, range: self, effect: "The psyker counts as equipped with a scanner."}
+          - {roll: 3, name: Inspire, phase: any, psychic_test: true, range: self, effect: "+1 Leadership (maximum 10) for that phase."}
+          - {roll: 4, name: Cause Fear, phase: own assault, psychic_test: true, range: 12, effect: "One enemy squad is at -1 Leadership (minimum 1) for that phase."}
+          - {roll: 5, name: Battle Fury, phase: any assault, psychic_test: true, range: 6, effect: "One friendly squad (not a walker or other vehicle) has +1 WS for that phase.", on_failure: "The squad has -1 WS for that phase instead."}
+          - {roll: 6, name: Glory, phase: own shooting, psychic_test: true, range: 6, effect: "One unit becomes fearless and ignores Morale checks and Pinning tests until the start of its next turn.", on_failure: "The unit starts falling back as if it had failed a Morale check."}
+      - id: temporal
+        name: Temporal
+        page: 63
+        powers:
+          - {roll: 1, name: No usable power}
+          - {roll: 2, name: Slow Time, phase: own assault, psychic_test: true, range: base contact, effect: "Used at the start of the Assault phase once assault moves are made. Every model in base contact with the psyker counts as Initiative 1 (before weapon modifiers) for the rest of the phase. No effect on walkers or other vehicles."}
+          - {roll: 3, name: Healing, phase: enemy shooting, psychic_test: true, range: 2, effect: "Used on a model (it may be the psyker) just reduced to 0 Wounds. Lay it on its side; at the start of its controlling player's next turn roll a D6 - if the roll is higher than its Toughness it regains 1 Wound, otherwise it is removed."}
+          - {roll: 4, name: Stasis Shell, phase: own movement, psychic_test: true, range: 6, effect: "One friendly unit can neither move, shoot nor assault, and cannot be shot at or assaulted, until the player's next turn. Not usable on units in an assault; a unit in stasis does not count for objectives or table quarters."}
+          - {roll: 5, name: Warp Time, phase: own movement, psychic_test: true, range: self, effect: "The psyker adds 2D6\" to his move. Either way he may not shoot or use psychic powers in the Shooting phase.", on_failure: "He may not move at all."}
+          - {roll: 6, name: Temporal Distort, phase: before the first turn, psychic_test: true, range: battlefield, effect: "Used before deciding who goes first: the psyker's side may re-roll that dice. Only in missions where dice decide the first turn.", on_failure: "The psyker's side automatically goes second."}
+    unclear_values:
+      - {page: 61, what: "Cost per roll", reading: "10 (provisional, from another BOK list)", note: "Unreadable in the scan; see `buying`."}
+
+  # ---------------------------------------------------------------- Cityfight sub-plots
+  - id: cityfight-sub-plots
+    kind: mission
+    name: Cityfight Sub-plots
+    for_list: any
+    page: "77-79"
+    status_label: Trial Rules
+    usage: An optional addition to the campaign rules of Codex Battlezone Cityfight (not in the BOK). Before the battle each player may choose to roll.
+    summary: A D6 picks one of three tables - Random Events (1-2), Secret Ploys (3-4), Legacies of War (5-6) - and a second D6 picks the result. Several results award campaign experience points.
+    requires_book: "Codex Battlezone: Cityfight (Subterranean Movement, Special Rules Armoury, experience points)"
+    tables:
+      - id: random-events
+        name: Random Events
+        table_roll: "1-2"
+        page: "77-78"
+        results:
+          - {roll: 1, name: Tunnels, effect: "One squad may use the Cityfight Subterranean Movement rules. If the scenario already lets it, it needs no Scatter roll for its Deep Strike but must still roll 4+ to appear."}
+          - {roll: 2, name: Hive Quake / Unstable region, effect: "Squads may move vertically only half as far as they moved horizontally (6\" along allows 3\" up or down)."}
+          - {roll: 3, name: Chem-fog, effect: "The Night Fighting rules are used over the whole table. At the start of each player's turn roll a D6; on a 6 the fog lifts for good."}
+          - {roll: 4, name: Vermin Swarm, effect: "Players take turns naming a building, the rolling player first, and roll a D6 for each; on 5-6 the swarm is there. No building may be named twice; if none holds it, it has gone. The first squad to enter takes D6 automatic hits at Strength 3, AP 6, then the swarm leaves play. Vehicles and walkers are unaffected."}
+          - {roll: 5, name: Acid Rain, effect: "At the start of the game roll a D6 for each squad with models not within 2\" of a building; on a 6 it takes D6 automatic Strength 2 hits with no AP. Vehicles and walkers are unaffected."}
+          - {roll: 6, name: Electrical Discharge, effect: "At the start of each of their turns each player places an Ordnance template anywhere and scatters it twice, each time 2D6\" in place of the usual D6\". Models under it are struck on 5+ if their save is 4+ or better, on 6 if it is 5+ or worse, taking a Strength 5 hit with no AP. Vehicles are struck on 5+ and roll on the Glancing Hit table at -1."}
+      - id: secret-ploys
+        name: Secret Ploys
+        table_roll: "3-4"
+        page: "78-79"
+        results:
+          - {roll: 1, name: Hit and Run, effect: "If the scenario has a random game ending, the player may re-roll the dice that decides it; the second roll stands. If game length is fixed, roll again on this table."}
+          - {roll: 2, name: Building Reconnaissance, effect: "The opponent names a building not within 10\" of any table edge. One of the player's squads (not a vehicle or walker) must end a turn inside it with no enemy models in it, without assaulting out of or falling back from it that turn. The squad or model that does so earns +100 experience points."}
+          - {roll: 3, name: Battle Plans, effect: "Name one non-vehicle model as the carrier and tell the opponent. If it survives, its squad (or the model, if an independent character) earns +100 experience; if it is killed, the enemy unit or model that killed it earns +100."}
+          - {roll: 4, name: Deceptive Deployment, effect: "One of the player's squads may be repositioned after deployment is complete and infiltrators have been placed."}
+          - {roll: 5, name: Secret Intelligence, effect: "The force has D6 re-rolls for the battle. Each re-rolls any single D6 the player has rolled, including one dice of a 2D6 or 3D6 roll. A re-rolled dice cannot be re-rolled again."}
+          - {roll: 6, name: Explosive Charges, effect: "After sides are chosen and before set-up, secretly write down one building. At the start of any of the player's Shooting phases he may reveal it and roll a D6 - on a 1 the charge fails, on 2-6 every unit in the building takes D6 automatic hits at Strength 4, AP 5."}
+      - id: legacies-of-war
+        name: Legacies of War
+        table_roll: "5-6"
+        page: 79
+        results:
+          - {roll: 1, name: Inspired, effect: "One squad of the player's choice ignores negative modifiers to Morale checks and regrouping tests. If it is broken at any time in the battle it loses 50 experience points."}
+          - {roll: 2, name: Extended Duty, effect: "One squad of the player's choice (not a fearless unit) is at -1 Leadership for the battle. If it is never broken it gains +100 experience points."}
+          - {roll: 3, name: Blood Bond, effect: "Any squad (not a vehicle or walker) that fails a Leadership test may at once take it again if any member is within 6\" of another friendly squad that is not a vehicle or walker. Any squad broken at the end of the game loses 50 experience points."}
+          - {roll: 4, name: Vengeance, effect: "One squad of the player's choice always hits in close combat on 3+. A squad that breaks an enemy in an assault gains +50 experience on top of the usual +100; a squad broken in an assault loses 50."}
+          - {roll: 5, name: Battle Crazed, effect: "One squad of the player's choice passes automatically the first Leadership test it has to take and may regroup below half strength. It must always charge an enemy within range in the Assault phase (vehicles and walkers excepted). It gains +50 experience (on top of +100) for breaking an enemy in an assault and loses 50 if broken at the end of the game."}
+          - id: spoils-of-war
+            roll: 6
+            name: Spoils of War
+            effect: "One squad of the player's choice has found wargear, free and for this battle only. Roll a D6 for what it is; the items are in the Cityfight Special Rules Armoury."
+            sub_table:
+              - {roll: "1-3", item: Scaling ladders / grapnel lines}
+              - {roll: 4, item: Smoke or blind grenades}
+              - {roll: 5, item: Command activated shredder mine}
+              - {roll: 6, item: Demolition charge}
+    edition_note: Written for 3rd edition Cityfight. 'Glancing Hit table' and 'Ordnance template' are 3rd edition terms; use vehicles.damage-tables and weapons.large-blast.
+    see_also: [battle.mission-special-rules, vehicles.damage-tables, weapons.large-blast, core.scatter]
+
+  # ---------------------------------------------------------------- Codex Space Marines corrections
+  - id: sm-codex-corrections
+    kind: codex-update
+    name: Codex Space Marines Corrections
+    for_list: space-marines-3e
+    page: "88-89"
+    summary: Replacement text for the reprinted Codex Space Marines (3rd ed.), printed as cut-out strips keyed to the codex page they replace. Andy Chambers' introduction says such corrections are to be folded into every later printing.
+    changes:
+      - {codex_page: 6, what: Space Marine Armoury (note text), change: "The full wargear rules are on codex pp. 34-35; everything must be shown on the model; an independent character accompanied by a Command Squad may still choose the independent-character-only wargear. (The strip also ends a sentence about items marked with a star.)"}
+      - {codex_page: 6, what: Wargear prices, change: "Artificer armour (independent characters only) 20 pts; Auspex 2 pts*; Bionics 10 pts*.", note: "Three lines of the wargear list are reprinted. The asterisk is the codex's Terminator-armour mark."}
+      - {codex_page: 8, what: Command Squad options, change: "Up to two Space Marines may have: missile launcher +20, heavy bolter +15, lascannon +35, flamer +6, plasma gun +6, meltagun +10. The whole squad may have frag grenades at +1 point per model and krak grenades at +2 per model."}
+      - {codex_page: 9, what: Terminator Assault Squad weapons, change: "The Sergeant has a storm bolter and power sword. Other models have either a pair of lightning claws or a thunder hammer and storm shield."}
+      - {codex_page: 10, what: Scout Squad options, change: "Any Scout may replace bolt pistol and close combat weapon with a sniper rifle (+5) or with a bolter or shotgun (free). Up to one Scout may have a heavy bolter +15, autocannon +20 or missile launcher +20."}
+      - {codex_page: 12, what: Bike Squadron options, change: "Up to two Space Marines may take a flamer +6, meltagun +10 or plasma gun +6. The Sergeant may exchange his bolt pistol for a close combat weapon for free."}
+      - {codex_page: 5, what: "And They Shall Know No Fear", change: "Space Marines regroup automatically as they fall back, even below 50%, but NOT if the squad is out of coherency or there are enemy models within 6\". If the enemy advances into them they are not destroyed; the new assault is treated like a sweeping advance (the enemy strikes at +1 Attack next turn). If the enemy does not follow, they move, shoot and assault normally next turn.", bok_note: "space-marines-3e sm3.atsknf has no coherency or 6\" condition. The clarification article on p. 87 (index only) explains the same change."}
+      - {codex_page: 5, what: Drop Pods, change: "Where the Deep Strike rules can be used, the player may declare a drop pod landing at the start of the battle. Only Space Marines in power or Terminator armour, Scouts, and Dreadnoughts and Land Speeders (which count as moving over 6\" when they land) may take part; no other model in the army can be used in that mission."}
+      - {codex_page: 34, what: Psychic Hood, change: "Declared after an enemy passes a Psychic test and before the power is used. Each player rolls a D6 and adds his model's Leadership; if the Librarian's total is higher the power is nullified for that turn, otherwise it works. Usable every time an enemy model uses a power."}
+      - {codex_page: 34, what: Purity Seals, change: "When a model with purity seals falls back, roll one extra D6 and choose which dice to use. If he is part of a unit the whole unit benefits."}
+      - {codex_page: 35, what: Terminator armour, change: "2+ armour save, 5+ invulnerable save and +1 Attack. The wearer may teleport in by Deep Strike, but only where the mission allows Deep Strike; otherwise he sets up with the army."}
+      - {codex_page: 35, what: Smoke Launchers, change: "Once per game, after finishing its move (however far), the vehicle may trigger them. It may not fire that turn; penetrating hits against it in the enemy's next Shooting phase count as glancing. May be used even when the crew are stunned or shaken."}
+      - codex_page: 39
+        what: Emperor's Champion
+        change: "Any Space Marine army may be joined by an Emperor's Champion. He counts as one of the army's HQ choices but uses up no choice on the Force Organisation chart, takes no extra equipment, and may be used only where both players have agreed to special characters. Profile, price (105) and wargear as before."
+        rules:
+          - "Black Sword: as before (power weapon +1 Strength one-handed, with the bolt pistol; power fist two-handed)."
+          - "Challenge: issued at the start of any Assault phase in which he is in combat. It cannot be refused. Otherwise as on p. 76."
+          - "Always an independent character; may not be accompanied by a Command squad."
+        note: "The stand-alone article on p. 76 (emperors-champion-ca2003) differs in two places: it makes him compulsory for Black Templars regardless of the special-character agreement, and says the challenge must be accepted 'if there is an enemy character available'."
+      - codex_page: 40
+        what: Chaplain Xavier
+        unit: chaplain-xavier
+        profiles:
+          - {name: Xavier, points: 200, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 10, Sv: "3+"}
+        equipment: [bolt-pistol, crozius-arcanum, rosarius, terminator-honours, salamanders-mantle, vulkans-sigil]
+        change: "Xavier costs 200 points and gains the Salamanders Mantle. A Salamanders army may take him as one of its HQ choices, exactly as printed, where special characters are agreed."
+        rules:
+          - "Vulkan's Sigil: counts as a holy relic that affects all Salamanders within 12\" when revealed (the normal relic reaches 2D6\")."
+          - "Salamanders Mantle: he cannot suffer instant death from an attack with Strength double his Toughness; he loses one wound instead. Other causes of instant death still work."
+          - "Independent character unless accompanied by a Command squad; he and the squad are a single HQ choice."
+        bok_value: "space-marines-3e chaplain-xavier: 165 points, no Salamanders Mantle"
+
+  # ---------------------------------------------------------------- Codex Armageddon corrections
+  - id: armageddon-black-templars-corrections
+    kind: codex-update
+    name: Codex Armageddon Corrections - Black Templars
+    for_list: black-templars
+    page: "90-91"
+    changes:
+      - codex_page: 22
+        what: Black Templars army list (units used)
+        change: "A box listing which units a Black Templars army uses from Codex Space Marines and from Codex Armageddon. Apart from the Command Squad, Black Templars units have no Veteran Sergeants."
+        force_organisation:
+          HQ: "1 Emperor's Champion (uses no Force Organisation choice); Black Templars Marshal; Chaplain; Command Squad (may exchange bolters for bolt pistol and close combat weapon)."
+          Elites: "Terminator Squad; Terminator Assault Squad; Dreadnought; Space Marines Veteran Squad."
+          Troops: "Black Templars Squad."
+          Fast Attack: "Black Templars Assault Squad; Black Templars Bike Squadron; Attack Bike Squadron; Land Speeder Squadron; Land Speeder Tornado; Land Speeder Typhoon."
+          Heavy Support: "Predator Annihilator; Predator Destructor; Vindicator; Land Raider; Land Raider Crusader; Whirlwind."
+        note: "No Librarian, Scouts, Devastators or Tactical squads appear in the box. Compare black-templars/faction.yaml list_changes."
+      - {codex_page: 21, what: Mixed Armour, change: "Black Templars squads often mix armour saves; the casualty removal rules for shooting are adjusted to allow for it. (The strip is the opening sentence only.)", see_also: [usr.mixed-armour]}
+      - {codex_page: 24, what: Land Raider Crusader transport, change: "A Crusader may only be taken as a Heavy Support choice, never as a transport option. It carries up to 15 Space Marines or 8 Terminators, but still only one squad plus independent characters."}
+
+  - id: armageddon-salamanders-corrections
+    kind: codex-update
+    name: Codex Armageddon Corrections - Salamanders
+    for_list: salamanders
+    page: 91
+    changes:
+      - codex_page: 27
+        what: Salamanders Bike Squadron
+        unit: salamanders-bike-squadron
+        limit: "0-1"
+        profiles:
+          - {name: Salamander Biker, points: 35, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+          - {name: Veteran Sergeant, points: "+15", upgrade_cost: 15, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 3, A: 2, Ld: 9, Sv: "3+"}
+          - {name: Attack Bike, points: 50, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 3, A: 2, Ld: 8, Sv: "2+"}
+        change: "Biker 35 points and Attack Bike (with multi-melta) +50. One Sergeant and 2-4 bikers; twin-linked bolters and a bolt pistol each. Up to two may take a flamer +3, meltagun +10 or plasma gun +6. The Sergeant may swap his bolt pistol for a close combat weapon at no cost and may become a Veteran Sergeant for +15. One attack bike may be added."
+        bok_value: "salamanders salamanders-bike-squadron: Biker 40, Attack Bike 55, Sergeant's close combat weapon +1 (added, not exchanged)"
+      - codex_page: 27
+        what: "Squad options (strip headed only 'Options')"
+        change: "One model in the squad may exchange his bolter for a flamer +6, heavy bolter +5, missile launcher +10 or multi-melta +15."
+        unclear: true
+        note: "The strip does not name the squad; it is keyed to Codex Armageddon p. 27, the Salamanders list. Compare the Salamanders Tactical squad in salamanders/units-troops.yaml before applying."
+
+  - id: armageddon-speed-freeks-corrections
+    kind: codex-update
+    name: Codex Armageddon Corrections - Speed Freeks
+    for_list: speed-freeks
+    page: 91
+    changes:
+      - {codex_page: 11, what: Heavy Support line of the Kult of Speed list, change: "Heavy Support: 0-1 Battlewagon, 0-1 Looted Vehicle, Guntrukk."}
+      - codex_page: 10
+        what: Speed Freek Vehicle Upgrades
+        change: "Speed Freeks may use every vehicle upgrade of Codex Orks plus the four below."
+        vehicle_upgrades:
+          - {id: grot-riggers, name: Grot Riggers, points: 2, note: "Every vehicle in the Kult of Speed MUST carry them. Rules on Codex Orks p. 37."}
+          - {id: krusher, name: Krusher, points: 10, only: Battlewagon, summary: "When the Battlewagon tank shocks a unit that does not fall back, roll a D6 for each model forced to move out of its way: on 4+ the model takes a wound, armour saves as normal."}
+          - {id: armoured-top, name: Armoured Top, points: 8, summary: "The vehicle no longer counts as open-topped."}
+          - {id: force-field, name: Force Field, points: 5, summary: "The vehicle still counts as open-topped but no longer suffers +1 on Damage rolls. A Fast vehicle stops being Fast."}
+        see_also: [vehicles.tank-shock, vehicles.open-topped]
+
+  - id: armageddon-sentinels-correction
+    kind: codex-update
+    name: Codex Armageddon Corrections - Armageddon Sentinels
+    for_list: imperial-guard-3e
+    also_for: [steel-legion]
+    page: 91
+    changes:
+      - {codex_page: 28, what: Armageddon Sentinels, change: "Sentinels in ANY Imperial Guard force can be armed with a heavy flamer +5, multi-laser +10 or lascannon +20.", bok_note: "steel-legion sentinel-squadron already carries the lascannon at +20 and reads 'any Armageddon force' as any Guard army (from the Q&A); this wording confirms it."}
+
+  # ---------------------------------------------------------------- Codex Orks corrections
+  - id: orks-codex-corrections
+    kind: codex-update
+    name: "Codex: Orks Corrections"
+    for_list: orks
+    page: "92-93"
+    summary: Replacement strips keyed to pages of Codex Orks (1999). Several strips are cut short by the layout and give only part of a paragraph.
+    changes:
+      - {codex_page: 7, what: Mega Armoured Warboss and Bodyguard, change: "If the Warboss wears mega armour, any bodyguard Nobz who also wear it may take up to 80 points of wargear each, the mega armour included."}
+      - {codex_page: 7, what: Grots and Squigs, change: "Grot slaves and squigs bought as wargear are separate models that join the character's mob and stay within 2\" coherency. The Grot morale rules apply only to Grot mobs, not to these. A character may have at most three grots and squigs in all, and they are removed if he becomes a casualty."}
+      - {codex_page: 8, what: Warboss heading, change: "The entry is headed '0-1 Warboss'.", bok_note: "Compare the limit on orks `warboss`."}
+      - {codex_page: 6, what: Kustom Force Field, change: "All models within 6\" have a 5+ cover save and vehicles within 6\" count as hull down. No effect in close combat or against shooting from within 6\" of the operator."}
+      - {codex_page: 11, what: "Mob options (strip headed only 'Options')", change: "The whole mob may be given one kustom job for its shootas - Shootier +2 points per model, Blasta +3 per model, More Dakka +4 per model. Up to four models may have a big shoota +8, rokkit launcha +5 or burna +6.", unclear: true, note: "The strip does not name the mob; it is keyed to Codex Orks p. 11."}
+      - codex_page: 13
+        what: Gretchin Mobz profile
+        unit: gretchin-mob
+        profiles:
+          - {name: Gretchin, points: 3, WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
+          - {name: Slaver, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+        change: "Reprinted profile table for Gretchin and the Slaver."
+      - {codex_page: 13, what: "Vehicle weapons (strip headed only 'Weapons')", change: "Each vehicle may be armed with one of: twin-linked big shoota +16, twin-linked rokkit launcha +10, kustom mega blasta +20 or skorcha +8.", unclear: true, note: "Keyed to Codex Orks p. 13; the strip does not name the unit (read against warbuggies-wartraks)."}
+      - {codex_page: 14, what: Psycho Bikers, change: "Ork Bikers are completely immune to morale and pinning."}
+      - {codex_page: 14, what: Psycho Blastas, change: "Warbikes that charge strike first, and in that first round they make a special attack in place of fighting normally - three D6 each, hitting on 5+ with a re-roll, each hit at Strength 5, AP 5. The enemy then fights back."}
+      - {codex_page: 14, what: Big Gunz battery character, change: "The battery may include up to one Slaver and up to one Mek at +9 points each; either may take any equipment allowed from the Ork Armoury."}
+      - {codex_page: 14, what: Hits on the Battery, change: "Hits on a battery are randomised with a D6 - 1-4 the Krew, 5-6 a gun. Hits on the Gretchin krew are resolved normally. Gunz count as vehicles with Armour 10 and are destroyed by any glancing or penetrating hit. Morale checks count the Krew only."}
+      - {codex_page: 15, what: Looted Weapons, change: "A to-hit roll of 1 with a looted weapon scores a hit on the firing unit instead. The opponent rolls to wound; blast weapons cause a single hit with no template; the Ork player allocates the wounds, not necessarily to the firer."}
+      - {codex_page: 16, what: Battlewagon options, change: "The Battlewagon may also mount up to five bolt-on big shootas at +10 points each, which must be fired by the mob on board (codex p. 37)."}
+      - {codex_page: 16, what: Looted vehicle options, change: "A looted vehicle may take any weapon option its own army list allows (the example given is heavy flamer or heavy bolter sponsons on a Leman Russ at +10 points each) but may use only Ork vehicle upgrades."}
+      - codex_page: 34
+        what: Burna
+        change: "Fired in the Shooting phase with the profile below, or used in close combat as a power weapon - not both in one turn. In close combat it rolls 2D6 for armour penetration against vehicles."
+        profile: {range: Template, S: 4, AP: 5, type: Assault 1}
+      - {codex_page: 34, what: Choppa, change: "In close combat an enemy model's armour save can be no better than 4+ against a choppa."}
+      - {codex_page: 35, what: Mega Armour, change: "2+ save; includes a shoota and power claw, which cannot be changed (the shoota may become a kombi-shoota and/or kustom shoota). The wearer always moves as if in difficult terrain, including assault, advance and fall back moves, with one roll for a unit of several. He may not use jump packs, bikes, infiltration, bioniks, frag or krak stikkbombz or tankbusta bombz."}
+      - {codex_page: 35, what: "Kustom Job: Blasta", change: "A shoota or slugga becomes AP 3 at up to 12\", AP 2 if the target is within 6\". It gets hot like a plasma weapon - a to-hit roll of 1 wounds the firer, normal saves apply. May be combined with Shootier and/or More Dakka.", see_also: [weapons.gets-hot]}
+      - {codex_page: 36, what: Zzap Gun, change: "Crewed by Gretchin; the gun automatically hits one unit in range and line of sight.", unclear: true, note: "The strip stops mid-sentence ('Simply pick a ...'); the rest of the rule is not reprinted."}
+      - {codex_page: 37, what: Bolt-on Big Shoota, change: "Wartrukks and Battlewagons only. Fired by one of the Boyz on board, provided the vehicle moves no more than 12\" that turn."}
+
+  # ---------------------------------------------------------------- Codex Blood Angels corrections
+  - id: blood-angels-codex-corrections
+    kind: codex-update
+    name: "Codex: Blood Angels Corrections"
+    for_list: blood-angels
+    page: 94
+    changes:
+      - codex_page: 5
+        what: Blood Angels Hero
+        profiles:
+          - {name: Leader, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+          - {name: Commander, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+          - {name: Force Commander, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+        change: "Reprinted profile table."
+      - {codex_page: 6, what: Transport vehicle, change: "The squad can be mounted in a Rhino for +65 points, a Razorback for +85 or a Land Raider for +250."}
+      - {codex_page: 6, what: Death Company, change: "Generated at random by the Blood Angels special rules. If the army has one or more Chaplains, they, their accompanying Death Company models and any further Death Company models form one single squad. Models have a bolter, or a bolt pistol and close combat weapon, plus frag grenades; Veteran Sergeants who join may have a bolt pistol and either a power weapon or a power fist. The squad may have jump packs or ride in a Rhino at no extra cost."}
+      - {codex_page: 7, what: "Squad size (strip headed only 'Squad')", change: "The squad consists of one Sergeant and between four and nine Veteran Space Marines.", note: "Keyed to codex p. 7 (the Veteran entries)."}
+      - {codex_page: 9, what: Baal Predator options, change: "The Baal may add two side sponsons with heavy bolters or heavy flamers at +10 points per pair."}
+      - {codex_page: 17, what: "Blood Angels vehicle upgrade: Over-charged engine", change: "For a Rhino or Razorback. At the end of its move it may try to go a further 6\" - it takes a Difficult Terrain test and, if it passes, moves straight forward up to 6\". Blood Angels may still disembark from a Rhino or Razorback that has moved more than 12\". A vehicle that uses the engine may not shoot that turn."}
+    bok_note: "The BOK's blood-angels folder has parent space-marines (the 4th edition codex list); check which printing these page numbers match before applying."
+
+  # ---------------------------------------------------------------- Codex Catachans corrections
+  - id: catachans-codex-corrections
+    kind: codex-update
+    name: "Codex: Catachans Corrections"
+    for_list: catachans
+    page: 94
+    changes:
+      - {codex_page: 22, what: "Straken - Unique Bionics", unit: straken, change: "His bionic arm works as a power fist, but he strikes at his own Initiative, not last. He also counts as having bionics (Codex Imperial Guard wargear); if he ever makes that bionics roll, the arm is taken to be disabled and he can no longer use it."}
+      - {codex_page: 22, what: "Straken - Gung Ho", unit: straken, change: "Straken, the unit he is with and any friendly unit with a model within 6\" of him may re-roll failed Morale and Pinning tests, and may always attempt to regroup."}
+      - {codex_page: 22, what: Catachan Devil Force, unit: catachan-devils, change: "A Deathworld army that includes Straken may count Catachan Devils as Troops choices in place of Elites. They cannot be both in one army; either way they are no longer a 0-1 choice.", bok_note: "catachans/units-elites.yaml already records the lifted 0-1 limit from the Q&A (cat.catachan-devil-force)."}
+
+  # ---------------------------------------------------------------- Codex Eldar corrections
+  - id: eldar-codex-corrections
+    kind: codex-update
+    name: "Codex: Eldar Corrections"
+    for_list: eldar
+    page: 95
+    summary: Replacement strips for Codex Eldar (1999). Every strip on the page is captioned 'Page 6', which cannot be right for all of them; the caption is recorded as printed.
+    changes:
+      - what: Guardian squad heavy weapon platform
+        codex_page_printed: 6
+        change: "A Guardian squad may be joined by one heavy weapon platform - shuriken cannon +35, scatter laser +40, Eldar missile launcher +55, bright lance +50, starcannon +50. It has two Guardian crew (shuriken catapult, or shuriken pistol and close combat weapon each) who do not count toward the squad's minimum or maximum size. One crewman fires the platform while the other may fire his own weapon. With one crewman dead it works as normal; with both dead it is useless. The platform itself cannot be hit, and may move and fire as a heavy weapon."
+        choices: [{item: shuriken-cannon, points: 35}, {item: scatter-laser, points: 40}, {item: eldar-missile-launcher, points: 55}, {item: bright-lance, points: 50}, {item: starcannon, points: 50}]
+      - what: Guardian Jetbike Squadron profile
+        codex_page_printed: 6
+        profiles:
+          - {name: Jetbike, points: 35, WS: 3, BS: 3, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+          - {name: Jetbike Warlock, points: 36, WS: 4, BS: 4, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+        change: "Reprinted profile table."
+      - what: Support Weapon Battery profile
+        codex_page_printed: 6
+        profiles:
+          - {name: Support Weapon, points: 20, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+        change: "Reprinted profile table."
+      - what: Wraithlord heavy weapon
+        codex_page_printed: 6
+        change: "The Wraithlord MUST be armed with one of: shuriken cannon +25, scatter laser +30, Eldar missile launcher +50, bright lance +45, starcannon +45."
+        choices: [{item: shuriken-cannon, points: 25}, {item: scatter-laser, points: 30}, {item: eldar-missile-launcher, points: 50}, {item: bright-lance, points: 45}, {item: starcannon, points: 45}]
+      - {what: Star Engines, codex_page_printed: 6, change: "In the Shooting phase, in place of firing any weapon, the vehicle may move 2D6\" straight ahead. Not in a turn in which it embarks or disembarks a unit. Star Engines and a Crystal Targeting Matrix may not be used in the same turn."}
+      - {what: Vectored Engines, codex_page_printed: 6, change: "The vehicle may re-roll any failed Difficult Terrain test."}
+      - {what: "Enhance (Warlock power)", codex_page_printed: 6, change: "Every model in the Warlock's squad, himself included, has +1 Weapon Skill and +1 Initiative. Several Enhance powers do not add up."}
+
+  - id: craftworld-eldar-codex-corrections
+    kind: codex-update
+    name: "Codex: Craftworld Eldar Corrections"
+    for_list: craftworld-eldar
+    page: 95
+    changes:
+      - codex_page: 5
+        what: Spiritseer special rules
+        change: "Four paragraphs replace the Spiritseer's special rules."
+        rules:
+          - "Character: a Spiritseer is a character but must be assigned to a Wraithguard squad, taking the place of the Warlock option in that entry. A unit may not have more than one Spiritseer or Warlock."
+          - "Warlock Powers: he may be given a single Warlock power at the price in the Craftworld Eldar Armoury."
+          - "Rune Armour: as the wargear entry in Codex Eldar."
+          - "Ghostvoice: any Wraithguard unit with a model within 6\" of a Spiritseer need not test for Wraithsight, as if a Warlock accompanied it."
+      - {codex_page: 23, what: Eldrad Ulthran (sidebar), change: "If Eldrad is in the army he counts as an additional HQ choice as normal, but must join the Seer Council and stay with it for the whole game."}
+
+  # ---------------------------------------------------------------- Codex Dark Eldar update
+  - id: dark-eldar-codex-update
+    kind: codex-update
+    name: "Codex: Dark Eldar Update"
+    author: Phil Kelly and Andy Hoare
+    for_list: dark-eldar
+    page: "96-99"
+    status: "Official update to Codex Dark Eldar (first printing); the article says the revised codex then on sale already includes all of it."
+    bok_note: "The BOK holds both printings: dark-eldar (1998 first printing, which this update modifies) and dark-eldar-2e (second printing, which should already contain these rules - useful as a cross-check)."
+    changes:
+      - {what: HQ, page: 96, change: "A Dark Eldar force may contain only one Archon or one Archite. Dracons and Dracites may be taken as freely as the mission allows."}
+      - {what: Dark Eldar Retinue, page: 96, change: "The retinue may be given plasma grenades at +2 points per model."}
+      - {what: Wyches, page: 96, unit: wyches, change: "Wyches have a 4+ invulnerable save while fighting in an assault; their save against shooting stays 6+. Cost rises from 10 to 12 points per model; the Succubus stays at +8. The save belongs to Wych squad members and Wych Lords only, and is lost by a Wych Lord on a jetbike or Hellion skyboard."}
+      - what: Wych Weapons
+        page: 96
+        change: "The individual Wych weapons on codex p. 9 are no longer used. For +1 point per model the whole squad is equipped with 'Wych weapons', one generic upgrade."
+        points_per_model: 1
+        effects:
+          - No model fighting the Wyches in close combat gets the bonus attack for an additional close combat weapon.
+          - Every enemy with an unmodified Strength below 6 halves its Weapon Skill (rounding up) for attacks against the Wyches. Strength 6 or more is unaffected.
+          - The weapons are assumed to be spread through the squad; only a few models need show them. A model still counts as having a splinter pistol and close combat weapon for its own attacks, or its shredder or blaster if that was bought.
+      - {what: Mandrakes, page: 96, unit: mandrakes, change: "Mandrakes get +2 to their save when in cover - 3+ in woods, rubble and the like. Their 5+ cover save in the open is unchanged."}
+      - {what: Reavers, page: 96, unit: reaver-jetbike-squad, change: "Reaver jetbikes drop from 30 to 25 points each."}
+      - what: Hellions
+        page: 97
+        unit: hellions
+        change: "Hellions cost 18 points per model; the Succubus stays at +16."
+        rules:
+          - "Break off: at the end of a round of close combat, if neither the Hellions nor at least some of their opponents have to fall back, the unit may leave the combat. It falls back 3D6\" in any direction and regroups automatically at the end of the move, whatever its strength and however close the enemy. The enemy it left may only consolidate. Not possible under the Crazed! combat drug result."
+          - "Hellglaives: +1 Strength on a turn the bearer charges, even if it was fired as a splinter rifle that turn."
+          - "Hellion skyboard: 5+ invulnerable 'jink' save against shooting if the rider moved in his previous turn; arriving by Deep Strike counts as moving."
+          - "Deep Strike: Hellions may Deep Strike where the scenario allows it. Like Reavers, they may not carry webway portals."
+      - {what: Lelith Hesperax, page: 97, unit: lelith-hesperax, change: "Cost drops from 110 to 90 points. She is now armed with an agoniser, a splinter pistol and Wych weapons."}
+      - what: Wych Lord (new HQ entry)
+        page: 97
+        kind: unit
+        slot: HQ
+        change: "A Wych Lord may take the place of the Dark Eldar Lord as an HQ choice."
+        profiles:
+          - {name: Wych Archite, points: 70, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 8, A: 3, Ld: 9, Sv: "6+"}
+          - {name: Wych Dracite, points: 45, WS: 5, BS: 5, S: 3, T: 3, W: 2, I: 7, A: 2, Ld: 9, Sv: "6+"}
+        options: "Any equipment allowed from the Dark Eldar Armoury."
+        rules:
+          - "Wych weapons: always counts as armed with them, whatever else is bought."
+          - "Independent character unless accompanied by a Retinue."
+          - "Dodge: 4+ invulnerable save in close combat; 6+ armour save against shooting."
+          - "Wych Retinue: 5-10 Wyches chosen from the Wych entry, with that entry's options for characters, special weapons and transports, and Wych weapons if wanted. The Retinue on codex p. 7 is not available to a Wych Lord."
+          - "Wych Cult: in an army led by a Wych Lord, Wych squads are Troops and not Elites; Warrior and Raider squads are Elites and not Troops; Haemonculi, Grotesques, Talos and Dark Eldar Lords cannot be used; and one Warp Beast Pack may be taken per Wych squad without using a Force Organisation slot."
+      - what: Dark Eldar Arcane Wargear
+        page: 98
+        change: "Seven new armoury items; only one of each may be included in an army."
+        max_per_army_each: 1
+        items:
+          - {id: goblet-of-spite, name: Goblet of Spite, points: 5, only: Succubi, summary: "The Succubus, every model in her unit and every unit with a model in base contact with her or her unit always hit on 3+ in close combat."}
+          - {id: vexantrope, name: Vexantrope, points: 10, starred: true, summary: "A model wishing to attack the wearer in any round of combat must pass a Leadership test, or direct the attack at another model within 2\". No effect on Daemons, vehicles, Talos, Tyranids or walkers."}
+          - {id: nightmare-doll, name: Nightmare Doll, points: 20, summary: "The owner may make the opponent re-roll the dice for choosing table edge or quarter. If he does, the model with the doll takes a Strength 3 hit, with no save of any kind, at the start of the first Dark Eldar turn."}
+          - {id: mask-of-the-damned, name: Mask of the Damned, points: 15, starred: true, summary: "An enemy unit wishing to assault the wearer or his unit must pass an unmodified Leadership test or it may not assault this turn."}
+          - {id: archangel-of-pain, name: Archangel of Pain, points: 5, summary: "Once per battle, in the Shooting phase in place of firing a weapon. Flamer template from the model's base: every unit with a model at least partly under it takes a Pinning test at -2 Leadership. Units with a model in close combat are immune."}
+          - {id: animus-vitae, name: Animus Vitae, points: 15, summary: "Models captured by the bearer's unit are worth five victory points each, not one. Once his unit has captured one or more models he has +1 WS and +1 Strength for the rest of the game."}
+          - {id: xenospasm, name: Xenospasm, points: 20, profile: {range: 12, S: 3, AP: 3, type: "Assault 1 Blast"}, summary: "Any non-Dark Eldar unit with models under the blast marker takes a Pinning test at -1 for each model hit."}
+        unclear: true
+        note: "Vexantrope and Mask of the Damned carry an asterisk in the heading; no footnote explaining it is printed on the page."
+      - what: Dark Eldar Vehicle Upgrades
+        page: 99
+        change: "A new vehicle upgrade list. A Raider may take any of them; a Ravager may not take Scaling Nets, Slave Snares, Torture Amp or Trophy Racks. Prices are Raider / Ravager."
+        vehicle_upgrades:
+          - {id: horrorfex, name: Horrorfex, points_raider: 5, points_ravager: 5, summary: "A large Terrorfex fired in place of one of the vehicle's weapons. Works as a Terrorfex (codex p. 15) with an 18\" range."}
+          - {id: night-shield, name: Night Shield, points_raider: 15, points_ravager: 20, summary: "Enemy units add 6\" to the range when firing at the vehicle, which may put it out of range (the shot then misses) or out of rapid fire range. No effect on template, ordnance or barrage weapons. It does affect whether the vehicle can be seen in a Night Fight."}
+          - {id: scaling-nets, name: Scaling nets, points_raider: 5, points_ravager: null, summary: "A unit may embark or disembark at any point of the Raider's move, not only at the start or end - but not if the Raider moves over 12\" that turn, and the unit cannot move before embarking or after disembarking. Enemies attacking the Raider in close combat hit on 4+, not 6+. Cannot be combined with Scythes or Slave Snares."}
+          - {id: screaming-jets, name: Screaming Jets, points_raider: 15, points_ravager: 10, summary: "The vehicle may Deep Strike where the scenario allows it. It counts as moving over 6\" on arrival and troops may not disembark that turn."}
+          - {id: scythes, name: Scythes, points_raider: 10, points_ravager: 10, summary: "An enemy model that rolls a 1 to hit when attacking the vehicle in an assault takes a Strength 5 hit, normal armour saves allowed."}
+          - {id: slave-snares, name: Slave Snares, points_raider: 15, points_ravager: null, summary: "If the Raider passes over an enemy unit in the Movement phase and moves no more than 12\" in all, that unit takes D6 Strength 4 hits with normal saves. Casualties count as prisoners for victory points and are added to those of the next Shooting phase for the 25% test. No effect on vehicles."}
+          - {id: torture-amp, name: Torture Amp, points_raider: 10, points_ravager: null, summary: "The vehicle may Tank Shock although it is not a tank."}
+          - {id: trophy-racks, name: Trophy Racks, points_raider: 10, points_ravager: null, summary: "Any enemy unit with a model within 6\" of the Raider is at -1 Leadership. The penalty is never more than -1, however many such Raiders are near."}
+        see_also: [vehicles.tank-shock, vehicles.skimmers]

@@ -1,0 +1,19 @@
+# 13th Company wargear (Codex Eye of Terror, p. 34). Plain-words summary; cost read from the page image.
+# Everything else is the Space Wolves wargear (../space-wolves/wargear.yaml).
+items:
+  - id: mark-of-the-wulfen
+    name: Mark of the Wulfen (13th Company)
+    page: 34
+    overrides_parent: true
+    points: {wolf_guard: 20, other: 30}
+    summary: Available to any Wolf Lord, Rune Priest or Wolf Guard pack leader. The bearer gains +D3 Attacks in close combat; he and his unit pass every Morale check, never fall back, are never pinned, and both hit and are hit on 3+ in close combat.
+    points_text:
+      - 20 points for a Wolf Guard pack leader, 30 points for an independent character.
+      - Not for a Wolf Priest.
+      - On the Wolf Lord it also turns Wulfen packs into Troops and removes Grey Slayers from the army.
+    rule: tc.mark-of-the-wulfen
+    see_also: [usr.fearless, assault.to-hit, tc.wulfen-lord]
+
+unit_equipment:        # named in a unit entry and described there
+  - {id: wulfen-claws, name: Wulfen claws, page: 35, summary: "Count as two close combat weapons; the extra Attack is already in the Wulfen profile (printed 2+1)."}
+  - {id: fenrisian-wolf-teeth, name: Teeth and claws (Fenrisian Wolf), page: 36, summary: "No weapons are printed for the Wolves; they fight with their profile Attacks."}

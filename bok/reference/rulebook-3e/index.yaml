@@ -1,0 +1,132 @@
+# Page map of the Warhammer 40,000 3rd edition rulebook scan (reference source only).
+# The project plays 4th edition: nothing here replaces the 4th edition core rules.
+source:
+  book: core-rulebook-3e
+  pdf: Warhammer_40k_-_Core_Rule_Book_3E.pdf
+  pdf_pages: 163
+  pdf_page_offset: 0          # PDF page N = printed page N (checked on pp. 19, 49, 59, 83, 86, 135, 161-163)
+  scan_is_complete: false
+  ends_at_printed_page: 163
+
+army_lists_in_scan: false
+army_lists_note: >
+  The scan stops at printed p. 163 (Battle Honours tables). The contents pages (pp. 13-14)
+  show that the army lists start at p. 166, so no army list page, armoury or army-list weapon
+  table is in this scan. The only army data present are the rules-section tables listed under
+  reference_tables below.
+
+sections:
+  - {pdf: "1-2", printed: "1-2", title: Cover and frontispiece, contains: "Title art; p. 2 is a star-field plate with no text"}
+  - {pdf: "3-11", printed: "3-11", title: Opening background and credits, contains: "Background prose and art plates; credits on p. 4, welcome note on p. 5"}
+  - {pdf: "12-14", printed: "12-14", title: Contents, contains: "Full contents list, including the army-list sections that are missing from the scan"}
+  - {pdf: "15-33", printed: "15-33", title: Introduction (hobby section), contains: "What the game is, a typical Space Marine army (p. 19, no stats), a walk-through battle, collecting, painting, terrain, setting up"}
+  - {pdf: "34-35", printed: "34-35", title: Rules Book divider, contains: "Quote plate and art"}
+  - {pdf: "36-37", printed: "36-37", title: Rules Book introduction, contains: "What you need, dice conventions"}
+  - {pdf: "38-40", printed: "38-40", title: Characteristics and units, contains: "Characteristic definitions; two example profiles on p. 39 (Dark Eldar warrior, Space Marine); unit types"}
+  - {pdf: "41", printed: "41", title: The turn, contains: "Turn sequence"}
+  - {pdf: "42-44", printed: "42-44", title: Movement phase, contains: "Moving units, terrain"}
+  - {pdf: "45-55", printed: "45-55", title: Shooting phase, contains: "Targets, to hit, to wound, casualties, armour save table by armour type (p. 49), armour background (pp. 50-51), multi-wound models and instant death (p. 53), AP and cover (pp. 54-55)"}
+  - {pdf: "56-61", printed: "56-61", title: Weapons, contains: "Weapon types (pp. 56-58), the WEAPONS TABLE with 51 profiles and 7 footnotes (p. 59), weapon background with no stats (pp. 60-61)"}
+  - {pdf: "62-69", printed: "62-69", title: Assault, contains: "Assault sequence; special close combat attacks on p. 66 (power fist, power weapon, close combat weapons, frag grenades, monstrous creatures)"}
+  - {pdf: "70-73", printed: "70-73", title: Morale, contains: "Morale checks, fall back, regrouping"}
+  - {pdf: "74-76", printed: "74-76", title: Characters, contains: "Independent characters and leaders"}
+  - {pdf: "77-91", printed: "77-91", title: Vehicles, contains: "Vehicle types and background (pp. 78-79), movement, shooting, ORDNANCE TABLE with 5 profiles (p. 83), ARMOUR VALUES table for 11 vehicles (p. 86), damage tables (pp. 87-88), assaults on vehicles with melta bombs and krak grenades (p. 90), Dreadnought close combat weapons (p. 91)"}
+  - {pdf: "92", printed: "92", title: Jump pack troops, contains: "Unit-type rules"}
+  - {pdf: "93", printed: "93", title: Cavalry, contains: "Unit-type rules"}
+  - {pdf: "94", printed: "94", title: Bikes, contains: "Bikes, attack bikes, Eldar jetbikes (rules only, no profiles)"}
+  - {pdf: "95-97", printed: "95-97", title: Age of the Imperium divider, contains: "Divider art and quote plate"}
+  - {pdf: "98-118", printed: "98-118", title: The Age of the Imperium (background), contains: "Imperium, warp, organisations, worlds, alien races. No game data"}
+  - {pdf: "119-121", printed: "119-121", title: Battles Book divider, contains: "Divider art and quote plate"}
+  - {pdf: "122", printed: "122", title: Battles Book introduction, contains: "Overview"}
+  - {pdf: "123-128", printed: "123-128", title: The battlefield, contains: "Placing terrain; four 2D6 terrain generator tables (ash wastes, agri-world, ice world, death world)"}
+  - {pdf: "129-131", printed: "129-131", title: Choosing a scenario and forces, contains: "Scenario types, choosing forces, standard missions force organisation chart (p. 131)"}
+  - {pdf: "132-137", printed: "132-137", title: Scenario special rules, contains: "Fortifications and bunkers (p. 133), hidden set-up, minefields and booby traps, infiltrators, night fighting (p. 134), obstacles, preliminary bombardment, random game length (p. 135), reserves, sentries (pp. 136-137)"}
+  - {pdf: "138-143", printed: "138-143", title: Standard missions, contains: "Cleanse, Night Fight, Patrol, Recon, Rescue"}
+  - {pdf: "144-147", printed: "144-147", title: Battle scenarios, contains: "Take and Hold, Meat Grinder, Bunker Assault"}
+  - {pdf: "148-151", printed: "148-151", title: Raid scenarios, contains: "Sabotage, Ambush, Strongpoint Attack"}
+  - {pdf: "152-155", printed: "152-155", title: Breakthrough scenarios, contains: "Rearguard, Breakout, Blitz"}
+  - {pdf: "156", printed: "156", title: Designing your own missions, contains: "Guidelines"}
+  - {pdf: "157-158", printed: "157-158", title: Fighting a campaign, contains: "Campaign formats"}
+  - {pdf: "159-163", printed: "159-163", title: Campaigns and experience, contains: "Experience points, example unit costs (p. 161), vehicle Leadership values by army (p. 162), battle honours tables for infantry, bike/cavalry and vehicles (p. 163)"}
+
+# Tables in the scan that hold reference data, and the file each one was extracted to.
+reference_tables:
+  - {page: 39, table: "Example characteristic profiles (2)", file: vehicle-and-unit-reference.yaml}
+  - {page: 49, table: "Armour save by armour type (10 rows)", file: wargear.yaml}
+  - {page: 59, table: "Weapons Table (51 profiles) and notes", file: weapons.yaml}
+  - {page: 66, table: "Special close combat attacks (text)", file: wargear.yaml}
+  - {page: 83, table: "Ordnance Table (5 profiles)", file: weapons.yaml}
+  - {page: 86, table: "Vehicle Armour Values (11 vehicles)", file: vehicle-and-unit-reference.yaml}
+  - {page: 90, table: "Melta bombs and krak grenades (text)", file: wargear.yaml}
+  - {page: 91, table: "Dreadnought close combat weapons (text)", file: wargear.yaml}
+  - {page: 133, table: "Bunker armour value (text)", file: vehicle-and-unit-reference.yaml}
+  - {page: "134-135", table: "Booby trap, minefield, tank trap, razorwire (text)", file: "weapons.yaml, wargear.yaml, vehicle-and-unit-reference.yaml"}
+  - {page: 161, table: "Example unit points costs (4 units)", file: vehicle-and-unit-reference.yaml}
+  - {page: 162, table: "Vehicle Leadership Values (7 armies)", file: vehicle-and-unit-reference.yaml}
+
+# Everything below is listed on the contents pages (pp. 13-14) but is NOT in the scan.
+# Page numbers are the printed start pages given by the contents list; end pages are the page
+# before the next listed entry. The contents list stops at p. 263; anything after it is unknown.
+missing_from_scan:
+  - {printed: "164-165", what: "Unknown: not named on the contents page (between Battle Honours and the army lists)", placeholder: true, needs: "scan of printed pp. 164-165"}
+  - {printed: "166-167", what: "Army lists introduction: force organisation charts, choosing an army, codex books", placeholder: true, needs: "scan of the army lists section"}
+  - printed: "168-180"
+    army: space-marines
+    what: "Space Marine army list"
+    subsections: {army: 168, hq: 170, elites: 173, troops: 174, fast_attack: 176, heavy_support: 177, appendix: 180}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - printed: "181-187"
+    army: dark-eldar
+    what: "Dark Eldar army list"
+    subsections: {army: 182, hq: 183, elites: 184, troops: 185, fast_attack: 186, heavy_support: 187}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - printed: "188-194"
+    army: tyranids
+    what: "Tyranid army list"
+    subsections: {army: 188, hq: 189, elites: 190, troops: 191, fast_attack: 192, heavy_support: 193, appendix: 194}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - printed: "195-207"
+    army: eldar
+    what: "Eldar Craftworld army list"
+    subsections: {army: 195, hq: 197, elites: 198, troops: 200, fast_attack: 203, heavy_support: 204, appendix: 207}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - {printed: "208-224", what: "Painted miniatures gallery (Imperial Guard 209, Space Marines 212, Sisters of Battle 216, Tyranids 217, Eldar 218, Orks 220, Chaos 222, Dark Eldar 224)", placeholder: true, needs: "not needed for data"}
+  - printed: "225-235"
+    army: chaos-space-marines
+    what: "Chaos Space Marine army list"
+    subsections: {army: 225, hq: 227, elites: 229, troops: 232, fast_attack: 233, heavy_support: 234}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - printed: "236-245"
+    army: imperial-guard
+    what: "Imperial Guard army list"
+    subsections: {army: 236, hq: 238, elites: 239, troops: 240, fast_attack: 242, heavy_support: 243, appendix: 245}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - printed: "246-254"
+    army: orks
+    what: "Ork army list (the source the Ork codex leans on for Lootas, Looted Vehicles and vehicle weapons such as the mega blasta)"
+    subsections: {army: 246, hq: 248, elites: 249, troops: 250, fast_attack: 252, heavy_support: 253, appendix: 254}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - printed: "255-259"
+    army: sisters-of-battle
+    what: "Sisters of Battle army list"
+    subsections: {army: 255, hq: 256, elites: 257, troops: 257, fast_attack: 258, heavy_support: 259}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - printed: "260-263+"
+    army: heroes-of-the-imperium
+    what: "Heroes of the Imperium army list (last entry on the contents page is Elites at p. 263; where it ends is not known from this scan)"
+    subsections: {army: 260, hq: 261, elites: 263}
+    placeholder: true
+    needs: "scan of the army lists section"
+  - {printed: "after 263", what: "Unknown: anything after the last contents entry (for example summary or reference sheets) cannot be confirmed from this scan", placeholder: true, needs: "scan of the back of the book"}
+
+notes:
+  - "Contents of each missing army list (unit entries, armoury, weapon tables) cannot be described: only the slot headings on the contents page are known."
+  - "Five army lists have an Appendix entry on the contents page (Space Marines, Tyranids, Eldar, Imperial Guard, Orks); what the appendices hold is not visible in this scan."

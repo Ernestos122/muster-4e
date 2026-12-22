@@ -1,0 +1,14 @@
+# Dark Angels Librarian psychic power (Codex Dark Angels, p. 6; repeated for Ezekiel, p. 20).
+page: 6
+rules:
+  - A Dark Angels Librarian has Weaken Resolve and nothing else; the book gives no cost and no way to exchange it.
+  - The parent's 4th edition power list is not referred to by this book (see parent_mismatches in faction.yaml).
+powers:
+  - id: weaken-resolve
+    name: Weaken Resolve
+    cost: [0, null]
+    phase: any
+    summary: Used when an enemy unit with a model within 12" of the Librarian has to take a Morale check. If the Psychic test is passed, that check is rolled on 3D6 added together instead of 2D6.
+    points:
+      - Usable once in each player's turn.
+    see_also: [characters.psychic-powers, morale.morale-check]

@@ -1,0 +1,86 @@
+# Eldar psychic powers (Codex Eldar 4th edition, p. 28; Veil of Tears p. 49). Costs read from the
+# army list page image (p. 60); rules from p. 28. Ids match factions/eldar/psychic.yaml.
+# cost is [points, null]; the second slot is unused and kept for format compatibility.
+page: 28
+cost_page: 60
+rules:
+  - A Farseer must buy between one and four Farseer powers and uses one power per turn (two different powers with spirit stones) (pp. 26, 60).
+  - "Farseer powers follow the rulebook's psychic power rules (a Psychic test each time) unless the entry says otherwise. Unless noted they are used at the start of the Eldar turn and need no line of sight to the target."
+  - A Warlock power is always in effect; the Warlock never takes a Psychic test to use it.
+  - "Each Warlock has a single Warlock power. p. 27 says he must be given one; the army list (p. 60) says he may buy one."
+powers:
+  - id: doom
+    name: Doom
+    user: Farseer
+    cost: [25, null]
+    phase: start of turn
+    summary: Pick any non-vehicle enemy unit within 24". Until the start of the next Eldar turn, every hit scored on that unit may re-roll its roll to wound.
+  - id: eldritch-storm
+    name: Eldritch Storm
+    user: Farseer
+    cost: [20, null]
+    phase: shooting
+    summary: Used instead of firing a weapon. Place the large blast marker centred on an enemy model within 18"; models under it take a Strength 3, AP - hit that causes Pinning.
+    points:
+      - A vehicle touched by the marker takes one hit with armour penetration 2D6+3 and is spun to face the way the Scatter dice points; on a hit symbol the Eldar player picks its facing.
+    profile: {range: 18, S: 3, AP: "-", type: "Pinning, Large Blast"}
+    see_also: [weapons.large-blast, weapons.pinning, core.scatter]
+  - id: fortune
+    name: Fortune
+    user: Farseer
+    cost: [30, null]
+    phase: start of turn
+    summary: Pick one Eldar unit with a model within 6" of the Farseer. Until the start of the next Eldar turn it re-rolls every save it fails.
+  - id: guide
+    name: Guide
+    user: Farseer
+    cost: [20, null]
+    phase: start of turn
+    summary: Pick one Eldar unit with a model within 6" of the Farseer. It re-rolls its failed rolls to hit in that turn's Shooting phase.
+    points:
+      - A unit firing a guess-range weapon (a D-cannon, for example) may re-roll its Scatter dice instead.
+  - id: mind-war
+    name: Mind War
+    user: Farseer
+    cost: [20, null]
+    phase: shooting
+    summary: Used instead of firing a weapon, against any one model within 18" and in the Farseer's line of sight that is not locked in combat. Both players roll a D6 and add their model's Leadership; the target loses one Wound for each point the Farseer wins by, with no armour save.
+    points:
+      - Models riding in vehicles cannot be picked.
+    see_also: [shooting.line-of-sight]
+  - id: conceal
+    name: Conceal
+    user: Warlock
+    cost: [15, null]
+    summary: The Warlock's whole squad has a 5+ cover save. It does not count as being in cover when it is assaulted.
+    see_also: [shooting.cover-saves, assault.cover]
+  - id: destructor
+    name: Destructor
+    user: Warlock
+    cost: [10, null]
+    phase: shooting
+    summary: Used instead of firing a weapon and resolved as an ordinary shooting attack with the flame template at Strength 5, AP 4.
+    profile: {range: Template, S: 5, AP: 4, type: Assault 1}
+    see_also: [weapons.template]
+  - id: embolden
+    name: Embolden
+    user: Warlock
+    cost: [5, null]
+    summary: The Warlock and his squad may re-roll any Leadership test they fail.
+    see_also: [core.leadership-test]
+  - id: enhance
+    name: Enhance
+    user: Warlock
+    cost: [15, null]
+    summary: Every model in the Warlock's unit, himself included, has +1 Weapon Skill and +1 Initiative. Several Enhance powers in one unit do not add together.
+  - id: veil-of-tears
+    name: Veil of Tears
+    user: Shadowseer
+    cost: [0, null]
+    cost_note: Included in the +30 points Shadowseer upgrade (p. 63).
+    page: 49
+    summary: Always in effect, like a Warlock power. An enemy unit that wants to shoot at the Shadowseer or her unit first rolls 2D6 and doubles it; that is how far it can see in inches, and if the Harlequins are further away it may not fire at all that turn.
+    points:
+      - The enemy may always ignore the Shadowseer and her unit when working out target priority.
+      - The entry points to Warlock powers on "page 20-21"; they are on p. 28.
+    see_also: [shooting.choose-target]

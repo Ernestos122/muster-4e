@@ -1,0 +1,75 @@
+# Eldar (Craftworld Eldar): period army list, from Codex Eldar (3rd edition era, 1999).
+# Numbers read from page images. Codex Craftworld Eldar (the craftworld variants) is a separate book.
+faction:
+  id: eldar
+  name: Eldar
+  kind: period
+  source:
+    book: codex-eldar
+    pdf_page_offset: 0            # PDF page = printed page for printed pp. 1-35
+    pdf_page_offset_late: -2      # PDF page = printed page - 2 for printed pp. 38-48 (inferred from the contents list; those pages carry no folio)
+    missing_printed_pages: [36, 37]      # both read from the owner's photographs on 2026-12-22; data complete
+  strategy_rating: 3              # listed as "Craftworld Eldar" in battle.strategy-ratings
+  status: needs_central_check
+
+# The scan has no printed pp. 36-37. The contents list on p. 1 places there: the end of the
+# wargear list, "Eldar Vehicle Upgrades" (36), "Farseer Psychic Powers" and "Warlock Powers" (37).
+# Costs and weapon profiles for those entries are on p. 5 and are recorded; their rules text is not.
+missing_source:
+  printed_pages: [36, 37]
+  affected:
+    wargear: [swooping-hawk-grenade-pack, swooping-hawk-wings, vibro-cannon, wailing-doom, warp-jump-generator, web-of-skulls, witch-blade, wraithcannon]
+    vehicle_upgrades: [crystal-targeting-matrix, holo-field, scythes, spirit-stone, star-engines, vectored-engines]
+    farseer_powers: [eldritch-storm, fortune, guide, mind-war]
+    warlock_powers: [conceal, destructor, embolden, enhance]
+  marker: "Resolved 2026-12-22: printed pp. 36 and 37 were read from the owner's photographs. Entries filled that way carry a source line."
+
+army_rules:
+  - id: eld.fleet-of-foot
+    title: Fleet of Foot
+    page: 4
+    summary: As the Fleet universal special rule - a unit that does not shoot may instead run D6" in the Shooting phase, ignoring difficult terrain - but the codex bars a list of models from running.
+    points:
+      - "May not run: the Avatar; vehicles and jetbikes; Dark Reapers; any unit that includes an anti-grav platform or a support weapon."
+      - "May not run: any model with a save better than 4+. The Exarchs of Dire Avengers, Howling Banshees and Fire Dragons are exempt from this."
+      - Phoenix Lords may run despite their 3+ save (p. 42).
+      - A squad whose Exarch may not run (for example Swooping Hawks with a 3+ save Exarch) is held back by coherency.
+    cannot_run: [avatar, warp-spiders, striking-scorpions, wraithguard, guardian-jetbike-squadron, shining-spears, dark-reapers, wraithlord, support-weapon-battery]
+    see_also: [usr.fleet]
+
+  - id: eld.exarch-powers
+    title: Exarch warrior powers
+    page: 38
+    summary: An Exarch may buy up to two warrior powers, chosen from the two listed in his squad's entry. Each power's rule is recorded with the unit that can take it.
+    points:
+      - Per the Q&A, powers that affect close combat attacks are treated as special weapons.
+      - Phoenix Lords come with three fixed powers each.
+    table:
+      columns: [power, unit, points, rule]
+      rows:
+        - [Acrobatic, howling-banshees, 8, eld.acrobatic]
+        - [Bounding Leap, swooping-hawks, 5, eld.bounding-leap]
+        - [Burning Fist, fire-dragons, 20, eld.burning-fist]
+        - [Crack Shot, dark-reapers, 10, eld.crack-shot]
+        - [Crushing Blow, striking-scorpions, 10, eld.crushing-blow]
+        - [Defend, dire-avengers, 12, eld.defend]
+        - [Distract, dire-avengers, 8, eld.distract]
+        - [Evade, shining-spears, 10, eld.evade]
+        - [Fast Shot, dark-reapers, 20, eld.fast-shot]
+        - [Skilful Rider, shining-spears, 5, eld.skilful-rider]
+        - [Stealth, striking-scorpions, 20, eld.stealth]
+        - [Surprise Assault, warp-spiders, 30, eld.surprise-assault]
+        - [Sustained Assault, swooping-hawks, 20, eld.sustained-assault]
+        - [Tank Hunter, fire-dragons, 15, eld.tank-hunter]
+        - [War Shout, howling-banshees, 20, eld.war-shout]
+        - [Withdraw, warp-spiders, 15, eld.withdraw]
+
+  - id: eld.wargear-precedence
+    title: Eldar wargear and the rulebook
+    page: 34
+    summary: Where a codex wargear entry differs from the rulebook, the codex entry is used; anything the codex does not describe works as the rulebook says.
+
+  - id: eld.special-characters
+    title: Special characters
+    page: "39-43"
+    summary: Eldrad Ulthran, Iyanna Arienal, Nuadhu 'Fireheart' and the Phoenix Lords may only be fielded when both players agree to special characters, exactly as written and with no extra equipment. See characters.yaml.

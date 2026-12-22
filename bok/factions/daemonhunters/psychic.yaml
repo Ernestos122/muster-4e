@@ -1,0 +1,16 @@
+# Ordo Malleus psychic powers (Codex Daemonhunters, p. 12). Costs read from the page image.
+page: 12
+rules:
+  - An Inquisitor, Inquisitor Lord or Grey Knight Hero may buy one power. Each Familiar in an Inquisitor's retinue lets him buy one more.
+  - A psyker uses one major power per turn, unless he has Consecrated Scrolls. The Q&A reads "turn" as game turn.
+  - Each use needs a Psychic test in the phase the power is used.
+  - A Grey Knight Terminator squad may buy Holocaust as a unit upgrade (see its entry).
+  - Psychic powers do not count toward the 100-point wargear cap (Q&A).
+powers:
+  - {id: banishment, name: Banishment, cost: 20, phase: assault, summary: "Used at the start of any Assault phase. Until the end of that phase, Daemons in base contact with the psyker or his squad roll 3D6 for Instability tests and add the two highest dice."}
+  - {id: destroy-daemon, name: Destroy Daemon, cost: 15, phase: assault, summary: "Used at the start of any Assault phase. For the rest of the turn the character may re-roll any of his rolls to hit or to wound against Daemons, keeping the second result."}
+  - {id: hammerhand, name: Hammerhand, cost: 10, phase: assault, summary: "Used at the start of any Assault phase. The psyker's basic Strength is doubled until his next turn begins and he counts as having an extra close combat weapon.", points: ["Does not ignore armour saves or change the order of attacks.", "Until his next turn begins he may use no weapons, so no power weapon, Nemesis force weapon or other special attack."]}
+  - {id: holocaust, name: Holocaust, cost: 20, phase: assault, summary: "Used in the Daemonhunters' own Assault phase at Initiative 1. Place the Ordnance template touching the psyker (or the Brother-Captain of a Terminator squad). Every model under it, friend or foe, takes a Strength 5 hit with normal armour saves; partly covered models are hit on 4+.", points: ["Wounds caused count toward the combat result.", "If a Terminator squad using it suffers Perils of the Warp, every member of the squad takes the hit, at the same Strength.", "The summary page gives the hit as AP -.", "A Hero and his Terminator retinue may each have it and both use it in one turn; declare whose power is used before rolling (Q&A)."], profile: {S: 5, AP: "-", template: Ordnance}}
+  - {id: sanctuary, name: Sanctuary, cost: 15, phase: start-of-turn, summary: "Used at the start of the psyker's turn. Daemons may not come within 3\" of him and cannot draw line of sight through that area; Daemons already inside are pushed straight back to 3\", keeping coherency if they can, which may end a combat. A Daemon that arrives within 3\" is destroyed.", points: ["Lasts until the psyker moves, shoots or uses another psychic power. He may still fight in close combat."]}
+  - {id: scourging, name: Scourging, cost: 20, phase: shooting, summary: "Used in the psyker's Shooting phase instead of firing a weapon. Roll to hit, wound and save as normal; invulnerable saves may not be taken.", profile: {range: 18, S: 5, AP: 5, type: "Assault D6"}}
+  - {id: word-of-the-emperor, name: Word of the Emperor, cost: 10, phase: enemy-assault, summary: "Used at the start of the enemy Assault phase, even if the psyker is locked in combat. Each enemy unit wanting to charge the psyker or his unit must pass a Leadership test or may not assault at all that turn."}

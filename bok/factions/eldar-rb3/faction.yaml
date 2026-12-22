@@ -1,0 +1,133 @@
+# Eldar: "The Eldar Craftworld Army", the army list printed in the 3rd edition rulebook (1998), printed pp. 195-207.
+# Second version of the Craftworld Eldar list in the BOK for 3rd edition (the other is Codex Eldar, 1999).
+# Every number was read from the page images of the complete rulebook scan (PDF page = printed page + 2;
+# these pages are PDF pp. 197-209). PDF p. 196 is the end of the Tyranid list and PDF p. 210 is full-page art.
+# The list has no armoury, no Exarch powers, no vehicle upgrades and no Fleet of Foot rule. Heavy weapons use
+# the Imperial names and profiles (missile launcher, lascannon, plasma cannon, meltagun, sniper rifle).
+faction:
+  id: eldar-rb3
+  name: Eldar
+  kind: period
+  family: eldar
+  source_label: "3rd ed. rulebook list"
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: 2}
+  strategy_rating: 3            # "Craftworld Eldar" in battle.strategy-ratings; the list prints none
+  pages: {special_rules: 195, summary: 196, hq: "197-198", elites: "198-200", troops: "200-202", transport: 202, fast_attack: "203-204", heavy_support: "204-206", appendix: 207}
+
+army_rules:
+  - id: elr.rune-armour
+    title: Rune Armour
+    page: 195
+    summary: Eldar psykers (Farseers and Warlocks) wear rune armour, which gives a 4+ Invulnerable save. It is the "4+ (Rune)" printed in their profiles.
+    see_also: [shooting.invulnerable-saves]
+  - id: elr.witchblades
+    title: Witchblades
+    page: 195
+    summary: The force weapon of every Eldar psyker, whatever shape the model shows. In close combat each hit wounds on a 2+ and causes a single wound; armour saves are taken as normal. Against a vehicle the bearer's Strength is tripled for armour penetration.
+    edition_note: The 4th edition rulebook has its own Witchblade line in the close combat weapon table, which caps the tripled Strength at 10. That version is the definitive one.
+    see_also: [assault.special-attacks, vehicles.armour-penetration]
+  - id: elr.avatar-invulnerable
+    title: Invulnerable (Avatar)
+    page: 197
+    summary: The Avatar's 5+ save is an Invulnerable save. He may take it against every wound, including wounds that would pierce his armour or that normally allow no save.
+    see_also: [shooting.invulnerable-saves]
+  - id: elr.farseer-and-bodyguard
+    title: Farseer and bodyguard
+    page: 198
+    summary: A Farseer on his own is an independent character. Once one or more Warlocks accompany him he is not; he and his Warlocks are then a single unit.
+    see_also: [characters.types, characters.retinues]
+  - id: elr.warlocks
+    title: Warlocks
+    page: 198
+    summary: Warlocks are characters but never move on their own. Each one stays in the Farseer's unit or is assigned to a Wraithguard or Guardian squad whose entry allows it.
+    points:
+      - Only the Farseer's own unit may hold more than one Warlock. Any other squad takes one at most.
+      - A Warlock assigned to a Guardian Jetbike squadron must ride a jetbike, for +22 points. The bike carries twin-linked shuriken catapults.
+      - A Warlock on a jetbike uses the bike's 3+ save or his 4+ rune armour save, whichever is better against that hit.
+      - A Farseer has between 1 and 5 Warlocks, at 26 points each. Assigned Warlocks come out of that number.
+    see_also: [characters.types, elr.rune-armour]
+  - id: elr.exarchs
+    title: Exarchs
+    page: "198-206"
+    summary: Each Aspect Warrior squad may be joined or led by one Exarch, who is bought as an extra model at the cost printed in the squad's entry. His weapons and the one weapon option he has are listed there.
+    points:
+      - This list has no Exarch warrior powers.
+      - The summary page prints no single Exarch profile, because the Exarchs differ slightly from Aspect to Aspect.
+  - id: elr.warp-generator
+    title: Jump Pack (Warp Spiders)
+    page: 198
+    summary: The Warp Spiders' warp generator lets them move as if they wore jump packs.
+    see_also: [unit-types.jump-infantry]
+  - id: elr.banshee-masks
+    title: Banshee Masks
+    page: 199
+    summary: In the first round of any combat a model with a Banshee mask strikes first, whatever the Initiative values and even when it is not in base contact. The mask does nothing in later rounds of the same combat.
+    see_also: [assault.initiative]
+  - id: elr.heavy-weapon-platform
+    title: Heavy weapons platform
+    page: 201
+    summary: A Guardian Defender squad may be joined by one anti-grav platform carrying a heavy weapon, with two Guardians as its crew. The platform may move and still fire.
+    points:
+      - With one crewman dead the platform works as normal. With both dead it is useless.
+      - The platform itself cannot be hit.
+      - A squad with a platform may not ride in a Wave Serpent.
+  - id: elr.wave-serpent-transport
+    title: Wave Serpent transport
+    page: 202
+    summary: A squad whose entry says so may be mounted in a Wave Serpent, bought with the squad for 110 points. On the table the Wave Serpent acts as an independent unit, and it carries the one squad it was bought for.
+    points:
+      - "May take one: the Farseer and his Warlocks, Striking Scorpions, Howling Banshees, Fire Dragons, Dire Avengers, Dark Reapers."
+      - "Guardian Defender and Guardian Storm squads only at ten models or fewer, and a Defender squad only without a platform."
+      - "Wraithguard only as 5 Wraithguard and up to 1 Warlock, because each Wraithguard fills the space of two models."
+      - The entry sits in the Troops section and is headed Transport. The page does not say whether it uses a Force Organisation choice.
+    see_also: [vehicles.transports]
+  - id: elr.infiltrators
+    title: Infiltrators (Rangers)
+    page: 202
+    summary: Rangers may set up using the Infiltrators rule when the mission allows it. Otherwise they deploy normally with the rest of the army.
+    see_also: [usr.infiltrate, battle.mission-special-rules]
+  - id: elr.hawk-wings
+    title: Hawk Wings
+    page: 204
+    summary: Swooping Hawks count as being equipped with jump packs.
+    see_also: [unit-types.jump-infantry]
+  - id: elr.deep-strike
+    title: Deep Strike (Swooping Hawks)
+    page: 204
+    summary: Swooping Hawks may set up by Deep Strike when the mission allows it. Otherwise they deploy normally with the rest of the army.
+    see_also: [battle.mission-special-rules]
+  - id: elr.implacable-advance
+    title: Implacable Advance
+    page: 205
+    summary: The Wraithlord fires up to two weapons in a turn in which it moved and all of them if it stood still. It may fire heavy weapons on the move.
+    see_also: [unit-types.monstrous-creatures]
+  - id: elr.support-weapon-platform
+    title: Weapons platform (support weapons)
+    page: 206
+    summary: Each support weapon has two Guardians as crew. Unlike the squad heavy weapon platforms, a support weapon may not fire in a turn in which it moved in the Movement phase.
+    points:
+      - With one crewman dead the weapon works as normal. With both dead it is useless.
+      - The platform itself cannot be hit.
+      - The box first says the platform can move and fire, then forbids firing after a move; the second sentence is the rule.
+    see_also: [unit-types.artillery]
+  - id: elr.craftworld-variants
+    title: Craftworld armies (appendix)
+    page: 207
+    summary: Five variant armies for the best-known craftworlds. A player may always field the standard list for any of them instead.
+    points:
+      - "Ulthwe, the Damned Army: must be led by a Farseer with a bodyguard of 5-10 Warlocks. The usual rules for assigning Warlocks to other squads apply."
+      - "Alaitoc Ranger Force: must take two units of Rangers. They can fill the compulsory Troops choices but do not count against the number of Troops choices allowed, so with six Troops choices the army takes the two Ranger units and up to six more. Their points are paid as normal."
+      - "Saim-Hann Jetbike Army: the Fast Attack and Troops allowances swap, for example 2-6 Fast Attack and up to 3 Troops. As printed, the army may not take Swooping Hawks and Shining Spears, and every other unit taken must have a skimmer transport such as a Falcon or Wave Serpent."
+      - "Biel-Tan Aspect Warrior Army: only Aspect Warriors, Farseers and Warlocks, plus transport vehicles for them. The Aspect Warrior entries in the Elites section may be taken as Troops."
+      - "Iyanden Ghost Warrior Army: Wraithguard and Wraithlords must be taken as Troops, Dire Avengers as Elites and Guardian squads as Heavy Support."
+
+judgement_calls:
+  - {page: 198, unclear: true, note: "Exarchs: every Aspect entry says the squad 'may be joined by' or 'may be led by' an Exarch 'at an additional cost of +N points', and N is the figure in the Exarch's own Points/Model row. Read as one extra model costing N, added on top of the printed squad size. The other reading is that he is one of the 5-10 models."}
+  - {page: 199, unclear: true, note: "Howling Banshees: the Weapons line gives shuriken pistol and power weapon only, and names the Banshee mask only for the Exarch. Read as every Banshee has a mask, because the Banshee Masks rule is the squad's special rule and the description gives masks to all of them."}
+  - {page: 201, unclear: true, note: "Guardian Storm squad melta bombs are printed 'for +5 points' without 'per model', next to frag at +1 and krak at +2 per model. Recorded as a flat +5 for the squad, as printed."}
+  - {page: 206, unclear: true, note: "Support Weapon Battery: the Guardian row is priced 50 under Points/Model. Read as 50 points for each support weapon (a D-cannon) with its two Guardian crew."}
+  - {page: 205, unclear: true, note: "War Walker: no squadron size is printed, although the later codex fields them 1-3. Read as one War Walker per Heavy Support choice."}
+  - {page: 201, unclear: true, note: "Heavy weapons platform: the page does not say whether the two crew are extra Guardians included in the platform price or two members of the squad. Read as two extra Guardians who come with the platform at its price, because the Support Weapon Battery on p. 206 uses the same sentence for crew that are clearly part of the weapon's price."}
+  - {page: 196, unclear: true, note: "The summary has both a 'Jetbike' row with Toughness 3(4) and a 'Guardian jetbike' row with Toughness 4. The unit entry on p. 203 prints 3(4), which is used."}
+  - {page: 196, unclear: true, note: "Fusion gun: the weapon summary gives AP 2, while the Fire Dragons entry on p. 199 says 'as meltagun with Strength 6' (the meltagun is AP 1). The summary's AP 2 is recorded."}
+  - {page: 205, unclear: true, note: "Wraithlord: the entry names no unit type. Treated as a monstrous creature, as in the Codex Eldar list and the 4th edition rulebook."}

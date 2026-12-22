@@ -1,0 +1,69 @@
+# Feral Orks Heavy Support (Chapter Approved Feral Orks, PDF p. 7). All numbers read from the page image.
+# See units-hq.yaml for the extra fields used. Squiggoth-only fields: size_bands, crew, passengers.
+units:
+  - id: squiggoth
+    name: Squiggoth
+    title: "Squiggoth (Chapter Approved Feral Orks list)"
+    slot: Heavy Support
+    page: 7
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Standard Squiggoth, printed_name: "Standard (up to 6\")", points: 40, WS: 2, BS: 2, S: 6, T: 5, W: 3, I: 1, A: 3, Ld: 7, Sv: "6+"}
+      - {name: Big Squiggoth, printed_name: "Big (over 6\" up to 9\")", points: 50, WS: 2, BS: 2, S: 7, T: 6, W: 4, I: 1, A: 3, Ld: 7, Sv: "5+"}
+      - {name: Massive Squiggoth, printed_name: "Massive (over 9\")", points: 60, WS: 2, BS: 2, S: 7, T: 7, W: 5, I: 1, A: 4, Ld: 7, Sv: "4+"}
+    size: {min: 1, max: 1, text: "A single Squiggoth; each operates independently"}
+    size_bands:
+      measured: "The model's length from head to tail"
+      bands:
+        - {profile: Standard Squiggoth, length: "up to 6\""}
+        - {profile: Big Squiggoth, length: "over 6\" and up to 9\""}
+        - {profile: Massive Squiggoth, length: "over 9\""}
+    equipment: []
+    options:
+      - {id: howdah, kind: add, who: all, choices: [{item: twin-linked-rokkit-launcha, points: 20}, {item: twin-linked-big-shoota, points: 30}, {item: lobba, points: 30}], note: "A turreted howdah with one of these weapons; any size of Squiggoth"}
+    crew: {max: 3, profile: Hunta, from_unit: huntas, points: null, placeholder: true, needs: "Whether the up-to-three crew are free or paid for, and how they are armed; the article prints neither (fo.call.squiggoth-crew)"}
+    passengers:
+      capacity: {Standard Squiggoth: 0, Big Squiggoth: 10, Massive Squiggoth: 20}
+      capacity_note: "Printed for big and massive only (fo.call.squiggoth-standard-transport)"
+      embark_as: open-topped vehicle
+    rules: [unit-types.monstrous-creatures, usr.fearless, fo.squiggoth-size, fo.squiggoth-monstrous, fo.squiggoth-transport, fo.pigdoks]
+    unit_rules:
+      - id: fo.squiggoth-size
+        title: Size decides everything
+        page: 7
+        summary: A Squiggoth's points cost and characteristics depend only on how long the model is, measured from head to tail.
+      - id: fo.squiggoth-monstrous
+        title: Monstrous Creature
+        page: 7
+        summary: A Squiggoth is a monstrous creature. It rolls 2D6 for armour penetration and its close combat attacks ignore armour saves.
+        see_also: [unit-types.monstrous-creatures]
+      - id: fo.squiggoth-transport
+        title: Transport
+        page: 7
+        summary: A big Squiggoth may carry up to 10 Orks and a massive one up to 20. Passengers get on and off, and shoot, as if it were an open-topped vehicle.
+        points:
+          - Enemies shooting back must target the Squiggoth, not the passengers.
+          - Template, Blast and Ordnance weapons get no extra effect against the passengers.
+          - If the Squiggoth is killed each passenger takes a wound on a D6 roll of 4+, with normal saves allowed.
+        see_also: [vehicles.open-topped, vehicles.embarking, vehicles.passengers-firing]
+    notes:
+      - All Squiggoths are fearless and ignore Morale checks and Pinning tests.
+      - "Howdah weapons use the parent profiles; twin-linked as the core rule (weapons.twin-linked)."
+      - It uses a Heavy Support choice of its own; it is not bought as a transport for a particular mob.
+      - A unit a Pigdok may dope before the game (+1 Strength).
+
+  # ------------------------------------------------------------------ Parent entry, restricted
+  - id: lobba-battery
+    name: Lobba Battery
+    title: "Lobba Battery (Chapter Approved Feral Orks list)"
+    slot: Heavy Support
+    page: 7
+    inherits: big-gunz-battery
+    replaces_parent: true
+    changes:
+      gun_types_allowed: [lobba]
+      options_removed: [mek]
+      armoury: "The Slaver buys from the Feral Ork Armoury (group Slaver: grabba stik, squighound)"
+    notes:
+      - "'As Big Gunz Battery in Codex Orks': price, krew, size and the 0-2 limit are the parent's."
+      - Lobbas only - no zzap guns or kannons. No Mek may be added.

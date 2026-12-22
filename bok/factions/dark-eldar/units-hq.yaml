@@ -1,0 +1,101 @@
+# Dark Eldar HQ (Codex Dark Eldar, 1998 first printing, p. 7). All numbers read from page images and checked against the p. 13 summary.
+#
+# Extra fields used in the Dark Eldar unit files (beyond schema v1):
+#   points_is_upgrade / upgrade_of  - a squad character replaces one ordinary model; `points` is the printed "+N".
+#   composition           - for units built from several profiles, how many of each.
+#   equipment_by_profile  - starting equipment where it differs by model type.
+#   not_for: character    - upgraded squad weapons go to ordinary members only (de.squad-upgrades, p. 5).
+#   gives_up_inferred     - the book says "may be armed with"; the swap for the splinter rifle is assumed.
+#   gives_up_not_stated   - the book says "may be armed with" and what is given up is not obvious; nothing is removed.
+#   unlocks: armoury      - the upgraded character gains Armoury access.
+units:
+  - id: dark-eldar-lord
+    name: Dark Eldar Lord
+    title: "Dark Eldar Lord (Codex Dark Eldar 1st printing)"
+    epithet: "Dark Eldar Lord (Codex Dark Eldar 3rd ed.)"
+    slot: HQ
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Archon, points: 60, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 7, A: 3, Ld: 9, Sv: "5+"}
+      - {name: Dracon, points: 35, WS: 5, BS: 5, S: 3, T: 3, W: 2, I: 6, A: 2, Ld: 9, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: []                  # the entry lists no starting weapons; everything is bought from the Armoury
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: retinue, kind: retinue, choices: [{unit: dark-eldar-retinue}]}
+    rules: [characters.types, de.fleet-of-foot, de.lord-and-retinue]
+    unit_rules:
+      - id: de.lord-and-retinue
+        title: Lord and Retinue
+        summary: A Lord on his own is an independent character. With a Retinue of Warriors and/or Incubi he is not - he and the Retinue are a single unit for the whole battle, and the Retinue uses no HQ slot of its own.
+        see_also: [characters.retinues]
+    notes:
+      - The Raider (+55 points) is bought through the Retinue entry and needs the Lord and Retinue together to number ten models or fewer. A lone Lord has no transport option in this printing.
+      - Per the Q&A a Lord may ride a Hellion skyboard, but he and his Retinue must all be aboard the Raider or all off it.
+
+  - id: haemonculus
+    name: Haemonculus
+    title: "Haemonculus (Codex Dark Eldar 1st printing)"
+    epithet: "Haemonculus (Codex Dark Eldar 3rd ed.)"
+    slot: HQ
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Haemonculus, points: 25, WS: 4, BS: 4, S: 3, T: 4, W: 2, I: 4, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 3, text: "1-3 Haemonculi as a single HQ choice"}
+    acts_as: individual-characters   # each Haemonculus is its own independent character, not a squad
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: any, lists: [wargear], weapons_allowed: [destructor, scissorhand, stinger], text: "Wargear as normal; from the weapon lists only the 'Haemonculi only' weapons."}
+    rules: [characters.types, de.fleet-of-foot]
+    notes:
+      - One HQ choice buys one, two or three Haemonculi. Each is a separate independent character.
+      - "The entry restricts them to 'Haemonculi only' weapons: destructor (15), scissorhand (5), stinger (5)."
+
+  - id: dark-eldar-retinue
+    name: Dark Eldar Retinue
+    title: "Dark Eldar Retinue (Codex Dark Eldar 1st printing)"
+    epithet: "Dark Eldar Retinue (Codex Dark Eldar 3rd ed.)"
+    slot: HQ
+    slot_note: Bought with a Dark Eldar Lord; forms one unit with him and does not use an HQ slot.
+    page: 7
+    led_by: [dark-eldar-lord]
+    unit_type: infantry
+    profiles:
+      - {name: Warrior, points: 8, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Incubi, points: 25, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Incubi Master, points: 18, points_is_upgrade: true, upgrade_of: Incubi, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Dark Eldar, any mix of Warriors and Incubi"}
+    composition:
+      - {profile: Warrior, min: 0, max: 10}
+      - {profile: Incubi, min: 0, max: 10}
+    equipment: []                  # by model type; see equipment_by_profile
+    equipment_by_profile:
+      Warrior: [splinter-rifle]
+      Incubi: [tormentor-helm, punisher]
+      Incubi Master: [tormentor-helm, punisher]
+    options:
+      - id: warrior-heavy-weapon
+        kind: swap
+        who: {models: 2, profile: Warrior}
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: splinter-cannon, points: 10}, {item: dark-lance, points: 15}]
+      - id: incubi-special-weapon
+        kind: swap
+        who: {models: 2, profile: Incubi}
+        not_for: character
+        gives_up: []
+        gives_up_not_stated: true
+        choices: [{item: shredder, points: 10}, {item: blaster, points: 6}]
+      - {id: incubi-master, kind: upgrade, who: {models: 1, profile: Incubi}, becomes: Incubi Master, points: 18, requires: {profile_count_min: {Incubi: 5}}, unlocks: armoury, armoury_lists: [wargear]}
+    transport:
+      - {unit: raider, points: 55, requires: {size_max: 10, counting: "the Lord and his Retinue"}}
+    rules: [de.fleet-of-foot, de.lord-and-retinue]
+    notes:
+      - The Incubi Master upgrade needs five or more Incubi in the Retinue. He keeps the tormentor helm and punisher and may add wargear from the Armoury.
+      - "Incubi pay 6 points for a blaster here; every other squad pays 5 or 10. Printed that way on p. 7."
+      - Incubi have a 3+ save and may not use Fleet of Foot, so only an all-Warrior Retinue can run freely.
+      - This printing has no separate Incubi squad; Incubi appear only in the Retinue.
+      - Drazhar (special character) may take the place of one Incubi.

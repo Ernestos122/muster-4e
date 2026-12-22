@@ -1,0 +1,14 @@
+# Invasion Force Elites (Citadel Journal 41, p. 3). The parent entry is ../genestealer-cult/units-elites.yaml.
+units:
+  - id: genestealer-hybrids
+    name: Genestealer Hybrid Brood
+    slot: Elites
+    page: 3
+    inherits: genestealer-hybrids
+    replaces_parent: true
+    changes:
+      options_removed: [transport, leader]
+      options_limited:
+        - {option: special-or-heavy-weapon, limit: "one weapon of type Heavy per brood"}
+    notes:
+      - No transport and no Hybrid Leader.

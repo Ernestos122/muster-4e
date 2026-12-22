@@ -1,0 +1,183 @@
+# Chapter Approved Codex: Imperial Guard Q&A v1.0 (text layer, 8 pages). Written under 3rd edition.
+# Its header says it applies to the revised Codex: Imperial Guard first published in 2003, which is the
+# printing extracted here; every ruling was checked against this book and none refers to the older codex.
+# superseded_by = the 4th edition core rule that replaces the ruling; see_also = core rule it agrees with.
+# applies_to is a unit id, item id, rule id or doctrine id of this faction.
+
+# ---------------------------------------------------------------- Wargear
+- applies_to: force-weapon
+  question: What does the Sanctioned Psyker's force weapon do, since the codex has no rules for it?
+  ruling: It is a standard force weapon, as defined in Codex Space Marines.
+  superseded_by: assault.special-attacks
+  note: The 4th edition rulebook now lists the force weapon among the special close combat weapons, as the answer said it would.
+- applies_to: techpriest-enginseers
+  question: Guard Combat Servitors have WS 4 but Daemonhunters ones have WS 3. Is that right?
+  ruling: It was unintended, but it stands. Servitors with Enginseers keep WS 4.
+- applies_to: honorifica-imperialis
+  question: If a model with better characteristics takes the Honorifica (an Ogryn Bone 'ead, an Enginseer's 3+ save), are they reduced to the Heroic Senior Officer's?
+  ruling: Not answered. The reply only asks why anyone would give it to such a model.
+  note: The wargear text says the bearer uses the Heroic Senior Officer profile, so the whole profile is replaced.
+  unclear: true
+- applies_to: techpriest-enginseers
+  question: If the Enginseer is removed as a casualty, are his Servitors removed too?
+  ruling: "Yes."
+- applies_to: servitor
+  question: Does the full cost of an Enginseer's Servitors count against his wargear limit?
+  ruling: "Yes."
+- applies_to: improved-comms
+  question: With several Improved Comms can you re-roll more than one Reserves roll, or the bombardment roll several times? Does it work while the vehicle is in reserve?
+  ruling: A dice is never re-rolled twice. Each Improved Comms allows one more failed Reserves roll to be re-rolled; there is no extra effect on preliminary bombardment. The benefit applies even while the vehicle is still in reserve.
+- applies_to: honorifica-imperialis
+  question: Can an Infantry Platoon inducted into a Daemonhunters army take the Honorifica Imperialis, or does it use the Daemonhunters armoury?
+  ruling: Inducted Imperial Guard choose from the Imperial Guard Armoury, with all its restrictions.
+  note: Also applies to armoury.yaml as a whole.
+- applies_to: holy-relic
+  question: A Priest always counts as moving (Righteous Fury), but the relic can only be revealed if the bearer does not move. Can a Priest ever use it?
+  ruling: For this purpose 'move' means the model with the relic, or its unit, actually being moved in the Movement phase.
+  see_also: [ig.righteous-fury]
+- applies_to: honorifica-imperialis
+  question: Do Priests, Commissars and similar models lose their special abilities when given the Honorifica Imperialis?
+  ruling: No. Only the profile is replaced, not the special rules.
+
+# ---------------------------------------------------------------- Special characters
+- applies_to: gaunt
+  question: Why does Gaunt have a trademark item when he is already Fearless? Is it only so his squad tests when he dies?
+  ruling: "Yes."
+- applies_to: last-chancers
+  question: Can Last Chancers sub-units claim table quarters and objectives?
+  ruling: Yes. In every respect a sub-unit works as a normal unit.
+  see_also: [battle.scoring-units]
+- applies_to: last-chancers
+  question: Must an all-Last Chancers army led by Schaeffer still field a Command squad?
+  ruling: "No."
+  note: The only exception to the compulsory Command Platoon.
+
+# ---------------------------------------------------------------- Miscellaneous
+- applies_to: imperial-guard
+  question: Are Codex Catachans, Codex Armageddon and Codex Eye of Terror lists obsolete? What about Gaunt's HQ platoon from White Dwarf?
+  ruling: Codex Catachans may still be used for a pure Jungle Fighter army; Catachans inside a standard Guard army follow this codex. All the other regimental rules named are superseded.
+  note: Bears on the Steel Legion and Cadian lists in other BOK books.
+
+# ---------------------------------------------------------------- Doctrines
+- applies_to: ig.doctrine.grenadiers
+  question: Must you spend one doctrine point on Storm Troopers and another on Grenadiers?
+  ruling: No. Storm Troopers are troops attached to the regiment; Grenadiers are the regiment's own elite. They are separate doctrines.
+- applies_to: ig.doctrine.system
+  question: If you play one of the regiments listed at the back, do you get all its doctrines, even seven or more?
+  ruling: "Yes."
+- applies_to: ig.doctrine.system
+  question: Guard Infantry includes a Command squad with its Officer and attached Advisors. Does one per-unit doctrine price cover them all?
+  ruling: Yes. The price covers the squad and any Advisors attached to it.
+- applies_to: ig.doctrine.system
+  question: Allies can get round doctrine restrictions (Kroot for jungle fighters, Inquisition Storm Troopers for Grenadiers). Are there limits on allies?
+  ruling: Allies are only allowed by arrangement with the opponent or where a codex gives the option (Kroot are an exception). Nothing extra applies to Imperial Guard.
+- applies_to: ig.doctrine.independent-commissars
+  question: When an independent Commissar is attached to a unit, does it use his Leadership or does he just add 1?
+  ruling: He adds 1, and executes the unit's leader on a failed Morale check like any other Commissar.
+  see_also: [ig.summary-execution]
+- applies_to: ig.doctrine.veterans
+  question: Codex Eye of Terror shows Cadian Hardened Veterans without 0-1. Should Cadians have the Veterans doctrine?
+  ruling: No. Cadians do not have it, and the Eye of Terror entry simply points to this codex's entry with its 0-1 limit.
+- applies_to: ig.doctrine.grenadiers
+  question: With Grenadiers, must one Infantry Platoon still be taken first?
+  ruling: "No."
+- applies_to: ig.doctrine.hardened-fighters
+  question: The doctrine says Guard Infantry 'squads', the summary says 'units'. Which is right?
+  ruling: The wider Guard Infantry definition applies, and it is bought for each squad.
+- applies_to: ig.doctrine.system
+  question: Can Guard inducted into a Daemonhunters army use doctrines?
+  ruling: "No."
+- applies_to: ig.doctrine.system
+  question: Can a Guard army with Daemonhunter allies use doctrines?
+  ruling: The Guard army can; the Daemonhunters cannot.
+- applies_to: ig.doctrine.warrior-weapons
+  question: How does Warrior Weapons work with a squad's special and heavy weapons?
+  ruling: Some lasguns are upgraded to special or heavy weapons; the rest become warrior weapons.
+- applies_to: last-chancers
+  question: If the regiment's doctrines do not include Sanctioned Psykers, can a Last Chancer still be upgraded to a Psyker?
+  ruling: "Yes."
+- applies_to: ig.doctrine.system
+  question: Some doctrines say 'for infantry'. Does that mean any troops on foot, or Infantry Platoons?
+  ruling: It means the Guard Infantry definition.
+- applies_to: ig.doctrine.grenadiers
+  question: Grenadier Storm Troopers cannot Deep Strike or Infiltrate. Can Light Infantry or Drop Troops buy that back?
+  ruling: No. Grenadiers are not Guard Infantry and cannot take doctrines.
+- applies_to: ig.doctrine.sharpshooters
+  question: A model may make 'a single re-roll' of a 1. How does that work when rapid firing?
+  ruling: It only means no dice is re-rolled more than once. When rapid firing, any 1s may be re-rolled.
+  see_also: [core.re-rolls]
+- applies_to: ig.doctrine.light-infantry
+  question: If the squads of a platoon are Light Infantry but its Command squad is not, when does the platoon deploy?
+  ruling: Its elements deploy separately, the Light Infantry squads as infiltrators.
+  see_also: [usr.infiltrate]
+- applies_to: ig.doctrine.chem-inhaler
+  question: Is there any restriction on who can be given chem-inhalers?
+  ruling: The normal Guard Infantry restriction applies.
+
+# ---------------------------------------------------------------- Units
+- applies_to: commissar
+  question: Can a unit use the Commissar's own Leadership while its Officer is alive?
+  ruling: No. The +1 applies only while the Officer lives. Once he is dead the Commissar leads the unit with his Leadership of 10.
+  see_also: [ig.summary-execution]
+- applies_to: commissar
+  question: Does the Commissar's +1 apply to the Officer's Leadership rule when he is with the Command squad?
+  ruling: Yes. Units within 12" borrow the improved value.
+  see_also: [ig.officer-leadership]
+- applies_to: hellhound
+  question: Covering as many models as possible often means laying the Inferno cannon template sideways across the unit. Is that right?
+  ruling: "Yes."
+  see_also: [ig.inferno-cannon]
+- applies_to: hellhound
+  question: What if covering the most models would put the template out of range or line of sight?
+  ruling: Range and line of sight take priority.
+- applies_to: rough-rider-squadron
+  question: Do Rough Riders really give up a close combat weapon or their laspistol for a lance?
+  ruling: "Yes."
+- applies_to: rough-rider-squadron
+  question: Does the Fleet of Hoof move ignore difficult terrain?
+  ruling: No. No exception is given, so the normal terrain and cavalry rules apply.
+  superseded_by: usr.fleet
+  note: The 4th edition Fleet rule covers Fleet of Hoof by name and lets the extra move ignore difficult terrain.
+- applies_to: ig.heavy-weapon-crew
+  question: How do the two-man heavy weapon team bases work? Can the second man fire his lasgun? How are templates and casualties handled?
+  ruling: Treat them as two separate models that share a base only for ease of movement.
+- applies_to: ig.hunting-lance
+  question: Is the lance used for the whole first close combat or only its first round?
+  ruling: The first round only.
+- applies_to: rough-rider-squadron
+  question: Does the Veteran Sergeant get a hunting lance when the squadron upgrades?
+  ruling: "Yes."
+- applies_to: sentinel-squadron
+  question: Why has the autocannon Sentinel gone up in points?
+  ruling: The lower price printed in Codex Eye of Terror was a mistake.
+  note: This codex's +15 points is the correct value.
+- applies_to: rough-rider-squadron
+  question: Bike riders need a hand to steer. Do cavalry get the extra attack for two close combat weapons?
+  ruling: Yes. Horses steer themselves.
+  see_also: [assault.two-weapons]
+- applies_to: master-vox
+  question: With a master-vox and an Ld 9 Senior Officer, are all troops within 12" of a vox-equipped Platoon Commander Ld 9? Does anyone else need Iron Discipline?
+  ruling: Each unit that has a vox-caster may use the Leadership of 9 for its own tests. Iron Discipline and trademark items are not passed down the vox link.
+  see_also: [ig.officer-leadership]
+- applies_to: imperial-guard
+  question: The Exterminator is gone from this codex. Do Space Wolves keep theirs, and Ork looters?
+  ruling: For now, yes.
+  note: Concerns other armies' lists; this book has no Leman Russ Exterminator.
+- applies_to: ratlings
+  question: At 25% casualties, do Ratlings choose pinning before or after rolling the Morale check?
+  ruling: They choose to be pinned in place of taking the check.
+  see_also: [ig.go-to-ground]
+- applies_to: rough-rider-squadron
+  question: If Rough Riders use Fleet of Hoof instead of shooting, can they still assault?
+  ruling: "Yes."
+  see_also: [usr.fleet]
+- applies_to: ig.hunting-lance
+  question: If Rough Riders are charged, do they use the lance?
+  ruling: Yes. They get no Strength or Initiative bonus, but the attacks count as power weapon attacks.
+- applies_to: medi-pack
+  question: Can a medi-pack ignore a wound from a shooting weapon whose AP allows no save?
+  ruling: Yes, for example a model with a 5+ save hit by a bolter.
+- applies_to: imperial-guard
+  question: The Hellhound's armour and the Priest's profile differ between the summary and the list entries. Which is right?
+  ruling: The list entries.
+  note: Applied in units-fast-attack.yaml (front armour 12) and units-hq.yaml (Priest WS 3 BS 3). The same rule of thumb is used for the Junior Officer, which the Q&A does not mention.

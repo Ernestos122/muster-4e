@@ -1,0 +1,54 @@
+# Blood Angels wargear rules (Codex Blood Angels, p. 17). Plain-words summaries.
+# Items not listed here use the parent entry in factions/space-marines/wargear.yaml.
+items:
+  - id: death-mask
+    name: Death Mask
+    page: 17
+    summary: An enemy unit that loses a close combat against the wearer takes its Morale check at a further -1 Leadership, on top of any other modifiers.
+    see_also: [assault.loser-morale, morale.morale-check]
+
+  - id: exsanguinator
+    name: Exsanguinator
+    page: 17
+    summary: Each turn the bearer's squad ignores its first failed armour save. For each later failed save that turn the Priest may gamble his own blood to cancel it.
+    points:
+      - "The gamble: roll a D6. Equal to or under the Priest's Toughness, the failed save is ignored. Higher, and both the model that failed and the Priest take a wound with no armour save."
+      - No use against hits that cause Instant Death.
+      - Cannot be used while the Priest is in base contact with an enemy.
+    see_also: [shooting.instant-death, shooting.saves]
+
+  - id: grail
+    name: Grail
+    page: 17
+    summary: Blood Angels units with a model within 6" of the bearer roll one extra dice for an advance after winning a close combat and discard the lowest.
+    points:
+      - Stacks with other abilities - a unit with jump packs rolls four dice and keeps the best three.
+      - One per army.
+    edition_note: Written for the 3rd edition advance move, which was a dice-roll distance. The 4th edition sweeping advance is a D6 plus Initiative roll-off; the nearest reading is to roll two dice for it and keep the higher.
+    see_also: [assault.sweeping-advance]
+
+  - id: holy-shroud
+    name: Holy Shroud
+    page: 17
+    summary: Blood Angels units with a model within 6" ignore all negative Leadership modifiers on Morale checks, so they always test on their printed Leadership.
+    see_also: [morale.morale-check, morale.outnumbering]
+
+  - id: over-charged-engine
+    name: Over-charged engine
+    page: 17
+    summary: Lets a Rhino or Razorback try for a further 6" at the end of its move. See the army rule for the test and its limits.
+    rule: ba.over-charged-engines
+
+  - id: digi-lasers
+    name: Digi-lasers
+    page: 20
+    summary: Carried only by Brother Captain Tycho; see his entry.
+    rule: ba.digi-lasers
+
+  - id: reductor
+    name: Reductor
+    page: null
+    overrides_parent: true
+    source: "Codex Space Marines 3rd ed. p. 35; same effect as the reductor in the space-marines-3e list"
+    summary: In a game decided by Victory Points, the army gets 1 Victory Point back for each Space Marine it lost, provided the bearer is still alive at the end of the battle.
+    see_also: [battle.victory-points]

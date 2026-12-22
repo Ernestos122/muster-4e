@@ -1,0 +1,18 @@
+# Characters named in Codex Eye of Terror that belong to armies other than the four lists in the book.
+# IMPORTANT: the book prints NO rules, profiles or points for any of them. Page 32 is a photo gallery
+# ("Characters from the Eye of Terror Campaign") and p. 33 says they come from their own codexes and
+# should appear in campaign games. This file only records who they are and which army list each is
+# used with, so that nothing here is mistaken for a unit entry. Captions are as printed on p. 32.
+page: 32
+rules_printed: false
+note_page: 33
+characters:
+  - {name: Abaddon the Despoiler, used_with: chaos-space-marines, bok_unit: abaddon-the-despoiler, named_on_p33: true}
+  - {name: Typhus, used_with: chaos-space-marines, bok_unit: typhus, named_on_p33: true}
+  - {name: Ahriman of the Thousand Sons, used_with: chaos-space-marines, bok_unit: ahriman, named_on_p33: false}
+  - {name: Eldrad Ulthran, epithet: Farseer of Ulthwe, used_with: eldar, bok_unit: eldrad-ulthran, named_on_p33: true, also: "Has a stated place in this book's Ulthwe Strike Force list (Seer Council entry, p. 47)"}
+  - {name: Maugan Ra, used_with: eldar, bok_unit: maugan-ra, named_on_p33: true, also: "May be taken in an Ulthwe Strike Force without the opponent's consent (p. 46)"}
+  - {name: The Avatar of the Bloody-handed God, used_with: eldar, bok_unit: avatar, named_on_p33: false, also: "An ordinary Codex Eldar unit; leads the Spear of Khaine in the Ulthwe Strike Force (p. 47)"}
+  - {name: Logan Grimnar, used_with: space-wolves, bok_unit: logan-grimnar, named_on_p33: true, also: "Not available to a 13th Company warband"}
+  - {name: Commander Azrael, epithet: Supreme Grand Master of the Dark Angels, used_with: dark-angels, bok_unit: azrael, named_on_p33: false}
+  - {name: Lord Castellan Ursarkar E. Creed, used_with: cadian-shock-troops, bok_unit: ursarkar-creed, named_on_p33: true, also: "The only character with rules in this book; see ../cadian-shock-troops/units-special-characters.yaml"}

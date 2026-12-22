@@ -1,0 +1,226 @@
+# Chaos Space Marine wargear, gifts and skills (Codex Chaos Space Marines 2002, pp. 16-20 and the Books of Chaos).
+# Plain-words summaries. Profiles read from page images. Psychic powers are in psychic.yaml.
+items:
+  # ---------------------------------------------------------------- weapons (p. 16)
+  - {id: chainfist, name: Chainfist, page: 16, summary: "A power fist that rolls 2D6 for armour penetration. Terminator armour only.", see_also: [assault.special-attacks]}
+  - {id: combi-bolter, name: Combi-bolter, page: 16, summary: "Fires as a bolter and may re-roll its misses once (the summary calls it a twin-linked bolter).", see_also: [weapons.twin-linked]}
+  - {id: combi-flamer, name: Combi-flamer, page: 16, summary: "Fires as a bolter, or once per game as a flamer."}
+  - {id: combi-melta, name: Combi-melta, page: 16, summary: "Fires as a bolter, or once per game as a meltagun."}
+  - {id: great-weapon, name: Great weapon, page: 16, summary: "Two-handed close combat weapon giving +1 Strength. No second close combat weapon may be used with it."}
+  - {id: lightning-claw, name: Lightning claw, page: 16, summary: "A power weapon that re-rolls failed rolls to wound. The extra Attack for two weapons is gained only with a second lightning claw.", see_also: [assault.special-attacks]}
+  - {id: lightning-claws-pair, name: Pair of lightning claws, page: 16, summary: "Two lightning claws; uses both weapon slots and gives the two-weapon Attack.", see_also: [assault.special-attacks]}
+
+  # ---------------------------------------------------------------- wargear (pp. 16-17)
+  - {id: bionics, name: Bionics, page: 16, summary: "Each wound suffered is ignored on a D6 roll of 6. No roll against wounds that allow no armour save or whose Strength is at least double the model's unmodified Toughness.", points: ["Does nothing for a model with Feel No Pain (erratum; the book prints 'Favour of Khorne')."]}
+  - id: chaos-hound
+    name: Chaos Hound
+    page: 16
+    kind: follower
+    summary: Up to four hounds accompany the character. They move as fast as he does in the Movement and Assault phases and take no Difficult Terrain tests.
+    profile: {WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "6+"}
+    points:
+      - Removed if their master is killed.
+      - May ride in his transport, one space each.
+    see_also: [csm.followers]
+  - id: chaos-space-marine-bike
+    name: Chaos Space Marine bike
+    page: 16
+    kind: steed
+    summary: The rider moves as a bike and has +1 Toughness and +1 Attack. The bike carries a combi-bolter that always fires as if stationary.
+    points:
+      - The combi-bolter may be exchanged for a meltagun or plasma gun at +10 points, or a flamer at +5.
+      - No extra benefit from Daemonic Resilience, and no bonus Attack for a second close combat weapon.
+    options: [{gives_up: [combi-bolter], choices: [{item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: flamer, points: 5}]}]
+    see_also: [unit-types.bikes]
+  - {id: master-crafted-weapon, name: Master-crafted weapon, page: 16, summary: "Upgrade to one weapon: re-roll one miss with it in each round of close combat, or each Shooting phase for a ranged weapon.", points: ["Any close combat weapon except a Daemon weapon; ranged weapons only if they are sold in this Armoury.", "Weapons from the Gifts of the Gods lists cannot be master-crafted (Q&A)."]}
+  - {id: personal-icon, name: Personal Icon, page: 16, summary: "An Icon of whichever power the bearer is Marked by. Daemons can be summoned to it like a unit Icon.", see_also: [csm.chaos-icons]}
+  - {id: spiky-bits, name: Spiky bits, page: 17, summary: "Re-roll one miss in each round of close combat."}
+  - {id: teleport-homer, name: Teleport homer, page: 17, summary: "Teleporting troops whose Deep Strike template is centred on the bearer do not scatter. The homer must be on the table at the start of the turn; no help to jump packs or drop pods."}
+  - {id: terminator-armour, name: Terminator armour, page: 17, summary: "2+ armour save, 5+ invulnerable save and +1 Attack. The wearer moves and fires heavy weapons, counting as stationary when shooting (erratum).", points: ["May only consolidate after winning a combat, never sweeping advance.", "May Deep Strike by teleport where the mission allows it.", "Limits the wearer to Armoury items marked with an asterisk."]}
+  - {id: servo-arm, name: Servo-arm, page: 41, summary: "Iron Warriors only. At the start of the Chaos turn the bearer may try to repair an immobilised vehicle he is touching; on a D6 roll of 6 it can move again. In close combat it gives one extra attack each round that counts as a power fist, at the bearer's Weapon Skill.", see_also: [assault.special-attacks]}
+  - {id: frag-grenades, name: Frag grenades, page: 14, summary: "As the core rules.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 14, summary: "As the core rules.", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, name: Melta bombs, page: 14, summary: "As the core rules.", see_also: [vehicles.grenades]}
+
+  # ---------------------------------------------------------------- daemonic gifts (pp. 17-18)
+  - {id: daemon-armour, name: Daemon Armour, page: 17, kind: daemonic-gift, summary: "2+ armour save."}
+  - {id: daemonic-aura, name: Daemonic Aura, page: 17, kind: daemonic-gift, summary: "5+ invulnerable save."}
+  - {id: daemon-chains, name: Daemon Chains, page: 17, kind: daemonic-gift, summary: "Only for the model chosen as the Greater Daemon's vessel. Each possession roll may be re-rolled once, whatever it showed.", see_also: [csm.greater-daemon-possession]}
+  - {id: daemonic-essence, name: Daemonic Essence, page: 17, kind: daemonic-gift, summary: "+1 Wound."}
+  - {id: daemonic-fire, name: Daemon Fire, page: 17, kind: daemonic-gift, summary: "A shooting attack used instead of a weapon; profile in weapons.yaml (12\", S4, AP6, Assault 2)."}
+  - {id: daemonic-flight, name: Daemonic Flight, page: 17, kind: daemonic-gift, summary: "Moves as if wearing a jump pack, or as infantry if it prefers. Cannot be carried in a vehicle.", points: ["Gives a 3D6 pursuit and fall back move (Q&A).", "May be combined with Infiltrate (Q&A)."], see_also: [unit-types.jump-infantry]}
+  - {id: daemonic-mutation, name: Daemonic Mutation, page: 17, kind: daemonic-gift, summary: "+1 Attack."}
+  - {id: daemonic-resilience, name: Daemonic Resilience, page: 17, kind: daemonic-gift, summary: "+1 Toughness, which is ignored when working out Instant Death.", see_also: [csm.toughness-and-instant-death]}
+  - {id: daemonic-rune, name: Daemonic Rune, page: 17, kind: daemonic-gift, summary: "An unsaved wound that would cause Instant Death removes one Wound instead.", see_also: [shooting.instant-death]}
+  - id: daemonic-stature
+    name: Daemonic Stature
+    page: 17
+    kind: daemonic-gift
+    summary: Chaos Lord only. +1 Strength and +1 Toughness, and he counts as a monstrous creature. His Weapon Skill becomes 6 and his Ballistic Skill 3.
+    points:
+      - This Toughness bonus does count against Instant Death.
+      - No steed and no transport.
+      - May carry only Daemon weapons, an Axe of Khorne, a Plague Sword, a combi-bolter, close combat weapons or a great weapon, and the Marked ones only with the right Mark.
+      - Can always be picked out as a target, even with or within 6" of a friendly unit, unless he is in close combat.
+      - Cannot use Infiltrate, Move Through Cover or Stealth Adept.
+      - Mount on a 40mm base.
+    stat_mod: {S: 1, T: 1, WS_set: 6, BS_set: 3}
+    see_also: [unit-types.monstrous-creatures]
+  - {id: daemonic-steed, name: Daemonic Steed, page: 18, kind: steed, summary: "The rider moves as cavalry and gains Daemonic Resilience.", see_also: [unit-types.beasts-cavalry, csm.followers]}
+  - id: chaos-spawn
+    name: Chaos Spawn (follower)
+    page: 18
+    kind: follower
+    summary: One Spawn accompanies the model. It moves as infantry, cannot ride in vehicles, and is removed if its master dies.
+    profile: {WS: 3, BS: 0, S: 5, T: 5, W: 2, I: 3, A: D6, Ld: 9, Sv: "3+"}
+    points:
+      - A model with a Spawn cannot Infiltrate.
+      - The same profile is used for victims of the Gift of Chaos power.
+    see_also: [csm.followers]
+  - {id: daemonic-speed, name: Daemonic Speed, page: 18, kind: daemonic-gift, summary: "Moves as cavalry, or as infantry if it prefers. After disembarking in the Movement phase it assaults as infantry that turn.", see_also: [unit-types.beasts-cavalry]}
+  - {id: daemonic-strength, name: Daemonic Strength, page: 18, kind: daemonic-gift, summary: "+1 Strength.", points: ["A power fist doubles Strength first, then the +1 is added (Q&A)."]}
+  - {id: daemonic-talons, name: Daemonic Talons, page: 18, kind: daemonic-gift, summary: "The model uses no other weapons and always counts as having two close combat weapons. A roll to hit of 6 wounds automatically with no armour save.", points: ["Against vehicles, an armour penetration roll of 6 adds a further D6.", "Cannot be combined with Daemonic Venom (Q&A)."]}
+  - {id: daemonic-venom, name: Daemonic Venom, page: 18, kind: daemonic-gift, summary: "The model uses no other weapons and counts as having two close combat weapons. It never needs more than 4+ to wound.", points: ["Cannot be combined with Daemonic Talons (Q&A)."]}
+  - {id: daemonic-visage, name: Daemonic Visage, page: 18, kind: daemonic-gift, summary: "An enemy unit that loses a close combat against models with this gift takes its Morale check at -1 Leadership, or -2 if every opponent has the gift or one is a Greater Daemon."}
+
+  # ---------------------------------------------------------------- special icons (p. 18)
+  - {id: daemon-icon, name: Daemon Icon, page: 18, kind: special-icon, summary: "Chosen with the Mark of Chaos Undivided only. Works as an Undivided Icon. One Daemon unit is bound to it before the game; at the start of a Chaos turn that unit may be summoned without a roll and without scatter, the marker touching the Icon.", see_also: [csm.daemon-summoning]}
+  - {id: icon-of-chaos-undivided, name: Icon of Chaos Undivided, page: 18, kind: special-icon, summary: "Chosen with the Mark of Chaos Undivided only. Summons Daemons as usual, and every unit or model with the Mark of Chaos Undivided that has a model within 6\" of it is Fearless.", see_also: [csm.daemon-summoning, usr.fearless]}
+  - {id: basic-icon, name: Chaos Icon (basic), page: 12, kind: icon, summary: "Free to any unit with a Mark. A focus for summoning Daemons of that Mark.", see_also: [csm.chaos-icons]}
+
+  # ---------------------------------------------------------------- psychic equipment (pp. 18-19)
+  - {id: sorcerer, name: Sorcerer ability, page: 19, summary: "The model can use psychic powers and buy from the Psychic Abilities and Equipment list. Never for a model with the Mark of Khorne. There is no separate Sorcerer profile.", see_also: [csm.chaos-psychic-powers]}
+  - {id: familiar, name: Familiar, page: 18, summary: "The Sorcerer may know two major powers instead of one, still using only one per player turn. It shares his base, takes no transport space and is removed only when he is."}
+  - {id: warp-focus, name: Warp Focus, page: 19, summary: "Upgrade to any close combat weapon, Daemon weapons included. Adds D6\" (rolled each time) to the range of the Sorcerer's psychic powers, except Wind of Chaos."}
+  - {id: warp-talisman, name: Warp Talisman, page: 19, summary: "Once per battle the Sorcerer may re-roll a Psychic test."}
+
+  # ---------------------------------------------------------------- daemon weapons (pp. 19-20)
+  - {id: dark-blade, name: Dark Blade, page: 19, kind: daemon-weapon, summary: "A power weapon with +2 Strength for rolls to wound and armour penetration.", see_also: [csm.daemon-weapons, assault.special-attacks]}
+  - {id: dreadaxe, name: Dreadaxe, page: 19, kind: daemon-weapon, summary: "Never needs worse than 4+ to wound and its wounds ignore invulnerable saves, though armour saves are taken. Nothing special against vehicles.", points: ["In the hands of a model with Daemonic Stature it ignores armour saves too (Q&A)."], see_also: [csm.daemon-weapons]}
+  - {id: ether-lance, name: Ether Lance, page: 19, kind: daemon-weapon, summary: "A power weapon that can also shoot; profile in weapons.yaml (Template, S4, AP3, Assault 1).", see_also: [csm.daemon-weapons, assault.special-attacks]}
+  - {id: kai-gun, name: Kai Gun, page: 20, kind: daemon-weapon, summary: "A two-handed ranged Daemon weapon; profile in weapons.yaml (24\", S6, AP3, Assault 2). One-handed for a model with Daemonic Stature.", see_also: [csm.daemon-weapons]}
+
+  # ---------------------------------------------------------------- gifts of Khorne (pp. 47-48)
+  - {id: axe-of-khorne, name: Axe of Khorne, page: 47, kind: gift-of-khorne, summary: "No armour saves against its hits. Every roll to hit of 6 grants a further attack, and keeps doing so while 6s are rolled."}
+  - {id: banner-of-rage, name: Banner of Rage, page: 47, kind: special-icon, summary: "An Icon for summoning. Once per battle, in either player's Assault phase, every model in the bearer's unit gains +1 Attack.", see_also: [csm.chaos-icons]}
+  - id: berserker-glaive
+    name: Berserker Glaive
+    page: 48
+    kind: daemon-weapon
+    summary: Two-handed power weapon for an independent character. It gives a 4+ invulnerable save and doubles the Attacks on his profile.
+    points:
+      - The bearer may not join a unit, have Followers or ride a steed. He is treated as a unit, so he can be shot at freely.
+      - Blood Frenzy takes hold of him every turn without a roll.
+      - He must sweeping advance after winning a combat unless he wears Terminator armour.
+    see_also: [csm.daemon-weapons, csm.blood-frenzy]
+  - {id: collar-of-khorne, name: Collar of Khorne, page: 47, kind: gift-of-khorne, summary: "Force weapons cannot kill the wearer outright. Psychic powers that target him, or catch him in their area, are cancelled on a D6 roll of 2+."}
+  - {id: feel-no-pain, name: Feel No Pain, page: 48, kind: gift-of-khorne, summary: "Roll a D6 for each Wound lost: on 4+ it is ignored. No roll against weapons with Strength at least double the model's Toughness, or close combat weapons that allow no save.", see_also: [usr.feel-no-pain]}
+  - {id: juggernaut-of-khorne, name: Juggernaut of Khorne, page: 48, kind: steed, summary: "Steed giving its rider Daemonic Strength, Daemonic Essence and Daemonic Mutation.", points: ["Uses only its own rules, not those of the generic Daemonic Steed (Q&A). The entry does not say it moves as cavalry."], see_also: [csm.followers]}
+  - {id: khornate-chainaxe, name: Khornate chainaxe, page: 48, kind: gift-of-khorne, summary: "The best armour save allowed against its blows is 4+."}
+  - {id: rage-of-khorne, name: Rage of Khorne, page: 48, kind: gift-of-khorne, summary: "When charging the model gains +D3 Attacks instead of +1."}
+  - {id: talisman-of-burning-blood, name: Talisman of Burning Blood, page: 48, kind: gift-of-khorne, summary: "The bearer, and any Khorne unit he is part of or has joined, rolls two dice for Blood Frenzy; a 1 or 2 on either sends them forward.", see_also: [csm.blood-frenzy]}
+
+  # ---------------------------------------------------------------- gifts of Nurgle (pp. 51-52)
+  - {id: blight-grenades, name: Blight grenades, page: 51, kind: gift-of-nurgle, summary: "An enemy unit charged by one or more models with blight grenades is at -1 to hit in that round of close combat."}
+  - {id: manreaper, name: Manreaper, page: 51, kind: daemon-weapon, summary: "Two-handed power weapon giving +D6 Attacks. If all the bearer's attacks go at a single enemy model, the bonus is only +1.", see_also: [csm.daemon-weapons, assault.special-attacks]}
+  - {id: nurgling-infestation, name: Nurgling Infestation, page: 51, kind: gift-of-nurgle, summary: "In close combat the host gains D6 extra Strength 3 attacks at Initiative 3 against enemies in base contact.", points: ["They use the host's Weapon Skill and none of his weapons or special attacks (Q&A)."]}
+  - {id: nurgles-rot, name: Nurgle's Rot, page: 51, kind: gift-of-nurgle, summary: "At the end of the Chaos Shooting phase roll a D6 for every model within 6\" of a carrier: on a 6 it takes a wound. Armour and invulnerable saves apply, cover saves do not.", points: ["Immune - models with the Mark of Nurgle (and their Followers and steeds), Daemon Packs, Possessed, Daemonic Beasts and Greater Daemons."]}
+  - {id: pandemic-staff, name: Pandemic Staff, page: 51, kind: daemon-weapon, summary: "An ordinary close combat weapon. In the Shooting phase, instead of firing, pick an enemy unit within 12\": each of its models is hit on 4+ at Strength 3, with normal saves.", see_also: [csm.daemon-weapons]}
+  - {id: plague-sword, name: Plague Sword, page: 52, kind: gift-of-nurgle, summary: "No armour saves. Roll a D6 for each model it wounds but does not kill: on 4+ the model dies whatever Wounds it had left."}
+  - {id: plague-banner, name: Plague Banner, page: 52, kind: special-icon, summary: "A normal Icon. Once per battle, in the owner's Shooting phase, one enemy unit with a model within 6\" takes D6 wounds with no armour or cover saves.", see_also: [csm.chaos-icons]}
+
+  # ---------------------------------------------------------------- gifts of Slaanesh (pp. 55-56)
+  - {id: allure-of-slaanesh, name: Allure of Slaanesh, page: 55, kind: gift-of-slaanesh, summary: "Instead of shooting, target one enemy independent character or unit within 12\" that is not in close combat. If it fails a Leadership test it at once moves D6\" toward the Champion, ignoring difficult terrain and stopping 1\" from any Chaos model."}
+  - {id: aura-of-acquiescence, name: Aura of Acquiescence, page: 55, kind: gift-of-slaanesh, summary: "An enemy unit that loses a close combat against a model with the Aura takes no Morale check and stays in the fight."}
+  - id: combat-drugs
+    name: Combat Drugs
+    page: 55
+    kind: gift-of-slaanesh
+    summary: At the start of any Assault phase the model may choose up to three different effects, lasting for that phase, and rolls a D6 for each one chosen.
+    points:
+      - A double among the dice costs the model one Wound with no save of any kind. A triple kills it.
+      - Choosing a single effect carries no risk.
+      - Effects - an extra dice for charging through difficult terrain; +1 Weapon Skill; +1 Strength; +1 Attack; ignore the first unsaved wound of the phase unless it causes Instant Death.
+      - The same effect cannot be picked twice (Q&A).
+  - {id: doom-siren, name: Doom Siren, page: 56, kind: gift-of-slaanesh, summary: "A shooting attack used instead of another weapon; profile in weapons.yaml. In close combat its owner always strikes in Initiative order, even when charging an enemy in cover.", points: ["Not counted against the two-weapon limit and may be combined with Daemonic Talons or Venom (Q&A)."], see_also: [assault.cover]}
+  - {id: lash-of-torment, name: Lash of Torment, page: 55, kind: daemon-weapon, summary: "One-handed power weapon that may strike any enemy within 2\" who is fighting the bearer's unit, base contact or not. A unit that loses a model to it and then loses the combat takes its Morale check at -1 Leadership.", see_also: [csm.daemon-weapons, assault.special-attacks]}
+  - {id: needle-of-desire, name: Needle of Desire, page: 56, kind: daemon-weapon, summary: "Always wounds on 2+. A model it wounds but does not kill takes one Leadership test; if failed it suffers D3 more wounds with no saves.", points: ["Armour saves are always allowed against the Needle itself, even when wielded by a model with Daemonic Stature."], see_also: [csm.daemon-weapons]}
+  - {id: rapturous-standard, name: Rapturous Standard, page: 56, kind: special-icon, summary: "An Icon for summoning. Once per game, at the start of either player's Shooting phase, every model within 6\" gains Feel No Pain (the Khorne gift) for the rest of that phase.", see_also: [csm.chaos-icons]}
+  - {id: sonic-blaster, name: Sonic blaster, page: 56, kind: sonic-weapon, summary: "Fires either as Assault 2 or as Heavy 3; profile in weapons.yaml.", points: ["Gains nothing from Tank Hunters (Q&A)."]}
+  - {id: blastmaster, name: Blastmaster, page: 56, kind: sonic-weapon, summary: "Two firing modes, a pinning burst or a single blast; profiles in weapons.yaml."}
+  - {id: steed-of-slaanesh, name: Steed of Slaanesh, page: 56, kind: steed, summary: "Steed giving its rider Daemonic Mutation and Daemonic Speed.", see_also: [csm.followers]}
+
+  # ---------------------------------------------------------------- gifts of Tzeentch (pp. 59-61)
+  - {id: bedlam-staff, name: Bedlam Staff, page: 59, kind: daemon-weapon, summary: "A power weapon. A model it wounds but does not kill cannot attack until the end of the next Assault phase. A vehicle it hits is also Crew Shaken.", see_also: [csm.daemon-weapons, assault.special-attacks]}
+  - {id: blasted-standard, name: Blasted Standard, page: 59, kind: special-icon, summary: "A normal Icon (Q&A). Once per battle, in the Chaos Shooting phase instead of the bearer firing, one enemy unit with a model within 6\" takes 2D6 Strength 6, AP4 hits. The target may be in close combat.", see_also: [csm.chaos-icons]}
+  - {id: disc-of-tzeentch, name: Disc of Tzeentch, page: 60, kind: steed, summary: "Steed giving its rider Daemonic Flight and Daemonic Mutation. Not for a model with Followers.", see_also: [csm.followers]}
+  - {id: eye-of-tzeentch, name: Eye of Tzeentch, page: 60, kind: gift-of-tzeentch, summary: "In each of its own turns the bearer may re-roll one armour save, or one roll to hit, or one roll to wound.", points: ["Not invulnerable saves or armour penetration rolls (Q&A)."]}
+  - {id: inferno-bolts, name: Inferno bolts, page: 60, kind: gift-of-tzeentch, summary: "Ammunition for a bolter, combi-bolter or bolt pistol. Each shot that hits uses the small Blast marker.", see_also: [weapons.blast]}
+  - {id: talisman-of-tzeentch, name: Talisman of Tzeentch, page: 60, kind: gift-of-tzeentch, summary: "While the army includes a bearer, enemy psykers take Psychic tests at -1 Leadership. Extra talismans add nothing, and if both sides have one they cancel out."}
+  - id: thrall-wizard
+    name: Thrall Wizard
+    page: 60
+    kind: follower
+    summary: Up to four per Sorcerer. Sacrificing one lets the Sorcerer use a further psychic power that turn, even the same one again.
+    profile: {WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 1, A: 1, Ld: 7, Sv: "-"}
+    unclear: true
+    note: "The printed line is '3 3 3 I 3 1 1 7 -'. The Q&A corrects Toughness to 3 and Wounds to 1; Initiative 1 and Attacks 1 are kept as printed, though the line may simply be shifted (Initiative 3)."
+    points:
+      - Only one Thrall may be sacrificed per Sorcerer per turn.
+      - Thralls carry no weapons or wargear.
+      - No Psychic test is needed for the extra power (Q&A; the bearer has the Mark of Tzeentch).
+    see_also: [csm.followers, csm.chaos-psychic-powers]
+  - {id: warp-blade, name: Warp Blade, page: 61, kind: daemon-weapon, summary: "A power weapon. An enemy psyker using a power that needs a Psychic test within 12\" of it rolls a D6: on 1-3 the power fails and he suffers a Perils of the Warp attack.", points: ["A psyker killed that way does not trigger a Mastery test."], see_also: [csm.daemon-weapons, characters.perils]}
+
+  # ---------------------------------------------------------------- Legion items (pp. 40-43)
+  - {id: accursed-crozius, name: Accursed Crozius, page: 43, kind: daemon-weapon, summary: "Word Bearers with the Mark of Chaos Undivided only. A power weapon that also counts as a Personal Icon of Chaos Undivided and gives its bearer a 4+ invulnerable save.", see_also: [csm.daemon-weapons, assault.special-attacks]}
+  - {id: demagogue, name: Demagogue ability, page: 43, summary: "Word Bearers independent characters only. The orator and every Chaos unit, other than Daemons, with a model within 6\" of him automatically pass Morale checks. Not counted toward his maximum number of skills."}
+
+veteran_skills:                         # prices in armoury.yaml; the 4th edition rulebook version is definitive where linked
+  - {id: counter-attack, name: Counter-attack, page: 19, summary: "When the unit is assaulted, its unengaged models may move up to 6\" into base contact as an assault move. They get no charge bonus.", points: ["Also usable when charged by a sweeping advance."], see_also: [usr.counter-attack]}
+  - {id: furious-charge, name: Furious Charge, page: 19, summary: "+1 Initiative and +1 Strength in an Assault phase in which the unit charges.", see_also: [usr.furious-charge]}
+  - {id: infiltrate, name: Infiltrate, page: 19, summary: "The squad may deploy as Infiltrators where the mission allows.", points: ["Not for models with a bike, a steed, Followers, Daemonic Stature, the Mark of Khorne or Terminator armour."], see_also: [usr.infiltrate]}
+  - {id: move-through-cover, name: Move Through Cover, page: 19, summary: "Roll one extra D6 for difficult terrain.", points: ["Not for models with a bike, a steed, Daemonic Stature, the Mark of Khorne or Terminator armour."], see_also: [usr.move-through-cover]}
+  - {id: night-vision, name: Night Vision, page: 19, summary: "Under Night Fighting the unit may re-roll its spotting distance but must keep the second roll.", see_also: [usr.night-vision]}
+  - {id: siege-specialists, name: Siege Specialists, page: 19, summary: "+1 armour penetration against bunkers and tank traps, and mines go off only on a 6. Defending fortifications as the mission's defender, the unit is Fearless.", points: ["May never fall back voluntarily and still tests for Pinning.", "No benefit outside fortifications or in ones the enemy built."]}
+  - {id: skilled-riders, name: Skilled Riders, page: 19, summary: "Bikes and Daemonic Beast riders only: re-roll any 1s for Difficult Terrain tests, keeping the new result. Independent characters have it for free.", see_also: [usr.skilled-rider]}
+  - {id: tank-hunters, name: Tank Hunters, page: 19, summary: "Automatically passes Morale checks caused by tank shock and adds +1 to armour penetration with heavy weapons, special weapons, melta bombs and krak grenades.", points: ["Covers the flamer and melta halves of combi-weapons; not sonic blasters or Daemon weapons; no use against a Monolith (Q&A)."], see_also: [usr.tank-hunters]}
+  - {id: stealth-adept, name: Stealth Adept, page: 42, legion: csm.legion.night-lords, summary: "Night Lords only. +1 to the squad's cover save; no save in the open.", points: ["Not for models with a bike, a steed, Daemonic Stature or Terminator armour."]}
+  - {id: alpha-legion-infiltrate, name: Infiltrate (Alpha Legion), page: 40, legion: csm.legion.alpha-legion, summary: "The Infiltrate skill at the Alpha Legion price, for models on foot in power armour or Daemon armour. Does not count toward the maximum number of skills.", see_also: [usr.infiltrate]}
+
+vehicle_upgrades:
+  - {id: blasphemous-rune, name: Blasphemous Rune, page: 20, summary: "Enemies tank shocked by the vehicle test at -1 Leadership. On a Dreadnought, enemies in close combat with it take Morale checks at -1."}
+  - {id: daemonic-possession, name: Daemonic Possession, page: 20, summary: "The vehicle ignores Crew Shaken and Crew Stunned results but can no longer carry passengers. Not for open-topped vehicles. May be combined with Parasitic Possession."}
+  - {id: dirge-caster, name: Dirge Caster, page: 20, summary: "Every Chaos unit, except Daemons, with a model within 6\" of the vehicle is Fearless. Cannot be fitted alongside a Warp Amp.", see_also: [usr.fearless]}
+  - {id: dozer-blade, name: Dozer blade, page: 20, summary: "Re-roll a failed Difficult Terrain test if the vehicle moves no more than 6\" that turn. Not for Dreadnoughts or Defilers."}
+  - {id: extra-armour, name: Extra armour, page: 20, summary: "Crew Stunned results count as Crew Shaken."}
+  - {id: havoc-launcher, name: Havoc launcher, page: 20, summary: "Missile launcher; profile in weapons.yaml. If both shots hit, place the Blast marker once and double the number of models hit."}
+  - {id: living-vehicle, name: Living Vehicle, page: 20, summary: "In the Shooting phase the vehicle makes D6 extra attacks (BS 4, Strength 4, AP -) on one enemy unit within 3\", on top of its normal fire, provided it could fire at least one weapon. The target is not locked in combat.", points: ["A Weapon Destroyed result may be used up on this ability. Immobilised results do not stop it."]}
+  - {id: mutated-hull, name: Mutated Hull, page: 20, summary: "+1 to the vehicle's front, side and rear armour, to a maximum of 14."}
+  - {id: parasitic-possession, name: Parasitic Possession, page: 20, summary: "At the end of each Chaos turn, each Immobilised or Weapon Destroyed result on the vehicle is repaired on a D6 roll of 4+. Costs 20 points for a vehicle whose base cost with weapons is under 150, otherwise 40."}
+  - {id: pintle-combi-bolter, name: Pintle combi-bolter, page: 20, summary: "An extra twin-linked bolter fired in addition to the vehicle's other weapons, but not if it moved more than 6\". May become a combi-flamer or combi-melta for +5 points. One per vehicle; not for Dreadnoughts or Defilers.", points: ["Only this added combi-bolter can be upgraded, not a vehicle's standard one (Q&A)."]}
+  - {id: searchlight, name: Searchlight, page: 20, summary: "Under Night Fighting, one enemy unit the vehicle spots can be fired on by every friendly unit in range without rolling to see. The vehicle can then be fired on freely in the enemy turn."}
+  - {id: smoke-launchers, name: Smoke launcher, page: 20, summary: "As the core rule.", see_also: [vehicles.smoke-launchers]}
+  - {id: destroyer, name: Destroyer, page: 47, dedication: khorne, summary: "Dedicates the vehicle to Khorne. A Dreadnought (or Defiler, Q&A) re-rolls one close combat miss each round, and a Dreadnought goes into Blood Rage on a Fire Frenzy roll of 1 or 2. A tank's tank shock wounds each model forced to move on 4+, normal saves allowed."}
+  - {id: plague-carrier, name: Plague Carrier, page: 51, dedication: nurgle, summary: "Dedicates the vehicle to Nurgle. It has the same effect as the Nurgle's Rot gift."}
+  - {id: warp-amp, name: Warp Amp, page: 55, dedication: slaanesh, summary: "Dedicates the vehicle to Slaanesh. Enemies within 12\" are at -1 Leadership, within 6\" at -2 and in contact at -3. Only the nearest Warp Amp counts; it stacks with a Blasphemous Rune during a tank shock."}
+  - {id: coruscating-warp-flame, name: Coruscating Warp Flame, page: 59, dedication: tzeentch, summary: "Dedicates the vehicle to Tzeentch. Any model attacking it in close combat first takes a hit of Strength D6, AP4."}
+notes:
+  - Vehicles may take only vehicle upgrades, never personal Daemonic Gifts (Q&A).
+  - A god's upgrade dedicates the vehicle to that god; a vehicle has at most one dedication, and an army's Legion or leader may forbid some (csm.ancient-enemies).
+unit_equipment:        # fitted to specific units or characters; rules are in the unit entry
+  - {id: hellblade, name: Hellblade, page: 30, summary: "Bloodletter weapon; works as a power weapon.", see_also: [assault.special-attacks]}
+  - {id: body-weapons, name: Obliterator body weapons, page: 27, summary: "See the Obliterator Cult entry.", rule: csm.body-weapons}
+  - {id: claws-and-teeth, name: Claws and teeth, page: 31, summary: "No special effect; the creature's own attacks."}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 35, summary: "As the core rule.", see_also: [vehicles.dreadnought-ccw]}
+  - {id: laspistol, name: Laspistol, page: 40, summary: "Cultist sidearm. No profile is printed in this book."}
+  - {id: autopistol, name: Autopistol, page: 40, summary: "Cultist sidearm. No profile is printed in this book."}
+  - {id: rod-of-torment, name: Rod of Torment, page: 39, summary: "See Fabius Bile.", rule: csm.rod-of-torment}
+  - {id: xyclos-needler, name: Xyclos Needler, page: 39, summary: "See Fabius Bile; profile in weapons.yaml."}
+  - {id: chirurgeon, name: Chirurgeon, page: 39, summary: "See Fabius Bile.", rule: csm.chirurgeon}
+  - {id: talon-of-horus, name: Talon of Horus, page: 44, summary: "See Abaddon.", rule: csm.talon-of-horus}
+  - {id: drachnyen, name: Daemon sword Drach'nyen, page: 44, summary: "See Abaddon.", rule: csm.drachnyen}
+  - {id: chaos-terminator-armour-abaddon, name: Chaos Terminator armour (Abaddon), page: 44, summary: "See Abaddon.", rule: csm.abaddons-armour}
+  - {id: gorechild, name: Gorechild, page: 49, summary: "See Kharn.", rule: csm.gorechild}
+  - {id: armour-of-shrieking-souls, name: Armour of Shrieking Souls, page: 57, summary: "See Lucius.", rule: csm.armour-of-shrieking-souls}
+  - {id: black-staff-of-ahriman, name: Black Staff of Ahriman, page: 62, summary: "See Ahriman.", rule: csm.black-staff-of-ahriman}

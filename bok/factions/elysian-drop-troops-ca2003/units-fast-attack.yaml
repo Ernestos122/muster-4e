@@ -1,0 +1,17 @@
+# Elysian Drop Troops Fast Attack (Chapter Approved 2003, p. 29). The Elysian Recon Squad is a Codex Catachans
+# entry: see list_changes.borrowed_units in faction.yaml. Storm Troopers are in units-elites.yaml.
+units:
+  - id: armageddon-sentinels
+    name: Armageddon Sentinels
+    slot: Fast Attack
+    page: 29
+    inherits: sentinel-squadron
+    replaces_parent: true
+    changes:
+      name: Armageddon Sentinels
+      options_changed:
+        - {id: weapon, kind: add, who: any, required: true, choices: [{item: heavy-flamer, points: 5}, {item: multi-laser, points: 10}, {item: lascannon, points: 20}], note: "Each Sentinel takes one; prices as printed on p. 26 of the same article"}
+      rules_removed: [usr.scouts]
+      rules_added: [edt.armageddon-sentinels, edt.deep-strike]
+    notes:
+      - Must Deep Strike, so the parent's Scouts deployment is not used.

@@ -1,0 +1,170 @@
+# Sisters of Battle: the army list printed in Chapter Approved 2002 (the first annual), printed pp. 4-15.
+# It sits between the 3rd edition rulebook list (../sisters-of-battle-rb3/) and Codex Witch Hunters
+# (../witch-hunters/): the first list with Acts of Faith, the Ministorum armoury, priests and Redemptionists.
+# A stand-alone list. Every number was read from the page images (112 dpi; the armoury, the summary and
+# the Dominion, Battle Sister and Redemptionist entries re-read at 170-190 dpi). PDF page = printed page + 2.
+#
+# Extra fields used in this folder (not in the base schema):
+#   faith_point_sources        what each character or unit adds to the army's Faith points
+#   faith_points               on a profile or unit: the Faith points it adds
+#   attach_to                  Priests are bought singly and assigned to other units
+#   uses_slot / slot_note      bodyguards and priests that do not take a slot of their own
+#   also_dedicated_transport   the Immolator: a Heavy Support entry that squads may also buy as a transport
+#   allied_unit                the Sister Famulous rule: one Imperial Guard unit outside the chart
+faction:
+  id: sisters-of-battle-ca2002
+  name: Sisters of Battle
+  kind: period
+  family: inquisition
+  source_label: "Chapter Approved 2002"
+  source: {book: chapter-approved-2002, pdf_page_offset: 2}
+  strategy_rating: 3            # not printed; see the note
+  strategy_rating_note: {unclear: true, note: "Not printed in this list. 3 is the core table's Witch Hunters rating, the value the BOK also uses for the rulebook Sisters list; the table's 'Other armies' line would give 1."}
+  list_type: stand-alone
+  usage: "Printed as a complete army list in the Army Lists section of the annual, with no wording about opponent's consent or allies. It uses the standard Force Organisation chart."
+  pages: {background: 4, special_rules: 5, wargear: "6-8", vehicle_upgrades: 8, armoury_and_summary: 9, hq: "10-11", elites: "11-12", troops: 13, transport: 13, fast_attack: 14, heavy_support: 15}
+  borrows:
+    - {from: imperial-guard-3e, what: "One Elites or Troops unit per Sister Famulous (see sbc.sister-famulous). Ratlings and Ogryns are barred.", page: 11}
+
+force_organisation:
+  chart: standard
+  see_also: [battle.force-organisation]
+  outside_the_chart:
+    - {unit: celestian-bodyguard, note: "Part of the HQ choice of the Canoness or Celestian Superior it accompanies."}
+    - {unit: priestly-delegation, note: "However many Priests are taken, all of them together use one Elites choice."}
+    - {unit: imperial-guard-unit, note: "One per Sister Famulous; uses no choice but deploys by its normal category."}
+
+# What adds Faith points to the army's pool (p. 5 and the Sacred Rites lines of the entries).
+faith_point_sources:
+  - {source: Canoness, points: 2, page: 10}
+  - {source: Celestian Superior, points: 1, page: 10}
+  - {source: Sister Dialogus, points: 1, page: 11}
+  - {source: Confessor, points: 2, page: 12}
+  - {source: Missionary, points: 2, page: 12}
+  - {source: Preacher, points: 1, page: 12}
+  - {source: Redemptor Priest, points: 1, page: 13}
+  - {source: Seraphim Squad, points: 1, per: squad, page: 14}
+
+army_rules:
+  - id: sbc.faith-points
+    title: Faith points
+    page: 5
+    summary: The army starts with no Faith points and gains them from the characters and units listed in faith_point_sources. When one of those characters or units is lost, its points are added to the pool a second time.
+    points:
+      - Keep a running note or a pile of markers for the current total.
+  - id: sbc.faithful
+    title: Faithful units
+    page: 5
+    summary: A Seraphim unit, or any unit that currently contains a character who added Faith points, is Faithful. Only Faithful units can benefit from Acts of Faith.
+  - id: sbc.acts-of-faith
+    title: Using Acts of Faith
+    page: 5
+    summary: Each Act costs one Faith point and is attempted as a Leadership test by each unit it would affect. Nobody in the army counts as a psyker for doing so.
+    see_also: [core.leadership-test]
+    acts:
+      - id: sbc.act.spirit-of-the-martyr
+        title: Spirit of the Martyr
+        when: After working out how many wounds a single enemy unit has inflicted on a Faithful unit, once armour saves have been taken.
+        summary: Every wounded model gets a 4+ save against each hit it took; models that pass stay in play. No help against shooting hits that kill outright or close combat hits that allow no armour save. Once per enemy unit's set of hits.
+      - id: sbc.act.divine-guidance
+        title: Divine Guidance
+        when: After a Faithful unit has rolled to hit, before it rolls to wound, in shooting or close combat.
+        summary: Every to-wound roll of 6 ignores the target's armour save. No further gain if the attack allows no armour save anyway. Once per unit while resolving its hits in a Shooting phase or an assault.
+      - id: sbc.act.the-passion
+        title: The Passion
+        when: The Shooting phase of a Faithful unit, in place of shooting.
+        summary: The unit must fleet of foot toward the nearest visible enemy unless already fighting, and must assault in the Assault phase if it can. In an assault that turn every model has +2 Initiative and +1 Attack. One attempt per unit per Shooting phase.
+        see_also: [usr.fleet]
+      - id: sbc.act.light-of-the-emperor
+        title: Light of the Emperor
+        when: The start of any friendly player turn.
+        summary: Can affect every Faithful unit on the table. A fleeing Faithful unit that gets a chance to regroup does so automatically even if it is below half strength; the other conditions for regrouping still apply.
+        see_also: [morale.regroup]
+  - id: sbc.sacred-rites
+    title: Sacred Rites
+    page: "10-14"
+    summary: The entry's line saying how many Faith points the character or unit adds to the army. See faith_point_sources.
+  - id: sbc.independent-character
+    title: Independent Character (Canoness, Celestian Superior)
+    page: 10
+    summary: The Canoness and the Celestian Superior are independent characters unless accompanied by a Celestian Bodyguard.
+    see_also: [characters.types]
+  - id: sbc.bodyguard
+    title: Bodyguard
+    page: "10-11"
+    summary: A Canoness or Celestian Superior may be accompanied by a Celestian Bodyguard. The character and her bodyguard are bought together and count as one HQ choice.
+    see_also: [characters.retinues]
+  - id: sbc.holy-hatred
+    title: Holy Hatred
+    page: "11-12"
+    summary: Celestians have +1 Attack in the first round of a close combat whether or not they charged. If they did charge they get no more than the usual charge bonus.
+  - id: sbc.sister-hospitaller
+    title: Sister Hospitaller
+    page: 11
+    summary: One Sister of the bodyguard may be a Hospitaller at no cost. As well as other armoury items she may buy a Medicus Ministorum.
+  - id: sbc.sister-famulous
+    title: Sister Famulous
+    page: 11
+    summary: For each Sister Famulous the army may add one unit from the Elites or Troops sections of Codex Imperial Guard. It uses no Force Organisation choice but otherwise follows its own rules and deploys by its normal category.
+    points:
+      - Only one unit per Famulous even where a single choice would normally buy several, so one Infantry squad and not a platoon.
+      - No Ratling or Ogryn units, nor any other abhumans.
+    allied_unit: {list: imperial-guard-3e, sections: [Elites, Troops], count: 1, per: Sister Famulous, excludes: [ratlings, ogryns]}
+  - id: sbc.sister-dialogus
+    title: Sister Dialogus
+    page: 11
+    summary: Each Sister Dialogus in the army adds one Faith point.
+  - id: sbc.fanatical
+    title: Fanatical (Confessor)
+    page: 12
+    summary: A Confessor and the unit he has joined may re-roll missed close combat to-hit rolls in a turn in which he charges.
+  - id: sbc.priests
+    title: Priests as squad members
+    page: 12
+    summary: One Priest may be added to each non-vehicle unit of the army. He may not leave that unit and is never an independent character. All the army's Priests together use one Elites choice.
+  - id: sbc.redemptor-priest
+    title: Redemptor Priest
+    page: 13
+    summary: While he lives, his Redemptionists never fall back and pass every Morale check automatically, even ones that normally allow no test. They can still be pinned. He adds one Faith point, and no other Priest may be assigned to his squad.
+    see_also: [morale.morale-check, weapons.pinning]
+  - id: sbc.jump-packs
+    title: Jump Packs (Seraphim)
+    page: 14
+    summary: Seraphim wear jump packs and follow the rulebook's rules for jump pack troops.
+    see_also: [unit-types.jump-infantry]
+  - id: sbc.twin-pistols
+    title: Two bolt pistols and twin hand flamers (Seraphim)
+    page: 14
+    summary: A Seraphim's pair of bolt pistols counts as linked, so misses may be re-rolled. Twin hand flamers fire together as a single flamer and count as two close combat weapons in an assault.
+    see_also: [weapons.twin-linked, assault.two-weapons]
+  - id: sbc.hit-and-run
+    title: Hit & Run (Seraphim)
+    page: 14
+    summary: Seraphim may leave a close combat at the end of an Assault phase, after Morale checks. They fall back 3D6 inches in any direction and regroup at the end of that move; the enemy may only consolidate.
+    see_also: [usr.hit-and-run]
+    differs_from_core: "The 4th edition universal rule of the same name is the definitive version; this text needs no Initiative test."
+  - id: sbc.twin-heavy-flamers
+    title: Twin Heavy Flamers (Immolator)
+    page: 15
+    summary: Fired as one heavy flamer template, but each model under it takes two hits and an open-topped vehicle takes four; roll to wound or penetrate for each hit. The Immolator may move 12 inches and still fire them.
+    see_also: [weapons.template]
+  - id: sbc.transports
+    title: Rhino and Immolator transports
+    page: "11-15"
+    summary: A squad whose entry allows it may ride in a Rhino for +40 points, or in an Immolator for +70 points where the entry says so and the squad is small enough. The Fast Attack Battle Sisters Squad must take a Rhino.
+    points:
+      - A Rhino carries ten models and an Immolator six. Neither is open-topped.
+      - "The annual's Transport Vehicles article (printed pp. 72 and 77) gives both one fire point (the roof hatch, two passengers) and three access points."
+    see_also: [vehicles.transports]
+
+judgement_calls:
+  - {page: "9, 13", unclear: true, note: "The Rhino entry (p. 13) and every squad entry print 40 points; the summary (p. 9) prints 45. The entry value is used and the summary value is kept as points_in_summary."}
+  - {page: 9, unclear: true, note: "The summary prices the Zealot and the Redemptor Priest at 20 points each, which is the 5-point Redemptionist plus the +15 upgrade. Recorded as +15 upgrades."}
+  - {page: "9, 11-15", unclear: true, note: "No entry says outright that a Veteran Sister Superior may use the armoury, but the armoury (p. 9) names her as a character who may replace or add weapons and as one of the three who may use the Sisters of Battle Wargear list. Read as full armoury access."}
+  - {page: 11, unclear: true, note: "The Celestian Bodyguard's Immolator line reads 'if the squad numbers six models'; the Retributor entry says 'six or less'. Read as six or fewer in both."}
+  - {page: 15, unclear: true, note: "Retributor krak grenades are printed '+2 pts' without 'per model'; read as per model as in every other squad."}
+  - {page: 14, unclear: true, note: "Seraphim twin hand flamers are printed 'at an additional cost of +6 pts' after 'up to two Seraphim'; read as +6 per model."}
+  - {page: "11-15", unclear: true, note: "The Sister Superior has no profile line. She is read as an ordinary squad member until upgraded to Veteran Sister Superior, whose line is printed."}
+  - {page: 15, unclear: true, note: "The Immolator is printed under Heavy Support and is also sold as a +70 point transport. Read as in Codex Witch Hunters: a Heavy Support choice on its own, or a transport that uses no slot."}
+  - {page: 12, unclear: true, note: "Priests have no Weapons line and their profile shows no save; they start with no equipment and buy from the armoury."}
+  - {page: "6, 13", unclear: true, note: "The eviscerator is said to be treated as a chainfist and the Axe of Retribution as a power fist; this list prints neither weapon's rules, so the rulebook's apply."}

@@ -1,0 +1,41 @@
+# Armoured Company Elites (Chapter Approved 2004, p. 25).
+units:
+  - id: tank-ace
+    name: Tank Ace
+    title: "Tank Ace (Chapter Approved 2004)"
+    slot: Elites
+    page: 25
+    unit_type: vehicle
+    vehicle: {points: 25, points_note: "Plus the inventory vehicle, its weapons and upgrades", front: null, side: null, rear: null, BS: 4, from_inventory: true}
+    size: {min: 1, max: 1, text: One vehicle}
+    options:
+      - id: vehicle
+        kind: vehicle
+        required: true
+        choices:
+          - {unit: leman-russ, points: 140}
+          - {unit: leman-russ-exterminator, points: 120}
+          - {unit: leman-russ-vanquisher, points: 175}
+          - {unit: leman-russ-conqueror, points: 145, printed_in_italics: true}
+          - {unit: destroyer-tank-hunter, points: 170, printed_in_italics: true}
+    rules: [ac.two-part-list, ac.tank-crew-bs]
+    notes:
+      - Armour values, weapons and upgrade options are those of the vehicle chosen; only the BS changes, to 4.
+
+  - id: storm-troopers
+    name: Storm Troopers
+    title: "Storm Troopers (Chapter Approved 2004)"
+    slot: Elites
+    page: 25
+    inherits: storm-troopers
+    changes:
+      profiles_checked: "Storm Trooper 10, Sergeant 10, Veteran Sergeant +6: all three lines as the parent (WS 3, BS 4, S 3, T 3, W 1, I 3, A 1 or 2, Ld 8, Sv 4+)"
+      options_removed: [vox-operator]
+      transport_changed:
+        - {unit: chimera, points: 70, required: true, unless_option: [infiltrate, deep-strike], note: "Optional in the parent entry"}
+      armoury: "The Veteran Sergeant uses this list's Armoury (armoury.yaml)"
+      rules_added: [ac.storm-trooper-transport]
+    notes:
+      - "Sergeant and 4-9 Storm Troopers. Two special weapons: meltagun +10, plasma gun +10, flamer +6, grenade launcher +8. Melta bombs +4 per model."
+      - Infiltrate and Deep Strike each cost +1 point per model and need the squad to have no transport and the mission to allow them.
+      - The parent's restricted-unit doctrine rule does not apply; this list has no doctrines.

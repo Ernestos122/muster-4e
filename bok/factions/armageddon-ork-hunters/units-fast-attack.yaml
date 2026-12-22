@@ -1,0 +1,30 @@
+# Armageddon Ork Hunters Fast Attack (Chapter Approved 2003, p. 21). See ../catachans/units-fast-attack.yaml.
+units:
+  - id: ork-hunters-sentinel-squadron
+    name: Ork Hunters Sentinel Squadron
+    slot: Fast Attack
+    page: 21
+    inherits: deathworld-sentinel-squadron
+    replaces_parent: true
+    changes:
+      name: Ork Hunters Sentinel Squadron
+      rules_added: [aoh.sentinels]
+    notes:
+      - Stated to be identical to the Deathworld Sentinel Squadron. Sentinels may not use the Jungle Fighters infiltration.
+
+  - id: ork-hunters-patrol
+    name: Ork Hunters Patrol
+    slot: Fast Attack
+    page: 21
+    inherits: deathworld-patrol
+    replaces_parent: true
+    changes:
+      name: Ork Hunters Patrol
+      rules_removed: [cat.deathworld-veterans]
+      rules_added: [aoh.jungle-fighters, aoh.ork-hunters, aoh.to-know-the-enemy]
+      options_added:
+        - {id: shoota, kind: add, who: any, takes: [shoota], points_per_model: 1}
+        - {id: sergeant-ork-weapons, kind: add, who: {named: Veteran Sergeant}, choices: [{item: choppa, points: 2}, {item: slugga, points: 1}, {item: shoota, points: 1}], requires: {option: veteran-sergeant}}
+    notes:
+      - A model firing a shoota counts as Ballistic Skill 2.
+      - The Catachans ambush rule on this entry is untouched by the article.

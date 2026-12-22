@@ -1,0 +1,67 @@
+# Chapter Approved - Codex: Space Marines Q&A (v3.0), 3 pages. Source text: text/qa-space-marines-v3/ (text layer).
+# Rulings summarised in plain words. Written under 3rd edition, for this (3rd edition era) codex.
+# `superseded_by` marks rulings a 4th edition core rule replaces; `consistent_with` marks rulings the
+# 4th edition core rules also reach; `see_also` gives a core rule the ruling sits beside.
+# `applies_to` is a unit, item or rule id from this faction.
+- applies_to: [sm3.characters, commander, librarian, chaplain, command-squad]
+  question: If an HQ character takes a Command squad he is no longer an independent character. Can he still take the Armoury items marked for independent characters only, such as Terminator armour?
+  ruling: Yes. Having a bodyguard only means he cannot leave it while any of it survives and must stay in coherency with it. He may still choose independent-character-only items, and becomes an ordinary independent character again if all his guards are killed.
+  consistent_with: characters.retinues
+  note: Applied in faction.yaml (sm3.characters).
+- applies_to: [lightning-claw, lightning-claws-pair, thunder-hammer]
+  question: Can Marines in power armour take lightning claws, thunder hammers and other items that used to be for Terminators only?
+  ruling: Yes. The models have to be converted.
+  note: Applied in armoury.yaml (notes).
+- applies_to: [artificer-armour, frag-grenades, krak-grenades]
+  question: Can such a character also take items Terminators cannot have, such as grenades, together with artificer armour and Terminator weapons?
+  ruling: Yes.
+- applies_to: land-speeder-tornado
+  question: The Tornado's weapon options differ from the rulebook list; it can no longer have both the heavy bolter and the multi-melta. Is that right?
+  ruling: The Codex is correct. Options printed in a Codex always override those in the main rulebook.
+  note: Agrees with sm3.codex-precedence.
+- applies_to: sm3.atsknf
+  question: Space Marines fall back through an enemy unit in a Crossfire. Are they destroyed, or do they regroup with the enemy counting as assaulting them?
+  ruling: They are destroyed. They regroup only after falling back, so Crossfire catches them first.
+  superseded_by: morale.trapped
+  note: Crossfire is a 3rd edition rule. The 4th edition core rules handle a blocked fall back with Trapped.
+- applies_to: [librarian, smite]
+  question: The Codex mentions a Librarian power called Storm of Destruction but gives no rules. What are they?
+  ruling: There are none. Librarians have one power, Smite; Storm of Destruction was cut before printing and the references were left in by mistake.
+  note: Applied in psychic.yaml.
+- applies_to: signum
+  question: Can the player wait until the whole squad has fired before choosing which dice the signum re-rolls?
+  ruling: A re-roll must be taken before any further dice are rolled. You cannot go back and re-roll a to-hit dice after rolling to wound.
+  see_also: [core.re-rolls]
+- applies_to: combi-weapon
+  question: Does the Codex Space Marines combi-weapon rule apply to every army's combi-weapons?
+  ruling: It will in time. Until then each army uses the combi-weapon rule from the list it was chosen from.
+- applies_to: [sm3.drop-pods, land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon]
+  question: When a Land Speeder arrives by drop pod (Deep Strike), how fast has it moved, for shooting and for penetrating hits counting as glancing?
+  ruling: It counts as having moved more than 6", and so may fire one weapon.
+  see_also: [battle.mission-special-rules, vehicles.skimmers, vehicles.shooting]
+  note: The answer does not spell out the glancing-hit half of the question; having moved more than 6" is what the skimmer rule asks for.
+- applies_to: storm-shield
+  question: A storm shield is not used to gain +1 Attack, is it?
+  ruling: Correct. It is purely defensive. It sits on the single-handed weapon list so that a model cannot carry a pistol, a chainsword and a storm shield.
+- applies_to: [sm3.drop-pods, space-marine-bike, bike-squadron, attack-bike-squadron, scout-bike-squadron]
+  question: Is a bike just wargear, so that its rider counts as a Space Marine in power armour for the Drop Pods rule?
+  ruling: No. Bikes cannot be deployed by drop pod.
+  note: Applied in faction.yaml (sm3.drop-pods); the bike units are left out of its eligible_units.
+- applies_to: sm3.atsknf
+  question: Can Space Marines ever fall back off the table, given that they regroup automatically?
+  ruling: Yes. The automatic regroup ignores only the 50% casualty limit. A unit with enemy within 6", or out of coherency, cannot regroup - including at the table edge - and so can leave the table.
+  consistent_with: [usr.and-they-shall-know-no-fear, morale.regroup]
+  note: The 4th edition universal special rule says the same - all other regrouping conditions still apply.
+- applies_to: [scout-squad, sm3.squad-weapons]
+  question: Can a Scout Sergeant take the squad's weapon upgrades, such as a shotgun or sniper rifle?
+  ruling: No. A Scout Sergeant may only have the bolt pistol and close combat weapon. Battle reports showing otherwise were wrong.
+  note: Applied in units-troops.yaml (scout-weapon excludes the Sergeant, from_qa). The entry itself prints "any model".
+- applies_to: psychic-hood
+  question: How and when can the psychic hood be used?
+  ruling: Only against enemy psychic abilities that need a Psychic test, as they are cast, even when the test is passed automatically. It does nothing against abilities that need no test, such as Warlock powers and some Tyranid abilities.
+  see_also: [characters.psychic-powers]
+- applies_to: thunder-hammer
+  question: How long does a thunder hammer's stun last?
+  ruling: Until the end of the following close combat phase. In effect the victim strikes last next turn, at the same time as the hammer bearer's next attack.
+  superseded_by: assault.special-attacks
+  note: The 4th edition thunder hammer entry has the victim strike at Initiative 1 in the next Assault phase.

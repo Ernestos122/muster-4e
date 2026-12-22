@@ -1,0 +1,4 @@
+# Codex Eye of Terror prints no special characters for the Lost and the Damned.
+# Page 33 names Abaddon and Typhus (Codex Chaos Space Marines) as characters of the campaign; in this
+# list a parent special character could only come in as the one allied HQ choice (faction.yaml, allies).
+units: []

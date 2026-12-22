@@ -1,0 +1,121 @@
+# Blood Angels special characters (Codex Blood Angels 2007 PDF: descriptions pp. 6-8, army list pp. 15-16).
+# Profiles and points checked against the page images and the p. 26 summary.
+# Each is an HQ choice; an army may include only one of each. None has options.
+# `page` is the army list page; `description_page` holds the rules text.
+units:
+  - id: dante
+    name: Dante
+    epithet: Lord of the Blood Angels
+    also_printed_as: ["Commander Dante (p. 6 heading)", "Lord Dante (p. 6 profile)"]
+    slot: HQ
+    limit: "0-1"
+    unique: true
+    page: 15
+    description_page: 6
+    unit_type: jump-infantry
+    profiles:
+      - {name: Dante, points: 200, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1, text: "Dante"}
+    equipment: [frag-grenades, krak-grenades, perdition-pistol, axe-mortalis, death-mask-of-sanguinius, jump-pack, artificer-armour, iron-halo]
+    options: []
+    unlocks:
+      - {unit: honour-guard, option: chapter-banner, points: 15, max_per_army: 1, text: "While Dante is in the army, the Standard Bearer of one Honour Guard may exchange his Company Standard for the Blood Angels Chapter Banner at +15 points."}
+    rules: [usr.fearless, characters.types, ba4.rites-of-battle, ba4.inspiring]
+    unit_rules:
+      - id: ba4.inspiring
+        title: Inspiring
+        page: 6
+        summary: While Dante is in the army, every friendly Blood Angels unit within 12" of him treats the enemies it fights as a Preferred Enemy.
+        points:
+          - The background speaks of Assault Marines, but the rule covers any friendly Blood Angels unit.
+        see_also: [usr.preferred-enemy]
+    notes:
+      - No "And They Shall Know No Fear" is listed; he is Fearless.
+
+  - id: mephiston
+    name: Mephiston
+    epithet: Lord of Death
+    also_printed_as: ["Chief Librarian Mephiston (p. 7 heading)"]
+    slot: HQ
+    limit: "0-1"
+    unique: true
+    page: 15
+    description_page: 7
+    unit_type: infantry
+    psyker: true
+    profiles:
+      - {name: Mephiston, points: 225, WS: 6, BS: 5, S: 5, T: 5, W: 3, I: 6, A: 4, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1, text: "Mephiston"}
+    equipment: [frag-grenades, krak-grenades, plasma-pistol, force-weapon, psychic-hood, artificer-armour]
+    psychic_powers: [wings-of-sanguinius, might-of-heroes, transfixing-gaze]
+    options: []
+    rules: [usr.fearless, characters.types, usr.feel-no-pain, ba4.lord-of-death]
+    unit_rules:
+      - id: ba4.lord-of-death
+        title: Lord of Death
+        page: 7
+        summary: Mephiston has all three Blood Angels psychic powers and may use each of them, and his force weapon, once in every player turn instead of being held to one power a turn. He may not use the same power twice in a turn.
+        points:
+          - Each use still needs its own Psychic test.
+        edition_note: "'Once each player turn' lets him use powers in the opponent's turn where their timing allows (Might of Heroes and Transfixing Gaze work at the start of either player's Assault phase). Psychic tests and Perils of the Warp are the rulebook's (characters.psychic-powers, characters.perils)."
+        see_also: [characters.psychic-powers, characters.perils]
+
+  - id: lemartes
+    name: Lemartes
+    epithet: Guardian of the Lost
+    also_printed_as: ["Chaplain Lemartes (p. 8)"]
+    slot: HQ
+    limit: "0-1"
+    unique: true
+    page: 15
+    description_page: 8
+    unit_type: jump-infantry
+    profiles:
+      - {name: Lemartes, points: 125, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1, text: "Lemartes"}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, crozius-arcanum, rosarius, death-mask, power-armour, jump-pack]
+    options: []
+    rules: [characters.types, ba4.honour-of-the-chapter, ba4.litanies-of-hate]
+    notes:
+      - As a Chaplain he keeps a Death Company within 6" from being forced toward the enemy (Black Rage, p. 9).
+      - He is an independent character and is not tied to the Death Company.
+
+  - id: corbulo
+    name: Brother Corbulo
+    title: "Brother Corbulo (Codex Blood Angels 2007)"
+    epithet: Sanguinary High Priest
+    slot: HQ
+    limit: "0-1"
+    unique: true
+    page: 15
+    description_page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Corbulo, points: 100, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1, text: "Brother Corbulo"}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, chainsword, exsanguinator, red-grail, power-armour]
+    options: []
+    rules: [usr.and-they-shall-know-no-fear, characters.types]
+    notes:
+      - The Red Grail (wargear.yaml) gives Furious Charge to Blood Angels units within 12" and gives him a 4+ invulnerable save.
+      - Within 6" of a Death Company or Death Company Dreadnought at the start of the Movement phase he releases it from its compulsory move (pp. 9, 12).
+
+  - id: tycho
+    name: Tycho
+    epithet: Captain of the 3rd Company
+    also_printed_as: ["Brother-Captain Tycho (p. 6)", "Cpt. Tycho (p. 16 profile)"]
+    slot: HQ
+    limit: "0-1"
+    unique: true
+    page: 16
+    description_page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Tycho, points: 110, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "2+", printed_differs: {Sv: "3+ in the summary (p. 26); 2+ on pp. 6 and 16"}}
+    size: {min: 1, max: 1, text: "Captain Tycho"}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, iron-halo, combi-meltagun, artificer-armour]
+    options: []
+    rules: [usr.and-they-shall-know-no-fear, usr.preferred-enemy, characters.types, ba4.rites-of-battle]
+    notes:
+      - "Preferred Enemy: Orks."
+      - His combi-weapon is a bolter with a meltagun.

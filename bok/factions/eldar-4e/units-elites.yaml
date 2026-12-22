@@ -1,0 +1,182 @@
+# Eldar Elites (Codex Eldar 4th edition, army list pp. 62-63; unit pages 31-33, 46, 48-49). All numbers
+# read from the page images and checked against the p. 68 reference page.
+# Exarch: one model per Aspect squad may be upgraded; the Exarch profile's points are the upgrade cost
+# added to the basic model (points_is_upgrade). max_choices: 2 = the Exarch may take either or both powers.
+# Exarch powers are recorded as unit_rules (kind: exarch-power); powers shared by two Aspects are in faction.yaml.
+units:
+  - id: striking-scorpions
+    name: Striking Scorpions
+    title: "Striking Scorpions (Codex Eldar 4th ed.)"
+    slot: Elites
+    page: 62
+    rules_page: 33
+    unit_type: infantry
+    profiles:
+      - {name: Striking Scorpion, points: 16, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Striking Scorpion, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5 to 10 Striking Scorpions"}
+    equipment: [shuriken-pistol, scorpion-chainsword, mandiblaster, plasma-grenades]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - {id: exarch-claw, kind: swap, who: {named: Exarch}, gives_up: [shuriken-pistol], takes: [scorpions-claw], points: 15, requires: {option: exarch}, excludes: {option: exarch-chainsabres}}
+      - {id: exarch-biting-blade, kind: swap, who: {named: Exarch}, gives_up: [scorpion-chainsword], takes: [biting-blade], points: 5, requires: {option: exarch}, excludes: {option: exarch-chainsabres}}
+      - {id: exarch-chainsabres, kind: swap, who: {named: Exarch}, gives_up: [shuriken-pistol, scorpion-chainsword], takes: [chainsabres], points: 5, requires: {option: exarch}, excludes: {option: [exarch-claw, exarch-biting-blade]}}
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld4.stalker, points: 5}, {rule: eld4.shadowstrike, points: 20}]}
+    transport:
+      - {unit: wave-serpent}
+    rules: []
+    unit_rules:
+      - id: eld4.shadowstrike
+        kind: exarch-power
+        title: Shadowstrike
+        page: 33
+        summary: A squad that includes a model with Shadowstrike has the Infiltrate universal special rule. An Autarch never gains it.
+        see_also: [usr.infiltrate]
+      - id: eld4.stalker
+        kind: exarch-power
+        title: Stalker
+        page: 33
+        summary: The Exarch and his squad have the Move Through Cover universal special rule.
+        see_also: [usr.move-through-cover]
+    notes:
+      - No Fleet of Foot.
+      - The profile shows the basic Strength 3 and 1 Attack; the scorpion chainsword (+1 Strength) and mandiblasters (+1 Attack) are added on top.
+      - The Exarch may take the claw (for his pistol) and the biting blade (for his chainsword) together, or chainsabres in place of both. The biting blade is described as two-handed, but the entry allows it alongside the claw.
+
+  - id: fire-dragons
+    name: Fire Dragons
+    title: "Fire Dragons (Codex Eldar 4th ed.)"
+    slot: Elites
+    page: 62
+    rules_page: 32
+    unit_type: infantry
+    profiles:
+      - {name: Fire Dragon, points: 16, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Fire Dragon, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5 to 10 Fire Dragons"}
+    equipment: [fusion-gun, melta-bombs]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [fusion-gun]
+        requires: {option: exarch}
+        choices: [{item: firepike, points: 8}, {item: dragons-breath-flamer, points: 0}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld4.crack-shot, points: 5}, {rule: eld4.tank-hunters, points: 15}]}
+    transport:
+      - {unit: wave-serpent}
+    rules: [eld4.fleet-of-foot]
+    unit_rules:
+      - id: eld4.tank-hunters
+        kind: exarch-power
+        title: Tank Hunters
+        page: 32
+        summary: The Exarch and his squad have the Tank Hunters universal special rule.
+        see_also: [usr.tank-hunters]
+    notes:
+      - Crack Shot (shared with Dark Reapers) is in faction.yaml; it benefits only the Exarch's own shots.
+
+  - id: wraithguard
+    name: Wraithguard
+    title: "Wraithguard (Codex Eldar 4th ed.)"
+    slot: Elites
+    alt_slot: {slot: Troops, requires: "exactly 10 Wraithguard led by a Warlock upgraded to Spiritseer"}
+    page: 62
+    rules_page: 46
+    unit_type: infantry
+    profiles:
+      - {name: Wraithguard, points: 35, WS: 4, BS: 4, S: 5, T: 6, W: 1, I: 4, A: 1, Ld: 10, Sv: "3+"}
+      - {name: Warlock, points: 25, attached: true, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+", invulnerable: "4+", save_note: "Printed 4+ in this entry; the HQ entry prints '-' with rune armour (4+ invulnerable)."}
+    size: {min: 3, max: 10, text: "3 to 10 Wraithguard"}
+    equipment: [wraithcannon]
+    options:
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 25, text: "May be accompanied by a single Warlock, with the wargear and options of the HQ Warlocks entry"}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 5, plus: "1 Warlock"}}
+    rules: [usr.fearless, eld4.wraithsight, eld4.attached-warlock]
+    notes:
+      - Any character who joins the unit becomes Fearless as well.
+      - A Warlock within 6" (any friendly psyker) spares the unit its Wraithsight roll; a Spiritseer does so from 12".
+      - A unit of exactly 10 Wraithguard with a Spiritseer may be taken as Elites or as Troops.
+      - No Fleet of Foot. A Falcon may not carry Wraithguard; a Wave Serpent carries 5 Wraithguard and 1 Warlock.
+
+  - id: howling-banshees
+    name: Howling Banshees
+    title: "Howling Banshees (Codex Eldar 4th ed.)"
+    slot: Elites
+    page: 63
+    rules_page: 31
+    unit_type: infantry
+    profiles:
+      - {name: Howling Banshee, points: 16, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Howling Banshee, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5 to 10 Howling Banshees"}
+    equipment: [banshee-mask, shuriken-pistol, power-weapon]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        requires: {option: exarch}
+        choices: [{item: executioner, points: 10, gives_up: [power-weapon]}, {item: triskele, points: 5, gives_up: [power-weapon]}, {item: mirrorswords, points: 10, gives_up: [power-weapon, shuriken-pistol]}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld4.war-shout, points: 5}, {rule: eld4.acrobatic, points: 5}]}
+    transport:
+      - {unit: wave-serpent}
+    rules: [eld4.fleet-of-foot]
+    unit_rules:
+      - id: eld4.war-shout
+        kind: exarch-power
+        title: War Shout
+        page: 31
+        summary: In the first round of an assault, every enemy unit that the Exarch or her squad is fighting must pass a Morale test or count as Weapon Skill 1 for the rest of that Assault phase.
+        see_also: [morale.morale-check]
+      - id: eld4.acrobatic
+        kind: exarch-power
+        title: Acrobatic
+        page: 31
+        summary: The Exarch and her squad have the Counter-attack universal special rule.
+        see_also: [usr.counter-attack]
+
+  - id: harlequin-troupe
+    name: Harlequin Troupe
+    title: "Harlequin Troupe (Codex Eldar 4th ed.)"
+    slot: Elites
+    page: 63
+    rules_page: 48
+    unit_type: infantry
+    profiles:
+      - {name: Harlequin, points: 18, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "-", invulnerable: "5+"}
+      - {name: Shadowseer, points: 30, points_is_upgrade: true, upgrade_of: Harlequin, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "-", invulnerable: "5+"}
+      - {name: Death Jester, points: 10, points_is_upgrade: true, upgrade_of: Harlequin, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "-", invulnerable: "5+"}
+      - {name: Troupe Master, points: 20, points_is_upgrade: true, upgrade_of: Harlequin, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 3, Ld: 10, Sv: "-", invulnerable: "5+"}
+    size: {min: 5, max: 10, text: "5 to 10 Harlequins"}
+    equipment: [shuriken-pistol, close-combat-weapon, flip-belt, holo-suit]
+    options:
+      - {id: harlequins-kiss, kind: swap, who: any, gives_up: [close-combat-weapon], takes: [harlequins-kiss], points_per_model: 4}
+      - {id: fusion-pistols, kind: swap, who: {models: 2}, gives_up: [shuriken-pistol], takes: [fusion-pistol], points_per_model: 10}
+      - {id: troupe-master, kind: upgrade, who: {models: 1}, becomes: Troupe Master, points: 20}
+      - id: troupe-master-weapon
+        kind: swap
+        who: {named: Troupe Master}
+        gives_up: [close-combat-weapon]
+        required: true
+        requires: {option: troupe-master}
+        choices: [{item: power-weapon, points: 0}, {item: harlequins-kiss, points: 0}]
+      - {id: death-jester, kind: upgrade, who: {models: 1}, becomes: Death Jester, points: 10, gives_up: [shuriken-pistol, close-combat-weapon], takes: [shrieker-cannon]}
+      - {id: shadowseer, kind: upgrade, who: {models: 1}, becomes: Shadowseer, points: 30, takes: [hallucinogen-grenades], psychic_powers: [veil-of-tears]}
+    rules: [eld4.fleet-of-foot, eld4.dance-of-death, usr.furious-charge, usr.hit-and-run]
+    unit_rules:
+      - id: eld4.dance-of-death
+        title: Dance of Death
+        page: 48
+        summary: The troupe has the Furious Charge and Hit & Run universal special rules.
+        points:
+          - The codex prints the first as "Furious Assault"; the 4th edition rulebook's name for it is Furious Charge.
+        see_also: [usr.furious-charge, usr.hit-and-run]
+    notes:
+      - Harlequins have no armour save; the holo-suit gives a 5+ invulnerable save and the flip belt lets them ignore difficult terrain.
+      - The Shadowseer always has Veil of Tears (psychic.yaml) and gives the whole squad plasma grenades (hallucinogen grenades).
+      - The Death Jester gives up his weapons for the shrieker cannon.
+      - The entry lists no dedicated transport; a troupe of 6 or fewer can ride a Falcon.
+      - The Troupe Master's free power weapon or Harlequin's Kiss is read as compulsory ("replacing his close combat weapon with either").

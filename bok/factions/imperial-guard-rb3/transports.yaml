@@ -1,0 +1,15 @@
+# Imperial Guard transport (3rd edition rulebook list, printed p. 242). Read from the page image.
+units:
+  - id: chimera
+    name: Chimera
+    title: "Chimera (3rd ed. rulebook list)"
+    slot: Transport
+    page: 242
+    unit_type: vehicle
+    vehicle: {points: 95, front: 12, side: 10, rear: 10, BS: 3, type: [tank], crew: Imperial Guard, transport: 11}
+    equipment: [multi-laser, heavy-bolter]
+    options:
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: [igr.chimera-transport]
+    notes:
+      - Turret multi-laser and hull heavy bolter. Carries a full squad and one further passenger.

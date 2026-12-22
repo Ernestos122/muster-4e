@@ -1,0 +1,175 @@
+# Space Wolves Elites (Codex Space Wolves, pp. 8-9). All numbers read from page images and checked against the summary (p. 31).
+# The Venerable Dreadnought (p. 7) may also be taken as an Elites choice; its entry is in units-hq.yaml.
+# Wolf Guard: the two entries below share slot_group wolf-guard - at most 20 models in the army between
+# them, and all of them together use one Elites choice (see slot_groups in faction.yaml).
+units:
+  - id: dreadnought
+    name: Dreadnought
+    title: "Dreadnought (Codex Space Wolves)"
+    slot: Elites
+    page: 8
+    inherits: dreadnought
+    replaces_parent: true
+    changes:
+      options_removed: [venerable, venerable-skill]
+      rules_added: [sw.acute-senses, sw.blood-feud]
+    notes:
+      - The book only says "see Codex Space Marines"; the parent unit is used at its 4th edition cost and options.
+      - The parent's Venerable upgrade is not used - Space Wolves take the Venerable Dreadnought entry instead (see parent_mismatches in faction.yaml).
+      - The summary prints the parent profile (WS 4, BS 4, S 6 (10), armour 12/12/10, I 4, A 2).
+
+  - id: wolf-guard-leader
+    name: Wolf Guard Leader
+    slot: Elites
+    slot_group: wolf-guard
+    slot_note: All Wolf Guard in the army together count as a single Elites choice. No more than 20 Wolf Guard models in the army, leaders and bodyguards combined.
+    page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Wolf Guard, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1, text: "A single model, attached to a pack"}
+    attaches_to: {units: [grey-hunters, blood-claws, blood-claws-bike-pack, wolf-scouts, long-fangs], max_per_unit: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all, column: wolf_guard}
+    rules: [sw.wolf-guard, usr.true-grit, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - Attached to a pack at the start of the battle; he is a member of that pack for the whole game and cannot leave it.
+      - No equipment is printed. Everything he carries is bought from the Armoury at Wolf Guard prices.
+      - In Terminator armour he may not lead Blood Claws or Wolf Scouts; any other pack he leads may never make a sweeping advance (Q&A).
+      - A jump pack is only allowed when he leads Blood Claws who have jump packs.
+      - A leader with Wolf Scouts infiltrates, moves through cover and operates behind enemy lines with them.
+      - Berserk Charge does not pass to him - leading Blood Claws he gets the normal +1 Attack for charging.
+      - The book does not say whether he counts toward the pack's size or its transport places; the mixed armour rule covers a leader in different armour.
+    attach_basis:
+      title: Which units count as a "Space Wolves pack"
+      unclear: true
+      note: The rule says one Wolf Guard may lead "each Space Wolves pack". Grey Hunters, Blood Claws and Blood Claws bikers are headed as packs, and the Wolf Scouts entry speaks of its Wolf Guard leader. The Long Fang pack already has a Pack Leader and its entry does not mention Wolf Guard. Reading used - all five may have one.
+
+  - id: wolf-guard-bodyguard
+    name: Wolf Guard Bodyguard
+    slot: Elites
+    slot_group: wolf-guard
+    slot_note: All Wolf Guard in the army together count as a single Elites choice. No more than 20 Wolf Guard models in the army, leaders and bodyguards combined.
+    page: 8
+    led_by: [wolf-lord, wolf-guard-battle-leader, rune-priest, wolf-priest, logan-grimnar, ragnar-blackmane, ulrik-the-slayer]
+    unit_type: infantry
+    profiles:
+      - {name: Wolf Guard, points: 25, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 4, max: 9, text: "4-9 Wolf Guard, assigned to a character"}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: any, column: wolf_guard}
+      - id: heavy-weapon
+        kind: add
+        who: {one_in: 3, round: up}
+        choices:
+          - {item: assault-cannon, points: 20, requires: {equipment: terminator-armour}}
+          - {item: heavy-flamer, points: 10, requires: {equipment: terminator-armour}}
+          - {item: cyclone-missile-launcher, points: 30, requires: {equipment: terminator-armour}}
+          - {item: heavy-bolter, points: 15, requires: {no_equipment: terminator-armour}}
+          - {item: missile-launcher, points: 20, requires: {no_equipment: terminator-armour}}
+          - {item: lascannon, points: 35, requires: {no_equipment: terminator-armour}}
+          - {item: multi-melta, points: 35, requires: {no_equipment: terminator-armour}}
+          - {item: plasma-cannon, points: 35, requires: {no_equipment: terminator-armour}}
+        restrictions:
+          - A heavy weapon counts as the model's two-handed weapon and the model may not ride a bike.
+          - "As printed, a model with a heavy weapon may use no other weapon. The Q&A overrides this for Terminators: they may also carry one single-handed weapon, or a storm bolter instead of it if the heavy weapon is a cyclone missile launcher."
+      - {id: bikes, kind: add, who: all, takes: [space-marine-bike], points_per_model: 20, requires: {character_has: space-marine-bike}, required_when: "the character rides a bike"}
+    transport:
+      - {unit: rhino, points: 50, requires: {fits: "bodyguard and character", no_equipment: terminator-armour}}
+      - {unit: razorback, points: 70, requires: {fits: "bodyguard and character", no_equipment: terminator-armour}}
+      - {unit: land-raider, points: 250, requires: {fits: "bodyguard and character"}}
+    rules: [sw.wolf-guard, characters.retinues, usr.true-grit, usr.mixed-armour, sw.transport-vehicles, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - Must be assigned to a character whose entry allows a bodyguard; the two form a single unit.
+      - No equipment is printed. Every model buys its own weapons and wargear from the Armoury at Wolf Guard prices.
+      - "Heavy weapon limit by size: 4-6 models may have two, 7-9 models three."
+      - Models in Terminator armour may only ride in a Land Raider, and may not ride bikes. Models on bikes ride in no transport.
+      - A transport may only be bought if the whole bodyguard and its character fit inside it.
+      - One Wolf Guard in the Wolf Lord's bodyguard may carry the Great Company banner (60 points, armies of 2,000 points or more).
+      - Models in a bodyguard may wear different armour; use the Mixed armour rule.
+
+  - id: wolf-scouts
+    name: Wolf Scouts
+    slot: Elites
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Wolf Scout, points: 14, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 4, max: 6, text: "4-6 Wolf Scouts"}
+    equipment: [bolt-pistol, close-combat-weapon]
+    options:
+      - id: scout-weapon
+        kind: swap
+        who: any
+        gives_up: [bolt-pistol, close-combat-weapon]
+        choices: [{item: bolter, points: 0}, {item: shotgun, points: 0}]
+      - id: pistol-swap
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolt-pistol]
+        choices: [{item: sniper-rifle, points: 5}, {item: plasma-pistol, points: 10}]
+      - {id: power-weapon, kind: swap, who: {models: 2}, gives_up: [close-combat-weapon], takes: [power-weapon], points_per_model: 10}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolt-pistol, close-combat-weapon]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 12}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4,
+         title: Wolf Scouts meltabombs cost, unclear: true, note: "Printed as 'meltabombs at an additional cost of +4 pts' without 'per model', straight after the per-model frag grenades. Reading used - 4 points per model, as for Blood Claws"}
+      - id: codex-scout-options
+        kind: alternative_options
+        army_limit: 1
+        replaces_options: [scout-weapon, pistol-swap, power-weapon, special-weapon, frag-grenades, melta-bombs]
+        uses_parent_unit_options: scout-squad
+        text: "One Wolf Scout squad in the army may instead pick its weapons from the Space Marine Scout Squad entry. A squad uses one list or the other, never both (Q&A)."
+      - {id: wolf-guard-leader, kind: leader, choices: [{unit: wolf-guard-leader}]}
+    rules: [usr.infiltrate, usr.move-through-cover, sw.operate-behind-enemy-lines, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    unit_rules:
+      - id: sw.operate-behind-enemy-lines
+        title: Operate Behind Enemy Lines
+        page: 9
+        summary: One Wolf Scout unit in the army, with its Wolf Guard leader if it has one, may be held in reserve instead of deploying, even in missions without Reserves. When it arrives it enters from the enemy's table edge.
+        points:
+          - "The edge used is the one the enemy's reserves enter by or the enemy retreats towards. If the enemy has no table edge, roll randomly for which edge the Scouts enter from."
+          - If the enemy is allowed no reserves, the Scouts arrive on the edge the enemy falls back towards - and the Scouts themselves fall back towards that edge too (Q&A).
+        see_also: [battle.mission-special-rules, battle.deployment]
+    notes:
+      - Infiltrators and Move Through Cover also cover a Wolf Guard leader or character with the unit.
+      - The entry does not list True Grit for Wolf Scouts.
+      - No transport option is printed.
+
+  - id: iron-priest
+    name: Iron Priest
+    slot: Elites
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Iron Priest, points: 80, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "2+"}
+      - {name: Thrall, points: 10, per_model: true, WS: 3, BS: 3, S: 4, T: 5, W: 1, I: 1, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 5, text: "Iron Priest and 0-4 Thralls"}
+    equipment: [thunder-hammer, artificer-armour]
+    equipment_exceptions: [{who: Thrall, equipment: []}]
+    options:
+      - {id: sidearm, kind: choose, who: {named: Iron Priest}, required: true, points: 0, choices: [{item: bolter}, {item: bolt-pistol}]}
+      - {id: armoury, kind: armoury, who: {named: Iron Priest}, column: other}
+      - {id: thralls, kind: add_model, who: {models: 4}, profile: Thrall, points_per_model: 10}
+      - {id: close-combat-implants, kind: add, who: {named: Thrall, each: true}, takes: [close-combat-implants], points_per_model: 10}
+    rules: [characters.types, sw.thrall-bodyguard, usr.mixed-armour, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    unit_rules:
+      - id: sw.thrall-bodyguard
+        title: Thrall Bodyguard
+        page: 9
+        summary: An Iron Priest may be accompanied by one to four Thralls. They and he form a single unit, and he is then no longer an independent character.
+        points:
+          - If the Iron Priest is killed, all his Thralls are removed with him.
+          - Iron Priest and Thralls are a mixed armour unit (Q&A).
+        see_also: [characters.retinues, usr.mixed-armour]
+    notes:
+      - The 2+ save is his artificer armour, already in the profile.
+      - A servo-arm is an Iron Priest-only Armoury item at 30 points; it is not included.
+      - The entry does not list True Grit, a Wolf Guard bodyguard or Fenrisian Wolves for him.
+      - No weapons are printed for Thralls other than the optional implants.
+      - The book notes that Thrall models were a mail order item.

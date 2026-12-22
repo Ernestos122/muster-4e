@@ -1,0 +1,16 @@
+# 13th Company weapons (Codex Eye of Terror, pp. 35-36). The book prints no weapon profiles.
+# The ranged weapons below are named in the unit entries; their profiles are the Space Marines ones
+# in ../space-marines/weapons.yaml (4th edition values), which the Space Wolves list also uses.
+# They are repeated here by id only, under `referenced`, so that references resolve from this folder.
+ranged: []
+referenced:
+  - {id: flamer, name: Flamer, profile_from: {faction: space-marines, item: flamer}}
+  - {id: meltagun, name: Meltagun, profile_from: {faction: space-marines, item: meltagun}}
+  - {id: plasma-gun, name: Plasma gun, profile_from: {faction: space-marines, item: plasma-gun}}
+  - {id: heavy-bolter, name: Heavy bolter, profile_from: {faction: space-marines, item: heavy-bolter}}
+  - {id: missile-launcher, name: Missile launcher, profile_from: {faction: space-marines, item: missile-launcher}}
+  - {id: lascannon, name: Lascannon, profile_from: {faction: space-marines, item: lascannon}}
+  - {id: plasma-cannon, name: Plasma cannon, profile_from: {faction: space-marines, item: plasma-cannon}}
+twin_linked_variants: [twin-linked-bolters]   # on every Storm Claws bike; Space Marines bolter profile plus weapons.twin-linked
+close_combat:
+  - {id: wulfen-claws, core: "Close combat weapon", page: 35, note: "Counted as two close combat weapons"}

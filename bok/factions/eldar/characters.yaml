@@ -1,0 +1,213 @@
+# Eldar special characters (Codex Eldar, printed pp. 39-43; PDF pp. 37-41). Numbers read from page images.
+# All of them: only when both players agree to special characters, used exactly as written, no extra equipment.
+# Phoenix Lords share one profile; each brings fixed wargear and three Exarch powers (rules are the
+# unit_rules of the matching Aspect squad, linked by id).
+_phoenix: &phoenix {WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 7, A: 3, Ld: 10, Sv: "3+"}
+phoenix_lord_rules:
+  page: 42
+  rules: [characters.types, usr.fearless, eld.fleet-of-foot]
+  points:
+    - An army may include one or more Phoenix Lords; each is one of its HQ choices.
+    - Independent characters.
+    - They may use Fleet of Foot despite the 3+ save.
+    - Fearless. When a Phoenix Lord leads a squad of his or her own Aspect, the whole squad is Fearless too.
+units:
+  - id: eldrad-ulthran
+    name: Eldrad Ulthran, Farseer of Ulthwe
+    slot: HQ
+    special_character: true
+    page: 39
+    unit_type: infantry
+    profiles:
+      - {name: Eldrad, points: 246, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 1, Ld: 10, Sv: "3+", save_note: "3+ rune armour (invulnerable)"}
+    size: {min: 1, max: 1}
+    requires: {craftworld: Ulthwe, army_points_min: 2000}
+    equipment: [shuriken-pistol, staff-of-ulthamar, runes-of-warding, runes-of-witnessing, ghosthelm, spirit-stones, rune-armour]
+    psychic_powers: [eldritch-storm, fortune, guide, mind-war]
+    options:
+      - {id: warlock-bodyguard, kind: retinue, choices: [{unit: warlock-bodyguard}]}
+    rules: [characters.types, characters.psychic-powers, eld.staff-of-ulthamar, eld.divination, eld.farseer-and-warlocks]
+    unit_rules:
+      - id: eld.staff-of-ulthamar
+        title: Staff of Ulthamar
+        summary: Each turn the staff does one of two things. Either it lets Eldrad use one more psychic power, which may be a power he has already used that turn; or he fights with it in an assault, wounding on 2+ and ignoring armour saves.
+      - id: eld.divination
+        title: Divination
+        summary: After both sides have deployed, the Eldar player may move D3 of his units up to 6" from where they were placed, staying inside their normal deployment zone. When Reserves are used, he may also add +1 to one reserve roll each turn, named before rolling.
+        see_also: [battle.deployment, battle.mission-special-rules]
+    notes:
+      - Counts as one of the army's HQ choices. Only for an Ulthwe army of 2,000 points or more.
+      - An independent character unless he has a Warlock bodyguard.
+      - His 3+ save bars him from Fleet of Foot under the army rule; the entry gives no exemption.
+
+  - id: iyanna-arienal
+    name: Iyanna Arienal, Spiritseer of Iyanden
+    slot: Elites
+    slot_note: Takes no slot of her own; she is added to one Wraithguard squad in place of a Warlock from a Farseer's bodyguard.
+    special_character: true
+    page: 40
+    unit_type: infantry
+    profiles:
+      - {name: Iyanna, points: 75, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 1, Ld: 9, Sv: Special}
+    size: {min: 1, max: 1}
+    requires: {craftworld: Iyanden, attached_to: wraithguard}
+    equipment: [shuriken-pistol, spear-of-teuthlas, armour-of-vaul]
+    psychic_powers: [destructor, enhance]
+    options: []
+    rules: [eld.armour-of-vaul, eld.spiritseer]
+    unit_rules:
+      - id: eld.armour-of-vaul
+        title: Armour of Vaul
+        summary: Instead of an armour save, Iyanna takes an unmodified Leadership test against each hit that wounds her; if she passes, the wound is saved. It works like an invulnerable save, even against attacks that ignore armour.
+        see_also: [shooting.invulnerable-saves, core.leadership-test]
+      - id: eld.spiritseer
+        title: Spiritseer
+        summary: Any Wraithguard unit with a model within 12" of Iyanna need not test for Wraithsight, as though a Warlock were with it.
+    notes:
+      - The Spear of Teuthlas is a singing spear with a range of 18" instead of 12".
+      - Only one Wraithguard squad in the army may include her.
+
+  - id: nuadhu-fireheart
+    name: Nuadhu 'Fireheart', Wild Rider of Saim Hann
+    slot: Fast Attack
+    slot_note: Either added to a Guardian Jetbike Squadron or taken alone as a Fast Attack choice.
+    special_character: true
+    page: 41
+    unit_type: vehicle
+    vehicle: {points: 75, front: 11, side: 11, rear: 10, BS: 4, WS: 5, S: 4, I: 6, A: 3, type: [fast, skimmer, open-topped]}
+    size: {min: 1, max: 1}
+    requires: {craftworld: Saim Hann}
+    equipment: [power-weapon, shuriken-cannon]
+    options: []
+    rules: [characters.types, vehicles.skimmers, vehicles.open-topped, eld.alean, eld.nuadhu-hit-and-run, eld.reckless, eld.chief-of-the-wild-riders]
+    unit_rules:
+      - id: eld.alean
+        title: Alean, the Steed of Khaine
+        summary: Nuadhu and his modified Vyper are one model that he can never leave. He fights in close combat like a Dreadnought on the profile above, with a power weapon, and never falls back even when beaten.
+        points:
+          - He may make a 6" assault move if he moved no more than 12" in the Movement phase; otherwise he only fights if he is assaulted.
+        see_also: [vehicles.walkers, vehicles.assault]
+      - id: eld.nuadhu-hit-and-run
+        title: Hit and Run
+        summary: Like an Eldar jetbike, Nuadhu may always move 6" in the Assault phase, provided he moved no more than 12" in the Movement phase.
+        core_name_clash: "Not the universal special rule Hit & Run (leaving a combat with a 3D6\" move)."
+        see_also: [usr.hit-and-run, unit-types.jetbikes]
+      - id: eld.reckless
+        title: Reckless
+        summary: Nuadhu ignores every Crew Shaken and Crew Stunned result.
+        see_also: [vehicles.damage-results]
+      - id: eld.chief-of-the-wild-riders
+        title: Chief of the Wild Riders
+        summary: Any unit Nuadhu leads never falls back and cannot be pinned.
+        see_also: [usr.fearless]
+    notes:
+      - An independent character who may only join Guardian Jetbike Squadrons.
+      - Because he has Armour Values instead of Toughness, hits on a squad he has joined are allocated before rolling to wound or penetrate.
+
+  - id: maugan-ra
+    name: Maugan Ra, the Harvester of Souls
+    slot: HQ
+    special_character: true
+    phoenix_lord: true
+    aspect: dark-reapers
+    page: 42
+    unit_type: infantry
+    profiles:
+      - {name: Maugan Ra, points: 130, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [maugetar]
+    options: []
+    rules: [characters.types, usr.fearless, eld.fleet-of-foot, eld.crack-shot, eld.fast-shot, eld.crushing-blow]
+    notes:
+      - The Maugetar is a shuriken cannon with a built-in Executioner.
+
+  - id: jain-zar
+    name: Jain Zar, the Storm of Silence
+    slot: HQ
+    special_character: true
+    phoenix_lord: true
+    aspect: howling-banshees
+    page: 42
+    unit_type: infantry
+    profiles:
+      - {name: Jain Zar, points: 143, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [banshee-mask, executioner, silent-death]
+    options: []
+    rules: [characters.types, usr.fearless, eld.fleet-of-foot, eld.acrobatic, eld.war-shout, eld.bounding-leap]
+    notes:
+      - "The Silent Death works as a Web of Skulls with Strength 5; the Web of Skulls rules are on the missing p. 36 (unclear)."
+
+  - id: karandras
+    name: Karandras, the Shadow Hunter
+    slot: HQ
+    special_character: true
+    phoenix_lord: true
+    aspect: striking-scorpions
+    page: 42
+    unit_type: infantry
+    profiles:
+      - {name: Karandras, points: 165, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [biting-blade, scorpions-claw, scorpions-bite]
+    options: []
+    rules: [characters.types, usr.fearless, eld.fleet-of-foot, eld.crushing-blow, eld.stealth, eld.surprise-assault]
+    notes:
+      - The Scorpion's Bite is a mandiblaster whose attacks are Strength 5.
+
+  - id: baharroth
+    name: Baharroth, the Cry of the Wind
+    slot: HQ
+    special_character: true
+    phoenix_lord: true
+    aspect: swooping-hawks
+    page: 42
+    unit_type: jump-infantry
+    profiles:
+      - {name: Baharroth, points: 160, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [swooping-hawk-wings, swooping-hawk-grenade-pack, plasma-grenades, hawks-talon, power-weapon]
+    options: []
+    rules: [characters.types, usr.fearless, eld.fleet-of-foot, eld.bounding-leap, eld.sustained-assault, eld.withdraw]
+    notes:
+      - The wings and grenade pack are described on the missing p. 36 (unclear).
+
+  - id: fuegan
+    name: Fuegan, the Burning Lance
+    slot: HQ
+    special_character: true
+    phoenix_lord: true
+    aspect: fire-dragons
+    page: 43
+    unit_type: infantry
+    profiles:
+      - {name: Fuegan, points: 149, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [firepike, melta-bombs, fire-axe]
+    options: []
+    rules: [characters.types, usr.fearless, eld.fleet-of-foot, eld.burning-fist, eld.tank-hunter, eld.fast-shot]
+    notes:
+      - The Fire Axe is a power weapon that adds +1 Strength.
+
+  - id: asurmen
+    name: Asurmen, the Hand of Asuryan
+    slot: HQ
+    special_character: true
+    phoenix_lord: true
+    aspect: dire-avengers
+    page: 43
+    unit_type: infantry
+    profiles:
+      - {name: Asurmen, points: 137, <<: *phoenix}
+    size: {min: 1, max: 1}
+    equipment: [twin-linked-shuriken-catapults, sword-of-asur]
+    options: []
+    rules: [characters.types, usr.fearless, eld.fleet-of-foot, eld.defend, eld.distract, eld.battle-fate]
+    unit_rules:
+      - id: eld.battle-fate
+        kind: exarch-power
+        title: Battle Fate
+        summary: Asurmen's 3+ save is an invulnerable save.
+        see_also: [shooting.invulnerable-saves]
+    notes:
+      - The Sword of Asur is a Diresword; Asurmen re-rolls misses in close combat.

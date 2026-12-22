@@ -1,0 +1,6 @@
+# Codex Imperial Guard 3rd ed. (1999) contains no psykers and no psychic powers.
+# (Sanctioned Psykers arrive with the later printing: ../imperial-guard/psychic.yaml.)
+page: null
+rules:
+  - This list has no psykers. No unit, character or Armoury item in the book grants a psychic power.
+powers: []

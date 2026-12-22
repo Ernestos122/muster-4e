@@ -1,0 +1,137 @@
+# Imperial Guard Heavy Support (Codex Imperial Guard 3rd ed., 1999, pp. 19-21). All numbers read from page images.
+# Sponson prices are for the pair. "+ wpns" in the book means the compulsory hull weapon is extra.
+_russ_upgrades: &russ_upgrades [camo-netting, crew-escape-mechanism, extra-armour, hunter-killer-missile, improved-comms, mine-sweeper, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers]
+_artillery_upgrades: &artillery_upgrades [armoured-crew-compartment, camo-netting, extra-armour, hunter-killer-missile, improved-comms, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers]
+_hull_weapon: &hull_weapon {id: hull-weapon, kind: add, required: true, choices: [{item: lascannon, points: 15}, {item: heavy-bolter, points: 5}]}
+
+units:
+  - id: leman-russ
+    name: Leman Russ Battle Tank
+    title: "Leman Russ Battle Tank (Codex Imperial Guard 1999)"
+    slot: Heavy Support
+    page: 19
+    unit_type: vehicle
+    vehicle: {points: 140, points_note: "Plus weapons: at least 145 with the compulsory hull weapon", front: 14, side: 12, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [battle-cannon]
+    equipment_note: Turret-mounted battle cannon.
+    options:
+      - *hull_weapon
+      - {id: sponsons, kind: add, choices: [{item: sponson-heavy-bolters, points: 10}, {item: sponson-heavy-flamers, points: 10}], note: "Price is for the pair"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *russ_upgrades}
+    rules: [weapons.ordnance]
+
+  - id: leman-russ-vanquisher
+    name: Leman Russ Vanquisher
+    title: "Leman Russ Vanquisher (Codex Imperial Guard 1999)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 20
+    unit_type: vehicle
+    vehicle: {points: 175, points_note: "Plus weapons: at least 180 with the compulsory hull weapon", front: 14, side: 12, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [battle-cannon, co-axial-storm-bolter]
+    equipment_note: Turret-mounted battle cannon able to fire AT shells, with a co-axial storm bolter that counts as a pintle storm bolter.
+    options:
+      - *hull_weapon
+      - {id: sponsons, kind: add, choices: [{item: sponson-heavy-bolters, points: 10}, {item: sponson-heavy-flamers, points: 10}], note: "Price is for the pair"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [camo-netting, crew-escape-mechanism, extra-armour, hunter-killer-missile, improved-comms, mine-sweeper, rough-terrain-modification, searchlight, track-guards, smoke-launchers]}
+      - {id: veteran-crew, kind: skill, points: 20, choices: [{rule: ig3.veteran-crew}]}
+    rules: [weapons.ordnance, ig3.vanquisher-battle-cannon]
+    notes:
+      - No separate pintle storm bolter upgrade; the co-axial one fills that place.
+    unit_rules:
+      - id: ig3.vanquisher-battle-cannon
+        title: Vanquisher Battle Cannon
+        page: 20
+        summary: The cannon may fire an Anti-Tank shell in place of a normal round, declared before firing. It has range 72" and Strength 8, uses no blast template and rolls to hit with the crew's BS 3.
+        points:
+          - On a hit, roll two D6 and add them together for armour penetration.
+          - AP is not stated for the shell (ig3.call.vanquisher-at-shell-ap).
+        see_also: [weapons.ordnance, vehicles.armour-penetration]
+      - id: ig3.veteran-crew
+        title: Veterans (Vanquisher crew)
+        page: 20
+        source: "Table in the 3rd edition rulebook p. 163 (reference/rulebook-3e/battle-honours.yaml)"
+        summary: For +20 points the crew are Veterans and have one Battle Honour, rolled at the start of each battle on the Vehicle Battle Honours table of the 3rd edition rulebook.
+        see_also: [ig3.battle-honours]
+
+  - id: leman-russ-exterminator
+    name: Leman Russ Exterminator
+    title: "Leman Russ Exterminator (Codex Imperial Guard 1999)"
+    slot: Heavy Support
+    page: 20
+    unit_type: vehicle
+    vehicle: {points: 120, points_note: "Plus weapons: at least 125 with the compulsory hull weapon", front: 14, side: 12, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [twin-linked-autocannon]
+    equipment_note: Turret-mounted twin-linked autocannon.
+    options:
+      - *hull_weapon
+      - {id: sponsons, kind: add, choices: [{item: sponson-heavy-bolters, points: 10}], note: "Price is for the pair. Heavy bolters are the only sponson choice"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *russ_upgrades}
+    rules: [weapons.twin-linked]
+
+  - id: leman-russ-demolisher
+    name: Leman Russ Demolisher
+    title: "Leman Russ Demolisher (Codex Imperial Guard 1999)"
+    slot: Heavy Support
+    page: 21
+    unit_type: vehicle
+    vehicle: {points: 150, points_note: "Plus weapons: at least 155 with the compulsory hull weapon", front: 14, side: 13, rear: 11, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [demolisher-cannon]
+    equipment_note: Turret-mounted Demolisher cannon.
+    options:
+      - *hull_weapon
+      - {id: sponsons, kind: add, choices: [{item: sponson-heavy-bolters, points: 10}, {item: sponson-multi-meltas, points: 30}, {item: sponson-plasma-cannons, points: 20}, {item: sponson-heavy-flamers, points: 10}], note: "Price is for the pair"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *russ_upgrades}
+    rules: [weapons.ordnance]
+
+  - id: basilisk
+    name: Basilisk
+    title: "Basilisk (Codex Imperial Guard 1999)"
+    slot: Heavy Support
+    page: 21
+    unit_type: vehicle
+    vehicle: {points: 100, front: 12, side: 10, rear: 10, BS: 3, type: [tank, open-topped], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [earthshaker, heavy-bolter]
+    equipment_note: Earthshaker artillery gun and hull-mounted heavy bolter.
+    options:
+      - {id: indirect-fire, kind: skill, points: 25, choices: [{rule: ig3.indirect-fire}]}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *artillery_upgrades}
+    rules: [weapons.ordnance, vehicles.open-topped]
+    unit_rules:
+      - id: ig3.indirect-fire
+        title: Indirect Fire
+        page: 21
+        summary: For +25 points the Earthshaker may fire at targets it cannot see. Fired that way it keeps its profile but becomes a barrage (Guess range) weapon with a range of 36" to 240".
+        points:
+          - The smallest guess allowed for indirect fire is 36".
+        see_also: [weapons.ordnance-barrage, weapons.barrage]
+
+  - id: griffon
+    name: Griffon
+    title: "Griffon (Codex Imperial Guard 1999)"
+    slot: Heavy Support
+    page: 21
+    unit_type: vehicle
+    vehicle: {points: 75, front: 12, side: 10, rear: 10, BS: 3, type: [tank, open-topped], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [griffon-mortar, heavy-bolter]
+    equipment_note: Heavy mortar (the summary's Griffon mortar) and hull-mounted heavy bolter.
+    options:
+      - {id: siege-shells, kind: add, takes: [siege-shells], points: 5}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *artillery_upgrades}
+    rules: [weapons.ordnance, weapons.ordnance-barrage, vehicles.open-topped]
+    unit_rules:
+      - id: ig3.siege-shells
+        title: Siege Shells
+        page: 21
+        summary: For +5 points the Griffon may fire a siege shell in place of a normal round. It uses the small Blast marker but is ordnance in every other way.
+        points:
+          - "Against bunkers it rolls 2D6+5 for armour penetration, in place of the usual two D6 picking the highest."
+          - "Under the rulebook's building rules it affects models inside a building on 4+, not 6."
+          - The bunker and building rules referred to are the 3rd edition rulebook's.
+        see_also: [weapons.ordnance, weapons.blast]

@@ -1,0 +1,37 @@
+# 13th Company Heavy Support (Codex Eye of Terror, p. 36). Profiles and points read from the page image
+# (150 dpi, table re-read at 220 dpi).
+units:
+  - id: thirteenth-company-long-fangs
+    name: 13th Company Long Fangs Pack
+    slot: Heavy Support
+    page: 36
+    unit_type: infantry
+    profiles:
+      - {name: Long Fang, points: 18, points_note: "Plus a compulsory weapon", WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Pack Leader, points: 36, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, text: "Pack Leader and 2-4 Long Fangs"}
+    composition: [{profile: Pack Leader, min: 1, max: 1}, {profile: Long Fang, min: 2, max: 4}]
+    equipment: []
+    equipment_exceptions: [{who: Pack Leader, equipment: [bolt-pistol, close-combat-weapon]}]
+    options:
+      - id: weapon
+        kind: choose
+        who: {named: Long Fang, each: true}
+        required: true
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: lascannon, points: 35}, {item: plasma-cannon, points: 35}, {item: flamer, points: 10}, {item: meltagun, points: 15}, {item: plasma-gun, points: 15}]
+    rules: [tc.fire-control, tc.move-through-cover, tc.scouts, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.no-matter-the-odds]
+    unit_rules:
+      - id: tc.fire-control
+        title: Fire Control
+        page: 36
+        summary: While the Pack Leader is alive, and provided he neither shoots in the Shooting phase nor charges in the Assault phase, the pack may fire at up to two different target units.
+        points:
+          - Say which models fire at which target, then resolve the shooting normally.
+        differs_from_parent: "sw.fire-control asks only that the Pack Leader does not shoot; here he must not charge either."
+        see_also: [shooting.choose-target, sw.fire-control]
+    notes:
+      - "Cheapest pack: a Pack Leader and two flamers - 36 + 2 x (18 + 10) = 92 points."
+      - Every Long Fang must take one weapon from the list; special weapons cost more here than in other packs (flamer 10, meltagun 15, plasma gun 15).
+      - No options are printed for the Pack Leader and there is no Wolf Guard upgrade, so nobody in the pack has Armoury access.
+      - The parent rule that Long Fangs never counter-attack is not repeated in this book; it is kept, as the parent's special rules apply unless changed.
+      - May travel through The Gate with a Rune Priest. No transport.

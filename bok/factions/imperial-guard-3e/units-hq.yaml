@@ -1,0 +1,174 @@
+# Imperial Guard HQ (Codex Imperial Guard 3rd ed., 1999, pp. 12-13). All numbers read from page images.
+#
+# Extra fields used in every units file of this list (beyond schema v1). They are the same ones the later
+# printing uses (../imperial-guard/units-hq.yaml), so both versions read the same way:
+#   platoon          - on a platoon entry. The entry's own profiles, size, equipment and options describe the
+#                      platoon's command unit; `platoon.sub_units` lists the other squads bought with it and how
+#                      many. The whole platoon is ONE Force Organisation choice (ig3.command-platoons,
+#                      ig3.infantry-platoons).
+#   sub_unit_of      - on a squad that is only ever bought inside the listed platoons. It never takes a slot of
+#                      its own; `slot` only shows the section of the book it belongs to.
+#   squad_points     - fixed price of a squad at its printed size. Profiles covered by that price carry
+#                      `points: 0, included: true` (printed as a dash in the book).
+#   upgrade_cost     - a model upgraded in place (printed "+10"); `points` keeps the printed form.
+#   points_basis: squad - a flat price for the whole squad, whatever its size (not per model).
+#   uses_slot: false - bought on top of the HQ choices (Commissars, Nork Deddog).
+#   limit_per        - a limit counted against another entry ("one per Infantry Platoon").
+#   who: {models: 2, forms: heavy-weapon-crew} - two models crew one heavy weapon; the price is per team.
+#   applies_to       - the profile an option is for, when the unit has several.
+#   excludes: {option: [...]} on a per-model option - the same model may not also be used for those options.
+#   officers_only_items: true - the model may buy Armoury items marked "Officers & Commissars only".
+#   printed_name     - the book's own heading where `name` follows the later printing's spelling.
+# Special weapons are encoded as a swap with nothing listed as given up, heavy weapon teams as an addition;
+# the book says only "may have" (ig3.call.weapons-given-up in faction.yaml).
+_guardsman: &guardsman {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+
+units:
+  - id: command-platoon
+    name: Command Platoon
+    title: "Command Platoon (Codex Imperial Guard 1999)"
+    printed_name: Command HQ
+    slot: HQ
+    limit: "1"
+    limit_note: "Headed '1 Command Platoon': every army has exactly one."
+    slot_note: "One HQ choice made of this Command HQ plus 0-5 heavy weapon squads: up to two each of Anti-tank, Fire Support and Mortar squads. It may also include one Sentinel squadron."
+    page: 12
+    unit_type: infantry
+    # The fields below describe the Command HQ squad. 55 points led by a Captain, 70 led by a Colonel.
+    profiles:
+      - {name: Colonel, points: 70, points_note: "Whole Command HQ led by a Colonel", WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "5+"}
+      - {name: Captain, points: 55, points_note: "Whole Command HQ led by a Captain", WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 8, Sv: "5+"}
+      - {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - *guardsman
+    size: {min: 5, max: 5, text: "One Officer and four Guardsmen. The Officer's price includes the four Guardsmen"}
+    composition:
+      - {profile_one_of: [Colonel, Captain], min: 1, max: 1, role: Officer}
+      - {profile: Guardsman, min: 4, max: 4, note: "One may become a Veteran Sergeant, one a Standard Bearer, one a Medic"}
+    equipment: [lasgun]
+    equipment_note: "Every model has either a lasgun, or a laspistol and close combat weapon."
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 4}
+        applies_to: Guardsman
+        gives_up: []
+        gives_up_note: The model's lasgun, or laspistol and close combat weapon (not stated in the book).
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 15}, {item: plasma-gun, points: 15}, {item: grenade-launcher, points: 15}]
+        excludes: {option: [heavy-weapon-crew, veteran-sergeant]}
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Guardsman
+        choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: lascannon, points: 20}, {item: autocannon, points: 15}, {item: mortar, points: 15}]
+        excludes: {option: [special-weapon, veteran-sergeant]}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points: 5, points_basis: squad}
+      - {id: veteran-sergeant, kind: upgrade, who: {models: 1}, applies_to: Guardsman, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 50}
+      - {id: officer-armoury, kind: armoury, who: {named: Officer}, officers_only_items: true, wargear_points_cap: 50}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, applies_to: Guardsman, becomes: Standard Bearer, takes: [company-standard], points: 10, may_buy_from_armoury: [regimental-standard, holy-relic], note: "The regimental standard needs a Colonel in command"}
+      - {id: medic, kind: upgrade, who: {models: 1}, applies_to: Guardsman, becomes: Medic, takes: [medi-pack], points: 10}
+      - {id: comm-link, kind: add, who: {models: 1}, applies_to: Guardsman, takes: [comm-link], points: 15}
+    transport:
+      - {unit: chimera, points: 70}
+    rules: [characters.types, ig3.command-platoons, ig3.officer-leadership, ig3.heavy-weapon-teams, ig3.upgrades-go-to-troopers]
+    platoon:
+      counts_as: One HQ choice
+      command_squad: this entry
+      sub_units_total: {min: 0, max: 5, counts: [anti-tank-squad, fire-support-squad, mortar-squad]}
+      sub_units:
+        - {unit: anti-tank-squad, min: 0, max: 2}
+        - {unit: fire-support-squad, min: 0, max: 2}
+        - {unit: mortar-squad, min: 0, max: 2}
+        - {unit: sentinel-squadron, min: 0, max: 1, uses_slot: false, deploys_and_reserves_separately: true, note: "Uses the Fast Attack entry on p. 18; not one of the 0-5 heavy weapon squads (ig3.call.command-platoon-sentinels)"}
+    notes:
+      - The Officer and the Veteran Sergeant are upgrade characters, part of the squad. Both may use the Armoury.
+      - The first Commissar in the army must join this squad (ig3.advisors).
+      - Nork Deddog, if taken, is an extra member of this squad (nork-deddog).
+      - A comm-link costs 15 points here, 10 in a Command Section and 5 in other squads.
+      - Special weapons cost roughly double here what they cost in an Infantry Platoon (flamer 6, others 15).
+
+  - id: anti-tank-squad
+    name: Anti-tank Support Squad
+    title: "Anti-tank Support Squad (Codex Imperial Guard 1999)"
+    printed_name: Anti-tank heavy weapons squad
+    slot: HQ
+    sub_unit_of: [command-platoon]
+    limit: "0-2"
+    slot_note: Heavy weapon squad. Bought only as part of the Command Platoon (0-2 of this type, 0-5 in all); never a choice by itself.
+    page: 12
+    unit_type: infantry
+    squad_points: 35
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen forming three heavy weapon teams. 35 points plus the three heavy weapons"}
+    equipment: [lasgun]
+    options:
+      - {id: heavy-weapons, kind: add, who: {crews: 3, models_per_crew: 2}, required: true, each_crew_chooses: true, choices: [{item: missile-launcher, points: 20}, {item: lascannon, points: 30}], note: "Compulsory: each of the three teams takes one, priced per team"}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+    rules: [ig3.heavy-weapon-teams, ig3.command-platoons]
+    notes:
+      - "Cheapest legal squad: 35 + 3 x 20 = 95 points."
+
+  - id: fire-support-squad
+    name: Fire Support Squad
+    title: "Fire Support Squad (Codex Imperial Guard 1999)"
+    printed_name: Fire Support heavy weapons squad
+    slot: HQ
+    sub_unit_of: [command-platoon]
+    limit: "0-2"
+    slot_note: Heavy weapon squad. Bought only as part of the Command Platoon (0-2 of this type, 0-5 in all); never a choice by itself.
+    page: 13
+    unit_type: infantry
+    squad_points: 35
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen forming three heavy weapon teams. 35 points plus the three heavy weapons"}
+    equipment: [lasgun]
+    options:
+      - {id: heavy-weapons, kind: add, who: {crews: 3, models_per_crew: 2}, required: true, each_crew_chooses: true, choices: [{item: heavy-bolter, points: 15}, {item: autocannon, points: 25}], note: "Compulsory: each of the three teams takes one, priced per team"}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+    rules: [ig3.heavy-weapon-teams, ig3.command-platoons]
+    notes:
+      - "Cheapest legal squad: 35 + 3 x 15 = 80 points."
+
+  - id: mortar-squad
+    name: Mortar Support Squad
+    title: "Mortar Support Squad (Codex Imperial Guard 1999)"
+    printed_name: Mortar heavy weapons squad
+    slot: HQ
+    sub_unit_of: [command-platoon]
+    limit: "0-2"
+    slot_note: Heavy weapon squad. Bought only as part of the Command Platoon (0-2 of this type, 0-5 in all); never a choice by itself.
+    page: 13
+    unit_type: infantry
+    squad_points: 95
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen forming three heavy weapon teams. 95 points for the squad"}
+    equipment: [lasgun, mortar]
+    equipment_note: Three mortars, one per two-man team, included in the 95 points. All six Guardsmen carry lasguns.
+    options:
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+    rules: [ig3.heavy-weapon-teams, ig3.command-platoons]
+
+  # ------------------------------------------------------------------ Advisors (ig3.advisors)
+  - id: commissar
+    name: Commissar
+    title: "Commissar (Codex Imperial Guard 1999)"
+    slot: HQ
+    uses_slot: false
+    advisor: true
+    limit: "0-5"
+    page: 13
+    unit_type: infantry
+    profiles:
+      - {name: Commissar, points: 40, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1, text: "Each Commissar is bought singly and joins a separate unit"}
+    equipment: [laspistol, close-combat-weapon]
+    options:
+      - {id: armoury, kind: armoury, who: all, officers_only_items: true, wargear_points_cap: 50}
+    rules: [ig3.advisors, ig3.commissars]
+    notes:
+      - Up to five in the army. They are not HQ choices and come on top of the normal HQ allowance.
+      - A Commissar assigned to a Rough Rider Sergeant rides a mount at no extra cost.
+      - He may buy a holy relic (one per army).

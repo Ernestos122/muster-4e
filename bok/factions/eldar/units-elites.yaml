@@ -1,0 +1,174 @@
+# Eldar Elites (Codex Eldar, pp. 9-11). All numbers read from page images and checked against the p. 5 summary.
+# Exarch: one model per Aspect squad may be upgraded; the Exarch profile's points are the upgrade cost
+# added to the basic model (points_is_upgrade). max_choices: 2 = the Exarch may take either or both powers.
+# Exarch power rules are printed on p. 38 and recorded here as unit_rules (kind: exarch-power).
+units:
+  - id: warp-spiders
+    name: Warp Spiders
+    title: "Warp Spiders (Codex Eldar 3rd ed.)"
+    slot: Elites
+    page: 9
+    unit_type: jump-infantry
+    unit_type_note: "Movement comes from the warp jump generator, whose rules are on the missing p. 36 (unclear). The 4th edition rulebook mentions Warp Spiders alongside jump infantry."
+    profiles:
+      - {name: Warp Spider, points: 22, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Warp Spider, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Warp Spiders"}
+    equipment: [death-spinner, warp-jump-generator]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - {id: exarch-second-death-spinner, kind: swap, who: {named: Exarch}, gives_up: [death-spinner], takes: [exarch-death-spinner], points: 10, requires: {option: exarch}, effect: "A second death spinner; the pair fires as one Assault 2 weapon instead of Rapid Fire"}
+      - {id: exarch-powerblades, kind: add, who: {named: Exarch}, takes: [powerblades], points: 15, requires: {option: exarch}}
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld.surprise-assault, points: 30}, {rule: eld.withdraw, points: 15}]}
+    rules: []
+    unit_rules:
+      - id: eld.surprise-assault
+        kind: exarch-power
+        title: Surprise Assault
+        page: 38
+        summary: When the Exarch and his squad charge, they gain +2 Attacks for charging instead of +1.
+      - id: eld.withdraw
+        kind: exarch-power
+        title: Withdraw
+        page: 38
+        summary: If the squad is still in close combat at the end of the Assault phase, it may choose to fall back out of the fight. The enemy may only consolidate 3", and the squad regroups automatically once the move is made.
+        points:
+          - The move otherwise follows the normal fall back rules.
+          - Per the Q&A it can only be used when neither side is already falling back from that combat.
+        see_also: [morale.fall-back, usr.hit-and-run]
+    notes:
+      - Too heavily armoured (3+) to use Fleet of Foot. No Wave Serpent option.
+
+  - id: striking-scorpions
+    name: Striking Scorpions
+    title: "Striking Scorpions (Codex Eldar 3rd ed.)"
+    slot: Elites
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Scorpion, points: 16, WS: 4, BS: 4, S: 4, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Scorpion, WS: 5, BS: 5, S: 4, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Striking Scorpions"}
+    equipment: [shuriken-pistol, chainsword, mandiblaster]
+    options:
+      - {id: grenades, kind: add, who: all, takes: [plasma-grenades, haywire-grenades], points_per_model: 3}
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - {id: exarch-weapon, kind: swap, who: {named: Exarch}, gives_up: [chainsword], requires: {option: exarch}, choices: [{item: biting-blade, points: 5}, {item: scorpions-claw, points: 15}]}
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld.crushing-blow, points: 10}, {rule: eld.stealth, points: 20}]}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10}}
+    rules: []
+    unit_rules:
+      - id: eld.crushing-blow
+        kind: exarch-power
+        title: Crushing Blow
+        page: 38
+        summary: The Exarch makes all his close combat attacks at +1 Strength.
+      - id: eld.stealth
+        kind: exarch-power
+        title: Stealth
+        page: 38
+        summary: A squad led by this Exarch may infiltrate when the mission allows it.
+        core_name_clash: "Not the universal special rule Stealth (+1 cover save). In effect it grants Infiltrate."
+        see_also: [usr.infiltrate, usr.stealth]
+    notes:
+      - Too heavily armoured (3+) to use Fleet of Foot.
+      - The summary's generic Exarch line shows Strength 3; the Scorpion Exarch is Strength 4 as printed in this entry.
+
+  - id: howling-banshees
+    name: Howling Banshees
+    title: "Howling Banshees (Codex Eldar 3rd ed.)"
+    slot: Elites
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Banshee, points: 16, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 16, points_is_upgrade: true, upgrade_of: Banshee, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Howling Banshees"}
+    equipment: [shuriken-pistol, power-weapon, banshee-mask]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 16}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        requires: {option: exarch}
+        choices: [{item: executioner, points: 5, gives_up: [power-weapon]}, {item: powerblades, points: 5, gives_up: []}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld.war-shout, points: 20}, {rule: eld.acrobatic, points: 8}]}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10}}
+    rules: [eld.fleet-of-foot]
+    unit_rules:
+      - id: eld.war-shout
+        kind: exarch-power
+        title: War Shout
+        page: 38
+        summary: When the Exarch uses her Banshee mask, the enemy unit she is fighting must pass a Leadership test or fight at -1 Weapon Skill for the rest of that Assault phase.
+        see_also: [core.leadership-test]
+      - id: eld.acrobatic
+        kind: exarch-power
+        title: Acrobatic
+        page: 38
+        summary: Before she makes her close combat attacks, the Exarch may be moved into contact with any model in the enemy unit that her player chooses.
+    notes:
+      - The Exarch keeps Fleet of Foot despite her 3+ save.
+      - The Exarch takes the Executioner in place of her power weapon, or adds powerblades; the entry offers one or the other.
+
+  - id: fire-dragons
+    name: Fire Dragons
+    title: "Fire Dragons (Codex Eldar 3rd ed.)"
+    slot: Elites
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Fire Dragon, points: 17, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 11, points_is_upgrade: true, upgrade_of: Fire Dragon, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Fire Dragons"}
+    equipment: [fusion-gun, melta-bombs]
+    options:
+      - {id: plasma-grenades, kind: add, who: all, takes: [plasma-grenades], points_per_model: 2}
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 11}
+      - {id: exarch-firepike, kind: swap, who: {named: Exarch}, gives_up: [fusion-gun], takes: [firepike], points: 18, requires: {option: exarch}}
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld.burning-fist, points: 20}, {rule: eld.tank-hunter, points: 15}]}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10}}
+    rules: [eld.fleet-of-foot]
+    unit_rules:
+      - id: eld.burning-fist
+        kind: exarch-power
+        title: Burning Fist
+        page: 38
+        summary: In close combat the Exarch may re-roll his to-wound rolls, and his attacks ignore armour saves.
+      - id: eld.tank-hunter
+        kind: exarch-power
+        title: Tank Hunter
+        page: 38
+        summary: The Exarch may re-roll his armour penetration rolls, shooting or in close combat, against anything with an Armour Value.
+        core_name_clash: "The universal special rule Tank Hunters instead gives +1 to armour penetration and immunity to Tank Shock morale."
+        see_also: [usr.tank-hunters, vehicles.armour-penetration]
+    notes:
+      - The Exarch keeps Fleet of Foot despite his 3+ save.
+
+  - id: wraithguard
+    name: Wraithguard
+    title: "Wraithguard (Codex Eldar 3rd ed.)"
+    slot: Elites
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Wraithguard, points: 35, WS: 4, BS: 4, S: 5, T: 5, W: 1, I: 4, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Wraithguard"}
+    equipment: [wraithcannon]
+    options:
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Warlock, points: 11, points_source: "Warlock Bodyguard entry, p. 9", requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's bodyguard"}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 5, plus: "up to 1 Warlock"}}
+    rules: [usr.fearless, eld.wraithsight, eld.warlocks]
+    unit_rules:
+      - id: eld.wraithsight
+        title: Wraithsight
+        summary: At the start of each Eldar turn, roll a D6 for every Wraithguard unit that is not led by a Farseer or Warlock. On a 1 the unit does nothing at all that turn.
+    notes:
+      - A character who joins the unit becomes Fearless too.
+      - Too heavily armoured (3+) to use Fleet of Foot. May not ride in a Falcon.
+      - The wraithcannon's special rules are on the missing p. 36 (unclear); only its summary profile is recorded.
+      - The Warlock's weapons and power are bought from the armoury as in the Warlock Bodyguard entry.

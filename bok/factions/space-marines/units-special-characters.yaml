@@ -1,0 +1,354 @@
+# Space Marines special characters and their units (Codex Space Marines 4th ed, pp. 46-52).
+# All profiles and points read from the page images.
+#
+# Extra fields used here (not in the base schema):
+#   special_character: true   a named individual
+#   unique: true              one per army; implied by being a named individual, the book does not print a 0-1
+#   restrictions              machine-readable limits: chapter (id from traits.yaml), army_points_min, armoury_access
+#   counts_as (on a unit rule) existing item ids that a unique piece of equipment behaves as. Unique
+#                             equipment is described in unit_rules and is not listed under `equipment`.
+#   unique_equipment          links a unit to the unit rules that describe its named, one-off equipment
+#                             (`who` says which model carries it; absent means every model)
+#   led_by                    characters that may take this unit as the squad they lead
+# A Raven Guard or Imperial Fists army may be built with the Chapter's traits or from the plain list (traits.yaml, p. 45).
+units:
+  # ------------------------------------------------------------------ Raven Guard
+  - id: kayvaan-shrike
+    name: Kayvaan Shrike
+    epithet: Shadow Captain of the Raven Guard 3rd Company
+    slot: HQ
+    page: 46
+    special_character: true
+    unique: true
+    restrictions: {chapter: sm.chapter.raven-guard, army_points_min: 1500, armoury_access: false}
+    unit_type: jump-infantry
+    profiles:
+      - {name: Shrike, points: 175, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [jump-pack, frag-grenades, melta-bombs, purity-seals, terminator-honours]
+    unique_equipment: [{rule: sm.ravens-talons}]
+    options:
+      - {id: shrikes-wing, kind: retinue, choices: [{unit: shrikes-wing}]}
+    rules: [characters.types, sm.rites-of-battle, sm.ravens-talons, sm.strike-from-the-shadows, usr.infiltrate, usr.scouts, usr.stealth, unit-types.jump-infantry]
+    unit_rules:
+      - id: sm.ravens-talons
+        title: The Raven's Talons
+        page: 46
+        kind: unique_wargear
+        counts_as: [lightning-claws-pair, master-crafted-weapon]
+        summary: A pair of master-crafted lightning claws that also have the Rending rule.
+        see_also: [assault.special-attacks, weapons.rending]
+      - id: sm.strike-from-the-shadows
+        title: Strike from the Shadows
+        page: 46
+        summary: The model or unit has the Infiltrate, Scouts and Stealth universal special rules.
+        see_also: [usr.infiltrate, usr.scouts, usr.stealth]
+    notes:
+      - Raven Guard armies of 1,500 points or more only, as an HQ choice.
+      - May not take anything from the Armoury.
+      - The Terminator Honours bonus Attack is already in his profile.
+      - The book lists "melta grenades"; recorded as melta bombs, the only melta charge in the Armoury.
+      - His jump pack lets him Deep Strike where the mission allows it.
+
+  - id: shrikes-wing
+    name: Shrike's Wing
+    slot: HQ
+    slot_note: Raven Guard veterans that only Kayvaan Shrike may lead. The book gives the squad no slot of its own; it is treated here as part of Shrike's HQ choice, like a Command squad.
+    page: 46
+    led_by: [kayvaan-shrike]
+    unit_type: jump-infantry
+    profiles:
+      - {name: Space Marine, points: 51, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 4, max: 9, text: "4 to 9 Space Marines"}
+    equipment: [lightning-claws-pair, krak-grenades, frag-grenades, jump-pack]
+    rules: [usr.and-they-shall-know-no-fear, sm.strike-from-the-shadows, usr.infiltrate, usr.scouts, usr.stealth, unit-types.jump-infantry]
+    notes:
+      - May Deep Strike where the mission allows it.
+      - No Sergeant and no options are listed.
+      - The entry says "lightning claws"; recorded as a pair for each model.
+
+  # ------------------------------------------------------------------ Imperial Fists
+  - id: captain-lysander
+    name: Captain Lysander
+    epithet: First Captain of the Imperial Fists
+    slot: HQ
+    page: 47
+    special_character: true
+    unique: true
+    restrictions: {chapter: sm.chapter.imperial-fists, army_points_min: 1500, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Lysander, points: 170, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [terminator-armour, storm-shield, purity-seals]
+    unique_equipment: [{rule: sm.fist-of-dorn}]
+    options:
+      - {id: command-squad, kind: retinue, choices: [{unit: terminator-command-squad}]}
+    rules: [characters.types, sm.characters, sm.rites-of-battle, sm.fist-of-dorn, sm.teleport-assault]
+    unit_rules:
+      - id: sm.fist-of-dorn
+        title: The Fist of Dorn
+        page: 47
+        kind: unique_wargear
+        counts_as: [thunder-hammer, master-crafted-weapon]
+        summary: A master-crafted thunder hammer.
+        see_also: [assault.special-attacks]
+      - id: sm.teleport-assault
+        title: Teleport Assault
+        page: 47
+        summary: If an Imperial Fists army that includes Lysander chooses to bring its Terminators on by Deep Strike, a single Reserves roll is made for every Terminator unit in the army, and that roll may be re-rolled.
+        points:
+          - All the Terminators arrive in the same turn; each unit is still placed separately.
+          - Lysander leads the assault.
+        see_also: [battle.mission-special-rules]
+    notes:
+      - Imperial Fists armies of 1,500 points or more only, as an HQ choice.
+      - May not take anything from the Armoury.
+      - The extra Attack for Terminator armour is already in his profile.
+      - His Terminator Command squad is chosen as normal from the army list and may have other characters attached as usual.
+
+  # ------------------------------------------------------------------ Ultramarines
+  - id: chaplain-cassius
+    name: Chaplain Cassius
+    epithet: Ultramarines Master of Sanctity
+    slot: HQ
+    page: 48
+    special_character: true
+    unique: true
+    restrictions: {chapter: sm.chapter.ultramarines, army_points_min: 1500, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Cassius, points: 160, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, frag-grenades, crozius-arcanum, rosarius, terminator-honours, bionics]
+    options:
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+    rules: [characters.types, sm.characters, sm.honour-of-the-chapter, sm.litanies-of-hate, sm.tyranid-hunter, sm.great-knowledge]
+    unit_rules:
+      - id: sm.tyranid-hunter
+        title: Tyranid Hunter
+        page: 48
+        summary: Cassius and any Ultramarines squad he leads have Preferred Enemy against Tyranids.
+        see_also: [usr.preferred-enemy]
+      - id: sm.great-knowledge
+        title: Great Knowledge
+        page: 48
+        summary: Any Ultramarines unit within 6" of Cassius may re-roll a Morale check; the second roll stands.
+        points:
+          - The re-roll may be used on a check that was passed, to make the unit fall back on purpose.
+        see_also: [morale.morale-check, core.re-rolls]
+    notes:
+      - Ultramarines armies of 1,500 points or more only, as an HQ choice.
+      - No further equipment or wargear of any kind.
+      - The Terminator Honours bonus Attack is already in his profile.
+      - His Reclusiam Command squad is chosen as normal from the army list. The Terminator Command squad is left out because he has no Terminator armour.
+
+  - id: chief-librarian-tigurius
+    name: Tigurius
+    title: "Tigurius (Codex Space Marines 4th ed.)"
+    epithet: Chief Librarian of the Ultramarines
+    slot: HQ
+    page: 49
+    special_character: true
+    unique: true
+    restrictions: {chapter: sm.chapter.ultramarines, army_points_min: 1500, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Tigurius, points: 165, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, frag-grenades, krak-grenades]
+    unique_equipment: [{rule: sm.hood-of-hellfire}, {rule: sm.rod-of-tigurius}]
+    options:
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+      - {id: psychic-power, kind: psychic, text: "Uses any two Librarian psychic powers, at no points cost, chosen after deployment."}
+    rules: [characters.types, sm.characters, characters.psychic-powers, sm.tigurius-psychic-powers, sm.hood-of-hellfire, sm.rod-of-tigurius]
+    unit_rules:
+      - id: sm.tigurius-psychic-powers
+        title: Psychic Powers
+        page: 49
+        summary: Tigurius has any two of the Librarian psychic powers. They are picked after deployment rather than when the army is written.
+      - id: sm.hood-of-hellfire
+        title: Hood of Hellfire
+        page: 49
+        kind: unique_wargear
+        counts_as: [psychic-hood]
+        summary: Works as a psychic hood and also doubles the range of every psychic power Tigurius uses.
+      - id: sm.rod-of-tigurius
+        title: Rod of Tigurius
+        page: 49
+        kind: unique_wargear
+        counts_as: [force-weapon, master-crafted-weapon]
+        summary: A master-crafted force weapon.
+        see_also: [assault.special-attacks]
+    notes:
+      - Ultramarines armies of 1,500 points or more only, as an HQ choice.
+      - May not take anything from the Armoury.
+      - His Librarium Command squad is chosen as normal from the army list. The Terminator Command squad is left out because he has no Terminator armour.
+
+  - id: marneus-calgar
+    name: Marneus Calgar
+    title: "Marneus Calgar (Codex Space Marines 4th ed.)"
+    epithet: Lord Macragge, Chapter Master of the Ultramarines
+    slot: HQ
+    page: 52
+    special_character: true
+    unique: true
+    restrictions: {chapter: sm.chapter.ultramarines, army_points_min: 1500, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Calgar, points: 185, WS: 5, BS: 5, S: 4, T: 4, W: 4, I: 5, A: 4, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [artificer-armour, iron-halo, frag-grenades, krak-grenades, bionics, terminator-honours]
+    unique_equipment: [{rule: sm.gauntlets-of-ultramar}]
+    options:
+      - {id: terminator-armour, kind: swap, gives_up: [artificer-armour, iron-halo], takes: [terminator-armour], points: 0, effect: "May still join a Command squad in power armour, but then gives up Deep Strike"}
+      - {id: honour-guard, kind: retinue, choices: [{unit: ultramarines-honour-guard}]}
+    rules: [characters.types, sm.rites-of-battle, sm.gauntlets-of-ultramar, sm.pure-of-heart-and-strong-of-body]
+    unit_rules:
+      - id: sm.gauntlets-of-ultramar
+        title: The Gauntlets of Ultramar
+        page: 52
+        kind: unique_wargear
+        counts_as: [power-fist, master-crafted-weapon, storm-bolter]
+        pair: true
+        summary: A pair of master-crafted power fists with built-in bolters. The bolters shoot with the profile of one storm bolter and are not master-crafted.
+        see_also: [assault.special-attacks]
+      - id: sm.pure-of-heart-and-strong-of-body
+        title: Pure of Heart and Strong of Body
+        page: 52
+        summary: Calgar decides for himself whether he passes or fails any Morale check or Pinning test, and so does any unit he has joined.
+        points:
+          - This applies even where the rules would make the test fail automatically.
+        see_also: [morale.morale-check, weapons.pinning]
+    notes:
+      - Ultramarines armies of 1,500 points or more only, as an HQ choice.
+      - May not take anything from the Armoury.
+      - The Terminator Honours bonus Attack is already in his profile.
+      - The entry only mentions an Honour Guard Command squad as the squad he may lead, chosen as normal from its entry.
+      - The Save of 2+ applies in either armour. Swapping to Terminator armour costs nothing and loses the Iron Halo.
+
+  - id: ultramarines-honour-guard
+    name: Ultramarines Honour Guard
+    slot: HQ
+    limit: "0-1"
+    slot_note: Takes the place of the Command squad of one character in an Ultramarines army and counts as part of that character's HQ choice. It always includes the Ancient and the Chapter Champion.
+    page: 51
+    restrictions: {chapter: sm.chapter.ultramarines}
+    led_by: [marneus-calgar, commander, chaplain, librarian]
+    led_by_note: Calgar is named in his own entry. The others follow from the squad being a Command squad; the book does not list them one by one.
+    unit_type: infantry
+    profiles:
+      - {name: Ancient, points: 80, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 9, Sv: "2+"}
+      - {name: Champion, points: 75, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 3, Ld: 9, Sv: "2+"}
+      - {name: Honour Guard, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 4, max: 9, text: "Ancient, Chapter Champion and 2-7 Honour Guards"}
+    composition:
+      - {profile: Ancient, min: 1, max: 1}
+      - {profile: Champion, min: 1, max: 1}
+      - {profile: Honour Guard, min: 2, max: 7}
+    equipment: [bolter, purity-seals, frag-grenades, krak-grenades, terminator-honours]
+    equipment_exceptions:
+      - {who: Ancient, equipment: [bolter, purity-seals, frag-grenades, krak-grenades, terminator-honours, artificer-armour]}
+      - {who: Champion, equipment: [bolter, purity-seals, frag-grenades, krak-grenades, terminator-honours, artificer-armour]}
+    unique_equipment:
+      - {rule: sm.axe-of-ultramar}
+      - {rule: sm.banner-of-macragge, who: Ancient}
+      - {rule: sm.honour-blades, who: Champion}
+    transport:
+      - {unit: razorback, requires: {size_max: 6, counting: attached characters}}
+      - {unit: rhino, requires: {size_max: 10}}
+      - {unit: land-raider, requires: {size_max: 10}}
+    rules: [usr.and-they-shall-know-no-fear, sm.axe-of-ultramar, sm.banner-of-macragge, sm.honour-blades, sm.honour-guard-characters]
+    unit_rules:
+      - id: sm.axe-of-ultramar
+        title: Axe of Ultramar
+        page: 51
+        kind: unique_wargear
+        counts_as: [power-weapon]
+        summary: The Honour Guard's axe is a power weapon.
+        see_also: [assault.special-attacks]
+      - id: sm.banner-of-macragge
+        title: Banner of Macragge
+        page: 51
+        kind: unique_wargear
+        counts_as: [chapter-banner]
+        summary: Carried by the Ancient; it is a Chapter banner.
+      - id: sm.honour-blades
+        title: Honour Blades
+        page: 51
+        kind: unique_wargear
+        counts_as: [power-weapon, master-crafted-weapon]
+        summary: The Chapter Champion's paired blades give +1 Attack (as an extra close combat weapon), count as a master-crafted power weapon and give a 4+ invulnerable save in close combat.
+        see_also: [assault.two-weapons, assault.special-attacks]
+      - id: sm.honour-guard-characters
+        title: Ancient and Chapter Champion
+        page: 51
+        summary: The Ancient and the Chapter Champion are treated as independent characters for the purposes of close combat.
+        see_also: [characters.assault]
+    notes:
+      - Ultramarines armies only. One Command squad in the army may be an Honour Guard.
+      - The Terminator Honours bonus Attack is already in the profiles.
+      - The book does not say whether the Champion's 3 Attacks already include the +1 from the Honour Blades, whether he keeps his Axe alongside them, or whether the Banner of Macragge uses up the army's one relic.
+      - And They Shall Know No Fear is listed by the same convention as the other squads in this faction; the entry itself does not print it.
+
+  - id: tyrannic-war-veterans
+    name: Tyrannic War Veterans
+    slot: Elites
+    page: 50
+    restrictions: {chapter: sm.chapter.ultramarines}
+    unit_type: infantry
+    profiles:
+      - {name: Sergeant, points: 32, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Space Marine, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolter, frag-grenades, krak-grenades, purity-seals]
+    equipment_exceptions:
+      - {who: Sergeant, equipment: [bolter, frag-grenades, krak-grenades, purity-seals, terminator-honours]}
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: flamer, kind: swap, who: {models: 1}, gives_up: [bolter], takes: [flamer], points: 6}
+      - {id: heavy-bolter, kind: swap, who: {models: 1}, gives_up: [bolter], takes: [heavy-bolter], points: 10}
+      - {id: squad-honours, kind: add, who: any, takes: [terminator-honours], points_per_model: 10}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Sergeant}}
+    transport:
+      - {unit: razorback, requires: {size_max: 6}}
+      - {unit: rhino, requires: {size_max: 10}}
+    rules: [usr.and-they-shall-know-no-fear, usr.preferred-enemy, usr.counter-attack, sm.hellfire-rounds, sm.krak-grenade-assault]
+    unit_rules:
+      - id: sm.hellfire-rounds
+        title: Special Ammunition (Hellfire rounds)
+        page: 50
+        summary: The squad's heavy bolter may fire a single Hellfire round instead of its normal profile. The round wounds on 2+ whatever the target's Toughness.
+        profile: {range: 36, S: 5, AP: 4, type: "Heavy 1, Blast"}
+        see_also: [weapons.blast]
+      - id: sm.krak-grenade-assault
+        title: Krak Grenades
+        page: 50
+        summary: In close combat a model may attack with a krak grenade instead of its normal attacks. It makes one attack only, hitting on 6+ (3+ against a Preferred Enemy), at Strength 6 with no armour save allowed.
+        points:
+          - The single attack is not increased by the model's Attacks, by charging or by a second weapon.
+        see_also: [assault.attacks, usr.preferred-enemy]
+    notes:
+      - Ultramarines armies only, as an Elites choice. No minimum army size is given.
+      - Preferred Enemy is against Tyranids.
+      - The Sergeant's Terminator Honours are already in his profile and price. The +10 point Terminator Honours are for the other Space Marines.
+      - No drop pod is offered in the entry.
+      - And They Shall Know No Fear is listed by the same convention as the other squads in this faction; the entry itself does not print it.
+
+# Honour Guards in normal squads (p. 51). In an Ultramarines army, up to one model in any Command,
+# Tactical or Devastator squad may be replaced by an Honour Guard, who keeps the Honour Guard
+# profile and equipment from the entry above.
+squad_upgrades:
+  - id: honour-guard-in-squad
+    page: 51
+    restrictions: {chapter: sm.chapter.ultramarines}
+    applies_to: [command-squad, tactical-squad, devastator-squad]
+    kind: upgrade
+    who: {models: 1}
+    becomes: Honour Guard
+    uses_profile: {unit: ultramarines-honour-guard, name: Honour Guard}
+    equipment: [bolter, purity-seals, frag-grenades, krak-grenades, terminator-honours]
+    unique_equipment: [{rule: sm.axe-of-ultramar}]
+    points: 30
+    unclear: true
+    points_note: Printed as "+30 points" for replacing a Space Marine. Whether this is added to the replaced model's own cost or is the Honour Guard's full price of 30 is not stated; it is recorded as +30.

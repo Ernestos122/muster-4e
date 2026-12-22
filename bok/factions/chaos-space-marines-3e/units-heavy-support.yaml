@@ -1,0 +1,198 @@
+# Chaos Space Marines Heavy Support (Codex Chaos Space Marines 1999, pp. 16-18). All numbers read from page images
+# (168 dpi crops of every profile table) and checked against the OCR text. See units-hq.yaml for the extra fields.
+_tank_upgrades: &tank_upgrades [dozer-blade, extra-armour, havoc-launcher, pintle-combi-bolter, searchlight, smoke-launchers]
+units:
+  - id: chaos-havocs
+    name: Chaos Havocs
+    title: "Chaos Havocs (Codex Chaos Space Marines 1999)"
+    slot: Heavy Support
+    page: 16
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - id: pistol-and-ccw
+        kind: swap
+        who: any
+        gives_up: [bolter]
+        takes: [bolt-pistol, close-combat-weapon]
+        points: 0
+        unclear: true
+        note: 'Printed "Bolter or bolt pistol & close combat weapon". Reading used: a bolter, or a bolt pistol with a close combat weapon. The Q&A for the later printing reads the same words as a close combat weapon plus either gun.'
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 3}
+        choices: [{item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: heavy-bolter, points: 15}, {item: lascannon, points: 35}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csm3.aspiring-champion]
+    notes:
+      - Up to three heavy weapons, each dearer than in a Chaos Space Marine squad (20/20/15/35 against 10/10/5/15).
+      - No special weapons and no grenade options are printed.
+      - The book does not say which weapon a heavy weapon replaces.
+
+  - id: noise-marines
+    name: Noise Marines
+    title: "Noise Marines (Codex Chaos Space Marines 1999)"
+    slot: Heavy Support
+    also_slot: [{slot: Troops, requires: {army_leader: chaos-lord, leader_mark: csm3.mark.slaanesh}}]
+    page: 17
+    unit_type: infantry
+    god: slaanesh
+    profiles:
+      - {name: Chaos Space Marine, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [sonic-blaster]
+    options:
+      - id: sonic-weapon
+        kind: swap
+        who: {models: 3}
+        choices: [{item: blastmaster, points: 20}, {item: doom-siren, points: 5}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, gives_up: [sonic-blaster], takes: [bolt-pistol, close-combat-weapon, doom-siren], points: 15, unlocks: armoury}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csm3.troop-choice, csm3.fearless, csm3.aspiring-champion]
+    notes:
+      - Heavy Support, or Troops as well when the army's Chaos Lord has the Mark of Slaanesh.
+      - The profile prints Attacks 1; the Mark of Slaanesh's +1 Attack is not shown and the entry does not mention the Mark.
+      - The book does not say whether a Blastmaster or Doom Siren replaces the sonic blaster. A Doom Siren is fired instead of another weapon (p. 28), which suggests it is carried as well.
+      - The Aspiring Champion comes with a bolt pistol, close combat weapon and Doom Siren.
+      - A squad Doom Siren is +5 points; a character buys one for 15 in the Armoury.
+      - Retinue for a Chaos Lord with the Mark of Slaanesh (5-9 models, any number of champions).
+
+  - id: obliterator-cult
+    name: Obliterator Cult
+    title: "Obliterator Cult (Codex Chaos Space Marines 1999)"
+    printed_name: Chaos Obliterators
+    slot: Heavy Support
+    limit: "0-1"
+    page: 17
+    unit_type: infantry
+    profiles:
+      - {name: Obliterator, printed_name: Obliterators, points: 60, WS: 4, BS: 4, S: 5, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 3, max: 6}
+    equipment: [body-weapons]
+    options: []
+    rules: [csm3.fearless, csm3.body-weapons, csm3.deep-strike, csm3.may-not-charge]
+    unit_rules:
+      - id: csm3.body-weapons
+        title: Body Weapons
+        page: 17
+        summary: Obliterators create the weapon they need each Shooting and Assault phase from the list below. Heavy weapons can only be formed if the squad did not move in its Movement phase.
+        weapons: [assault-cannon, heavy-bolter, lascannon, multi-melta, twin-linked-storm-bolter, flamer, twin-linked-meltagun, power-weapon, power-fist]
+        points:
+          - Apart from twin-linked storm bolters and the close combat weapons, no two models may use the same kind of weapon in the same turn.
+          - No bonus Attack for carrying several close combat weapons; it is already in the profile.
+      - id: csm3.may-not-charge
+        title: May Not Charge
+        page: 17
+        summary: Obliterators may not charge or move in the Assault phase. If they beat an opponent they do not pursue and must consolidate.
+    notes:
+      - The header reads "0-1 Chaos Obliterators" and the cost column "Points" (60 each); the same unit as the later printing's Obliterator Cult, here in Heavy Support.
+      - Which of the listed weapons count as "heavy weapon equivalents" is left to their normal weapon type.
+      - No Aspiring Champion, options or Rhino.
+
+  - id: chaos-dreadnought
+    name: Chaos Dreadnought
+    title: "Chaos Dreadnought (Codex Chaos Space Marines 1999)"
+    slot: Heavy Support
+    page: 18
+    unit_type: vehicle
+    vehicle: {points: 75, front: 12, side: 12, rear: 10, WS: 4, BS: 4, S: "6 (10)", I: 4, A: 3, type: [walker], crew: One Chaos Space Marine}
+    equipment: [dreadnought-close-combat-weapon, twin-linked-bolter]
+    options:
+      - id: second-arm
+        kind: add
+        required: true
+        choices:
+          - {item: twin-linked-autocannon, points: 35}
+          - {item: twin-linked-lascannon, points: 50}
+          - {item: twin-linked-heavy-bolter, points: 30}
+          - {item: multi-melta, points: 40}
+          - {item: plasma-cannon, points: 40}
+      - {id: heavy-flamer, kind: swap, gives_up: [twin-linked-bolter], takes: [heavy-flamer], points: 12}
+      - id: missile-launcher
+        kind: swap
+        gives_up: [dreadnought-close-combat-weapon]
+        takes: [missile-launcher]
+        points: 10
+        stat_set: {A: 2}
+      - id: vehicle-upgrades
+        kind: armoury
+        list: vehicle_upgrades
+        allowed: [havoc-launcher]
+        unclear: true
+        note: 'The entry allows "any of the vehicle upgrades and Gifts allowed" from the Armoury, but the Armoury list is headed "all Chaos vehicles, apart from bikes and Dreadnoughts". Reading used: of the upgrades only the Havoc missile launcher, which its description gives to Dreadnoughts; gifts as below.'
+      - {id: vehicle-gift, kind: armoury, list: vehicle_gifts, max: 1, allowed: [daemonic-possession, nurgle-infestation, coruscating-warp-flame, warp-amp]}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, csm3.fire-frenzy]
+    unit_rules:
+      - id: csm3.fire-frenzy
+        title: Fire Frenzy
+        page: 18
+        summary: Roll a D6 for the Dreadnought before it shoots.
+        table:
+          columns: [d6, result]
+          rows:
+            - ["1", "Blood Rage. It does not shoot. It moves D6\" toward the nearest enemy, stopping 1\" short of any enemy model. If that brings it within 6\" of the enemy it must charge in the Assault phase, with double Attacks (6 instead of 3) for that phase. An immobilised Dreadnought treats this as a 6."]
+            - ["2-5", "Shoots normally."]
+            - ["6", "Fire Frenzy. It fires every weapon twice and may not move in the Assault phase. Roll all the hits, then give one hit to each model in turn, starting with the model nearest the Dreadnought, friend or foe, and working outward; models in close combat can be hit. The Chaos player chooses the order of the hits. Hits left over when targets run out are lost. A Dreadnought in base contact with an enemy treats this as a 1."]
+    notes:
+      - The Dreadnought costs 75 points plus a compulsory weapon for its second arm.
+      - Its close combat weapon has a built-in twin-linked bolter, which may become a heavy flamer.
+      - Replacing the close combat weapon with a missile launcher cuts Attacks to 2. The book does not say what happens to the built-in bolter or the doubled Strength.
+      - The Destroyer gift is for Land Raiders, Predators and Rhinos only, so it is left out here.
+
+  - id: chaos-predator
+    name: Chaos Predator
+    title: "Chaos Predator (Codex Chaos Space Marines 1999)"
+    slot: Heavy Support
+    page: 18
+    unit_type: vehicle
+    vehicle: {points: 85, front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+    equipment: []
+    options:
+      - id: turret
+        kind: add
+        required: true
+        choices: [{item: twin-linked-lascannon, points: 35}, {item: autocannon, points: 15}]
+      - id: sponsons
+        kind: add
+        text: Two side sponsons, each with one weapon from the list.
+        choices: [{item: heavy-bolter, count: 2, points: 10}, {item: lascannon, count: 2, points: 25}]
+        unclear: true
+        note: "The book does not say whether +10 and +25 are for the pair or for each sponson, or whether the two may differ. Reading used: a matching pair at the printed price, as in the later printing's data."
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *tank_upgrades}
+      - {id: vehicle-gift, kind: armoury, list: vehicle_gifts, max: 1, allowed: [daemonic-possession, destroyer, nurgle-infestation, coruscating-warp-flame, warp-amp]}
+    notes:
+      - The 85 points buys the hull only; a turret weapon must be added, so the cheapest Predator is 100 points.
+      - No crew line is printed for the Predator.
+
+  - id: chaos-land-raider
+    name: Chaos Land Raider
+    title: "Chaos Land Raider (Codex Chaos Space Marines 1999)"
+    slot: Heavy Support
+    page: 18
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Chaos Space Marines, transport: 10}
+    vehicle_missing:
+      placeholder: true
+      provisional: true
+      fire_points: 0
+      access_points: "Front ramp and one hatch on each side of the hull (3)"
+      basis: "bok: chaos-space-marines units-heavy-support.yaml (the 2002 codex's Chaos Land Raider)"
+      needs: "Nothing to rescan: the 1999 codex does not print fire or access points. Confirm you are happy to use the 2002 values."
+    equipment: [twin-linked-lascannon, twin-linked-lascannon, twin-linked-heavy-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *tank_upgrades}
+      - {id: vehicle-gift, kind: armoury, list: vehicle_gifts, max: 1, allowed: [daemonic-possession, destroyer, nurgle-infestation, coruscating-warp-flame, warp-amp]}
+    notes:
+      - Carries up to ten Chaos Space Marines or five Chaos Space Marine Terminators.
+      - Always a Heavy Support choice here; the book offers it to no squad as a dedicated transport.
+      - Daemonic Possession removes its transport capacity.

@@ -1,0 +1,91 @@
+# Cityfighting Imperial Guard Troops (Chapter Approved 2003, pp. 32-33). Numbers read from the page images;
+# both profile tables re-read on 2.5x crops.
+units:
+  - id: cityfighting-infantry-squad
+    name: Cityfighting Infantry Squad
+    slot: Troops
+    min_per_army: 1
+    limit: "1+"
+    page: 33
+    unit_type: infantry
+    profiles:
+      - {name: Guardsman, points: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Sergeant, points: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Veteran Sergeant, printed_name: Vet. Sergeant, points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 20, text: "One Sergeant and 4-19 Imperial Guardsmen"}
+    composition:
+      - {profile: Sergeant, min: 1, max: 1}
+      - {profile: Guardsman, min: 4, max: 19}
+    equipment: [lasgun]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: []
+        gives_up_note: Not stated in the article.
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 8}, {item: plasma-gun, points: 8}, {item: grenade-launcher, points: 8}]
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Guardsman
+        choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: lascannon, points: 20}, {item: autocannon, points: 15}, {item: mortar, points: 15}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 25}
+    rules: [cfg.cityfight-veterans, ig3.heavy-weapon-teams]
+    notes:
+      - At least one must be taken. Bought singly, not as part of a platoon.
+      - The Veteran Sergeant's Armoury allowance is 25 points (cfg.cityfight-veterans).
+      - No transport option is printed.
+
+  - id: ganger-militia
+    name: Ganger Militia
+    slot: Troops
+    min_per_army: 1
+    limit: "1+"
+    page: 32
+    unit_type: infantry
+    profiles:
+      - {name: Hive Ganger, points: 4, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 5, Sv: "-"}
+      - {name: Gang Leader, points: 35, WS: 4, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 8, Sv: "-"}
+    size: {min: 6, max: 21, text: "One Gang Leader and 5-20 Gangers"}
+    composition:
+      - {profile: Gang Leader, min: 1, max: 1}
+      - {profile: Hive Ganger, min: 5, max: 20}
+    equipment: []
+    equipment_note: "Each model counts as armed with one of: laspistol or autopistol plus close combat weapon; shotgun; lasgun; autogun. Weapons may be mixed within the unit, at no cost."
+    options:
+      - id: basic-weapon
+        kind: choice
+        who: all
+        per_model: true
+        choices: [{items: [laspistol, close-combat-weapon], points: 0}, {items: [autopistol, close-combat-weapon], points: 0}, {item: shotgun, points: 0}, {item: lasgun, points: 0}, {item: autogun, points: 0}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 8}, {item: heavy-stubber, points: 8}, {item: grenade-launcher, points: 8}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        note: "A different model from the one with the special weapon. No two-man crew is asked for."
+        choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: lascannon, points: 20}, {item: plasma-cannon, points: 20}]
+      - {id: leader-armoury, kind: armoury, who: {named: Gang Leader}, officers_only_items: true, wargear_points_cap: 25, note: "May take items normally reserved for Officers. The 25-point cap is the army-wide rule."}
+    rules: [cfg.no-chimera, cfg.cityfight-veterans]
+    notes:
+      - At least one must be taken.
+      - No armour save is printed for either profile.
+      - "Same unit as steel-legion/hive-gang-militia (Codex Armageddon p. 30): profiles and prices are identical."
+
+  - id: armoured-fist-squad
+    name: Armoured Fist Squad
+    title: "Armoured Fist Squad (Chapter Approved 2003)"
+    slot: Troops
+    limit: "0-1"
+    page: 31
+    inherits: armoured-fist-squad
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      limit_note: The parent ties Armoured Fist squads to Infantry Platoons, which this list does not have; here one in the whole army.
+      rules_added: [cfg.cityfight-veterans]

@@ -1,0 +1,15 @@
+# Cursed Founding Fast Attack (Chapter Approved 2004, p. 5).
+_cf: &cf {rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods], rules_added: [cf.ill-fated, cf.chapter-traits]}
+units:
+  - id: assault-squad
+    name: Assault Squad
+    title: "Assault Squad (Chapter Approved 2004)"
+    slot: Fast Attack
+    page: 5
+    inherits: assault-squad
+    changes: *cf
+    unclear: true
+    notes:
+      - The box does not mark this entry as coming from Codex Space Marines, but the article prints no entry of its own. The parent's is used.
+      - One of the two units that take Ossific Blades in a Black Dragons army.
+  - {id: bike-squadron, name: Bike Squadron, title: "Bike Squadron (Chapter Approved 2004)", slot: Fast Attack, page: 5, limit: "0-1", inherits: bike-squadron, changes: {limit_added: "0-1", rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods], rules_added: [cf.ill-fated, cf.chapter-traits]}}

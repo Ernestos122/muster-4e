@@ -1,0 +1,8 @@
+# Items named in the unit entries of the 3rd edition rulebook Imperial Guard list (printed pp. 236-245).
+items:
+  - {id: frag-grenades, name: Frag grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: sword, name: Sword, summary: "A close combat weapon."}
+  - {id: chainsword, name: Chainsword, summary: "A close combat weapon."}
+  - {id: regimental-standard, name: Regimental standard, page: 238, summary: "See igr.regimental-standard."}
+  - {id: smoke-launchers, name: Smoke launcher, summary: "Vehicle upgrade, +3 points.", see_also: [vehicles.smoke-launchers]}

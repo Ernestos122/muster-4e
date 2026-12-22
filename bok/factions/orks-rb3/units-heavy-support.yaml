@@ -1,0 +1,50 @@
+# Orks Heavy Support (3rd edition rulebook list, printed p. 253). Read from the page image, checked against the summary on p. 247.
+_nobz_list: &nobz_list [power-claw, big-choppa, frag-and-krak-stikkbombz, slugga-and-choppa, shoota, big-shoota, eavy-armour, mega-armour]
+_dread_guns: &dread_guns [{item: rokkit-launcha, points: 5}, {item: big-shoota, points: 8}, {item: skorcha, points: 5}]
+units:
+  - id: big-gunz-battery
+    name: Big Gunz Battery
+    title: "Big Gunz Battery (3rd ed. rulebook list)"
+    printed_name: Big Gunz
+    slot: Heavy Support
+    limit: "0-2"
+    page: 253
+    unit_type: artillery
+    profiles:
+      - {name: Big Gun Krew, printed_name: Krew, points: 30, points_note: "per big gun, including its two Gretchin krew", WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
+      - {name: Slaver/Mek, points: "+9", upgrade_cost: 9, upgrade_only: true, added_model: true, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 1, max: 3, counts: big gunz, text: "1-3 big gunz, each with 2 Gretchin krew"}
+    composition:
+      - {profile: Big Gun Krew, per_gun: 2, extra_per_gun_max: 3}
+      - {profile: Slaver/Mek, min: 0, max: 1}
+    equipment: [big-gun]
+    options:
+      - {id: gun-type, kind: choose, who: all, required: true, choices: [{item: lobba, points: 0}, {item: zzap-gun, points: 0}]}
+      - {id: extra-krew, kind: add_model, per_gun_max: 3, adds: Big Gun Krew, text: "up to 3 extra Grot krew per gun", points_per_model: 3}
+      - {id: slaver-or-mek, kind: add_model, who: {models: 1}, adds: Slaver/Mek, text: "add a Slaver or a Mek with one choice from the Ork Nobz Wargear List", points: 9, unlocks: armoury, max_items: 1, allowed: *nobz_list}
+      - {id: slaver-or-mek-weapons, kind: choose, who: {named: Slaver/Mek}, required: true, requires: {option: slaver-or-mek}, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+    rules: [unit-types.artillery, orr.big-gunz-enemy-fire, orr.zzap, orr.gretchin, orr.nobz-wargear-list]
+    notes:
+      - Every gun in a battery is the same type, lobbas or Zzap weapons. Both cost the same.
+      - 30 points is read as the price of one gun with its two krew (see judgement_calls in faction.yaml).
+      - The krew are Gretchin and carry no weapons of their own in the entry.
+
+  - id: ork-dreadnought
+    name: Ork Dreadnought
+    title: "Ork Dreadnought (3rd ed. rulebook list)"
+    printed_name: Dreadnought
+    slot: Heavy Support
+    page: 253
+    unit_type: vehicle
+    vehicle: {points: 70, points_note: plus the cost of its weapons, front: 12, side: 12, rear: 10, WS: 4, BS: 2, S: "5(10)", I: 2, A: "2(3)", type: [walker], crew: One Ork}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon]
+    options:
+      - {id: main-weapon-1, kind: add, required: true, choices: *dread_guns}
+      - {id: main-weapon-2, kind: add, required: true, choices: *dread_guns}
+      - {id: extra-weapon-1, kind: swap, gives_up: [dreadnought-close-combat-weapon], choices: *dread_guns, effect: "Attacks drop to the basic 2; weapons count as linked"}
+      - {id: extra-weapon-2, kind: swap, gives_up: [dreadnought-close-combat-weapon], choices: *dread_guns, requires: {option: extra-weapon-1}, effect: "Strength drops to the basic 5; weapons count as linked"}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, orr.dreadnought-arms]
+    notes:
+      - The two guns may be the same or different, so the lowest cost is 80 points.
+      - Not in the list's summary (it has no vehicle lines); the profile is from the entry alone.

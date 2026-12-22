@@ -1,0 +1,70 @@
+# Tau Empire Troops (Codex Tau Empire, printed pp. 36-37). All numbers read from the page images
+# and checked against the summary on p. 48. The Devilfish is in transports.yaml.
+units:
+  - id: fire-warrior-team
+    name: Fire Warrior Team
+    tau_name: "Shas'la"
+    slot: Troops
+    limit: "1+"
+    page: 36
+    race: tau
+    unit_type: infantry
+    profiles:
+      - {name: "Shas'la", points: 10, WS: 2, BS: 3, S: 3, T: 3, W: 1, I: 2, A: 1, Ld: 7, Sv: "4+"}
+      - {name: "Shas'ui", points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 2, BS: 3, S: 3, T: 3, W: 1, I: 2, A: 2, Ld: 8, Sv: "4+"}
+    size: {min: 6, max: 12, text: "6-12 Fire Warriors"}
+    equipment: [pulse-rifle]
+    options:
+      - {id: pulse-carbines, kind: swap, who: any, gives_up: [pulse-rifle], takes: [pulse-carbine], points: 0}
+      - {id: photon-grenades, kind: add, who: all, takes: [photon-grenades], points_per_model: 1}
+      - {id: emp-grenades, kind: add, who: all, takes: [emp-grenades], points_per_model: 3}
+      - {id: shasui, kind: upgrade, who: {models: 1}, becomes: "Shas'ui", points: 10, unlocks: infantry_wargear}
+      - {id: shasui-wargear, kind: armoury, who: {named: "Shas'ui"}, list: infantry_wargear, requires: {option: shasui}, text: "may take up to 100 points from the Infantry Wargear list"}
+      - {id: shasui-markerlight, kind: add, who: {named: "Shas'ui"}, takes: [markerlight], points: 10, requires: {option: shasui}}
+    transport:
+      - {unit: devilfish, requires: {size_max: 12, counting: drones}}
+    rules: [tau.compulsory-choices, tau.drones]
+
+  - id: kroot-carnivore-squad
+    name: Kroot Carnivore Squad
+    slot: Troops
+    page: 37
+    race: kroot
+    unit_type: infantry
+    profiles:
+      - {name: Kroot, points: 7, WS: 4, BS: 3, S: 4, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "-"}
+      - {name: Shaper, points: "+21", upgrade_cost: 21, upgrade_only: true, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 8, Sv: "6+", printed: {Sv: "6"}}
+      - {name: Kroot Hound, points: 6, WS: 4, BS: 0, S: 4, T: 3, W: 1, I: 5, A: 2, Ld: 7, Sv: "-"}
+      - {name: Krootox Rider, points: 35, WS: 4, BS: 3, S: 6, T: 3, W: 3, I: 3, A: 3, Ld: 7, Sv: "-"}
+    size: {min: 10, max: 35, text: "10-20 Kroot, 0-12 Kroot Hounds and 0-3 Krootox Riders"}
+    composition:
+      - {profile: Kroot, min: 10, max: 20}
+      - {profile: Kroot Hound, min: 0, max: 12}
+      - {profile: Krootox Rider, min: 0, max: 3}
+    equipment: [kroot-rifle]
+    equipment_by_profile:
+      Kroot: [kroot-rifle]
+      Shaper: [kroot-rifle]
+      Kroot Hound: [ferocious-fangs]
+      Krootox Rider: [kroot-gun]
+    options:
+      - {id: shaper, kind: upgrade, who: {models: 1}, from_profile: Kroot, becomes: Shaper, points: 21}
+      - {id: armour, kind: add, who: all, effect: "6+ armour save", points_per_model: 1, requires: {option: shaper}}
+      - id: shaper-weapon
+        kind: swap
+        who: {named: Shaper}
+        gives_up: [kroot-rifle]
+        choices: [{item: pulse-rifle, points: 5}, {item: pulse-carbine, points: 5}]
+        requires: {option: shaper}
+    rules: [tau.fieldcraft, usr.infiltrate]
+    unit_rules:
+      - id: tau.fieldcraft
+        title: Fieldcraft
+        page: 37
+        summary: In woods and jungles Kroot add 1 to their cover save, need no Difficult Terrain test (they always move up to 6"), and can see and shoot through 12" of that terrain, not 6".
+        see_also: [movement.difficult-terrain, shooting.cover-saves, shooting.area-terrain]
+    notes:
+      - Infiltrate is lost if the squad includes a Krootox Rider.
+      - The 6+ armour save is bought for the whole squad and only if it has a Shaper. The summary shows it as "-/6" for Kroot, Hounds and Krootox Riders.
+      - The Shaper's save is printed as "6" in both the entry and the summary; read as 6+.
+      - The Shaper replaces one of the 10-20 Kroot.

@@ -1,0 +1,199 @@
+# Space Wolves wargear rules (Codex Space Wolves, p. 15; Iron Wolf amulet p. 6; Armoury notes p. 14;
+# one-line reminders from the summary, p. 31). Plain-words summaries.
+# Items not listed here use the parent entry in factions/space-marines/wargear.yaml.
+# Several items are defined by the book as "the same effect as" a Space Marine item; same_as gives the
+# parent item id, and the effect was checked against the 1998 Codex Space Marines page images (pp. 34-35).
+items:
+  - id: belt-of-russ
+    name: Belt of Russ
+    page: 15
+    same_as: iron-halo
+    summary: A protective field that works exactly like an Iron Halo - a 4+ invulnerable save that may be used instead of the armour save.
+    points:
+      - One per army.
+    see_also: [shooting.invulnerable-saves]
+
+  - id: iron-wolf-amulet
+    name: Iron Wolf amulet
+    page: 6
+    same_as: iron-halo
+    summary: Carried by every Wolf Priest. Works like an Iron Halo - a 4+ invulnerable save that may be used instead of the armour save.
+    note: Not sold in the Armoury, so it is not counted against the one-per-army limit on the Belt of Russ.
+    see_also: [shooting.invulnerable-saves]
+
+  - id: chooser-of-the-slain
+    name: Chooser of the Slain
+    page: 15
+    summary: A mechanical familiar for a Rune Priest. Each enemy unit that wants to set up as Infiltrators must first roll 4+ on a D6, and the Rune Priest counts as having an extra close combat weapon.
+    points:
+      - Roll separately for every infiltrating unit.
+      - The extra weapon gives +1 Attack, but not if he already has a second hand weapon.
+    see_also: [usr.infiltrate, assault.two-weapons]
+
+  - id: fang-of-morkai
+    name: Fang of Morkai
+    page: 15
+    same_as: reductor
+    summary: The Wolf Priest's reductor. In a game decided by Victory Points, the Space Wolves player gets 1 Victory Point back for each Space Wolf killed, provided the bearer is alive at the end.
+    basis: "Effect read from the 1998 Codex Space Marines reductor (codex-space-marines-3e p. 35) and this book's summary (p. 31); the 4th edition parent gives the reductor no rule of its own."
+    see_also: [battle.victory-points]
+
+  - id: frost-blade
+    name: Frost blade or frost axe
+    page: 15
+    summary: A power weapon that also adds +1 to the user's Strength.
+    see_also: [assault.special-attacks]
+
+  - id: great-company-banner
+    name: Great Company banner
+    page: 15
+    summary: Carried only by a Wolf Guard in the Wolf Lord's bodyguard. It adds +1 to the Space Wolves' combat result in any assault within 6", and once per battle it can be raised to give every Space Wolf within 2D6" +1 Attack for the rest of that turn.
+    points:
+      - If the bearer is killed in close combat the model that killed him captures the banner, and his side gets the combat result bonus from then on.
+      - The +1 Attack may be called in either player's turn.
+      - Only in armies of 2,000 points or more; together with the Wolf Helm of Russ only at 3,000 points or more.
+    edition_note: The book says it works as a Chapter Banner. That meant the 1998 banner (a sacred standard and a holy relic in one), which is the effect given here and on the book's summary page. The 4th edition parent chapter-banner works differently and is not used.
+    basis: "library: codex-space-marines-3e p. 34 (page image), confirmed by this book's summary, p. 31"
+    see_also: [assault.results]
+
+  - id: healing-potions-and-balms
+    name: Healing potions and balms
+    page: 15
+    summary: Each turn, a unit the Wolf Priest has joined ignores its first failed saving throw.
+    points:
+      - No use against Instant Death or against hits that allow no save.
+      - Cannot be used while the Wolf Priest is in base contact with an enemy, and never on the Wolf Priest himself.
+      - Does not cover a failed 5+ invulnerable save from Terminator armour (Q&A).
+    see_also: [shooting.saves, shooting.instant-death]
+
+  - id: mark-of-the-wulfen
+    name: Mark of the Wulfen
+    page: 15
+    summary: One Wolf Guard in the army may bear it. He fights alone as an independent character and turns into a raging beast in close combat.
+    points:
+      - He may stand near other units but can never join one.
+      - No Terminator armour, jump pack or bike.
+      - "In close combat: +D3 Attacks, and he always hits on 3+ whatever the enemy's Weapon Skill. Enemies always hit him on 3+ as well."
+      - He automatically passes Morale checks and Pinning tests, and ignores anything that would force him to fall back automatically.
+      - A Wolf Guard Battle Leader may not take it (Q&A).
+    edition_note: His immunity to Morale and Pinning is close to Fearless, but the book does not use that name.
+    see_also: [characters.types, usr.fearless, assault.to-hit]
+
+  - id: runic-armour
+    name: Runic armour
+    page: 15
+    same_as: artificer-armour
+    summary: Works like artificer armour - the wearer's armour save becomes 2+.
+
+  - id: runic-staff
+    name: Runic staff
+    page: 15
+    same_as: psychic-hood
+    summary: A Rune Priest's staff that works like a psychic hood. After an enemy psyker passes a Psychic test the Rune Priest may contest it - each rolls a D6 and adds Leadership, and if the Rune Priest's total is higher the power is cancelled.
+    points:
+      - It is also a single-handed weapon (Q&A).
+    see_also: [characters.psychic-powers]
+
+  - id: rune-weapon
+    name: Runic weapon
+    page: 15
+    same_as: force-weapon
+    summary: Works like a force weapon. It ignores armour saves, and if it wounds a living enemy the Rune Priest may take a Psychic test to kill one such model outright.
+    note: Printed as "Rune weapon" in the Armoury and "Runic Weapon" in the wargear section.
+    see_also: [assault.special-attacks, characters.psychic-powers]
+
+  - id: runic-charm
+    name: Runic charm
+    page: 15
+    summary: Once per battle the model may re-roll one failed armour save.
+    points:
+      - Not usable on the 5+ invulnerable save of Terminator armour (Q&A).
+
+  - id: wolf-helm-of-russ
+    name: Wolf Helm of Russ
+    page: 15
+    same_as: holy-relic
+    summary: Works like a holy relic. Once per battle, in either player's turn, the bearer may reveal it and every Space Wolf within 2D6" gains +1 Attack for the rest of that turn.
+    points:
+      - Under the 1998 holy relic rule the bearer may not move in the turn he reveals it.
+      - One per army, and only in armies of 2,000 points or more.
+    basis: "Holy relic effect read from codex-space-marines-3e p. 34 (page image); the parent holy-relic matches it"
+    title: What the Wolf Helm of Russ does
+    unclear: true
+    note: The wargear page says it works as a holy relic, and the Armoury says it takes the holy relic's place. The summary page instead prints "4+ invulnerable save". Reading used - the wargear page; the summary line looks like a slip.
+    see_also: [assault.attacks]
+
+  - id: wolf-pelt
+    name: Wolf pelt
+    page: 15
+    summary: The model gains +1 Attack when it counter-attacks.
+    see_also: [sw.counter-attack, usr.counter-attack]
+
+  - id: wolf-tail-talisman
+    name: Wolf tail talisman
+    page: 15
+    summary: When an enemy psychic power would affect the model, roll a D6 - on a 6 that model is unaffected. The power still works on everyone else.
+    see_also: [characters.psychic-powers]
+
+  - id: wolf-tooth-necklace
+    name: Wolf tooth necklace
+    page: 15
+    summary: The model always hits on 3+ in close combat, even against a higher Weapon Skill.
+    points:
+      - No effect against vehicles with no Weapon Skill (Q&A).
+    see_also: [assault.to-hit]
+
+  - id: wolf-totem
+    name: Wolf totem
+    page: 15
+    same_as: sacred-standard
+    summary: Works like a sacred standard - +1 to the Space Wolves' combat result in any assault within 6" of it.
+    points:
+      - If the bearer is killed in close combat the model that killed him captures it, and his side gets the bonus from then on.
+      - Carried by the army's one Grey Hunter Standard Bearer.
+    see_also: [assault.results]
+
+  - id: terminator-armour
+    name: Terminator armour
+    page: 14
+    summary: As the parent item, but for Space Wolves it adds no Attack - the bonus is already in the profiles of characters and Wolf Guard - and it costs less.
+    points:
+      - 2+ armour save and 5+ invulnerable save. The wearer moves and fires heavy weapons and may never make a sweeping advance.
+      - No Deep Strike, unless the whole army is landing by drop pod (Will Not Teleport).
+      - May only ride in a Land Raider and may not ride a bike.
+      - May only take Armoury items marked for Terminators.
+    note: The 5+ invulnerable save is not in this book; it comes from the parent item and is assumed by the Q&A.
+    see_also: [sw.will-not-teleport, assault.sweeping-advance]
+
+  - id: combi-bolter
+    name: Combi bolter
+    page: 14
+    summary: Used as a bolter. Once per battle it may be fired as if it were a storm bolter.
+
+  - id: close-combat-implants
+    name: Close combat implants
+    page: 9
+    summary: A Thrall upgrade that counts as a power weapon.
+    see_also: [assault.special-attacks]
+
+  - id: jump-pack
+    name: Jump pack
+    page: 14
+    summary: As the parent item. For Space Wolves only Blood Claws packs that swap their bikes for jump packs, and a Wolf Guard leading such a pack, may have them.
+    see_also: [unit-types.jump-infantry]
+
+  - id: space-marine-bike
+    name: Space Marine bike
+    page: 14
+    summary: As the parent item - twin-linked bolters, +1 Toughness, moves as a bike.
+    points:
+      - Not for models in Terminator armour. Models on bikes may not ride in transports.
+      - A Wolf Guard bodyguard must be on bikes if its character is, at +20 points a model.
+    see_also: [unit-types.bikes]
+
+vehicle_upgrades: []      # the six upgrades are the parent's, with the parent's rules
+notes:
+  - "The summary page (p. 31) repeats one-line reminders for the standard items. Where they differ from the 4th edition parent wording (bionics, storm shield, servo-arm) the difference is listed under parent_mismatches in faction.yaml."
+  - "Space Wolves have no Terminator honours, holy relics, sacred standards, Chapter banners or Iron Halos under those names."
+unit_equipment:           # carried by named characters; rules are in the unit entry
+  - {id: axe-morkai, name: The Axe Morkai, page: 27, summary: "See the Logan Grimnar entry.", rule: sw.axe-morkai}

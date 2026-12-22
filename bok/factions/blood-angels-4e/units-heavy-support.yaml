@@ -1,0 +1,165 @@
+# Blood Angels Heavy Support (Codex Blood Angels 2007 PDF, army list pp. 23-24; Baal Predator description p. 11).
+# Profiles and points checked against the page images and the p. 26 summary.
+# The entries print no crew, fire points or access points; those come from the rulebook and the models.
+units:
+  - id: devastator-squad
+    name: Devastator Squad
+    title: "Devastator Squad (Codex Blood Angels 2007)"
+    slot: Heavy Support
+    page: 23
+    unit_type: infantry
+    squad_points: 115
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Space Marine, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, sizes_allowed: [5, 10], text: "1 Veteran Sergeant and 4 Space Marines for 115 points; five more Space Marines for +75 points"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Space Marine, min: 4, max: 9}
+    extra_models: {profile: Space Marine, block: 5, points: 75}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, bolter]
+    options:
+      - {id: sergeant-chainsword, kind: swap, who: {named: Veteran Sergeant}, gives_up_one_of: [bolter, bolt-pistol], takes: [chainsword], points: 0}
+      - {id: sergeant-plasma-pistol, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - id: sergeant-weapon
+        kind: swap
+        who: {named: Veteran Sergeant}
+        gives_up: [chainsword]
+        choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]
+        requires: {option: sergeant-chainsword}
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Veteran Sergeant}, takes: [melta-bombs], points: 5}
+      - id: heavy-weapons
+        kind: swap
+        who: {models: 4}
+        from_profile: Space Marine
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: multi-melta, points: 15}, {item: missile-launcher, points: 20}, {item: plasma-cannon, points: 25}, {item: lascannon, points: 35}]
+    transport:
+      - {unit: drop-pod}
+      - {unit: rhino}
+      - {unit: razorback, requires: {size_max: 6}}
+    rules: [usr.and-they-shall-know-no-fear, ba4.combat-squads]
+    notes:
+      - The extra five Space Marines come as a block for +75 points; the squad is 5 or 10 strong.
+      - "The Sergeant's first option is one sentence with an 'or': swap his bolter or bolt pistol for a chainsword free, or swap his bolt pistol for a plasma pistol at +15. Both are recorded as separate options; whether he may do both (chainsword for the bolter, plasma pistol for the bolt pistol) is not clear."
+      - The power weapon or power fist replaces the chainsword, so he has to take the chainsword first.
+      - Up to four heavy weapons at either squad size.
+      - A ten-man squad may split into Combat Squads.
+      - Each squad earns one free Death Company model, whose price is built into the squad's cost (p. 14).
+
+  - id: land-raider
+    name: Land Raider
+    title: "Land Raider (Codex Blood Angels 2007)"
+    slot: Heavy Support
+    page: 23
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 10}
+    equipment: [twin-linked-heavy-bolter, twin-linked-lascannon, smoke-launchers, searchlight]
+    equipment_note: "One twin-linked heavy bolter and two twin-linked lascannons."
+    options:
+      - {id: pintle-storm-bolter, kind: add, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, takes: [hunter-killer-missile], points: 15}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+    rules: [ba4.power-of-the-machine-spirit, ba4.assault-vehicle]
+    notes:
+      - Carries 10 models; a model in Terminator armour counts as two.
+      - A Heavy Support choice only. No unit may buy it as a dedicated transport, so it is not tied to one squad.
+      - No dozer blade option.
+
+  - id: land-raider-crusader
+    name: Land Raider Crusader
+    title: "Land Raider Crusader (Codex Blood Angels 2007)"
+    slot: Heavy Support
+    page: 23
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 16}
+    equipment: [twin-linked-assault-cannon, multi-melta, hurricane-bolters, frag-assault-launchers, smoke-launchers, searchlight]
+    equipment_note: "Twin-linked assault cannon, a multi-melta, two hurricane bolters and a frag assault launcher."
+    options:
+      - {id: pintle-storm-bolter, kind: add, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, takes: [hunter-killer-missile], points: 15}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+    rules: [ba4.power-of-the-machine-spirit, ba4.assault-vehicle]
+    notes:
+      - Carries 16 models; a model in Terminator armour counts as two.
+      - The multi-melta is part of the standard wargear, included in the 250 points.
+      - The hurricane bolter has no rules or profile anywhere in this file (see weapons.yaml).
+
+  - id: whirlwind
+    name: Whirlwind
+    title: "Whirlwind (Codex Blood Angels 2007)"
+    slot: Heavy Support
+    page: 24
+    unit_type: vehicle
+    vehicle: {points: 85, front: 11, side: 11, rear: 10, BS: 4, type: [tank]}
+    equipment: [whirlwind-missile-launcher, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, takes: [hunter-killer-missile], points: 15}
+      - {id: dozer-blade, kind: add, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+    rules: []
+    notes:
+      - Fires either Vengeance or Incendiary Castellan missiles each time it shoots (summary, p. 26).
+
+  - id: predator
+    name: Predator
+    title: "Predator (Codex Blood Angels 2007)"
+    slot: Heavy Support
+    page: 24
+    unit_type: vehicle
+    vehicle: {points: 70, front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+    equipment: [autocannon, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, takes: [hunter-killer-missile], points: 15}
+      - {id: dozer-blade, kind: add, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+      - {id: turret-lascannon, kind: swap, gives_up: [autocannon], takes: [twin-linked-lascannon], points: 35}
+      - id: sponsons
+        kind: add
+        choices: [{item: heavy-bolter, points: 25, count: 2}, {item: lascannon, points: 60, count: 2}]
+    rules: []
+    notes:
+      - The sponson price is for the pair.
+      - The standard Predator has no over-charged engines; only the Baal Predator and the Rhino do.
+
+  - id: vindicator
+    name: Vindicator
+    title: "Vindicator (Codex Blood Angels 2007)"
+    slot: Heavy Support
+    page: 24
+    unit_type: vehicle
+    vehicle: {points: 125, front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+    equipment: [demolisher-cannon, storm-bolter, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, takes: [hunter-killer-missile], points: 15}
+      - {id: dozer-blade, kind: add, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+    rules: []
+    notes:
+      - It already carries a storm bolter; the pintle-mounted one is a second.
+
+  - id: baal-predator
+    name: Baal Predator
+    slot: Heavy Support
+    page: 24
+    description_page: 11
+    unit_type: vehicle
+    vehicle: {points: 100, front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+    equipment: [twin-linked-assault-cannon, smoke-launchers, searchlight]
+    equipment_note: "Turret-mounted twin-linked assault cannons."
+    options:
+      - {id: pintle-storm-bolter, kind: add, takes: [pintle-storm-bolter], points: 10, unclear: true, note: "Printed +10 points here and +5 on every other vehicle; recorded as printed."}
+      - {id: hunter-killer-missile, kind: add, takes: [hunter-killer-missile], points: 15}
+      - id: sponsons
+        kind: add
+        choices: [{item: heavy-bolter, points: 25, count: 2}, {item: heavy-flamer, points: 25, count: 2}]
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+    rules: [ba4.over-charged-engines]
+    notes:
+      - Over-charged engines are listed under its wargear in the army list and as a special rule on p. 11.
+      - The sponson price is for the pair, heavy bolters or heavy flamers at the same cost.
+      - No dozer blade option is printed.
+      - The summary gives it one line shared with the Predator.

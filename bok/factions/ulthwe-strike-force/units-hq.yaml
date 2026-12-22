@@ -1,0 +1,94 @@
+# Ulthwe Strike Force HQ (Codex Eye of Terror, p. 47). Profiles and points read from the page image
+# (150 dpi; both tables re-read at 220 dpi). They match the parent's Avatar, Farseer and Warlock lines.
+# The parent Avatar, Farseer and Warlock Bodyguard entries are not used as separate choices.
+units:
+  - id: spear-of-khaine
+    name: Spear of Khaine
+    slot: HQ
+    limit: "0-1"
+    page: 47
+    unit_type: infantry
+    model_types: {Avatar: monstrous-creature, Warlock: infantry}
+    composition:
+      Avatar: {min: 1, max: 1}
+      Warlock: {min: 2, max: 5, min_remaining_after_detaching: 2}
+    profiles:
+      - {name: Avatar, points: 80, WS: 10, BS: 0, S: 6, T: 6, W: 4, I: 5, A: 3, Ld: 10, Sv: "5+"}
+      - {name: Warlock, points: 11, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 3, max: 6, text: "The Avatar and 2-5 Warlocks"}
+    equipment: []
+    equipment_exceptions:
+      - {who: Avatar, equipment: [wailing-doom]}
+      - {who: Warlock, equipment: [rune-armour]}
+    options:
+      - {id: warlock-weapon, kind: choose, who: {named: Warlock, each: true}, required: true, choices: [{item: singing-spear, points: 18}, {item: witch-blade, points: 15}], points_source: "Codex Eldar armoury; this book prints no figures"}
+      - {id: warlock-armoury, kind: armoury, who: {named: Warlock, each: true}, lists: [weapons], also_allowed: [wraithgate, waystone], text: "Anything the Eldar armoury allows a Warlock, plus this list's Wraithgate and waystone"}
+      - {id: warlock-power, kind: psychic, who: {named: Warlock, each: true}, list: warlock_powers, min: 1, max: 1, required: true, text: "Each Warlock must buy one Warlock power at the Codex Eldar armoury cost: Conceal 20, Destructor 15, Embolden 10, Enhance 15."}
+    rules: [ul.spear-fearless, ul.spear-avatar, ul.detaching-warlocks, unit-types.monstrous-creatures, eld.inspiring, eld.avatar-invulnerable, eld.avatar-daemon, eld.warlocks, characters.psychic-powers]
+    unit_rules:
+      - id: ul.spear-fearless
+        title: Fearless (Spear of Khaine)
+        page: 47
+        summary: While the Avatar is on the table the Spear of Khaine automatically passes every Morale check and Pinning test.
+        see_also: [usr.fearless]
+      - id: ul.spear-avatar
+        title: Avatar
+        page: 47
+        summary: The Avatar keeps all the special rules of its Codex Eldar entry, but as part of the Spear of Khaine it is no longer an independent character.
+        points:
+          - "Designer's note: no characteristic can be raised above 10, so Enhance cannot improve the Avatar's Weapon Skill."
+        see_also: [characters.retinues, core.characteristics]
+    notes:
+      - "One HQ choice. Cheapest legal Spear: 80 + 2 x (11 + 15 witch blade + 10 Embolden) = 152 points, using the parent armoury prices."
+      - Warlocks may be detached to Black Guardian units before the battle, as long as two stay with the Avatar.
+      - The Avatar's weapon, the Wailing Doom, is a placeholder in the parent data (rules on the parent's missing p. 36).
+      - The unit is a monstrous creature with an infantry escort; the Avatar may not use Fleet of Foot, so the unit cannot either.
+      - Augment needs a Seer Council, so a Spear Warlock has no use for it.
+      - The entry's "Rune Armour - see the Wargear section" refers to Codex Eldar.
+
+  - id: seer-council
+    name: Seer Council
+    title: "Seer Council (Codex Eye of Terror)"
+    slot: HQ
+    limit: "0-1"
+    page: 47
+    unit_type: infantry
+    base_points: 90
+    composition:
+      base: {Farseer: 2, Warlock: 3, points: 90}
+      Farseer: {min: 2, max: 5}
+      Warlock: {min: 3, max: null, min_remaining_after_detaching: 3}
+    profiles:
+      - {name: Farseer, points: 40, points_is_extra_model: true, WS: 5, BS: 5, S: 3, T: 4, W: 3, I: 5, A: 1, Ld: 10, Sv: "4+", printed: {points: "+40"}}
+      - {name: Warlock, points: 11, points_is_extra_model: true, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+", printed: {points: "+11"}}
+    size: {min: 5, max: null, text: "2 Farseers and 3 Warlocks for 90 points; up to 3 more Farseers and any number of extra Warlocks"}
+    equipment: [rune-armour]
+    options:
+      - {id: extra-farseers, kind: add, who: {models: 3}, adds: {profile: Farseer}, points_per_model: 40, text: "Up to three extra Farseers"}
+      - {id: extra-warlocks, kind: add, max_models: null, adds: {profile: Warlock}, points_per_model: 11, text: "Any number of additional Warlocks"}
+      - {id: farseer-armoury, kind: armoury, who: {named: Farseer, each: true}, lists: [weapons, wargear], forbid_items: [eldar-jetbike], also_allowed: [wraithgate, waystone], text: "Anything the Eldar armoury allows a Farseer, except a jetbike"}
+      - {id: warlock-armoury, kind: armoury, who: {named: Warlock, each: true}, lists: [weapons], also_allowed: [wraithgate, waystone], text: "Anything the Eldar armoury allows a Warlock, plus this list's Wraithgate and waystone"}
+      - {id: farseer-powers, kind: psychic, who: {named: Farseer, each: true}, list: farseer_psychic_powers, min: 1, max: 4, required: true, text: "Each Farseer must buy 1-4 Farseer powers at the Codex Eldar armoury costs: Eldritch Storm 35, Fortune 20, Guide 30, Mind War 15."}
+      - {id: warlock-power, kind: psychic, who: {named: Warlock, each: true}, list: warlock_powers, extra_powers: [{power: augment, points: 5}], min: 1, max: 1, required: true, text: "Each Warlock must buy one Warlock power at the Codex Eldar armoury cost, or Augment for 5 points in its place"}
+    rules: [ul.seer-council, ul.detaching-warlocks, characters.psychic-powers, eld.fleet-of-foot, eld.warlocks]
+    unit_rules:
+      - id: ul.seer-council
+        title: Seer Council
+        page: 47
+        summary: A single unit of two Farseers and three Warlocks bought for 90 points, which may be enlarged with up to three more Farseers and any number of Warlocks.
+        points:
+          - Extra Farseers cost 40 points each and extra Warlocks 11.
+          - Each Farseer buys one to four Farseer powers; each Warlock must buy one Warlock power.
+          - Farseers may not ride jetbikes.
+          - If Eldrad Ulthran is in the army he is an HQ choice of his own as usual, but must join the Seer Council and stay with it all game.
+        see_also: [eld.farseer-and-warlocks, characters.retinues]
+    cost_basis:
+      title: Seer Council base price
+      unclear: true
+      note: "The 90 points is less than the same five models at the per-model prices in the table (2 x 40 + 3 x 11 = 113). Reading used - 90 as printed, with extra models at 40 and 11; Codex Craftworld Eldar prints the same figures."
+    notes:
+      - The Farseers are part of the unit, not independent characters.
+      - A Warlock on a jetbike is not forbidden by the entry; the parent only requires jetbikes for Warlocks whose Farseer rides one, and none may here.
+      - No Wave Serpent - the Strike Force has no transports.
+      - The parent's limit of five Warlocks per Farseer is not repeated; this entry allows any number.
+      - The entry's "Rune Armour - see the Wargear section of Codex Eldar" refers to the parent item.

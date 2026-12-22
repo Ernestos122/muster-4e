@@ -1,0 +1,188 @@
+# Orks Heavy Support (Codex Orks, pp. 14-16). All numbers read from page images.
+# See units-hq.yaml for the extra fields used (upgrade_cost, composition, groups, required, not_for).
+_dread_upgrades: &dread_upgrades [armour-plates, searchlight, vehicle-stikkbomb-chucka]
+_vehicle_upgrades: &vehicle_upgrades [armour-plates, big-grabber, boarding-plank, grot-riggers, red-paint-job, reinforced-ram, searchlight, spikes-n-blades, vehicle-stikkbomb-chucka, turbo-boosta, wrecker-ball]
+_dread_guns: &dread_guns [{item: rokkit-launcha, points: 5}, {item: big-shoota, points: 8}, {item: mega-blasta, points: 15}, {item: skorcha, points: 5}]
+units:
+  - id: big-gunz-battery
+    name: Big Gunz Battery
+    title: "Big Gunz Battery (Codex Orks 3rd ed.)"
+    slot: Heavy Support
+    limit: "0-2"
+    page: 14
+    unit_type: artillery
+    profiles:
+      - {name: Big Gun Krew, points: 30, points_note: "per big gun, including its two Gretchin krew", WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
+      - {name: Slaver/Mek, points: 9, points_as_printed: "+9", WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 1, max: 3, counts: big gunz, text: "1-3 big gunz, each with 2 Gretchin krew"}
+    composition:
+      - {profile: Big Gun Krew, per_gun: 2, extra_per_gun_max: 3}
+      - {profile: Slaver/Mek, as: Slaver, min: 0, max: 1}
+      - {profile: Slaver/Mek, as: Mek, min: 0, max: 1}
+    equipment: [big-gun]
+    options:
+      - {id: gun-type, kind: add, who: all, required: true, choices: [{item: lobba, points: 0}, {item: zzap-gun, points: 0}, {item: kannon, points: 0}]}
+      - {id: extra-krew, kind: add, adds_model: true, per_gun_max: 3, becomes: Big Gun Krew, points_per_model: 3}
+      - {id: slaver, kind: add, adds_model: true, who: {models: 1}, becomes: Slaver, points: 9, unlocks: armoury, groups: [Slaver]}
+      - {id: mek, kind: add, adds_model: true, who: {models: 1}, becomes: Mek, points: 9, unlocks: armoury, groups: [Mekboy]}
+    rules: [unit-types.artillery, ork.hits-on-the-battery, ork.gretchin-mobs]
+    notes:
+      - Every gun in a battery is the same type. All three types cost the same.
+      - The krew are Gretchin; a Slaver's squighound re-rolls apply to the battery he leads (p. 36).
+      - Big gunz are targeted as vehicles and cannot be screened by other models (Q&A).
+    unit_rules:
+      - id: ork.hits-on-the-battery
+        title: Hits on the Battery
+        summary: "Hits on a battery are randomised with a D6: 1-4 hits the krew, 5-6 hits a big gun. Gunz count as vehicles with armour 10 and are destroyed by any glancing or penetrating hit."
+        points:
+          - The 4th edition Artillery rules say the same thing and cover moving, firing and close combat as well.
+        see_also: [unit-types.artillery]
+
+  - id: lootas
+    name: Lootas
+    title: "Lootas (Codex Orks 3rd ed.)"
+    slot: Heavy Support
+    page: 15
+    unit_type: infantry
+    profiles:
+      - {name: Loota, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "5+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5-10 Lootas"}
+    equipment: [shoota]
+    options:
+      - id: looted-options
+        kind: borrowed
+        text: The mob uses the weapon options of one squad type from another army's list, at that list's prices.
+        borrow_from:
+          space-marines: [Tactical squad, Devastator squad, Scout squad]
+          imperial-guard: [Infantry squad, Fire support squad, Anti-tank squad]
+        by_agreement: Any one other army list entry, if both players agree.
+        source: "3rd edition rulebook army lists, read from the page images (lists space-marines-rb3 and imperial-guard-rb3 in this BOK)"
+        borrowed_options:
+          - {from: {list: space-marines-rb3, unit: tactical-squad}, page: 174, options: ["one of: heavy bolter +5, missile launcher +10, lascannon +15", "one of: flamer +6, meltagun +10, plasma gun +6"]}
+          - {from: {list: space-marines-rb3, unit: devastator-squad}, page: 177, options: ["up to four of: heavy bolter +15, missile launcher +20, lascannon +35, multi-melta +35, plasma cannon +35"]}
+          - {from: {list: space-marines-rb3, unit: scout-squad}, page: 175, options: ["any model: bolter free, sniper rifle +5, shotgun free", "one heavy bolter +15"]}
+          - {from: {list: imperial-guard-rb3, unit: infantry-squad}, page: 240, options: ["one of: flamer +3, plasma gun +5, meltagun +8, grenade launcher +12", "one two-man weapon team: heavy bolter +5, missile launcher +10, lascannon +15, autocannon +10, mortar +10"]}
+          - {from: {list: imperial-guard-rb3, unit: fire-support-squad}, page: 241, options: ["three two-man weapon teams, each with heavy bolter +20 or autocannon +30"]}
+          - {from: {list: imperial-guard-rb3, unit: anti-tank-squad}, page: 243, options: ["three two-man weapon teams, each with missile launcher +20 or lascannon +30"]}
+        example: "Imperial Guard Infantry squad: one of plasma gun +5, melta gun +8 or flamer +3, and one heavy weapon from heavy bolter +5, missile launcher +10, lascannon +15, autocannon +10 or mortar +10."
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
+    rules: [ork.looted-weapons, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+    notes:
+      - The book points at the army lists printed in the 3rd edition rulebook. Those lists are now in the BOK and the prices in borrowed_options were read from them; the example Codex Orks quotes matches the rulebook's Infantry squad exactly (the rulebook also offers a grenade launcher at +12).
+      - Orks with sniper rifles hit on 4+ rather than 2+.
+      - The mob may also take the transport option of the squad it borrows from (Q&A).
+    unit_rules:
+      - id: ork.looted-weapons
+        title: Looted Weapons
+        summary: A to-hit roll of 1 with a looted weapon scores a hit on the Lootas' own unit instead of the target, and the opponent rolls to wound.
+        points:
+          - A template weapon scores a single hit this way; the template is not placed.
+          - The Ork player allocates the wounds, and not necessarily to the model that fired.
+
+  - id: ork-dreadnought
+    name: Ork Dreadnought
+    title: "Ork Dreadnought (Codex Orks 3rd ed.)"
+    slot: Heavy Support
+    page: 15
+    unit_type: vehicle
+    vehicle: {points: 70, points_note: plus the cost of its weapons, front: 12, side: 12, rear: 10, WS: 4, BS: 2, S: "5 (10)", I: 2, A: "2 (3)", type: [walker], crew: One Ork}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon]
+    options:
+      - {id: main-weapon-1, kind: add, required: true, choices: *dread_guns}
+      - {id: main-weapon-2, kind: add, required: true, choices: *dread_guns}
+      - {id: extra-weapon-1, kind: swap, gives_up: [dreadnought-close-combat-weapon], choices: *dread_guns, constraint: "Must be the same as one of the two main weapons, which becomes twin-linked", effect: "Attacks drop to the basic 2"}
+      - {id: extra-weapon-2, kind: swap, gives_up: [dreadnought-close-combat-weapon], choices: *dread_guns, requires: {option: extra-weapon-1}, constraint: "Must be the same as one of the two main weapons, which becomes twin-linked", effect: "Strength drops to the basic 5"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *dread_upgrades}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw]
+    notes:
+      - The two main weapons may be the same or different. The lowest cost is 80 points (two rokkit launchas or two skorchas).
+      - The bracketed Strength 10 and 3 Attacks apply while it has both close combat weapons.
+
+  - id: killer-kans
+    name: Killer Kan
+    slot: Heavy Support
+    page: 15
+    unit_type: vehicle
+    vehicle: {points: 45, front: 11, side: 11, rear: 10, WS: 4, BS: 2, S: "5 (10)", I: 2, A: 2, type: [walker], crew: One Ork}
+    size: {min: 1, max: 3, text: "Mob of 1-3 Kans"}
+    equipment: [dreadnought-close-combat-weapon, big-shoota]
+    options:
+      - {id: gun, kind: swap, who: any, gives_up: [big-shoota], choices: [{item: rokkit-launcha, points: 0}, {item: skorcha, points: 0}]}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *dread_upgrades}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, vehicles.squadrons]
+    notes:
+      - Kans count as Ork Dreadnoughts in every respect, including which vehicle upgrades they may take (Q&A).
+      - Kans never take Power of the Waaagh! tests (Q&A).
+
+  - id: battlewagon
+    name: Battlewagon
+    title: "Battlewagon (Codex Orks 3rd ed.)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 16
+    unit_type: vehicle
+    vehicle: {points: 120, front: 13, side: 12, rear: 10, BS: 2, type: [tank, open-topped], transport: 20, transport_note: "Up to twenty Orks"}
+    size: {min: 1, max: 1}
+    equipment: [twin-linked-big-shoota, twin-linked-big-shoota, twin-linked-big-shoota]
+    options:
+      - {id: swap-guns, kind: swap, count_max: 3, gives_up: [twin-linked-big-shoota], choices: [{item: twin-linked-rokkit-launcha, points: 0}, {item: skorcha, points: 0}]}
+      - {id: big-gun, kind: swap, count_max: 1, gives_up: [twin-linked-big-shoota], choices: [{item: lobba, points: 15}, {item: zzap-gun, points: 15}, {item: kannon, points: 15}]}
+      - {id: bolt-on-big-shootas, kind: add, count_max: 5, takes: [bolt-on-big-shoota], points_each: 10}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *vehicle_upgrades}
+    rules: [vehicles.transports, vehicles.open-topped]
+    notes:
+      - The Battlewagon is a Heavy Support choice in its own right, not a dedicated transport.
+      - Bolt-on big shootas are fired by the mob on board and follow the wartrukk bolt-on rules (Q&A).
+      - A big gun on a Battlewagon is fired by the vehicle's own crew, and a zzap gun that rolls 11 or 12 simply fails to fire (Q&A).
+
+  - id: looted-vehicle
+    name: Looted Vehicle
+    title: "Looted Vehicle (Codex Orks 3rd ed.)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 16
+    unit_type: vehicle
+    vehicle: {points: variable, front: null, side: null, rear: null, BS: 2, type: [as the looted vehicle]}
+    size: {min: 1, max: 3, text: "One vehicle worth 51 points or more, or 1-3 vehicles worth 50 points or less each"}
+    looted_from:
+      space-marines: [Rhino, Razorback, Predator Annihilator, Predator Destructor, Land Raider]
+      imperial-guard: [Chimera, Hellhound, Griffon, Leman Russ battle tank, Leman Russ Demolisher, Basilisk]
+    looted_vehicles:      # from the 3rd edition rulebook lists (page images); Ballistic Skill becomes 2
+      - {name: Rhino, from: {list: space-marines-rb3, unit: rhino}, points: 50, front: 11, side: 11, rear: 10, weapons: "storm bolter", options: "smoke launchers +3"}
+      - {name: Razorback, from: {list: space-marines-rb3, unit: razorback}, points: 70, front: 11, side: 11, rear: 10, weapons: "twin-linked heavy bolters", options: "turret instead: twin-linked lascannon +20, multi-melta +5, or lascannon and twin-linked plasma guns +15; smoke launchers +3"}
+      - {name: Predator Annihilator, from: {list: space-marines-rb3, unit: predator-annihilator}, points: 120, front: 13, side: 11, rear: 10, weapons: "twin-linked lascannon", options: "sponsons: heavy bolters +10 or lascannons +25; smoke launchers +3"}
+      - {name: Predator Destructor, from: {list: space-marines-rb3, unit: predator-destructor}, points: 100, front: 13, side: 11, rear: 10, weapons: "autocannon", options: "sponsons: heavy bolters +10 or lascannons +25; smoke launchers +3"}
+      - {name: Land Raider, from: {list: space-marines-rb3, unit: land-raider}, points: 250, front: 14, side: 14, rear: 14, weapons: "two twin-linked lascannons, twin-linked heavy bolters", options: "smoke launchers +3"}
+      - {name: Chimera, from: {list: imperial-guard-rb3, unit: chimera}, points: 95, front: 12, side: 10, rear: 10, weapons: "multi-laser, hull heavy bolter", options: "smoke launcher +3"}
+      - {name: Hellhound, from: {list: imperial-guard-rb3, unit: hellhound}, points: 70, front: 12, side: 10, rear: 10, weapons: "inferno cannon, hull heavy bolter", options: "smoke launcher +3"}
+      - {name: Griffon, from: {list: imperial-guard-rb3, unit: griffon}, points: 75, front: 12, side: 10, rear: 10, weapons: "heavy mortar, hull heavy bolter", options: "smoke launcher +3"}
+      - {name: Leman Russ battle tank, from: {list: imperial-guard-rb3, unit: leman-russ}, points: "140 + weapons", front: 14, side: 12, rear: 10, weapons: "battle cannon; compulsory hull lascannon +15 or heavy bolter +5", options: "sponsons: heavy bolters +10 or heavy flamers +10; smoke launcher +3"}
+      - {name: Leman Russ Demolisher, from: {list: imperial-guard-rb3, unit: leman-russ-demolisher}, points: "150 + weapons", front: 14, side: 13, rear: 11, weapons: "demolisher cannon; compulsory hull lascannon +15 or heavy bolter +5", options: "sponsons: heavy bolters +10, multi-meltas +30 or plasma cannons +20; smoke launcher +3"}
+      - {name: Basilisk, from: {list: imperial-guard-rb3, unit: basilisk}, points: 100, front: 12, side: 10, rear: 10, weapons: "Earthshaker, hull heavy bolter", options: "smoke launcher +3"}
+    equipment: []
+    options:
+      - id: parent-weapon-options
+        kind: borrowed
+        text: Any weapon options the vehicle has in its own army list, at that list's prices.
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *vehicle_upgrades}
+    rules: [ork.looted-vehicles]
+    notes:
+      - Cost, armour and weapons are those of the vehicle's entry in its own army list; only its Ballistic Skill changes, to 2.
+      - However many vehicles are taken, they use a single Heavy Support choice.
+      - A vehicle's worth includes its upgrades, so an upgraded Rhino over 50 points must be taken alone (Q&A).
+      - Only Ork vehicle upgrades may be fitted. Options listed in the parent entry, such as a Basilisk's indirect fire, are allowed (Q&A).
+      - Looted transports carry Orks, but one mob may not be split across several vehicles (Q&A).
+      - The book points at the vehicle lists of the 3rd edition rulebook; under 4th edition the matching codex entries stand in.
+      - The model must be converted or painted as an Ork vehicle.
+    unit_rules:
+      - id: ork.looted-vehicles
+        title: Looted Vehicles (breakdown test)
+        summary: At the start of each turn roll a D6 for each looted vehicle. On a 1 it breaks down; roll again on the table.
+        table:
+          columns: [d6, result]
+          rows:
+            - ["1", "May not move this turn, and rolls on this table again next turn"]
+            - ["2-3", "May not move this turn"]
+            - ["4-6", "Lurches 2D6\" straight ahead, testing for Dangerous Terrain, Tank Shock and so on as for a normal move. It counts as moving the distance rolled and may not move further this turn"]

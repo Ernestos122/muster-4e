@@ -1,0 +1,92 @@
+# Daemonhunters wargear rules (Codex Daemonhunters, pp. 17-19). Plain-words summaries.
+# Printed p. 16 is missing from the scan, so entries that sort before "Chainfist" could not be read.
+items:
+  - {id: chainfist, name: Chainfist, page: 17, summary: "A power fist that rolls 2D6 for armour penetration.", see_also: [assault.special-attacks]}
+  - {id: combi-weapon, name: Combi-weapons, page: 17, summary: "A bolter joined to a second weapon. Each Shooting phase fire one or the other, never both; the bolter has no limit, the second weapon fires once per battle."}
+  - {id: consecrated-scrolls, name: Consecrated scrolls, page: 17, summary: "Once per battle the bearer may use more than one of his psychic powers in the same turn."}
+  - {id: daemonhammer, name: Daemonhammer, page: 17, one_per_army: true, summary: "A thunder hammer in every respect, except that when fighting a Daemon the bearer strikes in Initiative order.", see_also: [assault.special-attacks]}
+  - {id: digital-weapons, name: Digital weapons, page: 17, summary: "One extra close combat attack made at +2 Initiative on top of the model's normal attacks. Roll a D6: on 4+ it causes a single Strength 4 hit. Armour saves apply."}
+  - {id: emperors-tarot, name: Emperor's Tarot, page: 17, one_per_army: true, summary: "Before deployment each player rolls a dice. If the two results differ, the Daemonhunters player adds 1 to his roll for the first turn; if they match he subtracts 1.", see_also: [core.first-turn]}
+  - {id: eviscerator, name: Eviscerator, page: 17, summary: "A two-handed weapon that otherwise works as a chainfist. It can never be paired with a second close combat weapon.", see_also: [assault.special-attacks]}
+  - {id: force-weapon, name: Force weapon, page: 17, summary: "A power weapon for psykers. If it wounds, the psyker may take one Psychic test against one wounded opponent; if passed that model is slain outright. This is his psychic power for the turn.", points: ["No extra effect on targets without Wounds, such as vehicles.", "For combat results count only the wounds actually inflicted.", "Limited to once per game turn (Q&A)."], see_also: [assault.special-attacks, characters.psychic-powers]}
+  - {id: grimoire-of-true-names, name: Grimoire of True Names, page: 17, one_per_army: true, summary: "Daemons in base contact with the bearer halve their Weapon Skill, rounding down."}
+  - {id: hellgun, name: Hellgun, page: 17, summary: "A more powerful lasgun; profile in weapons.yaml."}
+  - {id: holy-relic, name: Holy relic, page: 17, one_per_army: true, summary: "Once per battle, in either player's turn, the bearer may reveal it if he does not move that turn. Every model in the Daemonhunters army within 2D6\" gains +1 Attack for the rest of that turn.", points: ["Per the Q&A, radius effects of this kind also reach friendly units taken from another list."]}
+  - {id: icon-of-the-just, name: Icon of the Just, page: 17, summary: "4+ invulnerable save, usable instead of the armour save."}
+  - {id: incinerator, name: Incinerator, page: 17, summary: "A heavy flame weapon whose hits allow armour saves only; invulnerable and cover saves cannot be taken. Profile in weapons.yaml."}
+  - {id: lightning-claw, name: Lightning claws, page: 17, summary: "A power weapon that re-rolls failed rolls to wound. The extra Attack for two weapons is only gained if the second weapon is also a lightning claw.", see_also: [assault.special-attacks]}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, page: 17, summary: "Upgrade to a weapon the model already carries: re-roll one failed roll to hit per turn. The upgrade is paid on top of the weapon, and only the upgrade cost counts toward the 100-point wargear cap. Grenades cannot be master-crafted."}
+  - {id: needle-pistol, name: Needle pistol, page: 18, summary: "A pistol that always wounds on 4+ and has an Armour Penetration of only D6 against vehicles. Profile in weapons.yaml."}
+  - id: nemesis-force-weapon
+    name: Nemesis force weapon
+    page: 18
+    summary: Carried by every Grey Knight. It always adds +2 Strength; higher ranks also treat it as a power weapon, and a Grand Master's is a force weapon too.
+    table:
+      columns: [rank, strength_bonus, power_weapon, force_weapon]
+      rows:
+        - [Grey Knight, 2, false, false]
+        - [Justicar, 2, true, false]
+        - [Terminator, 2, true, false]
+        - [Brother-Captain, 2, true, false]
+        - [Grand Master, 2, true, true]
+    points:
+      - Counts as a one-handed weapon (Q&A).
+    see_also: [assault.special-attacks]
+  - {id: null-rod, name: Null rod, page: 18, summary: "Counts as a power weapon. No psychic power from any source can affect the bearer or the squad he is with, and neither he nor that squad may use psychic powers of their own.", see_also: [assault.special-attacks]}
+  - {id: power-armour, name: Power armour, page: 18, summary: "3+ armour save."}
+  - {id: psycannon, name: Psycannon, page: 18, summary: "A bolt weapon that can fire on the move at shorter range or at full range when stationary. Wounds from it allow armour saves only, never invulnerable saves. Profile in weapons.yaml.", points: ["A Terminator always uses the long-range profile, since he moves and fires heavy weapons (Q&A)."]}
+  - {id: psycannon-bolts, name: Psycannon bolts, page: 18, summary: "Upgrade for one bolt weapon (storm bolter, bolter, combi-bolter or bolt pistol): it becomes AP 4 and its wounds allow armour saves only, never invulnerable saves."}
+  - {id: psychic-hood, name: Psychic hood, page: 18, summary: "After an enemy psyker passes a Psychic test but before the power takes effect, the wearer may contest it: each rolls a D6 and adds Leadership. If the wearer's total is higher the power is cancelled for that turn; on a tie or lower it works.", points: ["Usable every time an enemy model uses a psychic power.", "Cannot be combined with The Aegis against the same power."], see_also: [dh.aegis]}
+  - {id: purity-seals, name: Purity seals, page: 18, summary: "When the model falls back, roll one extra D6 and discard one dice of your choice. If the model is part of a unit the whole unit benefits.", see_also: [morale.fall-back]}
+  - {id: refractor-field, name: Refractor field, page: 18, summary: "5+ invulnerable save, usable instead of the armour save. Does not stack with any other save."}
+  - {id: sacred-incense, name: Sacred incense, page: 18, one_per_army: true, summary: "Every Chaos model fighting in an assault that involves the bearer suffers -1 Initiative."}
+  - {id: storm-shield, name: Storm shield, page: 18, summary: "4+ invulnerable save in close combat only, instead of the armour save, and only against one opponent per turn of the bearer's choice. Cannot be combined with another invulnerable save."}
+  - {id: targeter, name: Targeter, page: 18, summary: "A model with one may measure the range to a target before deciding what to shoot at. Once a targeter has been used, guess-range weapons may not be fired that turn."}
+  - {id: teleport-homer, name: Teleport homer, page: 18, summary: "Teleporting Grey Knights whose Deep Strike template is centred on the bearer do not scatter. The homer must be on the table at the start of the turn; it does nothing for jump packs, drop pods or other transport."}
+  - {id: terminator-armour, name: Terminator armour, page: 19, summary: "2+ armour save and 5+ invulnerable save. The wearer moves and fires heavy weapons, may only consolidate after winning a combat, and may Deep Strike in missions that allow it.", points: ["Grey Knights in Terminator armour have +1 Attack (already in their profiles); Inquisitors do not get it.", "A Grey Knight who swaps to other armour keeps that extra Attack (Q&A)."]}
+  - {id: thunder-hammer, name: Thunder hammer, page: 19, summary: "A power fist. A model wounded but not killed cannot attack until the end of the next Assault phase; a vehicle hit also suffers Crew Shaken on top of any other result.", see_also: [assault.special-attacks]}
+  - {id: unguents-of-warding, name: Unguents of Warding, page: 19, summary: "The bearer and the unit he is with get a 4+ save against the effect of each enemy psychic power used on them; if passed, that power does nothing."}
+  - {id: artificer-armour, name: Artificer armour, page: 16, unclear: true, summary: "Description is on the missing page. Coteaz's profile (p. 57) shows a 2+ save with it."}
+  # carried by units; not described in the surviving wargear pages
+  - {id: frag-grenades, name: Frag grenades, page: null, summary: "As the core rule.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: null, summary: "As the core rule.", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, name: Melta bombs, page: 28, summary: "As the core rule.", see_also: [vehicles.grenades]}
+
+vehicle_upgrades:
+  - {id: blessed, name: Blessed, page: 19, summary: "The Grey Knight vehicle adds +1 to armour penetration against enemy vehicles that have any of the Chaos upgrades Daemonic Possession, Mutated Hull, Living Vehicle or Parasitic Possession. A Dreadnought with it also gains The Aegis.", see_also: [dh.aegis]}
+  - {id: dozer-blade, name: Dozer blade, page: 19, summary: "Re-roll a failed Difficult Terrain test, provided the vehicle moves no more than 6\" that turn."}
+  - {id: extra-armour, name: Extra armour, page: 19, summary: "Crew Stunned results count as Crew Shaken."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 19, summary: "A single krak missile with unlimited range, fired once per battle."}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, page: 19, summary: "An extra storm bolter fired in addition to the vehicle's other weapons, so a vehicle that moved up to 6\" fires one weapon plus this one."}
+  - {id: vehicle-psycannon-bolts, name: Psycannon bolts (vehicle), page: 19, summary: "The vehicle's storm bolters and heavy bolters, twin-linked or not, become AP 4 and ignore invulnerable saves. Armour and cover saves are taken as normal."}
+  - {id: sacred-hull, name: Sacred hull, page: 19, summary: "A Daemon must pass a Difficult Terrain test to assault the vehicle. Daemons suffer -1 Leadership while in base contact with it or when it tank shocks them."}
+  - {id: searchlight, name: Searchlight, page: 19, summary: "Night Fighting only. One enemy unit the vehicle spots may be fired on by any other friendly unit with range and line of sight. Any enemy may fire at the vehicle in the following enemy turn."}
+  - {id: smoke-launchers, name: Smoke launchers, page: 19, summary: "Once per game, after moving, instead of firing. Penetrating hits on the vehicle in the next enemy Shooting phase count as glancing.", see_also: [vehicles.smoke-launchers]}
+notes:
+  - No vehicle may take the same upgrade more than once.
+
+unit_equipment:        # fitted to specific units; rules are in the unit entry or weapons.yaml
+  - {id: hurricane-bolters, name: Hurricane bolters, page: 32, summary: "Each counts as three twin-linked bolters. They may always fire, however far the Crusader moved and whatever else it fires."}
+  - {id: frag-assault-launchers, name: Frag assault launchers, page: 32, summary: "A unit that assaults in the turn it disembarks from the Crusader counts as having frag grenades."}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 32, summary: "As the core rule; the Grey Knights version has a built-in storm bolter.", see_also: [vehicles.dreadnought-ccw]}
+  # Vindicare
+  - {id: exitus-rifle, name: Exitus rifle, page: 26, summary: "A sniper rifle with AP 2. The Assassin also carries one each of three special rounds, declared before rolling to hit and each used once.", points: ["Shield-breaker: no invulnerable save may be taken.", "Turbo-penetrator: a wounded model loses 2 Wounds; against a vehicle it rolls 3D6 for armour penetration.", "Hellfire: wounds on 2+ instead of 4+."], see_also: [weapons.sniper]}
+  - {id: exitus-pistol, name: Exitus pistol, page: 26, summary: "Profile in weapons.yaml."}
+  - {id: spy-mask, name: Spy mask, page: 26, summary: "The Vindicare's target has its cover save worsened by 1 (a 6+ save is lost). Under Night Fighting he sees 2D6 x 5 inches."}
+  - {id: stealth-suit, name: Stealth suit, page: 26, summary: "A unit wanting to shoot at the Vindicare must spot him as in Night Fighting (within 2D6 x 3 inches) or pick another target. If Night Fighting is already in force he is only seen at half the distance rolled."}
+  # Culexus
+  - {id: etherium, name: Etherium, page: 27, summary: "A unit wanting to shoot at or charge the Culexus, or a psyker wanting to target him with a power, must first pass a Leadership test. If it fails it may attack a different target instead."}
+  - {id: animus-speculum, name: Animus speculum, page: 27, summary: "Gains one extra shot for every psyker within 12\" of the Culexus. Profile in weapons.yaml."}
+  - {id: psyk-out-grenades, name: Psyk-out grenades, page: 27, summary: "Thrown instead of firing the animus speculum; range 6\", roll to hit. A psyker who is hit takes a Leadership test on 2D6 and loses one Wound for each point he fails by. Saves apply."}
+  # Callidus
+  - {id: ctan-phase-sword, name: C'tan phase sword, page: 28, summary: "Close combat only. No save of any kind, invulnerable included, may be taken against its hits."}
+  - {id: neural-shredder, name: Neural shredder, page: 28, summary: "A template weapon. To wound, compare Strength 8 with the target's Leadership instead of its Toughness; a 1 always fails. Against a vehicle roll a D3 on the Glancing Hits table. Profile in weapons.yaml."}
+  - {id: polymorphine, name: Polymorphine, page: 28, summary: "The Callidus always starts in reserve, even in missions without Reserves. When she arrives she is placed anywhere on the table and moves and fights normally that turn."}
+  - {id: poison-blades, name: Poison blades, page: 28, summary: "If she is still in base contact with an enemy at the end of an Assault phase, after all combats are resolved, she makes one extra attack that wounds on 4+. Armour saves apply."}
+  # Eversor
+  - {id: executioner-pistol, name: Executioner pistol, page: 28, summary: "A combined bolt pistol and needle pistol; fire one or the other each time. Profiles in weapons.yaml."}
+  - {id: neuro-gauntlet, name: Neuro-gauntlet, page: 28, summary: "A close combat weapon. Roll to hit as normal; each hit then wounds on 4+ whatever the target's Toughness, with no armour save (invulnerable saves apply). A vehicle hit suffers a glancing hit on a 6 whatever its armour."}
+  - {id: combat-drugs, name: Combat drugs, page: 28, summary: "The Eversor charges 12\" (or double the dice roll through difficult terrain) and gains +D6 Attacks for charging instead of +1."}
+  # Henchmen and characters
+  - {id: glovodan-eagle, name: Glovodan Eagle, page: 57, summary: "Coteaz only. Gives +1 Initiative and +1 Attack (shown in brackets on his profile). Does not count as a Henchman or take up transport space."}
+  - {id: anointed-daemonhammer, name: Anointed Daemonhammer, page: 57, summary: "Coteaz only. A Daemonhammer that also re-rolls failed rolls to wound. No other character in his army may carry a Daemonhammer."}

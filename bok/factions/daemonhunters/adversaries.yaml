@@ -1,0 +1,103 @@
+# The Adversaries of the Daemonhunter (Codex Daemonhunters, pp. 49-51).
+# These units are NOT part of the Daemonhunters army. They are extra choices for the OPPONENT
+# of a Daemonhunters army. Statlines read from page images at 220 dpi; several values are dice rolls.
+for: opponent
+page: "49-51"
+who_may_use:
+  summary: Any army fighting a Daemonhunters army may add these units, treated as part of that army, except as noted.
+  points:
+    - Only usable against a Daemonhunters army.
+    - They can never fill compulsory Force Organisation choices. The Greater Daemon is an extra HQ choice and Daemon Packs are Troops choices, taken once the army's own compulsory HQ and Troops are filled.
+    - A Chaos Space Marine army may not use them; it takes daemons from its own codex.
+    - Necron and Tyranid armies may not use them.
+    - A non-Chaos army may instead use the Greater Daemons and Daemon Packs from Codex Chaos Space Marines exactly as written there, points and abilities included, in the same HQ and Troops slots.
+    - The daemons need not belong to one of the four Chaos powers; any suitable models may represent them.
+
+rules:
+  - id: dh.adv.summoning
+    title: Daemon Summoning
+    page: 49
+    summary: All daemons start in reserve, whether or not the mission uses Reserves. Before the game the adversary player secretly notes one of his Elites or HQ units as the host unit; Daemon Packs can only appear next to a model of that unit or next to a Greater Daemon.
+    table:
+      columns: [turn, d6_needed]
+      rows:
+        - [2, "4+"]
+        - [3, "3+"]
+        - ["4 and later", "2+"]
+    points:
+      - Roll at the start of each of the adversary player's turns from the second onward.
+      - When a pack arrives, place the Ordnance Blast marker touching a model of the host unit or the Greater Daemon and roll the Scatter dice. On a HIT it stays; otherwise it moves 2D6" along the arrow. Deploy the daemons on the area the marker covers.
+      - Daemons are never lost to a Deep Strike mishap, but any model that cannot be placed on the table or more than 1" from an enemy is destroyed.
+      - After arriving they move and assault as normal.
+    see_also: [core.scatter]
+  - id: dh.adv.instability
+    title: Daemonic Instability
+    page: 49
+    summary: Whenever a Daemon Pack would take a Morale check it takes an Instability test instead, rolled the same way. If it fails the pack does not flee; it suffers one wound, with no save of any kind, for each point it failed by.
+    see_also: [morale.morale-check, dh.rites-of-exorcism]
+  - id: dh.adv.possession
+    title: Greater Daemons and Possession
+    page: 50
+    summary: A Greater Daemon enters play by possessing a Daemonvessel, one model secretly noted before the game. The vessel must be an independent character from the HQ section of the army's list (or an Imperial Guard Captain or Colonel) and may not be a monstrous creature.
+    points:
+      - Until the daemon appears, the vessel fights with the Greater Daemon's Strength, to a maximum of 10 whatever wargear it has.
+      - At the start of each turn after the first in which the vessel is on the table, its owner chooses to resist or to invite possession and rolls a D6. Resisting, the daemon takes over on a 6; inviting, on 4+.
+      - When it takes over, replace the vessel with the Greater Daemon. The vessel counts as a casualty and its points go to the opponent as Victory Points. A vessel inside a transport or bunker is assumed to step out first.
+      - If the enemy kills the vessel first, the daemon takes its place at the end of that player turn, in contact with the same enemy models.
+      - A daemon that arrived through a dead vessel takes a special Instability test at the end of each of its own side's turns that it began on the table. Roll 3D6; if the total is above its unmodified Leadership it loses the difference in Wounds with no save. Lost this way it counts as dead for Victory Points.
+      - The Greater Daemon costs 100 points on top of the vessel. If a specific Greater Daemon from Codex Chaos Space Marines is used, add that daemon's cost to the vessel's instead.
+
+abilities:
+  - id: dh.adv.daemonic-visage
+    title: Daemonic Visage
+    page: 51
+    summary: A unit taking a Morale check after losing a close combat does so at -1 Leadership if its enemies include a model with this ability. The penalty is -2 if every opposing model has it or one of them is a Greater Daemon.
+  - id: dh.adv.daemon-flight
+    title: Daemon Flight
+    page: 51
+    summary: The model moves as if it had a jump pack, or as infantry in any Movement or Assault phase it prefers. It takes no Difficult Terrain test when it lands in difficult terrain.
+    see_also: [unit-types.jump-infantry]
+  - id: dh.adv.daemonic-talons
+    title: Daemonic Talons
+    page: 51
+    summary: The model uses no other weapons but always counts as having an extra close combat weapon. A roll of 6 to hit wounds automatically with no armour save. Against a vehicle, an armour penetration roll of 6 adds a further D6.
+
+units:
+  - id: greater-daemon-of-chaos
+    name: Greater Daemon of Chaos
+    slot: HQ
+    limit: "0-1"
+    page: "50-51"
+    unit_type: monstrous-creature
+    roll_before_deployment: true   # roll the variable characteristics and the ability before deploying
+    profiles:
+      - {name: Greater Daemon, points: 100, points_note: "added to the cost of the Daemonvessel (printed +100)", WS: "D6+4", BS: 0, S: "D3+5", T: 6, W: "D3+2", I: "D3+2", A: "D3+2", Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: []
+    random_ability: {roll: D6, results: [{on: "4-6", gains: dh.adv.daemon-flight}, {on: "1-3", gains: null}]}
+    rules: [dh.adv.possession, dh.adv.daemonic-visage, usr.fearless, unit-types.monstrous-creatures, characters.types]
+    notes:
+      - Weapons on the model have no effect; its profile is everything.
+      - An independent character, except that it can always be shot at, even when it has joined a unit or is within 6" of another target.
+      - May not ride in a transport vehicle.
+      - Always has Daemonic Visage. Passes all Morale checks and Pinning tests and never falls back.
+      - As a monstrous creature it rolls 2D6 for armour penetration and ignores armour saves in close combat.
+      - The 4+ save is invulnerable.
+      - A living icon; Daemon Packs can be summoned next to it.
+
+  - id: daemon-pack
+    name: Daemon Pack of Chaos
+    slot: Troops
+    page: 51
+    unit_type: infantry
+    roll_before_deployment: true   # one set of rolls per pack
+    profiles:
+      - {name: Daemon, points: 20, WS: "D3+2", BS: 0, S: "D3+2", T: "D3+2", W: 1, I: "D3+2", A: 2, Ld: 8, Sv: "5+", save_is_invulnerable: true}
+    size: {min: 5, max: 15, text: "5-15 Daemons of the same type"}
+    equipment: []
+    random_ability: {roll: D6, results: [{on: "1-3", gains: dh.adv.daemonic-visage}, {on: "4-6", gains: dh.adv.daemonic-talons}]}
+    rules: [dh.adv.summoning, dh.adv.instability]
+    notes:
+      - Always summoned; see Daemon Summoning.
+      - The 5+ save is invulnerable.
+      - Against an army with Grey Knights, Daemon Packs gain Sustained Attack (Daemonic Infestation, p. 8).

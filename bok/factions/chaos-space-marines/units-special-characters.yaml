@@ -1,0 +1,263 @@
+# Chaos Space Marines special characters (Codex Chaos Space Marines 2002, pp. 39, 44, 49, 53, 57, 62).
+# All profiles and points read from 200 dpi crops of the page images.
+#
+# Extra fields used here (as in the Space Marines file):
+#   special_character: true   a named individual
+#   unique: true              one per army
+#   takes_slot_of             the ordinary entry whose place (and 0-1 limit) the character uses up
+#   restrictions              machine-readable limits: legion (id from legions.yaml), army_points_min, armoury_access,
+#                             army_requires (something else the army must contain)
+#   fixed_mark                the Mark the character always carries
+#   unique_equipment          links to the unit rules describing one-off equipment
+#   psychic_powers            ids from psychic.yaml the character always has
+# The printed points include everything listed; none of them may buy from the Armoury.
+units:
+  # ------------------------------------------------------------------ Chaos Undivided
+  - id: fabius-bile
+    name: Fabius Bile
+    title: "Fabius Bile (Codex Chaos Space Marines 2002)"
+    slot: HQ
+    page: 39
+    special_character: true
+    unique: true
+    takes_slot_of: chaos-lord
+    restrictions: {armoury_access: false}
+    fixed_mark: csm.mark.undivided
+    unit_type: infantry
+    profile_roll: "Roll a D6 before each game, in front of the opponent, to pick his profile."
+    profiles:
+      - {name: "Fabius Bile (D6 roll 1)", roll: "1", points: 114, WS: 6, BS: 3, S: 5, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "3+", Inv: "4+"}
+      - {name: "Fabius Bile (D6 roll 2-5)", roll: "2-5", points: 114, WS: 5, BS: 4, S: 4, T: 4, W: 3, I: 4, A: 3, Ld: 10, Sv: "3+", Inv: "4+"}
+      - {name: "Fabius Bile (D6 roll 6)", roll: "6", points: 114, WS: 3, BS: 5, S: 3, T: 5, W: 4, I: 3, A: 3, Ld: 10, Sv: "3+", Inv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [rod-of-torment, xyclos-needler, bolt-pistol, frag-grenades, krak-grenades, chirurgeon]
+    unique_equipment: [{rule: csm.rod-of-torment}, {rule: csm.chirurgeon}, {rule: csm.xyclos-needler}]
+    options: []
+    rules: [characters.types, csm.mark.undivided, csm.rod-of-torment, csm.chirurgeon, csm.xyclos-needler, csm.enhanced-warriors]
+    unit_rules:
+      - id: csm.rod-of-torment
+        title: Rod of Torment
+        page: 39
+        kind: unique_wargear
+        summary: Counts as a close combat weapon. Any opponent who suffers at least one wound from it is removed as a casualty, however many Wounds he has left.
+        points:
+          - Daemon-forged but not a Daemon weapon (Q&A), so it does not use the one-per-army allowance.
+      - id: csm.chirurgeon
+        title: The Chirurgeon
+        page: 39
+        kind: unique_wargear
+        summary: Gives Fabius a 4+ invulnerable save.
+      - id: csm.xyclos-needler
+        title: Xyclos Needler
+        page: 39
+        kind: unique_wargear
+        summary: A 12" Assault 3, AP6 gun with no Strength value. It always wounds on 2+ and counts as Strength 1 against vehicles.
+      - id: csm.enhanced-warriors
+        title: Enhanced Warriors
+        page: 39
+        summary: If Fabius commands the army, any number of unmarked Chaos Space Marine squads may be enhanced for +3 points per model. After both sides deploy, roll a D6 for each enhanced squad.
+        cost: {points_per_model: 3, units: [chaos-space-marines], requires: {mark: none}}
+        table:
+          columns: [d6, result]
+          rows:
+            - ["1", "Berserk Rage. Every warrior takes an armour save; those who fail are removed and count as casualties for Victory Points. Survivors have +1 Strength."]
+            - ["2-5", "Stable Mutation. The squad has +1 Strength and +1 Initiative."]
+            - ["6", "Created a Monster. The squad has +1 Strength, Initiative and Attacks, but any survivors at the end of the battle count as casualties for Victory Points."]
+        points:
+          - Only the Chaos Space Marines entry itself, with no Mark; not Bikers, Raptors, Obliterators or others (Q&A).
+    notes:
+      - Any Chaos Space Marine army may include him; he takes the place of its Chaos Lord.
+      - The Chirurgeon's 4+ invulnerable save is not on the printed profile; it is added here as Inv.
+      - The entry does not mention a retinue.
+
+  - id: abaddon-the-despoiler
+    name: Abaddon the Despoiler
+    title: "Abaddon the Despoiler (Codex Chaos Space Marines 2002)"
+    slot: HQ
+    page: 44
+    special_character: true
+    unique: true
+    takes_slot_of: chaos-lord
+    restrictions: {army_points_min: 2000, armoury_access: false}
+    fixed_mark: csm.mark.undivided
+    unit_type: infantry
+    profiles:
+      - {name: Abaddon, points: 255, WS: 6, BS: 5, S: 4, T: "4 (5)", W: 3, I: 5, A: "4 (+1)", Ld: 10, Sv: "2+", Inv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [talon-of-horus, drachnyen, chaos-terminator-armour-abaddon, demagogue, daemonic-rune, spiky-bits]
+    unique_equipment: [{rule: csm.talon-of-horus}, {rule: csm.drachnyen}, {rule: csm.abaddons-armour}]
+    options:
+      - {id: retinue, kind: retinue, choices: [{unit: chosen, size: {min: 4, max: 19}}]}
+    rules: [characters.types, characters.retinues, usr.fearless, csm.mark-of-chaos-ascendant, csm.talon-of-horus, csm.drachnyen, csm.abaddons-armour]
+    unit_rules:
+      - id: csm.mark-of-chaos-ascendant
+        title: Mark of Chaos Ascendant
+        page: 44
+        summary: Counts as the Mark of Chaos Undivided when choosing the army. Abaddon is Fearless, passing every Morale check and Pinning test. Its other benefits are already in his profile.
+        see_also: [csm.mark.undivided, usr.fearless]
+      - id: csm.talon-of-horus
+        title: Talon of Horus
+        page: 44
+        kind: unique_wargear
+        counts_as: [lightning-claw, master-crafted-weapon, combi-bolter, personal-icon]
+        summary: A master-crafted lightning claw with a built-in combi-bolter. It also counts as a Personal Icon.
+      - id: csm.drachnyen
+        title: Daemon sword Drach'nyen
+        page: 44
+        kind: unique_wargear
+        summary: Makes a single attack each turn, with no re-rolls. A hit ignores armour saves and kills its victim outright; a vehicle hit suffers an automatic penetrating hit.
+        points:
+          - A Daemon weapon, but Abaddon never takes Mastery tests for it (Q&A).
+      - id: csm.abaddons-armour
+        title: Chaos Terminator armour
+        page: 44
+        kind: unique_wargear
+        counts_as: [terminator-armour, daemonic-rune]
+        summary: Terminator armour whose invulnerable save is 4+. Any psychic power used on Abaddon, or that catches him in its area, is cancelled on a D6 roll of 4+. It includes a Daemonic Rune.
+    notes:
+      - Armies of 2,000 points or more only; he takes the place of the Chaos Lord.
+      - The profile prints Toughness 4(5) and Attacks 4(+1). The book does not say where either bracket comes from.
+      - Has the Word Bearers' Demagogue ability although he is not a Word Bearer.
+
+  # ------------------------------------------------------------------ Khorne
+  - id: kharn-the-betrayer
+    name: Kharn the Betrayer
+    title: "Kharn the Betrayer (Codex Chaos Space Marines 2002)"
+    slot: HQ
+    page: 49
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, army_requires: {unit_with_mark: csm.mark.khorne, min: 1}}
+    fixed_mark: csm.mark.khorne
+    unit_type: infantry
+    profiles:
+      - {name: Kharn, points: 180, WS: 7, BS: 5, S: 4, T: 4, W: 4, I: 5, A: 5, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [plasma-pistol, frag-grenades, krak-grenades, daemon-armour, gorechild, collar-of-khorne, talisman-of-burning-blood, rage-of-khorne, daemonic-rune]
+    unique_equipment: [{rule: csm.gorechild}]
+    options: []
+    rules: [characters.types, csm.mark.khorne, csm.blood-frenzy, usr.fearless, csm.gorechild, csm.the-betrayer]
+    unit_rules:
+      - id: csm.gorechild
+        title: Gorechild
+        page: 49
+        kind: unique_wargear
+        counts_as: [power-weapon]
+        summary: A power weapon. Kharn ignores his opponents' Weapon Skill and always hits on 2+ in close combat.
+      - id: csm.the-betrayer
+        title: The Betrayer
+        page: 49
+        summary: Each of Kharn's rolls to hit that comes up 1 hits his own side instead. Those hits are worked out, with his weapons and profile, against the nearest friendly unit or independent character within 6".
+    notes:
+      - Any army that includes at least one squad with the Mark of Khorne. He uses one HQ choice; the entry does not say he replaces the Lord.
+      - The Mark's +1 Attack is already in his profile.
+      - The entry prints "Chaos armour"; the Q&A corrects it to Daemon armour (2+ save).
+      - No retinue is mentioned.
+
+  # ------------------------------------------------------------------ Nurgle
+  - id: typhus
+    name: Typhus
+    title: "Typhus (Codex Chaos Space Marines 2002)"
+    slot: HQ
+    page: 53
+    special_character: true
+    unique: true
+    takes_slot_of: chaos-lord
+    restrictions: {legion: csm.legion.death-guard, army_points_min: 1500, armoury_access: false}
+    fixed_mark: csm.mark.nurgle
+    unit_type: infantry
+    profiles:
+      - {name: Typhus, points: 230, WS: 5, BS: 5, S: 4, T: "4 (5)", W: 4, I: 5, A: 3, Ld: 10, Sv: "2+/5+", Inv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [sorcerer, daemonic-essence, daemonic-visage, nurgles-rot, nurgling-infestation, terminator-armour, manreaper, warp-talisman]
+    psychic_powers: [wind-of-chaos, affliction, miasma-of-pestilence]
+    options:
+      - {id: retinue, kind: retinue, choices: [{unit: chosen, size: {min: 4, max: 19}}]}
+    rules: [characters.types, characters.retinues, csm.mark.nurgle, usr.fearless, usr.true-grit, csm.chaos-psychic-powers, csm.destroyer-hive]
+    unit_rules:
+      - id: csm.destroyer-hive
+        title: Destroyer Hive
+        page: 53
+        summary: When Typhus charges he counts as using frag and blight grenades. When he is charged, he and his retinue count as being in cover. His Nurgle's Rot wounds on 5+ instead of 6.
+        see_also: [assault.grenades, assault.cover]
+    notes:
+      - Death Guard armies of 1,500 points or more, as the Chaos Lord. His retinue of Chosen is picked normally.
+      - The Daemonic Essence Wound is already in the profile.
+      - The Manreaper is a Daemon weapon and uses the army's one-per-army allowance (Q&A).
+
+  # ------------------------------------------------------------------ Slaanesh
+  - id: lucius-the-eternal
+    name: Lucius the Eternal
+    title: "Lucius the Eternal (Codex Chaos Space Marines 2002)"
+    slot: HQ
+    page: 57
+    special_character: true
+    unique: true
+    takes_slot_of: chaos-lord
+    restrictions: {army_points_min: 1500, armoury_access: false}
+    fixed_mark: csm.mark.slaanesh
+    unit_type: infantry
+    profiles:
+      - {name: Lucius, points: 196, WS: 5, BS: 5, S: 5, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", Inv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [armour-of-shrieking-souls, combat-drugs, aura-of-acquiescence, power-weapon, lash-of-torment, daemonic-strength]
+    unique_equipment: [{rule: csm.armour-of-shrieking-souls}]
+    psychic_powers: [fuelled-by-pain]
+    options:
+      - {id: retinue, kind: retinue, choices: [{unit: chosen, size: {min: 4, max: 19}}]}
+    rules: [characters.types, characters.retinues, csm.mark.slaanesh, usr.fearless, csm.warp-scream, csm.martial-pride, csm.armour-of-shrieking-souls]
+    unit_rules:
+      - id: csm.martial-pride
+        title: Martial Pride
+        page: 57
+        summary: Lucius has 5 Attacks while in base contact with an enemy of Weapon Skill 5 or more, and only 2 when every enemy in base contact has Weapon Skill 2 or less.
+      - id: csm.armour-of-shrieking-souls
+        title: Armour of Shrieking Souls
+        page: 57
+        kind: unique_wargear
+        counts_as: [doom-siren]
+        summary: Gives a 4+ invulnerable save that may be taken instead of his armour save, and counts as a Doom Siren.
+    notes:
+      - Armies of 1,500 points or more, as the Chaos Lord. Not limited to the Emperor's Children.
+      - Counts as a psyker with Fuelled by Pain only; no other powers or equipment.
+      - Daemonic Strength is already in the profile.
+      - May never join a unit whose Mark is not Slaanesh's.
+      - An independent character (Q&A).
+      - The Lash of Torment is a Daemon weapon and uses the army's one-per-army allowance (Q&A).
+
+  # ------------------------------------------------------------------ Tzeentch
+  - id: ahriman
+    name: Ahriman of the Thousand Sons
+    title: "Ahriman of the Thousand Sons (Codex Chaos Space Marines 2002)"
+    slot: HQ
+    page: 62
+    special_character: true
+    unique: true
+    takes_slot_of: chaos-lord
+    restrictions: {legion: csm.legion.thousand-sons, armoury_access: false}
+    fixed_mark: csm.mark.tzeentch
+    unit_type: infantry
+    profiles:
+      - {name: Ahriman, points: 215, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, inferno-bolts, frag-grenades, krak-grenades, black-staff-of-ahriman, talisman-of-tzeentch, sorcerer]
+    unique_equipment: [{rule: csm.black-staff-of-ahriman}]
+    psychic_powers: [bolt-of-change, twisting-path, doombolt, gift-of-chaos, wind-of-chaos, mass-mutation]
+    options:
+      - {id: retinue, kind: retinue, choices: [{unit: chosen, size: {min: 4, max: 19}}]}
+    rules: [characters.types, characters.retinues, csm.mark.tzeentch, usr.fearless, csm.chaos-psychic-powers, csm.master-of-sorcery, csm.black-staff-of-ahriman]
+    unit_rules:
+      - id: csm.master-of-sorcery
+        title: Master of Sorcery
+        page: 62
+        summary: Before the game Ahriman makes one roll on any one minor psychic power table of the player's choice, the general table or a god's.
+      - id: csm.black-staff-of-ahriman
+        title: The Black Staff of Ahriman
+        page: 62
+        kind: unique_wargear
+        summary: After using a psychic power Ahriman rolls a D6; on 4+ he may use a power again that turn, the same one if he likes. After a second power, each further attempt needs a 6. The first failed roll ends his powers for the turn.
+        points:
+          - He may not have Thrall Wizards or a Familiar.
+    notes:
+      - Any Thousand Sons army, as the Chaos Lord. His retinue of Chosen is picked normally.
+      - The staff's close combat effect, if any, is not stated.

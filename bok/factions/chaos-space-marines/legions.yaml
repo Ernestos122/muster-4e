@@ -1,0 +1,250 @@
+# Chaos Space Marine Legions (Codex Chaos Space Marines 2002, Books of Chaos, pp. 38-61). Read from the page images.
+# Optional army variants. An army built from the plain list with no Legion is always legal;
+# the Black Legion is exactly that. Choosing a Legion applies all of its entries below.
+#
+# `points` on a Legion is a list of short rule points, not a cost. Costs sit inside `effects`.
+# `effects` is the machine-readable part, in the same vocabulary as the Space Marines traits file:
+#   {allowed_marks: [...]}                              the only Marks any model in the army may carry
+#   {required_mark: ...}                                every character and unit must carry this Mark
+#   {forbid_units: [...]} {forbid_profiles: {...}}      entries that may not be taken
+#   {allowed_daemons: [...]}                            the only Daemon units/profiles allowed (all others forbidden)
+#   {allowed_dedications: [...]}                        gods a vehicle may be dedicated to ("none" = may stay undedicated)
+#   {units: [...], sets_limit: null}                    lifts a 0-1 limit
+#   {slot_change: {Slot: +/-N}}                         Force Organisation maximum changes by this amount
+#   {slot_trade: {...}}                                 optional trade of slots, chosen when building the army
+#   {units: [...], slots: [...], slot_rules: [...]}     the units may or must be bought in these slots
+#   {free_rules|free_skills: [...]}                     given to every eligible model at no cost
+#   {adds_items: [...]}                                 Armoury items only this Legion may buy
+#   {adds_units: [...]}                                 units from this or another faction's list
+#   {units: [...], adds_option: {...}}                  extra option in the unit option model
+#   {favoured: {...}}                                   benefit for Favoured units (csm.favoured-units)
+#   {game_rule: {...}}                                  changes play, nothing to validate in a list
+# `unclear: true` marks a point the book leaves open; the reading used is given beside it.
+page: 38
+
+system:
+  id: csm.legion.system
+  title: Legions of Chaos
+  page: 38
+  summary: Nine Traitor Legions have their own limits and bonuses. The four cult Legions are "pure" armies of one god; the other four each change the list in their own way; the Black Legion uses the list unchanged.
+  points:
+    - A cult Legion requires its god's Mark on every character and unit; anything that cannot carry that Mark is left out.
+    - Favoured-unit bonuses apply only in the matching cult Legion's army (Q&A).
+    - A model that cannot take Veteran skills gains no free Legion skill (Q&A).
+    - Legion-only skills and items work with Terminator armour unless their own text says otherwise (Q&A).
+
+legions:
+  # ---------------------------------------------------------------- cult Legions
+  - id: csm.legion.world-eaters
+    title: World Eaters
+    kind: cult
+    god: khorne
+    page: 48
+    summary: A pure Khorne army. Everything that can carry a Mark carries the Mark of Khorne, and only Khorne's Daemons are used.
+    points:
+      - Characters and units that cannot take the Mark of Khorne cannot be used - Raptors, Havocs and Obliterators among them.
+      - Vehicles may be dedicated to Khorne or left undedicated.
+      - A Favoured unit (8, 16... models) that is allowed an Aspiring Champion gets one upgrade for free.
+      - Favoured Daemon Packs and Daemonic Beasts add +1 to their summoning roll.
+    effects:
+      - {required_mark: csm.mark.khorne}
+      - {forbid_units: [chaos-raptors, chaos-havocs, obliterator-cult, chaos-cultists, nurglings]}
+      - {allowed_daemons: [bloodletters, flesh-hounds, {unit: greater-daemon, profile: Bloodthirster}]}
+      - {allowed_dedications: [khorne, none]}
+      - {favoured: {sacred_number: 8, units_with_option: aspiring-champion, free_option: aspiring-champion, count: 1}}
+      - {favoured: {sacred_number: 8, units: [bloodletters, flesh-hounds], game_rule: {summoning_roll: "+1"}}}
+    notes:
+      - Obliterators are listed as forbidden because their entry offers no Mark; the book does not name them.
+
+  - id: csm.legion.death-guard
+    title: Death Guard
+    kind: cult
+    god: nurgle
+    page: 52
+    summary: A pure Nurgle army of Plague Marines on foot. Everything carries the Mark of Nurgle and only Nurgle's Daemons are used.
+    points:
+      - Characters and units that cannot take the Mark of Nurgle cannot be used - Bikers, Raptors and Obliterators among them.
+      - Vehicles may be dedicated to Nurgle or left undedicated.
+      - Only two Plague Marine squads with Rhinos count as Troops. Every further squad with a Rhino counts as a Fast Attack choice.
+      - Favoured Daemon Packs (7, 14... models) add +1 to their summoning roll.
+      - A Favoured unit that is allowed an Aspiring Champion gets one upgrade for free.
+    effects:
+      - {required_mark: csm.mark.nurgle}
+      - {forbid_units: [chaos-bikers, chaos-raptors, obliterator-cult, chaos-cultists]}
+      - {allowed_daemons: [plaguebearers, nurglings, {unit: greater-daemon, profile: Great Unclean One}]}
+      - {allowed_dedications: [nurgle, none]}
+      - units: [chaos-space-marines]
+        slots: [Troops, Fast Attack]
+        slot_rules:
+          - {slot: Troops, when: {transport: chaos-rhino}, army_max: 2}
+          - {slot: Fast Attack, when: {transport: chaos-rhino}, applies_after: 2}
+      - {favoured: {sacred_number: 7, units: [plaguebearers], game_rule: {summoning_roll: "+1"}}}
+      - {favoured: {sacred_number: 7, units_with_option: aspiring-champion, free_option: aspiring-champion, count: 1}}
+    notes:
+      - Nurglings are not summoned, so the summoning bonus does not concern them.
+
+  - id: csm.legion.emperors-children
+    title: Emperor's Children
+    kind: cult
+    god: slaanesh
+    page: 56
+    summary: A pure Slaanesh army. Everything carries the Mark of Slaanesh, only Slaanesh's Daemons are used, and vehicles may carry sonic weapons.
+    points:
+      - Characters and units that cannot take the Mark of Slaanesh cannot be used - Raptors and Obliterators among them.
+      - Vehicles may be dedicated to Slaanesh or left undedicated.
+      - A Favoured unit (6, 12... models) allowed an Aspiring Champion gets one upgrade for free; Favoured Daemon Packs add +1 to their summoning roll.
+      - A Dreadnought with a Warp Amp may swap twin-linked heavy bolters for twin-linked sonic blasters, twin-linked autocannons for a blastmaster and its heavy flamer for a doom siren, all for free. These must be shown on the model.
+      - A Predator may swap its autocannon for a blastmaster and its heavy bolters for sonic blasters, for free.
+    effects:
+      - {required_mark: csm.mark.slaanesh}
+      - {forbid_units: [chaos-raptors, obliterator-cult, chaos-cultists, nurglings]}
+      - {allowed_daemons: [daemonettes, {unit: greater-daemon, profile: Keeper of Secrets}]}
+      - {allowed_dedications: [slaanesh, none]}
+      - {favoured: {sacred_number: 6, units_with_option: aspiring-champion, free_option: aspiring-champion, count: 1}}
+      - {favoured: {sacred_number: 6, units: [daemonettes], game_rule: {summoning_roll: "+1"}}}
+      - units: [chaos-dreadnought]
+        adds_option: {id: legion-sonic-blasters, kind: swap, gives_up: [twin-linked-heavy-bolter], takes: [twin-linked-sonic-blaster], points: 0, requires: {item: warp-amp}}
+      - units: [chaos-dreadnought]
+        adds_option: {id: legion-blastmaster, kind: swap, gives_up: [twin-linked-autocannon], takes: [blastmaster], points: 0, requires: {item: warp-amp}}
+      - units: [chaos-dreadnought]
+        adds_option: {id: legion-doom-siren, kind: swap, gives_up: [heavy-flamer], takes: [doom-siren], points: 0, requires: {item: warp-amp}}
+      - units: [chaos-predator]
+        adds_option: {id: legion-blastmaster, kind: swap, gives_up: [autocannon], takes: [blastmaster], points: 0}
+      - units: [chaos-predator]
+        adds_option: {id: legion-sonic-blasters, kind: swap, gives_up: [heavy-bolter], takes: [sonic-blaster], points: 0}
+    notes:
+      - The book says the Dreadnought's "flamer"; the Q&A confirms the doom siren replaces the heavy flamer option.
+      - Sonic blaster sponsons cost the same as heavy bolters on purpose (Q&A).
+      - The book lists no Slaanesh Daemonic Beasts in this army list.
+
+  - id: csm.legion.thousand-sons
+    title: Thousand Sons
+    kind: cult
+    god: tzeentch
+    page: 61
+    summary: A pure Tzeentch army of Sorcerers and Rubric automata. Everything carries the Mark of Tzeentch and only Tzeentch's Daemons are used.
+    points:
+      - Characters and units that cannot take the Mark of Tzeentch cannot be used - Bikers, Raptors, Havocs and Obliterators among them.
+      - Vehicles may be dedicated to Tzeentch or left undedicated.
+      - A Favoured unit (9, 18... models) allowed an Aspiring Champion gets one upgrade for free.
+      - Favoured Daemon Packs and Daemonic Beasts add +1 to their summoning roll.
+    effects:
+      - {required_mark: csm.mark.tzeentch}
+      - {forbid_units: [chaos-bikers, chaos-raptors, chaos-havocs, obliterator-cult, chaos-cultists, nurglings]}
+      - {allowed_daemons: [horrors, screamers, {unit: greater-daemon, profile: Lord of Change}]}
+      - {allowed_dedications: [tzeentch, none]}
+      - {favoured: {sacred_number: 9, units_with_option: aspiring-champion, free_option: aspiring-champion, count: 1}}
+      - {favoured: {sacred_number: 9, units: [horrors, screamers], game_rule: {summoning_roll: "+1"}}}
+    notes:
+      - Ahriman may lead any Thousand Sons army (units-special-characters.yaml).
+
+  # ---------------------------------------------------------------- Undivided Legions
+  - id: csm.legion.iron-warriors
+    title: Iron Warriors
+    kind: undivided
+    page: 41
+    summary: Siege masters. Undivided only, no Daemons, more Heavy Support and Obliterators, captured Imperial artillery, and servo-arms.
+    points:
+      - The only Mark allowed is Chaos Undivided.
+      - No Daemons other than Daemon Princes and Possessed.
+      - Every model has the Siege Specialists skill for free; it does not count toward the maximum number of skills.
+      - The 0-1 limit on Obliterators is lifted.
+      - The army may take one extra Heavy Support choice in return for two Fast Attack choices (4 Heavy Support and 1 Fast Attack on the standard chart).
+      - Up to one Basilisk and up to one Vindicator may be taken as Heavy Support choices. The Basilisk keeps BS 3 and may buy indirect fire; the Vindicator's storm bolter becomes a pintle combi-bolter. Only this book's vehicle upgrades may be fitted to them.
+      - Iron Warriors may buy servo-arms (30 points).
+    effects:
+      - {allowed_marks: [csm.mark.undivided]}
+      - {allowed_daemons: []}
+      - {forbid_units: [chaos-cultists]}
+      - {free_skills: [siege-specialists], counts_toward_skill_max: false}
+      - {units: [obliterator-cult], sets_limit: null}
+      - {slot_trade: {gain: {Heavy Support: 1}, lose: {Fast Attack: 2}, optional: true}}
+      - adds_units:
+          - {unit: basilisk, from_faction: imperial-guard, slot: Heavy Support, army_max: 1, changes: {vehicle: {BS: 3}, allowed_upgrades: this book's vehicle_upgrades}, notes: ["May be upgraded to fire indirectly, as in its own entry."]}
+          - {unit: vindicator, from_faction: space-marines, slot: Heavy Support, army_max: 1, changes: {equipment_swap: {gives_up: [storm-bolter], takes: [pintle-combi-bolter]}, allowed_upgrades: this book's vehicle_upgrades}}
+        unclear: true
+        note: The book points to the Imperial Guard and Space Marine codexes of 2002. The BOK holds later printings of both, so the linked entries' points and options may differ from what this book assumed.
+      - {adds_items: [servo-arm]}
+    notes:
+      - Daemon Princes (a Lord with gifts) and Possessed remain available.
+      - Greater Daemons, Daemon Packs, Daemonic Beasts and Nurglings are out.
+
+  - id: csm.legion.alpha-legion
+    title: Alpha Legion
+    kind: undivided
+    page: 40
+    summary: Infiltrators backed by cults. Undivided only, Chaos Cultists as Troops, cheap Infiltrate, and Daemons only where Cultists summon them.
+    points:
+      - The only Mark allowed is Chaos Undivided (stated in the Infiltrators paragraph and confirmed by the Q&A).
+      - Chaos Cultists may be taken as Troops choices. Each Cultist unit must take one of three free skill sets.
+      - Daemon Packs may be included, but only Cultist units may carry the Icons that summon them. No Greater Daemons or Daemonic Beasts (Q&A), and no personal Icons for characters (Q&A).
+      - Daemon Princes and Possessed may be used.
+      - Any Alpha Legion Chaos Space Marine on foot in power armour or Daemon armour may buy Infiltrate for +5 points (independent character) or +1 point per model. It does not count toward the maximum number of skills.
+    effects:
+      - {allowed_marks: [csm.mark.undivided]}
+      - {adds_units: [{unit: chaos-cultists, slot: Troops}]}
+      - {allowed_daemons: [bloodletters, plaguebearers, horrors, daemonettes], requires: {unit: chaos-cultists, with_option: icon}}
+      - {forbid_units: [greater-daemon, flesh-hounds, screamers, furies, nurglings]}
+      - {forbid_items: [personal-icon]}
+      - {game_rule: {summoning_icons: only those carried by chaos-cultists}}
+      - {item: infiltrate, sets_points: [5, 1], counts_toward_skill_max: false, only: models on foot in power armour or Daemon armour, armoury_id: alpha-legion-infiltrate}
+    notes:
+      - Nurglings are listed as forbidden because the Q&A limits the Legion to Daemon Packs; the book itself does not name them.
+      - Cultist skill sets - Scouts (Infiltrate, Move Through Cover), Assassins (Infiltrate, Furious Charge), Saboteurs (Infiltrate, Siege Specialists).
+
+  - id: csm.legion.night-lords
+    title: Night Lords
+    kind: undivided
+    page: 42
+    summary: Terror raiders. Undivided only, hardly any Daemons, free Night Vision, more Fast Attack and Raptors, and the Stealth Adept skill.
+    points:
+      - The only Mark allowed is Chaos Undivided, and vehicles may not be dedicated to any god.
+      - The only Daemons allowed are Furies (Q&A), plus Daemon Princes and Possessed.
+      - Every Night Lord who can take Veteran skills has Night Vision for free, not counted toward the maximum (Q&A limits it to such units; vehicles get nothing).
+      - Only Night Lords may buy Stealth Adept (5 points for an independent character, 1 per squad member).
+      - The army may take one extra Fast Attack choice in return for two Heavy Support choices (4 Fast Attack and 1 Heavy Support on the standard chart).
+      - The 0-1 limit on Raptors is lifted.
+    effects:
+      - {allowed_marks: [csm.mark.undivided]}
+      - {allowed_dedications: [none]}
+      - {allowed_daemons: [furies]}
+      - {forbid_units: [chaos-cultists]}
+      - {free_skills: [night-vision], counts_toward_skill_max: false, only: units that may take Veteran skills}
+      - {adds_items: [stealth-adept]}
+      - {slot_trade: {gain: {Fast Attack: 1}, lose: {Heavy Support: 2}, optional: true}}
+      - {units: [chaos-raptors], sets_limit: null}
+    notes:
+      - The book calls the free skill both Night Vision and Night Sight.
+
+  - id: csm.legion.word-bearers
+    title: Word Bearers
+    kind: undivided
+    page: 43
+    summary: Zealots of the whole pantheon. Undivided only, every kind of Daemon, a Dark Apostle with an Accursed Crozius, and extra Troops choices.
+    points:
+      - The only Mark allowed is Chaos Undivided.
+      - Any type of Daemon may be used.
+      - One Lord or Lieutenant may be named a Chaplain (Dark Apostle); he must carry an Accursed Crozius (40 points, Daemon weapon). Any Chaplain may buy the Demagogue ability (20 points).
+      - The army may always take additional Troops choices in place of one each of its Elites, Fast Attack and Heavy Support choices - up to nine Troops with two of each of the others.
+      - All Veteran skills are available.
+    effects:
+      - {allowed_marks: [csm.mark.undivided]}
+      - {forbid_units: [chaos-cultists]}
+      - {slot_trade: {gain: {Troops: 1}, lose: {Elites: 1}, optional: true}}
+      - {slot_trade: {gain: {Troops: 1}, lose: {Fast Attack: 1}, optional: true}}
+      - {slot_trade: {gain: {Troops: 1}, lose: {Heavy Support: 1}, optional: true}}
+      - units: [chaos-lord, chaos-lieutenant]
+        adds_option: {id: legion-dark-apostle, kind: upgrade, becomes: Dark Apostle, army_limit: 1, must_take: [accursed-crozius], points: 0, unlocks_items: [demagogue]}
+      - {adds_items: [accursed-crozius, demagogue]}
+    unclear: true
+    note: Daemons of all four gods are allowed although every Marked model is Undivided; they still need an Undivided Icon to arrive. Whether Demagogue is limited to the one Chaplain is not clear from the wording - the Q&A says an army may have more than one model with it.
+
+  - id: csm.legion.black-legion
+    title: Black Legion
+    kind: undivided
+    page: 44
+    summary: The basis of the army list. A Black Legion army uses every option in the list with no extra limits or bonuses.
+    points:
+      - Its companies may be aligned with any of the powers, so any Marks may be mixed under an Undivided or unmarked Lord.
+      - Abaddon the Despoiler leads it in armies of 2,000 points or more (units-special-characters.yaml). The book does not actually restrict him to the Black Legion.
+    effects: []

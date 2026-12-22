@@ -1,0 +1,89 @@
+# Death Korps of Krieg: variant Imperial Guard list from Chapter Approved 2003, "The Regiments on Armageddon"
+# (printed pp. 22-24; the list is the box on p. 24, PDF p. 26). Trial rules.
+# A list IS printed, but only as a Force Organisation box plus special rules: the army is picked from Codex
+# Imperial Guard (1999), parent folder ../imperial-guard-3e/. No profiles or points are printed.
+# Read from the page image at 150 dpi.
+faction:
+  id: death-korps-of-krieg-ca2003
+  name: Death Korps of Krieg
+  kind: period
+  family: imperial-guard
+  source_label: "Chapter Approved 2003"
+  parent: imperial-guard-3e
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: 1
+  strategy_rating_note: Not printed in the article. 1 is the Imperial Guard value in battle.strategy-ratings.
+  list_type: supplement
+  codex_required: ["Codex Imperial Guard"]
+  status_as_printed: trial rules
+  usage:
+    page: 18
+    opponents_consent: {required: true, note: "The Armageddon regiment lists are 'recommended optional' and experimental: the opponent must agree, and tournaments need the organiser's consent."}
+    own_army: true
+    as_allies: {allowed: "single squads", page: 33, note: "The conclusion suggests adding one squad from a regiment to an ordinary Imperial Guard army. No rule for doing so is given."}
+  page_map:
+    background: "22-23"
+    army_list_box_and_rules: 24
+
+force_organisation:
+  chart: battle.force-organisation
+  page: 24
+  slot_contents:
+    HQ: "1 Command Platoon; 1-5 Commissars."
+    Elites: "0-1 Hardened Veterans; Storm Troopers."
+    Troops: "Infantry Platoon; Armoured Fist Squad."
+    Fast Attack: "Hellhound; Sentinel Squad; Krieg Death Riders."
+    Heavy Support: "Leman Russ Battle Tank; 0-1 Leman Russ Vanquisher; Leman Russ Exterminator; Leman Russ Demolisher; Basilisk; Griffon."
+
+list_changes:
+  uses_parent_units:
+    [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, commissar, hardened-veterans, storm-troopers, infantry-platoon,
+     infantry-squad, armoured-fist-squad, hellhound, sentinel-squadron, leman-russ, leman-russ-vanquisher, leman-russ-exterminator,
+     leman-russ-demolisher, basilisk, griffon, chimera]
+  removes_parent_units: [ogryns, ratlings, rough-rider-squadron]
+  removed_note: Ogryns and Ratlings are not named in the list box. Rough Riders are replaced by Krieg Death Riders.
+  modified_parent_units: [commissar, rough-rider-squadron]
+  special_characters: {status: not listed, unclear: true, note: "Macharius, Yarrick, Nork Deddog and the Last Chancers are not named in the box and the article says nothing about them. Reading used - not part of this list."}
+  army_wide_rules: [dkk.hardened-fighters, dkk.death-before-dishonour]
+  army_wide_rules_note: Both rules are written for "the Death Korps" / "Death Korps troops" as a whole. Read as applying to every non-vehicle unit of the army.
+  notes:
+    - Everything not changed here is as printed in Codex Imperial Guard.
+
+army_rules:
+  - id: dkk.commissars
+    title: Compulsory Commissars
+    page: 24
+    summary: Every Command Section and the Command HQ must be accompanied by a Commissar, up to the army's maximum of five Commissars. The army therefore has 1-5 Commissars, not 0-5.
+    points:
+      - With more than five such units, the first five get the Commissars.
+    see_also: [ig3.advisors, ig3.commissars]
+
+  - id: dkk.hardened-fighters
+    title: Hardened Fighters
+    page: 24
+    summary: Death Korps units ignore negative modifiers to Morale checks and to tests for regrouping, so they always test on their standard Leadership.
+    see_also: [morale.morale-check, morale.regroup, ig3.battle-honours]
+
+  - id: dkk.death-before-dishonour
+    title: Death before dishonour
+    page: 24
+    summary: Death Korps troops are Fearless in close combat - they pass automatically any Morale check they have to take there. When an enemy falls back from them they must make a sweeping advance and may never consolidate.
+    edition_note: The 4th edition Fearless rule also brings No Retreat! wounds when a Fearless unit loses a combat (morale.no-retreat); the article predates that.
+    see_also: [usr.fearless, assault.sweeping-advance, assault.consolidation, morale.no-retreat]
+
+  - id: dkk.death-riders
+    title: Krieg Death Riders
+    page: 24
+    summary: Replace the Rough Rider entry of Codex Imperial Guard. Identical to Rough Riders except that every rider counts as having bionics and the squad re-rolls 1s on difficult terrain tests.
+    points:
+      - "Bionics: a rider who is killed is laid on its side; at the start of the next turn roll a D6 and on a 6 it stands up with 1 wound, otherwise it is removed. A model that returns must rejoin coherency with its unit at the first opportunity."
+      - "Difficult terrain: any dice showing 1 may be re-rolled; the second roll stands even if it is another 1."
+    see_also: [movement.difficult-terrain, movement.coherency, core.re-rolls]
+
+parent_mismatches:
+  - ref: "'Sentinel Squad'"
+    parent: sentinel-squadron
+    note: Printed name differs slightly; the same entry.
+  - ref: "'Hardened Fighters' as an army-wide rule"
+    parent: ig3.battle-honours
+    note: The same effect as the Hardened Fighters battle honour that Codex Imperial Guard gives only to Hardened Veterans.

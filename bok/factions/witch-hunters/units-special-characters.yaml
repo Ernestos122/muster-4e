@@ -1,0 +1,107 @@
+# Witch Hunters special characters (Codex Witch Hunters, pp. 45 and 47). Statlines read from
+# page images at 220 dpi.
+# Extra fields, as in the Daemonhunters file: special_character, unique, restrictions
+# (army_points_min, armoury_access). `faith` is as in the unit files.
+units:
+  - id: karamazov
+    name: Inquisitor Lord Fyodor Karamazov
+    slot: HQ
+    special_character: true
+    page: 45
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Karamazov, points: 205, WS: 4, BS: 4, BS_with_sages: 5, S: 6, T: 5, W: 4, I: 4, I_with_familiar: 5, A: 3, Ld: 10, Sv: "2+", Inv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [rosarius, sword-of-justice, inquisitorial-mandate, throne-of-judgement, multi-melta]
+    built_in_henchmen:             # part of the model; never bought, never removed as casualties
+      - {type: Sage, name: Lexmechanic, counts_as: 2, effect: "+1 Ballistic Skill (in the profile) and the two-Sage re-roll of one failed roll to hit in the Shooting phase."}
+      - {type: Warrior, name: Execution Servitor, variant: Gun Servitor, weapon: multi-melta, effect: "May fire its multi-melta even if Karamazov moved in the Movement phase."}
+      - {type: Familiar, name: Servo-skull, effect: "+1 Initiative (in the profile)."}
+    options: []
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false, retinue: false}
+    rules: [unit-types.monstrous-creatures, wh.iron-will, wh.strength-in-solitude, wh.uncompromising, wh.throne-of-judgement, wh.karamazov-retinue]
+    notes:
+      - Counts as one HQ choice and must be fielded exactly as described; no further Armoury equipment and no further Henchmen.
+      - The profile prints Ballistic Skill 4(5) and Initiative 4(5); the bracketed values include his Sage and Familiar.
+      - The printed save is 2+. The 4+ invulnerable save is not on his profile; it is added here from his Rosarius.
+      - The Sword of Justice is a master-crafted power sword. As a monstrous creature his close combat attacks already ignore armour saves under the core rules.
+      - His entry lists no psychic powers. A Familiar normally allows an extra power to be bought, but he may be given nothing beyond what is listed.
+      - Whether he uses up the 0-1 Inquisitor Lord limit is not stated.
+      - Iron Will here covers only Karamazov himself; he can never join a unit.
+    unit_rules:
+      - id: wh.strength-in-solitude
+        title: Strength in Solitude
+        page: 45
+        summary: Karamazov may not join friendly units, and enemy shooters may pick him out as a target even when he is within 6" of other possible targets. Range, line of sight and the other normal targeting rules still apply.
+        see_also: [characters.shooting, shooting.choose-target]
+      - id: wh.uncompromising
+        title: Uncompromising
+        page: 45
+        summary: Every friendly unit within 12" of Karamazov may re-roll failed Morale checks and Pinning tests. It gives nothing where failure is automatic.
+        see_also: [core.re-rolls]
+      - id: wh.throne-of-judgement
+        title: Throne of Judgement
+        page: 45
+        summary: The Throne raises Karamazov's Strength, Toughness and Wounds (already in his profile) and makes him a monstrous creature, following all the rulebook's rules for them.
+        see_also: [unit-types.monstrous-creatures]
+      - id: wh.karamazov-retinue
+        title: Karamazov's retinue
+        page: 45
+        summary: Karamazov and his three attendants are one model with one combined profile. They cannot act separately or be removed as casualties, and no other Henchmen may be bought for him.
+        points:
+          - His Lexmechanic counts as two Sage Henchmen.
+          - His Execution Servitor counts as a Gun Servitor whose multi-melta may fire even after he has moved.
+          - His Servo-skull is a Familiar.
+        see_also: [wh.henchmen]
+
+  - id: celestine
+    name: Saint Celestine
+    slot: HQ
+    special_character: true
+    page: 47
+    unit_type: jump-infantry
+    profiles:
+      - {name: St. Celestine, points: 201, WS: 5, BS: 5, S: 3, S_with_ardent_blade: 5, T: 3, W: 3, I: 5, A: 3, Ld: 10, Sv: "2+", Inv: "4+", faith_points: 3}
+    size: {min: 1, max: 1}
+    equipment: [ardent-blade, armour-of-saint-katherine, wings-of-faith]
+    faith: {faithful: true, faith_points: 3, martyrdom: false}
+    options: []
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false}
+    rules: [characters.types, usr.fearless, unit-types.jump-infantry, wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful, wh.miraculous-intervention, wh.ardent-blade, wh.celestine-faithful, wh.wings-of-faith, wh.seraphim-hit-and-run]
+    notes:
+      - Counts as one HQ choice and must be fielded exactly as described; no further equipment.
+      - An independent character.
+      - The profile prints Strength 3(5) and a save of 2+/4+; the bracketed Strength includes the Ardent Blade and the second save is the invulnerable one.
+      - Fearless, and any unit she joins is Fearless too.
+      - Her Ardent Blade does not count as the army's one blessed weapon.
+    unit_rules:
+      - id: wh.miraculous-intervention
+        title: Miraculous Intervention
+        page: 47
+        summary: When Celestine loses her last Wound she takes an unmodified Leadership test. If she fails she is a casualty. If she passes she goes into reserve and returns by Deep Strike with 1 Wound.
+        points:
+          - "Roll for her from the next Witch Hunters turn: 4+ on that turn, 3+ the turn after and so on, as for Reserves. The roll cannot be modified except by a scenario special rule."
+          - It works even against Instant Death and can happen any number of times in a battle.
+          - For Victory Points she counts as a casualty if she failed the test, or passed it but is still in reserve when the game ends.
+        see_also: [battle.mission-special-rules, shooting.instant-death, battle.victory-points]
+      - id: wh.ardent-blade
+        title: The Ardent Blade
+        page: 47
+        summary: Counts as a blessed weapon (a master-crafted power weapon with +2 Strength) and may be fired as a flamer in the Shooting phase. It is not counted against the limit of one blessed weapon per army.
+      - id: wh.celestine-faithful
+        title: Faithful (Celestine)
+        page: 47
+        summary: Celestine adds 3 Faith Points to the army but never triggers Martyrdom. The first time she is removed from play for any reason, the pool loses D6 Faith Points at once.
+        points:
+          - If that would take the pool below 0, no more Faith Points can be gained through Martyrdom for the rest of the game.
+        see_also: [wh.faithful, wh.faith.martyrdom]
+      - id: wh.wings-of-faith
+        title: Wings of Faith
+        page: 47
+        summary: The wings work as a jump pack and give Celestine the Seraphim's Hit and Run rule. If she is not in close combat and not joined to a squad, she may make an extra jump pack move of up to 6" in the Assault phase instead of assaulting.
+        points:
+          - She may make the extra move in the turn she arrives by Deep Strike.
+          - The extra move can never be used to start an assault.
+        see_also: [unit-types.jump-infantry, wh.seraphim-hit-and-run]

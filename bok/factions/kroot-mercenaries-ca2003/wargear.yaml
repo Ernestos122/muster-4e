@@ -1,0 +1,71 @@
+# Kroot Mercenary wargear (Chapter Approved 2003, p. 36). Plain-words summaries.
+items:
+  - id: kroot-rifle
+    name: Kroot rifle
+    page: 36
+    summary: The standard Kroot gun, with blades at muzzle and stock, so the bearer counts as having an additional close combat weapon. It is two-handed and cannot be combined with another weapon in close combat. Profile in weapons.yaml.
+    see_also: [assault.two-weapons]
+
+  - id: splinter-rifle
+    name: Splinter rifle (Kroot-modified)
+    page: 36
+    summary: A two-handed armoury weapon fitted with the same blades, so in Kroot hands it gives an extra close combat attack under the same restrictions as the Kroot rifle.
+
+  - id: kroot-gun
+    name: Kroot gun
+    page: 36
+    summary: A larger version of the Kroot rifle carried on a Krootox's back and fired by its rider. Profile in weapons.yaml.
+
+  - id: kroot-hunting-rifle
+    name: Kroot hunting rifle
+    page: 36
+    summary: A long-range variant that counts as a sniper rifle. It has no blades, so it gives no extra close combat attack.
+    see_also: [weapons.sniper]
+
+  - id: auspex
+    name: Auspex
+    page: 36
+    summary: If enemy infiltrators set up within 4D6" of the bearer, he - and his whole squad if he is in one - takes a free round of shooting at them before the game starts (or raises the alarm in a Raid scenario). The shots follow the normal shooting rules and can make the infiltrators fall back.
+
+  - id: kroothawk-totem
+    name: Kroothawk totem
+    page: 36
+    summary: The Kroot player may re-roll the dice that decides who takes the first turn. One per army, all-Kroot armies only, Master Shaper or Shaper Council member only.
+    see_also: [core.first-turn]
+
+  - id: veneration-charm
+    name: Veneration charm
+    page: 36
+    summary: Applied to one weapon the character carries, which becomes master-crafted - one failed to-hit roll made with it may be re-rolled each turn. Grenades cannot be chosen.
+
+  - id: mark-of-the-favoured-child
+    name: Mark of the Favoured Child
+    page: 36
+    summary: The character gains a 4+ invulnerable save. One per army, Master Shaper or Shaper Council member only.
+    see_also: [shooting.invulnerable-saves]
+
+  - id: surefoot-charm
+    name: Surefoot charm
+    page: 36
+    summary: When the character, or a squad he has joined, runs using the hyperactive nymune organ adaptation, roll two dice and use the higher.
+    see_also: [km.hyperactive-nymune-organ, usr.fleet]
+
+  - id: blood-of-the-stalker
+    name: Blood of the Stalker
+    page: 36
+    summary: In a mission that lets the Kroot infiltrate, the character and his kindred may set up D6" nearer the enemy than the mission allows (anywhere beyond 12-17" where the mission says 18", for example).
+    see_also: [usr.infiltrate]
+
+  - id: eviscerator
+    name: Eviscerator
+    page: 36
+    summary: A two-handed weapon that counts as a power fist and rolls 2D6 for armour penetration. The article gives only this one-line description.
+    see_also: [assault.special-attacks]
+
+  - {id: close-combat-weapon, name: Close combat weapon, page: 36, summary: "An ordinary close combat weapon; rules in the rulebook.", see_also: [assault.two-weapons]}
+  - {id: power-weapon, name: Power weapon, page: 36, summary: "Rulebook item - no armour saves against its wounds.", see_also: [assault.special-attacks]}
+  - {id: melta-bombs, name: Melta bombs, page: 36, summary: "Rulebook item - anti-vehicle charges used in assault.", see_also: [vehicles.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 36, summary: "Rulebook item - anti-vehicle grenades used in assault.", see_also: [vehicles.grenades]}
+  - {id: frag-grenades, name: Frag grenades, page: 36, summary: "Rulebook item - cancel the defender's cover advantage in an assault.", see_also: [assault.grenades]}
+  - {id: teeth, name: Teeth (Kroot Hound), page: 39, summary: "Kroot Hounds carry no weapons and fight with their teeth."}
+  - {id: punji-pit, name: Punji pit, page: 40, summary: "Booby trap profile - Strength 4, AP 6, small blast. See km.punji-traps."}

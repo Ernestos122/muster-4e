@@ -1,0 +1,25 @@
+# Chaos Space Marines transport vehicles (Codex Chaos Space Marines 2002, p. 25). Numbers read from page images.
+# A dedicated transport uses no Force Organisation slot. It may be dedicated to a god only if its
+# unit carries that god's Mark (p. 38).
+units:
+  - id: chaos-rhino
+    name: Chaos Rhino
+    title: "Chaos Rhino (Codex Chaos Space Marines 2002)"
+    slot: Transport
+    page: 25
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Chaos Space Marines, transport: 10, fire_points: 1, access_points: "Two side hatches and a rear ramp (3)"}
+    equipment: [combi-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [blasphemous-rune, coruscating-warp-flame, daemonic-possession, destroyer, dirge-caster, dozer-blade, extra-armour, havoc-launcher, living-vehicle, mutated-hull, parasitic-possession, pintle-combi-bolter, plague-carrier, searchlight, smoke-launchers, warp-amp]}
+    notes:
+      - Carries up to ten Chaos Space Marines. Not Terminators, Obliterators, Raptors, Daemons or models with Daemonic Stature.
+      - The one fire point is the roof hatch, which two passengers may use. Using it does not make the Rhino open-topped.
+      - Daemonic Possession would remove its transport capacity.
+      - Its standard combi-bolter cannot be upgraded; only an added pintle one can (Q&A).
+      - Available to Chosen, Possessed, Chaos Space Marines and Havocs of ten models or fewer.
+    unit_rules:
+      - id: csm.rhino-repair
+        title: Repair
+        page: 25
+        summary: An immobilised Rhino that fires nothing in a Chaos turn rolls a D6 in the Shooting phase; on a 6 it may move again from its next Movement phase.

@@ -1,0 +1,61 @@
+# Witch Hunters and other Imperial armies (Codex Witch Hunters, pp. 25-26).
+# Units from other books are referenced, never re-entered here. Same structure as the Daemonhunters file.
+#
+# Which edition of the other codex to use is a project decision: this 2003 book pointed at the
+# Space Marine and Imperial Guard codexes then in print. `faction`/`unit` give the BOK faction and
+# unit id where one already exists; `unit: null` means the BOK had no entry when this file was written
+# (the imperial-guard folder was still being filled in; re-check its Fast Attack and Heavy Support ids).
+
+inducted_and_allied:               # other armies' units inside a Witch Hunters army
+  page: "25-26"
+  rule: wh.inducted-and-allied
+  rules:
+    one_group_only: true           # inducted Imperial Guard OR allied Space Marines in one army, never both
+    never_compulsory: true         # compulsory choices must come from the Witch Hunters list
+    basic_codex_only: true         # no variant lists of any kind
+    taken_exactly_as_in_own_codex: true   # their own options and upgrades only
+    uses_witch_hunters_slots: true # each unit fills the Force Organisation slot it is listed under
+    allied_space_marines_excluded_by: {group: adepta_sororitas}   # no allied Marines if any Adepta Sororitas unit is in the army
+    notes:
+      - Models from a variant army may stand in for the basic troop type but use none of their own rules.
+      - A dagger entry needs at least two Troops choices of allied Space Marines in the army; a double-dagger entry needs at least two Troops choices of inducted Imperial Guard.
+      - Priests may be attached to inducted Imperial Guard Infantry squads and Armoured Fist squads (p. 27).
+      - "Unlike the Daemonhunters list, only the Leman Russ carries a printed 0-1 limit here; the Scout Squad, the Fast Attack units and the other Heavy Support units have none."
+  groups:
+    allied-space-marines: {faction: space-marines, book: codex-space-marines}
+    inducted-imperial-guard: {faction: imperial-guard, book: codex-imperial-guard}
+  units:
+    # Troops
+    - {group: allied-space-marines, slot: Troops, name: Space Marine Tactical Squad, ref: {faction: space-marines, unit: tactical-squad}}
+    - {group: allied-space-marines, slot: Troops, name: Space Marine Scout Squad, ref: {faction: space-marines, unit: scout-squad}}
+    - {group: inducted-imperial-guard, slot: Troops, name: Imperial Guard Infantry Platoon, ref: {faction: imperial-guard, unit: infantry-platoon}}
+    - {group: inducted-imperial-guard, slot: Troops, name: Imperial Guard Armoured Fist Squad, ref: {faction: imperial-guard, unit: armoured-fist-squad}, note: "No Infantry Platoon is needed for each Armoured Fist Squad taken."}
+    # Fast Attack
+    - {group: allied-space-marines, slot: Fast Attack, name: Space Marine Assault Squad, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: assault-squad}}
+    - {group: allied-space-marines, slot: Fast Attack, name: Space Marine Land Speeder Tornado, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: land-speeder-squadron}, note: "The 4th edition Space Marine data has one Land Speeder Squadron entry; the Tornado is a variant inside it."}
+    - {group: allied-space-marines, slot: Fast Attack, name: Space Marine Land Speeder Squadron, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: land-speeder-squadron}}
+    - {group: allied-space-marines, slot: Fast Attack, name: Space Marine Bike Squadron, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: bike-squadron}}
+    - {group: inducted-imperial-guard, slot: Fast Attack, name: Sentinel Squadron, requires: {troops_from_group: 2}, ref: {faction: imperial-guard, unit: null}}
+    - {group: inducted-imperial-guard, slot: Fast Attack, name: Rough Rider Squad, requires: {troops_from_group: 2}, ref: {faction: imperial-guard, unit: null}}
+    # Heavy Support
+    - {group: allied-space-marines, slot: Heavy Support, name: Space Marine Devastator Squad, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: devastator-squad}}
+    - {group: allied-space-marines, slot: Heavy Support, name: Space Marine Land Raider, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: land-raider}}
+    - {group: allied-space-marines, slot: Heavy Support, name: Space Marine Predator, requires: {troops_from_group: 2}, ref: {faction: space-marines, units: [predator-annihilator, predator-destructor]}}
+    - {group: allied-space-marines, slot: Heavy Support, name: Space Marine Dreadnought, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: dreadnought}, note: "Listed under Heavy Support here; the 4th edition Space Marine codex has it in Elites."}
+    - {group: inducted-imperial-guard, slot: Heavy Support, limit: "0-1", name: Leman Russ Battle Tank, requires: {troops_from_group: 2}, ref: {faction: imperial-guard, unit: null}}
+  not_available: [HQ, Elites]      # no allied or inducted HQ or Elites are listed
+
+witch_hunters_as_allies:           # a Witch Hunters contingent inside another army
+  page: 25
+  rule: wh.as-allies
+  parent_armies:
+    - "Space Marines and their variants: Blood Angels, Space Wolves, Dark Angels, Black Templars, Salamanders and other loyalist Index Astartes Chapters"
+    - "Imperial Guard and its variants, such as Catachan Jungle Fighters and Armageddon Steel Legion"
+    - Daemonhunters
+  contingent_limits: {HQ: "0-1", Elites: "0-1", Troops: "0-2", Fast Attack: "0-1", Heavy Support: "0"}
+  rules:
+    - Every compulsory choice must come from the parent army's own list.
+    - The contingent may not contain inducted Imperial Guard or allied Space Marines.
+    - While Witch Hunters are present, the Dark Angels' Hunt the Fallen rule is suspended.
+    - Witch Hunters will not ally with a force that uses any other kind of ally, except separate detachments and units from the other Ordos of the Inquisition.
+    - "Reading, not a printed rule: nothing in the allies rules waives a unit entry's own requirement, so Assassins would still need an Inquisitor in the contingent and Arco-flagellants a Priest. Priests sit outside the HQ allowance in the main list; whether they may be added freely to an allied contingent is not stated."

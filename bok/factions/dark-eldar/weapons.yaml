@@ -1,0 +1,41 @@
+# Dark Eldar ranged weapons (Codex Dark Eldar summary, p. 13, checked against the wargear entries on pp. 14-15).
+# All profiles read from the page images. The summary stars the weapons with extra rules; those rules are in wargear.yaml.
+# (The summary's footnote points at the rulebook's wargear section; the rules are in this codex's own wargear section.)
+page: 13
+ranged:
+  - {id: splinter-pistol, name: Splinter pistol, range: 12, S: 3, AP: 5, type: Pistol}
+  - {id: splinter-rifle, name: Splinter rifle, range: 24, S: 3, AP: 5, type: Rapid Fire}
+  - {id: splinter-cannon, name: Splinter cannon, range: 24, S: 4, AP: 5, type: Assault 4}
+  - {id: shredder, name: Shredder, range: 12, S: 6, AP: "-", type: Assault 1, traits: [weapons.blast], note: "No wargear entry in the codex; profile from the summary only."}
+  - {id: blaster, name: Blaster, range: 12, S: 8, AP: 2, type: Assault 1, traits: [weapons.lance], special: true, wargear_page: 14}
+  - {id: dark-lance, name: Dark lance, range: 36, S: 8, AP: 2, type: Heavy 1, traits: [weapons.lance], special: true, wargear_page: 14}
+  - id: disintegrator
+    name: Disintegrator
+    special: true
+    wargear_page: 14
+    note: "Declare the mode before firing."
+    modes:
+      - {name: Maximal, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast]}
+      - {name: Sustained, range: 24, S: 4, AP: 3, type: Heavy 3}
+  - {id: destructor, name: Destructor, range: Template, S: 4, AP: D6, type: Assault 1, traits: [weapons.template], special: true, wargear_page: 14, rule: "Roll a D6 for each model hit: the result is the AP of that hit."}
+  - {id: stinger, name: Stinger, range: 12, S: "n/a", AP: 6, type: Assault 1, special: true, wargear_page: 15, rule: "Always wounds on 2+; a slain victim explodes as a blast. Strength 1 against vehicles."}
+  - {id: terrorfex, name: Terrorfex, range: 12, S: "n/a", AP: "n/a", type: Assault 1, traits: [weapons.blast], special: true, wargear_page: 15, rule: "No wounds: a unit that is hit takes a modified Leadership test or is pinned."}
+  - {id: talos-sting, name: Talos sting, range: 24, S: 4, AP: 5, type: Assault 6, page: 12, rule: de.wildfire, note: "Not in the p. 13 summary; profile from the Talos entry."}
+ordnance: []
+built_in:              # items that shoot with another weapon's profile
+  - {id: hellglaive, fires_as: splinter-rifle, wargear_page: 14, note: "Shoots or fights in a turn, never both."}
+  - {id: tormentor-helm, fires_as: splinter-pistol, wargear_page: 15}
+close_combat:          # "core" names a row of the rulebook table assault.special-attacks; codex effects are in wargear.yaml
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: agoniser, core: null, note: "Wounds on 4+ with no armour save; see wargear.yaml"}
+  - {id: poisoned-blades, core: "Poisoned", note: "Wounds on 2+; cannot be combined with any other close combat benefit; see wargear.yaml"}
+  - {id: scissorhand, core: "Poisoned", note: "Wounds on 2+ and +1 Attack; Haemonculi only; see wargear.yaml"}
+  - {id: punisher, core: "Power weapon", note: "+1 Strength, two-handed; see wargear.yaml"}
+  - {id: hellglaive, core: "Close combat weapon", note: "+1 Strength in the first round after charging, two-handed; see wargear.yaml"}
+  - {id: shardnet-and-impaler, core: null, note: "Wych weapon; see wargear.yaml"}
+  - {id: hydraknives, core: null, note: "Wych weapon; see wargear.yaml"}
+  - {id: razorsnare-and-falchion, core: null, note: "Wych weapon; see wargear.yaml"}
+  - {id: talos-claws, core: null, note: "D6 Attacks, no armour saves; rule de.talos-claws in units-heavy-support.yaml"}
+  - {id: disemboweller-blades, core: "Power weapon", note: "Drazhar only; two wound rolls per hit; rule de.disemboweller-blades"}
+  - {id: decapitator-blade, core: "Power weapon", note: "Decapitator only; to-hit rolls of 6 strike at double Strength; rule de.decapitator-blade"}

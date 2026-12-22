@@ -1,0 +1,230 @@
+# Chaos Space Marines Fast Attack (Codex Chaos Space Marines 1999, pp. 14-16). All numbers read from page images
+# (168 dpi crops of every profile table) and checked against the OCR text. See units-hq.yaml for the extra fields.
+#
+# "Daemonic Beasts" and "Daemonic Cavalry" each print one profile and give each Chaos power's pack a
+# bonus. Each kind is a separate unit here (list_entry), as in units-troops.yaml: `printed_profile` is
+# the line as printed and the unit's profile is that line with `pack_bonus` applied.
+_beast_printed: &beast_printed {name: Beast, points: 15, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 5, A: 1, Ld: 10, Sv: "5+"}
+_cavalry_printed: &cavalry_printed {name: Cavalry, points: 20, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 5, A: 2, Ld: 10, Sv: "5+"}
+_pack_rules: &pack_rules [unit-types.beasts-cavalry, csm3.summoned, csm3.summoning, csm3.invulnerable, csm3.infighting]
+units:
+  # ------------------------------------------------------------------ Daemonic Beasts (p. 14)
+  - id: flesh-hounds
+    name: Flesh Hounds of Khorne
+    title: "Flesh Hounds of Khorne (Codex Chaos Space Marines 1999)"
+    list_entry: Daemonic Beasts
+    printed_name: Khorne Beast pack (Flesh Hounds)
+    slot: Fast Attack
+    page: 14
+    unit_type: beasts-cavalry
+    god: khorne
+    summoned: true
+    printed_profile: *beast_printed
+    pack_bonus: {S: 1}
+    profiles:
+      - {name: Flesh Hound, points: 15, WS: 4, BS: 0, S: 5, T: 4, W: 1, I: 5, A: 1, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 5, max: 10}
+    equipment: []
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Beast profile with the Khorne pack's +1 Strength applied.
+
+  - id: fiends-of-slaanesh
+    name: Fiends of Slaanesh
+    list_entry: Daemonic Beasts
+    printed_name: Slaanesh Beast pack (Fiends of Slaanesh)
+    slot: Fast Attack
+    page: 14
+    unit_type: beasts-cavalry
+    god: slaanesh
+    summoned: true
+    printed_profile: *beast_printed
+    pack_bonus: {A: 1}
+    profiles:
+      - {name: Fiend of Slaanesh, points: 15, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 5, A: 2, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 5, max: 10}
+    equipment: []
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Beast profile with the Slaanesh pack's +1 Attack applied.
+
+  - id: flamers-of-tzeentch
+    name: Flamers of Tzeentch
+    list_entry: Daemonic Beasts
+    printed_name: Tzeentch Beast pack (Flamers)
+    slot: Fast Attack
+    page: 14
+    unit_type: beasts-cavalry
+    god: tzeentch
+    summoned: true
+    printed_profile: *beast_printed
+    pack_bonus: {weapon: daemonic-fire}
+    profiles:
+      - {name: Flamer of Tzeentch, points: 15, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 5, A: 1, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 5, max: 10}
+    equipment: [daemonic-fire]
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Beast profile unchanged. Every model may shoot magical flames (12", Strength 4, AP 6, Assault 2) that hit on 4+, with no Psychic test.
+      - The entry lists no Nurgle Beast pack.
+
+  # ------------------------------------------------------------------ Daemonic Cavalry (p. 15)
+  - id: slaanesh-daemonic-cavalry
+    name: Slaanesh Daemonic Cavalry
+    list_entry: Daemonic Cavalry
+    printed_name: Slaanesh Cavalry pack (Daemonettes riding Steeds of Slaanesh)
+    slot: Fast Attack
+    page: 15
+    unit_type: beasts-cavalry
+    god: slaanesh
+    summoned: true
+    printed_profile: *cavalry_printed
+    pack_bonus: {A: 1}
+    profiles:
+      - {name: Daemonette on Steed of Slaanesh, points: 20, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 5, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 3, max: 10}
+    equipment: []
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Cavalry profile with the Slaanesh pack's +1 Attack applied.
+
+  - id: nurgle-daemonic-cavalry
+    name: Nurgle Daemonic Cavalry
+    list_entry: Daemonic Cavalry
+    printed_name: Nurgle Cavalry pack (Plague Bearers riding Beasts of Nurgle)
+    slot: Fast Attack
+    page: 15
+    unit_type: beasts-cavalry
+    god: nurgle
+    summoned: true
+    printed_profile: *cavalry_printed
+    pack_bonus: {T: 1}
+    profiles:
+      - {name: Plaguebearer on Beast of Nurgle, points: 20, WS: 4, BS: 0, S: 4, T: 5, W: 1, I: 5, A: 2, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 3, max: 10}
+    equipment: []
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Cavalry profile with the Nurgle pack's +1 Toughness applied.
+
+  - id: tzeentch-daemonic-cavalry
+    name: Tzeentch Daemonic Cavalry
+    list_entry: Daemonic Cavalry
+    printed_name: Tzeentch Cavalry pack (Discs of Tzeentch)
+    slot: Fast Attack
+    page: 15
+    unit_type: beasts-cavalry
+    god: tzeentch
+    summoned: true
+    printed_profile: *cavalry_printed
+    pack_bonus: {movement: ignores intervening terrain}
+    profiles:
+      - {name: Disc of Tzeentch, points: 20, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 5, A: 2, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 3, max: 10}
+    equipment: []
+    options: []
+    rules: [unit-types.beasts-cavalry, csm3.summoned, csm3.summoning, csm3.invulnerable, csm3.infighting, csm3.disc-movement]
+    unit_rules:
+      - id: csm3.disc-movement
+        title: Discs of Tzeentch
+        page: 15
+        summary: A Tzeentch Cavalry pack ignores intervening terrain when it moves.
+    notes:
+      - Printed Cavalry profile unchanged.
+      - The entry lists no Khorne Cavalry pack; Juggernauts of Khorne have their own entry.
+
+  # ------------------------------------------------------------------ p. 15
+  - id: chaos-bikers
+    name: Chaos Space Marine Bikers
+    title: "Chaos Space Marine Bikers (Codex Chaos Space Marines 1999)"
+    slot: Fast Attack
+    page: 15
+    unit_type: bike
+    profiles:
+      - {name: Chaos Biker, points: 40, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, printed_name: Asp. Champ Biker, points: "+12", upgrade_cost: 12, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 3, max: 10}
+    equipment: [chaos-space-marine-bike, twin-linked-bolter, bolt-pistol]
+    options:
+      - {id: close-combat-weapon, kind: swap, who: any, gives_up: [bolt-pistol], takes: [close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [twin-linked-bolter]
+        choices: [{item: meltagun, points: 10}, {item: plasma-gun, points: 15}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 12, unlocks: armoury}
+    rules: [unit-types.bikes, csm3.scythes-and-blades, csm3.aspiring-champion]
+    unit_rules:
+      - id: csm3.scythes-and-blades
+        title: Scythes & Blades
+        page: 15
+        summary: The bike's blades give the rider +1 Attack, already in the profile, on top of any charge or other bonuses.
+    notes:
+      - Each rider has a bolt pistol or a close combat weapon, not both.
+      - Toughness 5 is the profile as printed; the bike's +1 Toughness (wargear, p. 20) is taken to be included, as the +1 Attack is.
+      - Bike squad weapons are a meltagun at +10 or a plasma gun at +15; a character's bike in the Armoury instead offers a meltagun or flamer at +10.
+
+  - id: juggernauts-of-khorne
+    name: Juggernauts of Khorne
+    slot: Fast Attack
+    page: 15
+    unit_type: infantry
+    god: khorne
+    summoned: true
+    profiles:
+      - {name: Juggernaut, printed_name: Juggernauts, points: 45, WS: 4, BS: 0, S: 5, T: 6, W: 2, I: 5, A: 4, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 1, max: 5}
+    equipment: []
+    options: []
+    rules: [csm3.summoned, csm3.summoning, csm3.invulnerable]
+    notes:
+      - The entry gives no Cavalry rule; unit type is recorded as infantry, in line with the Juggernaut gift (p. 28), whose rider does not count as cavalry.
+      - A Khorne unit for the summoning modifier.
+
+  # ------------------------------------------------------------------ p. 16
+  - id: chaos-raptors
+    name: Chaos Raptors
+    title: "Chaos Raptors (Codex Chaos Space Marines 1999)"
+    slot: Fast Attack
+    limit: "0-1"
+    page: 16
+    unit_type: jump-infantry
+    profiles:
+      - {name: Raptor, points: 35, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolt-pistol, close-combat-weapon, frag-grenades, krak-grenades, jump-pack]
+    options:
+      - {id: plasma-pistols, kind: swap, who: {models: 2}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 5}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: meltagun, points: 10}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury}
+    rules: [unit-types.jump-infantry, csm3.fearsome-charge, csm3.raptor-hit-and-run, csm3.aspiring-champion]
+    unit_rules:
+      - id: csm3.fearsome-charge
+        title: Fearsome Charge
+        page: 16
+        summary: If the Raptors win an assault in a turn in which they charged, the losers fall back automatically with no Morale check. Opponents that never fall back or ignore Morale checks are unaffected.
+        see_also: [csm3.fearsome]
+      - id: csm3.raptor-hit-and-run
+        title: Hit & Run (Raptors)
+        page: 16
+        summary: At the end of the close combat phase, once Morale checks are done, the Raptors may break off. They fall back 3D6" at once and regroup at the end of that move.
+        differs_from_core: true
+        points:
+          - Their opponents may consolidate but not advance after them.
+          - Raptors already forced to fall back by losing the combat cannot make a second fall back move that turn.
+          - The 4th edition universal rule is close to this (3D6" in any direction, automatic) and is the definitive version.
+        see_also: [usr.hit-and-run]
+    notes:
+      - Jump packs let them Deep Strike when the mission allows (wargear, p. 20).
+      - The book does not say what the plasma pistols or the special weapon replace; the bolt pistol is assumed for plasma pistols.

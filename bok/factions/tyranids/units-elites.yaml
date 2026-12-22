@@ -1,0 +1,44 @@
+# Tyranids Elites (Codex Tyranids pp. 11-12). All numbers read from page images.
+# The Warrior Brood (p. 12) is also an Elites choice: its entry is `warrior-brood` in units-hq.yaml (also_slots: [Elites]).
+units:
+  - id: lictors
+    name: Lictors
+    title: "Lictors (Codex Tyranids 3rd ed.)"
+    slot: Elites
+    limit: "0-1"
+    page: 11
+    genus: {class: genofixed}
+    unit_type: infantry
+    profiles:
+      - {name: Lictor, points: 80, WS: 6, BS: "-", S: 6, T: 4, W: 3, I: 6, A: "2+1", Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 3, text: "1-3 Lictors, each acting on its own"}
+    equipment: [scything-talons, rending-claws, flesh-hooks]
+    options: []
+    rules: [tyr.lone-hunters, tyr.secret-deployment, tyr.lictor-stealth, usr.fearless, usr.hit-and-run, tyr.non-scoring, tyr.bio-weapons, tyr.fast-and-deadly]
+    notes:
+      - The +1 Attack in the profile is the scything talons bonus.
+      - One Elites choice of 1-3 Lictors per army; they deploy as one unit but need not be placed together and act independently.
+      - "Fearless as the core rule: never falls back, passes all Morale checks, cannot be pinned."
+      - "Hit and Run as printed: declared at the end of any Assault phase after Morale checks; the Lictor falls back 3D6\" and regroups at the end of the move; the enemy may consolidate but not pursue. Effectively the core rule."
+      - For mutants under the hive fleet rules each Lictor counts as an individual, not as part of a brood (Q&A).
+    unit_rules:
+      - id: tyr.secret-deployment
+        title: Secret Deployment
+        page: 11
+        summary: Before either side deploys, any Lictors may be set up in secret in cover outside the enemy deployment zone; write down which and exactly where.
+        points:
+          - The Tyranid player may reveal a Lictor at the start of any Tyranid Shooting phase and place the model; from then on it moves, assaults and fights normally.
+          - "Searching: an enemy unit may declare a search at the start of its Shooting phase and roll a D6, +2 if it carries a template weapon. On a 6 every hidden Lictor within 6\" is revealed and placed at once."
+          - A unit containing a psyker, or a model with an auspex or scanner, reveals Lictors within 6" automatically, but that model may not shoot.
+          - A searching unit may still shoot at any target, or make its Fleet move.
+          - With the Codex Catachans jungle fighting rules, Lictors simply count as units able to use the Ambush rules.
+        see_also: [battle.deployment, usr.infiltrate, usr.fleet]
+      - id: tyr.lictor-stealth
+        title: Stealth (Lictor)
+        page: 11
+        summary: A Lictor always has a 5+ cover save, even in the open, and when actually in cover its cover save is improved by 2 (3+ in woods or jungle).
+        points:
+          - No benefit in close combat, where it relies on its 5+ armour save.
+          - Sentries killed by a Lictor in close combat raise the alarm only on a D6 roll of 6 rather than 4+.
+        differs_from_core: "Shares its name with the Stealth universal rule (+1 cover save when in cover) but is considerably stronger. Recorded as printed."
+        see_also: [usr.stealth, shooting.cover-saves]

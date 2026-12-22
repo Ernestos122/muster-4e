@@ -1,0 +1,97 @@
+# Space Marines: period army list, from the older (3rd edition era) Codex Space Marines, 46 pages.
+# This is the SECOND version of the Space Marine list in the BOK. The 4th edition codex is in
+# factions/space-marines/. Unit, weapon and wargear ids (and the spelling of `name`) match that
+# folder wherever the thing is the same; every number and rule here was read from THIS book's pages.
+#
+# Extra fields used in this folder (not in the base schema):
+#   family          groups lists of the same army (see lists.yaml)
+#   printed_name    the entry's heading in this book, where `name` follows the 4th edition spelling
+#   edition_note    where a 3rd edition mechanic meets the 4th edition core rules (the core rules win)
+#   from_qa         the value or restriction comes from the Chapter Approved Q&A (qa.yaml), not the book
+faction:
+  id: space-marines-3e
+  name: Space Marines
+  kind: period
+  family: space-marines
+  source_label: "Codex Space Marines 3rd ed."
+  source: {book: codex-space-marines-3e, pdf_page_offset: 0}   # PDF page = printed page
+  strategy_rating: 3            # Space Marines in battle.strategy-ratings; this book prints none
+  qa: qa.yaml
+  scenario: scenario.yaml
+  also_covers: "Any Chapter that follows the Codex Astartes; the named characters (units-special-characters.yaml) belong to the Ultramarines, Crimson Fists, Black Templars, Salamanders and Imperial Fists"
+
+army_rules:
+  - id: sm3.atsknf
+    title: And They Shall Know No Fear
+    page: 5
+    summary: A falling back Space Marine squad regroups automatically, even when casualties have taken it below half strength.
+    points:
+      - If the enemy advances into the squad it is not wiped out; the fight simply carries on as a fresh assault, handled like a sweeping advance, with the enemy gaining +1 Attack next turn.
+      - If the enemy does not follow up, the squad moves, shoots and assaults as normal in its next turn.
+      - "Q&A: the automatic regroup waives only the 50% limit. A squad with enemy within 6\" or out of coherency cannot regroup, and can still leave the table."
+    edition_note: The 4th edition universal special rule of the same name is the definitive version.
+    see_also: [usr.and-they-shall-know-no-fear, morale.regroup, assault.sweeping-advance]
+
+  - id: sm3.drop-pods
+    title: Drop Pods
+    page: 5
+    summary: In a battle that uses the Deep Strike rules, the player may declare before it starts that the Space Marines are landing by drop pod. Models that do so deploy by Deep Strike.
+    points:
+      - "Only these may land by pod: any Space Marine model in power armour or Terminator armour, Space Marine Scouts, Dreadnoughts and Land Speeders."
+      - Nothing else in the army can be used in that mission; it stays aboard ship.
+      - This book has no drop pod vehicle. The pod is only a way of arriving.
+      - "Q&A: models on bikes do not count as 'in power armour' for this rule and cannot land by pod."
+      - "Q&A: a Land Speeder arriving this way counts as having moved more than 6\" and so fires one weapon."
+    eligible_units: [commander, librarian, chaplain, command-squad, terminator-squad, terminator-assault-squad, dreadnought, veteran-squad, tactical-squad, scout-squad, assault-squad, land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon, devastator-squad]
+    see_also: [battle.mission-special-rules]
+
+  - id: sm3.characters
+    title: Characters and Command squads
+    page: 7
+    summary: A Hero, Librarian or Chaplain is an independent character unless he is accompanied by a Command squad. Character and Command squad together are a single HQ choice.
+    points:
+      - "Q&A: a character with a Command squad may still buy the Armoury items marked for independent characters only. He simply cannot leave the squad while any of it survives, and is an ordinary independent character again once it is gone."
+    see_also: [characters.types, characters.retinues]
+
+  - id: sm3.veteran-sergeants
+    title: Veteran Sergeants
+    page: 8
+    summary: Squads whose entry allows it may upgrade their Sergeant to a Veteran Sergeant. He has Terminator Honours and may take extra equipment from the Armoury.
+    points:
+      - The +1 Attack from the Honours is already in the Veteran Sergeant profile, so he cannot buy Terminator Honours again.
+      - Veteran Sergeants, Apothecaries, Techmarines and Standard Bearers are not independent characters (Armoury note 2, p. 6).
+    see_also: [characters.types]
+
+  - id: sm3.squad-weapons
+    title: Squad weapon upgrades
+    page: 5
+    summary: Where a squad may give some models upgraded weapons (heavy weapons, plasma guns and so on), only ordinary squad members may carry them, never the Sergeant.
+    points:
+      - A model cannot be fielded with weapons or wargear that are not shown on the miniature.
+      - "Q&A: a Scout Sergeant keeps his bolt pistol and close combat weapon; the squad's sniper rifles, shotguns and bolters are not for him."
+
+  - id: sm3.transporting-troops
+    title: Transporting troops
+    page: 11
+    summary: Squads whose entry says so may buy a Rhino or Razorback. The vehicle is not part of the squad and takes up no Force Organisation choice.
+    points:
+      - A Command squad may also buy a Land Raider (p. 8). The book does not say whether that Land Raider uses a Heavy Support choice.
+    see_also: [vehicles.transports]
+
+  - id: sm3.deep-strike
+    title: Deep Strike (Terminator armour and jump packs)
+    page: "8, 12"
+    summary: Models in Terminator armour (teleporting) and models with jump packs may set up by Deep Strike, but only when the mission uses that rule; otherwise they deploy with the rest of the army.
+    see_also: [battle.mission-special-rules, terminator-armour, jump-pack]
+
+  - id: sm3.codex-precedence
+    title: Codex takes precedence
+    page: 5
+    summary: This list replaces the Space Marine list printed in the 3rd edition rulebook. Where the two disagree, the Codex is right.
+    points:
+      - Wargear rules in this book override the rulebook's; items it does not describe work as the rulebook says (p. 34).
+
+  - id: sm3.special-characters
+    title: Special characters
+    page: "36-40"
+    summary: Each named character is used exactly as printed, with no extra equipment, and only in a battle where both players have agreed that special characters may be used.

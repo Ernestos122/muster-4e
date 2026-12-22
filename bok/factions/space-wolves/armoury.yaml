@@ -1,0 +1,95 @@
+# Space Wolves Armoury (Codex Space Wolves, p. 14). Read from the page image at 240-300 dpi.
+# This list REPLACES the parent Space Marine Armoury: Space Wolves buy nothing from the parent list.
+#
+# Prices are printed as "Wolf Guard / Other". They are stored as points: {wolf_guard: N, other: N};
+# null means the book prints "na" (that kind of model cannot buy the item). This is not the base
+# schema's [2+ Wounds, 1 Wound] pair. "Other" is every non-Wolf Guard model with Armoury access,
+# including the Wolf Guard Battle Leader (Q&A).
+# terminator: true marks items printed with a small T, which a model in Terminator armour may take.
+# Items printed in italics are the standard Space Marine ones (standard: true); their rules are the
+# parent's in factions/space-marines/wargear.yaml unless wargear.yaml here says otherwise.
+page: 14
+replaces_parent: true
+price_columns: [wolf_guard, other]
+rules:
+  max_weapons: 2
+  max_two_handed: 1
+  wargear_points_cap: 100          # per character; weapons do not count toward it
+  no_duplicate_items: true
+  terminator_armour_only_marked_items: true
+  must_be_modelled: true
+  may_replace_listed_weapons: true # a model may add to or swap out the weapons in its entry, within the limits above
+  parent_armoury_allowed: false
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: {wolf_guard: 1, other: 1}, standard: true}
+  - {id: chainfist, name: Chainfist, points: {wolf_guard: 20, other: 30}, terminator: true, requires: terminator-armour, standard: true}
+  - {id: close-combat-weapon, name: Close combat weapon, points: {wolf_guard: 1, other: 1}, standard: true}
+  - {id: rune-weapon, name: Rune weapon, points: {wolf_guard: null, other: 40}, terminator: true, only: Rune Priest}
+  - {id: frost-blade, name: Frost blade or axe, points: {wolf_guard: null, other: 20}, terminator: true}
+  - {id: lightning-claw, name: Single lightning claw, points: {wolf_guard: 15, other: 25}, terminator: true, standard: true}
+  - {id: lightning-claws-pair, name: Pair of lightning claws, points: {wolf_guard: 20, other: 30}, terminator: true, counts_as_weapons: 2, standard: true}
+  - {id: plasma-pistol, name: Plasma pistol, points: {wolf_guard: 10, other: 15}, standard: true}
+  - {id: power-fist, name: Power fist, points: {wolf_guard: 15, other: 25}, terminator: true, standard: true}
+  - {id: power-weapon, name: Power weapon, points: {wolf_guard: 10, other: 15}, terminator: true, standard: true}
+  - {id: runic-staff, name: Runic staff, points: {wolf_guard: null, other: 25}, terminator: true, only: Rune Priest,
+     printed: {other: 10}, errata: "Q&A v1.0: it is a single-handed weapon and a psychic hood, and should cost 25 points"}
+  - {id: storm-shield, name: Storm shield, points: {wolf_guard: 5, other: 10}, terminator: true, standard: true}
+  - {id: thunder-hammer, name: Thunder hammer, points: {wolf_guard: 20, other: 30}, terminator: true, standard: true}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: {wolf_guard: 1, other: 2}, standard: true}
+  - {id: combi-flamer, name: Combi-weapon (bolter-flamer), points: {wolf_guard: 5, other: 10}, terminator: true, standard: true}
+  - {id: combi-plasma-gun, name: Combi-weapon (bolter-plasma gun), points: {wolf_guard: 10, other: 15}, terminator: true, standard: true}
+  - {id: combi-meltagun, name: Combi-weapon (bolter-meltagun), points: {wolf_guard: 10, other: 15}, terminator: true, standard: true}
+  - {id: combi-bolter, name: Combi bolter, points: {wolf_guard: 3, other: 5}, note: "Note 1: may be fired once per battle as a storm bolter"}
+  - {id: storm-bolter, name: Storm bolter, points: {wolf_guard: 3, other: 5}, terminator: true, requires: terminator-armour, standard: true}
+
+wargear:
+  - {id: auspex, name: Auspex, points: {wolf_guard: 2, other: 2}, standard: true}
+  - {id: belt-of-russ, name: Belt of Russ, points: {wolf_guard: null, other: 25}, army_limit: 1}
+  - {id: bionics, name: Bionics, points: {wolf_guard: 5, other: 10}, standard: true}
+  - {id: chooser-of-the-slain, name: Chooser of the Slain, points: {wolf_guard: null, other: 10}, terminator: true, only: Rune Priest}
+  - {id: frag-grenades, name: Frag grenades, points: {wolf_guard: 1, other: 1}, standard: true}
+  - {id: fang-of-morkai, name: Fang of Morkai, points: {wolf_guard: null, other: 5}, only: Wolf Priest}
+  - {id: jump-pack, name: Jump pack, points: {wolf_guard: 10, other: null}, standard: true, only: "Wolf Guard leading a pack of Blood Claws that has jump packs (note 2)"}
+  - {id: healing-potions-and-balms, name: Healing potions and balms, points: {wolf_guard: null, other: 25}, only: Wolf Priest}
+  - {id: krak-grenades, name: Krak grenades, points: {wolf_guard: 2, other: 2}, standard: true}
+  - {id: mark-of-the-wulfen, name: Mark of the Wulfen, points: {wolf_guard: 10, other: null}, only: Wolf Guard, army_limit: 1, excludes_items: [terminator-armour, jump-pack, space-marine-bike]}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: {wolf_guard: 10, other: 15}, standard: true}
+  - {id: melta-bombs, name: Meltabombs, points: {wolf_guard: 3, other: 5}, standard: true}
+  - {id: runic-armour, name: Runic armour, points: {wolf_guard: null, other: 20}}
+  - {id: runic-charm, name: Runic charm, points: {wolf_guard: 5, other: 10}, terminator: true,
+     printed: {terminator: {wolf_guard: false, other: true}}, errata: &wg_t "Q&A v1.0: Wolf Guard in Terminator armour may take it as if their price were marked too"}
+  - {id: servo-arm, name: Servo-arm, points: {wolf_guard: null, other: 30}, only: Iron Priest, standard: true}
+  - {id: space-marine-bike, name: Space Marine bike, points: {wolf_guard: 20, other: 35}, standard: true}
+  - {id: terminator-armour, name: Terminator armour, points: {wolf_guard: 5, other: 15}, note: "Note 3: gives no bonus Attack; no weapons included"}
+  - {id: wolf-helm-of-russ, name: Wolf Helm of Russ, points: {wolf_guard: null, other: 40}, terminator: true, army_limit: 1, army_points_min: 2000}
+  - {id: great-company-banner, name: Great Company banner, points: {wolf_guard: 60, other: null}, terminator: true, only: "Wolf Guard Standard Bearer (a Wolf Guard in the Wolf Lord's bodyguard)", army_points_min: 2000}
+  - {id: wolf-pelt, name: Wolf pelt, points: {wolf_guard: 3, other: 3}, terminator: true,
+     printed: {terminator: {wolf_guard: false, other: true}}, errata: *wg_t}
+  - {id: wolf-tail-talisman, name: Wolf tail talisman, points: {wolf_guard: 1, other: 1}}
+  - {id: wolf-tooth-necklace, name: Wolf tooth necklace, points: {wolf_guard: 10, other: 10}, terminator: true,
+     printed: {terminator: {wolf_guard: false, other: true}}, errata: *wg_t}
+  - {id: wolf-totem, name: Wolf totem, points: {wolf_guard: null, other: 20}, only: Grey Hunter Standard Bearer, army_limit: 1}
+
+vehicle_upgrades:                  # same six items and prices as the parent list; fitted as each vehicle's entry allows
+  - {id: dozer-blade, name: Dozer blade, points: 5}
+  - {id: extra-armour, name: Extra armour, points: 5}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, points: 15}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, points: 10}
+  - {id: searchlight, name: Searchlight, points: 1}
+  - {id: smoke-launchers, name: Smoke launchers, points: 3}
+
+army_limits:
+  - {items: [wolf-helm-of-russ], army_points_min: 2000, max: 1, note: "Note 4: takes the place of the holy relic, which Space Wolves cannot have"}
+  - {items: [great-company-banner], army_points_min: 2000, note: "Note 5"}
+  - {items: [wolf-helm-of-russ, great-company-banner], together_army_points_min: 3000, note: "Note 5: both in the same army only at 3,000 points or more"}
+
+removed_parent_items: [terminator-honours, holy-relic, sacred-standard, chapter-banner, iron-halo, adamantine-mantle, purity-seals, teleport-homer, combat-shield, familiar, artificer-armour]
+notes:
+  - "Where the T mark sits: on both prices for the weapons, but only after the second price for runic charm, wolf pelt and wolf tooth necklace. The Q&A lets Wolf Guard Terminators take those three anyway."
+  - Storm bolter and chainfist are printed 'Terminators only'.
+  - No vehicle may take the same upgrade twice, and upgrades must be shown on the model.
+  - Power of the Machine Spirit is not on the Space Wolves list (see parent_mismatches in faction.yaml).
+  - removed_parent_items lists parent Armoury items with no Space Wolves price; several have a Space Wolves equivalent (Belt of Russ, runic armour, Wolf Helm of Russ, wolf totem, Great Company banner).

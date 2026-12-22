@@ -1,0 +1,26 @@
+# Armoured Company weapons (Chapter Approved 2004, summary on p. 24 and the Vehicle Inventory, pp. 28-31).
+# Only profiles the parent list (../imperial-guard/weapons.yaml) lacks are given in full. Every other line of
+# the p. 24 summary was read at 170 dpi and compared with the parent: see `summary_check`.
+page: 24
+ordnance:
+  - {id: griffon-mortar, name: Griffon mortar, range: "G12-48", S: 6, AP: 4, type: "Ordnance 1", starred: true, traits: [weapons.ordnance, weapons.ordnance-barrage], note: "The Griffon entry (p. 28) calls it a heavy mortar. The summary prints 'Ordnance 1' with no '/Blast'; the Siege Shells rule speaks of 'the Ordnance template', so it uses the large Blast marker (weapons.large-blast)."}
+  - {id: vanquisher-battle-cannon, name: Vanquisher battle cannon, range: 96, S: 8, AP: 3, type: "Ordnance 1/Blast", traits: [weapons.ordnance, weapons.large-blast], rule: ac.vanquisher-battle-cannon}
+  - {id: vanquisher-at-shell, name: Vanquisher AT shell, range: 96, S: 8, AP: 3, type: "Ordnance 1; 2D6 armour penetration", traits: [weapons.ordnance], rule: ac.vanquisher-battle-cannon, note: "No Blast marker: roll to hit with the crew's BS. Against vehicles only."}
+heavy:
+  - {id: conqueror-cannon, name: Conqueror cannon, page: "24, 31", range: 48, S: 7, AP: 4, type: "Heavy 1/Blast", traits: [weapons.heavy, weapons.blast], rule: ac.conqueror-cannon, note: "Listed under Ordnance in the summary but typed Heavy. The entry on p. 31 repeats the same line and spells the name 'Conquerer'. Neither says which Blast marker: unclear."}
+  - {id: laser-destroyer, name: Laser destroyer, page: "24, 29", range: 72, S: 10, AP: 2, type: "Heavy 1/Blast", traits: [weapons.heavy, weapons.blast], rule: ac.laser-destroyer, note: "Listed under Ordnance in the summary but typed Heavy. Fired with the crew's BS; does not scatter (p. 29)."}
+other:
+  - {id: siege-shells, name: Griffon siege shell, page: 28, range: "G12-48", S: 6, AP: 4, type: "Ordnance 1, small Blast", traits: [weapons.ordnance, weapons.blast, weapons.ordnance-barrage], rule: ac.siege-shells, note: "The Griffon mortar's profile with the small Blast marker."}
+  - {id: co-axial-storm-bolter, name: Co-axial storm bolter, page: "30, 31", range: 24, S: 4, AP: 5, type: Assault 2, note: "Vanquisher and Conqueror. Counts as a pintle-mounted storm bolter."}
+  - {id: pintle-heavy-stubber, name: Pintle heavy stubber, page: 27, range: 36, S: 4, AP: 6, type: Heavy 3, rule: ac.pintle-heavy-stubber, note: "Same values as the parent's."}
+twin_linked_variants: [twin-linked-autocannon]      # Exterminator turret: the autocannon profile plus weapons.twin-linked
+
+# Lines of the p. 24 summary set against the parent list's summary.
+summary_check:
+  same_as_parent: [autocannon, bolter, bolt-pistol, flamer, grenade-launcher, heavy-bolter, heavy-flamer, hellgun, hellpistol, inferno-cannon, lasgun, laspistol, meltagun, missile-launcher, mortar, multi-laser, multi-melta, plasma-cannon, plasma-gun, plasma-pistol, shotgun, storm-bolter, battle-cannon, demolisher-cannon, earthshaker]
+  differs:
+    - {id: lascannon, here: {range: 48, S: 9, AP: 1, type: Heavy 1}, parent: {AP: 2}, unclear: true, note: "The summary prints AP 1 for the lascannon. Almost certainly a misprint: the parent's AP 2 should be used in play."}
+  printed_names:
+    - "Lasgun/Autogun and Laspistol/Autopistol share a line each, as in the 1999 codex."
+    - "The inferno cannon line reads 24\", S 6, AP 4, 'Heavy 1/Template*' - the parent's 24\" version."
+  not_in_summary: [pintle-heavy-stubber, hunter-killer-missile, siege-shells, co-axial-storm-bolter]

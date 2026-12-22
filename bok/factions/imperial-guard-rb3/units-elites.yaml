@@ -1,0 +1,56 @@
+# Imperial Guard Elites (3rd edition rulebook list, printed p. 239). Read from the page image.
+_special: &special [{item: flamer, points: 3}, {item: plasma-gun, points: 5}, {item: meltagun, points: 8}, {item: grenade-launcher, points: 12}]
+_heavy: &heavy [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: lascannon, points: 15}, {item: autocannon, points: 10}, {item: mortar, points: 10}]
+units:
+  - id: storm-troopers
+    name: Storm Troopers
+    title: "Storm Troopers (3rd ed. rulebook list)"
+    slot: Elites
+    page: 239
+    unit_type: infantry
+    points_basis: squad
+    squad_points: 70
+    profiles:
+      - {name: Storm Trooper, points: 0, included: true, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Veteran Sergeant, points: 0, included: true, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 10, max: 10, text: "Veteran Sergeant and 9 Storm Troopers"}
+    equipment: [lasgun, frag-grenades]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Veteran Sergeant}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - {id: special-weapon, kind: swap, who: {models: 1}, gives_up: [lasgun], choices: *special}
+      - {id: heavy-weapon-team, kind: weapon_team, who: {models: 2}, choices: *heavy}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points: 20}
+      - {id: sergeant-wargear, kind: armoury, who: {named: Veteran Sergeant}, list: weapons, max_items: 1}
+    transport:
+      - {unit: chimera, points: 95}
+    rules: [igr.weapon-teams, igr.officers-wargear-list, igr.chimera-transport]
+    notes:
+      - 70 points for the squad of ten; the Sergeant is always a Veteran at no extra cost.
+      - Armed with ordinary lasguns and a 5+ save in this list (no hellguns or carapace armour).
+
+  - id: ogryns
+    name: Ogryns
+    title: "Ogryns (3rd ed. rulebook list)"
+    slot: Elites
+    limit: "0-2"
+    page: 239
+    unit_type: infantry
+    profiles:
+      - {name: Ogryn, points: 30, WS: 4, BS: 3, S: 5, T: 4, W: 3, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 3, max: 5, text: "3-5 Ogryns"}
+    equipment: [ripper-gun]
+    options: []
+    rules: []
+
+  - id: ratling-marksmen
+    name: Ratling Marksmen
+    slot: Elites
+    limit: "0-1"
+    page: 239
+    unit_type: infantry
+    profiles:
+      - {name: Ratling, points: 11, WS: 2, BS: 4, S: 2, T: 2, W: 1, I: 4, A: 1, Ld: 6, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 Ratlings"}
+    equipment: [sniper-rifle]
+    options: []
+    rules: [igr.infiltrators]

@@ -1,0 +1,8 @@
+# Blood Angels weapons (Codex Blood Angels). The supplement has no weapon summary page.
+# Only profiles printed in this book are listed; every other weapon uses the parent profile in
+# factions/space-marines/weapons.yaml (4th edition values).
+ranged:
+  - {id: inferno-pistol, name: Inferno pistol, page: 18, range: 6, S: 8, AP: 2, type: Pistol, traits: [weapons.melta], only: Dante,
+     note: "Printed melta effect: an extra D6 armour penetration against vehicles within 3\""}
+twin_linked_variants: [twin-linked-assault-cannon]   # Baal Predator turret; parent assault cannon profile plus weapons.twin-linked
+close_combat: []        # none added; see the parent list

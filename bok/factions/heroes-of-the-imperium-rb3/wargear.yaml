@@ -1,0 +1,19 @@
+# Items named in the 3rd edition rulebook Heroes of the Imperium list (printed pp. 260-263).
+# The list has no wargear section beyond the short "special weapons" paragraph on p. 261.
+items:
+  - {id: rosarius, name: Rosarius, page: 261, summary: "4+ Invulnerable save, usable instead of the model's normal save. +20 points for the Inquisitor, +10 for a Missionary, Confessor or Preacher.", see_also: [shooting.invulnerable-saves]}
+  - {id: terminator-armour, name: Terminator armour, page: 261, summary: "Inquisitor only, +55 points. 2+ save; all his weapons are replaced by a storm bolter and power fist."}
+  - {id: psycannon, name: Psycannon, page: 261, summary: "Inquisitor only, +5 points. Counts as a boltgun, except that it wounds Daemons on 2+ whatever their Toughness."}
+  - {id: combi-flamer, name: "Combi-weapon: bolter-flamer", page: 260, summary: "See hir.combi-weapons."}
+  - {id: combi-meltagun, name: "Combi-weapon: bolter-meltagun", page: 260, summary: "See hir.combi-weapons."}
+  - {id: combi-plasma-gun, name: "Combi-weapon: bolter-plasma gun", page: 260, summary: "See hir.combi-weapons."}
+  - {id: exitus-rifle, name: Exitus rifle, page: 263, summary: "Vindicare. Counts as a sniper rifle with AP 2."}
+  - {id: ctan-phase-sword, name: C'tan phase sword, page: 263, summary: "Callidus. Counts as a power weapon."}
+  - {id: neural-shredder, name: Neural shredder, page: 263, summary: "Callidus. Counts as a flamer."}
+  - {id: polymorphine, name: Polymorphine, page: 263, summary: "Callidus. See hir.polymorphine."}
+  - {id: executioner-pistol, name: Executioner pistol, page: 263, summary: "Eversor. Counts as a bolt pistol."}
+  - {id: neuro-gauntlet, name: Neuro-gauntlet, printed_name: Neuro gauntlet, page: 263, summary: "Eversor. Counts as a power weapon."}
+  - {id: combat-drugs, name: Combat drugs, printed_name: Eversor Combat Drugs, page: 263, summary: "Eversor. See hir.combat-drugs."}
+  - {id: animus-speculum, name: Animus speculum, page: 263, summary: "Culexus. Counts as a meltagun."}
+psychic:
+  - {id: destroy-daemon, name: Destroy Daemon, page: 261, cost: 15, summary: "Inquisitor with the Daemon Hunter upgrade. Usable only in base contact with a Daemon: pass a Psychic test at the start of his Assault phase to re-roll all misses and failed wounds against a Daemon.", rule: hir.daemon-hunter}

@@ -1,0 +1,29 @@
+# Savlar Chem-Dogs Troops (Chapter Approved 2003, p. 26). Infantry Platoons are the parent entry; the squad
+# Sergeants gain Armoury access.
+units:
+  - id: infantry-squad
+    name: Infantry Squad
+    title: "Infantry Squad (Chapter Approved 2003)"
+    slot: Troops
+    page: 26
+    inherits: infantry-squad
+    replaces_parent: true
+    changes:
+      options_added:
+        - {id: sergeant-armoury, kind: armoury, who: {named: Sergeant}, note: "No Veteran Sergeant upgrade needed (scd.acquisitions). The wargear cap is the parent's."}
+      rules_added: [scd.acquisitions, scd.scavengers, scd.nitro-chem-inhaler]
+    notes:
+      - The same applies to the Sergeant of every other Chem-Dog squad - Armoured Fist, heavy weapon squads if they have one, Chem-Riders.
+
+  - id: armoured-fist-squad
+    name: Armoured Fist Squad
+    title: "Armoured Fist Squad (Chapter Approved 2003)"
+    slot: Troops
+    limit: "0-1"
+    page: 26
+    inherits: armoured-fist-squad
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      limit_note: The parent allows one per Infantry Platoon; here one in the whole army.
+      rules_added: [scd.acquisitions, scd.scavengers, scd.nitro-chem-inhaler]

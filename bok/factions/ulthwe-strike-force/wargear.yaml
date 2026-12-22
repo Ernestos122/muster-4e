@@ -1,0 +1,29 @@
+# Ulthwe Strike Force wargear (Codex Eye of Terror, p. 46). Plain-words summaries; costs read from the page image.
+# Everything else is the Codex Eldar wargear (../eldar/wargear.yaml).
+items:
+  - id: wraithgate
+    name: Wraithgate
+    page: 46
+    points: 50
+    summary: A portable webway portal. A model carrying one that is not locked in combat may open it in the Shooting phase, instead of shooting or using Fleet of Foot. From then on the army's reserves arrive at the Wraithgate instead of at the table edge.
+    points_text:
+      - Mark it with a spare Blast marker placed in base contact with the model that opens it.
+      - Units arriving through it do not scatter and run no risk of being lost.
+      - Once open it stays where it is for the rest of the battle and cannot be destroyed; its carrier is free to move away.
+      - A unit that becomes available before any Wraithgate is open arrives automatically in the turn after one is opened.
+      - Models may not move over it. It does not block line of sight.
+      - A character on a jetbike may not carry one.
+      - A unit carrying a Wraithgate always starts on the table (Webway Strike).
+    see_also: [ul.webway-strike, battle.mission-special-rules, weapons.blast, eld.fleet-of-foot]
+
+  - id: waystone
+    name: Waystone
+    page: 46
+    points: 25
+    army_limit: 1
+    summary: One per army. While its bearer is a psyker still waiting in reserve, the player may re-roll one Reserve roll each turn, whatever its result. Once per game the bearer may also cast Eldritch Storm on top of his other psychic powers.
+    points_text:
+      - That Eldritch Storm succeeds automatically, with no Psychic test.
+      - It may not be Augmented.
+    see_also: [battle.mission-special-rules, core.re-rolls, characters.psychic-powers]
+    depends_on_parent_placeholder: eldritch-storm    # the power's rules text is on the parent's missing p. 37

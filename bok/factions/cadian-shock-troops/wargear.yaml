@@ -1,0 +1,40 @@
+# Cadian Shock Troops wargear (Codex Eye of Terror, pp. 37-40). Plain-words summaries.
+# Everything not listed here is the Imperial Guard item of the same id (../imperial-guard-3e/wargear.yaml).
+items:
+  - id: medallion-crimson
+    name: Medallion Crimson
+    page: 40
+    only: Jarran Kell
+    summary: The first time its wearer is wounded by an attack that would cause Instant Death, he loses a single Wound instead.
+    see_also: [shooting.instant-death]
+
+  - id: matched-hellpistols
+    name: Two matched hellpistols
+    page: 40
+    only: Ursarkar Creed
+    summary: Creed's pair of pistols. They shoot as one twin-linked hellpistol and count as an additional close combat weapon in an assault. They are also his trademark item.
+    see_also: [weapons.twin-linked, weapons.pistol, assault.two-weapons]
+
+  - id: kells-regimental-banner
+    name: Regimental banner of the 8th Cadian
+    page: 40
+    only: Jarran Kell
+    same_as: regimental-standard
+    summary: Works as the Imperial Guard regimental standard, and is the one regimental standard the army is allowed.
+    see_also: [assault.results]
+
+  - id: vox-caster
+    name: Vox-caster (comm-link)
+    page: 39
+    same_as: comm-link
+    summary: Another name for the Imperial Guard comm-link, carried by a Kasrkin Vox Operator.
+
+  - id: demolition-charge
+    name: Demolition charge
+    page: 37
+    summary: A thrown one-shot explosive, resolved as an ordnance attack with a 6" range. Only one may be used by a unit in any turn.
+    points_text:
+      - The thrower may move in the turn he throws it.
+      - Place the ordnance blast marker as normal, then roll for scatter; at this range the blast can easily land on the thrower's own squad.
+      - "Once it has been thrown, swap the model for one with a lasgun, or a laspistol and close combat weapon. If no such model is to hand, remove him."
+    see_also: [weapons.ordnance, weapons.large-blast, core.scatter]

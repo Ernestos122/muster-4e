@@ -1,0 +1,15 @@
+# Savlar Chem-Dogs HQ (Chapter Approved 2003, p. 26). The Command Platoon is the parent entry with the
+# army-wide rules.
+units:
+  - id: commissar
+    name: Commissar
+    title: "Commissar (Chapter Approved 2003)"
+    slot: HQ
+    limit: "1-5"
+    page: 26
+    inherits: commissar
+    replaces_parent: true
+    changes:
+      limit: "1-5"
+    notes:
+      - "Printed as '1-5 Commissars': at least one must be taken. The article gives no rule on where he must be assigned."

@@ -1,0 +1,34 @@
+# Planetfall - the Space Marine scenario (Codex Space Marines 3rd ed, pp. 42-43). Plain-words summary.
+# A special mission, played only with the opponent's consent. The Space Marines always attack.
+scenario:
+  id: sm3.planetfall
+  name: Planetfall
+  page: "42-43"
+  attacker: Space Marines
+  defender: Any army
+  requires: {opponent_consent: true}
+  force_organisation:
+    attacker:
+      compulsory: {HQ: 1, Troops: 2}
+      optional: {HQ: 1, Troops: 4, Elites: 3, Fast Attack: 3}
+      restrictions:
+        - Characters may not ride bikes.
+        - Assault squads may be taken as Troops in this mission.
+        - The only Fast Attack choices allowed are Land Speeders, Land Speeder Tornadoes and Land Speeder Typhoons.
+        - The attacker's chart has no Heavy Support boxes.
+    defender:
+      compulsory: {HQ: 1, Elites: 1}
+      optional: {HQ: 1, Elites: 2, Troops: 4, Fast Attack: 2, Heavy Support: 2}
+  special_rules: [Deep Strike, Hidden Set-Up, Victory Points, Random Game Length]
+  setup:
+    - The defender sets up first using Hidden Set-Up, anywhere at least 12" from every table edge. The set-up is revealed only after the Space Marines have arrived in their first turn.
+    - Every Space Marine unit enters on the first turn by Deep Strike, including troops that normally cannot Deep Strike.
+    - The Space Marines take the first turn.
+  reserves: None
+  game_length: Random number of turns.
+  line_of_retreat: A unit that falls back heads for the nearest table edge by the shortest route.
+  victory: The Space Marines win only if they kill every defending HQ unit and also score more Victory Points. Anything else is a win for the defender.
+  victory_notes:
+    - The Space Marines score triple Victory Points for each HQ unit they eliminate.
+  see_also: [battle.mission-special-rules, battle.victory-points, battle.force-organisation]
+  note: Hidden Set-Up is 3rd edition rulebook material that the 4th edition core rules do not include.

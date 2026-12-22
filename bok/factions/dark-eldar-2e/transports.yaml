@@ -1,0 +1,36 @@
+# Dark Eldar transport (Codex Dark Eldar, second printing, p. 10). Numbers read from the page image and checked against the p. 13 summary.
+# A Raider is bought with a squad for +55 points and uses no Force Organisation slot.
+# Units that may take one: Dark Eldar Lord with Retinue (10 models or fewer in all), Wych Lord with Wych Retinue,
+# Wyches (10 or fewer), Grotesques (only with an independent character). A Raider Squad must take one.
+# New in this printing: the eight vehicle upgrades (prices repeated from the Armoury, p. 5; rules on p. 13).
+units:
+  - id: raider
+    name: Raider
+    title: "Raider (Codex Dark Eldar 2nd printing)"
+    slot: Transport
+    page: 10
+    unit_type: vehicle
+    vehicle: {points: 55, front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer, open-topped], transport: 10, transport_note: "Up to ten Dark Eldar", crew: Dark Eldar Warriors}
+    equipment: [dark-lance]
+    options:
+      - {id: disintegrator, kind: swap, gives_up: [dark-lance], takes: [disintegrator], points: 5}
+      - id: vehicle-upgrades
+        kind: armoury
+        list: vehicle_upgrades
+        take: any                  # any number of different upgrades, each once per vehicle
+        choices:
+          - {item: horrorfex, points: 5}
+          - {item: night-shield, points: 15}
+          - {item: scaling-nets, points: 5}
+          - {item: screaming-jets, points: 15}
+          - {item: scythes, points: 10}
+          - {item: slave-snares, points: 15}
+          - {item: torture-amp, points: 10}
+          - {item: vehicle-trophy-racks, points: 10}
+        excludes_pairs: [[scaling-nets, scythes], [scaling-nets, slave-snares]]
+    rules: [vehicles.types, vehicles.skimmers, vehicles.open-topped, vehicles.transports]
+    notes:
+      - No upgrade may be taken more than once per vehicle. Scaling nets cannot be combined with scythes or slave snares (p. 13).
+      - The upgrade costs are added to the +55 points the squad pays for the Raider.
+      - May not use Fleet of Foot.
+      - Per the Q&A a squad may move in the Raider, disembark, run with Fleet of Foot in the Shooting phase and still assault.

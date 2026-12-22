@@ -1,0 +1,21 @@
+# Steel Legion transport (Codex Armageddon, p. 29). The Chimera's profile, cost and weapons are the parent's
+# (../imperial-guard-3e/transports.yaml); this book adds four special rules and makes it compulsory.
+units:
+  - id: chimera
+    name: Chimera
+    title: "Chimera (Codex Armageddon)"
+    slot: Transport
+    page: 29
+    inherits: chimera
+    replaces_parent: true
+    changes:
+      vehicle_added:
+        fire_points: "Six hull lasguns, used by up to six passengers, plus one model with any weapon from the top hatch"
+        access_points: "The ramp at the rear of the hull"
+        amphibious: true
+      rules_added: [sl.chimera-rules, sl.chimera-lasguns, sl.top-hatch, sl.access-ramp, sl.amphibious]
+    notes:
+      - +70 points for every unit that must buy one, plus its weapons (at least +10 for the compulsory turret weapon) and any upgrades.
+      - These fire points and the access point are printed here, so in this list they are not provisional as they are in the parent.
+      - Using the top hatch makes the Chimera open-topped until the end of the opponent's next turn.
+      - Carries the unit that bought it and independent characters who have joined that unit.

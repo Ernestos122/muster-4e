@@ -1,0 +1,50 @@
+# Craftworld Eldar Armoury (Codex Eldar, p. 5). All costs read from the page image.
+# The book has one weapons list (it does not split single- and two-handed weapons),
+# one wargear list, two psychic power lists and the vehicle upgrade list.
+page: 5
+rules:
+  who: [Farseer, Warlock]            # the only models with armoury access
+  max_weapons: 2                     # Farseer or Warlock
+  wargear_list_only_for: Farseer     # Warlocks get weapons and one Warlock power; their jetbike is bought in the Warlock entry
+  wargear_points_cap: null           # the book sets no points cap
+  no_duplicate_items: true
+  must_be_modelled: true
+  farseer_powers: {min: 1, max: 4}
+  warlock_powers: {min: 0, max: 1}
+
+weapons:
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: shuriken-pistol, name: Shuriken pistol, points: 1}
+  - {id: singing-spear, name: Singing spear, points: 18}
+  - {id: witch-blade, name: Witch blade, points: 15}
+
+wargear:
+  - {id: eldar-jetbike, name: Eldar jetbike, points: 30, only: Farseer, note: "Comes with twin-linked shuriken catapults. A Warlock's jetbike costs +25 in the Warlock Bodyguard entry (p. 9)."}
+  - {id: ghosthelm, name: Ghosthelm, points: 5, only: Farseer}
+  - {id: runes-of-warding, name: Runes of warding, points: 10, only: Farseer}
+  - {id: runes-of-witnessing, name: Runes of witnessing, points: 5, only: Farseer}
+  - {id: spirit-stones, name: Spirit stones, points: 40, only: Farseer}
+
+farseer_psychic_powers:
+  - {id: eldritch-storm, name: Eldritch storm, points: 35}
+  - {id: fortune, name: Fortune, points: 20}
+  - {id: guide, name: Guide, points: 30}
+  - {id: mind-war, name: Mind war, points: 15}
+
+warlock_powers:
+  - {id: conceal, name: Conceal, points: 20}
+  - {id: destructor, name: Destructor, points: 15}
+  - {id: embolden, name: Embolden, points: 10}
+  - {id: enhance, name: Enhance, points: 15}
+
+vehicle_upgrades:
+  - {id: crystal-targeting-matrix, name: Crystal targeting matrix, points: 30}
+  - {id: holo-field, name: Holo-field, points: 25}
+  - {id: scythes, name: Scythes, points: 10}
+  - {id: spirit-stone, name: Spirit stone, points: 10}
+  - {id: star-engines, name: Star engines, points: 15}
+  - {id: vectored-engines, name: Vectored engines, points: 5}
+vehicle_upgrade_rules:
+  - Each vehicle entry lists which upgrades it may take.
+  - No vehicle may take the same upgrade twice.
+  - Every upgrade must be shown on the model.

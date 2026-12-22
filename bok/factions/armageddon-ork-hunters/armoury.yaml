@@ -1,0 +1,12 @@
+# Armageddon Ork Hunters armoury additions (Chapter Approved 2003, p. 21). Prices read from the page image.
+# The list has no armoury of its own: characters use the Codex Imperial Guard armoury
+# (../imperial-guard-3e/armoury.yaml) and may add the three items below.
+page: 21
+rules:
+  uses: imperial-guard-3e/armoury.yaml
+  who: Armageddon Ork Hunters characters
+  note: Bought in addition to the Codex Imperial Guard items. The article does not say whether they count toward the weapon limit; read as ordinary armoury weapons.
+ork_weapons:
+  - {id: choppa, name: Choppa, points: 2}
+  - {id: shoota, name: Shoota, points: 1}
+  - {id: slugga, name: Slugga, points: 1}

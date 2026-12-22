@@ -1,0 +1,65 @@
+# Daemonhunters and other Imperial armies (Codex Daemonhunters, pp. 21, 30-31).
+# Units from other books are referenced, never re-entered here.
+#
+# Which edition of the other codex to use is a project decision: this 2003 book pointed at the
+# Space Marine and Imperial Guard codexes then in print. `faction`/`unit` give the BOK faction and
+# unit id where one already exists (space-marines = Codex Space Marines 4th ed.); `unit: null`
+# means the BOK has no entry yet.
+
+inducted_and_allied:               # other armies' units inside a Daemonhunters army
+  page: "21, 30-31"
+  rule: dh.inducted-and-allied
+  rules:
+    one_group_only: true           # inducted Imperial Guard OR allied Space Marines in one army, never both
+    never_compulsory: true         # compulsory choices must come from the Daemonhunters list
+    basic_codex_only: true         # no variant lists (Catachans, Blood Angels, Armoured Company and so on)
+    taken_exactly_as_in_own_codex: true   # their own options and armoury only, not the Daemonhunters Armoury (Q&A)
+    uses_daemonhunters_slots: true # each unit fills the Force Organisation slot it is listed under
+    allied_space_marines_excluded_by: {group: grey_knights}   # no allied Marines if any Grey Knights are in the army
+    notes:
+      - Models from a variant army may stand in for the basic troop type but use none of their own rules.
+      - A dagger entry needs at least two Troops choices of allied Space Marines in the army; a double-dagger entry needs at least two Troops choices of inducted Imperial Guard.
+      - Allied Space Marines may be fielded alongside Daemonhosts (Q&A).
+      - A Daemonhunters army cannot take Imperial Guard Priestly Delegations (Q&A).
+  groups:
+    allied-space-marines: {faction: space-marines, book: codex-space-marines}
+    inducted-imperial-guard: {faction: null, book: codex-imperial-guard}
+  units:
+    # Troops
+    - {group: allied-space-marines, slot: Troops, name: Space Marine Tactical Squad, ref: {faction: space-marines, unit: tactical-squad}}
+    - {group: allied-space-marines, slot: Troops, limit: "0-1", name: Space Marine Scout Squad, ref: {faction: space-marines, unit: scout-squad}}
+    - {group: inducted-imperial-guard, slot: Troops, name: Imperial Guard Infantry Platoon, ref: {book: codex-imperial-guard, unit: null}}
+    - {group: inducted-imperial-guard, slot: Troops, name: Imperial Guard Armoured Fist Squad, ref: {book: codex-imperial-guard, unit: null}, note: "No Infantry Platoon is needed for each Armoured Fist Squad taken."}
+    # Fast Attack
+    - {group: allied-space-marines, slot: Fast Attack, limit: "0-1", name: Space Marine Assault Squad, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: assault-squad}}
+    - {group: allied-space-marines, slot: Fast Attack, limit: "0-1", name: Space Marine Land Speeder Tornado, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: land-speeder-squadron}, note: "The 4th edition Space Marine data has one Land Speeder Squadron entry; the Tornado is a variant inside it."}
+    - {group: allied-space-marines, slot: Fast Attack, limit: "0-1", name: Space Marine Land Speeder Squadron, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: land-speeder-squadron}}
+    - {group: allied-space-marines, slot: Fast Attack, limit: "0-1", name: Space Marine Bike Squadron, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: bike-squadron}}
+    - {group: inducted-imperial-guard, slot: Fast Attack, limit: "0-1", name: Sentinel Squadron, requires: {troops_from_group: 2}, ref: {book: codex-imperial-guard, unit: null}}
+    - {group: inducted-imperial-guard, slot: Fast Attack, limit: "0-1", name: Rough Rider Squad, requires: {troops_from_group: 2}, ref: {book: codex-imperial-guard, unit: null}}
+    # Heavy Support
+    - {group: allied-space-marines, slot: Heavy Support, limit: "0-1", name: Space Marine Devastator Squad, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: devastator-squad}}
+    - {group: allied-space-marines, slot: Heavy Support, limit: "0-1", name: Space Marine Land Raider, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: land-raider}}
+    - {group: allied-space-marines, slot: Heavy Support, limit: "0-1", name: Space Marine Predator, requires: {troops_from_group: 2}, ref: {faction: space-marines, units: [predator-annihilator, predator-destructor]}}
+    - {group: allied-space-marines, slot: Heavy Support, limit: "0-1", name: Space Marine Dreadnought, requires: {troops_from_group: 2}, ref: {faction: space-marines, unit: dreadnought}, note: "Listed under Heavy Support here; the 4th edition Space Marine codex has it in Elites."}
+    - {group: inducted-imperial-guard, slot: Heavy Support, limit: "0-1", name: Leman Russ Battle Tank, requires: {troops_from_group: 2}, ref: {book: codex-imperial-guard, unit: null}}
+  not_available: [HQ, Elites]      # no allied or inducted HQ or Elites are listed
+
+daemonhunters_as_allies:           # a Daemonhunters contingent inside another army
+  page: 21
+  rule: dh.as-allies
+  parent_armies:
+    - "Space Marines and their variants: Blood Angels, Space Wolves, Dark Angels, Black Templars, Salamanders and other loyalist Index Astartes Chapters"
+    - "Imperial Guard and its variants, such as Catachan Jungle Fighters and Armageddon Steel Legion"
+    - Sisters of Battle
+  contingent_limits: {HQ: "0-1", Elites: "0-1", Troops: "0-2", Fast Attack: "0-1", Heavy Support: "0"}
+  rules:
+    - Every compulsory choice must come from the parent army's own list.
+    - The contingent may not contain inducted Imperial Guard or allied Space Marines.
+    - While Daemonhunters are present, the Dark Angels' Hunt the Fallen rule is suspended.
+    - "Reading, not a printed rule: nothing in the allies rules waives a unit entry's own requirement, so Daemonhosts and Assassins would still need an Inquisitor in the contingent. The Q&A confirms only that Stormtroopers need none."
+  qa:
+    - Daemonhunters only ally with a force if they are its sole allies; no Kroot Mercenaries, Deathwatch or separately sourced Assassins alongside them, except in separate detachments.
+    - Inquisitorial Stormtroopers may be the whole contingent, with no Inquisitor.
+    - A Space Wolves army cannot add a Daemonhunters HQ, because all of its HQ choices are compulsory.
+    - Grey Knight allies do not have the Drop Pod rule, so a Space Marine army using Drop Pod Assault must leave them out.

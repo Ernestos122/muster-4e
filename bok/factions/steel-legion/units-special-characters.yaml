@@ -1,0 +1,20 @@
+# Steel Legion special characters. Codex Armageddon prints no special character rules for this list.
+# Page 9 only points to Commissar Yarrick in Codex Imperial Guard, with a short biography; a portrait and
+# biography of Admiral Parol on the same page have no rules either.
+# Parent special characters stay available: macharius, yarrick, nork-deddog (unchanged) and last-chancers (below).
+# Yarrick and Macharius are independent characters with no transport option; they must join a unit and ride in
+# its Chimera (Q&A).
+units:
+  - id: last-chancers
+    name: "Colonel Schaeffer's Last Chancers"
+    title: "Colonel Schaeffer's Last Chancers (Codex Armageddon)"
+    slot: Elites
+    page: 29
+    inherits: last-chancers
+    replaces_parent: true
+    changes:
+      transport_changed:
+        - {unit: chimera, points: 70, required: true, note: "Optional in the parent entry; compulsory here"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "Twelve models fill the Chimera exactly."

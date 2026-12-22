@@ -1,0 +1,31 @@
+# Invasion Force HQ (Citadel Journal 41, p. 3). Profiles, points and rules are the parent's: ../genestealer-cult/units-hq.yaml.
+units:
+  - id: genestealer-patriarch
+    name: Genestealer Patriarch
+    title: "Genestealer Patriarch (Citadel Journal 41)"
+    slot: HQ
+    page: 3
+    inherits: genestealer-patriarch
+    replaces_parent: true
+    required: true
+    changes:
+      options_removed: [bodyguard, transport]
+      options_added:
+        - {id: bio-options, kind: add, who: all, max_choices: 1, points_basis: per_model, borrowed_from: "tyranids/genestealer-brood (brood-upgrade)", choices: [{item: scything-talons, points: 6}, {item: flesh-hooks, points: 2}, {item: implant-attack, points: 4}, {item: toxin-sacs, points: 6}, {item: extended-carapace, points: 3}], unclear: true, note: "The article says only 'any of the Bio options from the Tyranid Codex that apply to Genestealers', and was written before that codex was printed. Reading used: the Genestealer Brood upgrades of Codex Tyranids (2001), at its prices and with its one-upgrade limit."}
+      rules_added: [gif.bio-options]
+    notes:
+      - Compulsory. He has rending claws as normal.
+      - A special character from the main list, if used, takes his place.
+
+  - id: genestealer-hierarch
+    name: Hybrid Hierarch
+    printed_name: Hybrid Hierarch
+    slot: HQ
+    page: 3
+    limit: "0-1"
+    inherits: genestealer-hierarch
+    replaces_parent: true
+    changes:
+      options_removed: [bodyguard, transport]
+    notes:
+      - Optional, one at most.

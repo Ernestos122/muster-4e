@@ -1,0 +1,116 @@
+# Chaos psychic powers (Codex Chaos Space Marines 2002: major powers pp. 18-19 and 60-61; minor power
+# tables pp. 52, 56, 61). Costs read from the Armoury page image (p. 14) and the cult lists.
+page: 18
+rules:
+  - Only a model with the Sorcerer ability may buy powers. It may know one major power (two with a Familiar) and any number of minor powers.
+  - One major power may be used per turn. In a turn with no major power, one minor power may be used in each phase.
+  - A Sorcerer in base contact with the enemy may use only powers that work in the Assault phase.
+  - Each power needs a Psychic test unless its entry says otherwise. Models with the Mark of Tzeentch pass Psychic tests automatically.
+  - A minor power is bought as one roll on a table (10 points per roll). Duplicate results are re-rolled.
+  - Powers do not count toward a character's wargear limit (Q&A).
+  - A Greater Daemon other than a Bloodthirster takes one power free and may buy minor powers at the normal price (see the Greater Daemon entry).
+see_also: [csm.chaos-psychic-powers, characters.psychic-powers, characters.perils]
+
+powers:
+  - {id: doombolt, name: Doombolt, cost: 15, kind: major, page: 18, phase: shooting, summary: "Used instead of firing a ranged weapon; roll to hit and wound as normal.", profile: {range: 18, S: 5, AP: 4, type: Assault 3}}
+  - id: gift-of-chaos
+    name: Gift of Chaos
+    cost: 20
+    kind: major
+    page: 18
+    phase: shooting
+    summary: Used instead of shooting, even in close combat. Pick an enemy or friendly model within 2" and take the Psychic test, then roll a D6. If it beats the victim's base Toughness, or is a 6, the victim becomes a Chaos Spawn.
+    points:
+      - No armour save; invulnerable saves are allowed.
+      - The Spawn (profile under chaos-spawn in wargear.yaml) joins the Sorcerer as a unit and may attack in that Assault phase if the victim had not. With no Spawn model to hand, the victim is just removed.
+      - The victim counts as killed for Victory Points.
+      - Friendly targets must be Chaos Space Marines, not Followers. Rubric models are immune.
+      - Through a Warp Focus a Spawn made beyond 2" is moved into coherency with the Sorcerer (Q&A).
+  - id: mass-mutation
+    name: Mass Mutation
+    cost: 25
+    kind: major
+    page: 18
+    phase: shooting
+    summary: Used instead of shooting while the Sorcerer is part of, or has joined, a unit of Chosen, Possessed, Chaos Space Marines or Havocs. The unit gains one random daemonic ability until the start of the next Chaos turn, even if the Sorcerer dies.
+    table:
+      columns: [d6, result]
+      rows:
+        - [1, "No ability. Roll a D6 for each member of the unit; on a 1 that model is removed as a casualty."]
+        - [2, "Daemonic Strength"]
+        - [3, "Daemonic Visage"]
+        - [4, "Daemonic Resilience"]
+        - [5, "Daemonic Aura"]
+        - [6, "Daemonic Mutation"]
+    points:
+      - An ability the models already have gives nothing extra.
+      - Followers with the unit are not affected. Rubric models are immune.
+      - Not usable in Terminator armour (no asterisk in the Armoury).
+  - {id: wind-of-chaos, name: Wind of Chaos, cost: 20, kind: major, page: 19, phase: shooting, summary: "Used instead of firing. Place the flamer template with its narrow end touching the Sorcerer; each model touched takes a wound on a D6 roll of 4+, with no armour or cover save. Invulnerable saves apply. Models with no Toughness value are unaffected.", points: ["A Warp Focus does not extend it."]}
+  - {id: bolt-of-change, name: Bolt of Change, cost: 30, kind: major, page: 60, phase: shooting, requires_mark: csm.mark.tzeentch, summary: "Used instead of firing a weapon; roll to hit as normal.", profile: {range: 24, S: 8, AP: 2, type: Assault 1}}
+  - id: twisting-path
+    name: Twisting Path
+    cost: 15
+    kind: major
+    page: 61
+    phase: shooting
+    requires_mark: csm.mark.tzeentch
+    summary: Used instead of firing at a unit within 12" and in line of sight. The target takes a Leadership test and if it fails is pinned until the start of the next Chaos turn.
+    points:
+      - No effect on models with no Leadership value or immune to pinning.
+      - In missions that use Victory Points, each enemy unit pinned this way is worth 50 extra Victory Points, once per unit per game.
+      - It must target the same unit the Sorcerer's squad shoots at (Q&A).
+
+minor_power_tables:
+  - id: general
+    name: Minor Psychic Powers (general)
+    cost_per_roll: 10
+    page: 19
+    placeholder: true
+    in_library: "Chapter Approved 2003, PDF pp. 62-63"
+    plan_unit: C21
+    needs: "The Minor Psychic Powers table from Chapter Approved (White Dwarf 258 / Chapter Approved Annual 2003); the codex only refers to it"
+    note: The book calls these optional rules.
+    powers: null
+
+  - id: nurgle
+    name: Nurgle Minor Psyker Powers
+    cost_per_roll: 10
+    page: 52
+    requires_mark: csm.mark.nurgle
+    reroll: Duplicates are re-rolled; a roll of 1 is not.
+    powers:
+      - {roll: 1, id: nurgle-no-usable-power, name: No usable power, summary: "The roll is wasted."}
+      - {roll: 2, id: nurgles-dance, name: Nurgle's Dance, phase: own shooting, psychic_test: true, range: 12, summary: "A target unit or model in cover must pass a Leadership test or lose the benefit of that cover for the rest of the player turn."}
+      - {roll: 3, id: nausea, name: Nausea, phase: enemy shooting, psychic_test: true, range: 12, summary: "One enemy unit or independent character in line of sight, not a vehicle, shoots at -1 BS this phase."}
+      - {roll: 4, id: affliction, name: Affliction, phase: own shooting, psychic_test: true, range: 12, summary: "Target an independent character, or one model in a unit chosen by the target's owner. Roll a D6: if it beats the victim's Toughness, or is a 6, he takes one wound with normal saves."}
+      - {roll: 5, id: miasma-of-pestilence, name: Miasma of Pestilence, phase: own shooting, psychic_test: true, range: 24, summary: "Place the small Blast marker anywhere in line of sight and scatter it with the Scatter dice and a D6. Every enemy unit with a model under it takes an immediate Morale check or falls back."}
+      - {roll: 6, id: aura-of-decay, name: Aura of Decay, phase: either assault, psychic_test: true, range: 2, summary: "Every enemy model in base contact with the psyker loses 1 Attack, to a minimum of 1. If the Psychic test fails, the penalty falls on all friendly troops within 2\" instead. He fights as normal."}
+
+  - id: slaanesh
+    name: Slaanesh Minor Psyker Powers
+    cost_per_roll: 10
+    page: 56
+    requires_mark: csm.mark.slaanesh
+    reroll: Duplicates are re-rolled; a roll of 1 is not.
+    powers:
+      - {roll: 1, id: slaanesh-no-usable-power, name: No usable power, summary: "The roll is wasted."}
+      - {roll: 2, id: fuelled-by-pain, name: Fuelled by Pain, phase: either assault, psychic_test: false, range: Self, summary: "For each close combat attack that wounds the psyker but is stopped by his armour save, he makes one extra attack after all other attacks and before results are worked out."}
+      - {roll: 3, id: siren, name: Siren, phase: enemy shooting or assault, psychic_test: true, range: Self, summary: "The psyker cannot be shot at or assaulted this game turn. Not usable if he is part of or has joined a unit, or is already in base contact with an enemy."}
+      - {roll: 4, id: beam-of-slaanesh, name: Beam of Slaanesh, phase: enemy shooting, psychic_test: true, range: 18, summary: "The target model or unit must pass a Leadership test or count as having moved when it fires."}
+      - {roll: 5, id: touch-of-slaanesh, name: Touch of Slaanesh, phase: own assault, psychic_test: true, range: Base contact, summary: "Every enemy model in base contact with the psyker is at -1 Weapon Skill, minimum 1, for the phase."}
+      - {roll: 6, id: she-who-thirsts, name: She Who Thirsts, phase: own assault, psychic_test: true, range: Base contact, summary: "If the psyker kills at least one enemy model in his own Assault phase, the units those models came from take any Morale check for losing the combat at -1 Leadership."}
+
+  - id: tzeentch
+    name: Tzeentch Minor Psyker Powers
+    cost_per_roll: 10
+    page: 61
+    requires_mark: csm.mark.tzeentch
+    reroll: Duplicates are re-rolled.
+    powers:
+      - {roll: 1, id: tzeentch-no-usable-power, name: No usable power, summary: "The roll is wasted."}
+      - {roll: 2, id: pink-fire-of-tzeentch, name: Pink Fire of Tzeentch, phase: own shooting, psychic_test: false, range: 12, summary: "The psyker attacks as if he had the Daemon Fire gift."}
+      - {roll: 3, id: psychic-duel, name: Psychic Duel, phase: own shooting, psychic_test: false, range: Battlefield, summary: "Name one enemy psyker: any power needing a Psychic test that he uses in the next player turn is taken at -1 Leadership. Adds to the Talisman of Tzeentch."}
+      - {roll: 4, id: reckoning-of-tzeentch, name: Reckoning of Tzeentch, phase: own shooting, psychic_test: false, range: Self, summary: "The psyker and any squad he is with may re-roll missed rolls to hit this Shooting phase, each shot once only."}
+      - {roll: 5, id: weaver-of-fates, name: Weaver of Fates, phase: before the game, psychic_test: false, range: Battlefield, summary: "The player's Strategy Rating is 3.", effects: [{strategy_rating: 3}], see_also: [battle.strategy-ratings]}
+      - {roll: 6, id: withering-gaze, name: Withering Gaze, phase: enemy assault, psychic_test: false, range: 6, summary: "Enemies must pass a Leadership test to assault the psyker or the squad he has joined; if they fail they may assault something else in range. No effect on units that ignore or automatically pass Morale checks, and not usable while he is already fighting."}

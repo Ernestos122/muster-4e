@@ -1,0 +1,86 @@
+# Heroes of the Imperium HQ (3rd edition rulebook list, printed pp. 261-262). Read from page images, checked against the summary on p. 260.
+# These entries are added to a host army (see the attachment block in faction.yaml).
+_weapons_list: &weapons_list [close-combat-weapon, bolt-pistol, bolter, lasgun, shotgun, power-weapon, power-fist, storm-bolter, combi-flamer, combi-meltagun, combi-plasma-gun, plasma-pistol]
+units:
+  - id: inquisitor
+    name: Inquisitor
+    slot: HQ
+    limit: "0-1"
+    page: 261
+    unit_type: infantry
+    profiles:
+      - {name: Inquisitor, points: 45, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol]
+    psychic_powers_optional: [destroy-daemon]
+    options:
+      - {id: weapons-list, kind: armoury, text: "up to two choices from the Heroes of the Imperium Weapons List", list: weapons, max_items: 2, allowed: *weapons_list}
+      - {id: terminator-armour, kind: upgrade, takes: [terminator-armour], points: 55, replaces_all_weapons_with: [storm-bolter, power-fist], effect: "Save becomes 2+"}
+      - {id: rosarius, kind: add, takes: [rosarius], points: 20}
+      - {id: psycannon, kind: add, takes: [psycannon], points: 5}
+      - {id: daemon-hunter, kind: upgrade, becomes: Psyker, text: "becomes a psyker with the Destroy Daemon power", psychic_power: destroy-daemon, points: 15}
+    hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+    rules: [characters.types, hir.allies, hir.weapons-list, hir.combi-weapons, hir.special-weapons, hir.daemon-hunter]
+    notes:
+      - Takes one of the host army's HQ choices and may lead its units.
+
+  - id: missionary
+    name: Missionary
+    slot: HQ
+    limit: "0-1"
+    page: 262
+    unit_type: infantry
+    profiles:
+      - {name: Missionary, points: 43, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "-"}
+    size: {min: 1, max: 1}
+    equipment: [laspistol]
+    options:
+      - {id: weapons-list, kind: armoury, text: "up to two choices from the Heroes of the Imperium Weapons List", list: weapons, max_items: 2, allowed: *weapons_list}
+      - {id: rosarius, kind: add, takes: [rosarius], points: 10}
+    hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+    may_not_join: [Space Marine units]
+    rules: [characters.types, hir.allies, hir.weapons-list, hir.combi-weapons]
+    notes:
+      - Takes one of the host army's HQ choices. May not join Space Marine units.
+      - Compare the Priest entry (priests) in factions/witch-hunters; the profiles and costs differ.
+
+  - id: confessor
+    name: Confessor
+    slot: HQ
+    limit: "0-1"
+    page: 262
+    unit_type: infantry
+    profiles:
+      - {name: Confessor, points: 38, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 8, Sv: "-"}
+    size: {min: 1, max: 1}
+    equipment: [laspistol]
+    options:
+      - {id: weapons-list, kind: armoury, text: "up to two choices from the Heroes of the Imperium Weapons List", list: weapons, max_items: 2, allowed: *weapons_list}
+      - {id: rosarius, kind: add, takes: [rosarius], points: 10}
+    hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+    may_not_join: [Space Marine units]
+    rules: [characters.types, hir.allies, hir.weapons-list, hir.combi-weapons, hir.inspirational]
+    notes:
+      - Takes one of the host army's HQ choices. May not join Space Marine units.
+
+  - id: preacher
+    name: Preacher
+    slot: HQ
+    printed_slot: Special
+    uses_slot: false
+    limit: one per squad
+    page: 262
+    unit_type: infantry
+    profiles:
+      - {name: Preacher, points: 5, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "-"}
+    size: {min: 1, max: 1, text: "Bought singly and assigned to a squad"}
+    equipment: [laspistol]
+    attach_to: {one_per_unit: true, may_leave: false, units: "any squad of the host army"}
+    options:
+      - {id: weapons-list, kind: armoury, text: "a single choice from the Heroes of the Imperium Weapons List", list: weapons, max_items: 1, allowed: *weapons_list}
+      - {id: rosarius, kind: add, takes: [rosarius], points: 10}
+    hosts: [Imperial Guard, Sisters of Battle]
+    rules: [hir.allies, hir.free-choice, hir.weapons-list, hir.combi-weapons]
+    notes:
+      - Not an HQ choice and uses no Force Organisation choice; he counts as part of his squad.
+      - Imperial Guard and Sisters of Battle armies only.

@@ -1,0 +1,88 @@
+# Dark Angels HQ as amended (Chapter Approved 2004, printed pp. 114-115). Parent entries: ../dark-angels/units-hq.yaml.
+units:
+  - id: dark-angels-hero
+    name: Dark Angels Hero
+    title: "Dark Angels Hero (Chapter Approved update)"
+    slot: HQ
+    page: 114
+    inherits: dark-angels-hero
+    replaces_parent: true
+    changes:
+      rules_removed_text: "The 'Master of the Deathwing' paragraph of the codex entry is disregarded."
+      armoury: {terminator-armour: {points: 10, was: 25}}
+      rules_added: [dau.master-of-the-deathwing, dau.terminator-armour, dau.intractable]
+    notes:
+      - Any Hero may wear Terminator armour (+10 points, weapons extra); one who does may lead an all-Deathwing army.
+
+  - id: dark-angels-librarian
+    name: Dark Angels Librarian
+    title: "Dark Angels Librarian (Chapter Approved update)"
+    slot: HQ
+    page: 114
+    inherits: dark-angels-librarian
+    replaces_parent: true
+    changes:
+      points: {Librarian: 80, was: 85}
+      psychic: {choose_one: [smite, weaken-resolve], was: [weaken-resolve]}
+      armoury: {terminator-armour: {points: 10, was: 25}}
+      rules_added: [dau.librarian-powers, dau.terminator-armour, dau.intractable]
+    notes:
+      - "Smite is the Librarian power of Codex Space Marines; Weaken Resolve is in ../dark-angels/psychic.yaml."
+
+  - id: interrogator-chaplain
+    name: Interrogator-Chaplain
+    title: "Interrogator-Chaplain (Chapter Approved update)"
+    slot: HQ
+    page: 114
+    inherits: interrogator-chaplain
+    replaces_parent: true
+    changes:
+      armoury: {terminator-armour: {points: 10, was: 25}}
+      rules_added: [dau.terminator-armour, dau.intractable]
+
+  - id: command-squad
+    name: Dark Angels Command Squad
+    title: "Dark Angels Command Squad (Chapter Approved update)"
+    slot: HQ
+    page: 114
+    inherits: command-squad
+    replaces_parent: true
+    changes:
+      rules_added: [dau.deathwing-command-squad, dau.ravenwing-command-squadron, dau.intractable]
+    notes:
+      - "Deathwing Command squad: specialists may carry their narthecium, reductor, servo-arm, signum or a Dark Angels standard in Terminator armour. All-Deathwing armies only."
+      - "The Master of the Ravenwing's Command squad is a Ravenwing Land Speeder squadron (no specialists) or a Ravenwing Bike squadron (character upgrades as normal), matching his mount."
+
+  - id: master-of-the-ravenwing-on-bike
+    name: Master of the Ravenwing (on a bike)
+    slot: HQ
+    page: 115
+    pdf_page: 117
+    source: "Chapter Approved 2004 p. 115"
+    variant_of: dark-angels-hero
+    special_character: false
+    unit_type: bike
+    profiles:
+      - {name: Grand Master, points: 140, WS: 5, BS: 5, S: 4, T: "4(5)", W: 3, I: 5, A: 4, Ld: 10, Sv: "3+"}
+      - {name: Master, points: 125, WS: 5, BS: 5, S: 4, T: "4(5)", W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    composition_note: Choose one of the two profiles.
+    equipment: [twin-linked-bolters]
+    equipment_note: "Mounted on a Space Marine bike (twin-linked bolters), included in the points."
+    options:
+      - {id: armoury, kind: armoury, who: any, wargear_points_cap: 65, note: "Up to 65 points from the lists in Codex Space Marines and the Dark Angels Armoury."}
+      - {id: raven-sword, kind: upgrade, who: any, gains: [da.raven-sword], points: 30, outside_wargear_cap: true, note: "The Raven Sword, +30 points on top of the 65-point allowance. On a bike it counts as a master-crafted power weapon."}
+      - {id: command-squad, kind: retinue, unit: ravenwing-bike-squadron, note: "A Ravenwing Bike squadron as his Command squad (Codex Dark Angels p. 7)."}
+    rules: [characters.types, unit-types.bikes, da.ravenwing, dau.ravenwing-command-squadron, dau.master-on-bike]
+    unit_rules:
+      - id: dau.master-on-bike
+        title: Master of the Ravenwing on a bike
+        page: 115
+        summary: A variant of the Hero entry, not a special character. He re-rolls a failed Difficult Terrain test and may jink - a 6+ invulnerable save against shooting, provided he moved in his previous Movement phase.
+        points:
+          - An independent character unless accompanied by a Command squad.
+          - Unlike every other Dark Angels hero he is neither Stubborn nor Intractable.
+          - The points include his bike.
+        see_also: [shooting.invulnerable-saves, movement.difficult-terrain, characters.types]
+    notes:
+      - "The Land Speeder-mounted Master of the Ravenwing of the codex (special character, 255 points) is unchanged and stays in ../dark-angels/units-special-characters.yaml."

@@ -1,0 +1,26 @@
+# Salamanders Armoury (Codex Armageddon, p. 25). Read from the page image.
+# The book prints no full Armoury: Salamanders characters buy from the Space Marine Armoury in
+# ../space-marines-3e/armoury.yaml, with the one new item and the changes below.
+page: 25
+extends: space-marines-3e
+rules:
+  inherits_parent_rules: [max_weapons, max_two_handed, wargear_points_cap, no_duplicate_items, terminator_armour_only_marked_items, must_be_modelled]
+  independent_character_only: [jump-pack, space-marine-bike, terminator-armour]   # artificer armour is opened up, see below
+
+single_handed_weapons: []          # none added
+two_handed_weapons: []             # none added
+
+wargear:
+  - {id: salamander-mantle, name: Salamander Mantle, points: 35, army_limit: 1, only: Characters, note: "Only one model in the army. Chaplain Xavier wears it if he is taken."}
+
+changed_parent_items:
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 10, parent_points: 15}
+  - {id: artificer-armour, name: Artificer armour, points: 20, points_non_independent: 15, parent_points: 20, only: Any character, note: "Independent characters pay 20 as in the parent. Characters who are not independent (Apothecaries, Veteran Sergeants and so on), who cannot buy it at all in the parent, may buy it for 15."}
+  - {id: signum, name: Signum, points: 15, only: Any character, parent_only: Techmarine, note: "Price unchanged; the book only widens who may carry it."}
+
+vehicle_upgrades:
+  - {id: reinforced-ceramite, name: Reinforced ceramite, points: 10, points_land_raider: 25, only: "Salamanders vehicles and Dreadnoughts", not: Land Speeders}
+
+notes:
+  - Every other item, price and limit is the parent's.
+  - The book does not say whether the Salamander Mantle counts toward the 100-point wargear limit; as an item of wargear it is read as counting.

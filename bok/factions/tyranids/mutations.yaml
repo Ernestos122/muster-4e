@@ -1,0 +1,313 @@
+# Tyranid genetic modification: "Creating your own hive fleet" (Codex Tyranids pp. 36-40).
+# Every cost and characteristic read from the page images. Optional system: the standard
+# army list is usable as it stands. Three layers:
+#   hive_fleet  - choose which species your fleet may field (replaces the standard list)
+#   mutants     - one-off mutant models inside broods
+#   genera      - biomorph tables for building new species from the five mutable genera
+# Item ids are those of wargear.yaml / weapons.yaml. Q&A corrections are applied and marked.
+page: "36-40"
+
+hive_fleet:
+  page: "36, 38"
+  summary: A custom hive fleet list is a set of species the player picks in advance; armies for that fleet may only use those species.
+  max_species: 12
+  min_species: {value: 3, source: "Q&A - Heavy Support, Troops and an Elites species of Warriors, which also covers HQ. Another Q&A answer speaks of 4 to 12 brood types."}
+  required_slots: [HQ, Troops, Elites, Heavy Support]     # the list must contain at least one species of each
+  species_sources:
+    - Any creature of the standard army list, taken as printed.
+    - A new species built from a mutable genus with the procedure below. Each new species counts separately, even if several come from one genus.
+    - The Red Terror and Old One Eye may be included; each counts as a species (Q&A).
+  army_selection: Armies still obey the mission's Force Organisation chart.
+  replaces_standard_list: true        # Q&A
+  what_makes_a_new_species:           # Q&A
+    - Where a brood may mix weapons as standard (Warriors), only different biomorphs make a new species.
+    - Where a brood must be uniformly armed (Gaunts), a different bio-weapon makes a new species.
+  sentries:
+    page: 36
+    summary: In missions with the Sentries rule a standard Tyranid army deploys eight Termagants. A custom fleet instead uses up to 60 points of one creature type from its Troops or Elites species; Ripper Swarms may not be sentries.
+  printed_example_fleet:
+    name: Hive Fleet Arachnia
+    species_first_version: [Hive Tyrants, Tyranid Warriors, Lictors, Hormagaunts, Termagants, Ripper Swarms, Biovores, Carnifexes]            # 8 species, p. 36
+    species_second_version: [Swarm Tyrants, Harpies, Tyranid Warriors, Lictors, Termagants, Deathgaunts, Nightgaunts, Scythe Swarms, Biovores, Razorfex]   # 10 species, p. 38
+
+mutants:
+  page: "36-37"
+  summary: Only armies from a custom hive fleet list may include mutants - single models in a brood with one special mutation.
+  allowance:
+    rule: One mutant for each full multiple of the fleet's species count contained in the brood.
+    formula: "mutants_allowed = floor(brood_size / species_in_fleet)"
+    brood_size_counts: "Models, or total Wounds if the creatures have more than one Wound."
+    example: "8 species: a brood of 8 models may have one mutant, a brood of 16 may have two."
+  one_mutation_per_mutant: true
+  different_mutations_in_one_brood: true
+  must_be_converted_on_model: true
+  qa:
+    - Lictors, Biovores and Zoanthropes count as individuals, not as one brood, for this purpose.
+    - A Hive Tyrant and its Tyrant Guard are two broods; their Wounds are not added together.
+    - In shooting, a mutant is treated like a heavy weapon trooper - removed last, at the owner's choice.
+  types:
+    - id: hive-node
+      name: Hive Node
+      cost: {fixed: 10}
+      summary: The mutant's Leadership becomes 10, and its whole brood uses that Leadership while the mutant is alive.
+    - id: weapon-beast
+      name: Weapon-beast
+      cost:
+        close_combat_bio_weapon: {per_point_of_strength: 2}
+        ranged_bio_weapon: {fixed: 10, per_point_of_strength: 3}
+      cost_formula: "close combat: 2 x S; ranged: 10 + 3 x S (S = the mutant's Strength)"
+      summary: The mutant swaps its normal bio-weapon for any bio-weapon in the book at no charge beyond the mutation cost; it is not limited to its own entry or genus table.
+      points:
+        - A creature that normally has more than one bio-weapon replaces only one of them.
+    - id: exceptional-size
+      name: Exceptional Size
+      cost_formula: "new S x new T (Strength times Toughness, both taken after the +1 increases)"
+      summary: "+1 Strength and +1 Toughness, each to a maximum of 10."
+      points:
+        - The extra Toughness counts for Instant Death (Q&A).
+    - id: acid-blood
+      name: Acid Blood
+      cost: {fixed: 10}
+      summary: If the mutant is killed in close combat, every non-Tyranid model in base contact takes an automatic wound, with armour saves as normal.
+      points:
+        - A vehicle or Dreadnought instead takes a hit with armour penetration of the mutant's Strength + D6.
+
+genus_classes:
+  page: 38
+  mutable: [hive-tyrant, warrior, gaunt, ripper-swarm, carnifex]
+  genofixed: [tyrant-guard, lictor, genestealer, ravener, gargoyle, zoanthrope, biovore]
+  note: Genofixed species can be chosen for a fleet but never altered. The Red Terror and Old One Eye may not be modified either.
+
+procedure:
+  page: 38
+  steps:
+    - Pick a mutable genus and go to its biomorph table.
+    - Choose biomorphs up to the genus maximum, and the number of bio-weapons the table demands.
+    - "Species cost per model = basic cost + biomorphs + bio-weapons."
+    - Name the species and add it to the hive fleet list.
+  rules:
+    - At most one biomorph per characteristic row (the two Movement biomorphs share a row).
+    - Biomorph enhancements (flesh hooks, implant attack, bio-plasma) count toward the same maximum as characteristic biomorphs.
+    - Every creature in a brood is of one species with identical biomorphs; the only way to vary characteristics inside a brood is a mutant.
+    - Whether bio-weapons must match across the brood depends on the genus.
+    - Hive mind powers do not count as biomorphs (Q&A).
+    - All biomorphs and bio-weapons must be shown on the models.
+  inferred:
+    - "Bio-weapons do not count toward the biomorph maximum. Not stated outright; the printed Razorfex example has five biomorphs plus two weapons against a maximum of six, so weapons cannot be counted."
+
+slot_changes:
+  page: "38-40"
+  base_slots: {hive-tyrant: [HQ], warrior: [HQ, Elites], gaunt: [Troops], ripper-swarm: [Troops], carnifex: [Heavy Support]}
+  table:
+    - {genus: warrior, modification: winged, new_slots: [HQ, Fast Attack]}
+    - {genus: warrior, modification: heavy-weapons, new_slots: [HQ, Heavy Support]}
+    - {genus: warrior, modification: heavy-weapons-and-winged, new_slots: [Heavy Support]}
+    - {genus: gaunt, modification: winged, new_slots: [Fast Attack]}
+    - {genus: ripper-swarm, modification: winged-or-leaping, new_slots: [Fast Attack]}
+  heavy_weapons: [barbed-strangler, venom-cannon]          # the weapons marked * in the Warrior table
+  notes:
+    - "The Warrior table note (p. 39) says a brood counts as Heavy Support only when more than one Warrior carries a marked weapon. The Q&A calls that note an error: Warriors with heavy weapons are HQ or Heavy Support in either case."
+    - Winged broods and winged Hive Tyrants gain Deep Strike (tyr.deep-strike).
+
+movement_biomorphs:
+  page: 38
+  items:
+    - {id: leaping, summary: "Double assault move; full Attacks in close combat even from 2\" away; 3D6\" fall back and advance.", rule: tyr.leaping}
+    - {id: winged, summary: "Double move; ignores terrain passed over; may not enter difficult or impassable terrain (if forced in, one wound with no armour save); 3D6\" fall back and advance.", rule: tyr.winged}
+
+# Genus tables. `base` is the unmodified genus profile from the table's Characteristic column.
+# `characteristic_biomorphs`: one per row at most. Two-value weapon costs are
+# [at base Strength, with toxin sacs], matching the Strength pairs printed in each table's notes.
+genera:
+  - id: gaunt
+    name: Gaunt
+    page: 39
+    slot: Troops
+    basic_cost: 4
+    max_biomorphs: 4
+    brood_size: {min: 8, max: 32}
+    base: {WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 5, Sv: "6+"}
+    basic_rules: [usr.fleet]
+    basic_rules_note: Fleet of Claw, or Fleet of Wing if winged.
+    characteristic_biomorphs:
+      - {row: Movement, item: leaping, points: 3}
+      - {row: Movement, item: winged, points: 4}
+      - {row: Weapon Skill, item: adrenal-glands-ws, effect: "+1 WS", points: 1}
+      - {row: Ballistic Skill, item: enhanced-senses, effect: "+1 BS", points: 2}
+      - {row: Strength, item: toxin-sacs, effect: "+1 S", points: 2}
+      - {row: Initiative, item: adrenal-glands-i, effect: "+1 I", points: 1}
+      - {row: Save, item: extended-carapace, effect: "Sv 5+", points: 1}
+    rows_without_biomorph: [Toughness, Wounds, Attacks, Leadership]
+    enhancements: [{item: flesh-hooks, points: 1}, {item: implant-attack, points: 2}, {item: bio-plasma, points: 4}]
+    bio_weapons:
+      count: 1
+      required: true
+      uniform_in_brood: true
+      cost_by_strength: [3, 4]
+      choices: [{item: spinefists, points: [1, 2]}, {item: devourer, points: [2, 4]}, {item: fleshborer, points: [3, 5]}, {item: scything-talons, points: 2}]
+    notes:
+      - Winged broods are Fast Attack choices and gain Deep Strike.
+    examples:
+      - {name: Termagant, build: [fleshborer], sum: "4 + 3", points: 7, profile: {WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 5, Sv: "6+"}}
+      - {name: Nightgaunt, build: [winged, scything-talons, implant-attack], sum: "4 + 4 + 2 + 2", points: 12, profile: {WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: "1+1", Ld: 5, Sv: "6+"}}
+      - {name: Deathgaunt, build: [leaping, toxin-sacs, scything-talons], sum: "4 + 3 + 2 + 2", points: 11, profile: {WS: 3, BS: 3, S: 4, T: 3, W: 1, I: 4, A: "1+1", Ld: 5, Sv: "6+"}}
+    standard_species_check:           # derived by arithmetic, not printed in the book
+      - {unit: hormagaunt-brood, build: [leaping, adrenal-glands-ws, scything-talons], sum: "4 + 3 + 1 + 2", points: 10, matches_army_list: true}
+
+  - id: warrior
+    name: Tyranid Warrior
+    page: 39
+    slot: [HQ, Elites]
+    basic_cost: 14
+    max_biomorphs: 6
+    brood_size: {min: 3, max: 9}
+    base: {WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 10, Sv: "5+"}
+    basic_rules: [tyr.synapse-creature]
+    characteristic_biomorphs:
+      - {row: Movement, item: leaping, points: 10}
+      - {row: Movement, item: winged, points: 14}
+      - {row: Weapon Skill, item: adrenal-glands-ws, effect: "+1 WS", points: 2}
+      - {row: Ballistic Skill, item: enhanced-senses, effect: "+1 BS", points: 2}
+      - {row: Strength, item: toxin-sacs, effect: "+1 S", points: 3}
+      - {row: Initiative, item: adrenal-glands-i, effect: "+1 I", points: 1}
+      - {row: Save, item: extended-carapace, effect: "Sv 4+", points: 3}
+    rows_without_biomorph: [Toughness, Wounds, Attacks, Leadership]
+    enhancements: [{item: flesh-hooks, points: 1}, {item: implant-attack, points: 4}, {item: bio-plasma, points: 6}]
+    bio_weapons:
+      count: 2
+      required: true
+      uniform_in_brood: false
+      cost_by_strength: [4, 5]
+      choices:
+        - {item: spinefists, points: [4, 6]}
+        - {item: devourer, points: [6, 8]}
+        - {item: fleshborer, points: [7, 8]}
+        - {item: deathspitter, points: [8, 10]}
+        - {item: barbed-strangler, points: [10, 15], heavy: true}
+        - {item: venom-cannon, points: [15, 20], heavy: true}
+        - {item: scything-talons, points: 2}
+        - {item: lash-whips, points: 5}
+        - {item: rending-claws, points: 6}
+    notes:
+      - All Warriors in a brood share biomorphs but may carry different bio-weapons.
+      - Heavy weapons change the brood's slot; see slot_changes (and the Q&A correction there).
+      - Winged broods are Fast Attack choices and gain Deep Strike.
+      - Unlike the standard list, the table does not limit heavy weapons to one Warrior per brood.
+    examples:
+      - {name: Huntsman, build: [adrenal-glands-ws, enhanced-senses, toxin-sacs, adrenal-glands-i, rending-claws, deathspitter], sum: "14 + 2 + 2 + 3 + 1 + 6 + 10", points: 38, profile: {WS: 5, BS: 3, S: 5, T: 4, W: 2, I: 5, A: 2, Ld: 10, Sv: "5+"}}
+      - {name: Lasher, build: [adrenal-glands-ws, enhanced-senses, toxin-sacs, adrenal-glands-i, spinefists, lash-whips], sum: "14 + 2 + 2 + 3 + 1 + 6 + 5", points: 33, profile: {WS: 5, BS: 3, S: 5, T: 4, W: 2, I: 5, A: 2, Ld: 10, Sv: "5+"}}
+      - {name: Harpy, build: [winged, toxin-sacs, devourer, scything-talons], sum: "14 + 14 + 3 + 8 + 2", points: 41, profile: {WS: 4, BS: 2, S: 5, T: 4, W: 2, I: 4, A: "2+1", Ld: 10, Sv: "5+"}}
+    examples_note: "Q&A: Huntsman and Lasher differ only in weapons, so by the corrected rule they are one species."
+    standard_species_check:
+      - {unit: warrior-brood, build: [adrenal-glands-ws, enhanced-senses, toxin-sacs, adrenal-glands-i], sum: "14 + 2 + 2 + 3 + 1", points: 22, matches_army_list: true, note: "Standard-list weapon prices equal the table's Strength 5 prices."}
+
+  - id: ripper-swarm
+    name: Ripper Swarm
+    page: 40
+    slot: Troops
+    basic_cost: 10
+    cost_per: base
+    max_biomorphs: 2
+    brood_size: {min: 3, max: 10, printed: "5 to 10", correction: "Q&A: the army list's 3-10 is correct."}
+    base: {WS: 3, BS: 0, S: 3, T: 3, W: 3, I: 1, A: 3, Ld: 10, Sv: "6+"}
+    basic_rules: [tyr.mindless, usr.vulnerable-to-blasts, usr.small-targets]
+    characteristic_biomorphs:
+      - {row: Movement, item: leaping, points: 4}
+      - {row: Movement, item: winged, points: 10}
+      - {row: Weapon Skill, item: adrenal-glands-ws, effect: "+1 WS", points: 2}
+      - {row: Ballistic Skill, item: enhanced-senses, effect: "BS 2", points: 2}
+      - {row: Strength, item: toxin-sacs, effect: "+1 S", points: 3}
+      - {row: Initiative, item: adrenal-glands-i, effect: "+2 I", points: 2}
+      - {row: Save, item: extended-carapace, effect: "Sv 5+", points: 2}
+    rows_without_biomorph: [Toughness, Wounds, Attacks, Leadership]
+    enhancements: []
+    enhancements_note: The table's notes mention biomorph enhancements but, unlike the other four tables, no enhancement list or prices are printed for Rippers.
+    bio_weapons:
+      count: 1
+      required: false
+      uniform_in_brood: true
+      choices: [{item: spinefists, points: 4}]
+    notes:
+      - Rippers need not take a bio-weapon.
+      - Winged or Leaping swarms are Fast Attack choices.
+    examples:
+      - {name: Scythe Swarm, build: [leaping, adrenal-glands-i], sum: "10 + 4 + 2", points: 16, profile: {WS: 3, BS: 0, S: 3, T: 3, W: 3, I: 3, A: 3, Ld: 10, Sv: "6+"}}
+
+  - id: carnifex
+    name: Carnifex
+    page: 40
+    slot: Heavy Support
+    basic_cost: 70
+    max_biomorphs: 6
+    brood_size: {min: 1, max: 1}
+    base: {WS: 3, BS: 2, S: 9, T: 6, W: 4, I: 1, A: 2, Ld: 10, Sv: "3+"}
+    basic_rules: [tyr.monstrous-creatures]
+    characteristic_biomorphs:
+      - {row: Weapon Skill, item: adrenal-glands-ws, effect: "+1 WS", points: 4}
+      - {row: Ballistic Skill, item: enhanced-senses, effect: "+1 BS", points: 4}
+      - {row: Strength, item: toxin-sacs, effect: "+1 S", points: 6}
+      - {row: Initiative, item: adrenal-glands-i, effect: "+1 I", points: 6}
+      - {row: Save, item: extended-carapace, effect: "Sv 2+", points: 10}
+    rows_without_biomorph: [Movement, Toughness, Wounds, Attacks, Leadership]
+    enhancements: [{item: flesh-hooks, points: 2}, {item: implant-attack, points: 8}, {item: bio-plasma, points: 15}]
+    bio_weapons:
+      count: 2
+      required: true
+      cost_by_strength: [9, 10]
+      choices:
+        - {item: devourer, points: [20, 25]}
+        - {item: deathspitter, points: 30}
+        - {item: barbed-strangler, points: [30, 35]}
+        - {item: venom-cannon, points: 45}
+        - {item: scything-talons, points: 8}
+        - {item: lash-whips, points: 5}
+        - {item: rending-claws, points: 2}
+    notes:
+      - No Movement biomorph is available.
+      - Deathspitter and venom cannon have a single price at either Strength.
+    examples:
+      - {name: Razorfex, build: [adrenal-glands-ws, adrenal-glands-i, extended-carapace, flesh-hooks, bio-plasma, scything-talons, rending-claws], sum: "70 + 4 + 6 + 10 + 2 + 15 + 8 + 2", points: 117, profile: {WS: 4, BS: 2, S: 9, T: 6, W: 4, I: 2, A: "2+1", Ld: 10, Sv: "2+"}}
+    standard_species_check:
+      - {unit: carnifex, build: [adrenal-glands-ws, enhanced-senses, toxin-sacs, adrenal-glands-i], sum: "70 + 4 + 4 + 6 + 6", points: 90, matches_army_list: true, note: "Standard-list weapon prices equal the table's Strength 10 prices; the standard list offers no devourer, deathspitter, lash whips or implant attack."}
+
+  - id: hive-tyrant
+    name: Hive Tyrant
+    page: 40
+    slot: HQ
+    basic_cost: 74
+    max_biomorphs: 8
+    brood_size: {min: 1, max: 1}
+    base: {WS: 5, BS: 3, S: 5, T: 6, W: 4, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    basic_rules: [tyr.monstrous-creatures]
+    powers: {always: [synapse-creature, the-horror], optional: [{power: catalyst, points: 10}, {power: psychic-scream, points: 15}, {power: warp-blast, points: 20, printed: 25, correction: "Q&A: use the army list price of 20."}, {power: warp-field, points: 25}], max_optional: "Not stated in the table; the army list entry allows up to two."}
+    characteristic_biomorphs:
+      - {row: Movement, item: winged, points: 40}
+      - {row: Weapon Skill, item: adrenal-glands-ws, effect: "+1 WS", points: 4}
+      - {row: Ballistic Skill, item: enhanced-senses, effect: "+1 BS", points: 8}
+      - {row: Strength, item: toxin-sacs, effect: "+1 S", points: 8}
+      - {row: Initiative, item: adrenal-glands-i, effect: "+1 I", points: 4}
+      - {row: Save, item: extended-carapace, effect: "Sv 2+", points: 15}
+    rows_without_biomorph: [Toughness, Wounds, Attacks, Leadership]
+    enhancements: [{item: flesh-hooks, points: 2}, {item: implant-attack, points: 8}, {item: bio-plasma, points: 10}]
+    bio_weapons:
+      count: 2
+      required: true
+      cost_by_strength: [5, 6]
+      choices:
+        - {item: spinefists, points: [12, 15]}
+        - {item: devourer, points: [15, 20]}
+        - {item: fleshborer, points: [15, 20]}
+        - {item: deathspitter, points: [20, 25]}
+        - {item: barbed-strangler, points: [20, 25]}
+        - {item: venom-cannon, points: [30, 40]}
+        - {item: rending-claws, points: 4}
+        - {item: lash-whips, points: 8}
+        - {item: scything-talons, points: 8}
+    notes:
+      - Leaping is not available to Hive Tyrants.
+      - A winged Hive Tyrant gains Deep Strike.
+      - A custom Hive Tyrant species may still take a Tyrant Guard brood if Tyrant Guard is one of the fleet's species (Q&A).
+    examples:
+      - {name: Swarm Tyrant, build: [psychic-scream, adrenal-glands-ws, enhanced-senses, flesh-hooks, implant-attack, bio-plasma, fleshborer, scything-talons], sum: "74 + 15 + 4 + 8 + 2 + 8 + 10 + 15 + 8", points: 144, profile: {WS: 6, BS: 0, S: 5, T: 6, W: 4, I: 4, A: "3+1", Ld: 10, Sv: "3+"}, profile_note: "BS is printed as 0, an apparent misprint: base BS 3 with enhanced senses should give 4."}
+    standard_species_check:
+      - {unit: hive-tyrant, build: [adrenal-glands-ws, toxin-sacs, adrenal-glands-i], sum: "74 + 4 + 8 + 4", points: 90, matches_army_list: true, note: "Standard-list weapon prices equal the table's Strength 6 prices."}

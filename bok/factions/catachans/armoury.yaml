@@ -1,0 +1,28 @@
+# Codex Catachans has no Armoury list of its own. Officers, Veteran Sergeants and Commissars buy from the
+# parent Imperial Guard Armoury (../imperial-guard-3e/armoury.yaml, Codex Imperial Guard 1999 p. 7) at its
+# prices and under its limits, and Deathworld Sentinels buy their upgrades from its vehicle upgrade list.
+page: 2
+extends: imperial-guard-3e
+rules:
+  inherits_parent_rules: [max_weapons, max_two_handed, wargear_points_cap, no_duplicate_items, must_be_modelled]
+  notes:
+    - "Who may use the Armoury in this list: the Command HQ's Officer, Platoon Commanders, the Catachan Devils' Veteran Sergeant and Veteran Officer, other Veteran Sergeants, and Commissars."
+    - The Catachan Devils' Veteran Sergeant may buy items marked for Officers only (p. 4).
+    - Straken and Sly Marbo may not buy anything.
+
+single_handed_weapons: []           # none added
+two_handed_weapons: []              # none added
+wargear: []                         # none added
+
+# Sold only through unit entries, never from the Armoury lists (prices are in the unit options).
+unit_only_items:
+  - {item: demolition-charge, points: 10, unit: deathworld-assault-team, page: 4}
+  - {item: medi-pack, points: 10, unit: deathworld-command-hq, page: 3}
+  - {item: comm-link, points: "15 (Command HQ) / 5 (Infantry squad)", page: "3, 6"}
+
+vehicle_upgrades:
+  page: 7
+  extends: imperial-guard-3e
+  allowed_for: {deathworld-sentinel-squadron: [armoured-crew-compartment, camo-netting, extra-armour, hunter-killer-missile, improved-comms, searchlight, smoke-launchers]}
+  included_free: {deathworld-sentinel-squadron: [rough-terrain-modification]}
+  items: []                         # no prices printed in this book; the parent's are used

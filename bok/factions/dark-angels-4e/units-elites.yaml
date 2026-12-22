@@ -1,0 +1,191 @@
+# Dark Angels Elites (Codex Dark Angels 4th edition, army list pp. 82-83; unit pages 24-31).
+# All numbers read from the page images and checked against the summary on p. 88.
+# Squads are priced as a whole: `squad_points` is the printed cost of the basic unit, `extra_models`
+# is the printed price of the additional models, and profile `points` is null (no per-model price is printed).
+# Note that in this codex Company Veterans and Scouts are Elites, not Troops.
+units:
+  - id: deathwing-terminator-squad
+    name: Deathwing Terminator Squad
+    title: "Deathwing Terminator Squad (Codex Dark Angels 4th ed.)"
+    slot: Elites
+    slot_note: "Also a Troops choice if Belial is in the army (da4.master-of-the-deathwing)."
+    page: 82
+    rules_page: 28
+    unit_type: infantry
+    squad_points: 215
+    profiles:
+      - {name: Terminator Sergeant, printed_name: Deathwing Terminator Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+", invulnerable: "5+"}
+      - {name: Terminator, printed_name: Deathwing Terminator, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+", invulnerable: "5+"}
+    size: {min: 5, max: 5, text: "1 Deathwing Terminator Sergeant and 4 Deathwing Terminators"}
+    composition:
+      - {profile: Terminator Sergeant, min: 1, max: 1}
+      - {profile: Terminator, min: 4, max: 4}
+    equipment: [terminator-armour, storm-bolter, power-fist]
+    equipment_exceptions:
+      - {model: Terminator Sergeant, equipment: [terminator-armour, storm-bolter, power-weapon], note: "Printed as a power sword."}
+    options:
+      - id: assault-weapons
+        kind: swap
+        who: any
+        gives_up: [storm-bolter, power-fist]
+        gives_up_note: "All of the model's weapons (the Sergeant gives up storm bolter and power sword)."
+        choices: [{item: pair-of-lightning-claws, points: 0}, {items: [thunder-hammer, storm-shield], points: 0}]
+      - {id: chainfist, kind: swap, who: any, gives_up_one_of: [power-fist, power-weapon], takes: [chainfist], points_per_model: 5}
+      - id: heavy-weapon
+        kind: add
+        who: {models: 1}
+        applies_to: Terminator
+        choices: [{item: cyclone-missile-launcher, points: 20, note: "Added; the storm bolter is kept"}, {item: heavy-flamer, points: 5, gives_up: [storm-bolter]}, {item: assault-cannon, points: 30, gives_up: [storm-bolter]}]
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, applies_to: Terminator, becomes: Standard Bearer, takes: [deathwing-company-banner], points: 25, requires: {army_includes: belial}, army_limit: "one Deathwing Terminator squad in the army", page: 79}
+      - {id: apothecary, kind: upgrade, who: {models: 1}, applies_to: Terminator, becomes: Apothecary, takes: [narthecium-reductor], points: 30, requires: {army_includes: belial}, army_limit: "the same single Deathwing Terminator squad", page: 79}
+    rules: [usr.fearless, da4.deathwing-assault]
+    notes:
+      - Always five models; the entry offers no additional Terminators and no Combat Squads.
+      - No dedicated transport is offered. A Land Raider or Land Raider Crusader carrying the squad is a separate Heavy Support choice.
+      - The entry does not say whether the model with the heavy weapon may also be the one who swaps to lightning claws or hammer and shield; the Cyclone is used "in addition to his storm bolter" (p. 28), which implies he keeps it.
+      - "The sample army on the inside back cover fields a mixed squad (storm bolters, a heavy flamer, a hammer and shield, a pair of claws) for 220 points, which matches these prices."
+      - The summary (p. 88) lists one 'Terminator' line; it matches both profiles.
+
+  - id: dreadnought
+    name: Dreadnought
+    title: "Dreadnought (Codex Dark Angels 4th ed.)"
+    slot: Elites
+    page: 82
+    rules_page: 30
+    unit_type: vehicle
+    vehicle: {points: 125, front: 12, side: 12, rear: 10, WS: 4, BS: 4, S: 6, I: 4, A: 2, type: [walker]}
+    size: {min: 1, max: 1}
+    equipment: [assault-cannon, dreadnought-close-combat-weapon, storm-bolter, smoke-launchers, searchlight]
+    equipment_note: "The storm bolter is built in to the close combat weapon."
+    options:
+      - {id: venerable, kind: upgrade, who: all, becomes: Venerable Dreadnought, points: 20, rule: da4.venerable}
+      - {id: missile-launcher, kind: swap, who: all, gives_up: [dreadnought-close-combat-weapon], takes: [missile-launcher], points: 10}
+      - {id: heavy-flamer, kind: swap, who: all, gives_up: [storm-bolter], takes: [heavy-flamer], points: 5}
+      - {id: main-weapon, kind: swap, who: all, gives_up: [assault-cannon], choices: [{item: multi-melta, points: 0}, {item: plasma-cannon, points: 0}, {item: twin-linked-autocannon, points: 0}, {item: twin-linked-lascannon, points: 20}]}
+      - {id: extra-armour, kind: add, who: all, takes: [extra-armour], points: 15}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw]
+    transport: [{unit: drop-pod}]
+    unit_rules:
+      - id: da4.venerable
+        title: Venerable
+        page: 30
+        summary: Whenever a Venerable Dreadnought suffers a glancing or penetrating hit, its owner may make the opponent re-roll the result on the Vehicle Damage table. The second result stands, even if it is worse.
+        see_also: [vehicles.damage-tables, core.re-rolls]
+    notes:
+      - Each Dreadnought (an Elites vehicle) allows the army one Techmarine.
+      - The entry does not say what happens to the built-in storm bolter (or a heavy flamer bought in its place) when the close combat weapon is exchanged for a missile launcher.
+      - A Drop Pod carries one Dreadnought, which counts as ten models.
+      - The Dreadnought is the only vehicle in the list with no pintle storm bolter, hunter-killer missile or dozer blade option.
+
+  - id: techmarine
+    name: Techmarine
+    title: "Techmarine (Codex Dark Angels 4th ed.)"
+    slot: Elites
+    slot_note: "Uses no Force Organisation selection: one Techmarine may be taken for each vehicle chosen from Elites or Heavy Support (dedicated transports not counted). Otherwise a separate Elites unit."
+    page: 82
+    rules_page: 31
+    unit_type: infantry
+    profiles:
+      - {name: Techmarine, points: 75, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 9, Sv: "2+"}
+      - {name: Servitor, points: 25, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 1, max: 5, text: "1 Techmarine and 0-4 Servitors"}
+    composition:
+      - {profile: Techmarine, min: 1, max: 1}
+      - {profile: Servitor, min: 0, max: 4}
+    equipment: [artificer-armour, frag-grenades, krak-grenades, power-weapon, servo-arm]
+    equipment_note: "The Techmarine also has a boltgun or a bolt pistol (free choice)."
+    equipment_exceptions:
+      - {model: Servitor, equipment: [servo-arm, close-combat-weapon]}
+    options:
+      - {id: bolter-or-pistol, kind: add, who: {named: Techmarine}, required: true, choices: [{item: bolter, points: 0}, {item: bolt-pistol, points: 0}]}
+      - {id: plasma-pistol, kind: swap, who: {named: Techmarine}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15, note: "Only possible if he took the bolt pistol."}
+      - {id: servo-harness, kind: swap, who: {named: Techmarine}, gives_up: [servo-arm], takes: [servo-harness], points: 25}
+      - {id: servitors, kind: add, who: {models: 4}, adds_profile: Servitor, points_per_model: 25}
+      - {id: servitor-weapon, kind: swap, who: any, applies_to: Servitor, gives_up: [servo-arm], choices: [{item: heavy-bolter, points: 0}, {item: multi-melta, points: 0}, {item: plasma-cannon, points: 10}]}
+    rules: [da4.atsknf, da4.techmarines, da4.blessing-of-the-omnissiah]
+    transport: [{unit: drop-pod}, {unit: razorback}, {unit: rhino}]
+    unit_rules:
+      - id: da4.blessing-of-the-omnissiah
+        title: Blessing of the Omnissiah
+        page: 31
+        summary: A Techmarine who starts his Movement phase in contact with a friendly vehicle that has suffered an Immobilised or Weapon Destroyed result may try to repair it. Roll a D6 and add 1 for each of his Servitors with a servo-arm; on a total of 6 or more one such result (owner's choice) is repaired.
+        points:
+          - He and all his Servitors must be in contact with the vehicle and not inside it, and may not be falling back, locked in combat or pinned. They may disembark from it and start the repair.
+          - The vehicle, the Techmarine and his Servitors stay still for the whole Movement phase. The repair is finished before the Shooting phase.
+          - A Techmarine with a servo-harness may re-roll the dice.
+        see_also: [vehicles.damage-results]
+    notes:
+      - The Techmarine is not given the Independent Character rule; he and his Servitors are one unit.
+      - A Servitor who exchanges his servo-arm for a gun no longer adds +1 to the repair roll.
+      - And They Shall Know No Fear applies to the unit while the Techmarine is alive (p. 23).
+      - The Servitor's 4+ save is printed without naming any armour.
+
+  - id: company-veterans-squad
+    name: Company Veterans Squad
+    slot: Elites
+    page: 83
+    rules_page: 25
+    unit_type: infantry
+    squad_points: 100
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Veteran, points: null, included: true, extra_model_points: 20, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "1 Veteran Sergeant and 4-9 Veterans"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Veteran, min: 4, max: 9}
+    extra_models: {profile: Veteran, max: 5, points_per_model: 20}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades]
+    equipment_note: "Each model also has a bolter or a chainsword (free choice per model)."
+    options:
+      - {id: bolter-or-chainsword, kind: add, who: any, required: true, choices: [{item: bolter, points: 0}, {item: chainsword, points: 0}]}
+      - id: veteran-weapons
+        kind: swap
+        who: {models: 3}
+        gives_up_one_of: [bolter, chainsword]
+        choices: [{item: storm-bolter, points: 5}, {item: combi-flamer, points: 10}, {item: combi-plasma-gun, points: 10}, {item: combi-meltagun, points: 10}, {item: power-weapon, points: 15}, {item: plasma-pistol, points: 15}, {item: power-fist, points: 25}, {item: lightning-claw, points: 25}, {item: pair-of-lightning-claws, points: 30}, {item: thunder-hammer, points: 30}]
+        text: "Up to three Veterans may each replace their bolter or chainsword with one weapon from the list. The book prints 'combi-weapon' without naming the type."
+      - {id: shields, kind: add, who: any, choices: [{item: combat-shield, points: 5}, {item: storm-shield, points: 10}]}
+      - {id: melta-bombs, kind: add, who: any, takes: [melta-bombs], points_per_model: 5}
+      - {id: special-weapon, kind: swap, who: {models: 1}, gives_up_one_of: [bolter, chainsword], choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}]}
+      - {id: heavy-weapon, kind: swap, who: {models: 1}, gives_up: [bolter], choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 10}, {item: multi-melta, points: 10}, {item: plasma-cannon, points: 20}, {item: lascannon, points: 20}]}
+    rules: [da4.atsknf, da4.combat-squads]
+    transport: [{unit: drop-pod}, {unit: rhino}, {unit: razorback}]
+    notes:
+      - "'Veteran' in the options is taken to include the Veteran Sergeant; the entry gives the Sergeant no options of his own."
+      - A pair of lightning claws is bought for the price of replacing one weapon; the entry does not say whether the bolt pistol is also given up.
+      - Only a ten-man squad may split into Combat squads.
+      - The heavy weapon needs no minimum squad size here, unlike the Tactical Squad's.
+
+  - id: scout-squad
+    name: Scout Squad
+    title: "Scout Squad (Codex Dark Angels 4th ed.)"
+    slot: Elites
+    page: 83
+    rules_page: 29
+    unit_type: infantry
+    squad_points: 80
+    profiles:
+      - {name: Scout Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "4+"}
+      - {name: Scout, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 5, max: 10, allowed: [5, 10], text: "1 Scout Sergeant and 4 Scouts, or 1 Scout Sergeant and 9 Scouts"}
+    composition:
+      - {profile: Scout Sergeant, min: 1, max: 1}
+      - {profile: Scout, min: 4, max: 9}
+    extra_models: {profile: Scout, count: 5, points: 65, all_or_nothing: true}
+    equipment: [scout-armour, bolt-pistol, frag-grenades, krak-grenades]
+    equipment_note: "Each model also has one of: bolter, shotgun, chainsword or combat blade (free choice per model)."
+    options:
+      - {id: basic-weapon, kind: add, who: any, required: true, choices: [{item: bolter, points: 0}, {item: shotgun, points: 0}, {item: chainsword, points: 0}, {item: combat-blade, points: 0}]}
+      - {id: sniper-rifles, kind: swap, who: any, applies_to: Scout, gives_up: [bolter], takes: [sniper-rifle], points_per_model: 5}
+      - {id: heavy-weapon, kind: swap, who: {models: 1}, applies_to: Scout, gives_up: [bolter], choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}]}
+      - {id: sergeant-pistol, kind: swap, who: {named: Scout Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: sergeant-weapon, kind: swap, who: {named: Scout Sergeant}, gives_up: [bolter], choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]}
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Scout Sergeant}, takes: [melta-bombs], points: 5}
+    rules: [da4.atsknf, usr.infiltrate, usr.move-through-cover, da4.combat-squads]
+    transport: [{unit: drop-pod}]
+    notes:
+      - The five extra Scouts are bought as a block for +65 points; the squad is five or ten strong.
+      - Sniper rifles, the heavy weapon and the Sergeant's power weapon or fist all replace a bolter, so those models must have chosen the bolter.
+      - The summary (p. 88) lists the Scout but not the Scout Sergeant; the Sergeant's line comes from p. 29 and p. 83, which agree.
+      - Only a ten-man squad may split into Combat squads.

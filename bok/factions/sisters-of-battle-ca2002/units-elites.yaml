@@ -1,0 +1,81 @@
+# Sisters of Battle Elites (Chapter Approved 2002, printed pp. 11-12). Read from the page images, checked against the summary on p. 9.
+units:
+  - id: dominion-squad
+    name: Dominion Squad
+    title: "Dominion Squad (Chapter Approved 2002)"
+    slot: Elites
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Dominion, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sister Superior, points: "+10", upgrade_cost: 10, upgrade_only: true, upgrade_of: Sister Superior, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sister Superior and 4-9 Dominions"}
+    equipment: [bolter]
+    options:
+      - {id: superior-pistol-and-ccw, kind: swap, who: {named: Sister Superior}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: special-weapons, kind: swap, who: {models: 4}, gives_up: [bolter], choices: [{item: flamer, points: 12}, {item: meltagun, points: 16}]}
+      - id: grenades
+        kind: add
+        who: all
+        choices: [{item: frag-grenades, points_per_model: 1}, {item: krak-grenades, points_per_model: 2}, {item: melta-bombs, points_per_model: 4}]
+        multiple: true
+        unclear: true
+        note: "Printed 'frag grenades at +1 pt per model, krak grenades at +2 pts per model, or melta bombs at +4 pts per model'. Read as any of the three, each bought for the whole squad."
+      - {id: veteran-sister-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Sister Superior, points: 10, unlocks: armoury}
+    transport:
+      - {unit: rhino, points: 40}
+    rules: [sbc.transports]
+    notes:
+      - The Veteran Sister Superior line prints Initiative 4 here, against 3 for the Dominions and for the Battle Sisters' Veteran Sister Superior.
+      - Flamers at +12 and meltaguns at +16 are as printed; other squads pay +3 and +10.
+
+  - id: celestian-squad
+    name: Celestian Squad
+    title: "Celestian Squad (Chapter Approved 2002)"
+    slot: Elites
+    page: 12
+    unit_type: infantry
+    profiles:
+      - {name: Celestian, points: 12, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Veteran Sister Superior, points: "+10", upgrade_cost: 10, upgrade_only: true, upgrade_of: Sister Superior, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sister Superior and 4-9 Celestians"}
+    equipment: [bolter]
+    options:
+      - {id: superior-pistol-and-ccw, kind: swap, who: {named: Sister Superior}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: heavy-weapon, kind: swap, who: {models: 1}, gives_up: [bolter], choices: [{item: heavy-bolter, points: 10}, {item: heavy-flamer, points: 15}, {item: multi-melta, points: 25}]}
+      - {id: special-weapon, kind: swap, who: {models: 1}, gives_up: [bolter], choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}]}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: veteran-sister-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Sister Superior, points: 10, unlocks: armoury}
+    transport:
+      - {unit: rhino, points: 40}
+    rules: [sbc.holy-hatred, sbc.transports]
+    notes:
+      - No Immolator option, unlike the Celestian Bodyguard.
+
+  - id: priestly-delegation
+    name: Priestly Delegation
+    slot: Elites
+    limit: "0-1"
+    slot_note: However many Priests are taken, together they use one Elites choice.
+    page: 12
+    unit_type: infantry
+    profile_choice: rank            # each Priest is one of the three
+    profiles:
+      - {name: Confessor, points: 45, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 8, Sv: "-", faith_points: 2}
+      - {name: Missionary, points: 45, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "-", faith_points: 2}
+      - {name: Preacher, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "-", faith_points: 1, wargear_points_cap: 25}
+    size: {min: 1, max: null, text: "Any number of Priests, each bought singly and assigned to a different unit"}
+    equipment: []
+    attach_to:
+      one_per_unit: true
+      units: any-non-vehicle
+      excludes: ["a Redemptionist squad that has a Redemptor Priest"]
+    options:
+      - {id: armoury, kind: armoury, who: any, text: "any equipment allowed by the Ministorum armoury; a Preacher is limited to 25 points of wargear"}
+    rules: [sbc.priests, sbc.fanatical, sbc.sacred-rites, sbc.faith-points, sbc.acts-of-faith]
+    notes:
+      - One Priest per non-vehicle unit. A Priest never leaves his unit and is never an independent character.
+      - Fanatical applies to a Confessor and the unit he is in, not to Missionaries or Preachers.
+      - The unit a Priest is in is Faithful, since he added Faith points.
+      - No starting weapons and no armour save are printed.

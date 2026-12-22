@@ -1,0 +1,114 @@
+# Assassin wargear (Codex Assassins, pp. 4-7), grouped by Temple. Plain-words summaries.
+# Every item is fixed equipment of one Temple; nothing here can be bought or swapped.
+# Weapon profiles are in weapons.yaml. Rulebook page numbers quoted by the book are for the
+# 3rd edition rulebook; `see_also` points at the 4th edition core rule instead.
+vindicare:
+  - id: exitus-rifle
+    name: Exitus rifle
+    page: 4
+    summary: A sniper rifle with AP 2 - range 36", hits on 2+, wounds on 4+. He also carries one each of three special rounds, each usable once in place of a normal shot.
+    points:
+      - Declare a special round before rolling to hit, and keep track of which have been used. Only one at a time.
+      - "Shield-breaker: the target gets no invulnerable save that comes from its wargear (for example a Rosarius). An invulnerable save that is part of the model's own profile, such as a Greater Daemon's, is still taken."
+      - "Turbo-penetrator: a model that is wounded loses 2 Wounds. Against a vehicle the shot rolls 3D6 for Armour Penetration."
+      - "Hellfire: wounds on 2+ instead of 4+."
+      - Page 8 confirms the rifle is Heavy 1.
+    see_also: [weapons.sniper, weapons.pinning, weapons.heavy, shooting.invulnerable-saves, vehicles.armour-penetration]
+  - id: exitus-pistol
+    name: Exitus pistol
+    page: 4
+    summary: A Strength 5, AP 2 pistol. Profile in weapons.yaml.
+    see_also: [weapons.pistol]
+  - id: spy-mask
+    name: Spy mask
+    page: 4
+    summary: The cover save of the Vindicare's target is one worse - 5+ becomes 6+, and a 6+ save is lost. When Night Fighting is in use he rolls 2D6 x 5 for how far he can see.
+    see_also: [shooting.cover-saves, battle.mission-special-rules]
+  - id: stealth-suit
+    name: Stealth suit
+    page: 4
+    summary: A unit that wants to shoot at the Vindicare must first check whether it can see him, as under Night Fighting. He must be within 2D6 x 3 inches or the unit has to pick another target.
+    points:
+      - When Night Fighting is already in use, he can only be seen within half the distance rolled (a roll of 18 sees him within 9").
+    see_also: [battle.mission-special-rules]
+
+culexus:
+  - id: etherium
+    name: Etherium
+    page: 5
+    summary: A unit that wants to shoot at or charge the Culexus, and a psyker who wants to target him with a psychic power, must first pass a Leadership test. On a failure it may attack a different target instead.
+    points:
+      - Soulless means most units within 12" take this test at Leadership 7.
+    see_also: [core.leadership-test, asn.soulless]
+  - id: animus-speculum
+    name: Animus speculum
+    page: 5
+    summary: An Assault 2 weapon that gains one extra shot for each psyker within 12" of the Culexus. Profile in weapons.yaml.
+    see_also: [weapons.assault]
+  - id: psyk-out-grenades
+    name: Psyk-out grenades
+    page: 5
+    range: 6
+    summary: Thrown in place of firing the animus speculum, at a range of 6"; only of use against psykers. Roll to hit as normal. A psyker who is hit takes a Leadership test on 2D6 and loses one Wound for every point he fails it by. Saves are taken as normal.
+    points:
+      - "Book example: a psyker at Leadership 7 (from Soulless) who rolls 9 loses 2 Wounds."
+      - No weapon type, Strength or AP is printed. The grenade does not roll to wound, so Strength is not needed; the missing type is recorded as a placeholder in weapons.yaml.
+    see_also: [core.leadership-test, asn.soulless]
+
+callidus:
+  - id: ctan-phase-sword
+    name: C'tan phase sword
+    page: 6
+    summary: A close combat weapon only. Hits from it allow no armour save and no invulnerable save.
+    see_also: [assault.special-attacks, assault.saves]
+  - id: neural-shredder
+    name: Neural shredder
+    page: 6
+    summary: A template weapon fired like a flamer. Roll to wound with Strength 8 against each target's Leadership instead of its Toughness, on the normal To Wound chart; a roll of 1 always fails. AP 1. Profile in weapons.yaml.
+    points:
+      - "Book example: a Leadership 9 model is wounded on 5+."
+      - Against a vehicle, roll a D3 on the Glancing Hits table instead.
+      - The Q&A rules that a Tyranid uses its own basic Leadership, not that of a nearby Synapse creature (qa.yaml).
+    see_also: [weapons.template, shooting.roll-to-wound, vehicles.damage-tables]
+  - id: polymorphine
+    name: Polymorphine
+    page: 6
+    summary: The Callidus always starts in reserve, even in missions that do not use the Reserves rule. When she becomes available she is placed anywhere on the table, and she moves and fights as normal in the turn she arrives.
+    points:
+      - Roll for her arrival as for any reserve.
+    see_also: [battle.mission-special-rules]
+  - id: poison-blades
+    name: Poison blades
+    page: 6
+    summary: If the Callidus is still in base contact with an enemy model at the end of an Assault phase, once every combat has been resolved, she makes one extra Attack. It wounds on 4+ whatever the Toughness, and normal armour saves apply.
+    points:
+      - Roll to hit as normal, after any consolidation moves.
+
+eversor:
+  - id: executioner-pistol
+    name: Executioner pistol
+    page: 7
+    summary: A bolt pistol and needle pistol combined. Each turn it fires as one or the other, never both. The needle pistol wounds on 4+ whatever the Toughness and rolls a D6 for Armour Penetration against vehicles. Profiles in weapons.yaml.
+    see_also: [weapons.pistol, asn.fast-shot]
+  - id: power-weapon
+    name: Power weapon
+    page: 7
+    summary: As the core rule - ignores armour saves.
+    see_also: [assault.special-attacks]
+  - id: melta-bombs
+    name: Melta-bombs
+    page: 7
+    summary: As the core rule for melta bombs against vehicles.
+    see_also: [vehicles.grenades]
+  - id: neuro-gauntlet
+    name: Neuro-gauntlet
+    page: 7
+    summary: A close combat weapon. Roll to hit as normal but make no roll to wound - each hit wounds on a D6 roll of 4+ whatever the Toughness, with no armour save. Invulnerable saves are taken as normal.
+    points:
+      - A vehicle that is hit takes a glancing hit on a D6 roll of 6, whatever its Armour value.
+    see_also: [assault.special-attacks, assault.two-weapons, vehicles.assault]
+  - id: combat-drugs
+    name: Combat drugs
+    page: 7
+    summary: The Eversor charges 12" in the Assault phase, or double the distance rolled when charging through difficult terrain. When he charges he gains D6 extra Attacks in place of the usual +1.
+    see_also: [assault.move-chargers, movement.difficult-terrain, assault.attacks]

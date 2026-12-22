@@ -1,0 +1,206 @@
+# BOK rules reference: Shooting Phase (Warhammer 40,000 4th edition)
+# Format sample v0. Rules are summarised in plain words; `source` points at the
+# printed page in your own copy of the rulebook for the full wording.
+# Status: drafted from the rulebook scan (OCR text, tables read from page images).
+
+chapter:
+  id: shooting
+  title: Shooting Phase
+  source: {book: core-rulebook-4e, pages: "18-27"}
+  sequence:            # what a player actually does, in order
+    - {step: 1, rule: shooting.choose-target}
+    - {step: 2, rule: shooting.line-of-sight, also: [shooting.range]}
+    - {step: 3, rule: shooting.roll-to-hit}
+    - {step: 4, rule: shooting.roll-to-wound}
+    - {step: 5, rule: shooting.saves}
+    - {step: 6, rule: shooting.remove-casualties}
+
+rules:
+  - id: shooting.unit-fire
+    title: Who can shoot
+    page: 18
+    summary: Each unit fires once per Shooting phase, as a whole, at one enemy unit.
+    points:
+      - Pick your units in any order, but finish one unit's shooting before starting the next.
+      - Every model in the unit may fire. Infantry fire one weapon each; some units (such as vehicles) may fire more.
+      - The whole unit fires at a single enemy unit. No splitting fire.
+      - Individual models may choose not to shoot.
+
+  - id: shooting.choose-target
+    title: Target priority
+    page: 19
+    summary: Shooting at anything other than the closest enemy unit needs a Leadership test.
+    points:
+      - Pass a Leadership test (2D6) to target any enemy unit other than the closest. Fail, and the unit fires at the closest enemy instead.
+      - Ignore enemy units that cannot be shot at (for example, all models engaged in close combat) and units that are falling back.
+      - The test is taken even by units that normally never take, or automatically pass, Leadership tests.
+      - You may not measure range before choosing a target. If it is unclear which enemy is closest, take the test first, then measure.
+    see_also: [core.leadership-test, morale.fall-back]
+
+  - id: shooting.large-targets
+    title: Firing at Large Targets
+    page: 19
+    summary: A unit may declare it is hunting Large Targets and ignore everything else when working out the closest target.
+    points:
+      - Large Targets are vehicles, artillery and monstrous creatures.
+      - Having declared, the closest Large Target can be shot without a test.
+      - A Leadership test is still needed to shoot a Large Target other than the closest one.
+    see_also: [shooting.choose-target]
+
+  - id: shooting.line-of-sight
+    title: Line of sight
+    page: "20-21"
+    summary: A unit can only target what it can see, judged from the model's eye view.
+    points:
+      - Friendly models do not normally block line of sight, and enemy models are ignored for line of sight.
+      - Vehicles, wrecks, monstrous creatures and artillery (friend or foe) do block it. You can see over or past them, not through them.
+      - Skimmers only block line of sight when immobilised or wrecked.
+      - Models in a close combat block line of sight up to the height of the tallest model fighting. A taller spotter or a taller target is not blocked.
+      - A model with no line of sight to the target unit cannot fire.
+      - Target models that no attacker can see cannot be hit or removed as casualties (barrage weapons excepted).
+      - Line of sight is drawn to the body of the model. A toe, antenna, banner, blade or gun barrel alone does not count.
+      - A gun model with separate crew needs line of sight from the gun and from at least one crew model.
+    see_also: [shooting.area-terrain, weapons.barrage, core.model-height]
+
+  - id: shooting.area-terrain
+    title: Line of sight and Area Terrain
+    page: 21
+    summary: Area Terrain uses fixed distances and size comparison instead of the model's eye view.
+    points:
+      - You can see up to 6" into Area Terrain. Models more than 6" in cannot be seen and cannot see out, unless they are taller than the terrain.
+      - Firer and target inside the same Area Terrain see each other only within 6", unless one or both are taller than the terrain.
+      - You cannot see through Area Terrain, even if it is less than 6" deep, to a unit behind it when the terrain is at least as tall as both target and spotter.
+      - Models taller than the Area Terrain see, and are seen, over it.
+      - A model on an elevated position adds the height of the terrain piece it stands on.
+    see_also: [movement.terrain, core.model-height]
+
+  - id: shooting.range
+    title: Check range
+    page: 22
+    summary: Measure only after the target is chosen; shots at targets beyond maximum range miss automatically.
+    points:
+      - Measure from each firer to the nearest model in the target unit.
+      - Firing models that are out of range do not shoot.
+      - Target models that are out of range of the shooting cannot be hit.
+    see_also: [weapons.profile]
+
+  - id: shooting.moving-and-shooting
+    title: Moving and shooting
+    page: 22
+    summary: If any model in a unit moved in the Movement phase, the whole unit counts as having moved.
+    points:
+      - What a moving unit can fire depends on weapon type.
+    see_also: [weapons.types]
+
+  - id: shooting.roll-to-hit
+    title: Roll to hit
+    page: 22
+    summary: Roll a D6 per shot; the score needed is 7 minus the firer's Ballistic Skill.
+    table:
+      columns: [BS, to_hit]
+      rows: [[1, "6+"], [2, "5+"], [3, "4+"], [4, "3+"], ["5+", "2+"]]
+    points:
+      - A roll of 1 always misses. There are normally no automatic hits.
+      - Roll a unit's dice together; use different colours for different weapons or Ballistic Skills.
+
+  - id: shooting.roll-to-wound
+    title: Roll to wound
+    page: 23
+    summary: For each hit, compare the weapon's Strength with the target's Toughness on the Damage Chart.
+    formula:           # reproduces the chart for S and T from 1 to 10
+      - {when: "S >= T + 2", need: "2+"}
+      - {when: "S == T + 1", need: "3+"}
+      - {when: "S == T",     need: "4+"}
+      - {when: "S == T - 1", need: "5+"}
+      - {when: "S == T - 2 or S == T - 3", need: "6+"}
+      - {when: "S <= T - 4", need: "no effect"}
+    points:
+      - In a unit with mixed Toughness, use the value the majority of models have. With no majority, use the lowest.
+    see_also: [shooting.instant-death]
+
+  - id: shooting.saves
+    title: Armour saves and Armour Piercing
+    page: 24
+    summary: A wounded model rolls a D6 and is saved on its Save value or better, unless the weapon's AP beats its armour.
+    points:
+      - If the weapon's AP is equal to or lower than the model's armour save, no armour save is allowed.
+      - If the AP is higher than the armour save, the save is taken as normal.
+      - A weapon with "AP -" never removes an armour save.
+      - Order of resolution: first remove a model for each wound that allows no save, then roll all remaining saves together and remove one model per failed save.
+    see_also: [usr.mixed-armour, shooting.cover-saves, shooting.invulnerable-saves]
+
+  - id: shooting.cover-saves
+    title: Cover saves
+    page: 25
+    summary: Models in or behind cover get a cover save that Armour Piercing does not affect.
+    points:
+      - A model has cover when it is within Area Terrain, or when the firer's line of sight crosses cover that partially obscures it.
+      - Area Terrain gives cover to models up to one size larger than itself (Size 2 terrain covers a Size 3 monstrous creature; Size 1 terrain does not).
+      - Ignore cover that the firers occupy or touch, unless the target unit occupies the same cover.
+      - A unit partly in cover gets cover saves for every model if more of the models that can be hit are in cover than outside it; otherwise no model gets one.
+      - Cover saves can never be better than 2+. A roll of 1 always fails.
+    table:
+      columns: [save, cover, area_terrain_sizes]
+      rows:
+        - ["6+", "Bushes, high grass, crops, fences, railings", "1-2"]
+        - ["5+", "Crates, barrels, pipes, logs, partially behind hill crests, woods, jungles", "1-3"]
+        - ["4+", "Wrecks, vehicles, wreckage, craters, rubble, rocks, ruins, walls, buildings, trenches, gun pits, emplacements", "2-3"]
+        - ["3+", "Bunkers, fortified buildings", "2-3"]
+    see_also: [shooting.one-save]
+
+  - id: shooting.invulnerable-saves
+    title: Invulnerable saves
+    page: 25
+    summary: An invulnerable save may always be taken, whatever the weapon's AP and even against hits that ignore armour saves.
+    see_also: [shooting.one-save]
+
+  - id: shooting.one-save
+    title: More than one save
+    page: 25
+    summary: A model only ever makes one saving throw per wound.
+    points:
+      - With several saves available (armour, invulnerable, cover), the owning player chooses which to use before rolling.
+    see_also: [usr.mixed-armour]
+
+  - id: shooting.remove-casualties
+    title: Remove casualties
+    page: "26-27"
+    summary: The owner of the target unit chooses which models are removed, from those within the attackers' range and line of sight.
+    points:
+      - Each wound must go on a different model; hits cannot be stacked on one model.
+      - Any model in range and line of sight may be chosen, including models at the back of the unit.
+      - Special weapons and squad leaders may be kept alive as long as other eligible models remain.
+    see_also: [shooting.torrent-of-fire, shooting.multiple-wounds]
+
+  - id: shooting.torrent-of-fire
+    title: Torrent of fire
+    page: "26-27"
+    summary: When one enemy unit's shooting causes at least as many wounding hits as the target has models, the shooter nominates one model that must take a save.
+    points:
+      - The nominated model must be one that could be a casualty.
+      - The owning player chooses which wounding hit that model saves against, and which of its saves to use.
+      - All other saves are then taken as normal.
+    note: The rulebook describes this without naming it; the name is the BOK's.
+
+  - id: shooting.casualty-morale
+    title: Morale check for shooting casualties
+    page: 27
+    summary: A unit that loses 25% or more of its models to shooting in a single Shooting phase takes a Morale check.
+    see_also: [morale.morale-check]
+
+  - id: shooting.multiple-wounds
+    title: Models with more than one Wound
+    page: 27
+    summary: Each unsaved wound removes one Wound; the model is removed when it has none left.
+    points:
+      - In a unit of multi-Wound models, remove whole models wherever possible. Wounds cannot be spread around to keep models alive.
+      - Saves are taken exactly as for single-Wound models.
+
+  - id: shooting.instant-death
+    title: Instant Death
+    page: 27
+    summary: A model that fails its save against a hit with Strength at least double its Toughness is removed, however many Wounds it has.
+    points:
+      - Toughness bonuses from wargear, bikes, Chaos Marks and similar do not count. Where a profile shows two Toughness values, use the lower one.
+      - A save may still be attempted if the weapon's AP allows it.
+    see_also: [shooting.roll-to-wound]

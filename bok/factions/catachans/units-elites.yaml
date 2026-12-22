@@ -1,0 +1,136 @@
+# Catachans Elites (Codex Catachans, pp. 4-5). All numbers read from the page images.
+# See units-hq.yaml for the extra fields used.
+units:
+  - id: catachan-devils
+    name: Catachan Devils Squad
+    slot: Elites
+    limit: "0-1"
+    limit_note: "With Straken in the army the squads may be taken as Troops instead, and the Q&A lifts the 0-1 limit (cat.catachan-devil-force)."
+    page: 4
+    unit_type: infantry
+    profiles:
+      - {name: Catachan Devil, points: 13, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Veteran Sergeant, points: 23, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - {name: Veteran Officer, points: "+48", upgrade_cost: 48, WS: 5, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "5+"}
+    size: {min: 5, max: 11, text: "Veteran Sergeant and 4-9 Catachan Devils, plus an optional Veteran Officer"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Catachan Devil, min: 4, max: 9}
+      - {profile: Veteran Officer, min: 0, max: 1, unclear: true, note: "Read as an added model (cat.call.devil-officer)"}
+    equipment: [lasgun, frag-grenades]
+    equipment_exceptions: [{who: Veteran Officer, equipment: [lasgun]}]
+    options:
+      - id: personal-weapon
+        kind: add
+        who: any
+        may_replace: [lasgun]
+        note: "Each model may take one of these in addition to, or instead of, his lasgun"
+        choices:
+          - {item: autogun, points: 0}
+          - {items: [close-combat-weapon, laspistol], points: 1}
+          - {items: [close-combat-weapon, autopistol], points: 1}
+          - {item: shotgun, points: 1}
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        gives_up: []
+        gives_up_note: Not stated in the book.
+        choices: [{item: flamer, points: 16}, {item: plasma-gun, points: 12}, {item: meltagun, points: 16}, {item: grenade-launcher, points: 6}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Veteran Sergeant}, officers_only_items: true, wargear_points_cap: 50}
+      - {id: veteran-officer, kind: add, who: {models: 1}, becomes: Veteran Officer, points: 48, unlocks: armoury, officers_only_items: true, wargear_points_cap: 50, note: "Armed with a lasgun, or a laspistol and close combat weapon"}
+      - {id: officer-pistol-and-ccw, kind: swap, who: {named: Veteran Officer}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0, requires: {option: veteran-officer}}
+    rules: [cat.deathworld-veterans, cat.ambush, cat.hardened-veterans]
+    notes:
+      - "The Deathworld version of the parent's Hardened Veterans: each price is the parent's plus 3 (10/20/+45 becomes 13/23/+48) and each Weapon Skill is one higher."
+      - "Options the parent squad has and this one lacks: needle sniper rifle, bolter, plasma pistol, heavy weapon team, comm-link, Chimera."
+      - The Veteran Sergeant may buy Armoury items normally reserved for Officers.
+      - The 'close combat weapon and laspistol or autopistol' choice is read as a close combat weapon plus either pistol for 1 point, as the parent encodes it.
+      - A designer's note says many of the weapon options have no models; players are expected to convert them.
+      - May set up in ambush only in a Deathworld Veterans army; in a Guard army the squad may infiltrate but not ambush.
+
+  - id: deathworld-assault-team
+    name: Deathworld Veteran Assault Team
+    slot: Elites
+    also_available_as: {sub_unit_of: command-platoon, min: 0, max: 2, uses_slot: false, page: 2, note: "In a standard Imperial Guard army: part of the Command Platoon's heavy weapon squad allowance"}
+    page: 4
+    unit_type: infantry
+    profiles:
+      - {name: Deathworld Veteran, printed_name: Deathworld Vet., points: 10, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 4, max: 7, text: "Sergeant and 3-6 Deathworld Veterans at 10 points each (the Sergeant uses the Deathworld Veteran profile)"}
+    composition:
+      - {profile: Deathworld Veteran, min: 4, max: 7, note: "One of them is the Sergeant (cat.call.sergeant-price)"}
+    equipment: [lasgun, frag-grenades]
+    options:
+      - id: personal-weapon
+        kind: swap
+        who: any
+        gives_up: [lasgun]
+        choices:
+          - {item: shotgun, points: 0}
+          - {items: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        gives_up: []
+        gives_up_note: Not stated in the book.
+        choices: [{item: flamer, points: 12}, {item: meltagun, points: 12}, {item: plasma-gun, points: 12}, {item: demolition-charge, points: 10}]
+        excludes: {option: heavy-weapon-crew}
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        choices: [{item: heavy-flamer, points: 15}]
+        note: "One heavy flamer for the two-man team; the second man is a loader (Q&A)."
+        excludes: {option: special-weapon}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 50}
+    rules: [cat.deathworld-veterans, cat.gung-ho, cat.heavy-weapon-teams]
+    notes:
+      - No limit on the number of teams is printed. Each is an Elites choice in a Deathworld Veterans army.
+      - Only one demolition charge may be thrown per unit per turn, however many models carry one (wargear.yaml).
+      - This is the only unit that can buy demolition charges.
+      - Not listed among the units able to ambush.
+
+  - id: deathworld-snipers
+    name: Deathworld Veteran Snipers
+    slot: Elites
+    page: 5
+    unit_type: infantry
+    profiles:
+      - {name: Sniper, points: 20, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+    size: {min: 1, max: 3, text: "Up to three Snipers as one Elites choice. They do not form a unit; each is set up and fights alone"}
+    models_operate_separately: true
+    equipment: [sniper-rifle]
+    options: []
+    rules: [cat.loners, cat.deathworld-toxins, cat.deathworld-veterans, cat.ambush, cat.camouflage, cat.disappear]
+    unit_rules:
+      - id: cat.loners
+        title: Loners
+        page: 5
+        summary: Up to three Snipers are bought as a single Elites choice, but they never form a unit. Each one is set up separately.
+      - id: cat.deathworld-toxins
+        title: Deathworld Toxins
+        page: 5
+        summary: A Sniper may re-roll a failed roll to wound when shooting his sniper rifle.
+        see_also: [weapons.sniper, core.re-rolls]
+      - id: cat.camouflage
+        title: Camouflage
+        page: 5
+        summary: A Sniper has a 3+ cover save in woods or jungle terrain, in place of the Deathworld Veterans' 4+.
+        see_also: [shooting.cover-saves]
+      - id: cat.disappear
+        title: Disappear
+        page: 5
+        summary: A Sniper model can never be moved. In the owner's Movement phase he may instead be taken off the table for good, slipping away to fight another day.
+        points:
+          - Once removed he cannot come back, but he does not count as killed for Victory Points.
+          - Snipers cannot hold table quarters or other objectives.
+          - An attacker does not need to kill them to win the Meat Grinder mission.
+          - Snipers held in reserve cannot be used at all, since they could never move onto the table (Q&A).
+          - In a standard Imperial Guard army they may not use a pre-game free move given to infiltrators (Q&A).
+        edition_note: Meat Grinder is a 3rd edition mission. In 4th edition terms the Snipers are never scoring units (battle.scoring-units).
+        see_also: [battle.victory-points, battle.scoring-units]
+    notes:
+      - Under the 4th edition core rule the sniper rifle hits on 2+ and wounds on 4+ (weapons.sniper); the parent book's summary line for the rifle is in the parent weapons.yaml.
+      - May be set up in ambush only in a Deathworld Veterans army.
+      - Sly Marbo is taken as one of the army's Sniper choices (units-special-characters.yaml).

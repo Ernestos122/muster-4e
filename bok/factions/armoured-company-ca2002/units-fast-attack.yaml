@@ -1,0 +1,41 @@
+# Armoured Company Fast Attack (Chapter Approved 2002, printed p. 34). Read from the page image at 170 dpi, checked against the summary on p. 30.
+units:
+  - id: reconnaissance-squadron
+    name: Reconnaissance Squadron
+    slot: Fast Attack
+    page: 34
+    unit_type: vehicle-crew
+    profiles:
+      - {name: Recon Crew, points: 0, included: true, points_note: "Cost of vehicles", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+", not_in_summary: true}
+    size: {min: 1, max: 3, text: "One to three vehicles"}
+    equipment: []
+    options:
+      - {id: crew-weapon, kind: add, required: true, choices: [{items: [laspistol, close-combat-weapon], points: 0}, {item: lasgun, points: 0}]}
+      - {id: vehicle, kind: vehicle, required: true, same_type: false, choices: [{unit: chimera}, {unit: hellhound}, {unit: salamander-scout-vehicle, forge_world: true}]}
+    squadron_coherency: 12
+    rules: [ac.vehicle-inventory, ac.squadron-formation, vehicles.squadrons]
+    notes:
+      - Different vehicles may be mixed in one squadron, each with its own upgrades.
+      - The squadron costs only its vehicles. A Chimera taken here is a squadron vehicle, not a transport bought for a squad.
+
+  - id: armoured-fist-reconnaissance-patrol
+    name: Armoured Fist Reconnaissance Patrol
+    slot: Fast Attack
+    page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Guardsman, points: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Guardsmen at 6 points each, mounted in a Chimera from the vehicle inventory"}
+    equipment: [lasgun]
+    options:
+      - {id: sergeant-weapon, kind: swap, who: {named: Sergeant}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - {id: special-weapon, kind: swap, who: {models: 1}, gives_up: [], gives_up_note: "Not stated in the book.", choices: [{item: flamer, points: 3}, {item: plasma-gun, points: 5}, {item: meltagun, points: 8}, {item: grenade-launcher, points: 12}]}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points: 10, points_basis: squad}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 50}
+    transport:
+      - {unit: chimera, points: 70, required: true, note: "Bought from the vehicle inventory, plus its weapons and upgrades"}
+    rules: [ac.vehicle-inventory]
+    notes:
+      - No heavy weapon team option.
+      - The Sergeant uses the Guardsman profile until upgraded.

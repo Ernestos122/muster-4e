@@ -1,0 +1,66 @@
+# Dark Eldar Troops (3rd edition rulebook list, printed pp. 185-186). Read from page images, checked against the summary on p. 182.
+# The Raider printed on p. 186 is in transports.yaml.
+units:
+  - id: warrior-squad
+    name: Warrior Squad
+    title: "Warrior Squad (3rd ed. rulebook list)"
+    slot: Troops
+    page: 185
+    unit_type: infantry
+    profiles:
+      - {name: Warrior, printed_name: Dark Eldar, points: 8, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Sybarite, points: "+6", upgrade_cost: 6, upgrade_only: true, upgrade_of: Warrior, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 10, max: 20, text: "10-20 Dark Eldar warriors"}
+    equipment: [splinter-rifle]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: shredder, points: 10}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: lascannon, points: 20}, {item: splinter-cannon, points: 10}]
+      - {id: sybarite, kind: upgrade, who: {models: 1}, becomes: Sybarite, points: 6, unlocks: armoury, max_items: 1}
+      - {id: sybarite-pistol-and-ccw, kind: swap, who: {named: Sybarite}, requires: {option: sybarite}, gives_up: [splinter-rifle], takes: [splinter-pistol, close-combat-weapon], points: 0}
+    rules: [der.weapons-list]
+    notes:
+      - One shredder and up to two heavy weapons are separate allowances.
+      - No Raider option; Warriors who want one are bought as a Raider Squad.
+
+  - id: raider-squad
+    name: Raider Squad
+    title: "Raider Squad (3rd ed. rulebook list)"
+    slot: Troops
+    page: 186
+    unit_type: infantry
+    profiles:
+      - {name: Warrior, printed_name: Dark Eldar, points: 8, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Sybarite, points: "+6", upgrade_cost: 6, upgrade_only: true, upgrade_of: Warrior, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5-10 Dark Eldar warriors mounted on a Raider"}
+    equipment: [splinter-rifle]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: shredder, points: 10}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [splinter-rifle]
+        gives_up_inferred: true
+        choices: [{item: lascannon, points: 10}, {item: splinter-cannon, points: 10}]
+      - {id: sybarite, kind: upgrade, who: {models: 1}, becomes: Sybarite, points: 6, unlocks: armoury, max_items: 1}
+      - {id: sybarite-pistol-and-ccw, kind: swap, who: {named: Sybarite}, requires: {option: sybarite}, gives_up: [splinter-rifle], takes: [splinter-pistol, close-combat-weapon], points: 0}
+    transport:
+      - {unit: raider, points: 35, required: true}
+    rules: [der.weapons-list, der.raider-transport]
+    notes:
+      - The Raider is compulsory, at +35 points.
+      - The lascannon costs +10 here and +20 in a Warrior Squad; both as printed.

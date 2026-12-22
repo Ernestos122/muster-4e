@@ -1,0 +1,96 @@
+# Speed Freeks Fast Attack (Codex Armageddon, pp. 11-12). All numbers read from page images at 190 dpi.
+# Three new entries. The parent's Fast Attack units (warbikes, buggies, Trukk Boyz) are Troops in this list.
+# The Fighta-bommerz Raid puts no models on the table, so it sits under non_unit_choices (as booby traps do
+# in the Catachans list).
+units:
+  - id: deth-kopta-squadron
+    name: Deth Kopta Squadron
+    slot: Fast Attack
+    page: 12
+    unit_type: jetbike
+    profiles:
+      - {name: Boyz, points: 35, WS: 4, BS: 2, S: 4, T: "4 (5)", W: 1, I: 2, A: 2, Ld: 7, Sv: "4+/5+"}
+      - {name: Mek, points: 0, points_as_printed: free, upgrade_cost: 0, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: "4 (5)", W: 1, I: 2, A: 2, Ld: 7, Sv: "4+/5+"}
+    size: {min: 1, max: 3, text: "1-3 Deth Koptas"}
+    equipment: [deth-kopta, twin-linked-big-shoota]
+    options:
+      - id: mek
+        kind: upgrade
+        who: {models: 1}
+        becomes: Mek
+        points: 0
+        unlocks: armoury
+        groups: [Mekboy]
+        armoury_surcharge_per_item: 5
+        unclear: true
+        note: "The Mek may take any equipment the Ork Armoury allows, but 'all items of wargear' cost him +5 points each. Reading used - the surcharge is paid on every item he picks from the Armoury, weapons included, since the reason given is the difficulty of carrying any extra gear on a Kopta. Which Armoury groups he may use is not stated; read as the Mekboy group."
+    rules: [unit-types.jetbikes, sf.flying-warbikes, sf.warbikes, ork.short-ranged, ork.hard-to-hit, ork.speed-freeks, ork.psycho-blastas, ork.power-of-the-waaagh]
+    unit_rules:
+      - id: sf.flying-warbikes
+        title: Flying Warbikes
+        page: 12
+        summary: Deth Koptas move by the rulebook's jetbike rules (not the Eldar codex's) and otherwise follow every special rule of ordinary warbikes.
+        see_also: [unit-types.jetbikes, sf.warbikes]
+    notes:
+      - Both profile lines are printed with Strength 4 and a 4+ save; the 5+ is the warbikes' Hard to Hit cover save. See parent_mismatches in faction.yaml on the Strength.
+      - The Mek upgrade is free and changes no characteristic.
+      - "Q&A: the psycho blasta attack is optional."
+
+  - id: warbike-outriders
+    name: Warbike Outriders
+    slot: Fast Attack
+    page: 11
+    unit_type: bike
+    profiles:
+      - {name: Outriders, points: 35, WS: 4, BS: 2, S: 3, T: "4 (5)", W: 1, I: 2, A: 2, Ld: 7, Sv: "6+/5+"}
+      - {name: Outrider Nob, points: "+22", upgrade_cost: 22, upgrade_only: true, upgrade_of: Outriders, WS: 4, BS: 2, S: 4, T: "4 (5)", W: 2, I: 3, A: 3, Ld: 7, Sv: "6+/5+"}
+    size: {min: 3, max: 10, text: "3-10 Outriders"}
+    equipment: [warbike, twin-linked-big-shoota]
+    options:
+      - {id: strip-big-shootas, kind: swap, who: any, gives_up: [twin-linked-big-shoota], takes: [slugga, close-combat-weapon], sets_points_per_model: 25, effect: "Rider fights with slugga and an additional close combat weapon"}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Outrider Nob, points: 22, unlocks: armoury, groups: ["Warboss & Nobz"], armoury_excludes: [mega-armour]}
+    rules: [unit-types.bikes, sf.warbikes, sf.outrider-scouts, usr.scouts, ork.short-ranged, ork.hard-to-hit, ork.speed-freeks, ork.psycho-blastas, ork.power-of-the-waaagh]
+    unit_rules:
+      - id: sf.outrider-scouts
+        title: Scouts (Outriders)
+        page: 11
+        summary: Outriders may deploy at the start of the battle even in scenarios that would keep them off the table, and after both sides have deployed they make a free 2D6" move.
+        points:
+          - Where a scenario limits how many units may be deployed, Outriders do not count against the limit.
+          - The free move comes before the first turn and before any roll for who goes first. All normal movement rules apply to it.
+        edition_note: The 4th edition Scouts rule is the definitive one and gives a free normal move. The book's version differs only in making that move 2D6".
+        see_also: [usr.scouts, battle.deployment]
+    notes:
+      - "Some Outriders strip their big shootas and fight with slugga and an extra close combat weapon; those riders cost 25 points instead of 35. As in the parent, the book says 'some', so it need not be the whole squadron."
+      - The Nob replaces one Outrider for +22 points and may buy from the Ork Armoury, except mega armour.
+      - Outriders are 5 points dearer than an ordinary warbiker (30) for the Scouts rule.
+
+non_unit_choices:
+  - id: fighta-bommerz-raid
+    name: Fighta-bommerz Raid
+    slot: Fast Attack
+    limit: "0-1"
+    page: 12
+    points: 30
+    rules: [sf.fighta-bommerz-raid]
+    unit_rules:
+      - id: sf.fighta-bommerz-raid
+        title: Preliminary Barrage and Friendly Fire
+        page: 12
+        summary: For 30 points and a Fast Attack choice, Ork aircraft hit the enemy army with a preliminary bombardment before the first turn. No models are placed on the table.
+        points:
+          - "Timing: after both sides have deployed and before the first Movement phase. If the enemy moves on from the table edge instead of deploying, the raid is resolved at the end of his first Movement phase."
+          - It can affect the whole enemy army, Reserves included.
+          - "Q&A: Reserves are only affected if they will arrive normally across the table edge. Units that are summoned or that Deep Strike are not."
+          - If the scenario already gives the Orks a preliminary bombardment, roll twice for each vulnerable unit and resolve each hit separately - a unit hit twice suffers 2D6 wounds and takes two Pinning tests.
+          - "Friendly fire: before the raid roll a D6. On a 1 the pilots strafe everything - roll for every eligible unit on the table, Ork or enemy."
+        bombardment_procedure:
+          source: "3rd edition rulebook p. 135 (reference/rulebook-3e), read from the uploaded rulebook text; the 4th edition core rules in the BOK have no preliminary bombardment"
+          steps:
+            - Roll a D6 for each enemy infantry, bike or cavalry unit. On a 6 it is hit.
+            - A unit that is hit takes D6 hits, each causing one wound, with armour saves as normal, and must pass a Leadership test or be pinned in its first turn.
+            - Vehicles and bunkers are not affected, but troops inside them are rolled for.
+            - The rulebook's version cannot hit troops in reserve; the raid can.
+        see_also: [weapons.pinning, battle.mission-special-rules]
+    notes:
+      - Bought once per army at most. It uses a Fast Attack choice.

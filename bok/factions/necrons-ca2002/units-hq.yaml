@@ -1,0 +1,20 @@
+# Necrons HQ (Chapter Approved 2002, printed p. 22). Read from the page image at 180 dpi, checked against the summary on p. 19.
+units:
+  - id: necron-lord
+    name: Necron Lord
+    title: "Necron Lord (Chapter Approved 2002)"
+    slot: HQ
+    page: 22
+    unit_type: infantry
+    profiles:
+      - {name: Necron Lord, points: 100, WS: 4, BS: 4, S: 5, T: 5, W: 3, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [staff-of-light]
+    options:
+      - {id: armoury, kind: armoury, who: all, list: wargear, points_cap: 100, text: "up to 100 points of equipment from the Necron Wargear section"}
+    counts_for_phase_out: true
+    self_repair: {uses: ncc.well-be-back, needs_same_type_within_6: false}
+    rules: [characters.types, ncc.independent-character, ncc.necron, ncc.morale, ncc.phase-out, ncc.well-be-back]
+    notes:
+      - The Staff of Light shoots with the profile in weapons.yaml and counts as a power weapon in the Assault phase.
+      - He always gets a self-repair roll, whether or not another Necron is near.

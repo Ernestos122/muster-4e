@@ -1,0 +1,204 @@
+# BOK rules reference: Universal Special Rules (Warhammer 40,000 4th edition)
+# These are the definitive versions; they replace same-named rules printed in
+# older codexes. They are also the vocabulary the conversion guide uses to
+# translate modern datasheet abilities into 4th edition terms.
+#
+# `lost_when_mixed: true` marks the rules the rulebook stars: the rule is lost
+# when an independent character without it joins the unit, or when a character
+# with it joins a unit without it. (Read from the scan; six stars were legible.)
+
+chapter:
+  id: usr
+  title: Universal Special Rules
+  source: {book: core-rulebook-4e, pages: "74-76"}
+
+rules:
+  - id: usr.overview
+    title: How universal special rules work
+    page: 74
+    summary: A unit has only the special rules listed for it. Rules are not shared between a unit and a joined character unless the rule says so.
+    see_also: [characters.joining]
+
+  - id: usr.and-they-shall-know-no-fear
+    title: And They Shall Know No Fear
+    page: 74
+    summary: Space Marines automatically pass tests to regroup, even below 50% strength, and are not destroyed by a sweeping advance.
+    points:
+      - All other regrouping conditions still apply.
+      - A unit caught by a sweeping advance fights on, subject to No Retreat in that round.
+      - After regrouping the unit may move normally and does not count as having moved.
+    see_also: [morale.regroup, assault.sweeping-advance, morale.no-retreat]
+
+  - id: usr.counter-attack
+    title: Counter-attack
+    page: 74
+    lost_when_mixed: true
+    summary: When the unit is charged, its unengaged models must move up to 6" into base contact with the enemy.
+    points:
+      - The move is an Assault move and is affected by terrain as normal.
+      - Counter-attacking models get no charge bonus but fight with all their attacks.
+      - Not allowed if the enemy arrived by a Consolidation move.
+
+  - id: usr.fearless
+    title: Fearless
+    page: 74
+    summary: Never falls back, automatically passes every Morale check and can never be pinned.
+    points:
+      - An independent character gains the rule while he is with a Fearless unit.
+      - A Fearless character loses it while he is with a unit that is not Fearless.
+    see_also: [morale.no-retreat]
+
+  - id: usr.feel-no-pain
+    title: Feel No Pain
+    page: 74
+    summary: When the model loses a wound, roll a D6; on 4+ the wound is ignored.
+    points:
+      - No roll against wounds that cause Instant Death.
+      - No roll against close combat attacks that allow no armour save (power weapons, power fists, Dreadnought weapons, rending hits and the like).
+    see_also: [shooting.instant-death, assault.special-attacks]
+
+  - id: usr.fleet
+    title: Fleet
+    page: 74
+    lost_when_mixed: true
+    summary: In a turn where it does not shoot (or use a power in place of shooting), the unit may move an extra D6" in the Shooting phase, ignoring difficult terrain.
+    points:
+      - Printed under several names (Fleet of Foot, Fleet of Claw, Fleet of Hoof); all work the same way.
+
+  - id: usr.furious-charge
+    title: Furious Charge
+    page: 74
+    summary: "+1 Strength and +1 Initiative in a player turn in which the model charged."
+    points:
+      - Does not affect sweeping advances.
+
+  - id: usr.hit-and-run
+    title: Hit & Run
+    page: 74
+    lost_when_mixed: true
+    summary: At the end of the close combat the unit may leave it, moving 3D6" in a straight line in any direction.
+    points:
+      - The move ignores the units it was locked with but may not contact any enemy.
+      - It succeeds automatically and cannot be caught by a sweeping advance. The enemy may consolidate.
+
+  - id: usr.infiltrate
+    title: Infiltrate
+    page: 75
+    lost_when_mixed: true
+    summary: In missions that use the Infiltrate special rule, the unit deploys using that rule; otherwise it deploys normally.
+    points:
+      - Does not let a unit that should be in reserve deploy on the table.
+      - A unit bought with a transport vehicle loses the ability.
+    see_also: [battle.mission-special-rules]
+
+  - id: usr.move-through-cover
+    title: Move Through Cover
+    page: 75
+    summary: Roll one extra D6 for Difficult Terrain tests (normally three dice, keeping the highest).
+    see_also: [movement.difficult-terrain]
+
+  - id: usr.night-vision
+    title: Night Vision / Acute Senses
+    page: 75
+    summary: Under the Night Fighting rules the unit may re-roll how far it can see, keeping the second result.
+    points:
+      - As sentries they spot at double their Initiative in inches.
+      - A unit and a character who joins it share this rule while together.
+    see_also: [battle.mission-special-rules]
+
+  - id: usr.preferred-enemy
+    title: Preferred Enemy
+    page: 75
+    summary: Always hits the named enemy on 3+ in close combat, whatever the Weapon Skills.
+    points:
+      - No benefit against independent characters, monstrous creatures, or vehicles without a Weapon Skill.
+
+  - id: usr.scouts
+    title: Scouts
+    page: 75
+    lost_when_mixed: true
+    summary: Scouts always deploy at the start of the battle, and make a free normal move after deployment, before the roll for first turn.
+    points:
+      - They deploy even in missions that would normally hold them in reserve (Escalation, for example).
+
+  - id: usr.skilled-rider
+    title: Skilled Rider
+    page: 75
+    summary: May re-roll Dangerous Terrain tests.
+
+  - id: usr.slow-and-purposeful
+    title: Slow and Purposeful
+    page: 75
+    summary: Always moves as if in difficult terrain, always counts as stationary when shooting, and never gets the bonus Attack for charging.
+
+  - id: usr.small-targets
+    title: Small Targets
+    page: 75
+    summary: "+1 to the unit's cover save when it is in cover."
+    points:
+      - These are the Size 1 models.
+    see_also: [core.model-height, shooting.cover-saves]
+
+  - id: usr.stealth
+    title: Stealth
+    page: 75
+    summary: "+1 to the unit's cover save when it is in cover."
+    see_also: [shooting.cover-saves]
+
+  - id: usr.stubborn
+    title: Stubborn
+    page: 75
+    summary: As Fearless, except the unit still tests for pinning.
+    points:
+      - A character gains it by joining a Stubborn unit, and a Stubborn character gives it to the unit he leads.
+    see_also: [usr.fearless]
+
+  - id: usr.swarms
+    title: Swarms
+    page: 75
+    summary: Swarms have both Small Targets and Vulnerable to Blasts/Templates.
+    see_also: [usr.small-targets, usr.vulnerable-to-blasts]
+
+  - id: usr.tank-hunters
+    title: Tank Hunters
+    page: 76
+    summary: "+1 to armour penetration rolls with any weapon, and automatic passes on Morale checks caused by Tank Shock."
+    see_also: [vehicles.armour-penetration, vehicles.tank-shock]
+
+  - id: usr.true-grit
+    title: True Grit
+    page: 76
+    summary: The model counts its bolter as a bolt pistol in close combat, so it can claim the extra Attack for two weapons.
+    points:
+      - A model doing so gets no bonus Attack for charging.
+      - Not usable with combi-weapons. Usable with storm bolters only by Grey Knights.
+    see_also: [assault.two-weapons]
+
+  - id: usr.turbo-boosters
+    title: Turbo-boosters
+    page: 76
+    lost_when_mixed: true
+    summary: Bikes and jetbikes may move up to 24" in the Movement phase instead of acting normally.
+    points:
+      - That turn they may not enter difficult terrain, shoot, assault or move in the Assault phase.
+      - In the next enemy Shooting phase their armour save counts as an invulnerable save, provided they ended at least 18" from where they started.
+    see_also: [unit-types.bikes, unit-types.jetbikes]
+
+  - id: usr.vulnerable-to-blasts
+    title: Vulnerable to Blasts/Templates
+    page: 76
+    summary: Against blast and template weapons, each hit on a vehicle counts as two hits and each unsaved wound on a non-vehicle counts as two wounds.
+    see_also: [vehicles.open-topped, usr.swarms]
+
+  - id: usr.mixed-armour
+    title: Mixed armour
+    page: 76
+    summary: When a unit has models with different saves, wounds are allocated to the majority armour type first.
+    points:
+      - Count only models that could be casualties. On a tie, the worse armour counts as the majority.
+      - Once the majority type has a wound each, remaining wounds go to any other models, as the owner chooses.
+      - "Wounds come in sets: all wounds from one enemy unit's shooting, or from one Initiative step of a combat."
+      - Within a set, every model must take one wound before any takes a second. Extra wounds wrap around, starting again with the majority type.
+      - A failed save removes a model with the armour type that was used for it.
+      - Against special attacks that ignore armour, the owner chooses who takes them, within the same order.
+    see_also: [shooting.saves, shooting.one-save]

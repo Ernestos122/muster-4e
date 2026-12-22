@@ -1,0 +1,15 @@
+# Check of Codex Craftworld Eldar against the parent's entries marked missing_from_scan
+# (Codex Eldar printed pp. 36-37). Format: a list of {parent_file, id, page, summary, points}.
+#
+# Result: nothing to fill. All 24 pages were read. The book prints no rules text for any of:
+#   wargear   swooping-hawk-grenade-pack, swooping-hawk-wings, vibro-cannon, wailing-doom,
+#             warp-jump-generator, web-of-skulls, witch-blade, wraithcannon
+#   upgrades  crystal-targeting-matrix, holo-field, scythes, spirit-stone, star-engines, vectored-engines
+#   powers    eldritch-storm, fortune, guide, mind-war, conceal, destructor, embolden, enhance
+# It refers the reader to Codex Eldar for wargear, rune armour and the armoury costs.
+#
+# Mentions without rules (no new information):
+#   witch-blade  p. 5: named as a Spiritseer weapon at +15 points, the same cost as the parent armoury.
+#   Warlock and Farseer powers  pp. 5, 23: "at the points cost listed in the Craftworld Eldar Armoury"; no names, costs or text.
+#   wailing-doom, wraithcannon and the rest: not named anywhere in the book.
+[]

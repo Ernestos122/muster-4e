@@ -1,0 +1,54 @@
+# Tyranid bio-weapon and biomorph costs, standard army list (Codex Tyranids pp. 10-16). Read from the page images.
+# Tyranids have no shared armoury: each creature's entry prints its own list and prices.
+# This file gathers those prices per creature; the unit entries carry the same numbers as options.
+# `points` maps creature id -> cost per model. `standard` lists creatures that carry the item at no cost.
+# Costs in the genetic modification tables (pp. 39-40) differ in places and are in mutations.yaml.
+page: "10-16"
+rules:
+  must_be_modelled: true
+  no_shared_armoury: true
+  picks:                              # how many each creature takes; details in the unit entries
+    hive-tyrant: {bio_weapons: 2, biomorph_enhancements_max: 3, extra_powers_max: 2}
+    tyrant-guard: {bio_weapons: fixed, biomorph_enhancements_max: 2}
+    warrior: {bio_weapons: 2, heavy_weapon_models_per_brood: 1, biomorph_enhancements_max: 2}
+    genestealer: {bio_weapons: fixed, brood_upgrades_max: 1}
+    ravener: {bio_weapons: 2}
+    carnifex: {bio_weapons: 2, biomorph_enhancements_max: 2}
+    zoanthrope: {extra_powers: 1}
+    biovore: {spore_mine_types_min: 1}
+  same_weapon_twice: "Not forbidden by the book. Two sets of scything talons give +2 Attacks; a second ranged weapon cannot be fired in the same phase."
+
+ranged_symbiotes:
+  - {id: venom-cannon, name: Venom cannon, points: {hive-tyrant: 40, warrior: 20, carnifex: 45}, note: "Warriors: one model per brood may take either a venom cannon or a barbed strangler."}
+  - {id: barbed-strangler, name: Barbed strangler, points: {hive-tyrant: 25, warrior: 15, carnifex: 35}, note: "Warriors: one model per brood may take either a venom cannon or a barbed strangler."}
+  - {id: deathspitter, name: Deathspitter, points: {hive-tyrant: 25, warrior: 10, ravener: 10}}
+  - {id: devourer, name: Devourer, points: {hive-tyrant: 20, warrior: 8, ravener: 8}}
+  - {id: spinefists, name: Spinefists, points: {hive-tyrant: 15, warrior: 6, ravener: 8}, standard: [tyrant-guard], note: "Tyrant Guard carry a spineshield that counts as spinefists."}
+  - {id: fleshborer, name: Fleshborer, points: {}, standard: [termagant, gargoyle], note: "Not sold in the standard list; priced only in mutations.yaml."}
+
+close_combat_symbiotes:
+  - {id: scything-talons, name: Scything talons, points: {hive-tyrant: 8, warrior: 2, genestealer: 6, ravener: 4, carnifex: 8}, standard: [lictor, hormagaunt, the-red-terror, old-one-eye]}
+  - {id: rending-claws, name: Rending claws, points: {hive-tyrant: 4, warrior: 6, ravener: 6, carnifex: 2}, standard: [tyrant-guard, lictor, genestealer]}
+  - {id: lash-whips, name: Lash whips, points: {hive-tyrant: 8, warrior: 5}, standard: [tyrant-guard]}
+
+biomorph_enhancements:
+  - {id: flesh-hooks, name: Flesh hooks, points: {hive-tyrant: 2, tyrant-guard: 1, warrior: 1, genestealer: 2, carnifex: 2}, standard: [lictor]}
+  - {id: implant-attack, name: Implant attack, points: {hive-tyrant: 8, tyrant-guard: 6, warrior: 4, genestealer: 4}}
+  - {id: bio-plasma, name: Bio-plasma attack, points: {hive-tyrant: 10, carnifex: 15}, standard: [gargoyle]}
+
+characteristic_biomorphs:
+  - {id: extended-carapace, name: Extended carapace (+1 Sv), points: {warrior: 3, genestealer: 3, carnifex: 10}}
+  - {id: toxin-sacs, name: Toxin sacs (+1 S), points: {genestealer: 6}}
+
+spore_mines:                          # per Biovore; any number of types, at least one
+  - {id: spore-mine-poison, name: Poison Spore Mines, points: {biovore: 12}}
+  - {id: spore-mine-frag, name: Frag Spore Mines, points: {biovore: 10}}
+  - {id: spore-mine-bio-acid, name: Bio Acid Spore Mines, points: {biovore: 16}}
+
+hive_mind_powers:                     # rules in psychic.yaml
+  - {power: synapse-creature, points: {zoanthrope: 10}, standard: [hive-tyrant, warrior]}
+  - {power: the-horror, points: {}, standard: [hive-tyrant]}
+  - {power: psychic-scream, points: {hive-tyrant: 15, zoanthrope: 15}}
+  - {power: catalyst, points: {hive-tyrant: 10, zoanthrope: 5}}
+  - {power: warp-blast, points: {hive-tyrant: 20, zoanthrope: 25}, note: "The Hive Tyrant biomorph table on p. 40 prints 25; the Q&A says use the army list price of 20."}
+  - {power: warp-field, points: {hive-tyrant: 25}, standard: [zoanthrope]}

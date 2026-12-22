@@ -1,0 +1,53 @@
+# Space Wolves weapons (Codex Space Wolves; summary p. 31, read from the page image at 220 dpi).
+# Weapons shared with the parent use the parent profile in factions/space-marines/weapons.yaml
+# (4th edition values). Only items new to this book are defined under `ranged` and `close_combat`.
+# The book's own summary table is kept, exactly as printed, under printed_summary.
+page: 31
+ranged:
+  - {id: combi-bolter, name: Combi bolter, page: 14, profile_as: bolter, note: "No profile printed. Used as a bolter; once per battle it may fire as a storm bolter (Armoury note 1)"}
+twin_linked_variants: [twin-linked-autocannon]   # Venerable Dreadnought arm, Leman Russ Exterminator turret; parent autocannon profile plus weapons.twin-linked
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: frost-blade, core: "Power weapon", page: 15, note: "+1 Strength"}
+  - {id: rune-weapon, core: "Force weapon", page: 15}
+  - {id: runic-staff, page: 15, note: "A single-handed weapon with no close combat effect of its own (Q&A); works as a psychic hood, see wargear.yaml"}
+  - {id: close-combat-implants, core: "Power weapon", page: 9, only: Thrall}
+  - {id: axe-morkai, page: 27, only: Logan Grimnar, rule: sw.axe-morkai, note: "Master-crafted; each attack is made as a frost blade or as a power fist"}
+
+# The summary's tables as printed (3rd edition profiles). `differs` marks rows that do not match the parent.
+printed_summary:
+  page: 31
+  ranged:
+    - {weapon: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+    - {weapon: Boltgun, range: 24, S: 4, AP: 5, type: Rapid fire}
+    - {weapon: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+    - {weapon: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+    - {weapon: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2}
+    - {weapon: Assault cannon, range: 24, S: 6, AP: 4, type: Heavy 3, starred: true, differs: "parent is Heavy 4 with rending"}
+    - {weapon: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+    - {weapon: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+    - {weapon: Flamer, range: Template, S: 4, AP: 5, type: Assault 1}
+    - {weapon: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1}
+    - {weapon: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, starred: true}
+    - {weapon: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, starred: true}
+    - {weapon: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, starred: true}
+    - {weapon: Missile launcher (krak), range: 48, S: 8, AP: 3, type: Heavy 1, starred: true}
+    - {weapon: Missile launcher (frag), range: 48, S: 4, AP: 6, type: Heavy 1 Blast, starred: true}
+    - {weapon: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, starred: true}
+    - {weapon: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid fire, starred: true}
+    - {weapon: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1 Blast, starred: true}
+    - {weapon: Typhoon missile, range: 48, S: 5, AP: 5, type: Heavy 1 Blast, differs: "parent is also twin-linked"}
+  ordnance:
+    - {weapon: Demolisher, range: 24, S: 10, AP: 2, type: Ordnance 1 Blast}
+    - {weapon: Whirlwind, range: "Guess 48", S: 5, AP: 4, type: Ordnance 1 Blast, differs: "parent is G12-48 with the large blast and ordnance barrage rules"}
+  starred_note: A star means the weapon has further special rules in the rulebook's weapons section.
+  close_combat:
+    - {weapon: Chainfist, effect: "Strikes last, double Strength, no save, 2D6 armour penetration"}
+    - {weapon: Close combat weapon, effect: "No additional effect"}
+    - {weapon: Frost blade or axe, effect: "+1 Strength, no save"}
+    - {weapon: Lightning claws, effect: "Re-roll rolls to wound, no save; the two-weapon bonus Attack only as a pair"}
+    - {weapon: Pistol, effect: "May be used as a close combat weapon"}
+    - {weapon: Power fist, effect: "Strikes last, double Strength, no save"}
+    - {weapon: Power weapon, effect: "No save"}
+    - {weapon: Rune weapon, effect: "No save; a Psychic test kills outright one living opponent it has wounded"}
+    - {weapon: Thunder hammer, effect: "Strikes last, double Strength, no save; wounded models may not attack for one turn; vehicles hit are shaken"}
+  close_combat_note: Any model armed with two weapons from the close combat list gains +1 Attack.

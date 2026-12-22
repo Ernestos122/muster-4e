@@ -1,0 +1,221 @@
+# Imperial Guard, older version: period army list from Codex Imperial Guard (3rd edition era, 1999),
+# the "Infantry Company" list. A later printing of the same army is in ../imperial-guard/; the two are
+# kept side by side (family: imperial-guard). Unit and item ids match that folder wherever the entry
+# is the same thing; every number here comes from this book's page images.
+# Rules are summarised in plain words; `page` is the printed page. PDF page = printed page.
+faction:
+  id: imperial-guard-3e
+  name: Imperial Guard
+  family: imperial-guard
+  source_label: "Codex Imperial Guard 3rd ed. (1999)"
+  list_name: Infantry Company
+  kind: period
+  source: {book: codex-imperial-guard-3e, pdf_page_offset: 0}   # PDF page = printed page
+  strategy_rating: 1
+  strategy_rating_basis: "Not printed in this book. Taken from the 4th edition rulebook table (battle.strategy-ratings), which gives Imperial Guard 1."
+  status: extracted            # needs central check
+  # No Q&A file: the Imperial Guard Q&A in the library is attached to the later printing (../imperial-guard/qa.yaml).
+
+# How the list fills the Force Organisation chart (pp. 4-5). The chart is the standard one
+# (battle.force-organisation); what differs is what one slot buys.
+force_organisation:
+  chart: battle.force-organisation
+  slot_contents:
+    HQ: "One Command Platoon is compulsory (command-platoon). A second HQ slot may hold Macharius or Yarrick. Commissars and Nork Deddog use no slot."
+    Elites: "Hardened Veterans (0-1, or Schaeffer's Last Chancers in their place), Storm Troopers, Ogryns, Ratlings (0-1)."
+    Troops: "Infantry Platoon (Command Section plus 2-5 Infantry squads), Armoured Fist squad (one per Infantry Platoon)."
+    Fast Attack: "Hellhound, Sentinel squadron, Rough Rider squadron."
+    Heavy Support: "Leman Russ, Vanquisher (0-1), Exterminator, Demolisher, Basilisk, Griffon."
+  see: [ig3.infantry-company, ig3.command-platoons, ig3.infantry-platoons]
+
+army_rules:
+  - id: ig3.infantry-company
+    title: Infantry Company
+    page: "4-5"
+    summary: The list represents a detachment of an Infantry Company - one Command Platoon, Infantry Platoons and attached specialists. A single slot on the chart is often filled by a whole platoon of several squads.
+    points:
+      - The smallest legal army is the Command Platoon and two Troops choices.
+      - Platoon entries in the unit files carry a `platoon` block listing the squads bought with them.
+      - A model or vehicle that is not part of a squad or squadron is one choice by itself.
+    see_also: [battle.force-organisation, ig3.command-platoons, ig3.infantry-platoons]
+
+  - id: ig3.command-platoons
+    title: Command Platoons
+    page: 5
+    summary: The Command HQ and up to five heavy weapon squads (Mortar, Fire Support and Anti-tank) are bought together as one HQ choice, but each squad is a separate unit on the table.
+    points:
+      - Each squad may deploy in a different place and acts independently.
+      - The platoon is a single choice when deploying units and when rolling for Reserves.
+    see_also: [battle.deployment, battle.mission-special-rules, battle.chart-choices]
+
+  - id: ig3.infantry-platoons
+    title: Infantry Platoons
+    page: 5
+    summary: Guard infantry are bought by the platoon, not the squad. A Command Section and two to five Infantry squads are one Troops choice, though every squad fights as a separate unit.
+    points:
+      - Each squad may deploy in a different place and acts independently.
+      - The platoon is a single choice when deploying units and when rolling for Reserves.
+    see_also: [battle.deployment, battle.mission-special-rules, battle.chart-choices]
+
+  - id: ig3.officer-leadership
+    title: Leadership of Officers
+    page: "5, 12, 16"
+    summary: An Imperial Guard squad within 12" of a Command HQ or a Command Section may take Morale checks and Pinning tests on the Leadership of that unit's Officer.
+    points:
+      - For a Command HQ this stops while its Officer is falling back. The Command Section text has no such exception.
+      - The Officer's own value is used even when a Commissar is with him, for as long as the Officer is alive.
+      - A comm-link carries the effect beyond 12" (wargear.yaml).
+    see_also: [core.leadership-test, morale.morale-check, weapons.pinning, ig3.commissars]
+
+  - id: ig3.heavy-weapon-teams
+    title: Heavy Weapon Teams
+    page: 5
+    summary: A heavy weapon is served by two models, a firer and an ammunition carrier. Losing the carrier changes nothing about how the weapon moves or fires.
+    points:
+      - The carrier may shoot his own weapon in the same Shooting phase in which the heavy weapon fires.
+      - A team is part of its squad and stays with it. It is never a unit of its own.
+      - Prices in the unit entries are for the team, not per model.
+
+  - id: ig3.commissars
+    title: Commissars (Summary Execution)
+    page: 5
+    summary: When a unit with a Commissar fails a Morale check for any reason, he executes the Officer or Sergeant leading it. No dice are rolled; the leader is removed before the unit falls back and counts as killed for Victory Points.
+    points:
+      - The unit must then try to regroup at once on the Commissar's Leadership, even if regrouping would not normally be allowed. If it passes it regroups normally and does not fall back. If it fails, the unit and the Commissar are removed.
+      - If the enemy kills the Officer or Sergeant, the squad takes a Leadership test on the Commissar's Leadership. Passed, he takes command. Failed, the squad flees and is removed.
+      - Once the Officer or Sergeant is dead by either means, every Leadership-based test the unit takes uses the Commissar's Leadership.
+      - If he takes over a Command HQ or Command Section, squads that could have borrowed the Officer's Leadership borrow the Commissar's instead.
+    see_also: [morale.morale-check, morale.regroup, core.leadership-test, battle.victory-points, ig3.officer-leadership]
+
+  - id: ig3.advisors
+    title: Advisors (assigning Commissars)
+    page: 13
+    summary: Each Commissar is attached to an Officer, starting with the most senior and working down - Colonel, Captain, then Lieutenants. Spare Commissars go to Sergeants of the player's choice.
+    points:
+      - The first Commissar must go to the Command HQ. Later ones go to Platoon Command Sections where possible, or to any other Officer in the army.
+      - Each Commissar joins a separate unit.
+      - No Commissar may join Hardened Veterans or a vehicle unit.
+      - He must stay within 2" of the Officer or Sergeant he is assigned to. If that model dies he stays with the unit it led.
+      - A Commissar with a Rough Rider Sergeant is mounted too, at no cost.
+    allocation:                      # machine-readable form of the points above
+      per_unit_max: 1
+      order:
+        - {step: 1, units: [command-platoon], must_fill_first: true, note: "The Command HQ"}
+        - {step: 2, units: [infantry-platoon], note: "Platoon Command Sections (Lieutenants)"}
+        - {step: 3, units: [infantry-squad, armoured-fist-squad, storm-troopers, rough-rider-squadron], requires: more Commissars than Officers, note: "A Sergeant of the player's choice"}
+      never: [hardened-veterans, last-chancers, vehicle units]
+    see_also: [ig3.commissars]
+
+  - id: ig3.upgrades-go-to-troopers
+    title: Weapon options go to ordinary troopers
+    page: 4
+    summary: Weapon options in a unit entry may only be taken by the ordinary troopers of the squad, not by its character.
+
+  - id: ig3.special-characters
+    title: Special characters
+    page: "22-26"
+    summary: Macharius, Yarrick, Nork Deddog and Schaeffer's Last Chancers may only be used when every player has agreed beforehand to allow special characters. Each is fielded exactly as printed, with no extra equipment or wargear.
+    points:
+      - Macharius and Yarrick need an army of 2,000 points or more.
+
+  - id: ig3.battle-honours
+    title: Battle Honours (Hardened Fighters, Steadfast, Vehicle Battle Honours)
+    page: "14, 20, 26"
+    source: "Effects from the 3rd edition rulebook p. 163 (reference/rulebook-3e/battle-honours.yaml); this codex only names them"
+    summary: Hardened Veterans and the Last Chancers always have the Hardened Fighters and Steadfast honours. A Vanquisher with a Veteran crew rolls one Vehicle Battle Honour before each battle.
+    points:
+      - "Hardened Fighters: ignores negative modifiers to Morale checks and regrouping tests."
+      - "Steadfast: may try to regroup even when below half strength."
+      - "Vehicle Battle Honours (D6): 1 Terrifying, 2 Fast, 3 Reinforced armour, 4 Tank Hunters, 5 Hardened Crew, 6 Skilled Gunnery."
+
+# Places where the book is silent or ambiguous. The reading used in the data is given in `note`.
+judgement_calls:
+  - id: ig3.call.weapons-given-up
+    title: What a model gives up for a special or heavy weapon
+    page: "12-19"
+    unclear: true
+    note: "Entries say a model 'may have' or 'may be armed with' a special or heavy weapon without saying what it replaces. Special weapons are encoded as a swap with nothing listed as given up; heavy weapon teams as an addition, since p. 5 lets the second man fire his own weapon."
+  - id: ig3.call.specialists-and-weapons
+    title: Whether upgraded Guardsmen may also carry special weapons
+    page: "4, 12, 16"
+    unclear: true
+    note: "Weapon options are for 'ordinary troopers'. A Veteran Sergeant is a character, so he is excluded from the special and heavy weapon options. The book does not say whether a Standard Bearer, Medic or comm-link carrier is still an ordinary trooper; no exclusion is encoded for them."
+  - id: ig3.call.veteran-officer
+    title: Hardened Veterans - is the Veteran Officer an extra model?
+    page: 14
+    unclear: true
+    note: "'The squad may include one Veteran Officer at an additional cost of +45 pts.' Read as an eleventh model added to the Veteran Sergeant and four to nine Veteran Troopers, not as an upgrade of the Sergeant."
+  - id: ig3.call.sergeant-price
+    title: Price of the Sergeant in Armoured Fist and Rough Rider squads
+    page: "17, 19"
+    unclear: true
+    note: "Both tables give only the trooper's price and '+10' for a Veteran Sergeant. The ordinary Sergeant is read as costing the same as a trooper (6 and 9 points) and using the trooper's profile, as the Infantry squad table shows."
+  - id: ig3.call.command-platoon-sentinels
+    title: Sentinel squadron in the Command Platoon
+    page: 12
+    unclear: true
+    note: "The Command Platoon 'may include one squadron of Sentinels' that operates 'as a separate unit, including for set-up and Reserve rolls'. Read as: it takes no Fast Attack slot and does not count toward the 0-5 heavy weapon squads, but unlike them it is deployed and rolled for separately."
+  - id: ig3.call.macharius-and-command-platoon
+    title: Macharius, Yarrick and the compulsory Command Platoon
+    page: "12, 22, 24"
+    unclear: true
+    note: "The HQ section is headed '1 Command Platoon'. Macharius 'counts as one of the army's HQ choices' and the army 'may include a Command HQ as normal'. Read as: the Command Platoon stays compulsory and the special character takes the second HQ slot."
+  - id: ig3.call.storm-trooper-deep-strike
+    title: Storm Trooper Deep Strike limit
+    page: 15
+    unclear: true
+    note: "'Up to one Storm Trooper unit may deploy using the Deep Strike rules.' Read as one unit per army."
+  - id: ig3.call.heavy-weapon-squad-limits
+    title: Heavy weapon squad limits
+    page: "12-13"
+    unclear: true
+    note: "The platoon box says 0-5 heavy weapon squads and each of the three types is headed 0-2. Read as: at most two of each type and five in total (three types at two each would be six)."
+  - id: ig3.call.needle-sniper-rifle
+    title: Needle sniper rifle
+    page: "14, 26"
+    unclear: true
+    note: "Hardened Veterans and 'Scope' carry a 'needle sniper rifle'. No such profile is printed; it is read as the summary's Sniper rifle."
+  - id: ig3.call.vanquisher-at-shell-ap
+    title: AP of the Vanquisher's AT shell
+    page: 20
+    unclear: true
+    note: "The AT shell is given range 72\" and Strength 8 but no AP. Read as keeping the battle cannon's AP 3."
+  - id: ig3.call.fourth-edition-movement
+    title: Rules written for 3rd edition movement
+    page: "18, 19"
+    unclear: true
+    note: "The Rough Riders' Trot and the Hellhound's Move 'n Shoot were written against the 3rd edition movement and vehicle shooting rules. They are recorded as printed; the 4th edition core rules for cavalry and vehicle shooting are the definitive base they sit on."
+
+# Where things are in the book (printed page = PDF page).
+page_map:
+  army_list_introduction: 4
+  army_special_rules: 5
+  armoury_and_summary: 7
+  wargear: "8-9"
+  hq: "12-13"
+  elites: "14-16"
+  troops: "16-17"
+  fast_attack: "18-19"
+  heavy_support: "19-21"
+  special_characters: "22, 24-26"
+  no_rules: "2-3, 6, 10-11, 23, 27-49 (background, hobby and painting pages)"
+
+# Step 3 of the brief: every profile in the unit files was compared with the summary on p. 7.
+summary_check:
+  page: 7
+  result: "All twelve infantry lines, eight vehicle lines and the Sentinel line agree with the army list entries. No misprints found."
+  not_in_summary: [Macharius, Yarrick, Nork Deddog, Schaeffer, Last Chancer, Sergeant]
+  notes:
+    - "The summary's 'Veteran Sergeant' line (BS 3) is the Guardsman-squad one; Hardened Veteran and Storm Trooper Veteran Sergeants have BS 4 in their entries."
+
+# Main differences from the later printing in ../imperial-guard/ (as that folder stood at extraction time).
+# For orientation only; each list's own files are authoritative.
+version_notes:
+  - "No doctrines, Sanctioned Psykers, Priests, Enginseers, Conscripts, Special Weapons squads or Heavy Weapons Platoons here. This book has the Vanquisher, Exterminator, Griffon, Macharius and Nork Deddog instead."
+  - "Officers are Colonel, Captain and Lieutenant, and are part of their squads, not independent characters."
+  - "Veteran Sergeant upgrade +10 here (later +6). Wargear cap 50 points for everyone."
+  - "Infantry squad special weapons are cheaper here (flamer 3, others 8); Command HQ ones dearer (flamer 6, others 15)."
+  - "Comm-links here are the later vox-casters. Scanner here is the later surveyor."
+  - "Hellhound 70 points with side armour 10 and a template Inferno cannon (later 115 points, side 12, 24\" range)."
+  - "Commissar has 3 Attacks here and gives no +1 Leadership; Summary Execution forces a regroup test instead of an automatic pass."
+  - "Last Chancers are a fixed 12-model Elites squad at 291 points (later a buildable HQ choice)."

@@ -1,0 +1,78 @@
+# Dark Eldar Fast Attack (Codex Dark Eldar, second printing, p. 11). All numbers read from page images and checked against the p. 13 summary.
+# See units-hq.yaml for the extra fields used (points_is_upgrade, not_for, gives_up_not_stated, unlocks).
+# Against the first printing: Reaver 25 points (was 30), Hellion 18 (was 16), Hellions gain Deep Strike and Hit & Run.
+units:
+  - id: reaver-jetbike-squad
+    name: Reaver Jetbike Squad
+    title: "Reaver Jetbike Squad (Codex Dark Eldar 2nd printing)"
+    slot: Fast Attack
+    page: 11
+    unit_type: jetbike
+    profiles:
+      - {name: Reaver, points: 25, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 6, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Reaver Succubus, points: 16, points_is_upgrade: true, upgrade_of: Reaver, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 6, A: 2, Ld: 8, Sv: "4+"}
+    size: {min: 3, max: 10, text: "3-10 Reaver jetbikes"}
+    equipment: [splinter-pistol, reaver-jetbike, splinter-rifle]   # the rider has the pistol; the rifle is fitted to the jetbike
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        not_for: character
+        gives_up: [splinter-rifle]
+        choices: [{item: shredder, points: 15}, {item: blaster, points: 10}]
+      - {id: succubus, kind: upgrade, who: {models: 1}, becomes: Reaver Succubus, points: 16, unlocks: armoury}
+    rules: [unit-types.jetbikes, usr.turbo-boosters, de.combat-drugs]
+    notes:
+      - The profile is printed with Strength 4 and Toughness 4, which already includes the jetbike. The Q&A confirms the jetbike gives +1 Toughness and should also be read as giving +1 Strength.
+      - 25 points per Reaver in this printing (30 in the first).
+      - Reaver jetbike rules, including the turbo-booster, are in wargear.yaml.
+      - May not use Fleet of Foot.
+      - A Succubus on a Reaver jetbike may carry single-handed weapons only and use one at a time.
+      - "Combat drugs: roll on the Reavers table (result 1 is Crazed)."
+
+  - id: hellions
+    name: Hellions
+    title: "Hellions (Codex Dark Eldar 2nd printing)"
+    slot: Fast Attack
+    limit: "0-1"
+    page: 11
+    unit_type: jump-infantry
+    profiles:
+      - {name: Hellion, points: 18, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Hellion Succubus, points: 16, points_is_upgrade: true, upgrade_of: Hellion, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 3, max: 10, text: "3-10 Hellions"}
+    equipment: [hellglaive, hellion-skyboard]
+    save_call:
+      unclear: true
+      note: "The skyboard gives +1 to the armour save (p. 14) and the book does not say whether the printed 5+ already includes it. Reading used: the printed 5+ is the final save, as the Reaver profile already includes its jetbike's bonuses. The skyboard's 5+ invulnerable jink save against shooting is separate."
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        not_for: character
+        gives_up: []
+        gives_up_not_stated: true
+        choices: [{item: shredder, points: 15}, {item: blaster, points: 10}]
+      - {id: succubus, kind: upgrade, who: {models: 1}, becomes: Hellion Succubus, points: 16, unlocks: armoury}
+    rules: [unit-types.jump-infantry, de.combat-drugs, de.hellion-deep-strike, usr.hit-and-run, de.hellion-hit-and-run, de.squad-upgrades]
+    unit_rules:
+      - id: de.hellion-deep-strike
+        title: Deep Strike
+        page: 11
+        summary: Hellions may arrive by Deep Strike when the scenario being played allows Deep Strike. When it does not, they set up with the rest of the army.
+        see_also: [battle.mission-special-rules]
+      - id: de.hellion-hit-and-run
+        title: Hit & Run (codex wording)
+        page: 11
+        summary: At the end of a round of close combat in which neither the Hellions nor at least some of their opponents have to fall back, the Hellions may choose to break off. They fall back 3D6" in any direction and regroup automatically at the end of that move, even with enemies within 6" or below half strength. The enemy models they were fighting may only consolidate.
+        points:
+          - A squad whose combat drug result is Crazed may not use Hit & Run.
+          - A character who merely buys a Hellion skyboard does not get this rule (p. 14).
+          - "The 4th edition universal rule of the same name (usr.hit-and-run) is the definitive one: 3D6\" in a straight line in any direction, never into contact with an enemy, automatic, and the enemy may consolidate."
+        see_also: [usr.hit-and-run, morale.fall-back, morale.regroup, assault.consolidation]
+    notes:
+      - The Weapons line lists only the hellglaive; the skyboard comes from the squad's special rules, which point to the wargear section.
+      - Skyboard and hellglaive rules are in wargear.yaml. May not use Fleet of Foot.
+      - "Combat drugs: roll on the Hellions table (result 1 is Crazed, which also rules out Hit & Run)."
+      - 18 points per Hellion in this printing (16 in the first).
+      - "The skyboard also gives a 5+ invulnerable save against shooting if the model moved in its previous turn, and the hellglaive may shoot and fight in the same turn (p. 14)."

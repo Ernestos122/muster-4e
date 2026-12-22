@@ -1,0 +1,47 @@
+# Ulthwe Strike Force Heavy Support (Codex Eye of Terror, p. 48). Numbers read from the page image.
+# War Walkers and Support Weapon batteries are parent entries with the changes printed here.
+# Dark Reapers are the parent entry; they lose only the Wave Serpent.
+units:
+  - id: black-guardian-war-walker-squadron
+    name: Black Guardian War Walker Squadron
+    slot: Heavy Support
+    page: 48
+    inherits: war-walker-squadron
+    replaces_parent: true
+    changes:
+      name: Black Guardian War Walker Squadron
+      vehicle: {points: 45, BS: 4}
+      differs: {points: {parent: 30, here: 45}, BS: {parent: 3, here: 4}}
+    notes:
+      - 45 points per War Walker before its two compulsory weapons, which cost what the parent entry says.
+      - The entry does not give War Walkers Tactical Withdrawal or a Warlock.
+
+  - id: black-guardian-support-weapon-battery
+    name: Black Guardian Support Weapon Battery
+    slot: Heavy Support
+    page: 48
+    inherits: support-weapon-battery
+    replaces_parent: true
+    changes:
+      name: Black Guardian Support Weapon Battery
+      profiles_replace:
+        - {replaces: Guardian, name: Black Guardian, points: 20, points_note: "per support weapon including its two crew, plus the weapon", WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+", basis: "Parent crew line with BS 4; no line or price is printed here"}
+      differs: {BS: {parent: 3, here: 4}}
+      options_changed:
+        - {id: warlock, kind: attach, who: {models: 1}, from_units: [seer-council, spear-of-khaine], model: Warlock, text: "May be joined by one Warlock from the Seer Council or the Spear of Khaine"}
+      rules_added: [ul.tactical-withdrawal, ul.detaching-warlocks]
+    notes:
+      - Size, weapon choice and prices are as the parent Support Weapon battery.
+      - Once the battery falls back from casualties it never rallies.
+
+  - id: dark-reapers
+    name: Dark Reapers
+    title: "Dark Reapers (Codex Eye of Terror)"
+    slot: Heavy Support
+    page: 47
+    inherits: dark-reapers
+    replaces_parent: true
+    changes: {transport_removed: [wave-serpent]}
+    notes:
+      - Aspect Warriors, but exempt from the one-squad limit - any number of Dark Reaper squads within the chart.
+      - Maugan Ra, their Phoenix Lord, may be taken without the opponent's consent.

@@ -1,0 +1,29 @@
+# Harlequin psychic powers (Harlequins list, p. 7). The Shadowseer has both powers at no extra cost.
+# cost is [points, null]; the second slot is unused and kept for format compatibility.
+page: 7
+rules:
+  - The Shadowseer comes with both powers; nothing is bought.
+  - The entry refers to the rulebook's psychic power rules (p. 74 of the 3rd edition book), so each use needs a Psychic test.
+  - Both powers are used in the enemy's turn and last until the start of the next Harlequin turn.
+powers:
+  - id: misdirection
+    name: Misdirection
+    user: Shadowseer
+    cost: [0, null]
+    included: true
+    phase: enemy assault
+    summary: Used at the start of the enemy Assault phase. An enemy unit that wants to charge the Shadowseer, or the unit the Shadowseer is with, must first pass a Leadership test on 3D6; if it fails it does nothing in that Assault phase.
+    see_also: [characters.psychic-powers, core.leadership-test, assault.declare-charges]
+  - id: veil-of-tears
+    name: Veil of Tears
+    user: Shadowseer
+    cost: [0, null]
+    included: true
+    phase: enemy shooting
+    summary: Used at the start of the enemy Shooting phase. An enemy unit that wants to shoot at the Shadowseer, or the unit the Shadowseer is with, must roll for visibility as under Night Fighting (2D6 x 3 inches).
+    points:
+      - A unit that cannot see the Shadowseer's unit may pick another visible target instead.
+      - "If the mission already uses Night Fighting, the Shadowseer's unit can only be seen at half the distance rolled."
+    see_also: [characters.psychic-powers, battle.mission-special-rules, shooting.choose-target]
+unclear: true
+note: "The page does not say whether both powers may be used in the same enemy turn. Reading used: yes, because they take effect in different phases; check this against the psychic power rules of the edition being played."

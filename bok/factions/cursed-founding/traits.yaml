@@ -1,0 +1,80 @@
+# Cursed Founding Chapter Traits (Chapter Approved 2004, pp. 6-8). One trait for the whole force; every
+# Cursed Founding Space Marine must take it, and vehicles where a price is printed for them.
+# Prices read from the page images at 160 dpi.
+page: 6
+system:
+  id: cf.trait.system
+  title: Cursed Founding Chapter Traits
+  page: 6
+  summary: The army picks exactly one trait and pays its cost on every eligible model.
+  notes:
+    - Cursed Knights never take a trait (cf.genetic-corruption).
+    - Used as allies, all Cursed Founding units in the army share one trait.
+traits:
+  - id: cf.trait.ossific-blades
+    name: Ossific Blades
+    chapter: The Black Dragons
+    page: 6
+    cost: {per_model: 5}
+    only_units: [assault-squad, abominations]
+    summary: Any close combat attack that rolls a 6 to hit wounds automatically, with no armour save.
+    notes:
+      - The price is printed for Assault Squads and Abominations only, so no other unit pays for or has the blades.
+    see_also: [assault.to-hit, assault.saves]
+
+  - id: cf.trait.berserkers
+    name: Berserkers
+    chapter: The Minotaurs
+    page: 6
+    cost: {per_model: 10, per_dreadnought: 20}
+    summary: +1 Attack, and the unit passes every Morale check and Pinning test, even ones that would be failed automatically.
+    points:
+      - At the start of the Assault phase the unit must assault the nearest enemy in range, even a vehicle or creature it cannot hurt.
+      - If it wins an assault it must make a sweeping advance, unless any of its models wear Terminator armour or it won on 'moral high ground'.
+    edition_note: "'Moral high ground' is a 3rd edition way of settling a drawn combat; it has no 4th edition equivalent."
+    see_also: [assault.declare-charges, assault.sweeping-advance, usr.fearless]
+
+  - id: cf.trait.apparitions
+    name: Apparitions
+    chapter: The Legion of the Damned
+    page: 7
+    cost: {per_model: 5, per_vehicle: 10, per_dreadnought: 10}
+    summary: The whole force arrives by Deep Strike, and every model has a 6+ invulnerable save.
+    points:
+      - "Missions without Reserves or Deep Strike: the Legion deep strikes before the game begins, in the normal deployment order, anywhere outside the opponent's deployment zone (it may scatter into it)."
+      - "Missions with Reserves and/or Deep Strike: every model deep strikes when it becomes available and never walks on from a table edge."
+      - Vehicles arrive the same way. A deep striking vehicle counts as having moved over 6" for shooting and for being hit in an assault, and its passengers may not disembark that turn.
+      - A squad with a transport must be embarked in it when it arrives.
+      - Vehicles and Dreadnoughts get their 6+ invulnerable save against shooting only, rolled before the armour penetration roll.
+    see_also: [battle.mission-special-rules, shooting.invulnerable-saves]
+
+  - id: cf.trait.aura-of-doom
+    name: Aura of Doom
+    chapter: The Lamenters
+    page: 8
+    cost: {per_model: 3, per_dreadnought: 8}
+    summary: An enemy unit that wants to assault a Lamenters unit must first pass a Leadership test. If it fails it may pick another target for its charge.
+    points:
+      - Units that automatically pass Morale checks do not test.
+    see_also: [assault.declare-charges, core.leadership-test]
+
+  - id: cf.trait.immolation
+    name: Immolation
+    chapter: The Flame Falcons
+    page: 8
+    cost: {per_model: 3}
+    summary: The unit always has a 5+ cover save against shooting and always counts as being in cover when charged in the open.
+    points:
+      - No unit except Cursed Knights may buy a transport or ride in any vehicle.
+      - No price is printed for vehicles or Dreadnoughts.
+    see_also: [shooting.cover-saves, assault.cover]
+
+  - id: cf.trait.augmented-skeleton
+    name: Augmented Skeleton
+    chapter: The Sons of Antaeus
+    page: 8
+    cost: {per_space_marine: 5, per_model_with_more_than_one_wound: 10}
+    summary: +1 Toughness on every model's profile.
+    points:
+      - Models with the trait, bikers included, still suffer Instant Death from weapons of Strength 8 or more.
+    see_also: [shooting.instant-death]

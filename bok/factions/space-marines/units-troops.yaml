@@ -1,0 +1,58 @@
+# Space Marines Troops (Codex Space Marines 4th ed, p. 34). All numbers read from page images.
+units:
+  - id: tactical-squad
+    name: Tactical Squad
+    title: "Tactical Squad (Codex Space Marines 4th ed.)"
+    slot: Troops
+    page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: multi-melta, points: 10}, {item: lascannon, points: 15}, {item: plasma-cannon, points: 20}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}]
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 15, unlocks: armoury}
+    transport:
+      - {unit: razorback, requires: {size_max: 6}}
+      - {unit: rhino, requires: {size_max: 10}}
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, sm.drop-pod-assault]
+
+  - id: scout-squad
+    name: Scout Squad
+    title: "Scout Squad (Codex Space Marines 4th ed.)"
+    slot: Troops
+    page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Space Marine Scout, points: 13, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marine Scouts"}
+    equipment: [bolt-pistol, close-combat-weapon]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: scout-weapon
+        kind: swap
+        who: any
+        gives_up: [bolt-pistol, close-combat-weapon]
+        choices: [{item: shotgun, points: 0}, {item: bolter, points: 0}, {item: sniper-rifle, points: 5}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}]
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 13, unlocks: armoury}
+    transport: [{unit: drop-pod}]
+    rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.move-through-cover, sm.drop-pod-assault]

@@ -1,0 +1,280 @@
+# Dark Eldar: period army list, from Codex Dark Eldar, SECOND PRINTING (stamped "Second Edition", (c) 1998, 2001).
+# Every number was read from the page images of the 150 dpi scan and checked against the p. 13 summary.
+# This is its own army list. It started as a copy of ../dark-eldar/ (1998 first printing) and every entry was
+# re-read against this printing; what changed is listed under differences_from_first_printing at the end.
+# The Q&A (qa.yaml) was written for this printing.
+faction:
+  id: dark-eldar-2e
+  name: Dark Eldar
+  kind: period
+  family: dark-eldar
+  source_label: "Codex Dark Eldar 2nd printing"
+  source:
+    book: codex-dark-eldar-rev
+    printing: "Second printing, 2001 (title page: 'Second Printing', 'Second Edition', additional material by Andy Hoare and Phil Kelly)"
+    pdf_page_offset: 2            # PDF page = printed page + 2 for printed pp. 1-28 (PDF pp. 3-30)
+    pdf_page_offset_late: 3       # PDF page = printed page + 3 for printed pp. 29-48 (PDF pp. 32-51)
+    duplicate_pdf_pages: [31]     # PDF p. 31 is a second copy of printed p. 28; both scans of this printing have it
+    page_images_from: "Download_-_MEGA_Dark_eldar.pdf (same printing, same page order, sharper scan)"
+  strategy_rating: 2              # "Dark Eldar" in battle.strategy-ratings
+  status: needs_central_check
+  not_extracted:
+    - "Choosing a Dark Eldar army and Expanding your army (pp. 17-20): collecting advice with strengths and weaknesses per unit; no list rules. The text matches the first printing."
+    - "Tactics, colour schemes, markings, painting (pp. 21-32) and background (pp. 33-35, 37, 44-48): no rules."
+
+# The two ways to build an army from this list. Which one applies is decided by the HQ choices.
+army_variants:
+  - id: de.variant.kabal
+    name: Kabal army
+    page: 6
+    when: "The army is led by Dark Eldar Lords (Archon or Dracons)."
+    summary: The list as printed. Wyches are Elites; Warrior and Raider squads are Troops. No Wych Lords.
+    excludes_units: [dark-eldar-wych-lord, wych-retinue, lelith-hesperax]
+  - id: de.variant.wych-cult
+    name: Wych Cult army
+    page: "6, 9"
+    when: "The army is led by a Wych Lord (Wych Archite or Wych Dracites), or by Lelith Hesperax."
+    summary: Wyches become the core of the army and the Kabal's leaders and creations are left out.
+    slot_changes:
+      - {unit: wyches, slot: Troops}
+      - {unit: warrior-squad, slot: Elites}
+      - {unit: raider-squad, slot: Elites}
+    excludes_units: [dark-eldar-lord, dark-eldar-retinue, haemonculus, grotesques, talos, asdrubael-vect, kruellagh-the-vile, urien-rakarth, uber-grotesques, drazhar]
+    limit_changes:
+      - {unit: warp-beast-pack, limit: "one pack per Wych squad in the army", page: 9}
+    notes:
+      - "The p. 6 box bars Dark Eldar Lords, Haemonculi, Grotesques and Talos. The other exclusions follow from that: a Retinue and Drazhar need a Dark Eldar Lord, Vect and Kruellagh count as Archons, Urien needs an Archon and brings Grotesques."
+      - "Incubi exist only in the Dark Eldar Retinue, so a Wych Cult army has none."
+      - "Lelith's entry (p. 39) lists the same changes and also names Archites, because she is the army's Archite."
+    see_also: [de.wych-cult]
+
+army_rules:
+  - id: de.fleet-of-foot
+    title: Fleet of Foot
+    page: 4
+    summary: As the Fleet universal special rule - a unit that does not shoot may instead run D6" in the Shooting phase, ignoring difficult terrain and other movement penalties - but the codex bars a list of models from running.
+    points:
+      - "May not run: Dark Eldar vehicles and jetbikes."
+      - "May not run: any model with a save better than 4+ (the book's example is Incubi)."
+      - "May not run: the Talos, Grotesques, Hellions and Scourges."
+      - A model with a shadow field may still run despite its 2+ invulnerable save (p. 15).
+      - Mandrakes may not run while they are still hidden (p. 8).
+      - A Retinue that mixes Warriors and Incubi is held back by coherency, because the Incubi cannot run.
+    cannot_run: [reaver-jetbike-squad, hellions, scourges, talos, grotesques, uber-grotesques, raider, ravager, drazhar, asdrubael-vect]
+    cannot_run_models: [Incubi, Incubi Master]
+    open_question:
+      unclear: true
+      note: "The list names Hellions, not the skyboard. Reading used: a character who buys a Hellion skyboard is not barred by this rule (his save becomes 4+ at best, which is not better than 4+); a character on a Reaver jetbike is barred as a jetbike."
+    see_also: [usr.fleet]
+
+  - id: de.piratical-raiders
+    title: Piratical Raiders
+    page: 4
+    summary: In any mission that has an attacker and a defender, the Dark Eldar are always the attackers.
+    see_also: [battle.missions]
+
+  - id: de.capturing-prisoners
+    title: Capturing Prisoners
+    page: 4
+    summary: Enemy models lost in an assault the Dark Eldar win can be taken prisoner, and each prisoner is worth 1 victory point at the end of the mission.
+    points:
+      - When the Dark Eldar win a close combat and the enemy falls back, roll a D6 for each enemy casualty of that assault; on 4+ the model is a prisoner.
+      - When the Dark Eldar catch and destroy the fleeing enemy by out-rolling them in the pursuit, every model removed that way is a prisoner.
+      - Put prisoners to one side to count them. They have no effect in missions that do not use victory points.
+      - Models removed by a Raider's slave snares also count as prisoners (p. 13).
+      - A unit that includes the Animus Vitae scores 5 victory points per prisoner it takes (p. 15).
+      - Per the Q&A, Necrons cannot be captured for victory points.
+    see_also: [assault.results, assault.sweeping-advance, battle.victory-points]
+
+  - id: de.squad-upgrades
+    title: Squad weapon upgrades
+    page: 4
+    summary: Where a squad may give some models upgraded weapons (shredders, blasters, heavy weapons), only ordinary squad members may take them, never the squad's character.
+
+  - id: de.one-archon
+    title: One Archon or one Archite
+    page: 6
+    summary: An army may never hold more than one Archon, or one Wych Archite. Dracons and Wych Dracites are limited only by the HQ choices the mission allows.
+    army_limit: {profiles: [Archon, Wych Archite], max: 1}
+    points:
+      - A special character who counts as the army's Archon (Asdrubael Vect, Kruellagh) or Archite (Lelith) uses up this allowance.
+    see_also: [battle.force-organisation]
+
+  - id: de.wych-cult
+    title: Wych Cult
+    page: "6, 9"
+    summary: An army led by a Wych Lord is a Wych Cult army and changes the list.
+    points:
+      - Wych squads are Troops choices.
+      - Warrior squads and Raider squads are Elites choices.
+      - Dark Eldar Lords, Haemonculi, Grotesques and Talos may not be used.
+      - It may take as many Warp Beast packs as it has Wych squads (p. 9).
+    see_also: [battle.force-organisation]
+
+  - id: de.dodge
+    title: Dodge
+    page: "6, 9"
+    summary: Wyches and Wych Lords have a 4+ invulnerable save while fighting in an assault. Against shooting they only have their 6+ armour save.
+    points:
+      - A Wych Lord loses the Dodge save while riding a Reaver jetbike or a Hellion skyboard (p. 6).
+    applies_to: [wyches, wych-retinue, dark-eldar-wych-lord]
+    see_also: [shooting.invulnerable-saves, assault.saves]
+
+  - id: de.wych-weapons
+    title: Wych Weapons
+    page: 9
+    summary: One rule covers every shardnet, impaler, hydraknife and razorsnare. A squad that pays for Wych weapons is treated as having them spread through the squad; which models actually show them does not matter, as long as a few do.
+    points:
+      - No model in a unit fighting the Wyches in close combat counts as having an additional close combat weapon.
+      - Enemies whose unmodified Strength is below 6 halve their Weapon Skill, rounding up, for attacks made against the Wyches. Enemies of Strength 6 or more are not affected.
+      - Models with Wych weapons still count as carrying a splinter pistol and close combat weapon, or the shredder or blaster they took.
+      - A Wych Lord always has Wych weapons, at no cost (p. 6).
+      - Per the Q&A, enemies who hit on a fixed roll whatever the Weapon Skills are not affected, and only the models actually attacking the Wyches are halved.
+    applies_to: [wyches, wych-retinue, dark-eldar-wych-lord, lelith-hesperax]
+    see_also: [assault.two-weapons, assault.to-hit]
+
+  - id: de.combat-drugs
+    title: Combat Drugs (squads)
+    page: "9, 11"
+    summary: Wyches, Reaver jetbike squads and Hellions roll a D6 for each squad at the start of the battle; the result applies to that squad for the whole game.
+    points:
+      - Roll separately for every squad.
+      - A squad's Succubus who carries her own combat drug dispenser (Armoury, 25 points) uses only the dispenser's effects; the squad result does not apply to her.
+      - The Beastmaster of a Warp Beast pack does not roll - he always has the 12" assault result.
+      - For the Wyches of Lelith's Retinue the player picks the result instead of rolling (p. 39).
+      - Per the Q&A, the 12" assault through difficult terrain rolls two dice and doubles the highest.
+    tables:
+      - name: Wyches
+        page: 9
+        applies_to: [wyches, wych-retinue]
+        columns: [d6, result]
+        rows:
+          - [1, "May make a 12\" assault move, and rolls 3D6\" for pursuit or fall back moves"]
+          - [2, "+1 Weapon Skill"]
+          - [3, "+1 Strength"]
+          - [4, "Always strikes first"]
+          - [5, "Re-roll any misses in close combat"]
+          - [6, "+1 Attack"]
+      - name: Reavers
+        page: 11
+        applies_to: [reaver-jetbike-squad]
+        columns: [d6, result]
+        rows:
+          - [1, "Crazed: ignores every fall back result, always advances after a combat and never consolidates"]
+          - [2, "+1 Weapon Skill"]
+          - [3, "+1 Strength"]
+          - [4, "Always strikes first"]
+          - [5, "Re-roll any misses in close combat"]
+          - [6, "+1 Attack"]
+      - name: Hellions
+        page: 11
+        applies_to: [hellions]
+        columns: [d6, result]
+        rows:
+          - [1, "Crazed: ignores every fall back result, always advances after a combat and never consolidates. Crazed Hellions may not use Hit & Run"]
+          - [2, "+1 Weapon Skill"]
+          - [3, "+1 Strength"]
+          - [4, "Always strikes first"]
+          - [5, "Re-roll any misses in close combat"]
+          - [6, "+1 Attack"]
+    see_also: [assault.initiative, assault.sweeping-advance, assault.consolidation, morale.fall-back]
+
+  - id: de.wargear-precedence
+    title: Dark Eldar wargear and the rulebook
+    page: 14
+    summary: Where a codex wargear entry differs from the rulebook, the codex entry is used; anything the codex does not describe works exactly as the rulebook says.
+
+  - id: de.special-characters
+    title: Special characters
+    page: "33, 36-41"
+    summary: Six special characters, each used exactly as written and with no extra equipment. See units-special-characters.yaml.
+    points:
+      - "This printing does not ask for the opponent's agreement in any of the six entries; each entry sets its own condition instead."
+      - "Asdrubael Vect: an army of the Kabal of the Black Heart of 2,000 points or more; he is its Archon."
+      - "Kruellagh the Vile: an army of the Kabal of the Flayed Skull of 1,500 points or more; she is its Archon."
+      - "Lelith Hesperax: a Wych army of 1,500 points or more; she is its Archite."
+      - "Drazhar: takes the place of one Incubi in any Dark Eldar Retinue."
+      - "Urien Rakarth: any army commanded by an Archon."
+      - "Decapitator: any Dark Eldar army that includes at least one unit of Mandrakes."
+
+# Printed on p. 4 for reference; this is the 3rd edition Standard Missions chart. The 4th edition chart is battle.force-organisation.
+force_organisation_as_printed:
+  page: 4
+  compulsory: {HQ: 1, Troops: 2}
+  optional: {HQ: 1, Elites: 3, Troops: 4, Fast Attack: 3, Heavy Support: 3}
+  see_also: [battle.force-organisation]
+
+missions:
+  - id: de.mission.slave-raid
+    name: Slave Raid
+    page: "42-43"
+    pdf_pages: [45, 46]
+    kind: standard-mission
+    summary: A raid on an unready defender. The Dark Eldar arrive at a random point on the table edge, take prisoners and try to leave before the defender's reserves build up.
+    selection: "Written for the 3rd edition mission table: when a 6 is rolled while selecting a Standard mission and one player has Dark Eldar, roll again; 1-3 is the normal result for a 6 (Change of Orders), 4-6 means Slave Raid is played."
+    force_organisation: {compulsory: {HQ: 1, Troops: 2}, optional: {HQ: 1, Troops: 4, Elites: 3, Fast Attack: 3, Heavy Support: 3}, note: "Both sides use the Standard Missions chart."}
+    special_rules: [Reserves, Infiltrate, Victory Points, Random Game Length]
+    optional_special_rules:
+      - {rule: Night Fighting, when: "The Dark Eldar player may choose to attack at night."}
+    scenario_rules:
+      - A Dark Eldar unit may leave the table by moving off within 6" of its entry point. A unit that has left may not come back.
+    setup:
+      - The defender deploys all his Troops and one other unit of his choice, one unit at a time, each at least 12" from every table edge and at least 6" from any unit already placed. Everything else is in reserve.
+      - Roll the Scatter dice and mark the spot on the table edge that the arrow points to. Every Dark Eldar unit except Mandrakes sets up within 6" of that point; models that do not fit come on from that point in the first Dark Eldar turn.
+      - Mandrakes set up within 24" of the entry point using their Hidden Deployment rule.
+      - The Dark Eldar take the first turn.
+    objective:
+      dark_eldar_win: More victory points than the defender and at least one prisoner captured.
+      defender_wins: More victory points than the Dark Eldar.
+      otherwise: Draw.
+      bonus: The defender scores 50 extra victory points for each Dark Eldar unit other than Mandrakes still on the table at the end.
+    reserves: The defender's reserves arrive anywhere on the table edge opposite the Dark Eldar entry point.
+    game_length: Variable (Random Game Length).
+    line_of_retreat: The Dark Eldar fall back toward their entry point; the defender falls back toward the table edge opposite it.
+    see_also: [battle.missions, battle.mission-special-rules, battle.victory-points, de.capturing-prisoners, de.hidden-deployment]
+
+# Everything that differs from the 1998 first printing (../dark-eldar/). `page` is this printing's printed page.
+# Anything not listed was compared and is the same in both printings.
+differences_from_first_printing:
+  # --- layout ---
+  - {where: "Page layout of the army list", first_printing: "Army special rules p. 5, Armoury p. 6, all HQ entries on p. 7", second_printing: "Army special rules p. 4, Armoury p. 5, Dark Eldar Lord / Wych Lord / Haemonculus p. 6, Retinue p. 7. Elites onward keep their pages (8-15).", page: "4-7"}
+  # --- armoury ---
+  - {where: "Armoury: masks", first_printing: "No mask rule", second_printing: "Items marked with an asterisk (hell mask, Mask of the Damned, Vexantrope) are masks; a character may take only one", page: 5}
+  - {where: "Armoury: Arcane Wargear", first_printing: "Not present", second_printing: "New list, one of each per army: Animus Vitae 15, Archangel of Pain 5, Goblet of Spite 5 (Succubi only), Mask of the Damned 15, Nightmare Doll 20, Vexantrope 10, Xenospasm 20. Rules on p. 15.", page: "5, 15"}
+  - {where: "Armoury: Vehicle Upgrades", first_printing: "Not present (Raider and Ravager only had the disintegrator swap)", second_printing: "New list, Raider price / Ravager price: Horrorfex 5/5, Night Shield 15/20, Scaling Nets 5/-, Screaming Jets 15/10, Scythes 10/10, Slave Snares 15/-, Torture Amp 10/-, Trophy Racks 10/-. Rules on p. 13.", page: "5, 13"}
+  # --- HQ ---
+  - {where: "HQ: Dark Eldar Wych Lord", first_printing: "Not present", second_printing: "New entry: Wych Archite 70 points (WS6 BS6 S3 T3 W3 I8 A3 Ld9 Sv6+), Wych Dracite 45 points (WS5 BS5 S3 T3 W2 I7 A2 Ld9 Sv6+); Armoury access, free Wych weapons, Dodge, a Retinue of 5-10 Wyches", page: 6}
+  - {where: "HQ: one Archon or one Archite", first_printing: "No limit printed", second_printing: "An army may only ever contain one Archon, or one Archite; Dracons and Dracites as the mission allows", page: 6}
+  - {where: "Wych Cult army rules", first_printing: "Not present", second_printing: "An army led by a Wych Lord: Wyches are Troops, Warrior and Raider squads are Elites, no Dark Eldar Lords, Haemonculi, Grotesques or Talos; one Warp Beast pack per Wych squad", page: "6, 9"}
+  - {where: "Dark Eldar Retinue: options", first_printing: "No grenades", second_printing: "The whole Retinue may take plasma grenades at +2 points per model", page: 7}
+  - {where: "Dark Eldar Retinue: weapon prices", first_printing: "Splinter cannon +10, dark lance +15, shredder +10, blaster +6, Incubi Master +18", second_printing: "The same in every case (no change found)", page: 7}
+  # --- Elites ---
+  - {where: "Mandrakes: Shadow-skinned", first_printing: "Always count as in cover (5+ save)", second_printing: "The same, plus +2 to the normal cover save when they are actually in cover", page: 8}
+  - {where: "Wyches: points", first_printing: "10 points per model", second_printing: "12 points per model", page: 9}
+  - {where: "Wyches: plasma grenades", first_printing: "+2 points per model", second_printing: "+1 point per model", page: 9}
+  - {where: "Wyches: Wych weapons", first_printing: "Three named combinations (shardnet and impaler, hydraknives, razorsnare and falchion), free, one ordinary Wych per combination, each with its own rule", second_printing: "One 'Wych weapons' upgrade for the whole squad at +1 point per model: enemies lose the extra close combat weapon and, if below Strength 6, halve their WS against the Wyches. The three named rules are gone.", page: 9}
+  - {where: "Wyches: Succubus weapons", first_printing: "Splinter pistol and close combat weapon, or one of the three Wych weapon combinations", second_printing: "Splinter pistol and close combat weapon (Wych weapons come with the squad upgrade)", page: 9}
+  - {where: "Wyches: Dodge", first_printing: "Not present", second_printing: "4+ invulnerable save in an assault; 6+ armour save against shooting", page: 9}
+  - {where: "Warp Beast Pack: Wych Cult", first_printing: "0-1, unlocked by any Wych squad", second_printing: "The same, and a Wych Lord's army may take one pack per Wych squad", page: 9}
+  # --- Troops / transport ---
+  - {where: "Raider: options", first_printing: "Disintegrator swap only", second_printing: "Adds vehicle upgrades: horrorfex +5, night shield +15, scaling nets +5, screaming jets +15, scythes +10, slave snares +15, torture amp +10, trophy racks +10; each once per vehicle", page: 10}
+  # --- Fast Attack ---
+  - {where: "Reaver Jetbike Squad: points", first_printing: "Reaver 30 points", second_printing: "Reaver 25 points", page: 11}
+  - {where: "Hellions: points", first_printing: "Hellion 16 points", second_printing: "Hellion 18 points", page: 11}
+  - {where: "Hellions: Deep Strike", first_printing: "Not present", second_printing: "May Deep Strike where the scenario allows it", page: 11}
+  - {where: "Hellions: Hit & Run", first_printing: "Not present", second_printing: "May break off from a combat: 3D6\" fall back in any direction and automatic regroup. Combat drug result 1 (Crazed) now also bars Hit & Run.", page: 11}
+  # --- Heavy Support ---
+  - {where: "Ravager: options", first_printing: "Disintegrator swaps only", second_printing: "Adds vehicle upgrades: horrorfex +5, night shield +20, screaming jets +10, scythes +10; each once per vehicle", page: 12}
+  # --- summary and wargear ---
+  - {where: "Summary page", first_printing: "Profiles and ranged weapons", second_printing: "Same profiles and weapons, plus a box with the rules for the eight vehicle upgrades. The Wych Archite and Dracite are not in the summary.", page: 13}
+  - {where: "Wargear: hellglaive", first_printing: "Splinter rifle or close combat weapon, not both in the same turn", second_printing: "May be used as both in the same turn", page: 14}
+  - {where: "Wargear: Hellion skyboard", first_printing: "Jump pack, +1 armour save", second_printing: "Adds a 5+ invulnerable 'jink' save against shooting if the rider moved in the previous turn, and Deep Strike where the scenario allows; a rider may not use a webway portal; characters do not get the Hellions' Hit & Run", page: 14}
+  - {where: "Wargear: Arcane Wargear section", first_printing: "Not present", second_printing: "New half page with the rules for the seven arcane items", page: 15}
+  # --- special characters ---
+  - {where: "Special characters: opponent's agreement", first_printing: "Drazhar, Urien Rakarth and Decapitator each need both players to have agreed to special characters", second_printing: "That sentence is gone from all three entries (and is not in the Vect, Kruellagh or Lelith entries)", page: "40-41"}
+  - {where: "Urien Rakarth: who may take him", first_printing: "Any Dark Eldar army", second_printing: "Any Dark Eldar army commanded by an Archon", page: 40}
+  - {where: "Decapitator: who may take him", first_printing: "Any Dark Eldar army", second_printing: "Any Dark Eldar army; it must contain at least one unit of Mandrakes", page: 41}
+  - {where: "Asdrubael Vect, Kruellagh the Vile, Lelith Hesperax", first_printing: "Listed in the contents on pp. 36, 38, 39 but those pages are missing from the first-printing scan, so no comparison is possible", second_printing: "Read natively from this printing; see units-special-characters.yaml", page: "36-39"}
+  # --- compared and found identical ---
+  - {where: "Choosing a Dark Eldar army", first_printing: "Collecting advice, pp. 17-19", second_printing: "Same text and same unit strengths and weaknesses; no list rules in either printing", page: "17-19"}
+  - {where: "Slave Raid scenario", first_printing: "pp. 42-43", second_printing: "Identical", page: "42-43"}

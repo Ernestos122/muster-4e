@@ -1,0 +1,92 @@
+# Dark Angels Fast Attack (Codex Dark Angels, pp. 8-9). All numbers read from page images.
+# Assault squad and Scout Bike squadron are "see Codex: Space Marines" entries.
+_sergeant: &deathwing_sergeant {id: deathwing-sergeant, kind: skill, who: {named: Sergeant}, points: 5, requires: {option: sergeant-honours}, gives_rule: da.stubborn, effect: "The Veteran Sergeant is stubborn and so is the squad he leads while he is alive", page: 9}
+units:
+  - id: ravenwing-bike-squadron
+    name: Ravenwing Bike Squadron
+    title: "Ravenwing Bike Squadron (Codex Dark Angels)"
+    slot: Fast Attack
+    replaces: bike-squadron
+    page: 8
+    unit_type: bike
+    profiles:
+      - {name: Ravenwing Biker, points: 45, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sergeant, points: 60, printed_points: "+15", WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Attack Bike, points: 75, printed_points: "+75", WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 2, Ld: 8, Sv: "2+"}
+    size: {min: 3, max: 5, text: "Ravenwing Sergeant and 2-4 Ravenwing bikers, plus an optional attack bike"}
+    equipment: [twin-linked-bolters]
+    options:
+      - {id: sidearm, kind: choose, who: any, required: true, points: 0, choices: [{item: bolt-pistol}, {item: close-combat-weapon}]}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
+      - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 15, unlocks: armoury}
+      - *deathwing_sergeant
+      - {id: attack-bike, kind: add_model, who: {models: 1}, profile: Attack Bike, points: 75, equipment: [twin-linked-bolters, multi-melta]}
+    rules: [usr.and-they-shall-know-no-fear, unit-types.bikes, da.ravenwing, da.veteran-sergeants]
+    notes:
+      - The Sergeant uses the Ravenwing Biker profile until upgraded.
+      - Counts as Troops in a Ravenwing army.
+      - The +5 point stubborn upgrade is a general Veteran Sergeant rule (p. 9); the entry itself does not mention it.
+      - The attack bike's 1 Wound and 2+ save are as printed; the 4th edition parent attack bike has 2 Wounds and a 3+ save.
+      - Ravenwing units ignore Intractable.
+
+  - id: ravenwing-land-speeder-squadron
+    name: Ravenwing Land Speeder Squadron
+    title: "Ravenwing Land Speeder Squadron (Codex Dark Angels)"
+    slot: Fast Attack
+    replaces: land-speeder-squadron
+    page: 9
+    unit_type: vehicle
+    vehicle: {points: 60, front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer], crew: Dark Angels}
+    size: {min: 1, max: 3, text: "1-3 Land Speeders"}
+    equipment: [heavy-bolter]
+    options:
+      - {id: assault-cannon, kind: add, who: any, takes: [assault-cannon], points_per_model: 25}
+    rules: [vehicles.squadrons, vehicles.skimmers, da.ravenwing]
+    notes:
+      - Not open-topped, because the crew wear power armour.
+      - Stays a Fast Attack choice in a Ravenwing army.
+      - The Codex Update (White Dwarf 266, reprinted in Chapter Approved) adds a multi-melta option; see ../dark-angels-update/.
+      - Ravenwing units ignore Intractable.
+
+  - id: ravenwing-attack-bike-squadron
+    name: Ravenwing Attack Bike Squadron
+    title: "Ravenwing Attack Bike Squadron (Codex Dark Angels)"
+    slot: Fast Attack
+    replaces: attack-bike-squadron
+    page: 9
+    unit_type: bike
+    profiles:
+      - {name: Attack Bike, points: 75, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 2, Ld: 8, Sv: "2+"}
+    size: {min: 1, max: 3, text: "1-3 Dark Angels attack bikes"}
+    equipment: [twin-linked-bolters, multi-melta, bolt-pistol]
+    rules: [usr.and-they-shall-know-no-fear, unit-types.bikes, da.ravenwing]
+    notes:
+      - Counts as Heavy Support in a Ravenwing army.
+      - The 1 Wound and 2+ save are as printed.
+      - Ravenwing units ignore Intractable.
+
+  - id: assault-squad
+    name: Dark Angels Assault Squad
+    slot: Fast Attack
+    page: 8
+    inherits: assault-squad
+    changes:
+      options_added: [*deathwing_sergeant]
+      rules_added: [da.intractable, da.veteran-sergeants]
+    notes:
+      - As the parent entry, with two additions - Intractable applies, and a Veteran Sergeant (Terminator Honours) may join the Deathwing for +5 points, making himself and his squad stubborn while he lives.
+
+  - id: scout-bike-squadron
+    name: Dark Angels Scout Bike Squadron
+    slot: Fast Attack
+    page: 8
+    inherits: scout-bike-squadron
+    changes:
+      options_added: [*deathwing_sergeant]
+      rules_added: [da.intractable, da.veteran-sergeants]
+    notes:
+      - As the parent entry, with two additions - Intractable applies, and a Veteran Sergeant (Terminator Honours) may join the Deathwing for +5 points, making himself and his squad stubborn while he lives.
+      - Scout bikes are not Ravenwing, so they roll for Intractable and have no jink save.

@@ -1,0 +1,77 @@
+# Daemonhunters special characters (Codex Daemonhunters, pp. 57 and 59). Statlines read from
+# page images at 200 dpi. Inquisitor Quixos (p. 58) has no rules.
+# Extra fields, as in the Space Marines file: special_character, unique, restrictions
+# (army_points_min, armoury_access, army_excludes), psychic_powers (fixed powers, ids from psychic.yaml).
+units:
+  - id: coteaz
+    name: Inquisitor Lord Torquemada Coteaz
+    slot: HQ
+    special_character: true
+    page: 57
+    unit_type: infantry
+    profiles:
+      - {name: Coteaz, points: 185, WS: 4, BS: 4, S: 4, T: 3, W: 3, I: 4, I_with_eagle: 5, A: 3, A_with_eagle: 4, Ld: 10, Sv: "2+", Inv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, anointed-daemonhammer, artificer-armour, refractor-field, grimoire-of-true-names, glovodan-eagle]
+    psychic_powers: [banishment, scourging]
+    options:
+      - {id: retinue, kind: retinue, choices: [{unit: inquisitorial-retinue, size: {min: 0, max: 15}, max_per_type: 4}]}
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false, army_excludes: [daemonhosts]}
+    rules: [characters.types, characters.retinues, characters.psychic-powers, dh.henchmen, dh.destroyer-of-daemons, dh.high-protector]
+    notes:
+      - Counts as one HQ choice and must be fielded exactly as described; no further Armoury equipment.
+      - Does not use up the 0-1 Inquisitor Lord limit (Q&A).
+      - The profile prints Initiative 4(5) and Attacks 3(4); the bracketed values include the Glovodan Eagle.
+      - The printed Strength is 4, one higher than an ordinary Inquisitor Lord. The entry does not explain it.
+      - The printed save is 2+ (artificer armour). The 5+ invulnerable save is not on his profile; it is added here from his refractor field.
+      - His entry lists its own special rules and does not mention Iron Will, the ordinary Inquisitor Lord's rule. Whether he has it is not stated, so it is not listed here.
+      - While he is in the army no other character may carry a Daemonhammer.
+      - Henchmen other than Familiars improve his characteristics as usual (Q&A).
+    unit_rules:
+      - id: dh.destroyer-of-daemons
+        title: Destroyer of Daemons
+        page: 57
+        summary: Every Daemon within 6" of Coteaz suffers -1 Leadership. This stacks with Hierophants and with the presence of Grey Knights.
+      - id: dh.high-protector
+        title: High Protector of the Formosa Sector
+        page: 57
+        summary: Coteaz may take a retinue of up to 15 Henchmen with as many as four of any one type. A retinue is optional for him.
+        points:
+          - He may include Familiars, but they give him no further Initiative bonus and no extra psychic powers.
+          - The retinue may buy a transport as normal if it has room.
+
+  - id: stern
+    name: Brother-Captain Stern
+    slot: HQ
+    special_character: true
+    page: 59
+    unit_type: infantry
+    profiles:
+      - {name: Stern, points: 141, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "2+", Inv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [nemesis-force-weapon, storm-bolter, grimoire-of-true-names, terminator-armour]
+    psychic_powers: [holocaust, hammerhand]
+    options:
+      - {id: retinue, kind: retinue, choices: [{unit: grey-knight-terminators, variant: retinue, size: {min: 3, max: 9}}]}
+    unique: true
+    restrictions: {army_points_min: 1500, army_points_counting: "only units with an entry in Codex Daemonhunters (Q&A)", armoury_access: false}
+    rules: [characters.types, characters.retinues, characters.psychic-powers, dh.grey-knights, usr.fearless, dh.gk-deep-strike, dh.aegis, dh.shrouding, dh.rites-of-exorcism, dh.daemonic-infestation, dh.strands-of-fate, dh.daemonic-nemesis]
+    notes:
+      - Counts as one HQ choice and must be fielded exactly as described; no further equipment.
+      - Does not use up the 0-1 Grey Knight Hero limit (Q&A).
+      - His Nemesis force weapon is treated as a Grand Master's, so it is both a power weapon and a force weapon.
+      - The +1 Attack for Terminator armour is already in the profile.
+      - An independent character unless he has a bodyguard of Grey Knight Terminators (the Hero's retinue, p. 23).
+    unit_rules:
+      - id: dh.strands-of-fate
+        title: The Strands of Fate
+        page: 59
+        summary: Stern may re-roll one dice roll in each phase and must keep the second result. For every re-roll he uses in a player turn, the opponent may afterwards re-roll one dice roll for one of his own units, in any situation.
+        points:
+          - Re-rolls the opponent has earned but not used by the end of that player turn are lost.
+        see_also: [core.re-rolls]
+      - id: dh.daemonic-nemesis
+        title: Daemonic Nemesis
+        page: 59
+        summary: An opponent using the Adversaries rules may field their Greater Daemon as a Lord of Change from Codex Chaos Space Marines at no extra cost, if they have the model.

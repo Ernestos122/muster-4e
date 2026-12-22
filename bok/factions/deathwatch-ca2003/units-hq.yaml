@@ -1,0 +1,60 @@
+# Deathwatch Kill Team (Chapter Approved 2003, p. 75). All numbers read from the page image at 150 dpi;
+# the profile table and the options paragraph were re-read on crops.
+units:
+  - id: deathwatch-kill-team
+    name: Deathwatch Kill Team
+    slot: HQ
+    limit: "0-1"
+    page: 75
+    unit_type: infantry
+    profiles:
+      - {name: Captain, points: 50, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+      - {name: Veteran Space Marine, points: 30, upgrade_cost: 10, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Space Marine, points: 20, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "One Space Marine Captain and 4-9 Deathwatch Space Marines"}
+    composition:
+      - {profile: Captain, min: 1, max: 1}
+      - {profile_one_of: [Space Marine, Veteran Space Marine], min: 4, max: 9}
+    equipment: [bolter, close-combat-weapon, frag-grenades, melta-bombs]
+    options:
+      - {id: captain-armoury, kind: armoury, who: {named: Captain}, note: "The Space Marine Armoury (../space-marines-3e/armoury.yaml)."}
+      - {id: librarian, kind: upgrade, who: {named: Captain}, becomes: Librarian, points: 15, note: "Keeps the Captain's profile. May use the Smite power and take Librarian-only armoury items."}
+      - {id: veteran, kind: upgrade, who: any, from_profile: Space Marine, becomes: Veteran Space Marine, points_per_model: 10}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolter]
+        choices:
+          - {item: heavy-bolter-suspensors-hellfire, points: 15}
+          - {item: m40-targeter-and-stalker-shells, points: 10}
+          - {item: plasma-gun, points: 6}
+          - {item: meltagun, points: 10}
+          - {item: flamer, points: 3}
+      - id: veteran-weapon
+        kind: swap
+        who: any
+        applies_to: Veteran Space Marine
+        gives_up: [close-combat-weapon]
+        choices:
+          - {item: power-fist, points: 25}
+          - {item: lightning-claw, points: 25}
+          - {item: lightning-claws-pair, points: 30, gives_up: [bolter, close-combat-weapon]}
+          - {item: power-weapon, points: 15}
+        requires: {option: veteran}
+        excludes: {option: special-weapon}
+        note: "Not for a Veteran who carries one of the two special weapons (per model)."
+      - id: special-ammunition
+        kind: add
+        who: all
+        choices: [{item: metal-storm-ammunition, points: 5}, {item: inferno-bolts, points: 5}, {item: kraken-bolts, points: 5}]
+        points_basis: per model
+        unclear: true
+        note: "Issued to every model without a special or veteran weapon; one type for the whole squad. Read as +5 per model issued (see unclear_values in faction.yaml)."
+    transport:
+      - {unit: rhino, points: 50}
+    rules: [dw.true-grit, dw.deep-strike, dw.special-ammunition, dw.chapter-rules, usr.true-grit]
+    notes:
+      - "The 0-1 is per host army: one Kill Team as an HQ choice of a Space Marine, Imperial Guard or Sisters of Battle army."
+      - A Kill Team with a Rhino cannot use the Deep Strike rule.
+      - The plasma gun is printed at +6 points, cheaper than the meltagun (+10); checked on a 2.2x crop.
+      - The article does not say whether the Librarian needs a force weapon or psychic hood; both are Librarian-only armoury items he may buy.

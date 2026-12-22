@@ -1,0 +1,24 @@
+# Items named in the unit entries of the 3rd edition rulebook Chaos Space Marine list (printed pp. 225-235).
+# The list has no wargear section; each line records what the entry itself says.
+items:
+  - {id: frag-grenades, name: Frag grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: terminator-armour, name: Terminator armour, page: 225, summary: "2+ save. Replaces all of the model's weapons with assorted guns and close combat weapons that count as a storm bolter and power fist. A model wearing it may not ride a Juggernaut, Steed of Slaanesh or Disc of Tzeentch."}
+  - {id: juggernaut-of-khorne, name: Juggernaut of Khorne, printed_name: Juggernaut, page: 227, kind: steed, summary: "Chaos Lord only, +50: the rider has +2 Toughness and +2 Attacks. Not with Terminator armour."}
+  - {id: steed-of-slaanesh, name: Steed of Slaanesh, page: 227, kind: steed, summary: "Chaos Lord only, +20: the rider has +1 Attack and counts as Cavalry. Not with Terminator armour.", see_also: [unit-types.beasts-cavalry]}
+  - {id: disc-of-tzeentch, name: Disc of Tzeentch, page: 227, kind: steed, summary: "Chaos Lord or Chaos Sorcerer, +10: the rider moves as if he had a jump pack. Not with Terminator armour.", see_also: [unit-types.jump-infantry]}
+  - {id: chaos-icon, name: Chaos Icon, printed_name: Icon, page: 229, summary: "Carried by the retinue's Icon Bearer. Before the battle one unit of Daemons or Daemonic Beasts is bound to it. At the start of any Chaos turn that unit may be brought on automatically, with no summoning roll and no scatter, placed within 6 inches of the Icon. It may not move in that Movement phase but may assault.", see_also: [csr.summoning]}
+  - {id: wings, name: Wings, page: 228, summary: "12 inch assault move that ignores terrain between the model and its target.", rule: csr.wings}
+  - {id: stream-of-corruption, name: Stream of Corruption, page: 228, summary: "Great Unclean One only: it counts as having a heavy flamer."}
+  - {id: chaos-space-marine-bike, name: Chaos Space Marine bike, page: 233, summary: "The rider's Toughness is 5, printed as 4(5). Each bike carries twin-linked bolters.", see_also: [unit-types.bikes]}
+  - {id: twin-linked-bolter, name: Twin-linked bolter, printed_name: Twin-linked bolters, summary: "Bike-mounted.", see_also: [weapons.twin-linked]}
+  - {id: sonic-blaster, name: Sonic blaster, page: 234, summary: "Noise Marine weapon; counts as a storm bolter in this list."}
+  - {id: blastmaster, name: Blastmaster, page: 234, summary: "Noise Marine weapon; counts as a plasma cannon in this list."}
+  - {id: doom-siren, name: Doom Siren, page: 234, summary: "Noise Marine weapon; counts as a heavy flamer in the unit entry (the summary on p. 226 says flamer)."}
+  - {id: smoke-launchers, name: Smoke launcher, printed_name: Smoke launchers, page: 234, summary: "Vehicle upgrade, +3 points; offered only on the Chaos Rhino in this list.", see_also: [vehicles.smoke-launchers]}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 235, summary: "Gives the Dreadnought its bracketed Strength of 10 and does not make it strike last.", see_also: [vehicles.dreadnought-ccw]}
+  - {id: twin-linked-autocannon, name: Twin-linked autocannon, see_also: [weapons.twin-linked]}
+  - {id: twin-linked-lascannon, name: Twin-linked lascannon, see_also: [weapons.twin-linked]}
+  - {id: twin-linked-heavy-bolter, name: Twin-linked heavy bolter, see_also: [weapons.twin-linked]}
+psychic:
+  - {id: flame-of-tzeentch, name: Flame of Tzeentch, page: 227, summary: "Used as a weapon by a Chaos Sorcerer or a Lord of Change: roll to hit as normal; 48 inches, Strength 9, AP 2, Heavy 1. Being a heavy weapon it cannot normally be used in a turn the model moved. The Lord of Change needs no Psychic test.", see_also: [characters.psychic-powers]}

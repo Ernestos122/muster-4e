@@ -1,0 +1,147 @@
+# Chaos Space Marines Fast Attack (Codex Chaos Space Marines 2002, pp. 32-33). All numbers read from page
+# images and checked against the summary on p. 64.
+# The book's single "Daemonic Beasts" entry lists three Daemons; each is a separate unit here
+# (list_entry: Daemonic Beasts). A beast pack may only hold one type.
+_marks_unit: &marks_unit
+  - {rule: csm.mark.undivided, points_per_model: 1}
+  - {rule: csm.mark.khorne, points_per_model: 5}
+  - {rule: csm.mark.slaanesh, points_per_model: 5}
+_beast_rules: &beast_rules [csm.daemons, csm.daemon-summoning, csm.daemonic-instability, csm.daemonic-beasts]
+units:
+  - id: chaos-raptors
+    name: Chaos Raptors
+    title: "Chaos Raptors (Codex Chaos Space Marines 2002)"
+    slot: Fast Attack
+    limit: "0-1"
+    page: 32
+    unit_type: jump-infantry
+    profiles:
+      - {name: Raptor, points: 29, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+13", upgrade_cost: 13, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolt-pistol, close-combat-weapon, frag-grenades, krak-grenades, daemonic-flight, daemonic-visage]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        choices: [{item: plasma-gun, points: 10}, {item: meltagun, points: 10}, {item: flamer, points: 6}, {item: plasma-pistol, points: 10}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 13, unlocks: armoury, armoury_caps: {total: 75, daemonic_gifts: 50}}
+      - {id: mark, kind: mark, who: all, max: 1, choices: [{rule: csm.mark.undivided, points_per_model: 1}]}
+      - {id: veteran-skills, kind: skill, who: all, list: veteran_skills, max: {unmarked: any, marked: 1}, costs: per-model column}
+    rules: [unit-types.jump-infantry, usr.hit-and-run, csm.raptor-hit-and-run, csm.marks, csm.veteran-skills]
+    unit_rules:
+      - id: csm.raptor-hit-and-run
+        title: Hit and Run (Raptors)
+        page: 32
+        summary: At the end of a round of close combat the Raptors may break off, provided at least some of their opponents are not themselves falling back. They fall back 3D6" in any direction and regroup automatically at the end of the move.
+        points:
+          - Regrouping ignores enemies within 6" and being under half strength.
+          - Enemies that were fighting them may only consolidate.
+          - Lost while an independent character with Daemonic Flight is with the unit (Q&A).
+        see_also: [usr.hit-and-run]
+    notes:
+      - Only the Mark of Chaos Undivided. With it the unit may take just one Veteran skill (Q&A).
+      - Daemonic Flight and Daemonic Visage are part of the entry.
+      - May not ride in any transport (Q&A).
+      - The book does not say which weapon the special weapon replaces.
+
+  - id: chaos-bikers
+    name: Chaos Space Marine Bikers
+    title: "Chaos Space Marine Bikers (Codex Chaos Space Marines 2002)"
+    slot: Fast Attack
+    page: 33
+    unit_type: bike
+    profiles:
+      - {name: Chaos Biker, points: 34, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+13", upgrade_cost: 13, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 3, max: 10}
+    equipment: [twin-linked-bolter, bolt-pistol]
+    options:
+      - {id: close-combat-weapon, kind: swap, who: any, gives_up: [bolt-pistol], takes: [close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [twin-linked-bolter]
+        choices: [{item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: flamer, points: 6}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 13, unlocks: armoury, armoury_caps: {total: 75, daemonic_gifts: 50}}
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_unit}
+      - {id: veteran-skills, kind: skill, who: all, list: veteran_skills, max: {unmarked: any, marked: 1}, costs: per-model column}
+    rules: [unit-types.bikes, csm.iron-steeds, csm.marks, csm.veteran-skills, csm.marks-and-force-organisation]
+    unit_rules:
+      - id: csm.iron-steeds
+        title: Iron Steeds
+        page: 33
+        summary: The bike's +1 Toughness and the +1 Attack from its spikes are already in the profile. Daemonic Resilience adds nothing more.
+    notes:
+      - Each rider has a bolt pistol or a close combat weapon, not both, and never gains the two-weapon Attack.
+      - Marks of Chaos Undivided, Khorne or Slaanesh only (table on p. 38).
+      - Khorne Bikers cannot take the bike weapon upgrades (Q&A).
+
+  - id: flesh-hounds
+    name: Flesh Hounds of Khorne
+    title: "Flesh Hounds of Khorne (Codex Chaos Space Marines 2002)"
+    list_entry: Daemonic Beasts
+    slot: Fast Attack
+    page: 33
+    unit_type: beasts-cavalry
+    mark: khorne
+    summoned: true
+    profiles:
+      - {name: Flesh Hound, points: 21, WS: 4, BS: 0, S: 5, T: 4, W: 1, I: 5, A: 2, Ld: 8, Sv: "-/5+", Inv: "5+"}
+    size: {min: 5, max: 10}
+    equipment: [claws-and-teeth, collar-of-khorne, daemonic-aura]
+    options: []
+    rules: [csm.daemons, csm.daemon-summoning, csm.daemonic-instability, csm.daemonic-beasts, unit-types.beasts-cavalry]
+    unit_rules:
+      - id: csm.daemonic-beasts
+        title: Daemonic Beasts
+        page: 33
+        summary: Always summoned. Each pack holds one kind of beast. They have Daemonic Aura (5+ save against any wound) and are subject to Daemonic Instability.
+        see_also: [csm.daemon-summoning, csm.daemonic-instability]
+    notes:
+      - Move as cavalry.
+      - Must charge and sweeping advance whenever possible.
+
+  - id: screamers
+    name: Screamers of Tzeentch
+    list_entry: Daemonic Beasts
+    slot: Fast Attack
+    page: 33
+    unit_type: jump-infantry
+    mark: tzeentch
+    summoned: true
+    profiles:
+      - {name: Screamer, points: 15, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 5, A: 1, Ld: 8, Sv: "-/5+", Inv: "5+"}
+    size: {min: 5, max: 10}
+    equipment: [claws-and-teeth, daemonic-flight, daemonic-aura]
+    options: []
+    rules: [csm.daemons, csm.daemon-summoning, csm.daemonic-instability, csm.daemonic-beasts, usr.furious-charge, csm.screamer-break-off]
+    unit_rules:
+      - id: csm.screamer-break-off
+        title: Screamers break off
+        page: 33
+        summary: At the end of a round of close combat Screamers must break off if at least some of their opponents are not falling back. They fall back 3D6" in any direction and regroup automatically.
+        points:
+          - Enemies that were fighting them may only consolidate.
+        see_also: [usr.hit-and-run]
+    notes:
+      - The entry prints "Furious Assault"; the Q&A confirms this is Furious Charge.
+
+  - id: furies
+    name: Furies
+    list_entry: Daemonic Beasts
+    slot: Fast Attack
+    page: 33
+    unit_type: jump-infantry
+    mark: undivided
+    summoned: true
+    profiles:
+      - {name: Fury, points: 15, WS: 4, BS: 0, S: 5, T: 4, W: 1, I: 5, A: 2, Ld: 7, Sv: "-/5+", Inv: "5+"}
+    size: {min: 5, max: 10}
+    equipment: [claws-and-teeth, daemonic-flight, daemonic-aura]
+    options: []
+    rules: *beast_rules
+    notes:
+      - Aligned with Chaos Undivided; they can only be summoned to an Undivided Icon (Q&A).

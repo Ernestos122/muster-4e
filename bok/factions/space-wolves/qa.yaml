@@ -1,0 +1,108 @@
+# Chapter Approved - Codex: Space Wolves clarifications (v1.0), 2 pages. Source text: text/qa-space-wolves-v1/ (text layer).
+# Rulings summarised in plain words. Written under 3rd edition.
+# `superseded_by` marks a ruling the 4th edition core rules clearly replace; `consistent_with` marks one
+# the 4th edition core rules also reach. `errata: true` marks a correction to a printed value or option;
+# the unit and armoury data already carry the corrected value, with the printed one kept under `printed`.
+# `applies_to` is a unit, item, power or rule id from this faction (or a core rule id).
+# The file is a list of statements, not questions; `question` gives each one a short heading.
+# --- Storm Caller ---
+- applies_to: storm-caller
+  question: A unit under Storm Caller charges an enemy that has frag or plasma grenades. Who strikes first?
+  ruling: The Storm Caller unit. Those grenades only help the side that is charging, so they do nothing for a unit receiving the charge.
+  consistent_with: assault.grenades
+- applies_to: storm-caller
+  question: A unit under Storm Caller charges an enemy that is itself in cover. Who strikes first?
+  ruling: All attacks are simultaneous.
+- applies_to: storm-caller
+  question: Can Storm Caller be cast on a friendly vehicle?
+  ruling: Yes. The vehicle counts as hull down.
+  see_also: [vehicles.obscured]
+- applies_to: storm-caller
+  question: How long does the close combat benefit last?
+  ruling: Cover only matters in the first round of a combat; after that attacks go in the normal order. New enemies who charge the protected unit are affected. Weapons that strike last still strike last.
+  consistent_with: assault.cover
+# --- Units ---
+- applies_to: sw.headstrong
+  question: Can Blood Claws stand still and fire their bolt pistols twice at an enemy within 6"?
+  ruling: No. Headstrong forces them to charge an enemy within 6", and firing that way would stop them assaulting.
+  consistent_with: weapons.pistol
+  note: The Q&A calls this "rapid fire" with pistols, the 3rd edition term. In 4th edition a model that stays stationary to fire a pistol twice may not charge, so the same answer follows.
+- applies_to: wolf-scouts
+  question: Can one Wolf Scout squad mix the Space Marine Scout options with the Space Wolves ones?
+  ruling: No. A squad uses the Scout options from Codex Space Marines or the options in the Wolf Scouts entry, not both.
+- applies_to: sw.operate-behind-enemy-lines
+  question: Where do Wolf Scouts operating behind enemy lines arrive when the enemy is allowed no reserves?
+  ruling: On the table edge the enemy would retreat towards. If the Scouts fall back, they fall back towards that same edge.
+- applies_to: wolf-guard-battle-leader
+  question: Can a Wolf Guard Battle Leader take the Mark of the Wulfen?
+  ruling: "No."
+- applies_to: wolf-guard-battle-leader
+  question: Which Armoury price column does a Wolf Guard Battle Leader use?
+  ruling: The second ('other') column. He does not pay Wolf Guard prices for weapons or wargear.
+- applies_to: wolf-guard-battle-leader
+  question: Does a Wolf Guard Battle Leader count toward the 20 Wolf Guard allowed in the army?
+  ruling: "No."
+- applies_to: [sw.fenrisian-wolves, iron-priest, sw.mixed-armour]
+  question: Is a character with Fenrisian Wolves, or an Iron Priest with Thralls, a mixed armour unit?
+  ruling: Yes, both are.
+  consistent_with: usr.mixed-armour
+- applies_to: sw.blood-feud
+  question: Does Blood Feud let Space Wolves hit Dark Angels vehicles on 3+?
+  ruling: No, apart from Dreadnoughts. The 3+ only applies against something that has a Weapon Skill.
+  consistent_with: usr.preferred-enemy
+- applies_to: [wolf-guard-leader, blood-claws, wolf-scouts]
+  question: Can a Wolf Guard in Terminator armour lead Blood Claws or Wolf Scouts?
+  ruling: No. This is an amendment rather than a clarification. Any other unit led by a Wolf Guard in Terminator armour cannot make a sweeping advance after combat and may only consolidate.
+  amendment: true
+  see_also: [assault.sweeping-advance, assault.consolidation]
+- applies_to: wolf-guard-bodyguard
+  question: What may a Wolf Guard Terminator carry alongside a heavy weapon?
+  ruling: A single-handed weapon as well as the heavy weapon, or, with a cyclone missile launcher, a storm bolter in place of the single-handed weapon. This replaces the note in the Wolf Guard entry that such models use no other weapons.
+  errata: true
+- applies_to: [runic-charm, wolf-pelt, wolf-tooth-necklace]
+  question: Can Wolf Guard in Terminator armour take runic charms, wolf pelts and wolf tooth necklaces?
+  ruling: Yes, as though their price in the Armoury were marked with the Terminator symbol.
+  errata: true
+  note: Applied in armoury.yaml; the printed marking is kept under `printed`.
+- applies_to: long-fangs
+  question: Can Long Fangs take a Razorback?
+  ruling: Yes. Its absence from the entry is an oversight; they buy it at the cost listed for Grey Hunters (70 points).
+  errata: true
+  note: Applied to the Long Fang pack's transport list.
+- applies_to: blood-claws-bike-pack
+  question: What grenades do Blood Claws with jump packs have?
+  ruling: A pack that takes jump packs instead of bikes automatically has frag and krak grenades, and may add meltabombs at +5 points per model.
+  errata: true
+  note: Applied to the jump pack option.
+- applies_to: land-speeder-squadron
+  question: What does a Land Speeder Tornado cost?
+  ruling: 75 points before weapon upgrades, not the 65 printed.
+  errata: true
+  note: Corrects the cost quoted on p. 11. The BOK parent builds a Tornado as an option on the Land Speeder Squadron at its 4th edition price, so the correction changes no data here.
+# --- Wargear ---
+- applies_to: runic-staff
+  question: What is a runic staff, and what should it cost?
+  ruling: It counts as a single-handed weapon and as a psychic hood, and should cost 25 points.
+  errata: true
+  note: Applied in armoury.yaml; the printed 10 points is kept under `printed`.
+- applies_to: wolf-tooth-necklace
+  question: A model with a wolf tooth necklace fights a Dire Avenger Exarch with the Defend power. Which wins?
+  ruling: Roll a D6 each round to decide which of the two takes priority that round.
+  note: Refers to the 3rd edition Eldar Exarch power under which opponents hit only on 6+. The Q&A does not say which scores favour which side.
+- applies_to: wolf-tooth-necklace
+  question: Does a wolf tooth necklace work against vehicles?
+  ruling: Not against vehicles that have no Weapon Skill.
+- applies_to: [usr.true-grit, sw.true-grit]
+  question: Does True Grit work with combi-weapons and storm bolters?
+  ruling: With all combi-weapons, but not with storm bolters.
+  superseded_by: usr.true-grit
+  note: The 4th edition rule says True Grit cannot be used with combi-weapons, and allows storm bolters only for Grey Knights.
+- applies_to: runic-charm
+  question: Does a runic charm re-roll the invulnerable save of Terminator armour?
+  ruling: No. It re-rolls a failed armour save only.
+- applies_to: healing-potions-and-balms
+  question: Do healing balms cover a Wolf Guard Terminator's failed invulnerable save?
+  ruling: No. A Wolf Priest's balms do not let a bodyguard in Terminator armour ignore a first failed save that was taken on the armour's 5+ invulnerable save.
+- applies_to: sw.fenrisian-wolves
+  question: Can Fenrisian Wolves run alongside a transport their master is riding in?
+  ruling: No. They may ride inside with an independent character, but cannot run along outside the vehicle.

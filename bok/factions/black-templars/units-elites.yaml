@@ -1,0 +1,20 @@
+# Black Templars Elites (Codex Armageddon, p. 22 list box). No Elites entry is printed in this book.
+# Parent units used unchanged: terminator-squad, terminator-assault-squad, dreadnought.
+# Parent unit modified: veteran-squad (no Veteran Sergeant).
+units:
+  - id: veteran-squad
+    name: Veteran Squad
+    title: "Veteran Squad (Codex Armageddon)"
+    slot: Elites
+    page: 22
+    inherits: veteran-squad
+    replaces_parent: true
+    changes:
+      options_added:
+        - {id: purity-seals, kind: add, who: any, takes: [purity-seals], points_per_model: 2}
+      options_removed: [sergeant-honours, squad-honours]
+      profiles_removed: [Veteran Sergeant]
+      rules_added: [bt.righteous-zeal, bt.purity-seals, bt.vows]
+    notes:
+      - Listed as "Space Marines Veteran Squad" and used as printed in Codex Space Marines, except that Black Templars units have no Veteran Sergeants (p. 22 footnote).
+      - With no Veteran Sergeant the squad-wide Terminator Honours cannot be bought; see parent_mismatches in faction.yaml for this reading.

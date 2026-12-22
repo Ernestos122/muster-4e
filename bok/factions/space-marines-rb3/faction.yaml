@@ -1,0 +1,71 @@
+# Space Marines: the "get you by" army list printed in the 3rd edition rulebook (1998), printed pp. 168-180.
+# Third version of the Space Marine list in the BOK (after the 3rd edition codex and the 4th edition codex).
+# Every number was read from the page images of the complete rulebook scan (PDF page = printed page + 2).
+# The list has no armoury: characters pick from the short Heroes Weapon List (armoury.yaml).
+faction:
+  id: space-marines-rb3
+  name: Space Marines
+  kind: period
+  family: space-marines
+  source_label: "3rd ed. rulebook list"
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: 2}
+  strategy_rating: 3            # battle.strategy-ratings; the list prints none
+  pages: {heroes_weapon_list: 168, special_rules_and_summary: 169, hq: "170-172", elites: "173-174", troops: "174-175", fast_attack: "176-177", heavy_support: "177-179", appendix: 180}
+
+army_rules:
+  - id: smr.atsknf
+    title: And They Shall Know No Fear
+    page: 169
+    summary: A falling back Space Marine squad regroups automatically, even below half strength. If the enemy advances onto it the squad is not destroyed; the fight continues as a new assault with the enemy striking at +1 Attack next turn, as after a sweeping advance.
+    edition_note: The 4th edition universal special rule of the same name is the definitive version.
+    see_also: [usr.and-they-shall-know-no-fear, morale.regroup, assault.sweeping-advance]
+  - id: smr.terminators
+    title: Space Marine Terminators
+    page: 169
+    summary: Models in Terminator armour may move and fire heavy weapons. A unit that includes any Terminator armour may only consolidate after winning a close combat; it never advances after a fleeing enemy.
+    see_also: [assault.sweeping-advance, assault.consolidation]
+  - id: smr.combi-weapons
+    title: Combi-weapons
+    page: 169
+    summary: Two weapons joined into one. Each Shooting phase the model chooses which of the two to fire, using that weapon's normal rules. Never both at once.
+  - id: smr.heroes-weapon-list
+    title: Space Marine Heroes Weapon List
+    page: 168
+    summary: Characters who are allowed weapons "from the Space Marine Heroes Weapon List" buy them at the prices in armoury.yaml. Frag and krak grenades may be taken on top of the model's normal allowance of weapons.
+  - id: smr.command-squad
+    title: Command Squad
+    page: 172
+    summary: A Hero, Librarian or Chaplain may be accompanied by a Command squad. Character and squad together are a single HQ choice, and the character is then no longer an independent character.
+    see_also: [characters.types]
+  - id: smr.terminator-deep-strike
+    title: Deep Strike (Terminators)
+    page: 173
+    summary: Terminator squads, and a character in Terminator armour leading one, may set up by Deep Strike when the mission allows it. Otherwise they deploy normally.
+    see_also: [battle.deep-strike]
+  - id: smr.infiltrators
+    title: Infiltrators (Scouts)
+    page: 175
+    summary: Scouts may set up using the Infiltrators rule when the mission allows it. Otherwise they deploy normally.
+    see_also: [battle.infiltrators]
+  - id: smr.transports
+    title: Rhino and Razorback transports
+    page: 175
+    summary: A squad whose entry allows it may buy a Rhino (+50) or, if it numbers six models or fewer, a Razorback (+70). The vehicle is a separate unit and uses no Force Organisation choice.
+  - id: smr.assault-troops-on-foot
+    title: Assault squads without jump packs
+    page: 180
+    summary: An Assault squad may be fielded without jump packs, in which case each model costs 15 points instead of 25.
+  - id: smr.chapter-variations
+    title: Chapter variations (appendix)
+    page: 180
+    summary: Stop-gap guidelines for three Chapters, usable if the opponent agrees. The later codexes for these Chapters replace them.
+    points:
+      - "Blood Angels: Assault squads may be taken as Troops as well as Fast Attack, and then the compulsory Troops or Fast Attack choices must be Assault squads. Veterans may then take jump packs at +10 points per model, armed only with close combat weapons and pistols."
+      - "Dark Angels, Deathwing: Terminator and Terminator Assault squads count as Elites, Troops, Fast Attack or Heavy Support; the army may then contain only Terminator-armoured models and Land Raiders."
+      - "Dark Angels, Ravenwing: Bike squadrons, attack bikes and Land Speeders (including the Tornado) count as Elites, Troops, Fast Attack and Heavy Support. HQ characters take no Command squad but may ride a bike with twin-linked bolters for +20 points. Every model must be on a bike, attack bike or Land Speeder; no other vehicles."
+      - "Space Wolves: Assault squads, Bike squads and attack bikes are Blood Claws. Tactical squads are Grey Hunters: no heavy weapon, and any member may swap boltgun for bolt pistol and close combat weapon free. Devastators are Long Fangs: a Sergeant and 4 Long Fangs, any Long Fang may take a heavy weapon at Devastator prices. Veterans and Terminators are Wolf Guard; any Sergeant may instead be a Wolf Guard Champion, who may wear Terminator armour with storm bolter and power fist for +27 points. Wolf Priests replace Apothecaries or Chaplains at the same cost."
+
+judgement_calls:
+  - {page: 175, unclear: true, note: "Scout krak grenades are printed '+2 points' without 'per model'; read as per model, like every other squad in the list."}
+  - {page: 177, unclear: true, note: "The Land Speeder Tornado entry does not say whether it is fielded in squadrons; read as a single vehicle per Fast Attack choice."}
+  - {page: 173, unclear: true, note: "Terminator Assault squad: the Sergeant is listed with storm bolter and power sword, then 'all the models in the squad' have lightning claws or thunder hammer and storm shield; read as the Sergeant keeps his own weapons."}

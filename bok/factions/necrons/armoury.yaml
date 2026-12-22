@@ -1,0 +1,23 @@
+# Necron Armoury (Codex Necrons, pp. 14-15). Points read from the page image.
+# The Necron armoury has a single Wargear list; there are no weapon lists.
+page: 14
+rules:
+  only: Necron Lord                # no other model may pick from the Wargear list
+  wargear_points_cap: 100          # per Necron Lord
+  warscythe_counts_toward_cap: false   # the +10 pts Warscythe swap is a unit option, not a Wargear item
+  disruption_field_exception: "Disruption fields are also sold to whole squads through their unit entries, at the per-model price shown there."
+  one_per_army: [nightmare-shroud, phase-shifter, solar-pulse, veil-of-darkness]
+  duplicates: "The book states no rule about taking the same item twice."
+
+wargear:
+  - {id: chronometron, name: Chronometron, points: 10}
+  - {id: disruption-field, name: Disruption Field, points: 5}
+  - {id: destroyer-body, name: Destroyer Body, points: 30}
+  - {id: gaze-of-flame, name: Gaze of Flame, points: 15}
+  - {id: lightning-field, name: Lightning Field, points: 25}
+  - {id: nightmare-shroud, name: Nightmare Shroud, points: 30, limit: one per army}
+  - {id: phase-shifter, name: Phase Shifter, points: 30, limit: one per army}
+  - {id: phylactery, name: Phylactery, points: 15}
+  - {id: resurrection-orb, name: Resurrection Orb, points: 40}
+  - {id: solar-pulse, name: Solar Pulse, points: 20, limit: one per army, uses: 1}
+  - {id: veil-of-darkness, name: Veil of Darkness, points: 60, limit: one per army}

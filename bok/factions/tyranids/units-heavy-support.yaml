@@ -1,0 +1,128 @@
+# Tyranids Heavy Support (Codex Tyranids pp. 15-16; Old One Eye p. 34). All numbers read from page images.
+units:
+  - id: carnifex
+    name: Carnifex
+    title: "Carnifex (Codex Tyranids 3rd ed.)"
+    slot: Heavy Support
+    page: 15
+    genus: {class: mutable, genus: carnifex}
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Carnifex, points: 90, WS: 4, BS: 3, S: 10, T: 6, W: 4, I: 2, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - id: bio-weapons
+        kind: choose
+        who: all
+        required: true
+        count: 2
+        same_choice_twice: true
+        choices: [{item: venom-cannon, points: 45}, {item: barbed-strangler, points: 35}, {item: scything-talons, points: 8}, {item: rending-claws, points: 2}]
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: 2
+        choices: [{item: flesh-hooks, points: 2}, {item: bio-plasma, points: 15}, {item: extended-carapace, points: 10}]
+    rules: [tyr.monstrous-creatures, tyr.bio-weapons, tyr.fast-and-deadly, tyr.mutable-genus]
+    notes:
+      - Must take exactly two bio-weapons.
+      - Extended carapace improves the save to 2+.
+      - "At Strength 10 a venom cannon fires at Strength 10 (the cap) and a barbed strangler at Strength 8."
+      - May be protected by a Tyrant Guard brood (Q&A).
+
+  - id: zoanthropes
+    name: Zoanthropes
+    title: "Zoanthropes (Codex Tyranids 3rd ed.)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 15
+    genus: {class: genofixed}
+    unit_type: infantry
+    profiles:
+      - {name: Zoanthrope, points: 34, WS: 3, BS: 3, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 3, text: "1-3 Zoanthropes, each acting on its own"}
+    equipment: []
+    powers: [warp-field]
+    options:
+      - id: hive-mind-power
+        kind: psychic
+        who: any
+        required: true
+        count: 1
+        choices: [{power: catalyst, points: 5}, {power: synapse-creature, points: 10}, {power: psychic-scream, points: 15}, {power: warp-blast, points: 25}]
+    rules: [tyr.lone-hunters, tyr.non-scoring, tyr.instinctive-behaviour, tyr.fast-and-deadly, characters.psychic-powers]
+    notes:
+      - The 2+ save in the profile is the Warp Field, an armour save.
+      - Each Zoanthrope must buy exactly one further power, added to its 34 points.
+      - A Zoanthrope that buys Synapse Creature is a Synapse creature (tyr.synapse-creature).
+      - No bio-weapons; it fights with claws and teeth.
+      - For mutants under the hive fleet rules each Zoanthrope counts as an individual (Q&A).
+
+  - id: biovores
+    name: Biovores
+    title: "Biovores (Codex Tyranids 3rd ed.)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 16
+    genus: {class: genofixed}
+    unit_type: infantry
+    profiles:
+      - {name: Biovore, points: 40, WS: 3, BS: 3, S: 3, T: 4, W: 2, I: 1, A: 1, Ld: 10, Sv: "-"}
+      - {name: Spore Mine, points: null, WS: 0, BS: 0, S: 1, T: 4, W: 1, I: 1, A: 0, Ld: 10, Sv: "-", note: "Ammunition, not a purchasable model."}
+    size: {min: 1, max: 3, text: "1-3 Biovores, each acting on its own"}
+    equipment: []
+    options:
+      - id: spore-mines
+        kind: choose
+        who: any
+        required: true
+        min_choices: 1
+        max_choices: 3
+        choices: [{item: spore-mine-poison, points: 12}, {item: spore-mine-frag, points: 10}, {item: spore-mine-bio-acid, points: 16}]
+    rules: [tyr.lone-hunters, tyr.biovore-spore-mine, tyr.spore-mines, tyr.non-scoring, tyr.instinctive-behaviour, tyr.fast-and-deadly]
+    notes:
+      - Each Biovore buys one or more mine types and has enough of each chosen type for the whole battle.
+      - The Biovore has no armour save.
+      - For mutants under the hive fleet rules each Biovore counts as an individual (Q&A).
+    unit_rules:
+      - id: tyr.biovore-spore-mine
+        title: Spore Mine launch
+        page: 16
+        summary: To fire, place a Spore Mine anywhere within 48" of the Biovore, with no line of sight needed, and roll the Scatter dice - it drifts 2D6" in the direction shown, or stays put on a HIT.
+        points:
+          - "Fires as Range 48\", Heavy 1, with Strength and AP set by the mine type."
+          - Spore Mines do not cause pinning. Once on the table they follow the Spore Mine rules.
+          - The mine may be placed touching an enemy model so that it explodes if it does not scatter (Q&A).
+        see_also: [tyr.spore-mines, core.scatter, weapons.heavy]
+
+  - id: old-one-eye
+    name: Old One Eye
+    slot: Heavy Support
+    limit: "0-1"
+    requires: {army_points_max: 1500}
+    named_creature: true
+    page: 34
+    genus: {class: fixed, note: "Carnifex genus, but may not be given other bio-weapons, modified or mutated."}
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Old One Eye, points: 164, WS: 4, BS: 2, S: 10, T: 6, W: 4, I: 2, A: "D6+1", Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [scything-talons, gigantic-crushing-claws]
+    options: []
+    rules: [tyr.monstrous-creatures, tyr.gigantic-crushing-claws, tyr.regenerate, tyr.fast-and-deadly]
+    notes:
+      - Only in a swarm of 1,500 points or less, as one of its Heavy Support choices.
+      - Not a special character - no opponent's permission needed; one per army; not allowed in the Seeding Swarm variant army; counts as a species in a custom hive fleet (Q&A).
+    unit_rules:
+      - id: tyr.gigantic-crushing-claws
+        title: Gigantic crushing claws
+        page: 34
+        summary: Old One Eye rolls a D6 for his Attacks in close combat. With the scything talons bonus that is D6+1, or D6+2 when charging.
+      - id: tyr.regenerate
+        title: Regenerate
+        page: 34
+        summary: At the end of each Tyranid turn Old One Eye recovers one lost Wound, up to his maximum of 4.
+        points:
+          - If he is killed, mark the spot and roll a D6 at the end of the next Tyranid turn. On 4+ he returns there with one Wound, and is moved into close combat if an enemy model is within 3" of the marker.
+          - On 1-3 he is destroyed for the rest of the battle.

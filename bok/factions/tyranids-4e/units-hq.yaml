@@ -1,0 +1,219 @@
+# Tyranids HQ (Codex Tyranids 4th edition, printed pp. 35-37). Every number read from the page images
+# and checked against the p. 48 reference page.
+# The Tyranid Warrior Brood is headed "HQ or Elites" (p. 37); it is listed here once with also_slots.
+# Extra fields used in this list (the schema has no biomorph model):
+#   options of kind `choose` with `count` (exact number of picks) and `same_choice_twice`;
+#   `points_with_toxin_sacs` on a weapon choice = the second printed price, paid when the creature has toxin sacs;
+#   `one_of_group` on a choice = footnoted "only one of these may be chosen";
+#   `points_basis: per_model` = the brood buys it for every model at that price each;
+#   `powers` = hive mind powers the creature always has; psychic choices are {power, points}.
+units:
+  - id: hive-tyrant
+    name: Hive Tyrant
+    title: "Hive Tyrant (Codex Tyranids 4th ed.)"
+    slot: HQ
+    page: 35
+    unit_type: monstrous-creature
+    unit_type_note: "With the Winged biomorph it also counts as jump infantry in every respect (p. 33)."
+    profiles:
+      - {name: Hive Tyrant, points: 75, WS: 5, BS: 3, S: 5, T: 6, W: 4, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    powers: [synapse-creature, the-horror]
+    options:
+      - id: weapon-symbiotes
+        kind: choose
+        who: all
+        required: true
+        count: 2
+        same_choice_twice: true
+        list: hive_tyrant_weapon_symbiotes
+        choices:
+          - {item: barbed-strangler, points: 15, points_with_toxin_sacs: 20}
+          - {item: twin-linked-deathspitter, points: 15, points_with_toxin_sacs: 20}
+          - {item: twin-linked-devourer, points: 8, points_with_toxin_sacs: 12}
+          - {item: lash-whip-and-bonesword, points: 15, note: "The pair counts as one weapon-symbiote."}
+          - {item: rending-claws, points: 4}
+          - {item: scything-talons, points: 8}
+          - {item: spinefists, points: 2, points_with_toxin_sacs: 4}
+          - {item: venom-cannon, points: 30, points_with_toxin_sacs: 40}
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: null
+        list: hive_tyrant_biomorphs
+        choices:
+          - {item: acid-maw, points: 10, one_of_group: maw-or-plasma}
+          - {item: adrenal-glands-i, points: 15}
+          - {item: adrenal-glands-ws, points: 4}
+          - {item: bio-plasma, points: 8, one_of_group: maw-or-plasma}
+          - {item: enhanced-senses, points: 10}
+          - {item: extended-carapace, points: 25}
+          - {item: flesh-hooks, points: 4}
+          - {item: implant-attack, points: 12}
+          - {item: symbiote-rippers, points: 2}
+          - {item: toxin-sacs, points: 12}
+          - {item: toxic-miasma, points: 6}
+          - {item: winged, points: 40, army_limit: 1, excludes_items: [extended-carapace]}
+      - id: hive-mind-power
+        kind: psychic
+        who: all
+        max_choices: 1
+        choices: [{power: catalyst, points: 10}, {power: psychic-scream, points: 10}, {power: shadow-in-the-warp, points: 10}, {power: warp-blast, points: 20}, {power: warp-field, points: 35}]
+      - id: tyrant-guard
+        kind: retinue
+        choices: [{unit: tyrant-guard}]
+        excludes: {option: biomorphs, choice: winged}
+    rules: [unit-types.monstrous-creatures, usr.fearless, tyr4.synapse, tyr4.weapon-symbiotes, tyr4.biomorphs, tyr4.hive-mind-powers, tyr4.move-through-cover, tyr4.tyrant-retinue]
+    notes:
+      - Must take exactly two weapon-symbiotes, no more and no fewer; the same one may be picked twice (the p. 35 example and the Carnifex examples do so).
+      - Only one Hive Tyrant in the army may be Winged. Acid maw and bio-plasma cannot both be taken.
+      - A Winged creature may not have leaping or an extended carapace (p. 33), and a Winged Tyrant cannot take Tyrant Guard (p. 36).
+      - As a monstrous creature it may fire two ranged weapon-symbiotes each Shooting phase (p. 30).
+      - Always has Synapse Creature and The Horror, and may buy one more hive mind power.
+      - Warp Field would give a 2+ armour save and a 6+ invulnerable save.
+      - "Printed example, Acid Tyrant: venom cannon (40 with toxin sacs), scything talons, acid maw, enhanced senses, extended carapace, toxic miasma, toxin sacs = 186 points; WS 5 BS 4 S 6 T 6 W 4 I 5 A 3+1 Ld 10 Sv 2+."
+    unit_rules:
+      - id: tyr4.tyrant-retinue
+        title: Retinue (Tyrant Guard) and Shieldwall
+        page: "35-36"
+        summary: A Hive Tyrant that is not Winged may be joined by up to three Tyrant Guard, who form its retinue. While it has Tyrant Guard the Tyrant cannot be picked out as a separate target, even though it is a monstrous creature.
+        points:
+          - The combined unit still deploys as a monstrous creature.
+        see_also: [characters.retinues, unit-types.monstrous-creatures, shooting.choose-target]
+
+  - id: tyrant-guard
+    name: Tyrant Guard
+    printed_name: "Hive Tyrant Retinue: Tyrant Guard"
+    slot: HQ
+    slot_note: A Hive Tyrant's retinue; bought with the Tyrant and uses no Force Organisation slot of its own.
+    requires: {unit: hive-tyrant, without_item: winged}
+    page: 36
+    unit_type: infantry
+    profiles:
+      - {name: Tyrant Guard, points: 45, WS: 5, BS: 3, S: 5, T: 6, W: 2, I: 5, A: "2+1", Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 3, text: "Up to 3 Tyrant Guard with one Hive Tyrant"}
+    equipment: [rending-claws, scything-talons]
+    options:
+      - id: flesh-hooks
+        kind: add
+        who: all
+        points_basis: per_model
+        choices: [{item: flesh-hooks, points: 1}]
+      - id: implant-attack
+        kind: add
+        who: all
+        points_basis: per_model
+        choices: [{item: implant-attack, points: 6}]
+      - {id: lash-whips, kind: swap, who: all, gives_up: [scything-talons], takes: [lash-whips], points: 0}
+    rules: [tyr4.tyrant-retinue, tyr4.biomorphs, tyr4.move-through-cover, characters.retinues]
+    notes:
+      - The printed Attacks of 2+1 include the +1 for scything talons; Guard that swap the talons for lash whips lose it.
+      - Flesh hooks and implant attacks are priced per model; the entry does not say whether individual Guard may differ, so `who: all` is a reading.
+      - The entry prints no Synapse, Fearless or Instinctive Behaviour exemption for Tyrant Guard; they are always part of the Tyrant's unit, and the Tyrant is a Synapse Creature.
+
+  - id: broodlord
+    name: Broodlord
+    slot: HQ
+    limit: "0-1"
+    page: 36
+    unit_type: infantry
+    profiles:
+      - {name: Broodlord, points: 70, WS: 6, BS: 3, S: 5, T: 5, W: 3, I: 7, A: "3+1", Ld: 10, Sv: "4+"}
+    size: {min: 1, max: 1, text: "One Broodlord and a retinue of 5-11 Genestealers"}
+    equipment: [rending-claws, scything-talons]
+    powers: [synapse-creature]
+    options:
+      - id: retinue
+        kind: retinue
+        required: true
+        size: {min: 5, max: 11}
+        choices: [{unit: genestealer-brood}]
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: null
+        list: broodlord_biomorphs
+        choices:
+          - {item: acid-maw, points: 12, one_of_group: broodlord-starred}
+          - {item: adrenal-glands-i, points: 4}
+          - {item: extended-carapace, points: 10}
+          - {item: feeder-tendrils, points: 3, one_of_group: broodlord-starred}
+          - {item: flesh-hooks, points: 3}
+          - {item: implant-attack, points: 12, one_of_group: broodlord-starred}
+          - {item: toxin-sacs, points: 10}
+    rules: [characters.types, characters.retinues, tyr4.synapse, usr.infiltrate, tyr4.inhuman-strength, tyr4.biomorphs, tyr4.move-through-cover]
+    notes:
+      - An independent character who always comes with a retinue of 5 to 11 Genestealers, bought at the Troops entry's prices and options (p. 39).
+      - The entry does not say whether the retinue uses up a Troops choice. It is recorded here as part of the Broodlord's HQ choice (a retinue), which is a reading of the text.
+      - The Broodlord may have only one of acid maw, feeder tendrils and implant attack.
+      - The printed Attacks of 3+1 include the scything talons.
+      - "Infiltrate: the Broodlord and its retinue may Infiltrate in missions that use that rule."
+    unit_rules:
+      - id: tyr4.inhuman-strength
+        title: Inhuman Strength
+        page: 36
+        summary: Every wound the Broodlord causes ignores armour saves, exactly as a power weapon does.
+        see_also: [assault.special-attacks]
+
+  - id: warrior-brood
+    name: Tyranid Warrior Brood
+    slot: HQ
+    also_slots: [Elites]
+    slot_note: "Headed 'HQ or Elites': a brood may be taken as an HQ choice or an Elites choice (Leader-beasts). A brood that buys the Winged biomorph is a Fast Attack choice instead."
+    page: 37
+    unit_type: infantry
+    unit_type_note: Jump infantry if the brood is Winged.
+    profiles:
+      - {name: Warrior, points: 14, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 10, Sv: "5+"}
+    size: {min: 3, max: 9, text: "3-9 Tyranid Warriors"}
+    equipment: []
+    powers: [synapse-creature]
+    options:
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: null
+        points_basis: per_model
+        list: warrior_biomorphs
+        choices:
+          - {item: adrenal-glands-i, points: 3}
+          - {item: adrenal-glands-ws, points: 2}
+          - {item: bio-plasma, points: 3}
+          - {item: enhanced-senses, points: 2}
+          - {item: extended-carapace, points: 3}
+          - {item: flesh-hooks, points: 2}
+          - {item: leaping, points: 8}
+          - {item: symbiote-rippers, points: 1}
+          - {item: toxin-sacs, points: 3}
+          - {item: winged, points: 14, changes_slot: Fast Attack, excludes_items: [leaping, extended-carapace]}
+      - id: weapon-symbiotes
+        kind: choose
+        who: any
+        required: true
+        count: 2
+        same_choice_twice: true
+        list: warrior_weapon_symbiotes
+        choices:
+          - {item: barbed-strangler, points: 10, points_with_toxin_sacs: 15, brood_limit: 1, limit_group: heavy}
+          - {item: deathspitter, points: 8, points_with_toxin_sacs: 10}
+          - {item: devourer, points: 5, points_with_toxin_sacs: 8}
+          - {item: fleshborer, points: 4, points_with_toxin_sacs: 6}
+          - {item: lash-whips, points: 5}
+          - {item: rending-claws, points: 6}
+          - {item: scything-talons, points: 4}
+          - {item: spinefists, points: 2, points_with_toxin_sacs: 4}
+          - {item: venom-cannon, points: 15, points_with_toxin_sacs: 20, brood_limit: 1, limit_group: heavy}
+    rules: [tyr4.synapse, tyr4.leader-beasts, tyr4.weapon-symbiotes, tyr4.biomorphs, tyr4.move-through-cover]
+    notes:
+      - Biomorphs are bought for the brood and paid for every model. Each Warrior must then take exactly two weapon-symbiotes, which may differ from model to model.
+      - Only one Warrior in the brood may carry a barbed strangler or a venom cannon (one heavy weapon-symbiote per brood in total).
+      - A Warrior with two ranged weapon-symbiotes fires only one of them each turn.
+      - A Winged model may not have leaping or an extended carapace (p. 33).
+      - "Printed example, Huntsman: enhanced senses, toxin sacs, adrenal glands (I), devourer (8 with toxin sacs), rending claws = 36 points; WS 4 BS 3 S 5 T 4 W 2 I 5 A 2 Ld 10 Sv 5+."
+    unit_rules:
+      - id: tyr4.leader-beasts
+        title: Leader-beasts
+        page: 37
+        summary: Tyranid Warrior broods may be chosen as HQ choices and as Elites choices.
+        see_also: [battle.force-organisation]

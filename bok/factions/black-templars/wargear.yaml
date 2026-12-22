@@ -1,0 +1,20 @@
+# Black Templars wargear (Codex Armageddon, pp. 21 and 24). Plain-words summaries.
+# Items not listed here use the parent entry in ../space-marines-3e/wargear.yaml.
+items:
+  - id: purity-seals
+    name: Purity seals
+    page: 21
+    summary: For Black Templars the seals work on the Righteous Zeal move instead of on fall back moves - roll one extra dice and discard any one of your choice.
+    points:
+      - One model with seals gives the benefit to its whole unit.
+      - Free for characters; +2 points per model for other models; never for Neophytes.
+    see_also: [bt.purity-seals, bt.righteous-zeal]
+
+  - id: frag-assault-launchers
+    name: Frag assault launchers
+    page: 24
+    summary: Fitted to every Land Raider Crusader. A unit that assaults in the turn it disembarks from the vehicle counts as having frag grenades.
+    see_also: [bt.frag-assault-launchers, assault.grenades]
+
+unit_equipment:
+  - {id: black-sword, name: The Black Sword, page: 22, summary: "The Emperor's Champion's weapon; see the unit rule bt.black-sword."}

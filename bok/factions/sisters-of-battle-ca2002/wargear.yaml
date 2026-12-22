@@ -1,0 +1,52 @@
+# Ministorum Wargear and Vehicle Upgrades (Chapter Approved 2002, printed pp. 6-8). Plain-words summaries.
+# The section says its rules override the rulebook where they differ; anything it does not list works as
+# the rulebook says. For play under 4th edition the 4th edition core rule is the definitive one where linked.
+items:
+  - {id: axe-of-retribution, name: Axe of Retribution, page: 6, summary: "Two-handed, so no extra Attack for a second weapon. Counts as a power fist in every respect.", see_also: [assault.special-attacks]}
+  - {id: bionics, name: Bionics, page: 6, summary: "When the model is killed, lay it on its side. At the start of the next turn roll a D6: on a 6 it stands up with one Wound, otherwise it is removed."}
+  - {id: blade-of-admonition, name: Blade of Admonition, page: 6, summary: "A power weapon. If the bearer's side wins an assault, the losers take their Morale check at a further -1 Leadership.", see_also: [assault.special-attacks, assault.loser-morale]}
+  - {id: book-of-st-lucius, name: Book of St Lucius, page: 6, summary: "Any unit with a model within 6\" of the bearer may use the bearer's unmodified Leadership for Morale checks and Pinning tests."}
+  - {id: brazier-of-holy-fire, name: Brazier of Holy Fire, page: 6, summary: "Counts as a close combat weapon. Once per battle it may be fired as a heavy flamer, with all the normal heavy flamer rules."}
+  - {id: cloak-of-st-aspira, name: Cloak of St Aspira, page: 6, summary: "Improves the wearer's armour save by 1, so a Sisters of Battle character saves on 2+ instead of 3+."}
+  - {id: combi-weapon, name: Combi-weapons, page: 6, summary: "Two weapons joined together. Each Shooting phase fire one of them, never both. The bolter may be fired any number of times, the other weapon once per battle."}
+  - {id: combi-flamer, name: "Combi-weapon: bolter-flamer", page: 6, summary: "See Combi-weapons."}
+  - {id: combi-grenade-launcher, name: "Combi-weapon: bolter-grenade launcher", page: 6, summary: "See Combi-weapons."}
+  - {id: combi-plasma-gun, name: "Combi-weapon: bolter-plasma gun", page: 6, summary: "See Combi-weapons."}
+  - {id: combi-meltagun, name: "Combi-weapon: bolter-meltagun", page: 6, summary: "See Combi-weapons."}
+  - {id: eviscerator, name: Eviscerator, page: 6, summary: "A huge two-handed chainsword. It cannot be combined with another close combat weapon and is otherwise treated as a chainfist.", note: "This list prints no chainfist rules; the rulebook's apply."}
+  - {id: exorcist-launcher, name: Exorcist launcher, page: 6, summary: "Roll a D6 each time it fires to see how many shots it makes. Profile in weapons.yaml."}
+  - id: exterminator
+    name: Exterminator
+    page: 6
+    summary: "One-shot flamers fitted to the squad's weapons. Used once per battle, in the first round of an assault whether the unit charged or was charged; every model in the unit fires at the same time."
+    points:
+      - "Worked out at Initiative 8, in addition to the models' normal attacks."
+      - "Roll one D6 for each enemy model in a unit fighting the Redemptionists. Hits are Strength 4, AP 5."
+      - "The roll needed depends on how many exterminators fire: 1-5 hit on 6; 6-10 on 5+; 11-15 on 4+; 16 or more on 3+."
+    to_hit_table: [{exterminators: "1-5", hits_on: "6"}, {exterminators: "6-10", hits_on: "5+"}, {exterminators: "11-15", hits_on: "4+"}, {exterminators: "16+", hits_on: "3+"}]
+  - {id: flail-of-chastisement, name: Flail of Chastisement, page: 6, summary: "Two-handed, so no extra Attack for a second weapon. The bearer attacks normally, and every enemy model in contact with the bearer loses one Attack, to a minimum of 1."}
+  - {id: holy-censer, name: Holy Censer, page: 6, summary: "A unit that includes the bearer takes Morale checks for shooting casualties only when it loses 50% or more of its models in one turn, instead of 25%.", see_also: [morale.shooting-casualties]}
+  - {id: litanies-of-faith, name: Litanies of Faith, page: "6-7", summary: "Once per battle the bearer may lead her squad in one Act of Faith, at the moment that Act would normally be attempted. It costs no Faith point and succeeds automatically.", see_also: [sbc.acts-of-faith]}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, page: 7, summary: "An upgrade for a weapon the model already carries: one failed to-hit roll with it may be re-rolled each turn. Grenades cannot be master-crafted.", points: ["The 15 points are paid on top of the weapon's own cost (a master-crafted power weapon is 25).", "Only the 15-point upgrade counts toward the model's wargear cap."]}
+  - {id: medicus-ministorum, name: Medicus Ministorum, page: 7, summary: "The Hospitaller's squad may ignore its first failed armour save each turn.", points: ["Not against a hit whose Strength is at least double the victim's Toughness.", "Not while the Hospitaller is in base contact with an enemy.", "It does not let a model save against attacks that allow no armour save, and it does not work on cover saves."]}
+  - {id: mob-weapons, name: Mob weapons, page: 7, summary: "The mixed personal weapons of Redemptionists. In every respect they count as a laspistol and a close combat weapon, whatever the models carry.", see_also: [assault.two-weapons]}
+  - {id: praesidium-protectiva, name: Praesidium Protectiva, page: 7, summary: "In an assault the bearer may take a 4+ invulnerable save in place of the normal armour save, against one opponent per turn chosen by the bearer. It cannot be combined with a Rosarius save.", see_also: [shooting.invulnerable-saves]}
+  - {id: purity-seals, name: Purity seals, page: 7, summary: "When the model's unit falls back, roll one extra D6 for the distance and discard any one die of your choice. The whole unit benefits.", see_also: [morale.fall-back]}
+  - {id: rosarius, name: Rosarius, page: 7, summary: "A 4+ invulnerable save that may be taken instead of the model's normal armour save.", see_also: [shooting.invulnerable-saves]}
+  - {id: sacred-banner-of-the-order-militant, name: Sacred Banner of the Order Militant, page: 8, summary: "A Sisters of Battle unit with a model within 12\" rolls three dice for any Morale check or Pinning test and discards the highest.", points: ["If the bearer is killed in close combat, the model that killed her takes the banner and the enemy has the benefit from then on. It can change hands again in the same way.", "Armies of 2,000 points or more only; carried by the Standard Bearer of the Canoness' bodyguard (armoury footnote ii)."]}
+  - {id: sacred-standard, name: Sacred Standard, page: 8, summary: "Any Imperial unit with a model within 6\" adds +1 to its combat resolution score, as if it had caused one more wound.", points: ["If the bearer is killed in close combat, the model that killed her captures the standard and the enemy has the bonus from then on."], see_also: [assault.results]}
+  - {id: simulacrum-imperialis, name: Simulacrum Imperialis, page: 8, summary: "A unit that includes the bearer rolls one extra D6 when advancing after an assault and discards the lowest die.", see_also: [assault.sweeping-advance], edition_note: "Written for the 3rd edition advance after combat (normally 3D6); the 4th edition sweeping advance works differently."}
+  - {id: carapace-armour, name: Carapace Armour, page: 9, summary: "4+ armour save (armoury line; no entry in the wargear section)."}
+  - {id: flak-armour, name: Flak Armour, page: 9, summary: "5+ armour save (armoury line; no entry in the wargear section)."}
+  - {id: jump-pack, name: Jump pack, page: 9, summary: "Armoury line only; rulebook jump pack rules.", see_also: [unit-types.jump-infantry]}
+  - {id: frag-grenades, name: Frag grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: melta-bombs, name: Melta bombs, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  # Ministorum vehicle upgrades (p. 8)
+  - {id: dozer-blade, name: Dozer blade, page: 8, summary: "May re-roll a failed Difficult Terrain test, provided the vehicle is not moving more than 6\" that turn.", see_also: [vehicles.terrain]}
+  - {id: extra-armour, name: Extra armour, page: 8, summary: "'Crew stunned' results on the damage tables count as 'crew shaken' instead.", see_also: [vehicles.damage-results]}
+  - {id: holy-icon, name: Holy icon, page: 8, summary: "If the vehicle is assaulted, any friendly unit with a model within 6\" may at once make an assault move if that brings it into contact with the attackers. Both sides count as charging. Enemy models touching the vehicle may still strike it, even if also touching a Ministorum model."}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 8, summary: "A krak missile with unlimited range, fired once per battle; roll to hit as normal."}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, page: 8, summary: "An extra storm bolter that may fire in addition to the vehicle's other permitted weapons, so a vehicle that moved can fire one weapon and this. If the vehicle may fire nothing at all, neither may this.", see_also: [vehicles.shooting]}
+  - {id: searchlight, name: Searchlight, page: 8, summary: "For missions that use night fighting. One enemy unit spotted by the vehicle may be fired on by any other Sisters of Battle unit in range and line of fire. In the enemy's next turn any enemy unit may fire at the vehicle."}
+  - {id: smoke-launchers, name: Smoke launchers, page: 8, summary: "Once per game, after moving, instead of firing that turn. Penetrating hits on the vehicle in the enemy's next Shooting phase count as glancing hits.", see_also: [vehicles.smoke-launchers]}

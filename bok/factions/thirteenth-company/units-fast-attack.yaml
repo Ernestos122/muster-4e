@@ -1,0 +1,51 @@
+# 13th Company Fast Attack (Codex Eye of Terror, p. 36). Profiles and points read from the page image
+# (150 dpi, tables re-read at 220 dpi).
+units:
+  - id: fenrisian-wolf-pack
+    name: Fenrisian Wolf Pack
+    slot: Fast Attack
+    page: 36
+    unit_type: beasts-cavalry
+    profiles:
+      - {name: Fenrisian Wolf, points: 10, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: "6+"}
+    size: {min: 5, max: 15, text: "5-15 Fenrisian Wolves"}
+    equipment: [fenrisian-wolf-teeth]
+    options: []
+    rules: [unit-types.beasts-cavalry, tc.wolf-pack, tc.scouts, sw.atsknf, sw.acute-senses, sw.counter-attack, sw.no-matter-the-odds]
+    unit_rules:
+      - id: tc.wolf-pack
+        title: Cavalry (Fenrisian Wolves)
+        page: 36
+        summary: Fenrisian Wolves move as cavalry. They must charge whenever they are able to, and must make a sweeping advance whenever one is possible.
+        see_also: [unit-types.beasts-cavalry, assault.declare-charges, assault.sweeping-advance]
+    notes:
+      - They do not get the army's Move through cover.
+      - The book does not exclude them from the free Scouts move.
+      - Same profile as the Wolves that accompany Space Wolves characters, at 10 points instead of 12.
+
+  - id: storm-claws-biker-pack
+    name: Storm Claws Biker Pack
+    slot: Fast Attack
+    slot_note: When taken as the bodyguard of a Wolf Lord on a bike the pack is part of his HQ choice.
+    page: 36
+    unit_type: bike
+    profiles:
+      - {name: Biker, points: 36, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Pack Leader, points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 4, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, text: "3-5 Storm Claws on bikes"}
+    equipment: [space-marine-bike, twin-linked-bolters, close-combat-weapon, frag-grenades, krak-grenades]
+    options:
+      - id: pack-weapon
+        kind: add
+        who: {models: 2}
+        gives_up_note: The book says the models "may be armed with" one of these and does not say what, if anything, is given up.
+        choices: [{item: power-weapon, points: 10}, {item: power-fist, points: 15}, {item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}]
+      - {id: wolf-guard-pack-leader, kind: upgrade, who: {models: 1}, becomes: Pack Leader, points: 10, unlocks: armoury, column: wolf_guard}
+    led_by: [wolf-lord]
+    rules: [unit-types.bikes, usr.skilled-rider, tc.wolf-guard-pack-leaders, tc.bodyguard, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - The profile table calls the upgraded model "Pack Leader"; the text calls him a Wolf Guard pack leader.
+      - The twin-linked bolters are on the bike; the rider carries the close combat weapon and grenades.
+      - "Skilled Riders is printed as a re-roll of a failed Difficult Terrain test, the second roll standing. In 4th edition bikes take Dangerous Terrain tests, which is what the universal rule re-rolls."
+      - Bikers get neither Move through cover nor the free Scouts move.
+      - They may not travel through The Gate.

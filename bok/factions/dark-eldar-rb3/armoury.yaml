@@ -1,0 +1,9 @@
+# Dark Eldar Weapons List (3rd edition rulebook list, printed p. 182). Read from the page image.
+page: 182
+rules:
+  who: "Dark Eldar Lord: up to two weapons. Sybarite, Wych Succubus, Reaver Succubus: one choice. Scourge Sybarite: 'additional equipment', number not stated."
+weapons:
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: power-weapon, name: Power weapon, points: 10}
+  - {id: splinter-pistol, name: Splinter pistol, points: 1}
+  - {id: splinter-rifle, name: Splinter rifle, points: 2}

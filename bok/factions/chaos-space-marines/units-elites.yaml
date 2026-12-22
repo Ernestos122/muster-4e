@@ -1,0 +1,156 @@
+# Chaos Space Marines Elites (Codex Chaos Space Marines 2002, pp. 24-27). All numbers read from page images
+# and checked against the summary on p. 64.
+# Marks cost per model here (second column of the Armoury). See units-hq.yaml for the extra fields used.
+_marks_unit: &marks_unit
+  - {rule: csm.mark.undivided, points_per_model: 1}
+  - {rule: csm.mark.khorne, points_per_model: 5}
+  - {rule: csm.mark.nurgle, points_per_model: 5}
+  - {rule: csm.mark.slaanesh, points_per_model: 5}
+  - {rule: csm.mark.tzeentch, points_per_model: 10}
+units:
+  - id: chosen
+    name: Chosen
+    slot: Elites
+    slot_note: However many Chosen the army has, in retinues and as a separate unit, together they use one Elites choice. A Lord's retinue counts as part of that choice (Q&A).
+    page: 24
+    unit_type: infantry
+    profiles:
+      - {name: Chosen, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 10, Sv: "3+"}
+      - {name: Chosen Terminator, points: "+19", upgrade_cost: 19, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "2+", Inv: "5+"}
+      - {name: Chosen Aspiring Champion, points: "+10", upgrade_cost: 10, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+      - {name: Chosen Terminator Champion, points: "+29", upgrade_cost: 29, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "2+", Inv: "5+"}
+    size: {min: 5, max: 20, text: "One unit of 5-20 Chosen as an Elites choice; and/or retinues of 4-19 for the Chaos Lord and Lieutenants"}
+    army_model_limit:             # total Chosen in the army, by size of game
+      - {army_points_max: 1000, max_models: 10}
+      - {army_points_max: 2000, max_models: 20}
+      - {army_points_max: 3000, max_models: 30}
+      - {army_points_min: 3001, max_models: 40}
+    formations:
+      - {id: retinue, size: {min: 4, max: 19}, led_by: [chaos-lord, chaos-lieutenant, abaddon-the-despoiler, typhus, lucius-the-eternal, ahriman], per: character}
+      - {id: unit, size: {min: 5, max: 20}, army_limit: 1}
+    equipment: [bolter, close-combat-weapon]
+    options:
+      - {id: pistol, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol], points: 0}
+      - {id: terminator, kind: upgrade, who: any, becomes: Chosen Terminator, gives_up: [bolter, close-combat-weapon], takes: [terminator-armour, power-weapon, combi-bolter], points_per_model: 19}
+      - id: terminator-melee
+        kind: swap
+        who: any
+        requires: {option: terminator}
+        gives_up: [power-weapon]
+        choices: [{item: power-fist, points: 5}, {item: lightning-claw, points: 5}, {item: chainfist, points: 8}]
+      - id: terminator-combi
+        kind: swap
+        who: any
+        requires: {option: terminator}
+        gives_up: [combi-bolter]
+        choices: [{item: combi-flamer, points: 5}, {item: combi-melta, points: 10}]
+      - id: terminator-heavy-weapon
+        kind: swap
+        who: {one_in: 3, of: models in Terminator armour}
+        requires: {option: terminator}
+        gives_up: [combi-bolter]
+        choices: [{item: reaper-autocannon, points: 20}, {item: heavy-flamer, points: 15}]
+      - {id: frag-grenades, kind: add, who: any, only: models in power armour, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: any, only: models in power armour, takes: [krak-grenades], points_per_model: 2}
+      - id: special-weapon
+        kind: swap
+        who: {one_in: 3, of: models in power armour}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-pistol, points: 10}, {item: plasma-gun, points: 10}, {item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: lascannon, points: 35}]
+      - {id: aspiring-champion, kind: upgrade, who: any, becomes: Chosen Aspiring Champion, points_per_model: 10, unlocks: armoury, armoury_caps: {total: 75, daemonic_gifts: 50}, not_with: [special-weapon, terminator-heavy-weapon]}
+      - {id: sorcerer, kind: add, who: {models: 1}, requires: {option: aspiring-champion}, takes: [sorcerer], points: 5, unlocks: psychic_abilities_and_equipment}
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_unit}
+      - {id: veteran-skills, kind: skill, who: all, list: veteran_skills, max: {unmarked: any, marked: 1}, costs: per-model column, includes_attached_characters: true}
+      - id: special-icon
+        kind: add
+        who: {models: 1}
+        requires: {mark: csm.mark.undivided}
+        choices: [{item: icon-of-chaos-undivided, points: 20}, {item: daemon-icon, points: 20}]
+      - id: cult-icon
+        kind: add
+        who: {models: 1}
+        text: "A unit with another Mark may carry its god's standard from the Gifts lists."
+        choices:
+          - {item: banner-of-rage, points: 20, requires: {mark: csm.mark.khorne}}
+          - {item: plague-banner, points: 50, requires: {mark: csm.mark.nurgle}}
+          - {item: rapturous-standard, points: 50, requires: {mark: csm.mark.slaanesh}}
+          - {item: blasted-standard, points: 50, requires: {mark: csm.mark.tzeentch}}
+        unclear: true
+        note: The entry says only that such units "may carry a Special Icon of the Chaos God they serve". Read here as the four standards at their Armoury prices; the bearer need not be an Aspiring Champion (Q&A).
+    transport:
+      - {unit: chaos-rhino, requires: {size_max: 10, no_models: Terminator}}
+      - {unit: chaos-land-raider, requires: {size_max: 10, counting: "Terminators as two models each"}}
+    rules: [csm.marks, csm.veteran-skills, csm.chaos-icons, characters.retinues]
+    notes:
+      - Every model has a close combat weapon plus either a bolter or a bolt pistol (Q&A).
+      - A model becoming a Terminator Champion pays both upgrades, +29 in all.
+      - Aspiring Champions keep the unit's basic weapons and buy anything else from the Armoury; they may not take the every-third-model ranged weapon upgrades.
+      - The entry says the special-weapon list replaces a bolter; whether a model with a bolt pistol may take it is not stated.
+      - With the Mark of Tzeentch every Chosen is a Sorcerer; see csm.mark.tzeentch.
+      - Chosen with a Mark other than Undivided follow that Book's weapon limits. Nurgle Chosen in Terminator armour may still take a reaper autocannon (Q&A).
+      - The entry prints the Terminator save as 2+; the summary adds the 5+ invulnerable save.
+
+  - id: possessed
+    name: Possessed Chaos Space Marines
+    title: "Possessed Chaos Space Marines (Codex Chaos Space Marines 2002)"
+    slot: Elites
+    page: 26
+    unit_type: infantry
+    profiles:
+      - {name: Possessed, points: 22, WS: 4, BS: 4, S: 5, T: 4, W: 1, I: 4, A: 1, Ld: 10, Sv: "3+/5+", Inv: "5+"}
+      - {name: Possessed Aspiring Champion, points: "+15", upgrade_cost: 15, WS: 4, BS: 4, S: 5, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+/5+", Inv: "5+"}
+    size: {min: 5, max: 10}
+    equipment: [bolt-pistol, close-combat-weapon, daemonic-aura, daemonic-strength]
+    options:
+      - id: daemonic-ability
+        kind: add
+        who: all
+        max: 1
+        choices: [{item: daemonic-flight, points_per_model: 15}, {item: daemonic-talons, points_per_model: 5}, {item: daemonic-fire, points_per_model: 5}, {item: daemonic-visage, points_per_model: 2}, {item: daemonic-mutation, points_per_model: 10}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Possessed Aspiring Champion, points: 15, unlocks: armoury, armoury_caps: {total: 75, daemonic_gifts: 50}}
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_unit}
+    transport:
+      - {unit: chaos-rhino, requires: {size_max: 10, no_item: daemonic-flight}}
+    rules: [csm.marks, csm.daemons]
+    notes:
+      - Daemonic Aura and Daemonic Strength are already in the profile.
+      - No Veteran skills.
+      - Not Fearless unless Marked (Q&A). Not subject to Daemonic Instability, but they count as Daemons for rules that affect Daemons (Q&A).
+      - The +15 for the Aspiring Champion is correct (Q&A).
+
+  - id: obliterator-cult
+    name: Obliterator Cult
+    title: "Obliterator Cult (Codex Chaos Space Marines 2002)"
+    slot: Elites
+    limit: "0-1"
+    page: 27
+    unit_type: infantry
+    profiles:
+      - {name: Obliterator, points: 70, WS: 4, BS: 4, S: 5, T: "4 (5)", W: 2, I: 4, A: 2, Ld: 9, Sv: "2+/5+", Inv: "5+", printed: {T: 5}, errata: "Q&A v3.0: Toughness should be 4(5)"}
+    size: {min: 1, max: 3}
+    equipment: [body-weapons, daemonic-aura, daemon-armour]
+    options: []
+    rules: [usr.fearless, usr.slow-and-purposeful, csm.body-weapons, csm.obliterator-deep-strike, csm.obliterator-slow-and-purposeful]
+    unit_rules:
+      - id: csm.body-weapons
+        title: Body Weapons
+        page: 27
+        summary: Each Obliterator may fire one weapon per Shooting phase, chosen freely each time, and models in the unit may choose differently. They may also use a power fist in the Assault phase of the same turn.
+        weapons: [lascannon, autocannon, missile-launcher-frag-only, heavy-bolter, twin-linked-plasma-gun, twin-linked-meltagun, flamer, power-fist]
+        points:
+          - No bonus Attack for carrying several close combat weapons; it is already in the profile.
+      - id: csm.obliterator-deep-strike
+        title: Deep Strike
+        page: 27
+        summary: Obliterators may teleport in by Deep Strike in any mission that allows it.
+        see_also: [battle.mission-special-rules]
+      - id: csm.obliterator-slow-and-purposeful
+        title: Slow and Purposeful (Obliterators)
+        page: 27
+        summary: As the universal rule, and in addition they strike at Initiative 1 in close combat and may never choose to sweeping advance.
+        see_also: [usr.slow-and-purposeful]
+    notes:
+      - Fearless here is printed as immune to pinning and to Morale checks.
+      - Daemonic Aura and Daemon Armour are already in the profile.
+      - May not ride in any transport (Q&A).
+      - The entry offers no Marks, skills or champion.

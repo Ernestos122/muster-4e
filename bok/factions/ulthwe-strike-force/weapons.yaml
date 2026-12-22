@@ -1,0 +1,4 @@
+# Ulthwe Strike Force weapons (Codex Eye of Terror). The book prints no weapon profiles and adds no weapons.
+# Every weapon uses the Codex Eldar profile (../eldar/weapons.yaml).
+ranged: []
+close_combat: []

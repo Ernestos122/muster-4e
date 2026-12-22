@@ -1,0 +1,115 @@
+# Imperial Guard Troops (3rd edition rulebook list, printed pp. 240-241). Read from page images.
+_special: &special [{item: flamer, points: 3}, {item: plasma-gun, points: 5}, {item: meltagun, points: 8}, {item: grenade-launcher, points: 12}]
+_heavy: &heavy [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: lascannon, points: 15}, {item: autocannon, points: 10}, {item: mortar, points: 10}]
+units:
+  - id: infantry-platoon
+    name: Infantry Platoon
+    title: "Infantry Platoon (3rd ed. rulebook list)"
+    slot: Troops
+    page: 240
+    unit_type: infantry
+    points_basis: squad
+    squad_points: 29
+    platoon:
+      text: "1 Command Section at 29 points and 1-5 Infantry Squads at 50 points each; one Troops choice"
+      command: this entry
+      sub_units: [{unit: infantry-squad, min: 1, max: 5}]
+    profiles:
+      - {name: Lieutenant, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Commissar, points: "+40", upgrade_cost: 40, upgrade_only: true, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 5, max: 6, text: "Command Section: Lieutenant and 4 Guardsmen; a Commissar may be added"}
+    equipment: [lasgun]
+    leader_equipment: {named: Lieutenant, equipment: [laspistol, sword]}
+    options:
+      - {id: special-weapons, kind: swap, who: {models: 2}, gives_up: [lasgun], choices: *special}
+      - {id: heavy-weapon-team, kind: weapon_team, who: {models: 2, of: Guardsman}, choices: *heavy}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: lieutenant-wargear, kind: armoury, who: {named: Lieutenant}, list: weapons, max_items: 1}
+      - {id: commissar, kind: add_model, who: {models: 1}, adds: Commissar, points: 40, equipment: [laspistol, sword], armoury_items: 1}
+    transport:
+      - {unit: chimera, points: 95}
+    rules: [igr.infantry-platoons, igr.command-structure, igr.weapon-teams, igr.officers-wargear-list, igr.chimera-transport]
+
+  - id: infantry-squad
+    name: Infantry Squad
+    title: "Infantry Squad (3rd ed. rulebook list)"
+    slot: Troops
+    sub_unit_of: infantry-platoon
+    uses_slot: false
+    page: 240
+    unit_type: infantry
+    points_basis: squad
+    squad_points: 50
+    profiles:
+      - {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, upgrade_only: true, upgrade_of: Sergeant, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 10, max: 10, text: "Sergeant and 9 Guardsmen"}
+    equipment: [lasgun]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - {id: special-weapon, kind: swap, who: {models: 1}, gives_up: [lasgun], choices: *special}
+      - {id: heavy-weapon-team, kind: weapon_team, who: {models: 2}, choices: *heavy}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points: 10}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury, max_items: 1}
+    rules: [igr.infantry-platoons, igr.weapon-teams, igr.officers-wargear-list]
+
+  - id: armoured-fist-squad
+    name: Armoured Fist Squad
+    title: "Armoured Fist Squad (3rd ed. rulebook list)"
+    slot: Troops
+    page: 241
+    unit_type: infantry
+    points_basis: squad
+    squad_points: 145
+    profiles:
+      - {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, upgrade_only: true, upgrade_of: Sergeant, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 10, max: 10, text: "Sergeant and 9 Guardsmen, mounted in a Chimera"}
+    equipment: [lasgun]
+    includes_transport: chimera
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - {id: special-weapon, kind: swap, who: {models: 1}, gives_up: [lasgun], choices: *special}
+      - {id: heavy-weapon-team, kind: weapon_team, who: {models: 2}, choices: *heavy}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points: 10}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury, max_items: 1}
+    rules: [igr.weapon-teams, igr.officers-wargear-list]
+    notes:
+      - 145 points buys the squad and its Chimera (50 + 95).
+
+  - id: mortar-squad
+    name: Mortar Squad
+    slot: Troops
+    limit: "0-2"
+    page: 241
+    unit_type: infantry
+    points_basis: squad
+    squad_points: 90
+    profiles:
+      - {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+    size: {min: 6, max: 6, text: "Six Guardsmen in three weapon teams"}
+    equipment: [lasgun, mortar]
+    options: []
+    rules: [igr.weapon-teams]
+    notes:
+      - One mortar per weapon team (three mortars); all six Guardsmen carry lasguns.
+
+  - id: fire-support-squad
+    name: Fire Support Squad
+    title: "Fire Support Squad (3rd ed. rulebook list)"
+    slot: Troops
+    limit: "0-2"
+    page: 241
+    unit_type: infantry
+    points_basis: squad
+    squad_points: 30
+    profiles:
+      - {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+    size: {min: 6, max: 6, text: "Six Guardsmen in three weapon teams"}
+    equipment: [lasgun]
+    options:
+      - {id: team-weapons, kind: weapon_team, who: {teams: 3}, required: true, choices: [{item: heavy-bolter, points: 20}, {item: autocannon, points: 30}]}
+    rules: [igr.weapon-teams]
+    notes:
+      - 30 points for the squad, plus a weapon for each of the three teams.

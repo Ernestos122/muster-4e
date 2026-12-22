@@ -1,0 +1,263 @@
+# Craftworld Eldar HQ units (Codex Craftworld Eldar, pp. 5, 7, 21, 23). All numbers read from the
+# page images and checked against the summary on p. 3. Each unit belongs to one craftworld variant.
+#
+# Extra fields used here (not in the base schema):
+#   craftworld                 the variant (craftworlds.yaml) that may take the unit
+#   inherits / changes         a parent unit used with changes (supplement convention)
+#   who: {named: <profile>, each: true}   the option is open to every model with that profile, one by one
+#   base_points / composition  a unit bought at a fixed price for a fixed starting group (Seer Council)
+#   equipment_exceptions       per-profile equipment where the models of a unit are armed differently
+units:
+  # ------------------------------------------------------------------ Iyanden (p. 5)
+  - id: iyanden-warlock-bodyguard
+    name: Warlock Bodyguard (Iyanden)
+    slot: HQ
+    page: 5
+    craftworld: cwe.craftworld.iyanden
+    inherits: warlock-bodyguard
+    changes:
+      options_added:
+        - {id: cw-spiritseer, kind: upgrade, who: any, becomes: {unit: spiritseer}, points_per_model: 8, text: "Any number of the army's Warlocks may be upgraded to Spiritseers at +8 points each"}
+    notes:
+      - An upgraded Warlock stops being a Warlock entry and uses the Spiritseer entry instead.
+      - "Reading used: a Spiritseer is still bought as one of a Farseer's Warlocks, so he counts against that Farseer's allowance of five."
+
+  - id: spiritseer
+    name: Spiritseer
+    slot: HQ
+    slot_note: Takes no slot of his own. He is a Warlock from a Farseer's bodyguard allowance, upgraded for +8 points.
+    page: 5
+    craftworld: cwe.craftworld.iyanden
+    unit_type: infantry
+    profiles:
+      - {name: Spiritseer, points: 8, points_is_upgrade: true, upgrade_of: Warlock, upgrade_of_unit: warlock-bodyguard, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 10, Sv: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [rune-armour]
+    options:
+      - id: weapons
+        kind: add
+        who: all
+        max_choices: 2
+        choices: [{item: close-combat-weapon, points: 1}, {item: shuriken-pistol, points: 1}, {item: singing-spear, points: 18}, {item: witch-blade, points: 15}]
+        text: Up to two weapons from this list
+      - {id: warlock-power, kind: psychic, who: all, list: warlock_powers, min: 0, max: 1, text: "One Warlock power at the parent armoury cost: Conceal 20, Destructor 15, Embolden 10, Enhance 15."}
+    rules: [characters.types, characters.psychic-powers, eld.fleet-of-foot, cwe.spiritseer-character, cwe.ghostvoice]
+    unit_rules:
+      - id: cwe.spiritseer-character
+        title: Independent Character (Spiritseer)
+        page: 5
+        summary: Unlike a Warlock, a Spiritseer is a full independent character. He need not be assigned to a squad and may act alone or join units under the normal character rules.
+        see_also: [characters.types, characters.joining, eld.warlocks]
+      - id: cwe.ghostvoice
+        title: Ghostvoice
+        page: 5
+        summary: A Wraithguard unit with at least one model within 6" of a Spiritseer does not roll for Wraithsight, exactly as if a Warlock were leading it.
+        see_also: [eld.wraithsight]
+    notes:
+      - "Cost: 11 (parent Warlock) + 8 = 19 points before weapons and power."
+      - The profile is a Warlock's with Leadership 10 instead of 8.
+      - The weapon list and prices are the same as the parent armoury's weapon list.
+      - The entry offers no jetbike. The 4+ save is his rune armour (invulnerable), as for a Warlock.
+      - Fleet of Foot is the parent army rule; this entry does not restate it.
+
+  # ------------------------------------------------------------------ Saim-Hann (p. 7)
+  - id: wild-rider-chief
+    name: Wild Rider Chief
+    slot: HQ
+    page: 7
+    craftworld: cwe.craftworld.saim-hann
+    unit_type: jetbike
+    profiles:
+      - {name: Wild Rider Chief, points: 65, WS: 5, BS: 4, S: 3, T: "3(4)", W: 2, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [eldar-jetbike, twin-linked-shuriken-catapults, close-combat-weapon]
+    options:
+      - {id: shuriken-cannon, kind: swap, who: all, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points: 25}
+      - {id: power-weapon, kind: swap, who: all, gives_up: [close-combat-weapon], takes: [power-weapon], points: 12}
+      - {id: kinsmen, kind: retinue, choices: [{unit: wild-rider-kinsmen, size: {min: 5, max: 10}}]}
+    rules: [characters.types, unit-types.jetbikes, cwe.chief-of-the-wild-riders, cwe.chief-and-kinsmen, cwe.expert-pilots]
+    unit_rules:
+      - id: cwe.chief-of-the-wild-riders
+        title: Chief of the Wild Riders
+        page: 7
+        summary: The Chief never falls back and cannot be pinned, and any unit he leads gains the same protection.
+        points:
+          - The parent character Nuadhu 'Fireheart' has a rule of the same name with the same effect on units he leads.
+        see_also: [usr.fearless, eld.chief-of-the-wild-riders]
+      - id: cwe.chief-and-kinsmen
+        title: Chief and Kinsmen
+        page: 7
+        summary: Alone, the Chief is an independent character, but the only units he may join are Guardian Jetbike Squadrons. With a squadron of Kinsmen he is not independent; Chief and Kinsmen are one unit and one HQ choice.
+        see_also: [characters.types, characters.retinues, characters.joining]
+    notes:
+      - The twin-linked shuriken catapults are on the bike; the cannon replaces both of them with a single shuriken cannon.
+      - A jetbike model, so no Fleet of Foot under the parent rule. The parent's Eldar jetbike rule (a 6" move in the Assault phase) applies.
+      - An additional HQ choice for Saim-Hann; the book sets no 0-1 limit.
+
+  - id: wild-rider-kinsmen
+    name: Wild Rider Kinsmen
+    slot: HQ
+    slot_note: Bought with a Wild Rider Chief; Chief and Kinsmen together are one HQ choice.
+    page: 7
+    craftworld: cwe.craftworld.saim-hann
+    unit_type: jetbike
+    profiles:
+      - {name: Kinsman, points: 40, WS: 4, BS: 3, S: 3, T: "3(4)", W: 1, I: 5, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Kinsmen"}
+    requires: {led_by: wild-rider-chief}
+    equipment: [eldar-jetbike, twin-linked-shuriken-catapults, close-combat-weapon]
+    options:
+      - {id: shuriken-cannon, kind: swap, who: {models: 5, ratio: "up to half the Kinsmen, rounding down"}, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points_per_model: 20}
+      - {id: family-banner, kind: add, who: {models: 1}, takes: [family-banner], points: 35}
+    rules: [unit-types.jetbikes, cwe.chief-of-the-wild-riders, cwe.chief-and-kinsmen, cwe.family-banner, cwe.expert-pilots]
+    unit_rules:
+      - id: cwe.family-banner
+        title: Family Banner
+        page: 7
+        summary: While the Kinsman carrying the banner is on the table, the Chief and his Kinsmen may re-roll missed close combat attacks in any turn in which they charge.
+        see_also: [assault.to-hit, core.re-rolls]
+    notes:
+      - Always fielded with their Chief, so the squadron benefits from Chief of the Wild Riders while he leads it.
+      - A jetbike unit, so no Fleet of Foot under the parent rule.
+      - The book does not say what happens to the Kinsmen if the Chief is killed; they remain a unit under the normal rules.
+
+  # ------------------------------------------------------------------ Biel-Tan (p. 21)
+  - id: avatar-of-biel-tan
+    name: Avatar of Biel-Tan
+    slot: HQ
+    page: 21
+    craftworld: cwe.craftworld.biel-tan
+    inherits: avatar
+    changes:
+      options_added:
+        - {id: cw-court, kind: retinue, choices: [{unit: court-of-the-young-king, size: {min: 3, max: 5}}]}
+      rules_added: [cwe.court-and-avatar]
+    notes:
+      - Profile, cost (80 points), 0-1 limit and rules are the parent Avatar's; the only change is the optional Court.
+
+  - id: court-of-the-young-king
+    name: The Court of the Young King
+    slot: HQ
+    slot_note: Bought with the Avatar; Avatar and Court together are one HQ unit and one HQ choice.
+    page: 21
+    craftworld: cwe.craftworld.biel-tan
+    unit_type: infantry
+    profiles:
+      - {name: Dire Avenger Exarch, points: 26, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Howling Banshee Exarch, points: 32, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Fire Dragon Exarch, points: 28, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Striking Scorpion Exarch, points: 28, WS: 5, BS: 5, S: 4, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, mixed_profiles: true, text: "3-5 Exarchs, in any mix of the four types"}
+    requires: {led_by: avatar}
+    equipment: []
+    equipment_exceptions:
+      - {who: Dire Avenger Exarch, equipment: [shuriken-catapult]}
+      - {who: Howling Banshee Exarch, equipment: [shuriken-pistol, power-weapon, banshee-mask]}
+      - {who: Fire Dragon Exarch, equipment: [fusion-gun, melta-bombs]}
+      - {who: Striking Scorpion Exarch, equipment: [shuriken-pistol, chainsword, mandiblaster]}
+    options:
+      - id: dire-avenger-weapon
+        kind: swap
+        who: {named: Dire Avenger Exarch, each: true}
+        gives_up: [shuriken-catapult]
+        choices: [{items: [shuriken-pistol, power-weapon], points: 10}, {items: [shuriken-pistol, diresword], points: 20}]
+      - {id: dire-avenger-powers, kind: skill, who: {named: Dire Avenger Exarch, each: true}, max_choices: 2, choices: [{rule: eld.distract, points: 8}, {rule: eld.defend, points: 12}]}
+      - id: banshee-weapon
+        kind: swap
+        who: {named: Howling Banshee Exarch, each: true}
+        choices: [{item: executioner, points: 5, gives_up: [power-weapon]}, {item: powerblades, points: 5, gives_up: []}]
+      - {id: banshee-powers, kind: skill, who: {named: Howling Banshee Exarch, each: true}, max_choices: 2, choices: [{rule: eld.war-shout, points: 20}, {rule: eld.acrobatic, points: 8}]}
+      - {id: fire-dragon-plasma-grenades, kind: add, who: {named: Fire Dragon Exarch, each: true}, takes: [plasma-grenades], points_per_model: 2}
+      - {id: fire-dragon-firepike, kind: swap, who: {named: Fire Dragon Exarch, each: true}, gives_up: [fusion-gun], takes: [firepike], points: 18}
+      - {id: fire-dragon-powers, kind: skill, who: {named: Fire Dragon Exarch, each: true}, max_choices: 2, choices: [{rule: eld.burning-fist, points: 20}, {rule: eld.tank-hunter, points: 15}]}
+      - {id: scorpion-grenades, kind: add, who: {named: Striking Scorpion Exarch, each: true}, takes: [plasma-grenades, haywire-grenades], points_per_model: 3}
+      - id: scorpion-weapon
+        kind: swap
+        who: {named: Striking Scorpion Exarch, each: true}
+        gives_up: [chainsword]
+        choices: [{item: biting-blade, points: 5}, {item: scorpions-claw, points: 15}]
+      - {id: scorpion-powers, kind: skill, who: {named: Striking Scorpion Exarch, each: true}, max_choices: 1, choices: [{rule: eld.crushing-blow, points: 10}]}
+    rules: [cwe.court-and-avatar, cwe.court-fearless]
+    unit_rules:
+      - id: cwe.court-and-avatar
+        title: The Court of the Young King
+        page: 21
+        summary: The Avatar of a Biel-Tan army may be joined by a Court of three to five Exarchs. Avatar and Court count as a single HQ unit.
+        see_also: [characters.retinues]
+      - id: cwe.court-fearless
+        title: Fearless (Court)
+        page: 21
+        summary: While the Avatar is on the table, the Court is Fearless and automatically passes every Morale check and Pinning test.
+        points:
+          - The rule depends on the Avatar being on the table, so it ends if the Avatar is destroyed.
+        see_also: [usr.fearless, weapons.pinning]
+    notes:
+      - Each Exarch costs exactly what the parent list charges for the Aspect Warrior plus its Exarch upgrade.
+      - The Exarch weapon, grenade and power options match the parent Aspect entries, except that a Court Striking Scorpion Exarch cannot take Stealth, only Crushing Blow.
+      - Grenade prices are per Exarch.
+      - Warp Spider, Dark Reaper, Swooping Hawk and Shining Spear Exarchs cannot join the Court.
+      - The entry gives no transport option, and the Avatar may not ride in a Wave Serpent or Falcon.
+      - "Fleet of Foot is not mentioned. Under the parent rule the Avatar and the Scorpion Exarch may not run; the other three Exarch types may, within unit coherency."
+      - The book does not say whether the Avatar is still an independent character while the Court is alive; as one unit, the retinue rule applies.
+
+  # ------------------------------------------------------------------ Ulthwe (p. 23)
+  - id: seer-council
+    name: Seer Council
+    title: "Seer Council (Codex Craftworld Eldar)"
+    slot: HQ
+    limit: "1"
+    limit_note: {unclear: true, id: seer-council-limit, note: "The heading reads '1 Seer Council - 90pts' and the entry replaces the Farseer entry. Reading used: exactly one Seer Council per Ulthwe army (compulsory, and no second one). The other reading is 0-1."}
+    page: 23
+    craftworld: cwe.craftworld.ulthwe
+    replaces: farseer
+    unit_type: infantry
+    base_points: 90
+    composition:
+      base: {Farseer: 2, Warlock: 3, points: 90}
+      Farseer: {min: 2, max: 5}
+      Warlock: {min: 3, max: null}
+    profiles:
+      - {name: Farseer, points: 40, points_is_extra_model: true, WS: 5, BS: 5, S: 3, T: 4, W: 3, I: 5, A: 1, Ld: 10, Sv: "4+"}
+      - {name: Warlock, points: 11, points_is_extra_model: true, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 5, max: null, text: "2 Farseers and 3 Warlocks for 90 points; up to 3 more Farseers and any number of extra Warlocks"}
+    equipment: [rune-armour]
+    options:
+      - {id: extra-farseers, kind: add, who: {models: 3}, adds: {profile: Farseer}, points_per_model: 40, text: "Up to three extra Farseers"}
+      - {id: extra-warlocks, kind: add, max_models: null, adds: {profile: Warlock}, points_per_model: 11, text: "Any number of additional Warlocks"}
+      - {id: farseer-armoury, kind: armoury, who: {named: Farseer, each: true}, lists: [weapons, wargear], forbid_items: [eldar-jetbike], text: "Anything the parent armoury allows a Farseer, except a jetbike"}
+      - {id: warlock-armoury, kind: armoury, who: {named: Warlock, each: true}, lists: [weapons], also_allowed: [runes-of-witnessing], text: "Up to two armoury weapons each, as for any Warlock; runes of witnessing by Q&A ruling"}
+      - {id: farseer-powers, kind: psychic, who: {named: Farseer, each: true}, list: farseer_psychic_powers, min: 1, max: 4, required: true, text: "Each Farseer must buy 1-4 Farseer powers at the parent armoury costs: Eldritch Storm 35, Fortune 20, Guide 30, Mind War 15."}
+      - {id: warlock-power, kind: psychic, who: {named: Warlock, each: true}, list: warlock_powers, extra_powers: [{power: augment, points: 5}], min: 0, max: 1, text: "Each Warlock may buy one Warlock power at the parent armoury cost, or Augment for 5 points in its place"}
+    transport:
+      - {unit: wave-serpent, requires: {size_max: 10}}
+    rules: [characters.psychic-powers, eld.fleet-of-foot, cwe.seer-council, cwe.detaching-warlocks]
+    unit_rules:
+      - id: cwe.seer-council
+        title: Seer Council
+        page: 23
+        summary: In an Ulthwe army the Farseer entry is replaced by a single unit of at least two Farseers and three Warlocks, bought for 90 points and enlarged model by model.
+        points:
+          - Up to three more Farseers at 40 points each; any number of extra Warlocks at 11 points each.
+          - Each Farseer buys one to four Farseer powers; each Warlock may buy one Warlock power.
+          - Farseers may not ride jetbikes.
+          - A Council of ten models or fewer may buy a Wave Serpent for 110 points.
+        see_also: [eld.farseer-and-warlocks, characters.retinues]
+      - id: cwe.detaching-warlocks
+        title: Detaching Warlocks
+        page: 23
+        summary: Warlocks may be taken out of the Seer Council and attached to other squads in the way the parent list attaches a Farseer's Warlocks, as long as at least three Warlocks stay in the Council.
+        attach_to: [guardian-defender-squad, guardian-storm-squad, wraithguard]
+        lenient_also: [guardian-jetbike-squadron, support-weapon-battery]
+        unclear: true
+        note: "The book names Guardian and Wraithguard squads 'as detailed in the Codex Eldar army list'. Reading used: Defender squads, Storm squads and Wraithguard. The parent list also lets a Warlock join a Guardian Jetbike Squadron (on a jetbike) or a Support Weapon Battery; allowing those is the lenient reading."
+        see_also: [eld.warlocks]
+    notes:
+      - "As printed, the 90 points are less than the same five models at the per-model prices in the same table (2 x 40 + 3 x 11 = 113). 90 appears in both the heading and the Squad line, so it is recorded as printed."
+      - The Farseers are part of the unit, not independent characters.
+      - "Parent Q&A: a Warlock may take runes of witnessing (to help with powers such as Augment)."
+      - "Parent Q&A: for missions that target the HQ leader, the Farseers are the leader and all of them must be killed."
+      - The parent's limit of five Warlocks per Farseer is not repeated here; this entry allows any number.
+      - Detached Warlocks buy weapons and a power as in the parent Warlock Bodyguard entry. A detached Warlock cannot use Augment.
+      - Wherever a parent unit's Warlock option requires a Farseer in the army, the Seer Council meets that requirement.
+      - The entry does not mention jetbikes for Warlocks; with the Farseers on foot, none is offered here.
+      - Fleet of Foot is the parent army rule; this entry does not restate it.

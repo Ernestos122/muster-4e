@@ -1,0 +1,23 @@
+# Tau Empire transport (Codex Tau Empire, printed p. 36). Numbers read from the page image
+# and checked against the summary on p. 48.
+# A Devilfish bought for a team uses no Force Organisation slot.
+units:
+  - id: devilfish
+    name: Devilfish Troop Carrier
+    slot: Transport
+    page: 36
+    race: tau
+    unit_type: vehicle
+    vehicle: {points: 80, front: 12, side: 11, rear: 10, BS: 3, type: [tank, skimmer], crew: Tau Fire caste, transport: 12, fire_points: 0, access_points: "Hatches at the rear and on each side of the hull"}
+    equipment: [burst-cannon, vehicle-gun-drones, landing-gear]
+    options:
+      - {id: smart-missile-system, kind: swap, gives_up: [vehicle-gun-drones], takes: [smart-missile-system], points: 20}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [sensor-spines, vehicle-targeting-array, vehicle-multi-tracker, vehicle-blacksun-filter, vehicle-target-lock, flechette-discharger, disruption-pod, decoy-launchers, seeker-missile]}
+    rules: [vehicles.skimmers, vehicles.transports, tau.drones]
+    bought_by: [fire-warrior-team, ethereal-honour-guard, pathfinder-team]
+    notes:
+      - Carries up to twelve models. It may not carry models in XV battlesuits.
+      - No fire points; passengers cannot shoot from inside.
+      - Models getting in or out must be within 2" of an access hatch.
+      - The pair of Gun Drones follows the vehicle Gun Drone rules in wargear.yaml.
+      - A Pathfinder team's Devilfish is compulsory and carries a marker beacon (units-fast-attack.yaml).

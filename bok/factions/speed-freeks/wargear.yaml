@@ -1,0 +1,38 @@
+# Speed Freeks wargear (Codex Armageddon, pp. 10 and 12). Plain-words summaries.
+# Items not listed here use the parent entry in ../orks/wargear.yaml.
+items:
+  - id: krusher
+    name: Krusher
+    page: 10
+    kind: vehicle_upgrade
+    summary: Rollers and claws on the front of a Battlewagon. When it tank shocks a unit that does not fall back, roll a D6 for each model forced to move out of its way; on a 4+ the model takes a wound.
+    points:
+      - Armour saves are taken as normal.
+      - Battlewagons only.
+    see_also: [vehicles.tank-shock]
+
+  - id: armoured-top
+    name: Armoured top
+    page: 10
+    kind: vehicle_upgrade
+    summary: An armoured roof or enclosed turrets. The vehicle no longer counts as open-topped.
+    see_also: [vehicles.open-topped]
+
+  - id: force-field
+    name: Force field
+    page: 10
+    kind: vehicle_upgrade
+    summary: The vehicle still counts as open-topped but no longer suffers the +1 on damage rolls. A Fast vehicle loses its Fast type.
+    see_also: [vehicles.open-topped, vehicles.damage-tables]
+
+  - id: grot-riggers
+    name: Grot riggers
+    page: 10
+    kind: vehicle_upgrade
+    summary: Compulsory on every Speed Freek vehicle. The effect is the parent item's - an immobilised vehicle may get moving again (Codex Orks p. 37).
+
+  - id: deth-kopta
+    name: Deth Kopta
+    page: 12
+    summary: A one-Ork flying machine. The pilot moves as a jetbike and follows all the warbike special rules; see the Deth Kopta Squadron entry.
+    see_also: [unit-types.jetbikes, sf.flying-warbikes]

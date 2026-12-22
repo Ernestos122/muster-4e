@@ -1,0 +1,107 @@
+# Chaos Daemons Heavy Support (Codex Chaos Daemons, army list p. 87; unit pages 44-46). All numbers read from
+# the page images and checked against the p. 88 Summary. Sv is an invulnerable save (cd4.invulnerable).
+units:
+  - id: soul-grinder
+    name: Soul Grinder of Chaos
+    slot: Heavy Support
+    page: 87
+    rules_page: 45
+    chaos_god: undivided
+    unit_type: vehicle
+    vehicle: {points: 135, front: 13, side: 13, rear: 11, WS: 3, BS: 3, S: 6, I: 3, A: 4, type: [walker]}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon, harvester, mawcannon]
+    options:
+      - id: mawcannon-profiles
+        kind: add
+        who: all
+        multiple: true
+        text: Upgrade the Mawcannon to be able to use any of the following profiles
+        choices: [{id: phlegm, effect: "Mawcannon may fire the Phlegm profile", points: 25}, {id: tongue, effect: "Mawcannon may fire the Tongue profile", points: 25}]
+    rules: [cd4.daemon, cd4.soul-grinder-daemon, usr.fleet, vehicles.walkers, vehicles.dreadnought-ccw]
+    unit_rules:
+      - id: cd4.soul-grinder-daemon
+        title: Daemon (Soul Grinder)
+        page: 45
+        summary: For a Soul Grinder the Daemon rule means only that it deploys like every other Daemon (Daemonic Assault, arriving by Deep Strike) and that it ignores 'Shaken' and 'Stunned' damage results.
+        points:
+          - It has no Save, so the invulnerable save and Eternal Warrior parts of the rule do nothing for it.
+        see_also: [cd4.daemonic-assault, vehicles.damage-results]
+    notes:
+      - Two Dreadnought close combat weapons (the extra Attack is in the profile); the Harvester is built into one of them.
+      - The Mawcannon has only the Vomit profile unless Phlegm and/or Tongue are bought; both may be bought.
+      - With more than one profile the player declares which one before firing. One 'weapon destroyed' result on the cannon removes all its profiles.
+      - The 4th edition 'Crew Shaken' and 'Crew Stunned' results are the ones ignored.
+      - The entry does not print a Strength for the close combat weapons beyond S 6 on the profile; the rulebook's Dreadnought close combat weapon rules apply.
+
+  - id: daemon-prince
+    name: Daemon Prince of Chaos
+    slot: Heavy Support
+    page: 87
+    rules_page: 46
+    chaos_god: undivided
+    chaos_god_note: Takes the god of its Mark if it buys one.
+    unit_type: monstrous-creature
+    unit_type_note: Moves as jump infantry if it buys Daemonic Flight.
+    profiles:
+      - {name: Daemon Prince, points: 80, WS: 7, BS: 5, S: 5, T: 5, W: 4, I: 5, A: 4, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - id: gifts
+        kind: add
+        who: all
+        multiple: true
+        text: May have any of the following
+        choices: [{item: daemonic-flight, points: 60}, {item: iron-hide, points: 30}, {item: instrument-of-chaos, points: 5}, {item: unholy-might, points: 20}]
+      - id: mark
+        kind: add
+        who: all
+        text: May have one of the following
+        choices:
+          - {item: mark-of-khorne, points: 15, stat_set: {A: 5}}
+          - {item: mark-of-slaanesh, points: 10, stat_set: {I: 6}}
+          - {item: mark-of-nurgle, points: 30, stat_set: {T: 6}}
+          - {item: mark-of-tzeentch, points: 25, stat_set: {Sv: "4+"}}
+      - id: gifts-of-tzeentch
+        kind: add
+        who: all
+        multiple: true
+        requires: {option: mark, choice: mark-of-tzeentch}
+        text: Models with the Mark of Tzeentch may have any of the following
+        choices: [{item: master-of-sorcery, points: 10}, {item: soul-devourer, points: 10}, {item: bolt-of-tzeentch, points: 35}]
+      - id: gifts-of-khorne
+        kind: add
+        who: all
+        multiple: true
+        requires: {option: mark, choice: mark-of-khorne}
+        text: Models with the Mark of Khorne may have any of the following
+        choices: [{item: blessing-of-the-blood-god, points: 10}, {item: death-strike, points: 20}]
+      - id: gifts-of-slaanesh
+        kind: add
+        who: all
+        multiple: true
+        requires: {option: mark, choice: mark-of-slaanesh}
+        text: Models with the Mark of Slaanesh may have any of the following
+        choices: [{item: aura-of-acquiescence, points: 5}, {item: soporific-musk, points: 20}, {item: transfixing-gaze, points: 10}, {item: pavane-of-slaanesh, points: 30}]
+      - id: gifts-of-nurgle
+        kind: add
+        who: all
+        multiple: true
+        requires: {option: mark, choice: mark-of-nurgle}
+        text: Models with the Mark of Nurgle may have any of the following
+        choices: [{item: cloud-of-flies, points: 5}, {item: noxious-touch, points: 10}, {item: aura-of-decay, points: 20}]
+      - id: ranged-gifts
+        kind: add
+        who: all
+        max_choices: 1
+        max_choices_if: {option: mark, choice: mark-of-tzeentch, max_choices: 2}
+        excludes: {option: mark, choice: mark-of-khorne}
+        text: "Models that do not have the Mark of Khorne may also have one of the following (models with the Mark of Tzeentch may have up to two)"
+        choices: [{item: daemonic-gaze, points: 20}, {item: breath-of-chaos, points: 30}, {item: boon-of-mutation, points: 30}]
+    rules: [cd4.daemon, cd4.marks-of-chaos, unit-types.monstrous-creatures]
+    notes:
+      - A Heavy Support choice in this list, not HQ, and not an independent character.
+      - No Daemonic Gifts are included in the 80 points.
+      - An unmarked Daemon Prince may still take one of the three ranged gifts; only the Mark of Khorne bars them.
+      - A Khorne-marked Prince may still buy Death Strike (a ranged weapon) from the Khorne list.

@@ -1,0 +1,55 @@
+# Black Templars transport vehicles (Codex Black Templars 4th ed, p. 38). Numbers read from page images.
+# Dedicated transports use no Force Organisation slot and may only carry the unit they were bought with.
+# The Land Raider Crusader (units-heavy-support.yaml) may also be bought as a transport; see bt4.transport-vehicles.
+units:
+  - id: rhino
+    name: Rhino
+    title: "Rhino (Codex Black Templars 4th ed.)"
+    slot: Transport
+    page: 38
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: One Initiate, transport: 10, fire_points: 2, access_points: "One hatch on each side of the hull and a rear ramp"}
+    equipment: [storm-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, power-of-the-machine-spirit, searchlight, smoke-launchers]}
+    notes:
+      - Carries up to 10 Space Marines; may not carry Terminators.
+      - Fire points are the top hatch; up to two models may fire from it.
+      - The Rhino entry alone says its upgrades are priced in 'the Space Marines Armoury'; every other entry says the Black Templars Armoury, and this book's own vehicle upgrade list (p. 26) is used.
+    rules: [bt4.transport-vehicles, bt4.rhino-repair]
+    unit_rules:
+      - id: bt4.rhino-repair
+        title: Repair
+        page: 38
+        summary: An immobilised Rhino may attempt a repair in later turns instead of shooting; roll a D6 in the Shooting phase and on a 6 it is free to move in its next turn.
+
+  - id: razorback
+    name: Razorback
+    title: "Razorback (Codex Black Templars 4th ed.)"
+    slot: Transport
+    page: 38
+    unit_type: vehicle
+    vehicle: {points: 70, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: One Initiate, transport: 6, fire_points: 0, access_points: "One hatch on each side of the hull and a rear ramp"}
+    equipment: [twin-linked-heavy-bolter]
+    options:
+      - {id: lascannon-turret, kind: swap, gives_up: [twin-linked-heavy-bolter], takes: [twin-linked-lascannon], points: 20}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, power-of-the-machine-spirit, searchlight, smoke-launchers]}
+    notes:
+      - Carries up to 6 Space Marines; may not carry Terminators.
+    rules: [bt4.transport-vehicles]
+
+  - id: drop-pod
+    name: Drop Pod
+    title: "Drop Pod (Codex Black Templars 4th ed.)"
+    slot: Transport
+    page: 38
+    unit_type: vehicle
+    vehicle: {points: 30, front: 12, side: 12, rear: 12, BS: 2, type: [immobile, open-topped], crew: None, fire_points: 0, access_points: "Open-topped"}
+    equipment: [storm-bolter, power-of-the-machine-spirit]
+    options:
+      - {id: deathwind, kind: swap, gives_up: [storm-bolter], takes: [deathwind-launcher], points: 20, unclear: true, note: "The book says the pod 'can be upgraded to carry' the launcher; whether it replaces the storm bolter is not stated. Recorded as a swap, as in the Space Marines list."}
+    notes:
+      - Carries up to 10 Space Marines, 5 Terminators or 1 Dreadnought. Passengers who disembark may not re-embark.
+      - Always has Power of the Machine Spirit, included in its cost, and may fire in the turn it lands.
+      - Assault squads may not take drop pods (p. 22).
+    rules: [bt4.drop-pod-assault, bt4.transport-vehicles, vehicles.open-topped]

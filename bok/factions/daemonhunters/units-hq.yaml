@@ -1,0 +1,141 @@
+# Daemonhunters HQ (Codex Daemonhunters, pp. 13-15, 22-23). All numbers read from page images
+# and cross-checked against the summary on p. 64.
+units:
+  - id: inquisitor-lord
+    name: Ordo Malleus Inquisitor Lord
+    slot: HQ
+    limit: "0-1"
+    page: 22
+    unit_type: infantry
+    profiles:
+      - {name: Inquisitor Lord, points: 45, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: retinue, kind: retinue, required: true, choices: [{unit: inquisitorial-retinue, size: {min: 3, max: 12}}]}
+      - {id: psychic-powers, kind: psychic, text: "May buy one power from the Ordo Malleus list, plus one more for each Familiar in his retinue."}
+    rules: [characters.types, characters.retinues, characters.psychic-powers, dh.henchmen, dh.iron-will]
+    notes:
+      - The Lord must be accompanied by a retinue of 3-12 Henchmen. Lord and retinue are one unit and one HQ choice.
+      - He only acts as an independent character once his retinue has been destroyed.
+      - The profile shows a 3+ save although the entry lists no equipment; what armour that represents is not stated on the surviving pages.
+      - Coteaz does not count against the 0-1 limit (Q&A).
+    unit_rules:
+      - id: dh.iron-will
+        title: Iron Will
+        page: 22
+        summary: The Inquisitor Lord, and any unit he has joined, may choose to pass or to fail any Morale check or Pinning test, even one that would normally fail automatically.
+
+  - id: grey-knight-hero
+    name: Grey Knight Hero
+    slot: HQ
+    limit: "0-1"
+    page: 23
+    unit_type: infantry
+    profiles:
+      - {name: Grand Master, points: 145, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "2+", Inv: "5+"}
+      - {name: Brother-Captain, points: 61, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "2+", Inv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [nemesis-force-weapon, storm-bolter, terminator-armour]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: retinue, kind: retinue, choices: [{unit: grey-knight-terminators, variant: retinue, size: {min: 3, max: 9}}]}
+      - {id: psychic-power, kind: psychic, text: "May buy one power from the Ordo Malleus list."}
+    rules: [characters.types, characters.retinues, characters.psychic-powers, dh.grey-knights, usr.fearless, dh.gk-deep-strike, dh.aegis, dh.shrouding, dh.rites-of-exorcism, dh.daemonic-infestation]
+    notes:
+      - Already wears Terminator armour; its +1 Attack, 2+ save and 5+ invulnerable save are in the profile.
+      - A retinue of 3-9 Grey Knight Terminators (without their usual Brother-Captain) is part of the same HQ choice. If he takes one he must join it, and is an independent character again only if it is destroyed.
+      - A Grand Master's Nemesis force weapon is a power weapon and a force weapon; a Brother-Captain's is a power weapon only.
+      - Brother-Captain Stern does not count against the 0-1 limit (Q&A).
+
+  - id: inquisitorial-retinue
+    name: Inquisitor's Retinue (Henchmen)
+    title: "Inquisitor's Retinue (Henchmen) (Codex Daemonhunters)"
+    slot: HQ
+    slot_note: Taken with an Inquisitor Lord (HQ) or an Inquisitor (Elites); counts as part of that character's Force Organisation choice.
+    page: "13-15, 22"
+    unit_type: infantry
+    profiles:                      # one profile per Henchman type; the price is per model
+      - {name: Familiar, points: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 14}
+      - {name: Hierophant, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 14}
+      - {name: Acolyte, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 14}
+      - {name: Warrior, points: 10, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+", page: 15}
+      - {name: Sage, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 15}
+      - {name: Mystic, points: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 15}
+    size: {min: 0, max: 12, text: "3-12 Henchmen for an Inquisitor Lord, 0-6 for an Inquisitor"}
+    composition:                   # extra structure: a mixed unit built from typed models
+      max_per_type: 3
+      size_by_leader:
+        inquisitor-lord: {min: 3, max: 12}
+        inquisitor: {min: 0, max: 6}
+        coteaz: {min: 0, max: 15, max_per_type: 4}
+      types:
+        - profile: Familiar
+          models: [Cherubim, Servo-skull, Psyber-eagle]
+          equipment: [close-combat-weapon]
+          leader_bonus: {I: 1}
+          effect: With one or more Familiars the Inquisitor has +1 Initiative. Each Familiar lets him buy one more psychic power, though he still uses only one per turn.
+          points: ["If the Inquisitor is removed, his Familiars are removed too.", "Losing a Familiar does not take away the powers bought."]
+        - profile: Hierophant
+          models: [Castigator, Ecclesiarchy Priest, Exorcist]
+          equipment: [laspistol, close-combat-weapon]
+          leader_bonus: {Ld: 1, Ld_max: 10}
+          effect: With one or more Hierophants the Inquisitor has +1 Leadership, to a maximum of 10. Daemons assaulting the unit roll their assault distance as if in difficult ground.
+          points: ["With two or more Hierophants, Daemons within 6\" of the unit suffer -1 Leadership on top of other modifiers."]
+        - profile: Acolyte
+          models: [Interrogator, Explicator]
+          equipment: [laspistol, close-combat-weapon]
+          effect: When the Inquisitor suffers a wound, it may be passed to an Acolyte before any save is rolled.
+          points: ["One wound per Acolyte from a single set of attacks (Q&A).", "Each Acolyte may take up to 15 points of equipment from the Armoury."]
+        - profile: Warrior
+          models: [Imperial Guard Veteran, Combat-Servitor, Gun-Servitor]
+          equipment: [hellgun, targeter, frag-grenades, krak-grenades]
+          leader_bonus: {WS: 1}
+          effect: With any Warriors in the retinue the Inquisitor has +1 Weapon Skill. Every Warrior has BS 4 and a 4+ save.
+          points: ["Veteran, Combat-Servitor and Gun-Servitor are one Henchman type: three Warriors at most in total (Q&A)."]
+        - profile: Sage
+          models: [Autosavant, Lexmechanic, Calculus Logi]
+          equipment: [laspistol, close-combat-weapon]
+          leader_bonus: {BS: 1}
+          effect: With a Sage the Inquisitor has +1 Ballistic Skill.
+          points: ["With more than one Sage, the Inquisitor or one member of the retinue may re-roll one failed roll to hit each Shooting phase, keeping the second result."]
+        - profile: Mystic
+          models: [Astropath, Warp-Seer, Sanctioned Psyker]
+          equipment: [laspistol, close-combat-weapon]
+          effect: When a unit of Daemons, a Greater Daemon or any Deep Striking unit arrives within 4D6" of the Inquisitor (roll for each arrival), he and his retinue may shoot at it at once, before it moves, counting as stationary.
+          points: ["With two or more Mystics he may instead give that free shot to one unit that has a model within 12\" of him.", "It works on every such arrival, every time (Q&A)."]
+    equipment: []                  # varies by type; see composition
+    options:
+      - id: veteran-weapon
+        kind: swap
+        who: {profile: Warrior, variant: Imperial Guard Veteran, each: true}
+        gives_up: [hellgun]
+        choices:
+          - {items: [hellpistol, close-combat-weapon], points: 0}
+          - {item: shotgun, points: 0}
+          - {item: flamer, points: 5}
+          - {item: plasma-gun, points: 10}
+          - {item: meltagun, points: 10}
+          - {item: grenade-launcher, points: 10}
+      - {id: combat-servitor, kind: swap, who: {profile: Warrior, variant: Combat-Servitor, each: true}, required: true, gives_up: [hellgun], takes: [power-fist, close-combat-weapon], points: 15}
+      - id: gun-servitor-weapon
+        kind: swap
+        who: {profile: Warrior, variant: Gun-Servitor, each: true}
+        required: true
+        gives_up: [hellgun]
+        choices:
+          - {item: multi-melta, points: 25}
+          - {item: heavy-bolter, points: 15}
+          - {item: plasma-cannon, points: 35, limit_per_unit: 1}
+      - {id: acolyte-equipment, kind: armoury, who: {profile: Acolyte, each: true}, points_cap: 15}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10, counting: the Inquisitor}}
+      - {unit: land-raider, points: 250, requires: {size_max: 10, counting: the Inquisitor}}
+      - {unit: chimera, points: 70, requires: {size_max: 12, counting: the Inquisitor}}
+    rules: [dh.henchmen, dh.transports, characters.retinues]
+    notes:
+      - A Warrior costs 10 points before the weapon change its variant must or may make; a Combat-Servitor is therefore 25 and a Gun-Servitor 25, 35 or 45.
+      - At most one Gun-Servitor in a retinue may carry the plasma cannon.
+      - An Inquisitor in Terminator armour cannot ride in a Rhino and takes two places in a Chimera or Land Raider.
+      - Henchman miniatures are abstract; their modelled weapons have no rules beyond those listed (Q&A).

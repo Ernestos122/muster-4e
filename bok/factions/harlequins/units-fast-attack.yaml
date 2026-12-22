@@ -1,0 +1,43 @@
+# Harlequins Fast Attack (Harlequins list, p. 9). All numbers read from the page image and checked against the p. 12 summary.
+units:
+  - id: harlequin-jetbike-squad
+    name: Harlequin Jetbike Squad
+    slot: Fast Attack
+    page: 9
+    unit_type: jetbike
+    profiles:
+      - {name: Harlequin Jetbike, points: 45, WS: 5, BS: 3, S: 3, T: "3(4)", W: 1, I: 6, A: 2, Ld: 9, Sv: "-/3+", summary_Ld: 10, unclear: true, note: "The entry on p. 9 prints Leadership 9; the summary on p. 12 prints Leadership 10. Reading used: 9, from the army list entry."}
+      - {name: Troupe leader, points: 15, points_is_upgrade: true, upgrade_of: Harlequin Jetbike, WS: 6, BS: 4, S: 3, T: "3(4)", W: 1, I: 6, A: 2, Ld: 9, Sv: "-/3+", summary_Ld: 10, unclear: true, note: "The entry on p. 9 prints Leadership 9; the summary on p. 12 prints Leadership 10. Reading used: 9, from the army list entry."}
+    size: {min: 3, max: 10, text: "3-10 Harlequins on Eldar jetbikes", printed_text: "consists of 3 and 10 Harlequins"}
+    equipment: [close-combat-weapon, twin-linked-shuriken-catapults, eldar-jetbike]
+    options:
+      - {id: shuriken-pistol, kind: add, who: any, takes: [shuriken-pistol], points_per_model: 2}
+      - id: bike-weapon
+        kind: swap
+        who: {models: 3, ratio: "1 model in every 3"}
+        gives_up: [twin-linked-shuriken-catapults]
+        choices: [{item: fusion-gun, points: 5}, {item: shuriken-cannon, points: 10}]
+      - id: close-combat-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [close-combat-weapon]
+        choices: [{item: harlequins-kiss, points: 10}, {item: power-weapon, points: 12}]
+      - {id: troupe-leader, kind: upgrade, who: {models: 1}, becomes: Troupe leader, points: 15}
+      - {id: leader-armoury, kind: armoury, who: {named: Troupe leader}, lists: [single_handed_weapons, wargear], requires: {option: troupe-leader}}
+    rules: [unit-types.jetbikes, hq.mounted-on-jetbikes, hq.jetbike-holofields, hq.holo-suit, hq.mask-of-fear, hq.dispersed-formation]
+    unit_rules:
+      - id: hq.mounted-on-jetbikes
+        title: Mounted on jetbikes
+        summary: A Harlequin jetbike squad does not get the Flip Belts or Fleet of Foot rules.
+      - id: hq.jetbike-holofields
+        title: Holofields
+        summary: The bike's holofield covers bike and rider. Against each hit the jetbiker uses either the 4+ holo-suit save or the bike's 3+ armour save, never both.
+        see_also: [hq.holo-suit, shooting.one-save]
+    notes:
+      - "The size line prints '3 and 10'; read as between 3 and 10."
+      - "Sv is printed as -/3+: no armour of the rider's own, 3+ from the jetbike."
+      - "The summary prints Toughness 4, the mounted value of the entry's 3(4)."
+      - The twin-linked shuriken catapults are on the bike. A squad of 3-5 may change one bike's weapon, 6-8 two, 9-10 three.
+      - "Squad prices on bikes are double the Troupe's: Harlequin's Kiss +10, power weapon +12."
+      - No grenade options are printed for this squad.
+      - Eldar jetbikes may always move 6" in the Assault phase (eldar-jetbike in wargear.yaml).

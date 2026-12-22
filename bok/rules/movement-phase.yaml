@@ -1,0 +1,87 @@
+# BOK rules reference: Movement Phase (Warhammer 40,000 4th edition)
+# Written for infantry; other unit types modify these rules (see unit-types and vehicles).
+
+chapter:
+  id: movement
+  title: Movement Phase
+  source: {book: core-rulebook-4e, pages: "15-17"}
+
+rules:
+  - id: movement.summary
+    title: Moving units
+    page: 15
+    summary: In your Movement phase you may move any, all or none of your units, one unit at a time.
+    points:
+      - Finish one unit's move before starting the next. Once you start another unit, earlier moves cannot be changed.
+      - A unit that stays still usually shoots better.
+    see_also: [shooting.moving-and-shooting]
+
+  - id: movement.distance
+    title: Movement distance
+    page: 15
+    summary: Infantry move up to 6".
+    points:
+      - A model may not move through a friendly model, or through a gap between friendly models narrower than its own base.
+      - In the Movement phase a model may not move within 1" of an enemy model (wrecked vehicles are ignored). Contact with the enemy is only made in the Assault phase.
+      - A unit moves at the speed of its slowest model.
+      - Models may turn freely while moving; infantry facing does not matter.
+
+  - id: movement.coherency
+    title: Unit coherency
+    page: "15-16"
+    summary: After moving, a unit's models must form a chain with no more than 2" between one model and the next.
+    points:
+      - A unit that has lost coherency (usually through casualties) must move to restore it in its next Movement phase.
+      - If it cannot restore coherency, it may not shoot or launch an assault until it has.
+      - A unit that cannot move in its next turn restores coherency at the first opportunity.
+
+  - id: movement.random
+    title: Random and compulsory movement
+    page: 16
+    summary: Units forced to move, or given extra random movement (usually D6" or 2D6"), still obey terrain rules unless their own rules say otherwise.
+    points:
+      - A random move slowed by difficult terrain is halved, rounding up, unless specified otherwise.
+
+  - id: movement.terrain
+    title: Terrain types
+    page: "16-17"
+    summary: All terrain is clear, difficult or impassable; agree the class of every feature with your opponent before the game.
+    table:
+      columns: [class, effect, examples]
+      rows:
+        - [Clear, "No penalty", "Fields, grass, desert, ash wastes, gentle hills"]
+        - [Difficult, "Slows movement; may also be dangerous", "Jungle, woods, ruins, scrub, rocky outcrops, marsh, low walls, hedges, steep hills, shallow water"]
+        - [Impassable, "No movement through it", "Deep water, lava, fully enclosed buildings, towering cliffs"]
+    points:
+      - One feature can be classed differently in different parts (a ruin that is difficult, with an intact tower that is impassable).
+      - Models may only be placed in impassable terrain if a special rule allows it, they can fly over it like a skimmer, or both players agree.
+
+  - id: movement.area-terrain
+    title: Area Terrain
+    page: 17
+    summary: Area Terrain is defined by its boundary and a height class (Size 1 to 3), not by the exact scenery pieces placed inside it.
+    points:
+      - Scenery inside the boundary can be moved aside to place models.
+      - The feature's Size decides who can see over it.
+    see_also: [shooting.area-terrain, core.model-height, shooting.cover-saves]
+
+  - id: movement.difficult-terrain
+    title: Difficult Terrain test
+    page: 17
+    summary: An infantry unit moving into, through or out of difficult terrain rolls two D6 and may move up to the higher result in inches.
+    points:
+      - A unit starting outside the terrain that rolls too low to reach it still only moves the distance rolled.
+      - After rolling you need not move at all, but the unit counts as having moved for shooting once the dice are rolled.
+      - Some units roll extra dice or re-roll; their own rules say so.
+    see_also: [usr.move-through-cover]
+
+  - id: movement.up-and-down
+    title: Moving up and down
+    page: 17
+    summary: A unit may travel up or down the same distance it moves along (move 6" into a building and it may also be placed 6" up).
+
+  - id: movement.dangerous-terrain
+    title: Dangerous Terrain test
+    page: 17
+    summary: Roll a D6 for every model moving through dangerous terrain; each roll of 1 inflicts a wound with no save of any kind.
+    see_also: [unit-types.bikes, unit-types.jump-infantry, vehicles.terrain]

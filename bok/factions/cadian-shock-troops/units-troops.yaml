@@ -1,0 +1,99 @@
+# Cadian Shock Troops Troops (Codex Eye of Terror, pp. 37 and 39). Numbers read from the page images
+# (150 dpi; tables and option lines re-read at 220 dpi).
+# Infantry squads and Armoured Fist squads are the parent entries unchanged, apart from the army-wide
+# Sharpshooters option (faction.yaml, army_wide_options).
+units:
+  - id: infantry-platoon
+    name: Infantry Platoon
+    title: "Infantry Platoon (Codex Eye of Terror)"
+    slot: Troops
+    limit: "1+"
+    page: 37
+    inherits: infantry-platoon
+    replaces_parent: true
+    changes:
+      limit: "1+"
+      options_added:
+        - {id: iron-discipline, kind: skill, who: {named: Lieutenant}, takes: [iron-discipline], points: 5, rule: cad.iron-discipline}
+        - {id: sharpshooters, kind: skill, who: all, takes: [sharpshooters], points: 10, points_basis: squad, rule: cad.sharpshooters, note: "For the Command Section; each Infantry squad buys its own"}
+      rules_added: [cad.iron-discipline, cad.psyker-advisors]
+      unlocks: [{unit: youth-army-platoon, max: 1}]
+    notes:
+      - At least one Infantry Platoon in every Cadian army.
+      - Each Infantry Platoon allows one Youth Army Platoon, as well as the one Armoured Fist squad the parent allows.
+      - After the Command HQ, Sanctioned Psykers go to Platoon HQ squads before any other squad.
+
+  - id: kasrkin-squad
+    name: Kasrkin Squad
+    slot: Troops
+    limit: "0-3"
+    page: 39
+    unit_type: infantry
+    profiles:
+      - {name: Veteran Kasrkin Sergeant, points: 16, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "4+"}
+      - {name: Kasrkin, points: 10, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 5, max: 10, text: "Veteran Sergeant and 4-9 Kasrkin"}
+    composition:
+      - {profile: Veteran Kasrkin Sergeant, min: 1, max: 1}
+      - {profile: Kasrkin, min: 4, max: 9}
+    equipment: [hellgun, krak-grenades, frag-grenades]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Veteran Kasrkin Sergeant}, gives_up: [hellgun], takes: [hellpistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        applies_to: Kasrkin
+        gives_up: [hellgun]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: grenade-launcher, points: 8}]
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4}
+      - {id: vox-operator, kind: upgrade, who: {models: 1}, becomes: Vox Operator, takes: [comm-link], points: 5}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Veteran Kasrkin Sergeant}, wargear_points_cap: 50, note: "The 50-point cap is the parent Armoury's; this book prints no figure"}
+    transport:
+      - {unit: chimera, points: 70}
+    rules: [cad.kasrkin, cad.psyker-advisors]
+    notes:
+      - Up to three of these squads in the army, each a Troops choice.
+      - "Cheaper than the parent Storm Troopers (12 and 22 points) and of variable size, but the entry gives no Infiltrate, no Deep Strike and no targeters. The 4+ save is in the profile; carapace armour is not named."
+      - A squad costs 56 to 106 points before options.
+      - The comm-link is the parent item; this entry also calls it a vox-caster.
+      - Sharpshooters would do nothing here (BS 4).
+
+  - id: youth-army-platoon
+    name: Youth Army Platoon
+    slot: Troops
+    limit_per: {unit: infantry-platoon, max: 1, text: "Up to one Youth Army Platoon for each Infantry Platoon in the army"}
+    page: 39
+    unit_type: infantry
+    squad_points: 40
+    platoon_as_one_unit: true
+    profiles:
+      - {name: Cadet, points: 0, included: true, points_equivalent: 4, WS: 2, BS: 2, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 5, Sv: "5+", printed: {points: "-"}}
+    size: {min: 20, max: 50, step: 10, squads: {min: 2, max: 5, models_each: 10, points_each: 40}, text: "2-5 squads of 10 Cadets at 40 points per squad, plus weapons; the whole platoon is one unit of 20-50 models"}
+    equipment: [lasgun]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 1, per: squad}
+        gives_up: []
+        gives_up_note: Not stated in the book.
+        choices: [{item: flamer, points: 9}, {item: grenade-launcher, points: 12}]
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, per: squad, forms: heavy-weapon-crew}
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: autocannon, points: 20}]
+    rules: [cad.youth-army, cad.youth-army-platoon, ig3.heavy-weapon-teams]
+    unit_rules:
+      - id: cad.youth-army-platoon
+        title: Youth Army Platoon
+        page: 39
+        summary: A platoon of two to five ten-strong Cadet squads that fights as one single unit of 20 to 50 models. The squads matter only for counting how many special and heavy weapons the platoon may carry.
+        points:
+          - At most one Youth Army Platoon for each ordinary Infantry Platoon in the army.
+          - Youth Army Platoons are ignored when working out how many Armoured Fist squads may be fielded.
+        see_also: [ig3.infantry-platoons, core.units]
+    notes:
+      - Each platoon is one Troops choice and, unlike an Infantry Platoon, one unit on the table.
+      - "Per ten Cadets: one flamer or grenade launcher, and one two-man heavy weapons team."
+      - No sergeants, officers, grenades, comm-links or transport are printed. Leadership 5.
+      - The entry does not say whether Cadets may borrow an Officer's Leadership; the parent rule covers any Imperial Guard squad within 12".
+      - Sharpshooters would do nothing here (BS 2).

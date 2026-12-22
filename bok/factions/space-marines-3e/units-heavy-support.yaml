@@ -1,0 +1,94 @@
+# Space Marines Heavy Support (Codex Space Marines 3rd ed, pp. 14-15). All numbers read from page images
+# (170 dpi) and checked against the summary on p. 15.
+_all_upgrades: &all_upgrades [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]
+units:
+  - id: devastator-squad
+    name: Devastator Squad
+    title: "Devastator Squad (Codex Space Marines 3rd ed.)"
+    slot: Heavy Support
+    page: 14
+    unit_type: infantry
+    profiles:
+      - {name: Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+15", upgrade_cost: 15, upgrade_only: true, upgrade_of: Sergeant, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 4}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: lascannon, points: 35}, {item: multi-melta, points: 35}, {item: plasma-cannon, points: 35}]
+      - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 15, unlocks: armoury}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+      - {unit: razorback, points: 70, requires: {size_max: 6}}
+    rules: [usr.and-they-shall-know-no-fear, sm3.veteran-sergeants, sm3.squad-weapons, sm3.transporting-troops, sm3.drop-pods]
+    notes:
+      - No grenade options are printed for this squad.
+      - Transport size limits are the vehicles' printed capacities (p. 11).
+
+  - id: predator-annihilator
+    name: Predator Annihilator
+    title: "Predator Annihilator (Codex Space Marines 3rd ed.)"
+    slot: Heavy Support
+    page: 14
+    unit_type: vehicle
+    vehicle: {points: 120, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [twin-linked-lascannon]
+    options:
+      - {id: sponsons, kind: add, choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [lascannon, lascannon], points: 25}]}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+
+  - id: predator-destructor
+    name: Predator Destructor
+    title: "Predator Destructor (Codex Space Marines 3rd ed.)"
+    slot: Heavy Support
+    page: 14
+    unit_type: vehicle
+    vehicle: {points: 100, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [autocannon]
+    options:
+      - {id: sponsons, kind: add, choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [lascannon, lascannon], points: 25}]}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+
+  - id: vindicator
+    name: Vindicator
+    title: "Vindicator (Codex Space Marines 3rd ed.)"
+    slot: Heavy Support
+    page: 14
+    unit_type: vehicle
+    vehicle: {points: 120, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [demolisher-cannon, storm-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    notes:
+      - The demolisher cannon is hull-mounted; the entry points to the 3rd edition rulebook's Ordnance section for its rules.
+
+  - id: land-raider
+    name: Land Raider
+    title: "Land Raider (Codex Space Marines 3rd ed.)"
+    slot: Heavy Support
+    page: 15
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Space Marines, transport: 10, transport_note: "10 Space Marines or 5 Space Marine Terminators"}
+    equipment: [twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-lascannon]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    notes:
+      - A Command squad may buy one as its transport for +250 points (p. 8). No other squad entry offers it, including the Terminator squads.
+      - This book gives the Land Raider no machine spirit rule and prints no access points.
+
+  - id: whirlwind
+    name: Whirlwind
+    title: "Whirlwind (Codex Space Marines 3rd ed.)"
+    slot: Heavy Support
+    page: 15
+    unit_type: vehicle
+    vehicle: {points: 75, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [whirlwind-multiple-missile-launcher]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    notes:
+      - The launcher is turret-mounted; the entry points to the Whirlwind entry in the 3rd edition rulebook's Ordnance section. One missile type only.

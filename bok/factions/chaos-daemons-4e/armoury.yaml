@@ -1,0 +1,145 @@
+# Codex Chaos Daemons (2008) has NO armoury: every Daemonic Gift is priced inside a unit's own army list entry
+# (pp. 78-87), and the same gift costs different amounts for different Daemons. This file gathers every price
+# in one table so the builder has one place to look. All costs read from the army list page images.
+page: null
+rules:
+  armoury: none                    # no model has general armoury access
+  wargear_points_cap: null
+  not_psychic_powers: true         # p. 73: gifts are the equivalent of weapons and wargear
+  greater_daemons: "may have any of the gifts in their entry"
+  heralds: "may have one steed and up to three of the gifts in their entry ('may have three of the following')"
+  squads: "each priced gift goes to one model; 'gift another model' means a different model from the earlier ones"
+  daemon_prince: "see daemon_prince_gifts"
+
+# gift id -> price for each entry that can BUY it. `included` = entries that have it at no extra cost.
+# Keys are unit ids. A gift never bought (only ever included) has an empty `prices`.
+gift_prices:
+  # Gifts of Chaos
+  - id: boon-of-mutation
+    prices: {lord-of-change: 30, herald-of-tzeentch: 30, daemon-prince: 30}
+    included: [fateweaver, the-blue-scribes]
+  - id: breath-of-chaos
+    prices: {great-unclean-one: 30, lord-of-change: 30, herald-of-tzeentch: 30, herald-of-nurgle: 30, daemon-prince: 30}
+    included: [flamers-of-tzeentch, kugath, fateweaver, the-blue-scribes, skarbrand]
+  - id: chaos-icon
+    prices: {herald-of-khorne: 25, herald-of-tzeentch: 25, herald-of-nurgle: 25, herald-of-slaanesh: 25, bloodcrushers-of-khorne: 25, bloodletters-of-khorne: 25, daemonettes-of-slaanesh: 25, plaguebearers-of-nurgle: 25, pink-horrors-of-tzeentch: 25, seekers-of-slaanesh: 25}
+    included: []
+  - id: iron-hide
+    prices: {herald-of-khorne: 15, daemon-prince: 30}
+    included: [bloodthirster, bloodcrushers-of-khorne, skarbrand, skulltaker]
+    note: "Also granted by a Juggernaut or Chariot of Khorne."
+  - id: daemonic-flight
+    prices: {daemon-prince: 60}
+    included: [bloodthirster, lord-of-change, fateweaver]
+  - id: daemonic-gaze
+    prices: {keeper-of-secrets: 15, herald-of-slaanesh: 15, daemon-prince: 20}
+    included: [lord-of-change, herald-of-tzeentch, fateweaver, the-blue-scribes]
+  - id: unholy-might
+    prices: {keeper-of-secrets: 15, great-unclean-one: 15, bloodthirster: 20, herald-of-khorne: 15, herald-of-nurgle: 10, herald-of-slaanesh: 10, fiends-of-slaanesh: 10, screamers-of-tzeentch: 5, daemon-prince: 20}
+    included: []
+  - id: instrument-of-chaos
+    prices: {keeper-of-secrets: 5, great-unclean-one: 5, bloodthirster: 5, lord-of-change: 5, bloodcrushers-of-khorne: 5, bloodletters-of-khorne: 5, daemonettes-of-slaanesh: 5, plaguebearers-of-nurgle: 5, pink-horrors-of-tzeentch: 5, seekers-of-slaanesh: 5, daemon-prince: 5}
+    included: [the-masque, karanak, skarbrand]
+  # Gifts of Khorne
+  - id: blessing-of-the-blood-god
+    prices: {bloodthirster: 5, herald-of-khorne: 5, daemon-prince: 10}
+    included: [flesh-hounds-of-khorne, skulltaker, karanak]
+    daemon_prince_requires: mark-of-khorne
+  - id: death-strike
+    prices: {bloodthirster: 20, herald-of-khorne: 15, daemon-prince: 20}
+    included: []
+    daemon_prince_requires: mark-of-khorne
+  - id: fury-of-khorne
+    prices: {herald-of-khorne: 10, bloodcrushers-of-khorne: 10, bloodletters-of-khorne: 10, flesh-hounds-of-khorne: 10}
+    included: [skulltaker, karanak]
+  - id: hellblade
+    prices: {}
+    included: [bloodletters-of-khorne, herald-of-khorne, bloodcrushers-of-khorne, skulltaker]
+  # Gifts of Tzeentch
+  - id: bolt-of-tzeentch
+    prices: {herald-of-tzeentch: 30, flamers-of-tzeentch: 30, pink-horrors-of-tzeentch: 10, daemon-prince: 35}
+    included: [lord-of-change, fateweaver, the-blue-scribes]
+    daemon_prince_requires: mark-of-tzeentch
+  - id: master-of-sorcery
+    prices: {lord-of-change: 10, herald-of-tzeentch: 5, daemon-prince: 10}
+    included: [fateweaver, the-blue-scribes]
+    daemon_prince_requires: mark-of-tzeentch
+  - id: soul-devourer
+    prices: {herald-of-tzeentch: 20, daemon-prince: 10}
+    included: [lord-of-change, fateweaver]
+    daemon_prince_requires: mark-of-tzeentch
+  - id: warpfire
+    prices: {}
+    included: [pink-horrors-of-tzeentch, flamers-of-tzeentch, the-changeling, the-blue-scribes]
+  - id: we-are-legion
+    prices: {lord-of-change: 40, herald-of-tzeentch: 10}
+    included: [fateweaver, the-blue-scribes, the-masque]
+  # Gifts of Slaanesh
+  - id: aura-of-acquiescence
+    prices: {daemon-prince: 5}
+    included: [keeper-of-secrets, daemonettes-of-slaanesh, herald-of-slaanesh, seekers-of-slaanesh, the-masque]
+    daemon_prince_requires: mark-of-slaanesh
+  - id: pavane-of-slaanesh
+    prices: {keeper-of-secrets: 25, herald-of-slaanesh: 20, daemon-prince: 30}
+    included: [the-masque, the-blue-scribes]
+    daemon_prince_requires: mark-of-slaanesh
+  - id: rending-claws
+    prices: {}
+    included: [daemonettes-of-slaanesh, herald-of-slaanesh, fiends-of-slaanesh, seekers-of-slaanesh, the-masque]
+  - id: soporific-musk
+    prices: {keeper-of-secrets: 20, herald-of-slaanesh: 15, daemon-prince: 20}
+    included: [fiends-of-slaanesh, the-masque]
+    daemon_prince_requires: mark-of-slaanesh
+  - id: transfixing-gaze
+    prices: {keeper-of-secrets: 10, herald-of-slaanesh: 5, daemonettes-of-slaanesh: 5, seekers-of-slaanesh: 5, daemon-prince: 10}
+    included: []
+    daemon_prince_requires: mark-of-slaanesh
+  # Gifts of Nurgle
+  - id: aura-of-decay
+    prices: {great-unclean-one: 20, herald-of-nurgle: 15, daemon-prince: 20}
+    included: [kugath, epidemius, the-blue-scribes]
+    daemon_prince_requires: mark-of-nurgle
+  - id: cloud-of-flies
+    prices: {great-unclean-one: 5, herald-of-nurgle: 5, daemon-prince: 5}
+    included: [kugath, epidemius]
+    daemon_prince_requires: mark-of-nurgle
+  - id: noxious-touch
+    prices: {herald-of-nurgle: 10, beasts-of-nurgle: 10, plaguebearers-of-nurgle: 10, daemon-prince: 10}
+    included: [great-unclean-one, kugath]
+    daemon_prince_requires: mark-of-nurgle
+  - id: plaguesword
+    prices: {}
+    included: [plaguebearers-of-nurgle, herald-of-nurgle, epidemius]
+
+# Daemonic Steeds (rules p. 76): one per Herald.
+daemonic_steeds:
+  - {id: juggernaut-of-khorne, name: Juggernaut of Khorne, prices: {herald-of-khorne: 35, skulltaker: 35}}
+  - {id: chariot-of-khorne, name: Chariot of Khorne, prices: {herald-of-khorne: 15, skulltaker: 20}}
+  - {id: disc-of-tzeentch, name: Disc of Tzeentch, prices: {herald-of-tzeentch: 15}}
+  - {id: chariot-of-tzeentch, name: Chariot of Tzeentch, prices: {herald-of-tzeentch: 15}}
+  - {id: palanquin-of-nurgle, name: Palanquin of Nurgle, prices: {herald-of-nurgle: 15}}
+  - {id: mount-of-slaanesh, name: Mount of Slaanesh, prices: {herald-of-slaanesh: 15}}
+  - {id: chariot-of-slaanesh, name: Chariot of Slaanesh, prices: {herald-of-slaanesh: 15}}
+
+# Marks of Chaos (rules p. 76, prices p. 87): Daemon Prince only, at most one.
+marks_of_chaos:
+  - {id: mark-of-khorne, name: Mark of Khorne, points: 15}
+  - {id: mark-of-slaanesh, name: Mark of Slaanesh, points: 10}
+  - {id: mark-of-nurgle, name: Mark of Nurgle, points: 30}
+  - {id: mark-of-tzeentch, name: Mark of Tzeentch, points: 25}
+
+# Daemon Prince (p. 87): the whole option tree in one place.
+daemon_prince_gifts:
+  any: [{id: daemonic-flight, points: 60}, {id: iron-hide, points: 30}, {id: instrument-of-chaos, points: 5}, {id: unholy-might, points: 20}]
+  mark_of_tzeentch: [{id: master-of-sorcery, points: 10}, {id: soul-devourer, points: 10}, {id: bolt-of-tzeentch, points: 35}]
+  mark_of_khorne: [{id: blessing-of-the-blood-god, points: 10}, {id: death-strike, points: 20}]
+  mark_of_slaanesh: [{id: aura-of-acquiescence, points: 5}, {id: soporific-musk, points: 20}, {id: transfixing-gaze, points: 10}, {id: pavane-of-slaanesh, points: 30}]
+  mark_of_nurgle: [{id: cloud-of-flies, points: 5}, {id: noxious-touch, points: 10}, {id: aura-of-decay, points: 20}]
+  ranged_gifts:
+    rule: "A Daemon Prince without the Mark of Khorne (unmarked included) may have ONE of these; one with the Mark of Tzeentch may have up to TWO."
+    list: [{id: daemonic-gaze, points: 20}, {id: breath-of-chaos, points: 30}, {id: boon-of-mutation, points: 30}]
+
+# Soul Grinder (p. 87)
+soul_grinder_upgrades:
+  - {id: mawcannon-phlegm, name: "Mawcannon: Phlegm profile", points: 25}
+  - {id: mawcannon-tongue, name: "Mawcannon: Tongue profile", points: 25}

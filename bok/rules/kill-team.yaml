@@ -1,0 +1,688 @@
+# BOK rules reference: Kill-team (Warhammer 40,000 4th edition)
+# The skirmish variant from the Dark Millennium section of the rulebook: one
+# 160-point Kill-team against three-man Brute squads that the two players
+# fight over for control until the alarm is raised.
+#
+# Costs: `cost_pts` is the price of a piece of specialist kit. Kill-team kit is
+# NOT paid from the 160 points; its cost is handed to the Brute squad player as
+# bonus points. Brute kit is bought with those bonus points.
+#
+# Pages read as images: printed 214-229 (all sixteen).
+# Skipped, not rules: the example Kill-teams shown as photographs and their
+# captions (Last Chancers p.214, Flash Gitz p.215, Space Wolves p.217, Eldar
+# Pirates p.219, Hooked Claw p.220, Blood Angels p.221, Imperial Guard p.222,
+# General Kaine p.223, Boss photo p.224, Night Stalkers Necrons p.225, Red Maw
+# Kroot p.227), the conversion close-ups, the quotation box on p.226, and
+# pp.228-229 (Kill-team Terrain: photographs of four boards, no rules).
+# The storyline lists on pp.222-223 are narrative prompts with no game effect
+# and are recorded only as a count in killteam.storylines.
+
+chapter:
+  id: killteam
+  title: Kill-team
+  source: {book: core-rulebook-4e, pages: "214-229"}
+  sequence:
+    - {step: 1, rule: killteam.choose-forces, also: [killteam.immutable-laws, killteam.mutable-laws, killteam.brute-squad-forces, killteam.boss, killteam.specialist-kit]}
+    - {step: 2, rule: killteam.choose-objective}
+    - {step: 3, rule: killteam.storylines}
+    - {step: 4, rule: killteam.setup}
+    - {step: 5, rule: killteam.playing, also: [killteam.activation, killteam.control-roll, killteam.klaxon-counters]}
+
+rules:
+  # ---------------------------------------------------------------- basics
+  - id: killteam.overview
+    title: What Kill-team is
+    page: 214
+    summary: A small, objective-based game in which one player's elite Kill-team sneaks or fights its way through the other player's sentries. It needs around ten models for the Kill-team and plays in an hour or less.
+    points:
+      - The sides are unequal by design. The opposing Brutes are more numerous and are almost always the basic troop type of their race.
+      - After a game the players swap roles.
+    see_also: [killteam.golden-rule, killteam.setup]
+
+  - id: killteam.golden-rule
+    title: Golden Rule
+    page: 215
+    summary: Kill-team is a loose, cooperative ruleset. Players may customise a rule to suit their game, and it is not meant for competitive, tournament-style play.
+    points:
+      - Because the sides swap after each game, an over-tuned Kill-team invites the same treatment in return.
+      - Special rules that prove too powerful or too restrictive may be dropped by agreement.
+    see_also: [killteam.choose-forces]
+
+  - id: killteam.setup
+    title: Set-up
+    page: 215
+    summary: The game is played on a 4' x 4' table, or larger, with terrain laid out by the Brute squad player around a central objective. The Brutes start as static three-man sentry groups near that objective.
+    points:
+      - The Brute squad player sets up all the terrain. It should include one large scenery piece as the central objective, with difficult routes leading to it.
+      - Mark the central objective, the point the Kill-team must reach. It should be at or near the centre of the table and raised if possible.
+      - The Kill-team player starts with one Kill-team, which usually includes a Sergeant or other leader.
+      - The Brute squad player chooses which race to field; the number of his models depends on that race.
+      - Sentries are set up in groups of 3 anywhere within 12" of the objective. Each group is a Brute squad.
+      - No Brute squad may be deployed within 4" of another.
+      - All Brute squads start the game deactivated.
+    see_also: [killteam.brute-squad-forces, killteam.activation, killteam.choose-objective, battle.terrain]
+
+  - id: killteam.playing
+    title: Playing Kill-team
+    page: "216-217"
+    summary: The Kill-team enters from a table edge of its player's choice and takes the first turn. It wins by completing its mission; the Brute squad player wins only by destroying the whole Kill-team.
+    points:
+      - The Kill-team player chooses the table edge his team deploys from, and it enters play from that edge.
+      - The Kill-team has the first turn and acts as normal, but must keep unit coherency at all times.
+      - To win, the Kill-team must reach the objective and meet the conditions of its mission, taken from the mission list or agreed between the players.
+      - To win, the Brute squad player must destroy the entire Kill-team. Nothing else counts.
+      - There is no turn limit. Play until the Kill-team is dead or the objective is met.
+      - Then swap sides. The new Kill-team player may pick a different race and objective, or replay the same scenario.
+    game_length: No turn limit
+    see_also: [killteam.choose-objective, killteam.activation, killteam.control-roll, movement.coherency]
+
+  - id: killteam.activation
+    title: Activating and deactivating Brute squads
+    page: "216-217"
+    summary: At the beginning of each turn the Brute squad player may activate or deactivate up to D6 Brute squads. Only activated squads can move; deactivated squads stay where they are.
+    points:
+      - Mark activated squads with a coloured dice or token.
+      - An activated squad does not necessarily go where its owner wants, because its movement is decided by the Control roll.
+      - The rulebook advises leaving the squads nearest the objective deactivated for the first few turns so they do not wander off.
+    note: "The text says 'at the beginning of each turn' without saying whose; the Stummers and All Points Bulletin entries place the choice in the Brute squad player's own turn, before his Control rolls."
+    see_also: [killteam.control-roll, killteam.klaxon-counters]
+
+  - id: killteam.control-roll
+    title: Control roll (moving Brute squads)
+    page: "216-217"
+    summary: In the Brute squad player's Movement phase both players roll a dice for each activated Brute squad in turn. The higher scorer moves that squad up to that many inches in any direction he likes.
+    points:
+      - Each activated Brute squad moves as if it were a single sentry.
+      - The Brute squad player adds +1 to his roll for each Klaxon counter he has accrued.
+      - A Brute squad never moves more than 6" this way, whatever its special rules (Fleet of Foot is the printed example).
+      - Brutes may never move off the table.
+      - On a draw, after modifiers, the Brute squad player moves the squad that number of inches.
+      - "Diagram 1 examples: Brute squad player wins with a 6 and moves the squad 6\"; Brute squad player wins with a 3 and moves 3\"; Kill-team player wins with a 5 and moves the squad 5\" away from the Kill-team."
+      - "Diagram 2 example: with 1 Klaxon counter, both players roll 4; the Brute squad player's total is 5, so he moves the squad 5\"."
+      - Squads that are Aware no longer use the Control roll (see killteam.klaxon-counters).
+    see_also: [killteam.activation, killteam.klaxon-counters, usr.fleet]
+
+  - id: killteam.klaxon-counters
+    title: Klaxon counters, spotting range and Aware squads
+    page: 216
+    summary: Klaxon counters measure how far the alarm has spread. A Brute squad that comes within its spotting range of the Kill-team becomes Aware, which adds a counter and frees the squad to act normally under its owner's control.
+    spotting_range: "The squad's Initiative value plus the number of Klaxon counters accrued, in inches"
+    points:
+      - A Brute squad, activated or deactivated, that comes within spotting range of the Kill-team for any reason becomes Aware.
+      - From the start of its next turn an Aware squad may move, shoot and assault as normal, under the Brute squad player's control for the rest of the game.
+      - Whenever a Brute squad becomes Aware, add one Klaxon counter to the Brute squad player's store.
+      - Also add one Klaxon counter whenever the Kill-team shoots.
+      - Aware squads cannot accrue further counters.
+      - Spotting gives one counter per squad, not per model.
+      - Each counter adds +1 to the Brute squad player's Control rolls and +1" to every Brute squad's spotting range.
+      - For those bonuses, use the number of counters held at the beginning of that turn.
+      - A Brute squad cannot accrue more than one Klaxon counter per phase.
+      - "Diagram 2 example: a squad moved 5\" by the Control roll ends within Initiative + counters inches of the Kill-team, so it adds a further counter and becomes Aware."
+    see_also: [killteam.control-roll, killteam.activation, killteam.jump-infantry, core.characteristics]
+
+  - id: killteam.morale
+    title: Morale
+    page: 217
+    summary: Kill-teams are Fearless and automatically pass every Leadership test. Brute squads take all Morale checks, including regrouping, on their unmodified Leadership.
+    points:
+      - "For Brutes every other consideration is ignored: All On Your Own tests, enemy within 6\", Drone leadership and so on."
+    see_also: [usr.fearless, morale.morale-check, morale.regroup, morale.last-man-standing, killteam.brute-fall-back]
+
+  - id: killteam.brute-fall-back
+    title: Brute squads falling back
+    page: 217
+    summary: A Brute squad that falls back heads for the nearest table edge or for the objective, whichever is nearer.
+    points:
+      - It rallies automatically if it reaches the objective, and may act as normal from its next turn.
+      - Fleeing Brute squads cannot accrue Klaxon counters.
+    see_also: [morale.fall-back, morale.regroup, killteam.morale]
+
+  - id: killteam.terrain
+    title: Difficult terrain
+    page: 217
+    summary: Kill-teams roll for difficult terrain as normal. Brute squads ignore difficult terrain altogether.
+    see_also: [movement.difficult-terrain, killteam.kit-wire-cutters, killteam.kit-scaling-ladders]
+
+  - id: killteam.consolidation
+    title: After combat
+    page: 217
+    summary: A Kill-team that wins a combat may only consolidate; it does not pursue.
+    see_also: [assault.consolidation, assault.sweeping-advance]
+
+  - id: killteam.jump-infantry
+    title: Jump infantry
+    page: 217
+    summary: Jump infantry may move 12" in the Movement phase as normal but may not jump over enemy models. They may choose to move on foot instead.
+    points:
+      - In any round in which they use a jump pack or equivalent, they add one Klaxon counter to the opponent's store.
+    see_also: [unit-types.jump-infantry, killteam.klaxon-counters]
+
+  - id: killteam.frag-grenades
+    title: Free frag grenades
+    page: 217
+    summary: Every Kill-team has the equivalent of frag grenades at no points cost, on top of the normal rules for its troop type. This applies even to alien teams such as Necrons and Tyranids.
+    see_also: [assault.grenades]
+
+  # ---------------------------------------------------------- choose forces
+  - id: killteam.choose-forces
+    title: 1. Choose forces
+    page: 218
+    summary: The Kill-team has 160 points to spend on operatives, upgrades, wargear and options from the relevant Codex entry, chosen as a squad would be for a normal game and subject to the Immutable and Mutable Laws.
+    limits:
+      points_limit: 160
+    points:
+      - A team built from a single unit entry has more models and is more forgiving. A customised team mixing unit entries is smaller, harder to win with, and hands bonuses to the opponent.
+      - All special rules that affect the Kill-team apply, but the players should agree to leave out any that would spoil the game. The printed example is a unit Deep Striking next to the objective.
+      - A team drawn from more than one unit type ignores all minimum unit size restrictions.
+      - Every model bought from the allowance is treated as part of one single unit at all times, so the whole team must keep coherency.
+    see_also: [killteam.immutable-laws, killteam.mutable-laws, killteam.specialist-kit, killteam.golden-rule, movement.coherency, battle.choose-forces]
+
+  - id: killteam.immutable-laws
+    title: Immutable Laws of Kill-team
+    page: 218
+    summary: Eight selection rules that must be obeyed. One may be broken only with the opponent's express permission and only in a one-off game, not a linked series.
+    penalty_per_law_broken:
+      extra_brute_squads: 2
+      boss_bonus_pts: 25
+    table:
+      columns: [law, rule]
+      rows:
+        - [1, "The whole Kill-team comes from one Codex army list or its derivatives, so all one race. Eldar Rangers with Alaitoc Pathfinders is allowed; Eldar Rangers with Space Marine Scouts is not"]
+        - [2, "Only one-Wound, non-vehicle models. No multi-Wound models (Tau Crisis Battlesuits are the example), no HQ choices and no characters"]
+        - [3, "No model may have a 2+ save of any kind"]
+        - [4, "At most one weapon in the team with the Heavy or Template characteristic"]
+        - [5, "No psychic powers"]
+        - [6, "No model may spend more than 40 points in total on weaponry, wargear or special skills such as Eldar Exarch powers"]
+        - [7, "Only the weapon upgrades in the unit entry the models are chosen from"]
+        - [8, "No Bikes or Jetbikes of any kind, and no anti-grav weapons platforms"]
+    see_also: [killteam.choose-forces, killteam.mutable-laws, killteam.boss, killteam.brute-squad-forces, weapons.heavy, weapons.template, characters.psychic-powers, unit-types.bikes, unit-types.jetbikes]
+
+  - id: killteam.mutable-laws
+    title: Mutable Laws of Kill-team
+    page: 219
+    summary: Five selection rules that may be broken at a price. Every breach gives the opponent one extra Brute squad and 10 bonus points for his Boss Brute.
+    penalty_per_law_broken:
+      extra_brute_squads: 1
+      boss_bonus_pts: 10
+    table:
+      columns: [law, rule]
+      rows:
+        - [1, "The Kill-team is chosen from a single unit entry in the relevant Codex"]
+        - [2, "The team, or each of its component parts, obeys all normal restrictions for that unit type except minimum unit size. Example: a Grey Knight Kill-team must still upgrade one model to a Justicar"]
+        - [3, "The team numbers between five and twelve models"]
+        - [4, "No more than one model in the team may have the option of choosing wargear"]
+        - [5, "No weapon with a Strength greater than 7, and none capable of firing more than two shots per turn"]
+    points:
+      - "Printed example: a Space Marine team with two Veteran Sergeants breaks Law 1 once and Law 4 once, so the opponent gets two extra Brute squads and 20 bonus points."
+      - "The same team with three Veteran Sergeants gives the opponent three extra Brute squads and 30 bonus points."
+    see_also: [killteam.choose-forces, killteam.immutable-laws, killteam.boss, killteam.brute-squad-forces]
+
+  - id: killteam.brute-squad-forces
+    title: Brute Squad Forces table
+    page: 218
+    summary: The Brute squad player fields a fixed number of 3-man Brute squads of one troop type, set by the race he chooses.
+    table:
+      columns: [brute_squad_type, number_of_3_man_squads]
+      rows:
+        - [Space Marines, 5]
+        - [Chaos Marines, 5]
+        - [Eldar Guardians, 8]
+        - [Ork Boyz, 8]
+        - [Dark Eldar Warriors, 8]
+        - [Tyranid Termagants, 9]
+        - [Tau Gun Drones, 6]
+        - [Necron Warriors, 5]
+        - [Imperial Guardsmen, 10]
+        - [Storm Troopers, 6]
+    points:
+      - Extra squads come from Kill-team law breaches, the Extra Brutes upgrade and Reinforcements.
+      - The table names only the troop type. It prints no profiles, weapons or options for the Brutes; these come from the unit's Codex entry.
+    see_also: [killteam.setup, killteam.immutable-laws, killteam.mutable-laws, killteam.kit-extra-brutes, killteam.boss]
+
+  # ------------------------------------------------------------- objectives
+  - id: killteam.choose-objective
+    title: 2. Choose objective
+    page: 220
+    summary: Pick one of six basic missions by agreement or at random, or invent one. Sabotage is suggested as the easiest to start with.
+    table:
+      columns: [mission, name, kill_team_wins_by]
+      rows:
+        - [1, Sabotage, "Destroying the central objective"]
+        - [2, Assassinate, "Killing the Target"]
+        - [3, Escape, "Moving a model off the far table edge"]
+        - [4, Last Stand, "Killing every Brute squad"]
+        - [5, Hit and Run, "Holding the objective for a full player turn, then moving a model off any table edge"]
+        - [6, Reconnoitre, "Circling the central point and returning a model to the starting edge"]
+    points:
+      - In every mission the Brute squad player wins by destroying the entire Kill-team.
+    note: "The missions are numbered 1 to 6 and may be 'randomly determined', but no dice roll is printed."
+    see_also: [killteam.mission-sabotage, killteam.mission-assassinate, killteam.mission-escape, killteam.mission-last-stand, killteam.mission-hit-and-run, killteam.mission-reconnoitre, killteam.playing]
+
+  - id: killteam.mission-sabotage
+    title: Mission 1 - Sabotage
+    page: 220
+    summary: The Kill-team must get into the enemy position and destroy an object vital to the enemy's plans.
+    setup:
+      - Standard Kill-team set-up. The central objective is an object such as a pile of crates or a cogitator bank.
+    objectives:
+      - The Kill-team wins by destroying the central objective.
+      - The central objective counts as an immobile AV 14 vehicle. It ignores glancing hits and is destroyed by any penetrating hit.
+    points:
+      - The Kill-team counts as equipped with melta bombs at no points cost, in addition to its usual equipment.
+      - To make the mission harder, use more than one objective, all of which must be destroyed.
+    game_length: No turn limit
+    see_also: [killteam.setup, killteam.playing, vehicles.armour-penetration, vehicles.grenades, killteam.mission-last-stand]
+
+  - id: killteam.mission-assassinate
+    title: Mission 2 - Assassinate
+    page: 220
+    summary: The central objective is a key enemy individual, the Target, whom the Kill-team must kill.
+    setup:
+      - Standard Kill-team set-up. The central objective is a suitable miniature representing the Target.
+    objectives:
+      - The Kill-team wins by killing the Target.
+    profile:
+      name: Target
+      WS: 3
+      BS: 3
+      S: 3
+      T: 4
+      W: 2
+      I: 3
+      A: 1
+      Ld: 10
+      Sv: "6+"
+    points:
+      - The Target is armed with two close combat weapons.
+      - The Target may not move, but acts as normal if attacked in any way.
+    game_length: No turn limit
+    see_also: [killteam.setup, killteam.playing, assault.two-weapons, killteam.mission-last-stand]
+
+  - id: killteam.mission-escape
+    title: Mission 3 - Escape
+    page: "220-221"
+    summary: With its job done, the Kill-team must cross the table and leave by the edge opposite the one it entered from.
+    setup:
+      - There is no central objective.
+    objectives:
+      - The Kill-team wins automatically if any of its members move off the permitted part of the far board edge for any reason.
+      - The team may not move off at any point within 18" of any table edge.
+    game_length: No turn limit
+    unclear: true
+    note: "The exit restriction is printed as 'may not move off any point within 18\" of any table edge', followed by 'that portion of the board edge'. Read literally it makes no sense for a point that is itself on an edge; the likely meaning is that the 18\" of the far edge nearest each side edge (the corners) cannot be used. With no central objective, the book also does not say where the Brute squads set up."
+    see_also: [killteam.playing, killteam.setup]
+
+  - id: killteam.mission-last-stand
+    title: Mission 4 - Last Stand
+    page: 221
+    summary: The alarm is already raised and the roles are reversed. The Kill-team starts on the central objective and must wipe out every Brute squad or die trying.
+    setup:
+      - The Kill-team starts on the central objective.
+      - The Brute squads start no further than 12" from any table edge.
+      - The Brute squad player starts the game with one Klaxon counter.
+    objectives:
+      - The Kill-team wins by killing all of the Brute squad player's Brute squads.
+    points:
+      - This mission can be played as a follow-on from a Sabotage or Assassinate mission.
+    game_length: No turn limit
+    see_also: [killteam.klaxon-counters, killteam.mission-sabotage, killteam.mission-assassinate, killteam.linked-games]
+
+  - id: killteam.mission-hit-and-run
+    title: Mission 5 - Hit and Run
+    page: 221
+    summary: The Kill-team must reach the central objective, hold it briefly, and then get out.
+    setup:
+      - Standard Kill-team set-up.
+    objectives:
+      - At least one Kill-team model must touch the central objective, and a model must stay in contact with it for a full player turn.
+      - The Kill-team then wins if it moves at least one member of the team off any table edge.
+    points:
+      - The objective can be assaulted.
+    game_length: No turn limit
+    see_also: [killteam.setup, killteam.playing]
+
+  - id: killteam.mission-reconnoitre
+    title: Mission 6 - Reconnoitre
+    page: 221
+    summary: The Kill-team scouts the enemy position by circling it, ideally without raising the alarm.
+    setup:
+      - There is no central objective; the circuit is made around the central point of the table.
+    objectives:
+      - The Kill-team must travel a full circuit around the central point without coming closer than 6" to it.
+      - At least one model must then return to the board edge the team started from.
+    game_length: No turn limit
+    note: "Being spotted is not printed as a loss condition; avoiding the alarm is advice. As in Escape, the book does not say where the Brute squads set up when there is no central objective."
+    see_also: [killteam.playing, killteam.setup]
+
+  - id: killteam.storylines
+    title: 3. Choose storyline
+    page: "222-223"
+    summary: Lists of story ideas for each of the six missions, offered as suggestions to adapt to the players' models and scenery. They have no game effect and there is no table to roll on.
+    table:
+      columns: [mission, number_of_printed_ideas]
+      rows:
+        - [Sabotage, 8]
+        - [Assassinate, 6]
+        - [Escape, 5]
+        - [Last Stand, 7]
+        - [Hit and Run, 7]
+        - [Reconnoitre, 3]
+    see_also: [killteam.choose-objective]
+
+  # ----------------------------------------------------- boss and kit rules
+  - id: killteam.boss
+    title: Boss Brute
+    page: 223
+    summary: The Brute squad player may field a Boss, a squad-leader type set by race, who replaces one Brute in one of his squads. He always has 20 points to spend on the Boss, plus any bonus points earned from the Kill-team player's choices.
+    boss_base_pts: 20
+    table:
+      columns: [race, boss]
+      rows:
+        - [Space Marines, Veteran Sergeant]
+        - [Chaos Space Marines, Aspiring Champion]
+        - [Eldar, Exarch]
+        - [Orks, Nob]
+        - [Dark Eldar, Sybarite]
+        - [Tyranids, "Mutant Gaunt (Weapon-beast)"]
+        - [Tau, "Shas'ui"]
+        - [Necrons, "None: add D3 models to one Brute squad after deployment instead"]
+        - [Imperial Guard, Junior Officer]
+        - [Inquisitorial Storm trooper, Veteran Sergeant]
+    points:
+      - The Boss starts with no wargear at all. The 20 points usually only cover the upgrade to Sergeant status, or its equivalent, and some basic wargear.
+      - Choose the Boss's options, wargear and weaponry as usual for his Codex.
+      - "Bonus points come from two sources: every point the Kill-team player spends on specialist kit, and the awards for breaking Kill-team selection laws."
+      - The Kill-team player must tell his opponent how many bonus points his selection gives.
+      - Bonus points may be spent on specialist kit or abilities for the Brute squads, or on weaponry, wargear and psychic powers for the Boss.
+      - A Boss never has a retinue or anything similar.
+    see_also: [killteam.immutable-laws, killteam.mutable-laws, killteam.specialist-kit, killteam.kit-brute-list, killteam.kit-doom-squad, killteam.kit-still-not-dead, killteam.kit-doomsday-device]
+
+  - id: killteam.specialist-kit
+    title: Specialist kit
+    page: 224
+    summary: A Kill-team may take one upgrade from the Kill-team specialist kit list, plus one more for each mission it has completed successfully. The cost is not paid from its 160 points; it is given to the Brute squad player to spend on his own kit.
+    points:
+      - A Kill-team that has completed two missions may take three upgrades.
+      - If the Kill-team is wiped out to a man, it loses the right to further upgrades and must start afresh.
+      - Keep a record of the kit the team has accrued over its career and the total points spent on it.
+      - No upgrade may be taken more than once unless its entry says so.
+      - Points spent on kit are awarded to the Brute squad player in the same way as the bonus points for unusual Kill-team selection.
+    see_also: [killteam.kit-kill-team-list, killteam.kit-brute-list, killteam.boss, killteam.linked-games]
+
+  - id: killteam.kit-kill-team-list
+    title: Kill-team specialist kit (cost list)
+    page: "224-226"
+    summary: The fourteen upgrades available to a Kill-team and the points each one hands to the Brute squad player.
+    table:
+      columns: [upgrade, cost_pts, rule]
+      rows:
+        - [Backstabbers, 10, killteam.kit-backstabbers]
+        - [Camo Gear, 10, killteam.kit-camo-gear]
+        - [Change of Guard, 10, killteam.kit-change-of-guard]
+        - [Cunning Disguises, 15, killteam.kit-cunning-disguises]
+        - [Distraction, 20, killteam.kit-distraction]
+        - [Gung-ho, 20, killteam.kit-gung-ho]
+        - [Redshirt, 5, killteam.kit-redshirt]
+        - [Scaling Ladders & Grapnels, 10, killteam.kit-scaling-ladders]
+        - [Scrambler, 30, killteam.kit-scrambler]
+        - [Silencers, 10, killteam.kit-silencers]
+        - [Smoke or Blind Grenades, 10, killteam.kit-smoke-grenades]
+        - [Spanner in the Works, "5 each", killteam.kit-spanner]
+        - [Stummers, 15, killteam.kit-stummers]
+        - [Wire Cutters, 10, killteam.kit-wire-cutters]
+    see_also: [killteam.specialist-kit]
+
+  - id: killteam.kit-backstabbers
+    title: Backstabbers
+    page: 224
+    side: kill-team
+    cost_pts: 10
+    summary: "When the Kill-team assaults a Brute squad and kills all of it in that single round, roll a D6: only on a 1 is a Klaxon counter added to the Brute squad player's store."
+    see_also: [killteam.klaxon-counters, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-camo-gear
+    title: Camo Gear
+    page: 224
+    side: kill-team
+    cost_pts: 10
+    summary: In any turn in which the Kill-team does not move, shoot or assault, the Brute squad player must discard one Klaxon counter at the beginning of his turn.
+    see_also: [killteam.klaxon-counters, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-change-of-guard
+    title: Change of Guard
+    page: 224
+    side: kill-team
+    cost_pts: 10
+    summary: May be played at any time when the Brute squad player has no Klaxon counters in his store. All activated Brute squads become deactivated and all deactivated squads become activated, then the turn continues as normal.
+    see_also: [killteam.activation, killteam.klaxon-counters, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-cunning-disguises
+    title: Cunning Disguises
+    page: 225
+    side: kill-team
+    cost_pts: 15
+    summary: Each time a Brute squad would gain a Klaxon counter by spotting the Kill-team, roll a D6. If the result is higher than that squad's total spotting distance, no counter is added and the squad does not count as having spotted the team.
+    points:
+      - The squad may try again next turn if it is still within spotting distance.
+      - The benefit is lost for the rest of the game as soon as the Kill-team shoots or assaults.
+    see_also: [killteam.klaxon-counters, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-distraction
+    title: Distraction
+    page: 225
+    side: kill-team
+    cost_pts: 20
+    summary: Played at any time in the Brute squad player's Movement phase, provided he has fewer than 3 Klaxon counters. Roll a D6; that many Brute squads are each moved 6" in a direction chosen by the Kill-team player, whether activated or not.
+    points:
+      - The Brute squad player chooses which squads are affected.
+      - This is those squads' movement for the turn; no Control roll is made for them afterwards.
+    see_also: [killteam.control-roll, killteam.klaxon-counters, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-gung-ho
+    title: Gung-ho
+    page: 225
+    side: kill-team
+    cost_pts: 20
+    summary: In the turn it is used, the Kill-team may assault 6+D6" instead of the usual 6", and it strikes first in close combat, whatever else applies, on any turn in which it charges.
+    points:
+      - The enemy automatically gains one additional Klaxon counter when this is played.
+    note: "The wording gives the extended charge 'in the turn this is used' but the strike-first benefit 'on any turn in which they charge'; whether striking first lasts beyond the turn of use is not spelled out."
+    see_also: [assault.move-chargers, assault.initiative, killteam.klaxon-counters, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-redshirt
+    title: Redshirt
+    page: 225
+    side: kill-team
+    cost_pts: 5
+    summary: The Kill-team gains one additional model, the Redshirt, who has no equipment.
+    profile:
+      name: Redshirt
+      WS: 3
+      BS: 3
+      S: 3
+      T: 3
+      W: 1
+      I: 3
+      A: 1
+      Ld: 7
+      Sv: "5+"
+    points:
+      - If the Redshirt survives the game, the Kill-team gains one extra upgrade free of charge for its next game.
+      - If he dies he does not return for the next game.
+    see_also: [killteam.specialist-kit, killteam.linked-games, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-scaling-ladders
+    title: Scaling Ladders & Grapnels
+    page: 225
+    side: kill-team
+    cost_pts: 10
+    summary: The Kill-team may treat impassable terrain as difficult ground.
+    see_also: [movement.difficult-terrain, killteam.terrain, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-scrambler
+    title: Scrambler
+    page: 226
+    side: kill-team
+    cost_pts: 30
+    summary: Usable at any time, but only once per game. The Brute squad player must immediately discard D3 Klaxon counters.
+    see_also: [killteam.klaxon-counters, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-silencers
+    title: Silencers
+    page: 226
+    side: kill-team
+    cost_pts: 10
+    summary: "The first time the Kill-team opens fire, roll a D6: only on a 1 is a Klaxon counter added to the Brute squad player's store."
+    points:
+      - Later shooting adds counters as normal.
+    see_also: [killteam.klaxon-counters, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-smoke-grenades
+    title: Smoke or Blind Grenades
+    page: 226
+    side: kill-team
+    cost_pts: 10
+    summary: Once per game, after either player's Movement phase, the Kill-team may declare it is using the grenades. Until the beginning of its next turn it counts as being in cover in all respects and has a 5+ cover save.
+    see_also: [shooting.cover-saves, assault.cover, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-spanner
+    title: Spanner in the Works
+    page: 226
+    side: kill-team
+    cost_pts: 5
+    cost_basis: each
+    summary: Declared before the Control roll for one Brute squad is made. The Kill-team player adds +2 to his result for that roll only.
+    points:
+      - A spanner may only be used once per game.
+      - The price is printed as 5 points each, so more than one may be bought.
+    see_also: [killteam.control-roll, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-stummers
+    title: Stummers
+    page: 226
+    side: kill-team
+    cost_pts: 15
+    summary: Once per game, declared after the Brute squad player has decided which squads are activated or deactivated for that turn. For the rest of that turn every Control roll made by the Kill-team player counts as a 6.
+    see_also: [killteam.control-roll, killteam.activation, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-wire-cutters
+    title: Wire Cutters
+    page: 226
+    side: kill-team
+    cost_pts: 10
+    summary: The Kill-team rolls 3D6 and picks the highest result when working out how far it can move through difficult terrain.
+    see_also: [movement.difficult-terrain, killteam.terrain, killteam.kit-kill-team-list]
+
+  - id: killteam.kit-brute-list
+    title: Brute squad specialised kit (cost list)
+    page: "226-227"
+    summary: The eight upgrades the Brute squad player can buy with his bonus points.
+    table:
+      columns: [upgrade, cost_pts, rule]
+      rows:
+        - [Las-traps, 5, killteam.kit-las-traps]
+        - [Reinforcements, 40, killteam.kit-reinforcements]
+        - ["Get 'Em Lads!", 15, killteam.kit-get-em-lads]
+        - [Extra Brutes, "Variable (18 to 48 by race)", killteam.kit-extra-brutes]
+        - [Doom Squad, 15, killteam.kit-doom-squad]
+        - [All Points Bulletin, 10, killteam.kit-all-points-bulletin]
+        - [Still Not Dead, 10, killteam.kit-still-not-dead]
+        - [Doomsday Device, 20, killteam.kit-doomsday-device]
+    see_also: [killteam.boss, killteam.specialist-kit]
+
+  - id: killteam.kit-las-traps
+    title: Las-traps
+    page: 226
+    side: brute
+    cost_pts: 5
+    summary: When setting up the scenery, the Brute squad player may place D6 markers, each a 6" length of red cord or thin card strip, anywhere on the table. If any Kill-team member touches one at any time, a Klaxon counter is added to the Brute squad player's store.
+    see_also: [killteam.klaxon-counters, killteam.setup, killteam.kit-brute-list]
+
+  - id: killteam.kit-reinforcements
+    title: Reinforcements
+    page: 226
+    side: brute
+    cost_pts: 40
+    summary: Once the Brute squad player has accrued three Klaxon counters, he gains a fresh Brute squad each turn. It appears on a table edge of his choice at the beginning of his turn and moves like any other Brute squad.
+    see_also: [killteam.klaxon-counters, killteam.control-roll, killteam.kit-brute-list]
+
+  - id: killteam.kit-get-em-lads
+    title: Get 'Em Lads!
+    page: 226
+    side: brute
+    cost_pts: 15
+    summary: Usable whenever more than one Brute squad spots the Kill-team in the same Movement phase. If more than one Brute squad then charges the Kill-team in the following Assault phase, all Brutes gain +1 Attack for that Assault phase, on top of other modifiers.
+    see_also: [killteam.klaxon-counters, assault.attacks, killteam.kit-brute-list]
+
+  - id: killteam.kit-extra-brutes
+    title: Extra Brutes
+    page: 226
+    side: brute
+    cost_pts: variable
+    summary: Each purchase lets the Brute squad player field one extra Brute squad. It may be taken several times, and the price depends on race.
+    table:
+      columns: [race, cost_pts]
+      rows:
+        - [Space Marines, 45]
+        - [Chaos Space Marines, 42]
+        - [Eldar Guardians, 24]
+        - [Ork Boyz, 24]
+        - [Dark Eldar Warriors, 24]
+        - [Tyranid Termagants, 21]
+        - [Tau Gun Drones, 36]
+        - [Necron Warriors, 48]
+        - [Imperial Guard, 18]
+        - [Inquisitorial Storm Troopers, 30]
+    see_also: [killteam.brute-squad-forces, killteam.kit-brute-list]
+
+  - id: killteam.kit-doom-squad
+    title: Doom Squad
+    page: 226
+    side: brute
+    cost_pts: 15
+    summary: After set-up, nominate one Brute squad as the Doom squad. Its spotting distance is one higher than normal, and it has +1 Strength, Initiative and Attacks on any turn it charges.
+    points:
+      - The same bonuses apply to a Boss Brute who joins the Doom squad.
+    see_also: [killteam.klaxon-counters, killteam.boss, killteam.kit-brute-list]
+
+  - id: killteam.kit-all-points-bulletin
+    title: All Points Bulletin
+    page: 227
+    side: brute
+    cost_pts: 10
+    summary: Once per game, after deciding how many squads are activated that turn, the Brute squad player may re-roll his Control rolls for his Brutes for the rest of that turn. He must accept the second roll.
+    see_also: [killteam.control-roll, killteam.activation, core.re-rolls, killteam.kit-brute-list]
+
+  - id: killteam.kit-still-not-dead
+    title: Still Not Dead
+    page: 227
+    side: brute
+    cost_pts: 10
+    summary: If the Boss dies, leave him lying where he fell. He may be stood back up at the beginning of the next Brute squad player turn and acts as normal for that turn, at the end of which he is removed as a casualty.
+    see_also: [killteam.boss, killteam.kit-brute-list]
+
+  - id: killteam.kit-doomsday-device
+    title: Doomsday Device
+    page: 227
+    side: brute
+    cost_pts: 20
+    summary: If at any point there are more Kill-team operatives than Brutes on the table and the Boss is still alive, he automatically triggers the device. At the beginning of every Brute squad player turn after that, roll a dice; on a 1 the game ends with everything on the board destroyed.
+    points:
+      - The roll continues even if every Brute has since been killed, for as long as the mission is still to be completed.
+      - The book does not say who, if anyone, wins when the device goes off.
+    see_also: [killteam.boss, killteam.playing, killteam.kit-brute-list]
+
+  # ------------------------------------------------------------ linked games
+  - id: killteam.linked-games
+    title: Linked games and Kill-team careers
+    page: "218, 221, 224-225"
+    summary: Kill-team has no experience or advancement system and no campaign rules of its own. A team that survives carries a small amount forward from game to game, all of it through specialist kit.
+    points:
+      - A Kill-team may take one extra specialist kit upgrade for each mission it has completed successfully.
+      - A team wiped out to a man loses that right and starts afresh.
+      - Keep a running record of the team's kit and of the total points spent on it.
+      - A surviving Redshirt earns one free upgrade for the next game; a dead Redshirt does not return.
+      - Last Stand can be played as the sequel to a Sabotage or Assassinate mission.
+      - Immutable Laws may never be broken in a series of linked games, only in a one-off game with the opponent's permission.
+      - The book says nothing about replacing ordinary casualties between linked games.
+    see_also: [killteam.specialist-kit, killteam.kit-redshirt, killteam.mission-last-stand, killteam.immutable-laws]

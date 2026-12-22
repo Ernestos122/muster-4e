@@ -1,0 +1,154 @@
+# Chaos Space Marines Troops (Codex Chaos Space Marines 1999, pp. 13-14). All numbers read from page images
+# (168 dpi crops of every profile table) and checked against the OCR text. See units-hq.yaml for the extra fields.
+#
+# The book's single "Daemon Packs" entry prints one profile ("Daemon", 15 points) and gives each
+# Chaos power's pack a bonus. As in the later printing's data, each kind of Daemon is a separate unit
+# here (list_entry: Daemon Packs). `printed_profile` is the line as printed; the unit's profile is that
+# line with `pack_bonus` applied. Nothing else is added.
+_daemon_printed: &daemon_printed {name: Daemon, points: 15, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "5+"}
+_pack_rules: &pack_rules [csm3.summoned, csm3.summoning, csm3.invulnerable, csm3.infighting]
+units:
+  - id: chaos-space-marines
+    name: Chaos Space Marines
+    title: "Chaos Space Marines (Codex Chaos Space Marines 1999)"
+    slot: Troops
+    page: 13
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - id: pistol-and-ccw
+        kind: swap
+        who: any
+        gives_up: [bolter]
+        takes: [bolt-pistol, close-combat-weapon]
+        points: 0
+        unclear: true
+        note: 'Printed "Bolter or bolt pistol & close combat weapon". Reading used: a bolter, or a bolt pistol with a close combat weapon. The Q&A for the later printing reads the same words as a close combat weapon plus either gun.'
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: missile-launcher, points: 10}, {item: autocannon, points: 10}, {item: heavy-bolter, points: 5}, {item: lascannon, points: 15}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        text: One other model (not the one with the heavy weapon).
+        choices: [{item: meltagun, points: 10}, {item: flamer, points: 3}, {item: plasma-pistol, points: 5}, {item: plasma-gun, points: 6}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {size_max: 10}}
+    rules: [csm3.aspiring-champion]
+    notes:
+      - The book does not say which weapon a special or heavy weapon replaces.
+      - The heavy and special weapons go to ordinary squad members, never the Aspiring Champion.
+
+  - id: bloodletters
+    name: Bloodletters
+    title: "Bloodletters (Codex Chaos Space Marines 1999)"
+    list_entry: Daemon Packs
+    printed_name: Khorne Daemon pack
+    slot: Troops
+    page: 13
+    unit_type: infantry
+    god: khorne
+    summoned: true
+    printed_profile: *daemon_printed
+    pack_bonus: {S: 1}
+    profiles:
+      - {name: Bloodletter, points: 15, WS: 4, BS: 0, S: 5, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 5, max: 10}
+    equipment: []
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Daemon profile with the Khorne pack's +1 Strength applied.
+
+  - id: plaguebearers
+    name: Plaguebearers
+    title: "Plaguebearers (Codex Chaos Space Marines 1999)"
+    list_entry: Daemon Packs
+    printed_name: Nurgle Daemon pack
+    slot: Troops
+    page: 13
+    unit_type: infantry
+    god: nurgle
+    summoned: true
+    printed_profile: *daemon_printed
+    pack_bonus: {T: 1}
+    profiles:
+      - {name: Plaguebearer, points: 15, WS: 4, BS: 0, S: 4, T: 5, W: 1, I: 4, A: 2, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 5, max: 10}
+    equipment: []
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Daemon profile with the Nurgle pack's +1 Toughness applied.
+
+  - id: daemonettes
+    name: Daemonettes
+    title: "Daemonettes (Codex Chaos Space Marines 1999)"
+    list_entry: Daemon Packs
+    printed_name: Slaanesh Daemon pack
+    slot: Troops
+    page: 13
+    unit_type: infantry
+    god: slaanesh
+    summoned: true
+    printed_profile: *daemon_printed
+    pack_bonus: {A: 1}
+    profiles:
+      - {name: Daemonette, points: 15, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 5, max: 10}
+    equipment: []
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Daemon profile with the Slaanesh pack's +1 Attack applied.
+
+  - id: horrors
+    name: Horrors
+    title: "Horrors (Codex Chaos Space Marines 1999)"
+    list_entry: Daemon Packs
+    printed_name: Tzeentch Daemon pack (Pink and Blue Horrors)
+    slot: Troops
+    page: 13
+    unit_type: infantry
+    god: tzeentch
+    summoned: true
+    printed_profile: *daemon_printed
+    pack_bonus: {weapon: daemonic-fire}
+    profiles:
+      - {name: Horror, points: 15, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 5, max: 10}
+    equipment: [daemonic-fire]
+    options: []
+    rules: *pack_rules
+    notes:
+      - Printed Daemon profile unchanged. Every model may shoot magical flames (12", Strength 4, AP 6, Assault 2) that hit on 4+, with no Psychic test.
+
+  - id: nurglings
+    name: Nurglings
+    title: "Nurglings (Codex Chaos Space Marines 1999)"
+    slot: Troops
+    page: 14
+    unit_type: infantry
+    god: nurgle
+    summoned: false
+    profiles:
+      - {name: Nurgling base, printed_name: Nurgling, points: 9, WS: 3, BS: 0, S: 3, T: 3, W: 3, I: 3, A: 3, Ld: 7, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 3, max: 10, text: "3-10 Nurgling bases"}
+    equipment: []
+    options: []
+    rules: [csm3.invulnerable, csm3.not-summoned]
+    unit_rules:
+      - id: csm3.not-summoned
+        title: Not Summoned
+        page: 14
+        summary: Unlike every other Daemon, Nurglings deploy with the rest of the army.
+    notes:
+      - Points are per base; the unit is called a swarm but the entry gives it no swarm rule.

@@ -1,0 +1,39 @@
+# Space Marines: period army list, from Codex Space Marines (4th edition).
+faction:
+  id: space-marines
+  name: Space Marines
+  kind: period
+  source: {book: codex-space-marines-4e, pdf_page_offset: 2}   # PDF page = printed page + 2
+  strategy_rating: 3
+  status: in_progress          # see plan.yaml units B2-B5
+
+army_rules:
+  - id: sm.atsknf
+    title: And They Shall Know No Fear
+    page: 21
+    summary: As the universal special rule. Units containing Servitors or Familiars keep it while at least one Space Marine remains.
+    points:
+      - Space Marines still take Last Man Standing tests, but always regroup after each Fall Back move.
+    see_also: [usr.and-they-shall-know-no-fear, morale.last-man-standing]
+
+  - id: sm.characters
+    title: Space Marine characters
+    page: 21
+    summary: A Commander, Librarian or Chaplain is fielded in one of three ways - alone as an independent character, leading a Command squad, or attached to another character's Command squad.
+    points:
+      - A character leading a Command squad is a member of it, cannot leave, and together they are a single HQ choice. If the squad is destroyed he acts independently.
+      - Only Librarians and Chaplains can be attached to another character's Command squad, one of each type at most. Leader, squad and attached character are still one HQ choice.
+      - A character leading or attached to a squad still counts as an independent character in close combat.
+    see_also: [characters.assault, characters.retinues]
+
+  - id: sm.drop-pod-assault
+    title: Drop Pod Assault
+    page: 21
+    summary: Command, Veteran, Terminator, Dreadnought, Scout, Tactical and Devastator squads may take a drop pod as their only transport and arrive by Deep Strike.
+    points:
+      - Such units start in reserve and arrive by drop pod even in missions without Reserves or Deep Strike.
+      - Place the pod anywhere not in impassable terrain or within 1" of an enemy, then roll the Scatter dice; it scatters 2D6" unless a HIT is rolled.
+      - Scatter is reduced by the minimum needed to avoid impassable terrain or enemy models.
+      - Passengers must disembark at once. They may not move further or assault that turn, and shoot counting as moved.
+      - Allowed in Standard Missions without the opponent's agreement; in other missions only with it.
+    see_also: [battle.mission-special-rules]

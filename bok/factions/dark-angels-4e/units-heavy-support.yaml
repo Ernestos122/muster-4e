@@ -1,0 +1,133 @@
+# Dark Angels Heavy Support (Codex Dark Angels 4th edition, army list pp. 86-87; unit pages 25, 32-35).
+# All numbers read from the page images and checked against the summary on p. 88.
+# Vehicle upgrades are priced in each entry (no vehicle armoury list with points); the shared prices are
+# gathered in armoury.yaml. Every vehicle here allows the army one Techmarine (da4.techmarines).
+_upgrades_full: &upgrades_full
+  - {id: pintle-storm-bolter, kind: add, who: all, takes: [pintle-storm-bolter], points: 5}
+  - {id: hunter-killer-missile, kind: add, who: all, takes: [hunter-killer-missile], points: 15}
+  - {id: dozer-blade, kind: add, who: all, takes: [dozer-blade], points: 5}
+  - {id: extra-armour, kind: add, who: all, takes: [extra-armour], points: 15}
+units:
+  - id: devastator-squad
+    name: Devastator Squad
+    title: "Devastator Squad (Codex Dark Angels 4th ed.)"
+    slot: Heavy Support
+    page: 86
+    rules_page: 25
+    unit_type: infantry
+    squad_points: 90
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Space Marine, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, allowed: [5, 10], text: "1 Veteran Sergeant and 4 Space Marines, or 1 Veteran Sergeant and 9 Space Marines"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Space Marine, min: 4, max: 9}
+    extra_models: {profile: Space Marine, count: 5, points: 75, all_or_nothing: true}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, bolter]
+    options:
+      - {id: sergeant-chainsword, kind: swap, who: {named: Veteran Sergeant}, gives_up_one_of: [bolter, bolt-pistol], takes: [chainsword], points: 0}
+      - {id: sergeant-pistol, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: sergeant-weapon, kind: swap, who: {named: Veteran Sergeant}, gives_up: [chainsword], choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}], requires: {option: sergeant-chainsword}}
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Veteran Sergeant}, takes: [melta-bombs], points: 5}
+      - {id: heavy-weapons, kind: swap, who: {models: 4}, applies_to: Space Marine, gives_up: [bolter], choices: [{item: heavy-bolter, points: 15}, {item: multi-melta, points: 15}, {item: missile-launcher, points: 20}, {item: plasma-cannon, points: 25}, {item: lascannon, points: 35}]}
+    rules: [da4.atsknf, da4.combat-squads]
+    transport: [{unit: drop-pod}, {unit: rhino}, {unit: razorback}]
+    notes:
+      - The five extra Space Marines are bought as a block for +75 points; the squad is five or ten strong.
+      - Up to four heavy weapons at any squad size; a five-man squad can therefore be a Sergeant and four heavy weapons.
+      - The Sergeant's power weapon or power fist replaces a chainsword, so he must first exchange his bolter or bolt pistol for one. If he gave up the bolt pistol he cannot also take the plasma pistol.
+      - "The sample army on the inside back cover prices a five-man squad with plasma pistol, power fist and four different heavy weapons at 225 points, which matches."
+
+  - id: land-raider
+    name: Land Raider
+    title: "Land Raider (Codex Dark Angels 4th ed.)"
+    slot: Heavy Support
+    page: 86
+    rules_page: 34
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 10, fire_points: 0, access_points: "One on each side of the hull and one at the front", transport_note: "Ten models; a model in Terminator armour counts as two"}
+    size: {min: 1, max: 1}
+    equipment: [twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-lascannon, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, who: all, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, who: all, takes: [hunter-killer-missile], points: 15}
+      - {id: extra-armour, kind: add, who: all, takes: [extra-armour], points: 15}
+    rules: [da4.power-of-the-machine-spirit, da4.assault-vehicle, vehicles.transports]
+    notes:
+      - A Heavy Support choice only; no unit may buy it as a dedicated transport, but any infantry unit may ride in it.
+      - No dozer blade option.
+
+  - id: land-raider-crusader
+    name: Land Raider Crusader
+    title: "Land Raider Crusader (Codex Dark Angels 4th ed.)"
+    slot: Heavy Support
+    page: 86
+    rules_page: 35
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 16, fire_points: 0, access_points: "As the Land Raider: one on each side of the hull and one at the front", transport_note: "Sixteen models; a model in Terminator armour counts as two"}
+    size: {min: 1, max: 1}
+    equipment: [twin-linked-assault-cannon, multi-melta, hurricane-bolters, hurricane-bolters, frag-assault-launcher, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, who: all, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, who: all, takes: [hunter-killer-missile], points: 15}
+      - {id: extra-armour, kind: add, who: all, takes: [extra-armour], points: 15}
+    rules: [da4.power-of-the-machine-spirit, da4.assault-vehicle, vehicles.transports]
+    notes:
+      - Printed at the same 250 points as the Land Raider.
+      - A Heavy Support choice only; no unit may buy it as a dedicated transport.
+      - No dozer blade option.
+
+  - id: predator
+    name: Predator
+    title: "Predator (Codex Dark Angels 4th ed.)"
+    slot: Heavy Support
+    page: 86
+    rules_page: 32
+    unit_type: vehicle
+    vehicle: {points: 70, front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+    size: {min: 1, max: 1}
+    equipment: [autocannon, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, who: all, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, who: all, takes: [hunter-killer-missile], points: 15}
+      - {id: dozer-blade, kind: add, who: all, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, who: all, takes: [extra-armour], points: 15}
+      - {id: turret, kind: swap, who: all, gives_up: [autocannon], takes: [twin-linked-lascannon], points: 35}
+      - {id: sponsons, kind: add, who: all, choices: [{item: heavy-bolter, count: 2, points: 25}, {item: lascannon, count: 2, points: 60}], text: "Side sponsons with heavy bolters for +25 points or with lascannons for +60 points (the price is for the pair)."}
+    rules: [vehicles.types]
+    notes:
+      - The basic 70-point tank has only the turret autocannon; sponsons are an upgrade.
+      - "The book calls the autocannon version a Predator Destructor and the twin-linked lascannon version a Predator Annihilator (p. 32)."
+      - "The sample army on the inside back cover prices an autocannon Predator with heavy bolter sponsons at 95 points, which matches."
+
+  - id: whirlwind
+    name: Whirlwind
+    title: "Whirlwind (Codex Dark Angels 4th ed.)"
+    slot: Heavy Support
+    page: 87
+    rules_page: 33
+    unit_type: vehicle
+    vehicle: {points: 85, front: 11, side: 11, rear: 10, BS: 4, type: [tank]}
+    size: {min: 1, max: 1}
+    equipment: [whirlwind-multiple-missile-launcher, smoke-launchers, searchlight]
+    options: *upgrades_full
+    rules: [weapons.ordnance-barrage]
+    notes:
+      - Before the game the owner chooses whether the launcher carries Vengeance or Incendiary Castellan missiles, and tells the opponent. The choice costs nothing.
+      - It needs no line of sight to its target (p. 33).
+
+  - id: vindicator
+    name: Vindicator
+    title: "Vindicator (Codex Dark Angels 4th ed.)"
+    slot: Heavy Support
+    page: 87
+    rules_page: 33
+    unit_type: vehicle
+    vehicle: {points: 125, front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+    size: {min: 1, max: 1}
+    equipment: [demolisher-cannon, storm-bolter, smoke-launchers, searchlight]
+    options: *upgrades_full
+    rules: [weapons.ordnance]
+    notes:
+      - "The unit page (p. 33) says a Vindicator is routinely fitted with a dozer blade, but the army list charges +5 points for it."

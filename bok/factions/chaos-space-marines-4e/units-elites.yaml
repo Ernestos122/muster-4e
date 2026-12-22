@@ -1,0 +1,184 @@
+# Chaos Space Marines Elites (Codex Chaos Space Marines 4th ed., army list pp. 94-95; unit pages 27-29, 40).
+# All numbers read from the page images and checked against the p. 104 Summary.
+# Extra fields: `invulnerable` on a profile; `upgrade_cost` on a champion profile (added to the model's cost);
+# `rules_page` (the unit's page in Forces of Chaos).
+units:
+  - id: chosen
+    name: Chosen Chaos Space Marines
+    slot: Elites
+    page: 94
+    rules_page: 27
+    unit_type: infantry
+    profiles:
+      - {name: Chosen, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 10, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+10", upgrade_cost: 10, upgrade_of: Chosen, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, close-combat-weapon, bolter]
+    options:
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 10}
+      - id: icon
+        kind: add
+        who: {models: 1}
+        text: One model may carry one Icon
+        choices: [{item: icon-of-chaos-glory, points: 10}, {item: icon-of-slaanesh, points: 20}, {item: icon-of-khorne, points: 30}, {item: icon-of-nurgle, points: 50}, {item: icon-of-tzeentch, points: 40}]
+      - {id: meltabombs, kind: add, who: any, takes: [meltabombs], points_per_model: 5}
+      - id: heavy-or-special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: lascannon, points: 35}, {item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}]
+      - id: weapon-upgrades
+        kind: swap
+        who: {models: 4}
+        text: "Up to four models may each choose ONE of these: a plasma pistol; a close combat weapon upgrade; a pair of lightning claws; or a bolter replacement."
+        choices:
+          - {item: plasma-pistol, points: 15, gives_up: [bolt-pistol]}
+          - {item: power-weapon, points: 15, gives_up: [close-combat-weapon]}
+          - {item: lightning-claw, points: 25, gives_up: [close-combat-weapon]}
+          - {item: power-fist, points: 25, gives_up: [close-combat-weapon]}
+          - {item: lightning-claws-pair, points: 20, gives_up: [bolt-pistol, close-combat-weapon, bolter]}
+          - {item: flamer, points: 5, gives_up: [bolter]}
+          - {item: meltagun, points: 10, gives_up: [bolter]}
+          - {item: plasma-gun, points: 15, gives_up: [bolter]}
+          - {item: twin-linked-bolter, points: 5, gives_up: [bolter]}
+          - {item: combi-weapon, points: 10, gives_up: [bolter]}
+    transport:
+      - {unit: chaos-rhino}
+    rules: [usr.infiltrate, csm4.icons-and-deep-strike]
+    notes:
+      - "The entry does not say whether the 'one model' weapon and the 'up to four models' upgrades can fall on the same model; they are separate bullets."
+      - A squad with an Icon of a god has that god's Mark on every model.
+
+  - id: chaos-terminators
+    name: Chaos Terminators
+    title: "Chaos Terminators (Codex Chaos Space Marines 4th ed.)"
+    slot: Elites
+    page: 94
+    rules_page: 28
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Terminator, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "2+", invulnerable: "5+"}
+      - {name: Terminator Champion, points: "+10", upgrade_cost: 10, upgrade_of: Chaos Terminator, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "2+", invulnerable: "5+"}
+    size: {min: 3, max: 10}
+    equipment: [terminator-armour, power-weapon, twin-linked-bolter]
+    options:
+      - {id: champions, kind: upgrade, who: any, becomes: Terminator Champion, points_per_model: 10, text: "Any number of models may be upgraded to Terminator Champions."}
+      - id: icon
+        kind: add
+        who: {models: 1}
+        text: One model may carry one Icon
+        choices: [{item: icon-of-chaos-glory, points: 10}, {item: icon-of-slaanesh, points: 15}, {item: icon-of-khorne, points: 30}, {item: icon-of-nurgle, points: 40}, {item: icon-of-tzeentch, points: 35}]
+      - id: close-combat-weapon
+        kind: swap
+        who: any
+        gives_up: [power-weapon]
+        choices: [{item: lightning-claw, points: 10}, {item: power-fist, points: 10}, {item: chainfist, points: 15}]
+      - {id: combi-weapon, kind: swap, who: any, gives_up: [twin-linked-bolter], takes: [combi-weapon], points_per_model: 5}
+      - {id: lightning-claws, kind: swap, who: any, gives_up: [twin-linked-bolter, power-weapon], takes: [lightning-claws-pair], points_per_model: 10}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [twin-linked-bolter]
+        choices: [{item: reaper-autocannon, points: 25}, {item: heavy-flamer, points: 5}]
+      - id: second-heavy-weapon
+        kind: swap
+        who: {models: 1}
+        requires: {size_min: 10}
+        gives_up: [twin-linked-bolter]
+        choices: [{item: reaper-autocannon, points: 25}, {item: heavy-flamer, points: 5}]
+        text: "At full strength (10 models) a second model may take one of the heavy weapons."
+    transport:
+      - {unit: chaos-land-raider}
+    rules: [csm4.icons-and-deep-strike]
+    notes:
+      - "Deep Strike: Terminator armour lets them start in Reserve and Deep Strike even when the mission does not use the rule (p. 86)."
+      - "The 5+ invulnerable save is the Terminator armour's."
+      - In a Chaos Land Raider each Terminator counts as two models; they cannot ride in a Chaos Rhino.
+
+  - id: possessed
+    name: Possessed Chaos Space Marines
+    title: "Possessed Chaos Space Marines (Codex Chaos Space Marines 4th ed.)"
+    slot: Elites
+    page: 95
+    rules_page: 29
+    unit_type: infantry
+    profiles:
+      - {name: Possessed, points: 26, WS: 4, BS: 4, S: 5, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+", invulnerable: "5+"}
+      - {name: Possessed Champion, points: "+10", upgrade_cost: 10, upgrade_of: Possessed, WS: 4, BS: 4, S: 5, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "3+", invulnerable: "5+"}
+    size: {min: 5, max: 20}
+    equipment: [power-armour, close-combat-weapon]
+    options:
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Possessed Champion, points: 10, printed_as: Aspiring Champion}
+      - id: icon
+        kind: add
+        who: {models: 1}
+        text: One model may carry one Icon
+        choices: [{item: icon-of-chaos-glory, points: 5}, {item: icon-of-slaanesh, points: 20}, {item: icon-of-khorne, points: 30}, {item: icon-of-nurgle, points: 50}, {item: icon-of-tzeentch, points: 40}]
+    transport:
+      - {unit: chaos-rhino}
+    rules: [usr.fearless, csm4.daemonkin, csm4.icons-and-deep-strike]
+    unit_rules:
+      - id: csm4.daemonkin
+        title: Daemonkin
+        page: 29
+        summary: After deployment at the start of each game, roll a D6 for the unit on the Possessed Abilities table. The unit has that rule or equipment for the whole game.
+        table:
+          columns: [d6, ability, rule]
+          rows:
+            - [1, Scouts, usr.scouts]
+            - [2, Furious Charge, usr.furious-charge]
+            - [3, Fleet of Foot, usr.fleet]
+            - [4, Rending, weapons.rending]
+            - [5, Feel No Pain, usr.feel-no-pain]
+            - [6, Power Weapon, assault.special-attacks]
+        points:
+          - "A roll of 1 gives Scouts after deployment has finished; how the Scout move then applies is not explained."
+          - On a 4 their close combat attacks are Rending; on a 6 they count as armed with power weapons.
+    notes:
+      - Possessed count as armed with a single close combat weapon.
+      - "The Icon of Chaos Glory is printed as 'Glory for 5 pts' here, half the price other squads pay; read from the image at 200 dpi."
+      - "The upgrade line calls the champion an 'Aspiring Champion'; the profile is headed 'Possessed Champion'."
+
+  - id: chaos-dreadnought
+    name: Chaos Dreadnought
+    title: "Chaos Dreadnought (Codex Chaos Space Marines 4th ed.)"
+    slot: Elites
+    page: 95
+    rules_page: 40
+    unit_type: vehicle
+    vehicle: {points: 90, front: 12, side: 12, rear: 10, BS: 4, WS: 4, S: 6, I: 4, A: 3, type: [walker]}
+    equipment: [smoke-launchers, searchlight, dreadnought-close-combat-weapon, twin-linked-bolter]
+    options:
+      - id: other-arm
+        kind: add
+        who: all
+        min: 1
+        max: 1
+        text: "The other arm MUST carry one of these."
+        choices:
+          - {item: twin-linked-autocannon, points: 20}
+          - {item: twin-linked-lascannon, points: 35}
+          - {item: twin-linked-heavy-bolter, points: 15}
+          - {item: multi-melta, points: 10}
+          - {item: plasma-cannon, points: 15}
+          - {items: [dreadnought-close-combat-weapon, twin-linked-bolter], points: 10, effect: "+1 Attack (A 4)"}
+      - {id: extra-armour, kind: add, who: all, takes: [extra-armour], points: 15}
+      - {id: heavy-flamer, kind: swap, who: all, gives_up: [twin-linked-bolter], takes: [heavy-flamer], points: 5, text: "A single twin-linked bolter may be upgraded to a heavy flamer."}
+      - {id: missile-launcher, kind: swap, who: all, gives_up: [dreadnought-close-combat-weapon, twin-linked-bolter], takes: [missile-launcher], points: 0, text: "One close combat arm, with its twin-linked bolter, may be replaced with a missile launcher."}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, csm4.crazed]
+    unit_rules:
+      - id: csm4.crazed
+        title: Crazed
+        page: 40
+        summary: At the start of each Chaos Movement phase roll a D6 for every Dreadnought that is not locked in combat.
+        table:
+          columns: [d6, result, effect]
+          rows:
+            - ["1", Fire Frenzy, "May not move or assault this turn. At the start of the Shooting phase it pivots to face the closest visible unit, friend or foe, and fires all its weapons at it twice. If it has no ranged weapon it can fire, treat as Sane."]
+            - ["2-5", Sane, "The player controls it normally."]
+            - ["6", Blood Rage, "It must move as far as it can towards the nearest enemy. In the Shooting phase it may not shoot but gains Fleet and must run towards the nearest enemy, ending facing it, and it must assault that enemy in the Assault phase if it can. If immobilised, treat as Sane."]
+        see_also: [usr.fleet]
+    notes:
+      - "The cheapest legal Dreadnought is 100 points: 90 plus the compulsory second arm (multi-melta or second close combat arm, 10)."
+      - "With no close combat arm left (missile launcher plus a gun arm) its Attacks drop to 2 and it no longer has a Dreadnought close combat weapon."
+      - "The book prints no squadron size: one Dreadnought per Elites choice."

@@ -1,0 +1,173 @@
+# Chapter Approved - Codex: Tyranids Q&A (v2.0), 7 pages. Source text: text/qa-tyranid-v2/ (source id qa-tyranid-v2).
+# Written under 3rd edition. `superseded_by` marks rulings that a 4th-edition core rule clearly replaces;
+# `core_note` flags rulings that lean on 3rd-edition rules without a clear replacement.
+# `applies_to` is a unit, item, rule or power id, a list of them, or a section of mutations.yaml
+# (hive_fleet, mutants, procedure, slot_changes, exceptional-size).
+# --- Army list ---
+- applies_to: [the-red-terror, old-one-eye]
+  question: Are Old One Eye and the Red Terror special characters?
+  ruling: No. They are Tyranid monstrous creatures and need no opponent's permission, but may not be used in the Seeding Swarm variant army.
+  note: Seeding Swarm is a Chapter Approved variant list not in this codex.
+- applies_to: [the-red-terror, old-one-eye]
+  question: Can more than one of each be taken?
+  ruling: No, one of each at most. In a custom hive fleet each counts as a species.
+  note: Encoded as limit 0-1 on both entries.
+- applies_to: bio-plasma
+  question: Does bio-plasma allow a save when a monstrous creature uses it?
+  ruling: Yes. Bio-plasma always allows the normal save.
+  note: ""
+- applies_to: rending-claws
+  question: How do rending claws work on a monstrous creature?
+  ruling: The benefits add together. The creature ignores armour saves anyway; a 6 to hit also wounds automatically, or gives 3D6 for armour penetration against a vehicle.
+  note: The 3D6 is the monstrous creature's 2D6 plus the rending dice.
+  core_note: "The 4th-edition core rules word rending against vehicles as an extra D6 on a penetration roll of 6 (weapons.rending); the Q&A ties the extra dice to the roll to hit."
+- applies_to: tyr.spore-mines
+  question: Can Spore Mines crossfire falling back units or stop them regrouping?
+  ruling: No to both.
+  note: "Crossfire is a 3rd-edition rule with no 4th-edition counterpart (the core rules use Trapped instead). The regrouping half of the ruling still matters: core regrouping needs no enemy within 6\"."
+  superseded_by: morale.trapped
+- applies_to: [lictors, biovores, zoanthropes]
+  question: Do several Lictors, Biovores or Zoanthropes count as one brood for mutants?
+  ruling: No, each counts as an individual for mutation purposes.
+  note: See mutations.yaml.
+- applies_to: warrior-brood
+  question: Does a Warrior with a venom cannon or barbed strangler take another bio-weapon?
+  ruling: Yes. The heavy weapon is one of his two picks and he must still choose one from the main list.
+  note: Encoded as replaces_picks on the heavy-weapon option.
+- applies_to: [scything-talons, rending-claws]
+  question: What do the plastic close combat arms represent?
+  ruling: Small blade arms and large mantis claws are both scything talons; the hands are rending claws.
+  note: Modelling guidance only.
+- applies_to: [hive-tyrant, tyrant-guard]
+  question: Can a custom Hive Tyrant species take a Tyrant Guard brood?
+  ruling: Yes, if Tyrant Guard is one of the fleet's species.
+  note: ""
+- applies_to: tyrant-guard
+  question: Are Tyrant Guard Synapse creatures?
+  ruling: "No."
+  note: ""
+- applies_to: tyr.swallow-whole
+  question: Can the Red Terror swallow a Space Marine with a power fist?
+  ruling: No. Strength and Toughness are counted after modifiers such as Marks, power fists and frost blades.
+  note: ""
+- applies_to: implant-attack
+  question: Does implant attack double a wound when the save was ignored rather than failed?
+  ruling: Yes. An ignored save counts as automatically failed.
+  note: Applies to rending 6s and to monstrous creatures.
+- applies_to: [hive-tyrant, tyrant-guard]
+  question: How many mutants may a Hive Tyrant with Tyrant Guard have?
+  ruling: They are two separate broods; do not add their Wounds together.
+  note: See mutations.yaml.
+- applies_to: [tyrant-guard, carnifex]
+  question: May Tyrant Guard protect a Carnifex?
+  ruling: "Yes."
+  note: ""
+- applies_to: [hive-tyrant, tyrant-guard]
+  question: Can a Hive Tyrant leave its Tyrant Guard?
+  ruling: Yes. Not what was intended, but nothing in the rules stops it.
+  note: ""
+- applies_to: spinefists
+  question: Are spinefists Assault X or Assault 2X?
+  ruling: Assault X, as in the Codex.
+  note: ""
+- applies_to: [barbed-strangler, spore-mine-poison, spore-mine-frag]
+  question: Are weapons that use the Ordnance template real ordnance?
+  ruling: No. They only use the large Blast marker - no extra armour penetration dice and no Ordnance damage table.
+  note: Matches the core rule on non-ordnance large blasts (weapons.large-blast).
+- applies_to: tyrant-guard
+  question: Can Tyrant Guard be an HQ choice without a Hive Tyrant?
+  ruling: "No."
+  note: Encoded as requires unit hive-tyrant.
+- applies_to: [synapse-creature, psychic-scream, catalyst, warp-blast]
+  question: Can a psychic hood nullify the constant hive mind powers?
+  ruling: No. Only powers that need a Psychic test can be cancelled - Catalyst and the focused Warp Blast.
+  note: ""
+- applies_to: tyr.spore-mine-barrage
+  question: Does a preliminary barrage put every Tyranid unit at risk, as they have no vehicles or independent characters?
+  ruling: "Yes."
+  note: Preliminary Barrage is a 3rd-edition scenario special rule.
+  core_note: "Not among the 4th-edition core mission special rules."
+- applies_to: tyrant-guard
+  question: Can one Tyrant Guard brood protect several monstrous creatures at once?
+  ruling: No, a brood protects one Tyranid monstrous creature at a time. Monstrosities built with the separate spawning guide cannot be protected at all.
+  note: The spawning guide is a magazine article outside this codex.
+- applies_to: exceptional-size
+  question: Does the extra Toughness from Exceptional Size count for Instant Death?
+  ruling: "Yes."
+  note: "The core Instant Death rule ignores Toughness bonuses from wargear and similar; this ruling treats the mutation as the creature's own Toughness."
+- applies_to: venom-cannon
+  question: What happens when a venom cannon hits a Hellhound?
+  ruling: It is treated as a glancing hit, like any other case that turns penetrating hits into glancing ones.
+  note: ""
+- applies_to: gargoyle-brood
+  question: Is Gargoyle Leadership 10 a misprint?
+  ruling: No, it is Leadership 10.
+  note: ""
+- applies_to: spore-mine-poison
+  question: Does a Poison Spore Mine get a second hit on an open-topped vehicle for being a template weapon?
+  ruling: No, it scores one glancing hit.
+  note: ""
+- applies_to: tyr.biovore-spore-mine
+  question: May a Spore Mine be placed touching an enemy model so it explodes if it does not scatter?
+  ruling: "Yes."
+  note: ""
+- applies_to: tyr.synapse-creature
+  question: Can a Synapse creature detonate Spore Mines while in close combat?
+  ruling: "No."
+  note: ""
+- applies_to: the-horror
+  question: Does The Horror protect a unit the Hive Tyrant has joined?
+  ruling: No, only charges against the Hive Tyrant itself.
+  note: ""
+- applies_to: tyr.monstrous-creatures
+  question: Is a Tyranid monstrous creature worth half Victory Points at half Wounds?
+  ruling: Yes, as for any model with two or more Wounds in the rulebook's Victory Points rules.
+  note: Answer points to the 3rd-edition rulebook; the 4th-edition scoring and Victory Points table now governs.
+  superseded_by: battle.scoring-units
+- applies_to: mutants
+  question: How are mutants treated when their brood is shot at?
+  ruling: Like a heavy weapon trooper - the owner need not remove the mutant until the rest are gone.
+  note: "Under 4th edition the owner always chooses casualties, and Torrent of Fire can still single a model out (shooting.torrent-of-fire)."
+  superseded_by: shooting.remove-casualties
+- applies_to: tyr.instinctive-behaviour
+  question: Does a Lurk or Fall back result take a brood out of close combat?
+  ruling: Yes. It falls back from the combat and the enemy has the normal options of a winner.
+  note: ""
+- applies_to: tyr.instinctive-behaviour
+  question: How do Instinctive Behaviour, regrouping and the start-of-turn test fit together over several turns?
+  ruling: Test at the start of the turn and apply the table result on a failure. A brood already behaving instinctively skips the start-of-turn test next turn and repeats the same behaviour unless it regrouped at the start of its Movement phase; within synapse range it regroups automatically.
+  note: "Detail: the regroup attempt comes before the behaviour's move; a brood that cannot meet the regrouping conditions cannot test and repeats the behaviour; a brood that rolled Attack!, made no contact and is then charged is still falling back and must pass a Leadership test or be removed."
+  core_note: "Page reference is to the 3rd-edition regrouping rules. The 4th-edition equivalents are morale.regroup and morale.assaulted-while-falling-back; the sequence itself still needs a conversion ruling."
+- applies_to: ravener-brood
+  question: Can Raveners in one brood carry different weapon combinations?
+  ruling: Yes, as long as each has two weapons.
+  note: ""
+# --- Creating your own hive fleet ---
+- applies_to: hive_fleet
+  question: Does a custom hive fleet list replace the Codex army list, with 4 to 12 brood types?
+  ruling: Yes on both counts.
+  note: See the next ruling for the minimum.
+- applies_to: hive_fleet
+  question: Is the minimum number of species 3 (Heavy Support, Troops, and an Elites species of Warriors that also covers HQ)?
+  ruling: "Yes."
+  note: ""
+- applies_to: slot_changes
+  question: Pages 38 and 39 disagree on Warriors with heavy weapons. Which is right?
+  ruling: Page 39 is wrong. Warriors with heavy weapons are HQ or Heavy Support whether one or several carry them.
+  note: ""
+- applies_to: hive_fleet
+  question: Does a change of weapons alone make a new species?
+  ruling: Not for Warriors, whose broods may mix weapons anyway - they need different biomorphs. For creatures that must be uniformly armed, such as Gaunts, a different weapon is a new species.
+  note: The Huntsman and Lasher examples are wrong in this respect.
+- applies_to: ripper-swarm
+  question: Is a Ripper brood 3-10 bases (p. 13) or 5-10 (p. 40)?
+  ruling: 3-10, as in the army list.
+  note: ""
+- applies_to: warp-blast
+  question: Warp Blast costs a Hive Tyrant 20 points in the army list and 25 in the biomorph table. Which is right?
+  ruling: 20 points, as in the army list.
+  note: ""
+- applies_to: procedure
+  question: Do hive mind powers count toward the number of biomorphs?
+  ruling: "No."
+  note: ""

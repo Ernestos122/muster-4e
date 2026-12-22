@@ -1,0 +1,39 @@
+# Harlequins Armoury (Harlequins list, p. 6). All costs read from the page image.
+# One list of single-handed weapons and one wargear list. There are no two-handed weapons,
+# psychic powers or vehicle upgrades in the armoury.
+page: 6
+rules:
+  who: [Great Harlequin, Shadowseer, Solitaire, Troupe leader]   # "Harlequin characters"; Death Jesters take wargear only
+  wargear_only: [Death Jester]         # p. 8: additional wargear, not weapons
+  max_weapons: 2                       # up to two single-handed weapons
+  wargear_points_cap: 125              # per character, "unless otherwise noted" in the entry (no entry sets another cap)
+  weapons_count_toward_cap: false      # the cap is stated for wargear items only
+  no_duplicate_items: true             # stated for wargear
+  must_be_modelled: true               # p. 5 box: no equipment that is not shown on the model
+
+single_handed_weapons:
+  - {id: fusion-pistol, name: Fusion pistol, points: 18}
+  - {id: harlequins-kiss, name: Harlequin's kiss, points: 10}
+  - {id: neuro-disruptor, name: Neuro-disruptor, points: 20}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15}
+  - {id: power-weapon, name: Power weapon, points: 10}
+  - {id: riveblades, name: Riveblades, points: 15}
+  - {id: shuriken-pistol, name: Shuriken pistol, points: 1}
+
+wargear:
+  - {id: bio-explosive-ammunition, name: Bio-explosive ammunition, points: 5, requires: shuriken-pistol, note: "Paid for on top of the shuriken pistol it is loaded in (p. 11)."}
+  - {id: d-field, name: D-field, points: 25}
+  - {id: dread-mask, name: Dread mask, points: 30}
+  - {id: eldar-jetbike, name: Jetbike, points: 35, only: [Great Harlequin, Shadowseer]}
+  - {id: hallucinogen-grenades, name: Hallucinogen grenades, points: 2}
+  - {id: haywire-grenades, name: Haywire grenades, points: 3}
+  - {id: plasma-grenades, name: Plasma grenades, points: 2}
+  - {id: phase-field, name: Phase field, points: 15, only: independent characters, note: "Great Harlequin, Shadowseer, Solitaire and Death Jesters; not Troupe leaders."}
+  - {id: powerblades, name: Powerblades, points: 15, excludes: riveblades}
+  - {id: rictus-mask, name: Rictus mask, points: 25}
+  - {id: tanglefoot-grenades, name: Tanglefoot grenades, points: 4}
+
+notes:
+  - Riveblades cannot be combined with powerblades (p. 12).
+  - Death Jesters already carry powerblades, so they cannot buy them again and cannot use riveblades with them.
+  - Squad members buy grenades, pistols and close combat weapons at the prices in their own unit entry, which differ from the armoury prices.

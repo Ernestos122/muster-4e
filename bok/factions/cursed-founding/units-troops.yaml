@@ -1,0 +1,15 @@
+# Cursed Founding Troops (Chapter Approved 2004, p. 5).
+units:
+  - id: tactical-squad
+    name: Tactical Squad
+    title: "Tactical Squad (Chapter Approved 2004)"
+    slot: Troops
+    page: 5
+    inherits: tactical-squad
+    changes:
+      transport_removed: [razorback]
+      options_removed: [sergeant-lysander]
+      rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods]
+      rules_added: [cf.ill-fated, cf.chapter-traits]
+    notes:
+      - May not be mounted in a Razorback; the Rhino stays available (except under the Flame Falcons trait).

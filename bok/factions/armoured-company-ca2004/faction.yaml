@@ -1,0 +1,212 @@
+# Imperial Guard Armoured Company (revised): period army list from Chapter Approved 2004
+# ("The Fourth Book of the Astronomican"), printed pp. 17-31, by Pete Haines, Jervis Johnson and Graham McNeill.
+# The article is headed TRIAL RULES. Its designer's note (p. 23) says this revision brings the list into
+# line with Codex Imperial Guard, and the Armoury (p. 24) sends the reader to that codex for wargear rules:
+# the parent is therefore the 2003 codex in ../imperial-guard/.
+# Every number was read from the page images (112 dpi; the summary, the vehicle boxes and both upgrade
+# lists re-read at 170 dpi) and every vehicle and trooper profile cross-checked against the summary on p. 24.
+# Rules are summarised in plain words. `page` is the printed page; PDF page = printed page + 2.
+#
+# Extra fields used in this folder (beyond schema v1):
+#   two_part_list            the list is split into army-list entries (which fill Force Organisation slots)
+#                            and a Vehicle Inventory (the vehicles those entries are equipped with)
+#   slot: Vehicle Inventory  on the units in units-vehicle-inventory.yaml: not a chart slot, bought only
+#                            through an army-list entry's `vehicle` option
+#   vehicle.from_inventory   (army-list entries) armour values come from the inventory vehicle chosen
+#   option kind `vehicle`    the compulsory pick from the inventory; `choices: [{unit: <inventory id>, points}]`
+#   limit_per                (Tank Units) how many may be bought for each Command Tank or Tank Ace
+#   printed_in_italics       vehicle names the list prints in italics (no explanation is printed)
+#   summary_differs          a value in the p. 24 summary that differs from the entry
+#   edition_note             where a 3rd edition mechanic meets the 4th edition core rules
+faction:
+  id: armoured-company-ca2004
+  name: Imperial Guard Armoured Company
+  list_name: Imperial Guard Armoured Company (revised)
+  family: imperial-guard
+  source_label: "Chapter Approved 2004"
+  kind: period
+  parent: imperial-guard
+  source: {book: chapter-approved-2004, pdf_page_offset: 2}
+  strategy_rating: 1
+  strategy_rating_basis: "Not printed in the article. The parent's value (battle.strategy-ratings: Imperial Guard 1)."
+  status: extracted            # needs central check
+  rules_status: trial          # the article carries the book's TRIAL RULES tab
+  usage:
+    - An army of its own, chosen from this list with the standard Force Organisation chart (p. 23). Codex Imperial Guard is needed for the wargear rules.
+    - "Trial rules: the book's introduction says trial rules are best used by prior arrangement or as an agreed house rule, and that tournament organisers and new opponents should say which are in use."
+  page_map:
+    background: "17-19, 21-22"
+    tank_squadron_formations: 20      # four formations described as tactics; no rules
+    using_the_army_list_and_designers_note: 23
+    armoury_and_summary: 24
+    army_list_hq_elites_troops: 25
+    army_list_fast_attack: 26
+    army_list_heavy_support_and_vehicle_upgrades: 27
+    vehicle_inventory: "28-31"
+  files:
+    - units-hq.yaml                 # Command Tank
+    - units-elites.yaml             # Tank Ace, Storm Troopers
+    - units-troops.yaml             # Tank Units
+    - units-fast-attack.yaml        # Sentinel Squadron, Reconnaissance Section, Armoured Fist Squad
+    - units-heavy-support.yaml      # Support Tank, Artillery Vehicle
+    - units-vehicle-inventory.yaml  # the eleven inventory vehicles (Chimera is in transports.yaml)
+    - transports.yaml               # Chimera
+    - armoury.yaml                  # the list's own, shorter Armoury and vehicle upgrade list
+    - weapons.yaml                  # profiles the parent lacks, and summary lines that differ
+  uses_parent_files: [wargear.yaml, weapons.yaml, qa.yaml]
+  not_extracted:
+    - "Background, battle reports and the tank squadron formations (pp. 17-22): no rules."
+
+two_part_list:
+  page: 23
+  summary: Pick a unit from the army list, then pick its vehicle from the Vehicle Inventory. The unit costs its own points plus the vehicle and the vehicle's weapons and upgrades.
+  army_list: [command-tank, tank-ace, storm-troopers, tank-unit, sentinel-squadron, reconnaissance-section, armoured-fist-squad, support-tank, artillery-vehicle]
+  inventory: [basilisk, chimera, griffon, hellhound, salamander-scout-vehicle, destroyer-tank-hunter, leman-russ, leman-russ-vanquisher, leman-russ-exterminator, leman-russ-demolisher, leman-russ-conqueror]
+  who_may_take:
+    leman-russ: [command-tank, tank-ace, tank-unit]
+    leman-russ-vanquisher: [command-tank, tank-ace]
+    leman-russ-exterminator: [command-tank, tank-ace, tank-unit]
+    leman-russ-conqueror: [command-tank, tank-ace, tank-unit, support-tank]
+    leman-russ-demolisher: [support-tank]
+    destroyer-tank-hunter: [tank-ace, support-tank]
+    salamander-scout-vehicle: [command-tank, reconnaissance-section]
+    chimera: [reconnaissance-section, storm-troopers, armoured-fist-squad]
+    hellhound: [reconnaissance-section]
+    basilisk: [artillery-vehicle]
+    griffon: [artillery-vehicle]
+
+force_organisation:
+  chart: battle.force-organisation
+  slot_contents:
+    HQ: "Command Tank."
+    Elites: "Tank Ace, Storm Troopers."
+    Troops: "Tank Units - up to two for each Command Tank or Tank Ace in the army, each one tank and one Troops choice."
+    Fast Attack: "Sentinel Squadron, Reconnaissance Section, Armoured Fist Squad (as the page is laid out; see parent_mismatches)."
+    Heavy Support: "Support Tank, Artillery Vehicle."
+  notes:
+    - The two compulsory Troops choices can only be filled by Tank Units, and those need a Command Tank or Tank Ace to hang from.
+
+list_changes:
+  uses_parent_units: [storm-troopers, armoured-fist-squad, sentinel-squadron, leman-russ, leman-russ-demolisher, basilisk, hellhound, chimera]
+  removes_parent_units: [command-platoon, fire-support-squad, anti-tank-squad, mortar-squad, special-weapons-squad, sanctioned-psyker, commissar, priest, hardened-veterans, ogryns, ratlings, techpriest-enginseers, rough-rider-squadron, heavy-weapons-platoon, infantry-platoon, infantry-squad, remnant-squad, conscript-platoon, creed-and-kell, yarrick, gaunt, last-chancers]
+  modified_parent_units: [storm-troopers, armoured-fist-squad, sentinel-squadron, leman-russ, leman-russ-demolisher, basilisk, hellhound, chimera]
+  new_units: [command-tank, tank-ace, tank-unit, reconnaissance-section, support-tank, artillery-vehicle, griffon, salamander-scout-vehicle, destroyer-tank-hunter, leman-russ-vanquisher, leman-russ-exterminator, leman-russ-conqueror]
+  notes:
+    - Only the units printed in the article may be taken. Regimental Doctrines, platoons, advisors and special characters of the parent codex are not part of this list.
+    - The list has its own, shorter Armoury (armoury.yaml). Wargear and vehicle upgrade rules are the parent's.
+    - The entry for the Command Tank speaks of the Company Commander and "any Commissars assigned to the detachment" riding in it, but the list has no Commissar entry and no profile for either.
+
+army_rules:
+  - id: ac.two-part-list
+    title: Army list and Vehicle Inventory
+    page: 23
+    summary: The list is in two halves. Army-list entries fill Force Organisation slots; each then takes one vehicle from the Vehicle Inventory, which gives the armour values, weapons and upgrade options.
+    points:
+      - A unit costs the points in its army-list entry plus the inventory vehicle plus that vehicle's weapons and upgrades.
+      - Weapons and upgrades must be shown on the model.
+    see_also: [battle.force-organisation]
+
+  - id: ac.comm-link
+    title: Comm-Link
+    page: 25
+    summary: One Command Tank in the army may be named the Company Commander's vehicle. It gets the improved comms upgrade at no cost.
+    points:
+      - Improved comms is not on this list's vehicle upgrade price list, so this is the only way to have it.
+      - "Improved comms (p. 27): re-roll one Reserves roll per turn, and re-roll the dice for whether a preliminary bombardment hits an enemy unit or obstacle."
+
+  - id: ac.tank-crew-bs
+    title: Command Tank and Tank Ace crews
+    page: 25
+    summary: A Command Tank and a Tank Ace have BS 4 in place of the BS 3 printed for their vehicle in the inventory.
+
+  - id: ac.tank-units
+    title: Tank Units
+    page: 25
+    summary: For each Command Tank or Tank Ace in the army, up to two further tanks may be bought. Each is a single vehicle and takes one Troops choice.
+
+  - id: ac.storm-trooper-transport
+    title: Storm Trooper transport
+    page: 25
+    summary: A Storm Trooper squad that buys neither Infiltrate nor Deep Strike must ride in a Chimera bought from the inventory.
+
+  - id: ac.vanquisher-battle-cannon
+    title: Vanquisher Battle Cannon
+    page: 30
+    summary: A battle cannon with a 96" range. Against a vehicle it may fire an anti-tank shot instead of placing the Blast marker - roll to hit with the crew's BS, and a hit rolls 2D6 + Strength for armour penetration.
+    see_also: [weapons.ordnance, vehicles.armour-penetration]
+
+  - id: ac.veteran-crew
+    title: Veterans (Vanquisher crew)
+    page: 30
+    summary: For +20 points the crew are Veterans. At the start of the game roll for one Vehicle Battle Honour on the table in the 3rd edition rulebook.
+    source: "Table in the 3rd edition rulebook p. 163 (reference/rulebook-3e/battle-honours.yaml)"
+
+  - id: ac.conqueror-cannon
+    title: Conqueror Cannon
+    page: 31
+    summary: A shorter battle cannon firing a lighter shell. It is a Heavy weapon with a Blast marker rather than Ordnance, so the tank can fire it while moving.
+    see_also: [weapons.heavy, weapons.blast, vehicles.shooting]
+
+  - id: ac.souped-up-engines
+    title: Souped-Up Engines
+    page: 29
+    summary: A Salamander Scout Vehicle is a fast vehicle.
+    see_also: [vehicles.types]
+
+  - id: ac.siege-shells
+    title: Siege Shells
+    page: 28
+    summary: For +5 points a Griffon may fire a siege shell instead of a normal round. It uses the small Blast marker and is otherwise ordnance.
+    points:
+      - Against bunkers it rolls 2D6 + 5 for armour penetration instead of the higher of two D6.
+      - Under the rulebook's rules for buildings it affects models inside a building on a 4+ instead of a 6.
+    edition_note: The bunker and building rules referred to are those at the back of the 3rd edition rulebook.
+    see_also: [weapons.ordnance, weapons.blast]
+
+  - id: ac.laser-destroyer
+    title: Laser destroyer
+    page: 29
+    summary: The Destroyer's hull gun. It rolls to hit with the crew's BS and does not scatter, although its summary line gives it a Blast marker.
+
+  - id: ac.pintle-heavy-stubber
+    title: Pintle heavy stubber
+    page: 27
+    summary: Range 36", Strength 4, AP 6, Heavy 3. It may fire in the same way as a pintle storm bolter - whenever the vehicle may fire another non-ordnance weapon.
+
+differences_from_parent:
+  - {item: leman-russ-demolisher, here: 140, parent: 150, what: points}
+  - {item: basilisk, what: "No mine sweeper or improved comms among its upgrades"}
+  - {item: hellhound, what: "No hunter-killer missile, mine sweeper or improved comms among its upgrades"}
+  - {item: chimera, what: "No mine sweeper or improved comms among its upgrades"}
+  - {item: leman-russ, what: "No improved comms among its upgrades"}
+  - {item: sentinel-squadron, what: "Upgrades are 'any items allowed' from the list: improved comms is not on it"}
+  - {item: storm-troopers, what: "No vox-caster option; a Chimera is compulsory unless the squad infiltrates or Deep Strikes"}
+  - {item: armoured-fist-squad, what: "No one-per-platoon limit (the list has no platoons); printed under the Fast Attack heading"}
+  - {item: armoury, what: "Only 4 single-handed weapons, 3 two-handed weapons and 9 wargear items; power weapon for Storm Trooper Sergeants only; flat 50-point wargear cap"}
+  - {item: improved-comms, what: "Not purchasable; free on the Company Commander's Command Tank only"}
+
+parent_mismatches:
+  - ref: "Armoured Fist Squad (p. 26)"
+    parent: "armoured-fist-squad, Troops, one per Infantry Platoon"
+    unclear: true
+    note: "The entry sits on the Fast Attack page, below the Sentinel Squadron and Reconnaissance Section, with no Troops heading above it; the Troops heading on p. 25 holds only Tank Units. Reading used - Fast Attack, as printed. It may be a layout slip for Troops."
+  - ref: "Rough terrain modification and Sentinels (pp. 24 and 27)"
+    parent: "rough-terrain-modification, allowed on Sentinels"
+    unclear: true
+    note: "The Armoury list on p. 24 marks it with the asterisk for 'cannot be used by Sentinels'; the list on p. 27 does not. Reading used - allowed on Sentinels, as p. 27 and the parent codex."
+  - ref: "Summary, Veteran Sergeant (p. 24)"
+    parent: "Veteran Sergeant W 1"
+    note: "The summary prints W 3 for the Veteran Sergeant; the Armoured Fist entry on p. 26 prints W 1. The entry is used (summary_differs on the unit)."
+  - ref: "Company Commander and Commissars (p. 25)"
+    parent: "command-platoon, commissar"
+    note: "Named as riding in the Command Tank; no entry, cost or profile for either is printed, so they have no effect in play."
+  - ref: "Vanquisher, Exterminator, Griffon, Conqueror, Destroyer Tank Hunter, Salamander"
+    parent: "none in the 2003 codex"
+    note: "Six inventory vehicles the parent list does not hold; they are full entries here. The 1999 codex (../imperial-guard-3e/) holds the first three."
+  - ref: "Vehicle Battle Honour from the Warhammer 40,000 rulebook (p. 30)"
+    parent: "3rd edition rulebook p. 163"
+    note: "The 4th edition rulebook has no such table; reference/rulebook-3e/battle-honours.yaml holds it."
+  - ref: "Conqueror upgrades (p. 31)"
+    parent: none
+    unclear: true
+    note: "The Conqueror's co-axial storm bolter counts as a pintle-mounted storm bolter, yet its upgrade list still names a pintle storm bolter (the Vanquisher's does not). Recorded as printed; the one-pintle-weapon rule of the parent Armoury would bar taking it."

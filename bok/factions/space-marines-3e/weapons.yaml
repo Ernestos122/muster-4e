@@ -1,0 +1,67 @@
+# Space Marine ranged weapons (Codex Space Marines 3rd ed, summary on p. 15). Read from the page image at 260 dpi.
+# `starred: true` = the summary marks the weapon with * ("these weapons have additional special rules, see
+# the Weapons section of the Warhammer 40,000 rulebook"). This book does not print those rules. Where the
+# 4th edition core rules have the matching weapon rule it is linked in `traits`, as in the other period
+# lists; that link is the BOK's reading for 4th edition play, not text from this book.
+# `printed_name` / `printed_type` keep the summary's wording where `name` or `type` follows the 4th edition list.
+page: 15
+ranged:
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: bolter, name: Boltgun, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2, note: "Called a 'combat shotgun' in the Scout Bike entry (p. 13)."}
+  - id: assault-cannon
+    name: Assault cannon
+    range: 24
+    S: 6
+    AP: 4
+    type: Heavy 3
+    starred: true
+    special_rule: {name: Jam, summary: "If all three to-hit dice roll a 1, the assault cannon jams and is destroyed.", source: "3rd edition rulebook weapons table, p. 59, note 1"}
+    note: "Heavy 3 with a rulebook special rule in this book; the 4th edition list has it as Heavy 4 with Rending."
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template]}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, starred: true, traits: [weapons.melta]}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, starred: true, traits: [weapons.melta]}
+  - {id: sniper-rifle, name: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, starred: true, traits: [weapons.sniper]}
+  - id: missile-launcher
+    name: Missile launcher
+    printed_name: M. Launcher
+    starred: true
+    modes:
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1, starred: true}
+      - {name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, printed_type: Heavy 1 Blast, starred: true, traits: [weapons.blast]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, starred: true, traits: [weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, starred: true, traits: [weapons.gets-hot]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, printed_type: Heavy 1 Blast, starred: true, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: typhoon-missile-launcher, name: Typhoon multiple missile launcher, printed_name: Typhoon Missile, range: 48, S: 5, AP: 5, type: Heavy 1, printed_type: Heavy 1 Blast, traits: [weapons.blast, weapons.twin-linked], note: "The summary line has no star and does not say twin-linked; the Land Speeder Typhoon entry (p. 13) calls the launcher twin-linked."}
+ordnance:              # the summary heads the AP column 'Pene.' and gives the type as 'Ord. 1/Blast'
+  - {id: demolisher-cannon, name: Demolisher cannon, printed_name: Demolisher, range: 24, S: 10, AP: 2, type: Ordnance 1, printed_type: Ord. 1/Blast, traits: [weapons.ordnance, weapons.blast]}
+  - {id: whirlwind-multiple-missile-launcher, name: Whirlwind multiple missile launcher, printed_name: Whirlwind, range: "G48", printed_range: "Guess 48\"", S: 5, AP: 4, type: Ordnance 1, printed_type: Ord. 1/Blast, traits: [weapons.ordnance-barrage, weapons.blast], edition_note: "A 3rd edition 'Guess' range weapon; under the 4th edition core rules that is an ordnance barrage.", note: "No minimum range is printed. The 4th edition list splits this into Vengeance and Castellan missiles; this book has one profile."}
+ordnance_note: Both ordnance weapons are printed with 'Blast'. Under the 4th edition core rules ordnance uses the large Blast marker (weapons.ordnance).
+twin_linked_variants: [twin-linked-bolters, twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-autocannon, twin-linked-plasma-gun]   # base profile plus weapons.twin-linked
+combined:              # combi-weapons: a bolter plus one other weapon; rule in wargear.yaml (combi-weapon)
+  - {id: combi-flamer, parts: [bolter, flamer]}
+  - {id: combi-plasma-gun, parts: [bolter, plasma-gun]}
+  - {id: combi-meltagun, parts: [bolter, meltagun]}
+  - id: combi-grenade-launcher
+    parts: [bolter, grenade-launcher]
+    second_weapon_profile: {modes: [{name: Frag, range: 24, S: 3, AP: 6, type: Assault 1, traits: [weapons.blast]}, {name: Krak, range: 24, S: 6, AP: 4, type: Assault 1}], source: "3rd edition rulebook weapons table, p. 59", note: "Choose frag or krak before rolling to hit"}
+psychic_attacks:       # fired as weapons; rules in psychic.yaml
+  - {id: smite, name: Smite, range: 12, S: 4, AP: 2, type: Assault 1, printed_type: Assault 1/Blast, traits: [weapons.blast], page: 7}
+grenades:
+  - {id: frag-grenades, core: "Frag grenades", see_also: [assault.grenades]}
+  - {id: krak-grenades, core: "Krak grenades", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, core: "Melta bombs", see_also: [vehicles.grenades]}
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks); this book's own wording is in wargear.yaml
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon", note: "Includes the Terminator Sergeant's power sword"}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: chainfist, core: "Power fist or claw", note: "Extra effect listed in wargear.yaml"}
+  - {id: lightning-claw, core: "Lightning claw"}
+  - {id: thunder-hammer, core: "Thunder hammer"}
+  - {id: force-weapon, core: "Force weapon"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw, note: "Has a built-in storm bolter (p. 9)"}

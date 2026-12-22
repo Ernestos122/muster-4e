@@ -1,0 +1,44 @@
+# Tyranid ranged weapon-symbiotes (Codex Tyranids 4th edition, p. 30; repeated on the p. 48 reference
+# page, which agrees line for line). Spore Mine types from p. 45, Warp Blast from p. 31. All read from
+# the page images. Ids match factions/tyranids/weapons.yaml where the weapon is the same thing; the
+# numbers are this book's.
+# S is relative to the firer's Strength (toxin sacs count), capped at `max_S`.
+# "Assault X" = one shot per Attack on the firer's basic profile; "Assault 2X" = two per Attack.
+page: 30
+summary_page: 48
+rules:
+  - "Range and AP belong to the weapon; Strength and shots depend on the creature (tyr4.weapon-symbiotes)."
+  - A creature fires one ranged weapon-symbiote per Shooting phase; a monstrous creature may fire two.
+  - Two identical ranged symbiotes on one creature count as a single twin-linked weapon.
+ranged:
+  - {id: barbed-strangler, name: Barbed strangler, range: 36, S: "user-1", max_S: 8, AP: 5, type: Assault 1, traits: [weapons.large-blast, weapons.pinning]}
+  - {id: deathspitter, name: Deathspitter, range: 24, S: "user+1", max_S: 7, AP: 5, type: Assault 1, traits: [weapons.blast]}
+  - {id: devourer, name: Devourer, range: 18, S: "user-1", max_S: 6, AP: "-", type: Assault 2X, shots_per_attack: 2, living_ammunition: true, rule: tyr4.living-ammunition}
+  - {id: fleshborer, name: Fleshborer, range: 12, S: "user+1", max_S: 6, AP: 5, type: Assault X, shots_per_attack: 1, living_ammunition: true, rule: tyr4.living-ammunition, note: "Spelt 'Flehborer' on the reference page."}
+  - {id: spinefists, name: Spinefists, range: 12, S: "user", max_S: 6, AP: 5, type: Assault X, shots_per_attack: 1, traits: [weapons.twin-linked], note: "Always twin-linked. Printed 'Spinefist' in the singular for Gaunts and on the weapon table."}
+  - {id: venom-cannon, name: Venom cannon, range: 36, S: "user+2", max_S: 10, AP: 4, type: Assault X, shots_per_attack: 1, rule: "Against vehicles that are not open-topped it can only ever score glancing hits.", see_also: [vehicles.armour-penetration, vehicles.open-topped]}
+  - {id: twin-linked-deathspitter, name: Twin-linked deathspitter, base: deathspitter, range: 24, S: "user+1", max_S: 7, AP: 5, type: Assault 1, traits: [weapons.blast, weapons.twin-linked], page: "35, 46", note: "Hive Tyrant and Carnifex option; one weapon-symbiote pick."}
+  - {id: twin-linked-devourer, name: Twin-linked devourer, base: devourer, range: 18, S: "user-1", max_S: 6, AP: "-", type: Assault 2X, shots_per_attack: 2, living_ammunition: true, traits: [weapons.twin-linked], page: "35, 46", note: "Hive Tyrant and Carnifex option; one weapon-symbiote pick."}
+
+spore_mines:
+  page: 45
+  launch: {range: 48, type: Heavy 1, traits: [weapons.barrage], page: 28, note: "A Biovore brood fires one mine per Biovore as a barrage. Each detonating cluster is resolved as a barrage of Blast markers, one per mine (p. 29)."}
+  types:
+    - {id: spore-mine-toxin, name: Spore Mine (Toxin), range: 48, S: "target's Toughness", AP: 4, type: Heavy 1, traits: [weapons.barrage, weapons.blast], points: {biovore: 12, cluster_per_mine: 10}, rule: "Always counts as having Strength equal to the target's Toughness, so normally wounds on 4+. It affects only open-topped vehicles, which take a single automatic glancing hit."}
+    - {id: spore-mine-frag, name: Spore Mine (Frag), range: 48, S: 4, AP: 5, type: Heavy 1, traits: [weapons.barrage, weapons.blast], points: {biovore: 10, cluster_per_mine: 8}}
+    - {id: spore-mine-bio-acid, name: Spore Mine (Bio-acid), range: 48, S: 3, AP: 3, type: Heavy 1, traits: [weapons.barrage, weapons.blast], points: {biovore: 15, cluster_per_mine: 12}, rule: "Rolls 2D6+3 for armour penetration."}
+
+psychic_attacks:
+  - id: warp-blast
+    name: Warp Blast
+    page: 31
+    modes:
+      - {name: Standard, range: 24, S: 5, AP: 3, type: Assault 1, traits: [weapons.blast]}
+      - {name: Focused (needs a Psychic test), range: 18, S: 10, AP: 2, type: Assault 1}
+
+close_combat:
+  - {id: scything-talons, core: "Close combat weapon", note: "Counts as two close combat weapons; see wargear.yaml."}
+  - {id: rending-claws, core: "Rending", see_also: [weapons.rending]}
+  - {id: lash-whips, note: "No core equivalent; see wargear.yaml."}
+  - {id: lash-whip-and-bonesword, note: "Hive Tyrant only; see wargear.yaml."}
+  - {id: crushing-claws, note: "Carnifex only; see wargear.yaml."}

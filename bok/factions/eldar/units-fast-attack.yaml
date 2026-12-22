@@ -1,0 +1,122 @@
+# Eldar Fast Attack (Codex Eldar, pp. 13-14). All numbers read from page images and checked against the p. 5 summary.
+_all_upgrades: &all_upgrades [crystal-targeting-matrix, spirit-stone, holo-field, vectored-engines, star-engines, scythes]
+units:
+  - id: guardian-jetbike-squadron
+    name: Guardian Jetbike Squadron
+    title: "Guardian Jetbike Squadron (Codex Eldar 3rd ed.)"
+    slot: Fast Attack
+    page: 13
+    unit_type: jetbike
+    profiles:
+      - {name: Jetbike, points: 35, WS: 3, BS: 3, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Jetbike Warlock, points: 36, printed_points: 41, corrected_by: qa, attached: true, WS: 4, BS: 4, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 3, max: 10, text: "3-10 Guardian jetbikes"}
+    equipment: [twin-linked-shuriken-catapults, shuriken-pistol]
+    options:
+      - {id: shuriken-cannon, kind: swap, who: {models: 3, ratio: "1 jetbike in every 3"}, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points_per_model: 20}
+      - {id: warlock, kind: attach, who: {models: 1}, unit: warlock-bodyguard, model: Jetbike Warlock, points: 36, requires: {army_has: farseer}, text: "May be joined by one Warlock from a Farseer's bodyguard, mounted on a jetbike"}
+    rules: [unit-types.jetbikes, eld.warlocks]
+    notes:
+      - The twin-linked shuriken catapults are on the bike; the rider carries the shuriken pistol.
+      - Jetbikes may not use Fleet of Foot. Eldar jetbikes may always move 6" in the Assault phase (see eldar-jetbike in wargear.yaml).
+      - This entry prints the Jetbike Warlock at 41 points; the Q&A rules that 36 (11 + 25 for the jetbike) is correct.
+      - The Warlock's weapons and power are bought from the armoury as in the Warlock Bodyguard entry.
+
+  - id: shining-spears
+    name: Shining Spears
+    title: "Shining Spears (Codex Eldar 3rd ed.)"
+    slot: Fast Attack
+    page: 13
+    unit_type: jetbike
+    profiles:
+      - {name: Shining Spear, points: 50, WS: 4, BS: 4, S: 3, T: "3(4)", W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Exarch, points: 20, points_is_upgrade: true, upgrade_of: Shining Spear, WS: 5, BS: 5, S: 3, T: "3(4)", W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, text: "3-5 Shining Spears"}
+    equipment: [twin-linked-shuriken-catapults, laser-lance]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 20}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        gives_up: [laser-lance]
+        requires: {option: exarch}
+        choices: [{item: bright-lance, points: 25}, {item: power-weapon, points: 5}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld.skilful-rider, points: 5}, {rule: eld.evade, points: 10}]}
+    rules: [unit-types.jetbikes]
+    unit_rules:
+      - id: eld.skilful-rider
+        kind: exarch-power
+        title: Skilful Rider
+        page: 38
+        summary: The Exarch and his squad never have to roll for difficult terrain.
+        core_name_clash: "Close in name to the universal special rule Skilled Rider, which re-rolls Dangerous Terrain tests."
+        see_also: [usr.skilled-rider, unit-types.jetbikes, movement.dangerous-terrain]
+      - id: eld.evade
+        kind: exarch-power
+        title: Evade
+        page: 38
+        summary: The Exarch's saving throw becomes an invulnerable save.
+        see_also: [shooting.invulnerable-saves]
+    notes:
+      - Jetbikes may not use Fleet of Foot. Eldar jetbikes may always move 6" in the Assault phase (see eldar-jetbike in wargear.yaml).
+      - The twin-linked shuriken catapults are on the bike; the rider carries the laser lance.
+
+  - id: vyper-squadron
+    name: Vyper Squadron
+    title: "Vyper Squadron (Codex Eldar 3rd ed.)"
+    slot: Fast Attack
+    page: 14
+    unit_type: vehicle
+    vehicle: {points: 50, front: 10, side: 10, rear: 10, BS: 3, type: [fast, skimmer, open-topped]}
+    size: {min: 1, max: 3, text: "1-3 Vypers"}
+    equipment: [twin-linked-shuriken-catapults, shuriken-cannon]
+    options:
+      - id: main-weapon
+        kind: swap
+        who: any
+        gives_up: [shuriken-cannon]
+        choices: [{item: scatter-laser, points: 5}, {item: eldar-missile-launcher, points: 20}, {item: bright-lance, points: 15}, {item: starcannon, points: 15}]
+      - {id: catapults-to-cannon, kind: swap, who: any, gives_up: [twin-linked-shuriken-catapults], takes: [shuriken-cannon], points_per_model: 20}
+      - {id: vehicle-upgrades, kind: armoury, who: any, list: vehicle_upgrades, allowed: *all_upgrades}
+    rules: [vehicles.squadrons, vehicles.skimmers, vehicles.open-topped]
+    notes:
+      - Points are per Vyper.
+
+  - id: swooping-hawks
+    name: Swooping Hawks
+    title: "Swooping Hawks (Codex Eldar 3rd ed.)"
+    slot: Fast Attack
+    page: 14
+    unit_type: jump-infantry
+    unit_type_note: "Movement comes from the Swooping Hawk wings, whose rules are on the missing p. 36 (unclear). The 4th edition rulebook lists Swooping Hawks among jump infantry."
+    profiles:
+      - {name: Swooping Hawk, points: 21, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 9, Sv: "4+"}
+      - {name: Exarch, points: 12, points_is_upgrade: true, upgrade_of: Swooping Hawk, WS: 5, BS: 5, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Swooping Hawks"}
+    equipment: [lasblaster, plasma-grenades, swooping-hawk-grenade-pack, swooping-hawk-wings]
+    options:
+      - {id: exarch, kind: upgrade, who: {models: 1}, becomes: Exarch, points: 12}
+      - id: exarch-weapon
+        kind: swap
+        who: {named: Exarch}
+        requires: {option: exarch}
+        choices: [{item: power-weapon, points: 10, gives_up: []}, {items: [web-of-skulls, shuriken-pistol], points: 20, gives_up: [lasblaster]}, {item: hawks-talon, points: 15, gives_up: [lasblaster]}]
+      - {id: exarch-powers, kind: skill, who: {named: Exarch}, requires: {option: exarch}, max_choices: 2, choices: [{rule: eld.bounding-leap, points: 5}, {rule: eld.sustained-assault, points: 20}]}
+    rules: [unit-types.jump-infantry, eld.fleet-of-foot]
+    unit_rules:
+      - id: eld.bounding-leap
+        kind: exarch-power
+        title: Bounding Leap
+        page: 38
+        summary: The Exarch adds D6" to the distance he charges. He must still be within 6" of the enemy to charge at all, but need not stop at the first model in his path if the extra distance carries him to another.
+        see_also: [assault.move-chargers]
+      - id: eld.sustained-assault
+        kind: exarch-power
+        title: Sustained Assault
+        page: 38
+        summary: Every close combat hit the Exarch scores gives him one more attack, and hits from those extra attacks do the same, until he misses. Roll to wound and save for each hit as normal.
+    notes:
+      - The Exarch's 3+ save bars him from Fleet of Foot (Swooping Hawk Exarchs are not among the exceptions), so a squad with an Exarch cannot run without leaving him behind.
+      - "The entry reads: a power weapon for +10, or exchange the lasblaster for a Web of Skulls and shuriken pistol (+20) or a Hawk's Talon (+15). It is encoded as one choice of three; the wording could also allow the power weapon alongside the Hawk's Talon."
+      - Wings and Web of Skulls are described on p. 36 (wargear.yaml). The grenade pack is named here but described nowhere in this codex; wargear.yaml holds a provisional reading.
+      - No Wave Serpent option.

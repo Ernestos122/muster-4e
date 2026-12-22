@@ -1,0 +1,73 @@
+# Tyranids Fast Attack (Codex Tyranids p. 14; The Red Terror p. 33). All numbers read from page images.
+units:
+  - id: ravener-brood
+    name: Ravener Brood
+    title: "Ravener Brood (Codex Tyranids 3rd ed.)"
+    slot: Fast Attack
+    page: 14
+    genus: {class: genofixed}
+    unit_type: infantry
+    profiles:
+      - {name: Ravener, points: 35, WS: 5, BS: 3, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 6, text: "1-6 Raveners"}
+    equipment: []
+    options:
+      - id: bio-weapons
+        kind: choose
+        who: any
+        required: true
+        count: 2
+        same_choice_twice: true
+        choices: [{item: scything-talons, points: 4}, {item: rending-claws, points: 6}, {item: deathspitter, points: 10}, {item: devourer, points: 8}, {item: spinefists, points: 8}]
+    rules: [tyr.fast, tyr.instinctive-behaviour, tyr.fast-and-deadly, tyr.bio-weapons]
+    notes:
+      - Each Ravener takes exactly two bio-weapons; members of a brood may be armed differently (Q&A).
+      - Spinefists cost 8 points here against 6 for a Warrior; both read from the page.
+
+  - id: gargoyle-brood
+    name: Gargoyle Brood
+    title: "Gargoyle Brood (Codex Tyranids 3rd ed.)"
+    slot: Fast Attack
+    page: 14
+    genus: {class: genofixed}
+    unit_type: jump-infantry
+    profiles:
+      - {name: Gargoyle, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 10, Sv: "6+"}
+    size: {min: 8, max: 32, text: "8-32 Gargoyles"}
+    equipment: [fleshborer, bio-plasma]
+    options: []
+    rules: [tyr.winged, usr.fleet, tyr.deep-strike, tyr.instinctive-behaviour, tyr.fast-and-deadly, tyr.bio-weapons]
+    notes:
+      - Leadership 10 is correct, not a misprint (Q&A).
+      - "Wings as printed: move 12\", advance and fall back 3D6\", ignore terrain passed over, may never enter difficult or impassable terrain; a Gargoyle forced to do so is removed as a casualty. This is stricter than core jump infantry, which may land in difficult terrain with a Dangerous Terrain test."
+      - Fleet of Wing is the core Fleet rule.
+      - "Bio-plasma strikes at Initiative 8."
+
+  - id: the-red-terror
+    name: The Red Terror
+    slot: Fast Attack
+    limit: "0-1"
+    requires: {army_points_min: 1500}
+    named_creature: true
+    page: 33
+    genus: {class: fixed, note: "May not be given other bio-weapons, modified or mutated."}
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Red Terror, points: 104, WS: 6, BS: "-", S: 5, T: 5, W: 3, I: 3, A: "3+2", Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [scything-talons]
+    equipment_note: Two sets of scything talons; their +2 Attacks are already in the profile.
+    options: []
+    rules: [tyr.monstrous-creatures, tyr.deep-strike, tyr.fast, tyr.swallow-whole, tyr.fast-and-deadly]
+    notes:
+      - Only in a swarm of at least 1,500 points, as one of its Fast Attack choices.
+      - Not a special character - no opponent's permission needed; one per army; not allowed in the Seeding Swarm variant army; counts as a species in a custom hive fleet (Q&A).
+    unit_rules:
+      - id: tyr.swallow-whole
+        title: Swallow Whole
+        page: 33
+        summary: If the Red Terror hits with four or more of its Attacks in an Assault phase it may, instead of resolving those hits, remove one enemy model in base contact as a casualty with no roll to wound.
+        points:
+          - Optional and decided after rolling to hit; no other hits are scored that phase.
+          - No armour or invulnerable save is allowed and wargear such as bionics cannot save the victim.
+          - "Cannot swallow: models with Strength or Toughness 5 or more, counted after modifiers such as Marks, power fists and frost blades (Q&A); bikes and cavalry; anything with an Armour value."

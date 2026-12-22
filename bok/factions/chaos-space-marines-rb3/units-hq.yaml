@@ -1,0 +1,149 @@
+# Chaos Space Marines HQ (3rd edition rulebook list, printed pp. 227-229). Read from page images, checked against the summary on p. 226.
+#
+# Extra fields used in this faction (same names as the codex Chaos lists and the other rulebook lists where they exist):
+#   profile_choice: one        the unit is a single model using exactly one of the listed profiles
+#   save_is_invulnerable       the printed Sv is an invulnerable save (csr.invulnerable); repeated as Inv
+#   summoned: true             enters play by csr.summoning, never deployed normally
+#   uses_slot: false           bought with a character; uses no Force Organisation choice of its own
+#   retinue                    the squad a character may lead
+#   printed_name               this book's wording where the entry uses the codex list's name for the same thing
+_champion_wargear: &champion_wargear [close-combat-weapon, power-fist, chainfist, power-weapon, plasma-pistol, bolter, frag-and-krak-grenades, terminator-armour]
+units:
+  - id: chaos-lord
+    name: Chaos Lord
+    title: "Chaos Lord (3rd ed. rulebook list)"
+    slot: HQ
+    limit: "0-1"
+    page: 227
+    unit_type: infantry
+    profile_choice: one
+    profiles:
+      - {name: Exalted Champion, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+      - {name: Mighty Champion, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol]
+    options:
+      - {id: champion-wargear, kind: armoury, who: all, list: wargear, max_items: 2, allowed: *champion_wargear, text: "Up to two choices from the Chaos Champions Wargear List (frag and krak grenades do not count)."}
+      - id: mount
+        kind: add
+        who: all
+        max: 1
+        excludes: {item: terminator-armour}
+        choices:
+          - {item: juggernaut-of-khorne, points: 50, stat_change: {T: "+2", A: "+2"}}
+          - {item: steed-of-slaanesh, points: 20, stat_change: {A: "+1"}, movement_mode: cavalry}
+          - {item: disc-of-tzeentch, points: 10, movement_mode: jump}
+    retinue: {unit: chaos-lords-retinue}
+    rules: [characters.types, csr.champions-wargear-list, csr.retinue, csr.terminators]
+    notes:
+      - One mount at most, and none for a Lord in Terminator armour.
+      - Independent character unless accompanied by his retinue; Lord and retinue are a single HQ choice.
+      - Terminator armour (55 points, from the wargear list) replaces the bolt pistol and any other weapons with a storm bolter and power fist.
+
+  - id: chaos-sorcerer
+    name: Chaos Sorcerer
+    title: "Chaos Sorcerer (3rd ed. rulebook list)"
+    slot: HQ
+    page: 227
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Sorcerer, printed_name: Sorcerer, points: 70, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol]
+    psychic_powers: [flame-of-tzeentch]
+    options:
+      - {id: champion-wargear, kind: armoury, who: all, list: wargear, max_items: 2, allowed: *champion_wargear, text: "Up to two choices from the Chaos Champions Wargear List (frag and krak grenades do not count)."}
+      - {id: disc-of-tzeentch, kind: add, who: all, takes: [disc-of-tzeentch], points: 10, movement_mode: jump, excludes: {item: terminator-armour}}
+    retinue: {unit: chaos-lords-retinue}
+    rules: [characters.types, characters.psychic-powers, csr.champions-wargear-list, csr.retinue, csr.terminators]
+    notes:
+      - Independent character unless accompanied by his retinue; Sorcerer and retinue are a single HQ choice.
+      - His one psychic power, Flame of Tzeentch, is included in his cost. The entry does not say he is excused the Psychic test.
+      - No 0-1 limit is printed, and the Sorcerer may not take a Juggernaut or Steed of Slaanesh.
+
+  - id: daemon-prince
+    name: Daemon Prince
+    title: "Daemon Prince (3rd ed. rulebook list)"
+    slot: HQ
+    page: 228
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Daemon Prince, points: 60, WS: 6, BS: 0, S: 5, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, wings: true}
+    size: {min: 1, max: 1}
+    equipment: [wings]
+    options: []
+    rules: [characters.types, usr.fearless, csr.fearless, csr.wings, unit-types.monstrous-creatures, csr.monstrous-creature, csr.invulnerable, csr.daemon-weapons]
+    notes:
+      - Independent character. Wings are included in the cost.
+      - The entry has no options, no retinue and no 0-1 limit, and prints no Summoned rule, so he deploys with the army.
+
+  - id: greater-daemon
+    name: Greater Daemon
+    title: "Greater Daemon (3rd ed. rulebook list)"
+    slot: HQ
+    limit: "0-1"
+    page: 228
+    unit_type: monstrous-creature
+    profile_choice: one
+    profiles:
+      - {name: Bloodthirster, printed_name: Bloodthirster (Khorne), points: 140, WS: 9, BS: 0, S: 8, T: 6, W: 4, I: 4, A: 5, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, god: khorne, wings: true}
+      - {name: Great Unclean One, printed_name: Great Unclean One (Nurgle), points: 80, WS: 5, BS: 3, S: 7, T: 5, W: 6, I: 2, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, god: nurgle, equipment: [stream-of-corruption]}
+      - {name: Lord of Change, printed_name: Lord of Change (Tzeentch), points: 115, WS: 8, BS: 4, S: 6, T: 6, W: 4, I: 6, A: 3, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, god: tzeentch, wings: true, psychic_powers: [flame-of-tzeentch], psychic_test: not-needed}
+      - {name: Keeper of Secrets, printed_name: Keeper of Secrets (Slaanesh), points: 105, WS: 7, BS: 0, S: 7, T: 6, W: 4, I: 4, A: 5, Ld: 10, Sv: "5+", Inv: "5+", save_is_invulnerable: true, god: slaanesh}
+    size: {min: 1, max: 1}
+    equipment: []
+    options: []
+    rules: [characters.types, usr.fearless, csr.fearless, unit-types.monstrous-creatures, csr.monstrous-creature, csr.invulnerable, csr.wings, csr.daemon-weapons]
+    notes:
+      - Independent character.
+      - Only the Bloodthirster and the Lord of Change have wings.
+      - "Stream of Corruption: the Great Unclean One counts as having a heavy flamer."
+      - The Lord of Change uses Flame of Tzeentch without a Psychic test. The Keeper of Secrets has no power or special attack in this list.
+      - The entry prints no Summoned rule (see judgement_calls in faction.yaml); read as deploying with the army.
+
+  - id: chaos-lords-retinue
+    name: Chaos Lord's Retinue
+    slot: HQ
+    uses_slot: false
+    page: 229
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Space Marine, printed_name: Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+      - {name: Chaos Terminator, points: "+27", upgrade_cost: 27, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "2+"}
+    size: {min: 5, max: 9, text: "5-9 Chaos Space Marines"}
+    equipment: [bolter]
+    options:
+      - id: pistol-and-ccw
+        kind: swap
+        who: any
+        gives_up: [bolter]
+        takes: [bolt-pistol, close-combat-weapon]
+        points: 0
+        unclear: true
+        note: 'Printed "Bolter or bolt pistol and close combat weapon". Reading used: a bolter, or a bolt pistol with a close combat weapon (the same reading as the codex list in the BOK).'
+      - id: squad-weapons
+        kind: swap
+        who: {models: 2}
+        choices: [{item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: heavy-bolter, points: 10}, {item: lascannon, points: 35}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}, {item: meltagun, points: 10}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: any, becomes: Aspiring Champion, points_per_model: 15, unlocks: armoury, max_items: 1, text: "Any number of models may become Aspiring Champions at +15 points each; each may take one choice from the Chaos Champions Wargear List."}
+      - {id: terminators, kind: upgrade, who: any, becomes: Chaos Terminator, points_per_model: 27, requires: {leader_item: terminator-armour}, replaces_all_weapons_with: [storm-bolter, power-fist], text: "Only if the character leading the retinue wears Terminator armour: any of the models may become Chaos Terminators at +27 points each, armed with weapons that count as a storm bolter and power fist."}
+      - id: terminator-heavy-weapon
+        kind: swap
+        who: {models: 1, of: Chaos Terminator}
+        requires: {option: terminators}
+        gives_up: [storm-bolter]
+        choices: [{item: heavy-flamer, points: 10}, {item: autocannon, points: 15}]
+      - {id: icon-bearer, kind: upgrade, who: {models: 1}, becomes: Icon Bearer, takes: [chaos-icon], points: 20}
+    transport:
+      - {unit: chaos-rhino, points: 50, requires: {no_models: Chaos Terminator}}
+    rules: [characters.retinues, csr.retinue, csr.champions-wargear-list, csr.terminators, csr.terminator-deep-strike, csr.transports]
+    notes:
+      - Bought only to accompany a Chaos Lord or Chaos Sorcerer; the pair is one HQ choice.
+      - The book does not say which weapon the special or heavy weapon replaces.
+      - A Rhino may be bought only if the retinue includes no Terminators.
+      - Deep Strike only when the character and every model of the retinue wear Terminator armour.
+      - The Terminator heavy flamer costs +10 here and +15 in the Chaos Terminators entry on the same page; both are as printed.
+      - The book does not say whether an Aspiring Champion may also be upgraded to a Terminator.

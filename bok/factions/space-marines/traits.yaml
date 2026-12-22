@@ -1,0 +1,474 @@
+# Space Marine Chapter Traits (Codex Space Marines 4th ed, pp. 42-45). Read from the page images.
+# Optional system for building a "divergent" Codex Chapter. An army built from the plain
+# army list has no traits and is always legal.
+#
+# `points` on a trait is a list of short rule points (as in faction.yaml), not a cost.
+# Costs sit inside `effects`.
+#
+# `effects` is the machine-readable part. Each entry is one change to the army list:
+#   {units: [...], slots: [...], slot_rules: [...]}   the units may be bought in any of these slots
+#   {units: [...], adds_option: {...}}                extra option, written in the unit option model
+#   {units: [...], sets_limit: "0-1"}                 per-army limit on that unit
+#   {units: [...], removes_option_limit: {...}}       lifts a limit that an existing option carries
+#   {group_limit: {units: [...], max: N}}             at most N selections in total across the listed units
+#   {forbid_units: [...]} {forbid_items: [...]} {forbid_armoury_list: ...} {forbid_rules: [...]} {forbid_allies: all|psykers}
+#   {slot_change: {Slot: -1}}                         Force Organisation maximum changes by this amount
+#   {transport_uses_slot: Slot}                       each dedicated transport takes up one of these slots
+#   {item: ..., sets_points: [...]}                   changes an Armoury price
+#   {army_option: {...}}                              one purchase that applies to the whole army
+#   {game_rule: {...}}                                changes how the game is played, nothing to validate in a list
+# Option ids added by traits start with `trait-` so they cannot clash with a unit's own options.
+# `unclear: true` marks a point the book leaves open; the reading used is given beside it.
+page: 42
+
+system:
+  id: sm.trait.system
+  title: Chapter Traits
+  page: 42
+  summary: A Chapter is either fully Codex (no traits, the plain army list) or divergent. A divergent Chapter picks one of three levels of divergence, which fixes how many advantages and drawbacks it must take.
+  points:
+    - Advantages are grouped under eight Traits (Pious, Zealous and so on), three advantages to each. Some advantages sit under more than one Trait.
+    - The same advantage can never be picked twice.
+    - Drawbacks come in two grades, major and minor, and are not tied to a Trait.
+    - Several picks exclude each other; see `excludes` on each entry.
+    - The book states the system is meant to add character, not to make stronger armies.
+  levels:
+    - id: sm.trait.level.minor
+      title: Minor Divergence
+      advantages: {count: 1, from_traits: 1}
+      drawbacks: {major: 0, minor: 1}
+    - id: sm.trait.level.notable
+      title: Notable Divergence
+      advantages: {count: 2, from_traits: 1, text: "Both advantages from the same Trait"}
+      drawbacks: {major: 1, minor: 0}
+    - id: sm.trait.level.significant
+      title: Significant Divergence
+      advantages: {count: 2, from_traits: 2, text: "Two different advantages taken from two different Traits"}
+      drawbacks: {major: 1, minor: 1}
+      unclear: true
+      note: The chart wording is read here as two advantages in total, one from each of two Traits. It could also be read as two from each.
+
+# The eight Traits and the advantages listed under each (diagram on p. 43).
+# "Codex" is the centre of the diagram and has no advantages.
+trait_groups:
+  - {id: sm.trait.group.pious, title: Pious, page: 43, advantages: [sm.trait.suffer-not-the-works-of-heretics, sm.trait.purity-above-all, sm.trait.suffer-not-the-alien-to-live]}
+  - {id: sm.trait.group.zealous, title: Zealous, page: 43, advantages: [sm.trait.blessed-be-the-warriors, sm.trait.uphold-the-honour-of-the-emperor, sm.trait.take-the-fight-to-them]}
+  - {id: sm.trait.group.dutiful, title: Dutiful, page: 43, advantages: [sm.trait.never-despair, sm.trait.no-mercy-no-respite, sm.trait.honour-your-wargear]}
+  - {id: sm.trait.group.wise, title: Wise, page: 43, advantages: [sm.trait.heed-the-wisdom-of-the-ancients, sm.trait.scions-of-mars, sm.trait.honour-your-wargear]}
+  - {id: sm.trait.group.courageous, title: Courageous, page: 43, advantages: [sm.trait.see-but-dont-be-seen, sm.trait.be-swift-as-the-wind, sm.trait.trust-your-battle-brothers]}
+  - {id: sm.trait.group.sombre, title: Sombre, page: 43, advantages: [sm.trait.see-but-dont-be-seen, sm.trait.cleanse-and-purify, sm.trait.never-despair]}
+  - {id: sm.trait.group.stern, title: Stern, page: 43, advantages: [sm.trait.cleanse-and-purify, sm.trait.suffer-not-the-alien-to-live, sm.trait.no-mercy-no-respite]}
+  - {id: sm.trait.group.fierce, title: Fierce, page: 43, advantages: [sm.trait.no-mercy-no-respite, sm.trait.take-the-fight-to-them, sm.trait.blessed-be-the-warriors]}
+
+traits:
+  # ---------------------------------------------------------------- advantages (pp. 43-44)
+  - id: sm.trait.be-swift-as-the-wind
+    title: Be Swift as the Wind
+    kind: advantage
+    page: 43
+    groups: [courageous]
+    summary: Bike Squadrons may fill Elites and/or Troops slots, and any Bike Squadron may buy a riding skill.
+    points:
+      - A Bike Squadron bought as Elites must take Tank Hunters or Furious Charge at +3 points per model, the way Veteran squads choose a skill.
+      - A Bike Squadron bought as Troops must have at least 5 models.
+      - Any Bike Squadron may take the rider skill at +2 points per model.
+    excludes: [sm.trait.eye-to-eye]
+    effects:
+      - units: [bike-squadron]
+        slots: [Fast Attack, Elites, Troops]
+        slot_rules:
+          - {slot: Elites, must_take: {option: trait-elite-skill}}
+          - {slot: Troops, size_min: 5}
+        unclear: true
+        note: The book names Elites and Troops only. Keeping the normal Fast Attack slot as well is the lenient reading used here.
+      - units: [bike-squadron]
+        adds_option: {id: trait-elite-skill, kind: skill, who: all, points_per_model: 3, only_when: {slot: Elites}, required: true, choices: [{rule: usr.tank-hunters}, {rule: usr.furious-charge}]}
+      - units: [bike-squadron]
+        adds_option: {id: trait-skilled-rider, kind: skill, who: all, points_per_model: 2, choices: [{rule: usr.skilled-rider}]}
+        note: The book calls this skill Expert Rider; it is mapped to the rulebook's Skilled Rider.
+    notes:
+      - The book names the skill Furious Assault; the rulebook's name is Furious Charge.
+      - Only the unit called Bike Squadron is named. Attack Bike and Scout Bike squadrons are not mentioned.
+
+  - id: sm.trait.blessed-be-the-warriors
+    title: Blessed Be the Warriors
+    kind: advantage
+    page: 43
+    groups: [zealous, fierce]
+    summary: Assault squads may fill Elites and/or Fast Attack slots.
+    points:
+      - An Assault squad bought as Elites must take Furious Charge at 3 points per model.
+    effects:
+      - units: [assault-squad]
+        slots: [Fast Attack, Elites]
+        slot_rules:
+          - {slot: Elites, must_take: {option: trait-elite-skill}}
+      - units: [assault-squad]
+        adds_option: {id: trait-elite-skill, kind: skill, who: all, points_per_model: 3, only_when: {slot: Elites}, required: true, choices: [{rule: usr.furious-charge}]}
+
+  - id: sm.trait.cleanse-and-purify
+    title: Cleanse and Purify
+    kind: advantage
+    page: 43
+    groups: [sombre, stern]
+    summary: In a Tactical squad, the heavy weapon trooper may carry a second special weapon instead - a flamer in place of a missile launcher, or a plasma gun or meltagun in place of a lascannon.
+    points:
+      - One model per Tactical squad.
+      - The book prints no separate price for the replacement weapon.
+    effects:
+      - units: [tactical-squad]
+        adds_option:
+          id: trait-special-for-heavy
+          kind: swap
+          who: {models: 1}
+          gives_up: [bolter]
+          takes_the_place_of: heavy-weapon
+          choices:
+            - {item: flamer, in_place_of: missile-launcher, points: 10}
+            - {item: plasma-gun, in_place_of: lascannon, points: 15}
+            - {item: meltagun, in_place_of: lascannon, points: 15}
+          unclear: true
+          points_basis: No cost is printed. The points shown are the Tactical squad's price for the heavy weapon being replaced (missile launcher 10, lascannon 15), following the literal wording.
+
+  - id: sm.trait.heed-the-wisdom-of-the-ancients
+    title: Heed the Wisdom of the Ancients
+    kind: advantage
+    page: 43
+    groups: [wise]
+    summary: Dreadnoughts may fill Heavy Support or Elites slots, and the army is no longer limited to a single Venerable Dreadnought.
+    points:
+      - Every Dreadnought bought as Elites must be upgraded to Venerable.
+    excludes: [sm.trait.aspire-to-glory]
+    effects:
+      - units: [dreadnought]
+        slots: [Elites, Heavy Support]
+        slot_rules:
+          - {slot: Elites, must_take: {option: venerable}}
+      - units: [dreadnought]
+        removes_option_limit: {option: venerable, field: army_limit}
+
+  - id: sm.trait.honour-your-wargear
+    title: Honour Your Wargear
+    kind: advantage
+    page: 43
+    groups: [dutiful, wise]
+    summary: Devastator squads may fill Elites and/or Heavy Support slots.
+    points:
+      - A Devastator squad bought as Elites must take Tank Hunters or Infiltrate at +3 points per model.
+    effects:
+      - units: [devastator-squad]
+        slots: [Heavy Support, Elites]
+        slot_rules:
+          - {slot: Elites, must_take: {option: trait-elite-skill}}
+      - units: [devastator-squad]
+        adds_option: {id: trait-elite-skill, kind: skill, who: all, points_per_model: 3, only_when: {slot: Elites}, required: true, choices: [{rule: usr.tank-hunters}, {rule: usr.infiltrate, note: "Under the core rule a unit bought with a transport loses Infiltrate"}]}
+
+  - id: sm.trait.never-despair
+    title: Never Despair
+    kind: advantage
+    page: 43
+    groups: [dutiful, sombre]
+    summary: When the game ends the Space Marine player may ask for one more turn; it is played on a D6 roll of 4+.
+    points:
+      - A game that ends because a set action was completed (Sabotage, for example) is not extended, but the extra turn can give time for that action to be carried out.
+      - If the Space Marine player does not ask, the opponent may ask instead.
+      - If both armies have this ability the extra turn is always played.
+    excludes: [sm.trait.death-before-dishonour]
+    effects:
+      - game_rule: {end_of_game_extra_turn: {requested_by: owner, else_by: opponent, roll: "4+"}}
+
+  - id: sm.trait.no-mercy-no-respite
+    title: No Mercy, No Respite
+    kind: advantage
+    page: 43
+    groups: [dutiful, stern, fierce]
+    summary: Any Tactical squad or Assault squad may take Furious Charge at +3 points per model.
+    effects:
+      - units: [tactical-squad, assault-squad]
+        adds_option: {id: trait-furious-charge, kind: skill, who: all, points_per_model: 3, choices: [{rule: usr.furious-charge}]}
+
+  - id: sm.trait.purity-above-all
+    title: Purity Above All
+    kind: advantage
+    page: 44
+    groups: [pious]
+    summary: Any Veteran squad or Tactical squad may turn its Veteran Sergeant into an Apothecary for a further +25 points, which includes his narthecium and reductor.
+    points:
+      - The Sergeant must already be a Veteran Sergeant, that is, have bought Terminator Honours.
+    effects:
+      - units: [veteran-squad, tactical-squad]
+        adds_option: {id: trait-sergeant-apothecary, kind: upgrade, who: {named: Sergeant}, becomes: Apothecary, takes: [narthecium, reductor], points: 25, requires: {option: sergeant-honours}}
+
+  - id: sm.trait.scions-of-mars
+    title: Scions of Mars
+    kind: advantage
+    page: 44
+    groups: [wise]
+    summary: A Techmarine may buy an extra Wound for +15 points and then counts as an HQ selection. The army may not include Commanders, and Terminator armour becomes cheaper for single-Wound models.
+    points:
+      - Terminator armour in the Armoury costs 25 points for models with 2 or more Wounds and 15 for models with 1 Wound, so single-Wound models with Armoury access may take it.
+      - The Terminator armour change does not apply if the Chapter also has Aspire to Glory.
+    effects:
+      - units: [techmarine]
+        adds_option: {id: trait-extra-wound, kind: upgrade, who: {named: Techmarine}, becomes: Techmarine (HQ), points: 15, profile_change: {W: "+1"}, changes_slot: HQ}
+      - forbid_units: [commander]
+        unclear: true
+        note: Read here as a blanket ban for a Chapter with this trait. The sentence could also be read as applying only once a Techmarine has been upgraded.
+      - item: terminator-armour
+        sets_points: [25, 15]
+        unless_trait: sm.trait.aspire-to-glory
+
+  - id: sm.trait.see-but-dont-be-seen
+    title: See, But Don't Be Seen
+    kind: advantage
+    page: 44
+    groups: [courageous, sombre]
+    summary: Any Tactical or Devastator squad without a transport vehicle may take Infiltrate at +3 points per model. Any squad that has taken Infiltrate may add Acute Senses at +1 point per model.
+    points:
+      - Acute Senses is open to every squad that bought Infiltrate, Veteran squads included.
+    excludes: [sm.trait.have-pride-in-your-colours]
+    effects:
+      - units: [tactical-squad, devastator-squad]
+        adds_option: {id: trait-infiltrate, kind: skill, who: all, points_per_model: 3, requires: {without: transport}, choices: [{rule: usr.infiltrate}]}
+      - units: [tactical-squad, devastator-squad, veteran-squad, command-squad]
+        adds_option: {id: trait-acute-senses, kind: skill, who: all, points_per_model: 1, requires: {skill: usr.infiltrate}, choices: [{rule: usr.night-vision}]}
+        note: The book says "any squad that has taken Infiltrate". The units listed are those that can buy Infiltrate as a skill; Scouts have it as standard rather than taking it.
+
+  - id: sm.trait.suffer-not-the-alien-to-live
+    title: Suffer Not the Alien to Live
+    kind: advantage
+    page: 44
+    groups: [pious, stern]
+    summary: The whole army may have Preferred Enemy against one alien race - Tyranids, Eldar (which covers Dark Eldar too) or Orks - at 1 point per model.
+    points:
+      - All or nothing - if any model has it, every non-vehicle Space Marine model in the army must.
+      - The models should show which enemy was chosen (trophies and the like).
+    effects:
+      - army_option:
+          id: trait-preferred-enemy
+          kind: skill
+          who: every non-vehicle model in the army
+          all_or_none: true
+          points_per_model: 1
+          rule: usr.preferred-enemy
+          choose_one: [Tyranids, "Eldar (including Dark Eldar)", Orks]
+
+  - id: sm.trait.suffer-not-the-works-of-heretics
+    title: Suffer Not the Works of Heretics
+    kind: advantage
+    page: 44
+    groups: [pious]
+    summary: Any Tactical squad or Devastator squad may take Tank Hunters at +3 points per model.
+    effects:
+      - units: [tactical-squad, devastator-squad]
+        adds_option: {id: trait-tank-hunters, kind: skill, who: all, points_per_model: 3, choices: [{rule: usr.tank-hunters}]}
+
+  - id: sm.trait.take-the-fight-to-them
+    title: Take the Fight to Them
+    kind: advantage
+    page: 44
+    groups: [zealous, fierce]
+    summary: In a Tactical squad, any bolter-armed model that is not an independent character may swap the bolter for a bolt pistol and close combat weapon for free.
+    effects:
+      - units: [tactical-squad]
+        adds_option: {id: trait-pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+
+  - id: sm.trait.trust-your-battle-brothers
+    title: Trust Your Battle-Brothers
+    kind: advantage
+    page: 44
+    groups: [courageous]
+    summary: Any Command, Veteran, Tactical, Assault or Devastator squad may take Counter-attack and True Grit together, at +3 points per model for the pair.
+    points:
+      - A model with True Grit and a bolter is treated as also having a close combat weapon, at no cost.
+    effects:
+      - units: [command-squad, veteran-squad, tactical-squad, assault-squad, devastator-squad]
+        adds_option: {id: trait-counter-attack-true-grit, kind: skill, who: all, points_per_model: 3, gives_rules: [usr.counter-attack, usr.true-grit]}
+
+  - id: sm.trait.uphold-the-honour-of-the-emperor
+    title: Uphold the Honour of the Emperor
+    kind: advantage
+    page: 44
+    groups: [zealous]
+    summary: Any Command squad or Veteran squad may swear a vow that gives it a 6+ invulnerable save against shooting only; in return it gets no cover saves.
+    points:
+      - No points cost is printed for the vow.
+    effects:
+      - units: [command-squad, veteran-squad]
+        adds_option: {id: trait-emperors-vow, kind: skill, who: all, points: 0, gives_rules: [sm.trait.uphold-the-honour-of-the-emperor], effect: "6+ invulnerable save against shooting; the squad never takes cover saves"}
+
+  # ---------------------------------------------------------------- major drawbacks (p. 44)
+  - id: sm.trait.aspire-to-glory
+    title: Aspire to Glory
+    kind: drawback
+    grade: major
+    page: 44
+    summary: The Chapter is short of its rarest equipment - very few Dreadnoughts, Terminators and Veterans, and no relics.
+    points:
+      - At most one selection in total from Dreadnought and Terminator Squad.
+      - No Terminator Command squads and no Terminator Assault squads.
+      - Veteran squads are 0-1.
+      - Terminator armour may not be bought as wargear.
+      - Nothing from the Relics and Artefacts list of the Armoury.
+    excludes: [sm.trait.heed-the-wisdom-of-the-ancients]
+    effects:
+      - group_limit: {units: [dreadnought, terminator-squad], max: 1}
+      - forbid_units: [terminator-command-squad, terminator-assault-squad]
+      - units: [veteran-squad]
+        sets_limit: "0-1"
+      - forbid_items: [terminator-armour]
+      - forbid_armoury_list: relics_and_artefacts
+
+  - id: sm.trait.eye-to-eye
+    title: Eye to Eye
+    kind: drawback
+    grade: major
+    page: 44
+    summary: The Chapter makes little use of fast raiding units - at most one selection in total from Land Speeder Squadron, Attack Bike Squadron and Bike Squadron.
+    excludes: [sm.trait.be-swift-as-the-wind]
+    effects:
+      - group_limit: {units: [land-speeder-squadron, attack-bike-squadron, bike-squadron], max: 1}
+    notes:
+      - Scout Bike squadrons are not on the restricted list.
+
+  - id: sm.trait.flesh-over-steel
+    title: Flesh Over Steel
+    kind: drawback
+    grade: major
+    page: 44
+    summary: The Chapter fields little heavy armour, and its transports eat into its Fast Attack allowance.
+    points:
+      - At most one selection in total from Land Raider, Predator Destructor, Whirlwind and Vindicator.
+      - No Land Raider Crusaders and no Predator Annihilators.
+      - Every transport option bought takes up one Fast Attack slot.
+    effects:
+      - group_limit: {units: [land-raider, predator-destructor, whirlwind, vindicator], max: 1}
+      - forbid_units: [land-raider-crusader, predator-annihilator]
+      - transport_uses_slot: Fast Attack
+
+  # ---------------------------------------------------------------- minor drawbacks (p. 45)
+  - id: sm.trait.death-before-dishonour
+    title: Death Before Dishonour
+    kind: drawback
+    grade: minor
+    page: 45
+    summary: When the game ends the opposing player may ask for one more turn; it is played on a D6 roll of 4+.
+    points:
+      - A game that ends because a set action was completed (Sabotage, for example) is not extended, but the extra turn can give time for that action to be carried out.
+    excludes: [sm.trait.never-despair]
+    effects:
+      - game_rule: {end_of_game_extra_turn: {requested_by: opponent, roll: "4+"}}
+
+  - id: sm.trait.die-standing
+    title: Die Standing
+    kind: drawback
+    grade: minor
+    page: 45
+    summary: The army may not use the Drop Pod Assault special rules.
+    effects:
+      - forbid_rules: [sm.drop-pod-assault]
+      - forbid_units: [drop-pod]
+
+  - id: sm.trait.faithful-unto-death
+    title: Faithful Unto Death
+    kind: drawback
+    grade: minor
+    page: 45
+    summary: The under-strength Chapter has one fewer Elites, one fewer Fast Attack and one fewer Heavy Support choice than the mission's Force Organisation chart would normally allow.
+    effects:
+      - slot_change: {Elites: -1, Fast Attack: -1, Heavy Support: -1}
+
+  - id: sm.trait.have-faith-in-suspicion
+    title: Have Faith in Suspicion
+    kind: drawback
+    grade: minor
+    page: 45
+    summary: The Chapter distrusts psykers - no Librarians, and no allies that have psychic powers.
+    effects:
+      - forbid_units: [librarian]
+      - forbid_allies: psykers
+
+  - id: sm.trait.have-pride-in-your-colours
+    title: Have Pride in Your Colours
+    kind: drawback
+    grade: minor
+    page: 45
+    summary: No model in the army may use the Infiltrate or Scouts special rules.
+    excludes: [sm.trait.see-but-dont-be-seen]
+    effects:
+      - forbid_rules: [usr.infiltrate, usr.scouts]
+    notes:
+      - Units that have these rules as standard (Scout squads, Scout Bike squadrons) may still be taken but cannot use them.
+
+  - id: sm.trait.we-stand-alone
+    title: We Stand Alone
+    kind: drawback
+    grade: minor
+    page: 45
+    summary: The army may not include any allies.
+    effects:
+      - forbid_allies: all
+
+# ---------------------------------------------------------------- named Chapters
+# p. 42: an army from the plain list has no divergent traits; the Ultramarines are the book's model Codex Chapter.
+codex_chapters:
+  - id: sm.chapter.ultramarines
+    title: Ultramarines
+    page: 42
+    divergence: none
+    advantages: []
+    drawbacks: []
+    note: Named on p. 42 as the best example of a Codex Chapter. Uses the army list with no traits.
+
+# "Chapters of Legend" (p. 45). A player who wants to field one of these Chapters with the trait
+# rules must use exactly these picks. Fielding them from the plain list with no traits is always allowed.
+# `level` is worked out from the picks; the book does not print it.
+chapters_of_legend:
+  page: 45
+  rules:
+    - If one of these Chapters is played using Chapter Traits, the traits listed for it are compulsory.
+    - The plain army list without traits is always a valid way to field any of them.
+  chapters:
+    - id: sm.chapter.imperial-fists
+      title: Imperial Fists
+      group: pious
+      level: minor
+      advantages: [sm.trait.suffer-not-the-works-of-heretics]
+      drawbacks: [sm.trait.death-before-dishonour]
+    - id: sm.chapter.raven-guard
+      title: Raven Guard
+      group: fierce
+      level: notable
+      advantages: [sm.trait.blessed-be-the-warriors, sm.trait.no-mercy-no-respite]
+      drawbacks: [sm.trait.flesh-over-steel]
+    - id: sm.chapter.salamanders
+      title: Salamanders
+      group: sombre
+      level: notable
+      advantages: [sm.trait.cleanse-and-purify, sm.trait.never-despair]
+      drawbacks: [sm.trait.eye-to-eye]
+    - id: sm.chapter.white-scars
+      title: White Scars
+      group: courageous
+      level: notable
+      advantages: [sm.trait.be-swift-as-the-wind, sm.trait.trust-your-battle-brothers]
+      drawbacks: [sm.trait.flesh-over-steel]
+    - id: sm.chapter.crimson-fists
+      title: Crimson Fists
+      group: stern
+      level: minor
+      advantages: [sm.trait.suffer-not-the-alien-to-live]
+      fixed_choices: {sm.trait.suffer-not-the-alien-to-live: Orks}
+      drawbacks: [sm.trait.faithful-unto-death]
+    - id: sm.chapter.iron-hands
+      title: Iron Hands
+      group: wise
+      level: notable
+      advantages: [sm.trait.heed-the-wisdom-of-the-ancients, sm.trait.scions-of-mars]
+      drawbacks: [sm.trait.eye-to-eye]
+    - id: sm.chapter.blood-ravens
+      title: Blood Ravens
+      group: courageous
+      level: notable
+      advantages: [sm.trait.see-but-dont-be-seen, sm.trait.trust-your-battle-brothers]
+      drawbacks: [sm.trait.flesh-over-steel]

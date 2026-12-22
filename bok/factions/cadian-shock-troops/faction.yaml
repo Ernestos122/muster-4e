@@ -1,0 +1,216 @@
+# Cadian Shock Troops: period army list from Codex Eye of Terror (2003), printed pp. 37-40.
+# A supplement to Codex Imperial Guard. The codex it was written for is the 1999 one
+# (factions/imperial-guard-3e/): the list box speaks of a Command Platoon with 0-5 support squads,
+# Colonels, Captains and Lieutenants, Hardened Veterans, Armoured Fist squads and the "Stormtrooper
+# entry", all of which are 1999 entries, and the book predates the 2003 codex with its doctrines.
+# Every number was read from the page images (150 dpi; tables and option lines re-read at 220 dpi).
+# The book has no summary page.
+#
+# Extra fields used in this faction (beyond schema v1); most are the parent's own:
+#   squad_points, sub_unit_of, uses_slot, advisor, limit_per, points_basis: squad, who.forms, applies_to
+#                                   as in ../imperial-guard-3e/units-hq.yaml
+#   army_wide_options               an option any squad in the list may buy (Sharpshooters)
+#   platoon_as_one_unit             a platoon whose squads merge into a single unit (Youth Army)
+#   who: {models: N, per: squad}    a limit counted per ten-man squad inside a merged platoon
+#   paired_with                     two characters bought together for one price (Creed and Kell)
+#   printed (on a value)            the book's own form where the data stores something else
+faction:
+  id: cadian-shock-troops
+  name: Cadian Shock Troops
+  kind: period
+  family: imperial-guard
+  source_label: "Codex Eye of Terror"
+  parent: imperial-guard-3e
+  parent_basis: "Confirmed from the text: every Codex Imperial Guard entry the list names exists in the 1999 codex under that name, and the quoted Chimera price (+70) matches it."
+  source: {book: codex-eye-of-terror, pdf_page_offset: 2}   # PDF page = printed page + 2
+  strategy_rating: 1
+  strategy_rating_note: The book prints no Strategy Rating for this list; 1 is the Imperial Guard value in battle.strategy-ratings, as used by the parent.
+  usage:
+    page: 33
+    own_army: true
+    allies: as_parent
+    needs_books: [codex-imperial-guard-3e]
+    note: Usable in ordinary games as well as in the campaign, together with Codex Imperial Guard. Regiments that have lost touch with Cadia (and so include Ogryns and the like) use the plain Imperial Guard list instead (p. 37). Allied Daemonhunters may be taken exactly as by any Imperial Guard army, with no extra advantages; the book suggests using them to represent Cadia's Internal Guard (p. 38).
+  status: needs_central_check
+
+page_map:
+  using_the_new_lists: 33
+  list_box_special_rules_weaponry: 37
+  sanctioned_psykers_and_powers: 38
+  special_weapons_squad_kasrkin_youth_army: 39
+  special_character: 40
+  full_page_art: 41
+  summary_page: none
+
+list_changes:
+  uses_parent_units:              # the starred entries in the box on p. 37, with the squads their platoons contain
+    [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, commissar, hardened-veterans, storm-troopers,
+     infantry-platoon, infantry-squad, armoured-fist-squad, sentinel-squadron, hellhound, leman-russ,
+     leman-russ-demolisher, basilisk, chimera]
+  removes_parent_units:
+    [ogryns, ratlings, rough-rider-squadron, leman-russ-vanquisher, leman-russ-exterminator, griffon,
+     macharius, yarrick, nork-deddog, last-chancers]
+  removed_special_characters:
+    title: Parent special characters in a Cadian army
+    unclear: true
+    units: [macharius, yarrick, nork-deddog, last-chancers]
+    note: The box on p. 37 lists the Codex Imperial Guard units the army uses and names no special character. Reading used - the box is a closed list, so the parent's special characters are not available; Creed is the list's own.
+  modified_parent_units: [command-platoon, infantry-platoon, storm-troopers, sentinel-squadron]
+  new_units: [sanctioned-psyker, special-weapons-squad, kasrkin-squad, youth-army-platoon, ursarkar-creed]
+  parent_armoury: used            # wargear and vehicle upgrades come from Codex Imperial Guard (p. 37)
+  notes:
+    - Unless this list says otherwise, every rule, option and limit of the parent list applies (p. 33).
+    - The box lists "Hardened Veteran Squads" in the plural; the parent's 0-1 limit is not lifted anywhere, so it is kept.
+    - "Sentinel Squadrons: all the parent's variants plus the Cadian pattern."
+
+force_organisation_changes:
+  - slot: HQ
+    text: "One Command Platoon, as the parent. Its 0-5 support squads may now include 0-2 Special Weapons squads. 0-5 Commissars and 0-5 Sanctioned Psykers are bought on top and use no slot."
+  - slot: Elites
+    text: "Hardened Veterans; Kasrkin squads bought with the parent Storm Trooper entry."
+  - slot: Troops
+    text: "1+ Infantry Platoons: at least one is compulsory. Armoured Fist squads as the parent. 0-3 Kasrkin squads using the new entry. Youth Army Platoons, at most one per Infantry Platoon."
+    min_units: {infantry-platoon: 1}
+  - slot: Fast Attack
+    text: "Sentinel squadrons and Hellhounds only."
+  - slot: Heavy Support
+    text: "Leman Russ, Leman Russ Demolisher and Basilisk only."
+
+# An ability any squad may buy; see cad.sharpshooters.
+army_wide_options:
+  - id: sharpshooters
+    kind: skill
+    who: all
+    points: 10
+    points_basis: squad
+    rule: cad.sharpshooters
+    applies_to_units: [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, special-weapons-squad, hardened-veterans, storm-troopers, infantry-platoon, infantry-squad, armoured-fist-squad, kasrkin-squad, youth-army-platoon]
+    note: "The book says 'a single squad (of any type)'. Only infantry models with BS 3 gain anything, so it does nothing for Kasrkin and Veterans (BS 4) or Cadets (BS 2). Each squad of a platoon pays separately."
+
+army_rules:
+  - id: cad.using-the-list
+    title: Choosing a Cadian army
+    page: 37
+    summary: The army is picked from the Codex Imperial Guard entries named in the list box plus the new entries printed here. Wargear and vehicle upgrades come from Codex Imperial Guard.
+    points:
+      - "From the codex: Command Platoon, Commissars, Hardened Veterans, Storm Troopers (fielded as Kasrkin), Infantry Platoons, Armoured Fist squads, Sentinel squadrons, Hellhounds, Leman Russ, Leman Russ Demolisher and Basilisk."
+      - "New: Sanctioned Psykers, Special Weapons squads, Kasrkin squads as Troops, Youth Army Platoons and the Cadian pattern Sentinel."
+      - At least one Infantry Platoon must be taken.
+    see_also: [battle.force-organisation, ig3.infantry-company]
+
+  - id: cad.iron-discipline
+    title: Iron Discipline
+    page: 37
+    summary: A Cadian Officer - Colonel, Captain or Lieutenant - may buy this ability for +5 points. Any unit that uses his Leadership for a Morale check or Pinning test ignores the -1 for being under half strength, and may regroup even when below half strength.
+    points:
+      - Bought officer by officer.
+      - It helps every unit that borrows his Leadership, not only his own squad.
+      - Creed and Kell have it already.
+    see_also: [ig3.officer-leadership, morale.morale-check, morale.regroup, weapons.pinning]
+
+  - id: cad.sanctioned-psykers
+    title: Sanctioned Psykers
+    page: "37-38"
+    summary: The army may include up to five Sanctioned Psykers. Each has one power rolled at random from the table in psychic.yaml.
+    points:
+      - They are not Officers, which matters when choosing wargear from the Armoury.
+    see_also: [cad.psyker-advisors, characters.psychic-powers]
+
+  - id: cad.kasrkin
+    title: Kasrkin
+    page: 37
+    summary: Kasrkin are Cadian soldiers trained to Storm Trooper standard. As Elites they are bought with the Codex Imperial Guard Storm Trooper entry; up to three more squads may be taken as Troops using the Kasrkin entry in this list.
+    see_also: [battle.force-organisation]
+
+  - id: cad.sharpshooters
+    title: Sharpshooters
+    page: 37
+    summary: A squad of any type may buy this for 10 points. Each infantry model in it with Ballistic Skill 3 may re-roll a single shooting to-hit roll of 1.
+    points:
+      - No effect when firing plasma weapons or sniper rifles.
+    unclear: true
+    note: The book does not say how often the "single re-roll" comes round. Reading used - one re-roll per model each time it shoots.
+    see_also: [shooting.roll-to-hit, core.re-rolls]
+
+  - id: cad.youth-army
+    title: Youth Army
+    page: 37
+    summary: Cadian armies may include platoons of Youth Army cadets; see the Youth Army Platoon entry.
+
+  - id: cad.special-weapon-squads
+    title: Special Weapon Squads
+    page: 37
+    summary: The Command Platoon may include up to two Special Weapons squads. Each one counts toward the platoon's limit of five support squads.
+    see_also: [ig3.command-platoons]
+
+  - id: cad.psyker-advisors
+    title: Advisors (assigning Sanctioned Psykers)
+    page: 38
+    summary: Each Sanctioned Psyker joins a different unit. The first must go to the Command HQ, the next ones to Platoon HQ squads, and only when every Command and Platoon HQ has one do the rest go to squads.
+    points:
+      - "Squads that may take the remainder: Infantry Platoon squads, Armoured Fist squads and Kasrkin squads."
+      - Psykers do not use up HQ choices.
+    allocation:
+      per_unit_max: 1
+      order:
+        - {step: 1, units: [command-platoon], must_fill_first: true, note: "The Command HQ"}
+        - {step: 2, units: [infantry-platoon], note: "Platoon HQ squads (the parent's Command Sections)"}
+        - {step: 3, units: [infantry-squad, armoured-fist-squad, kasrkin-squad, storm-troopers], requires: every Command and Platoon HQ already has a Psyker}
+    unclear: true
+    note: Step 3 names "Kasrkin squads" without saying which kind. Reading used - both the Troops entry and the Elites squads bought with the Storm Trooper entry.
+    see_also: [ig3.advisors]
+
+  - id: cad.its-for-your-own-good
+    title: It's for your own good
+    page: 38
+    summary: If a Sanctioned Psyker suffers a Perils of the Warp attack while in a unit that contains a Commissar, the Commissar shoots him on the spot. The Psyker is removed as a casualty and the power he was attempting does not work.
+    see_also: [characters.perils, ig3.commissars]
+
+  - id: cad.special-characters
+    title: Special character (Creed and Kell)
+    page: 40
+    summary: A Cadian army of 1,500 points or more may be led by Ursarkar Creed. He always comes with Colour Sergeant Jarran Kell; the two are bought together, used exactly as printed and take one HQ slot between them.
+    points:
+      - Both are independent characters and may separate and join different units.
+      - Victory Points are scored for wounds on Creed only. Nothing is scored for wounding or killing Kell.
+    edition_note: The parent asks for every player's agreement before special characters are used; this book does not repeat or lift that for Creed.
+    see_also: [ig3.special-characters, battle.victory-points, characters.types]
+
+# References that do not line up with the parent list held in the BOK (the 1999 codex).
+parent_mismatches:
+  - ref: "'0-5 support squads' in the Command Platoon (p. 37)"
+    parent: command-platoon platoon.sub_units_total (0-5 heavy weapon squads - Anti-tank, Fire Support, Mortar)
+    note: Same allowance under another name; the Special Weapons squad is added to it.
+  - ref: "Kasrkin squads as Elites 'use the Stormtrooper entry'"
+    parent: storm-troopers (fixed 10 models, 12 points each, Veteran Sergeant 22)
+    note: Used unchanged apart from the name. The Troops Kasrkin entry printed here is cheaper (10 and 16) and may be 5-10 strong, but has no Infiltrate or Deep Strike and no targeters.
+  - ref: "'1+ Infantry Platoons'"
+    parent: infantry-platoon (the BOK entry records no minimum)
+    note: Here at least one of the army's Troops choices must be an Infantry Platoon.
+  - ref: Cadian pattern Sentinel, autocannon, 45 points (p. 37)
+    parent: sentinel-squadron (35 points plus multi-laser 10 or heavy flamer 5)
+    note: "'A regular Sentinel' with an autocannon instead of the multi-laser at the same 45-point total, so the autocannon is recorded as a third weapon choice at +10."
+  - ref: Chimera at +70 points for a Kasrkin squad (p. 39)
+    parent: chimera (70 plus compulsory turret weapon)
+    note: Matches the parent.
+  - ref: "'Platoon HQ squads' and 'Command HQ' (p. 38)"
+    parent: infantry-platoon Command Section; command-platoon Command HQ
+    note: The 1999 codex calls the Lieutenant's squad a Command Section.
+  - ref: Kell "has all the privileges of being an officer including the Command special rule" (p. 40)
+    parent: ig3.officer-leadership (Leadership of Officers)
+    note: The 1999 codex has no rule headed Command; the Officer's Leadership rule is the one meant.
+  - ref: "'Regimental banner ... the one regimental banner allowed in the army' (p. 40)"
+    parent: regimental-standard (Armoury, 20 points, one Standard Bearer in a Colonel's Command HQ)
+    note: Kell's banner is the parent's regimental standard; no other may be bought when he is taken.
+  - ref: "'comm-link (also known as a vox-caster)' (p. 39)"
+    parent: comm-link
+    note: Parent item under both names.
+  - ref: Sanctioned Psykers "have access to the Imperial Guard armoury"
+    parent: armoury.yaml (who may use the Armoury - Officers, Veteran Sergeants, Commissars, Standard Bearer)
+    note: This book adds Sanctioned Psykers to that list. They cannot buy the items marked for Officers and Commissars only.
+  - ref: Sanctioned Psyker table order (4 Lightning arc, 5 Psychic lash, 6 Machine curse)
+    parent: none in the 1999 codex; the 2003 codex (factions/imperial-guard/psychic.yaml) prints the same six powers in another order
+    note: Recorded as printed here.
+  - ref: Demolition charge, sniper rifle and melta bombs for a Special Weapons squad
+    parent: weapons.yaml (sniper-rifle), armoury melta-bombs; no demolition charge in the 1999 codex
+    note: The demolition charge profile is printed in this book (weapons.yaml).

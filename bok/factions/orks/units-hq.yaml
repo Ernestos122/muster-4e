@@ -1,0 +1,131 @@
+# Orks HQ (Codex Orks, pp. 8-9). All numbers read from page images.
+#
+# Conventions used in every Ork units file (extra fields beyond schema v1):
+#   composition    - for units built from several profiles, how many of each (min/max).
+#   upgrade_cost   - a Nob replaces one ordinary mob member. The book prints his cost as "+N";
+#                    `points` keeps that printed form and `upgrade_cost` is the same number.
+#                    Price the mob as (models x Boyz points) + the `nob` option's points.
+#   groups         - on an armoury option: the restricted Armoury groups (`only:` in
+#                    armoury.yaml) this model may also choose from, on top of unrestricted items.
+#   armoury_excludes - Armoury items this model may not take.
+#   required: true - an option that must be taken (the book gives no default).
+#   not_for: character - upgraded weapons go to ordinary mob members only (p. 4).
+# The bodyguard entries list no starting weapons: everything they carry is bought from the Armoury.
+units:
+  - id: warboss
+    name: Warboss
+    title: "Warboss (Codex Orks 3rd ed.)"
+    slot: HQ
+    limit: "1"
+    limit_note: The army must include a Warboss (p. 8). The Q&A adds that one detachment may not have more than one.
+    page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Warboss, points: 60, WS: 5, BS: 2, S: 5, T: 4, W: 3, I: 4, A: 4, Ld: 9, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all, groups: ["Warboss & Nobz"], wargear_points_cap: 80}
+      - {id: bodyguard, kind: retinue, choices: [{unit: warboss-bodyguard}]}
+    rules: [characters.types, ork.bodyguard, ork.mob-rule, ork.power-of-the-waaagh]
+
+  - id: warboss-bodyguard
+    name: Warboss's Bodyguard
+    title: "Warboss's Bodyguard (Codex Orks 3rd ed.)"
+    slot: HQ
+    slot_note: Taken with the Warboss; counts as part of his HQ choice and forms one unit with him.
+    page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Nob, points: 20, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+      - {name: Mekboy, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Mad Dok, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 14, text: "5-10 Nobz, plus up to 2 Mekboyz and up to 2 Mad Doks"}
+    composition:
+      - {profile: Nob, min: 5, max: 10}
+      - {profile: Mekboy, min: 0, max: 2}
+      - {profile: Mad Dok, min: 0, max: 2}
+    equipment: []
+    options:
+      - {id: nobz-armoury, kind: armoury, who: any, applies_to: Nob, groups: ["Warboss & Nobz"]}
+      - {id: mekboyz-armoury, kind: armoury, who: any, applies_to: Mekboy, groups: [Mekboy]}
+      - {id: mad-doks-armoury, kind: armoury, who: any, applies_to: Mad Dok, groups: [Mad Dok]}
+    transport:
+      - {unit: wartrukk, requires: {size_max: 10, counting: "the Warboss, his bodyguard and all their Grots and squigs"}}
+    rules: [ork.bodyguard, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
+    notes:
+      - Mekboyz and Mad Doks are extras on top of at least five Nobz, not part of the five (Q&A).
+      - A bodyguard Nob in mega armour may take up to 80 points of wargear, mega armour included, if the Warboss also wears mega armour.
+      - The rule that no two Mekboyz may carry the same weapons applies only to the Big Mek's bodyguard (Q&A).
+
+  - id: big-mek
+    name: Big Mek
+    title: "Big Mek (Codex Orks 3rd ed.)"
+    slot: HQ
+    limit: "0-1"
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Big Mek, points: 25, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all, groups: [Mekboy, "Warboss & Nobz"], wargear_points_cap: 60}
+      - {id: bodyguard, kind: retinue, choices: [{unit: big-mek-bodyguard}]}
+    rules: [characters.types, ork.bodyguard, ork.mob-rule, ork.power-of-the-waaagh]
+
+  - id: big-mek-bodyguard
+    name: Big Mek's Bodyguard
+    title: "Big Mek's Bodyguard (Codex Orks 3rd ed.)"
+    slot: HQ
+    slot_note: Taken with the Big Mek; counts as part of his HQ choice and forms one unit with him.
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Mekboy, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 3, max: 5, text: "3-5 Mekboyz"}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: any, groups: [Mekboy]}
+    transport: [{unit: wartrukk}]
+    rules: [ork.bodyguard, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh, ork.no-standard-weapons]
+    unit_rules:
+      - id: ork.no-standard-weapons
+        title: No standardised weapons
+        summary: No two Mekboyz in the Big Mek's bodyguard may carry the same combination of weapons.
+        points:
+          - Different weapon combinations are acceptable; the same combination told apart only by kustom jobs is not (Q&A).
+
+  - id: painboss
+    name: Painboss
+    slot: HQ
+    limit: "0-1"
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Painboss, points: 25, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all, groups: [Mad Dok], wargear_points_cap: 60}
+      - {id: bodyguard, kind: retinue, choices: [{unit: painboss-bodyguard}]}
+    rules: [characters.types, ork.bodyguard, ork.mob-rule, ork.power-of-the-waaagh]
+
+  - id: painboss-bodyguard
+    name: Painboss's Bodyguard (Cyborks)
+    slot: HQ
+    slot_note: Taken with the Painboss; counts as part of his HQ choice and forms one unit with him.
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Cybork, points: 13, WS: 4, BS: 2, S: 4, T: 5, W: 1, I: 2, A: 2, Ld: 7, Sv: "5+", save_type: invulnerable}
+    size: {min: 4, max: 9, text: "4-9 Cyborks"}
+    equipment: [slugga, choppa]
+    options: []
+    transport: [{unit: wartrukk}]
+    rules: [ork.bodyguard, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh, ork.cybork-save]
+    unit_rules:
+      - id: ork.cybork-save
+        title: Cyborks
+        summary: The Cyborks' saving throw is invulnerable. The entry gives no value beyond the 5+ in the profile, which matches the Cybork body in the wargear section.
+        see_also: [shooting.invulnerable-saves]

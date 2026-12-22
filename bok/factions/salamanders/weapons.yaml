@@ -1,0 +1,19 @@
+# Salamanders weapons (Codex Armageddon). The book has no weapon summary page.
+# Only the weapon this book introduces is listed (on the Land Raider Crusader, p. 24); every other weapon
+# uses the parent profile in ../space-marines-3e/weapons.yaml.
+ranged:
+  - id: hurricane-bolter
+    name: Hurricane bolter
+    page: 24
+    counts_as: {weapon: twin-linked-bolters, count: 3}
+    range: 24
+    S: 4
+    AP: 5
+    type: Rapid Fire
+    profile_basis: "Not printed as a line of its own: the book says each hurricane bolter counts as three twin-linked bolters, so the bolter profile from the parent summary is shown."
+    traits: [weapons.twin-linked, weapons.rapid-fire]
+    note: Two are fitted to a Land Raider Crusader, which may always fire them regardless of its movement or its other weapons.
+twin_linked_variants: [twin-linked-assault-cannon]   # Crusader hull weapon; parent assault cannon profile plus weapons.twin-linked
+psychic_attacks:
+  - {id: fury-of-the-salamander, name: Fury of the Salamander, page: 26, range: "3D6\" line", S: 5, AP: null, type: Psychic, note: "Every model the line crosses takes one Strength 5 hit; normal saves allowed. No AP is printed. See psychic.yaml."}
+close_combat: []        # none added

@@ -1,0 +1,315 @@
+# Chaos Daemons special characters (Codex Chaos Daemons, army list pp. 78, 80, 85, 86; character pages 47-55).
+# All profiles and points read from the page images and checked against the p. 88 Summary.
+# Sv is an invulnerable save (cd4.invulnerable); `armour` is a separate armour save.
+#
+# Extra fields used here (not in the base schema):
+#   special_character: true   a named individual
+#   unique: true              printed as "Unique" under Number/squad: one per army
+#   greater_daemon            takes a whole HQ choice
+#   hq_slot_share: 2          sits on the Heralds pages: up to two such models per HQ choice
+#   upgrade_of                bought as an upgrade to one model of that unit (uses no slot of its own);
+#                             `points` is then the upgrade cost, on top of the model replaced
+# The book sets no points minimum and no opponent's-permission rule for any of them.
+units:
+  # ---------------- Unique Greater Daemons (p. 78) ----------------
+  - id: kugath
+    name: Ku'gath
+    epithet: The Plaguefather
+    slot: HQ
+    page: 78
+    rules_page: 48
+    special_character: true
+    unique: true
+    greater_daemon: true
+    chaos_god: nurgle
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Ku'gath, points: 300, WS: 6, BS: 4, S: 6, T: 6, W: 6, I: 2, A: 5, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [cloud-of-flies, noxious-touch, breath-of-chaos, aura-of-decay, necrotic-missiles]
+    options: []
+    rules: [cd4.daemon, usr.feel-no-pain, usr.slow-and-purposeful, cd4.necrotic-missiles, cd4.nurgling-infestation, unit-types.monstrous-creatures]
+    unit_rules:
+      - id: cd4.necrotic-missiles
+        title: Necrotic Missiles
+        page: 48
+        summary: "Ku'gath may throw Nurglings as a ranged weapon: 24\" range, AP 2, Ordnance 1, Large Blast. It has no Strength; it is poisoned and wounds on 4+."
+        points:
+          - Printed Strength is 'n/a', so the book gives no way to roll armour penetration with it; against vehicles it is best treated as having no effect.
+        unclear: true
+        note: "The effect on vehicles is not printed. Reading used: none."
+        see_also: [weapons.ordnance, weapons.large-blast, assault.special-attacks]
+      - id: cd4.nurgling-infestation
+        title: Nurgling Infestation
+        page: 48
+        summary: At the start of each of the player's turns in which Ku'gath is on the table - but not the turn he arrives from reserve - the player may roll a D6. On 4+ a new unit of one Nurgling base enters play by Deep Strike within 12" of Ku'gath.
+        points:
+          - The book prints "at the beginning of any turn"; it is read as the owning player's turns.
+          - The new base is free; see `nurgling-infestation-base` in units-summoned.yaml.
+        see_also: [battle.mission-special-rules]
+    notes:
+      - Not an independent character.
+      - He has several ranged gifts (Breath of Chaos, Aura of Decay, Necrotic Missiles) but no Master of Sorcery, so he uses one a turn.
+
+  - id: fateweaver
+    name: Fateweaver
+    epithet: The Oracle of Tzeentch
+    printed_name: "Fateweaver, Oracle of Tzeentch"
+    slot: HQ
+    page: 78
+    rules_page: 49
+    special_character: true
+    unique: true
+    greater_daemon: true
+    chaos_god: tzeentch
+    unit_type: monstrous-creature
+    unit_type_note: Moves as jump infantry (Daemonic Flight).
+    profiles:
+      - {name: Fateweaver, points: 333, WS: 4, BS: 5, S: 5, T: 5, W: 3, I: 4, A: 2, Ld: 9, Sv: "3+", invulnerable: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [soul-devourer, daemonic-flight, master-of-sorcery, we-are-legion, breath-of-chaos, daemonic-gaze, boon-of-mutation, bolt-of-tzeentch]
+    options: []
+    rules: [cd4.daemon, cd4.oracle-of-eternity, unit-types.monstrous-creatures]
+    unit_rules:
+      - id: cd4.oracle-of-eternity
+        title: Oracle of Eternity
+        page: 49
+        summary: Fateweaver and every friendly unit within 6" may re-roll all failed armour, invulnerable and cover saves. But each time Fateweaver suffers an unsaved wound he must take a Leadership test; if he fails he is removed as a casualty.
+        points:
+          - His Leadership is 9, the only profile in the book below 10.
+        see_also: [core.re-rolls, core.leadership-test, shooting.saves]
+    notes:
+      - Not an independent character.
+      - Master of Sorcery lets him fire two different ranged gifts a turn; We are Legion lets them go at different targets.
+
+  - id: skarbrand
+    name: Skarbrand
+    epithet: The Exiled One
+    slot: HQ
+    page: 78
+    rules_page: 47
+    special_character: true
+    unique: true
+    greater_daemon: true
+    chaos_god: khorne
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Skarbrand, points: 300, WS: 10, BS: 0, S: 8, T: 6, W: 4, I: 5, A: 6, Ld: 10, Sv: "4+", invulnerable: "4+", armour: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [iron-hide, breath-of-chaos, instrument-of-chaos]
+    options: []
+    rules: [cd4.daemon, usr.fleet, usr.furious-charge, cd4.rage-embodied, cd4.bellow-of-endless-fury, unit-types.monstrous-creatures]
+    unit_rules:
+      - id: cd4.rage-embodied
+        title: Rage Embodied
+        page: 47
+        summary: Skarbrand and every unit within 24" of him, friend or enemy, must re-roll failed to-hit rolls in close combat.
+        see_also: [core.re-rolls, assault.to-hit]
+      - id: cd4.bellow-of-endless-fury
+        title: Bellow of Endless Fury
+        page: 47
+        summary: Skarbrand has the Breath of Chaos and Instrument of Chaos gifts in addition to the Iron Hide listed in his entry.
+    notes:
+      - Not an independent character. No Daemonic Flight, unlike a Bloodthirster.
+      - BS 0, but Breath of Chaos is a template and needs no roll to hit.
+
+  # ---------------- Unique Heralds (p. 80): up to two models from the Heralds pages per HQ choice ----------------
+  - id: the-masque
+    name: The Masque
+    epithet: Eternal Dancer of Slaanesh
+    slot: HQ
+    hq_slot_share: 2
+    page: 80
+    rules_page: 51
+    special_character: true
+    unique: true
+    chaos_god: slaanesh
+    unit_type: infantry
+    profiles:
+      - {name: The Masque, points: 100, WS: 5, BS: 4, S: 3, T: 3, W: 2, I: 7, A: 4, Ld: 10, Sv: "3+", invulnerable: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [aura-of-acquiescence, soporific-musk, rending-claws, instrument-of-chaos, pavane-of-slaanesh, we-are-legion]
+    options: []
+    rules: [cd4.daemon, usr.fleet, cd4.eternal-dance, cd4.heralds-share-hq]
+    unit_rules:
+      - id: cd4.eternal-dance
+        title: The Eternal Dance
+        page: 51
+        summary: The Masque may use her Pavane of Slaanesh three times in each of her Shooting phases.
+        points:
+          - With We are Legion each use may be aimed at a different unit; a unit can still only be moved by a Pavane once per turn.
+    independent_character: false
+    unclear: true
+    note: "Neither her page nor her army list entry lists Independent Character, though she is printed among the Heralds. Reading used: as printed, she is not one and cannot join units."
+    notes:
+      - Hit & Run comes from Soporific Musk.
+
+  - id: epidemius
+    name: Epidemius
+    epithet: The Tallyman of Nurgle
+    slot: HQ
+    hq_slot_share: 2
+    page: 80
+    rules_page: 52
+    special_character: true
+    unique: true
+    chaos_god: nurgle
+    unit_type: infantry
+    profiles:
+      - {name: Epidemius, points: 110, WS: 4, BS: 3, S: 4, T: 5, W: 3, I: 3, A: 3, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [cloud-of-flies, plaguesword, aura-of-decay]
+    options: []
+    rules: [cd4.daemon, characters.types, usr.feel-no-pain, usr.slow-and-purposeful, cd4.tally-of-pestilence, cd4.daemonic-rivalry, cd4.heralds-share-hq]
+    unit_rules:
+      - id: cd4.tally-of-pestilence
+        title: The Tally of Pestilence
+        page: 52
+        summary: While Epidemius is on the table, count every model killed anywhere on the table by a follower of Nurgle. At the start of each of the player's turns the running total sets bonuses that apply, from then on and while Epidemius remains on the table, to every follower of Nurgle on either side.
+        points:
+          - "A follower of Nurgle is any Daemon of Nurgle or any model with the Mark of Nurgle - friendly or enemy, for both the counting and the bonuses."
+          - The bonuses are cumulative.
+        table:
+          columns: [casualties, effect]
+          rows:
+            - ["1-4", "None"]
+            - ["5-9", "All Plagueswords wound on 3+"]
+            - ["10-14", "All followers of Nurgle have Noxious Touch"]
+            - ["15-19", "A follower of Nurgle with Feel No Pain now saves with it on 3+"]
+            - ["20+", "All attacks from followers of Nurgle ignore armour saves"]
+        see_also: [usr.feel-no-pain, plaguesword, noxious-touch]
+    notes:
+      - An independent character.
+      - His profile equals a Herald of Nurgle on a Palanquin; the palanquin is part of the model, not an option.
+
+  - id: the-blue-scribes
+    name: The Blue Scribes
+    epithet: Librarians of Tzeentch
+    slot: HQ
+    hq_slot_share: 2
+    page: 80
+    rules_page: 53
+    special_character: true
+    unique: true
+    chaos_god: tzeentch
+    unit_type: jump-infantry
+    profiles:
+      - {name: The Blue Scribes, points: 130, WS: 2, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [master-of-sorcery, we-are-legion, warpfire, bolt-of-tzeentch, boon-of-mutation, daemonic-gaze, breath-of-chaos, pavane-of-slaanesh, aura-of-decay]
+    options: []
+    rules: [cd4.daemon, characters.types, cd4.watch-this, cd4.daemonic-rivalry, cd4.heralds-share-hq, unit-types.jump-infantry]
+    unit_rules:
+      - id: cd4.watch-this
+        title: Watch this!
+        page: 53
+        summary: In their Shooting phase, before making their second ranged attack, roll a D6. On 4-6 they carry on as normal; on 1-3 they must use again the same power they have just used.
+        points:
+          - The second attack comes from Master of Sorcery; on a 1-3 this overrides that gift's 'not the same one twice' limit.
+    notes:
+      - An independent character; a single model (two Blue Horrors on a Disc) that moves as jump infantry.
+      - Carries gifts of Slaanesh and Nurgle as well as Tzeentch, but belongs to Tzeentch for Daemonic Rivalry.
+
+  - id: skulltaker
+    name: Skulltaker
+    epithet: The Champion of Khorne
+    slot: HQ
+    hq_slot_share: 2
+    page: 80
+    rules_page: 50
+    special_character: true
+    unique: true
+    chaos_god: khorne
+    unit_type: infantry
+    profiles:
+      - {name: Skulltaker, points: 140, WS: 7, BS: 3, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 10, Sv: "5+", invulnerable: "5+", armour: "3+"}
+      - {name: Skulltaker on Juggernaut, points: 175, steed: juggernaut-of-khorne, WS: 7, BS: 3, S: 5, T: 5, W: 3, I: 5, A: 5, Ld: 10, Sv: "5+", invulnerable: "5+", armour: "3+"}
+      - {name: Skulltaker on Chariot, points: 160, steed: chariot-of-khorne, WS: 7, BS: 3, S: 5, T: 5, W: 4, I: 5, A: 5, Ld: 10, Sv: "5+", invulnerable: "5+", armour: "3+", independent_character: false}
+    profiles_note: "One model; the second and third profiles are the same Skulltaker with the steed bought (140 + 35 and 140 + 20). All three are printed on p. 50; only the first is in the Summary."
+    size: {min: 1, max: 1}
+    equipment: [hellblade, iron-hide, fury-of-khorne, blessing-of-the-blood-god]
+    options:
+      - id: steed
+        kind: add
+        who: all
+        text: May have one of the following
+        choices: [{item: juggernaut-of-khorne, points: 35}, {item: chariot-of-khorne, points: 20}]
+    rules: [cd4.daemon, characters.types, usr.furious-charge, cd4.skulls-for-the-skull-throne, cd4.daemonic-rivalry, cd4.heralds-share-hq]
+    unit_rules:
+      - id: cd4.skulls-for-the-skull-throne
+        title: Skulls for the Skull Throne!
+        page: 50
+        summary: Against models that are not vehicles, Skulltaker's close combat attacks are Rending on rolls of 4+ instead of 6, and every Rending wound he causes also inflicts Instant Death.
+        edition_note: "The codex does not say which roll. In the 4th edition core rules Rending triggers on the roll TO HIT, so read against the BOK core rules this is a to-hit roll of 4+ (automatic wound, no armour save, Instant Death). The codex was written with the coming 5th edition in mind, where Rending triggers on the roll to wound. Recorded as printed; the 4th edition core rule is the definitive one here."
+        see_also: [weapons.rending, shooting.instant-death]
+    notes:
+      - An independent character, unless he rides a Chariot of Khorne (the chariot removes the rule, p. 76).
+      - His chariot costs +20 where a Herald of Khorne pays +15; both as printed.
+      - He already has Iron Hide, so the steed's Iron Hide adds nothing.
+      - His Hellblade is a power weapon, so his attacks ignore armour saves even when they do not rend.
+
+  # ---------------- Upgrade characters ----------------
+  - id: the-changeling
+    name: The Changeling
+    epithet: The Trickster of Tzeentch
+    slot: Troops
+    page: 85
+    rules_page: 54
+    special_character: true
+    unique: true
+    upgrade_of: pink-horrors-of-tzeentch
+    chaos_god: tzeentch
+    unit_type: infantry
+    profiles:
+      - {name: Changeling, points: 5, points_note: "upgrade cost, added to the 17 points of the Pink Horror he replaces", WS: 2, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [warpfire]
+    options: []
+    rules: [cd4.daemon, cd4.glamour-of-tzeentch]
+    unit_rules:
+      - id: cd4.glamour-of-tzeentch
+        title: Glamour of Tzeentch
+        page: 54
+        summary: Used in the enemy Shooting phase. The Changeling picks an enemy unit he can see that is about to fire; if it is within 24" of him, that unit must either hold its fire or take a Leadership test to shoot.
+        points:
+          - A unit that holds its fire does nothing in that Shooting phase.
+          - If it chooses to fire it takes a Leadership test (vehicles too, counting as Ld 10). Passed - it shoots normally.
+          - Failed - it must at once fire all its weapons at one of its own side's units, chosen by the Changeling from the enemy units he can see.
+          - If he can see no second enemy unit, the unit that failed simply stands confused and does not fire.
+          - The text reads as one use per enemy Shooting phase ("pick any enemy unit"), but no limit is stated.
+        unclear: true
+        note: "Number of uses per enemy Shooting phase is not stated. Reading used: one unit per phase."
+        see_also: [core.leadership-test, shooting.choose-target]
+    notes:
+      - Always fielded in a unit of Pink Horrors taken as a normal Troops choice; he is an upgrade to one of its models, once per army (+5 points).
+      - Not an independent character; his profile is a Pink Horror's.
+
+  - id: karanak
+    name: Karanak
+    epithet: Hound of Vengeance
+    slot: Fast Attack
+    page: 86
+    rules_page: 55
+    special_character: true
+    unique: true
+    upgrade_of: flesh-hounds-of-khorne
+    chaos_god: khorne
+    unit_type: beasts-cavalry
+    unit_type_printed: Beasts
+    profiles:
+      - {name: Karanak, points: 35, points_note: "upgrade cost, added to the 15 points of the Flesh Hound he replaces", WS: 5, BS: 0, S: 5, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "5+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [fury-of-khorne, blessing-of-the-blood-god, instrument-of-chaos]
+    options: []
+    rules: [cd4.daemon, usr.furious-charge, cd4.prey-of-the-blood-god, unit-types.beasts-cavalry]
+    unit_rules:
+      - id: cd4.prey-of-the-blood-god
+        title: Prey of the Blood God
+        page: 55
+        summary: While Karanak is alive, his whole unit has the Move Through Cover rule.
+        see_also: [usr.move-through-cover]
+    notes:
+      - Always fielded in a unit of Flesh Hounds; he is an upgrade to one of its models, once per army (+35 points).
+      - "His page calls Flesh Hounds 'a normal Elites choice'; the army list prints them, and him, under Fast Attack. The army list is followed."
+      - Not an independent character.
+      - "Whether the +35 is added to the Hound's 15 points or replaces it is not spelled out; 'upgrade ... +35 pts' is read as added."

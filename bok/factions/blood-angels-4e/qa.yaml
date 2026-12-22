@@ -1,0 +1,16 @@
+# Blood Angels FAQ, printed as the last page (p. 27) of the Codex Blood Angels PDF (2008 revision).
+# The page holds one question and a designer's note. Rulings summarised in plain words.
+# Unlike the 3rd edition Q&A files in the BOK, this one was written for the list it is attached to.
+- applies_to: death-company
+  question: How many Victory Points is a Death Company worth?
+  ruling: Only what was actually paid for it - the points of any extra models bought and of any wargear bought for the unit. The free models are a normal scoring unit worth 0 Victory Points.
+  example: "Six qualifying units give a six-man Death Company worth 0. Adding two models (+60 points) and jump packs for all eight (8 x 5 = +40 points) makes it worth 100 Victory Points."
+  page: 27
+  consistent_with: battle.victory-points
+  edition_note: "Victory Points and scoring units are the 4th edition core rules (battle.victory-points, battle.scoring-units), so the ruling applies directly. The usual half value for a unit below half strength is not mentioned and is taken to work on the same total."
+- applies_to: ba4.death-company
+  question: "Designer's note: why is the FAQ part of the codex file?"
+  ruling: The FAQ was attached to the codex PDF so that one download holds everything needed. Every question answered by the FAQ of the first on-line edition of the codex was worked into the text of this revised edition, and players are asked to replace the older file with this one.
+  page: 27
+  kind: designers-note
+  note: "So this file is the second on-line printing. The first printing, its FAQ and the White Dwarf pages are not in the library; what the revision changed cannot be listed."

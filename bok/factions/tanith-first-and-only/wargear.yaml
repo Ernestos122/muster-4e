@@ -1,0 +1,10 @@
+# Tanith First-and-Only wargear (Chapter Approved 2003, pp. 11-17). Plain-words summaries.
+# Everything else is in ../imperial-guard-3e/wargear.yaml.
+items:
+  - {id: camo-cloak, name: Camo-cloak, page: 11, summary: "+1 to any cover save the squad is allowed; no benefit in the open. Enemies spot the wearers at 2D6 x 2 in a Night Fight. See tan.camo-cloak.", see_also: [shooting.cover-saves]}
+  - {id: tanith-knife, name: Tanith knife, page: 11, summary: "No effect beyond an ordinary knife. Counts as a free Trademark Item for Tanith Lieutenants and Veteran Sergeants."}
+  - {id: long-las, name: Long-las, page: 12, summary: "Counts as a sniper rifle.", see_also: [weapons.sniper]}
+  - {id: tube-charges, name: Tube charges, page: 12, summary: "Count as a demolition charge (Codex Catachans).", same_as: catachans/demolition-charge}
+  - {id: sword-of-heironymo, name: Sword of Heironymo, page: 14, summary: "Gaunt's sword: a master-crafted power sword that hits at Strength 4 (shown in his profile as 3(4)).", see_also: [assault.special-attacks]}
+  - {id: tanith-pipes, name: Tanith pipes, page: 16, summary: "Milo's pipes work as a Regimental Standard that cannot be captured. If Milo is killed, all Tanith troops, Gaunt included, are at -1 Leadership for the rest of the game."}
+  - {id: customised-long-las, name: Customised long-las, page: 17, summary: "Larkin's rifle. Always hits on 2+ and wounds on 4+ whatever the Toughness, re-rolling failed rolls to wound. Range 36\", AP 6; on a to-hit roll of 5 or 6 the shot ignores cover and armour saves.", see_also: [weapons.sniper]}

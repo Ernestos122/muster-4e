@@ -1,0 +1,38 @@
+# Ork dedicated transport (Codex Orks 2008, army list p. 100; rules p. 41). Numbers read from the page images.
+# A Trukk bought with a mob uses no Force Organisation slot but acts as a separate unit.
+# Units whose entries offer one: Ork Boyz (12 models or fewer), Nobz (not Nob Bikers), Meganobz (6 or fewer).
+# Nobz and Meganobz may instead take a Battlewagon (units-heavy-support.yaml) without a killkannon.
+units:
+  - id: trukk
+    name: Trukk
+    slot: Transport
+    page: 100
+    rules_page: 41
+    unit_type: vehicle
+    vehicle: {points: 35, front: 10, side: 10, rear: 10, BS: 2, type: [fast, open-topped], transport: 12, transport_note: "12 models; a model in mega armour counts as two"}
+    size: {min: 1, max: 1, text: "1 Trukk"}
+    equipment: [big-shoota]
+    options:
+      - {id: rokkit-launcha, kind: swap, gives_up: [big-shoota], takes: [rokkit-launcha], points: 5}
+      - {id: red-paint-job, kind: add, takes: [red-paint-job], points: 5}
+      - {id: grot-riggers, kind: add, takes: [grot-riggers], points: 5}
+      - {id: stikkbomb-chukka, kind: add, takes: [stikkbomb-chucka], points: 5}
+      - {id: armour-plates, kind: add, takes: [armour-plates], points: 10}
+      - {id: boarding-plank, kind: add, takes: [boarding-plank], points: 5}
+      - {id: wreckin-ball, kind: add, takes: [wrecker-ball], points: 10}
+      - {id: reinforced-ram, kind: add, takes: [reinforced-ram], points: 5}
+    rules: [vehicles.transports, vehicles.open-topped, ork4.ramshackle]
+    unit_rules:
+      - id: ork4.ramshackle
+        title: Ramshackle
+        page: 41
+        summary: When a Trukk suffers a Vehicle Destroyed or Vehicle Explodes result, roll a D6 on the Ramshackle table and apply that instead of the normal effect. With several such results at once, roll a die for each and apply only the lowest.
+        table:
+          columns: [d6, name, effect]
+          rows:
+            - ["1-2", Kaboom, "The Trukk is destroyed. All passengers and all models within D6\" take a Strength 3 hit; surviving passengers must disembark and take a Pinning test."]
+            - ["3-4", Kareen, "Move the Trukk 3D6\" as far as it will go in a random direction (the Ork player chooses on a Hit), stopping 1\" short of enemy models or terrain. Then apply Kaboom."]
+            - ["5-6", Kerrunch, "The passengers are unharmed but must disembark at once. The Trukk is then a wreck."]
+        see_also: [vehicles.damage-results, vehicles.passenger-damage, weapons.pinning, core.scatter]
+    notes:
+      - Fast and open-topped; no 'ard case option, so it is always open-topped.

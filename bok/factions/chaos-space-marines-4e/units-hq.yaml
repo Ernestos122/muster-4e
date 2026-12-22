@@ -1,0 +1,181 @@
+# Chaos Space Marines HQ (Codex Chaos Space Marines 4th ed., army list pp. 92-93 and 102; unit pages 30-32, 62).
+# All numbers read from the page images and checked against the p. 104 Summary. Named characters are in
+# units-special-characters.yaml.
+# Extra fields used here: `invulnerable` on a profile (save from a special rule or wargear),
+# `force_organisation: none` (bought outside the chart), `rules_page` (the unit's page in Forces of Chaos).
+_powers: &powers
+  - {power: doombolt, points: 10}
+  - {power: warptime, points: 25}
+  - {power: wind-of-chaos, points: 30}
+  - {power: gift-of-chaos, points: 30}
+  - {power: nurgles-rot, points: 15, requires: {mark: nurgle}}
+  - {power: bolt-of-change, points: 25, requires: {mark: tzeentch}}
+  - {power: lash-of-submission, points: 20, requires: {mark: slaanesh}}
+units:
+  - id: daemon-prince
+    name: Daemon Prince
+    title: "Daemon Prince (Codex Chaos Space Marines 4th ed.)"
+    slot: HQ
+    page: 92
+    rules_page: 32
+    unit_type: monstrous-creature
+    unit_type_note: "With Wings it moves as Jump Infantry and may Deep Strike (p. 85)."
+    profiles:
+      - {name: Daemon Prince, points: 110, WS: 7, BS: 5, S: 6, T: 5, W: 4, I: 5, A: 4, Ld: 10, Sv: "3+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [close-combat-weapon]
+    options:
+      - {id: wings, kind: add, who: all, takes: [wings], points: 20}
+      - id: mark
+        kind: skill
+        who: all
+        text: One Mark of Chaos
+        choices: [{rule: csm4.mark-of-khorne, points: 10}, {rule: csm4.mark-of-slaanesh, points: 5}, {rule: csm4.mark-of-nurgle, points: 20}, {rule: csm4.mark-of-tzeentch, points: 20}]
+      - id: psychic-powers
+        kind: psychic
+        who: all
+        min: 0
+        max: 1
+        max_with_mark_of_tzeentch: 2
+        not_with: csm4.mark-of-khorne
+        choices: *powers
+        text: "Unless it has the Mark of Khorne it may become a psyker by taking one power (up to two with the Mark of Tzeentch)."
+    rules: [unit-types.monstrous-creatures, usr.fearless, csm4.eternal-warrior, csm4.marks-of-chaos, csm4.psykers]
+    notes:
+      - Always counts as armed with a single close combat weapon; it has no other wargear and no access to Daemon Weapons or Steeds.
+      - "The entry does not call it an Independent Character (the Lord and Sorcerer entries do)."
+      - Nurgle's Rot, Bolt of Change and Lash of Submission need the matching Mark.
+
+  - id: chaos-lord
+    name: Chaos Lord
+    title: "Chaos Lord (Codex Chaos Space Marines 4th ed.)"
+    slot: HQ
+    page: 92
+    rules_page: 30
+    unit_type: infantry
+    unit_type_note: "Jump Infantry with a jump pack or wings; Bike on a bike; see csm4.daemonic-steeds for a steed."
+    profiles:
+      - {name: Chaos Lord, points: 90, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [power-armour, bolt-pistol, close-combat-weapon, frag-grenades, krak-grenades]
+    options:
+      - id: mark
+        kind: skill
+        who: all
+        text: One Mark of Chaos (same prices in Terminator armour)
+        choices: [{rule: csm4.mark-of-khorne, points: 10}, {rule: csm4.mark-of-slaanesh, points: 5}, {rule: csm4.mark-of-nurgle, points: 20}, {rule: csm4.mark-of-tzeentch, points: 15}]
+      - {id: plasma-pistol, kind: swap, who: all, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15, excludes: {option: terminator-armour}}
+      - id: close-combat-weapon
+        kind: swap
+        who: all
+        gives_up: [close-combat-weapon]
+        excludes: {option: terminator-armour}
+        choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}, {item: lightning-claw, points: 25}, {item: lightning-claws-pair, points: 30}, {item: daemon-weapon, points: 40}]
+      - id: ranged-weapon
+        kind: add
+        who: all
+        excludes: {option: terminator-armour}
+        text: "One of: twin-linked bolter or combi-weapon"
+        choices: [{item: twin-linked-bolter, points: 5}, {item: combi-weapon, points: 10}]
+      - {id: melta-bombs, kind: add, who: all, takes: [meltabombs], points: 5, excludes: {option: terminator-armour}}
+      - {id: personal-icon, kind: add, who: all, takes: [personal-icon], points: 5}
+      - id: mobility
+        kind: add
+        who: all
+        excludes: {option: terminator-armour}
+        text: "One of: jump pack/wings, bike or Daemonic Steed"
+        choices: [{item: jump-pack, points: 20, alt_item: wings}, {item: chaos-bike, points: 30}, {item: daemonic-steed, points: 30, requires: {option: mark}}]
+      - id: terminator-armour
+        kind: swap
+        who: all
+        gives_up: [power-armour, bolt-pistol, close-combat-weapon, frag-grenades, krak-grenades]
+        takes: [terminator-armour, twin-linked-bolter, power-weapon]
+        points: 30
+        text: "Replace all wargear with Terminator armour, twin-linked bolter and power weapon. Only the Terminator options, the Mark and the Personal Icon may then be taken."
+      - {id: terminator-combi-weapon, kind: swap, who: all, requires: {option: terminator-armour}, gives_up: [twin-linked-bolter], takes: [combi-weapon], points: 5}
+      - id: terminator-weapon
+        kind: swap
+        who: all
+        requires: {option: terminator-armour}
+        gives_up: [power-weapon]
+        choices: [{item: power-fist, points: 10}, {item: chainfist, points: 15}, {item: lightning-claw, points: 10}, {item: daemon-weapon, points: 25}]
+      - {id: terminator-lightning-claws, kind: swap, who: all, requires: {option: terminator-armour}, excludes: {option: [terminator-combi-weapon, terminator-weapon]}, gives_up: [twin-linked-bolter, power-weapon], takes: [lightning-claws-pair], points: 10}
+    rules: [characters.types, usr.fearless, csm4.marks-of-chaos, csm4.daemon-weapons, csm4.daemonic-steeds]
+    notes:
+      - An independent character.
+      - "In Terminator armour his save is 2+ with the armour's 5+ invulnerable save; he may always Deep Strike and never makes a Sweeping Advance (p. 86)."
+      - The Daemon Weapon takes the form set by his Mark (p. 93); a Daemonic Steed needs the Mark of its god (p. 86).
+      - "As printed the pair of lightning claws replaces only the close combat weapon; the Raptor and Chosen entries have a pair replace pistol and weapon together."
+      - "A Chaos Lord in power armour with no upgrades is 90 points; in Terminator armour 120."
+
+  - id: chaos-sorcerer
+    name: Chaos Sorcerer
+    title: "Chaos Sorcerer (Codex Chaos Space Marines 4th ed.)"
+    slot: HQ
+    page: 93
+    rules_page: 31
+    printed_name_forces: Sorcerer of Chaos
+    unit_type: infantry
+    unit_type_note: "Jump Infantry with a jump pack or wings; Bike on a bike; see csm4.daemonic-steeds for a steed."
+    profiles:
+      - {name: Sorcerer, points: 100, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [power-armour, bolt-pistol, force-weapon, frag-grenades, krak-grenades]
+    options:
+      - id: psychic-powers
+        kind: psychic
+        who: all
+        min: 1
+        max: 1
+        extra_with_mark_of_tzeentch: 1
+        extra_with_familiar: 1
+        choices: *powers
+        text: "A psyker; must have one power. The Mark of Tzeentch allows one more, and a Familiar one more again."
+      - id: mark
+        kind: skill
+        who: all
+        text: One Mark of Chaos (no Mark of Khorne)
+        choices: [{rule: csm4.mark-of-slaanesh, points: 5}, {rule: csm4.mark-of-nurgle, points: 20}, {rule: csm4.mark-of-tzeentch, points: 30}]
+      - {id: plasma-pistol, kind: swap, who: all, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15, excludes: {option: terminator-armour}}
+      - {id: melta-bombs, kind: add, who: all, takes: [meltabombs], points: 5, excludes: {option: terminator-armour}}
+      - {id: personal-icon, kind: add, who: all, takes: [personal-icon], points: 5}
+      - {id: familiar, kind: add, who: all, takes: [familiar], points: 5}
+      - id: mobility
+        kind: add
+        who: all
+        excludes: {option: terminator-armour}
+        text: "One of: jump pack/wings, bike or Daemonic Steed"
+        choices: [{item: jump-pack, points: 20, alt_item: wings}, {item: chaos-bike, points: 30}, {item: daemonic-steed, points: 30, requires: {option: mark}}]
+      - id: terminator-armour
+        kind: swap
+        who: all
+        gives_up: [power-armour, bolt-pistol, force-weapon, frag-grenades, krak-grenades]
+        takes: [terminator-armour, twin-linked-bolter, force-weapon]
+        points: 15
+        text: "Replace all wargear with Terminator armour, twin-linked bolter and force weapon. He keeps every option except melta bombs, plasma pistol, jump pack/wings, bike and Daemonic Steed."
+      - {id: terminator-combi-weapon, kind: swap, who: all, requires: {option: terminator-armour}, gives_up: [twin-linked-bolter], takes: [combi-weapon], points: 5}
+    rules: [characters.types, characters.psychic-powers, csm4.psykers, csm4.marks-of-chaos, csm4.daemonic-steeds]
+    notes:
+      - An independent character. Unlike the Chaos Lord he is not Fearless.
+      - "The cheapest legal Sorcerer is 110 points (100 plus Doombolt)."
+      - "Force weapon: as in the rulebook (p. 31)."
+      - "In Terminator armour his save is 2+ with a 5+ invulnerable save (the same value he already has)."
+
+  - id: summoned-greater-daemon
+    name: Summoned Greater Daemon
+    slot: HQ
+    limit: "0-1"
+    force_organisation: none
+    page: 102
+    rules_page: 62
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Summoned Greater Daemon, points: 100, WS: 8, BS: 0, S: 6, T: 6, W: 4, I: 4, A: 5, Ld: 10, Sv: "-", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [close-combat-weapon]
+    options: []
+    rules: [unit-types.monstrous-creatures, usr.fearless, csm4.summoning-daemons]
+    notes:
+      - The army may include one. It uses no Force Organisation selection but is otherwise treated as an HQ unit.
+      - It starts in Reserve and enters by possessing a Champion, Aspiring Sorcerer, Sorcerer or Chaos Lord, who is removed (p. 61).
+      - No god is named and it has no options; it cannot be carried in transports.

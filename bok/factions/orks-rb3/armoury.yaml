@@ -1,0 +1,19 @@
+# Ork Nobz Wargear List and Ork Mekboyz Wargear List (3rd edition rulebook list, printed p. 246). Read from the page image.
+page: 246
+rules:
+  who: "Warboss: up to two choices from the Nobz list. Bodyguard Nobz and Mad Doks, mob Nobz, Slavers and the Big Gunz Slaver or Mek: one choice from the Nobz list. Bodyguard Mekboyz: one choice from either list."
+  grenades_extra: true      # frag and krak stikkbombz do not count against the allowance
+  restrictions:
+    - "Stormboyz Nobz and Boarboyz Nobz may not take mega armour."
+weapons:                     # Ork Nobz Wargear List
+  - {id: power-claw, name: Power claw, points: 20}
+  - {id: big-choppa, name: Big choppa, points: 10, note: "Counts as a power weapon."}
+  - {id: frag-and-krak-stikkbombz, name: Frag and krak stikkbombz, points: 3, extra_to_allowance: true}
+  - {id: slugga-and-choppa, name: Slugga and choppa, points: 2}
+  - {id: shoota, name: Shoota, points: 2}
+  - {id: big-shoota, name: Big shoota, points: 10}
+  - {id: eavy-armour, name: "'Eavy armour", points: 5, note: "4+ armour save."}
+  - {id: mega-armour, name: Mega armour, points: 20, note: "2+ armour save, shoota and power claw; always moves as if in difficult terrain."}
+mekboyz:                     # Ork Mekboyz Wargear List
+  - {id: kustom-force-field, name: Kustom force field, points: 15}
+  - {id: kustom-blasta, name: Kustom blasta, points: 15, note: "Counts as a plasma cannon."}

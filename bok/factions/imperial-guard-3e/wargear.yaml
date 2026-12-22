@@ -1,0 +1,108 @@
+# Imperial Guard wargear rules (Codex Imperial Guard 3rd ed., 1999, pp. 8-9). Plain-words summaries.
+# The book says these entries replace the rulebook's, and that anything without an entry here works as
+# the rulebook describes. Ids match the later printing (../imperial-guard/wargear.yaml) where the item
+# is the same thing; the effects below are this book's.
+items:
+  - {id: bionics, name: Bionics, page: 8, summary: "When the model is killed, lay it on its side instead of removing it. At the start of the next turn roll a D6: on a 6 it stands up again with 1 Wound, on anything else it is removed."}
+  - {id: carapace-armour, name: Carapace armour, page: 8, summary: "The model's armour save becomes 4+."}
+  - id: combi-weapon
+    name: Combi-weapons
+    page: 8
+    summary: "A bolter joined to a second weapon. Each Shooting phase the model fires one or the other, never both. The bolter may fire every turn; the second weapon only once per battle."
+    variants: [combi-flamer, combi-grenade-launcher, combi-meltagun, combi-plasma-gun]
+  - id: comm-link
+    name: Comm-link
+    page: 8
+    summary: "If a Command HQ or Command Section has a comm-link, one squad per turn that also has one may use that Officer's Leadership wherever it is on the table, with no need to be within 12\"."
+    points:
+      - It may be used at any moment, for example just before the squad takes a Leadership test.
+      - It works even while the command unit is still in reserve.
+    later_name: vox-caster
+    see_also: [ig3.officer-leadership]
+  - {id: hellgun, name: Hellguns and hellpistols, page: 8, summary: "Las weapons of the matching type (lasgun or laspistol) with AP 5 instead of no AP."}
+  - id: holy-relic
+    name: Holy relic
+    page: 8
+    summary: "Once per battle the bearer may reveal it, in either player's turn, provided he does not move in that turn. Every Imperial Guardsman within 2D6\" gains +1 Attack for the rest of the turn."
+  - id: master-crafted-weapon
+    name: Master-crafted weapon
+    page: 8
+    summary: "Upgrade to a weapon the model already carries: one failed roll to hit per turn may be re-rolled. Grenades cannot be master-crafted."
+    points:
+      - Costs 15 points on top of the weapon's own price.
+      - Only the 15-point upgrade counts toward the 50-point wargear limit.
+  - id: medi-pack
+    name: Medi-pack
+    page: 8
+    summary: "A unit with a medic ignores the first failed saving throw it rolls each turn. The book also calls it a Narthecium."
+    points:
+      - Not for a model that suffered Instant Death, or one hit by a close combat weapon that allows no save.
+      - Not usable while the medic is in base contact with an enemy model.
+    see_also: [shooting.instant-death]
+  - {id: ogryn-close-combat-weapon, name: Ogryn close combat weapon, page: 8, summary: "A huge club that adds +1 to the Ogryn's Strength in close combat."}
+  - {id: power-weapon, name: Power weapon, page: 8, summary: "Ignores armour saves.", see_also: [assault.special-attacks]}
+  - {id: refractor-field, name: Refractor field, page: 8, summary: "5+ invulnerable save, usable instead of the armour save.", see_also: [shooting.invulnerable-saves]}
+  - id: regimental-standard
+    name: Regimental standard
+    page: 8
+    summary: "Works as a company standard and also adds +1 to the Imperial Guard's combat result in any assault within 6\" of it."
+    points:
+      - If the bearer is killed in close combat, the model that killed him captures the standard and the enemy has the +1 from then on.
+      - It may change hands several times in a battle.
+    see_also: [assault.results]
+  - id: surveyor
+    name: Surveyor
+    printed_name: Scanner
+    page: "8-9"
+    summary: "If enemy infiltrators set up within 4D6\" of the bearer, he takes a free shot at them before the battle begins. If he is part of a unit the whole unit shoots. The shots can make the infiltrators fall back."
+    points:
+      - In a Raid scenario he may sound the alarm instead of shooting.
+    see_also: [usr.infiltrate]
+  - {id: targeter, name: Targeter, page: 9, summary: "The model may measure the range to a target before choosing what to shoot at in the Shooting phase. In a turn in which a targeter is used, Guess-range weapons may not fire."}
+  - id: trademark-item
+    name: Trademark item
+    page: 9
+    summary: "A unit led by a character carrying one may re-roll failed Morale checks and Pinning tests. If that character is killed the unit must pass a Morale check or fall back."
+    see_also: [morale.morale-check, weapons.pinning]
+  # No entry in this codex: these work as the rulebook describes.
+  - {id: frag-grenades, name: Frag grenades, page: 7, summary: "No codex entry; as the core rules.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 7, summary: "No codex entry; as the core rules.", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, name: Melta bombs, page: 7, summary: "No codex entry; as the core rules.", see_also: [vehicles.grenades]}
+  - {id: power-fist, name: Power fist, page: 7, summary: "No codex entry; as the core rules.", see_also: [assault.special-attacks]}
+
+vehicle_upgrades:
+  - {id: armoured-crew-compartment, name: Armoured crew compartment, page: 9, summary: "For open-topped vehicles only: the vehicle no longer counts as open-topped.", see_also: [vehicles.open-topped]}
+  - {id: camo-netting, name: Camo netting, page: 9, summary: "In scenarios with hidden set-up the vehicle may be set up hidden anywhere in its deployment zone, not only in or behind suitable terrain."}
+  - id: crew-escape-mechanism
+    name: Crew escape mechanism
+    page: 9
+    summary: "When the vehicle is destroyed, D3 crew survive and are placed within 2\" of it as a small unit. Each has a Guardsman's profile and a lasgun or laspistol."
+    points:
+      - The crew count as below half strength for Morale checks, claiming table quarters and similar.
+      - They are worth no Victory Points, but while any of them live the vehicle counts only as damaged for Victory Points.
+    see_also: [battle.victory-points, battle.scoring-units]
+  - {id: extra-armour, name: Extra armour, page: 9, summary: "Crew Stunned results count as Crew Shaken.", see_also: [vehicles.damage-results]}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 9, summary: "A krak missile with unlimited range, usable once per battle. Rolls to hit and to wound or penetrate as normal."}
+  - {id: improved-comms, name: Improved comms, page: 9, summary: "The Imperial Guard player may re-roll one Reserves roll per turn, and may re-roll the dice that checks whether a preliminary bombardment hits an enemy unit or obstacle. One vehicle in the army only.", see_also: [battle.mission-special-rules]}
+  - {id: mine-sweeper, name: Mine sweeper, page: 9, summary: "The vehicle enters minefields without being attacked, and any minefield it moves across is cleared and removed."}
+  - {id: pintle-storm-bolter, name: Pintle storm bolter, printed_name: Pintle-mounted storm bolter, page: 9, summary: "An extra storm bolter fired in addition to the weapons the vehicle may otherwise fire, so a vehicle that moved may fire one weapon and the storm bolter.", see_also: [vehicles.shooting]}
+  - {id: rough-terrain-modification, name: Rough terrain modification, page: 9, summary: "Re-roll a failed Difficult Terrain test, provided the vehicle moves no more than 6\" that turn.", see_also: [vehicles.terrain]}
+  - {id: searchlight, name: Searchlight, page: 9, summary: "Under night fighting, one enemy unit spotted by the vehicle may be fired on by any other Imperial Guard unit with range and a line of fire. In return, any enemy unit may fire at the vehicle in its next turn.", see_also: [battle.mission-special-rules]}
+  - {id: smoke-launchers, name: Smoke launchers, page: 9, summary: "Once per game, after moving. Matches the core rule: no firing that turn, and penetrating hits in the enemy's next Shooting phase count as glancing.", see_also: [vehicles.smoke-launchers]}
+  - {id: track-guards, name: Track guards, page: 9, summary: "On a D6 roll of 4+ an Immobilised result is treated as Crew Stunned instead.", see_also: [vehicles.damage-results]}
+notes:
+  - No vehicle may take the same upgrade more than once, and only the upgrades its own entry lists.
+
+unit_equipment:        # carried by specific units or characters; rules are in the unit entry where one is named
+  - {id: company-standard, name: Company standard, printed_name: Standard Bearer, page: 12, summary: "The Command HQ's Standard Bearer: Imperial Guard units with a model within 12\" of him may re-roll failed Morale checks. The book names no item; the id is the later printing's company standard.", see_also: [morale.morale-check]}
+  - {id: hunting-lance, name: Hunting lance, page: 19, summary: "See the Rough Rider squadron entry.", rule: ig3.hunting-lance}
+  - {id: needle-sniper-rifle, name: Needle sniper rifle, page: "14, 26", unclear: true, note: "No rules or profile printed for it; read as the summary's Sniper rifle (ig3.call.needle-sniper-rifle).", summary: "Carried by Hardened Veterans (one per squad) and by the Last Chancer 'Scope'."}
+  - {id: autogun, name: Autogun, page: "7, 14", summary: "Shares the lasgun's line in the summary."}
+  - {id: autopistol, name: Autopistol, page: "7, 14", summary: "Shares the laspistol's line in the summary."}
+  - {id: co-axial-storm-bolter, name: Co-axial storm bolter, page: 20, summary: "Fitted to the Vanquisher's turret; counts as a pintle storm bolter."}
+  - {id: siege-shells, name: Siege shells, page: 21, summary: "See the Griffon entry.", rule: ig3.siege-shells}
+  - {id: helm-of-macharius, name: Helm of Macharius, page: 22, summary: "3+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: force-field, name: Force field, page: 24, summary: "See Commissar Yarrick.", rule: ig3.yarrick-force-field}
+  - {id: bale-eye, name: Bale Eye, page: 24, summary: "See Commissar Yarrick.", rule: ig3.bale-eye}
+  - {id: battle-claw, name: Battle claw, page: 24, summary: "Yarrick's claw: counts as a power fist.", see_also: [assault.special-attacks]}
+  - {id: mono-filament-knife, name: Mono-filament knife, page: 26, summary: "Carried by the Last Chancer 'Shiv': counts as a power weapon.", see_also: [assault.special-attacks]}

@@ -1,0 +1,18 @@
+# Kroot Mercenary wargear (Chapter Approved 2004, p. 34). Plain-words summaries.
+items:
+  - {id: kroot-rifle, name: Kroot rifle, page: 34, summary: "Rapid Fire rifle with fighting blades. It counts as an additional close combat weapon, but being two-handed it cannot be combined with any other weapon in close combat.", see_also: [assault.two-weapons]}
+  - {id: splinter-rifle, name: Splinter rifle, page: 34, summary: "Two-handed. In Kroot hands it gives an extra attack in close combat, under the same restriction as the Kroot rifle.", see_also: [assault.two-weapons]}
+  - {id: kroot-gun, name: Kroot gun, page: 34, summary: "A larger Kroot rifle carried on a Krootox's back and fired by its rider."}
+  - {id: kroot-hunting-rifle, name: Kroot hunting rifle, page: 34, summary: "Counts as a sniper rifle. It gives no extra close combat attack.", see_also: [weapons.sniper]}
+  - {id: auspex, name: Auspex, page: 34, summary: "If enemy infiltrators set up within 4D6\" of the bearer, he may take a free shot at them before the game begins, and so may the rest of his unit. The shots use the normal shooting rules and can make the infiltrators fall back.", points: ["In a Raid scenario the alarm may be sounded instead."]}
+  - {id: eviscerator, name: Eviscerator, page: 34, summary: "The Armoury describes it as a power fist that rolls 2D6 for armour penetration. No other rules are printed.", see_also: [assault.special-attacks]}
+  - {id: kroothawk-totem, name: Kroothawk totem, page: 34, summary: "The Kroot player may re-roll the dice for who takes the first turn.", see_also: [core.first-turn]}
+  - {id: veneration-charm, name: Veneration charm, page: 34, summary: "Applied to one named weapon the character carries, which becomes master-crafted: one failed roll to hit made with it may be re-rolled each turn. Grenades cannot be chosen."}
+  - {id: mark-of-the-favoured-child, name: Mark of the Favoured Child, page: 34, summary: "4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: surefoot-charm, name: Surefoot charm, page: 34, summary: "When the character and any squad he has joined run using the hyperactive nymune organ, roll two dice and use the higher.", see_also: [usr.fleet]}
+  - {id: blood-of-the-stalker, name: Blood of the Stalker, page: 34, summary: "When the character and his kindred infiltrate they may set up D6\" closer to the enemy than the mission allows.", see_also: [usr.infiltrate]}
+  - {id: wings, name: Wings, page: 36, summary: "See km.wings: jump pack movement with no accident tests in woods or jungle, and Deep Strike where the mission allows.", see_also: [unit-types.jump-infantry]}
+  - {id: hyperactive-nymune-organ, name: Hyperactive nymune organ, page: 33, summary: "Gives Fleet of Foot.", see_also: [usr.fleet]}
+  - {id: frag-grenades, name: Frag grenades, page: 34, summary: "As the core rules; no entry is printed.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 34, summary: "As the core rules; no entry is printed.", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, name: Melta bombs, page: 34, summary: "As the core rules; no entry is printed.", see_also: [vehicles.grenades]}

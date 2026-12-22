@@ -1,0 +1,164 @@
+# Black Templars Elites (Codex Black Templars 4th ed, pp. 34-36). All numbers read from page images
+# and each profile checked against the p. 48 summary.
+units:
+  - id: sword-brethren-terminator-squad
+    name: Sword Brethren Terminator Squad
+    slot: Elites
+    page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 40, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 10, text: "5-10 Sword Brethren Terminators"}
+    equipment: [terminator-armour, storm-bolter, power-fist]
+    options:
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: assault-cannon, points: 20, gives_up: [storm-bolter]}, {item: heavy-flamer, points: 10, gives_up: [storm-bolter]}, {item: cyclone-missile-launcher, points: 25, gives_up: []}]
+      - {id: chainfist, kind: swap, who: any, gives_up: [power-fist], takes: [chainfist], points_per_model: 5}
+      - {id: crusader-seals, kind: add, who: all, takes: [crusader-seals], points_per_model: 2}
+      - {id: special-skill, kind: skill, who: all, points_per_model: 3, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}]}
+    notes:
+      - The squad has no Sergeant and no Armoury access.
+    transport:
+      - {unit: land-raider-crusader, requires: {size_max: 8}}
+      - {unit: drop-pod, requires: {size_max: 10}, note: "From Drop Pod Assault (p. 22); the Drop Pod entry itself carries 5 Terminators."}
+    rules: [usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity, bt4.teleport, bt4.drop-pod-assault]
+
+  - id: sword-brethren-terminator-assault-squad
+    name: Sword Brethren Terminator Assault Squad
+    slot: Elites
+    page: 34
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 40, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 10, text: "5-10 Sword Brethren Terminators"}
+    equipment: [terminator-armour]
+    equipment_note: Each model chooses its weapons; see the first option.
+    options:
+      - id: weapons
+        kind: choose
+        who: any
+        required: true
+        points: 0
+        choices: [{items: [lightning-claws-pair]}, {items: [thunder-hammer, storm-shield]}]
+        note: Any mix of the two is allowed within the squad.
+      - {id: crusader-seals, kind: add, who: all, takes: [crusader-seals], points_per_model: 2}
+      - {id: special-skill, kind: skill, who: all, points_per_model: 3, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}]}
+    transport:
+      - {unit: land-raider-crusader, requires: {size_max: 8}}
+      - {unit: drop-pod, requires: {size_max: 10}, note: "From Drop Pod Assault (p. 22); the Drop Pod entry itself carries 5 Terminators."}
+    rules: [usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity, bt4.teleport, bt4.drop-pod-assault]
+
+  - id: sword-brethren-squad
+    name: Sword Brethren Squad
+    slot: Elites
+    page: 35
+    unit_type: infantry
+    profiles:
+      - {name: Sword Brethren, points: 19, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Sword Brethren"}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0, unclear: true, note: "Printed as 'All models in the squad may replace their bolters ... for free'. Read here as each model choosing; it could also mean the whole squad or none."}
+      - {id: terminator-honours, kind: add, who: any, takes: [terminator-honours], points_per_model: 10}
+      - {id: storm-shield, kind: swap, who: any, gives_up: [bolter], choices: [{items: [storm-shield, bolt-pistol], points: 10}, {items: [storm-shield, close-combat-weapon], points: 10}], requires: {option: terminator-honours}}
+      - {id: combat-shield, kind: add, who: any, takes: [combat-shield], points_per_model: 5, requires: {option: terminator-honours, equipment: bolt-pistol}}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: heavy-or-combat-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: multi-melta, points: 10}, {item: lascannon, points: 15}, {item: plasma-cannon, points: 20}, {item: lightning-claws-pair, points: 25}, {item: power-fist, points: 15}]
+      - id: special-or-power-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: power-weapon, points: 15}]
+      - {id: crusader-seals, kind: add, who: all, takes: [crusader-seals], points_per_model: 2}
+      - {id: special-skill, kind: skill, who: all, required: true, points_per_model: 0, choices: [{rule: usr.furious-charge}, {rule: usr.counter-attack}, {rule: usr.infiltrate, requires: {without: transport}}]}
+    notes:
+      - The squad must have one of the three skills and pays nothing for it.
+      - The two weapon options are each printed as 'One Space Marine can be armed with a weapon from the following list'; they are read as two different models, as in the Crusader squad.
+      - What the upgraded model gives up for a power fist, power weapon or lightning claws is not stated; by the army list introduction (p. 30) a model taking an upgrade weapon loses the weapon it was armed with.
+      - No Sergeant and no Armoury access are printed for this squad.
+    transport:
+      - {unit: razorback, requires: {size_max: 6}}
+      - {unit: rhino, requires: {size_max: 10}}
+      - {unit: drop-pod, requires: {size_max: 10}}
+    rules: [usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity, bt4.drop-pod-assault]
+
+  - id: dreadnought
+    name: Dreadnought
+    title: "Dreadnought (Codex Black Templars 4th ed.)"
+    slot: Elites
+    page: 35
+    unit_type: vehicle
+    vehicle: {points: 105, front: 12, side: 12, rear: 10, WS: 4, BS: 4, S: "6 (10)", I: 4, A: 2, type: [walker], crew: One Space Marine}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, storm-bolter, assault-cannon]
+    options:
+      - {id: heavy-flamer, kind: swap, gives_up: [storm-bolter], takes: [heavy-flamer], points: 10}
+      - {id: gun-arm, kind: swap, gives_up: [assault-cannon], choices: [{item: twin-linked-lascannon, points: 20}, {item: multi-melta, points: 10}]}
+      - {id: missile-arm, kind: swap, gives_up: [dreadnought-close-combat-weapon, storm-bolter], takes: [missile-launcher], points: 10, effect: "Fights at basic Strength 6 and no longer ignores armour saves"}
+      - {id: venerable, kind: upgrade, becomes: Venerable Dreadnought, points: 20, army_limit: 1, army_limit_note: One Dreadnought per detachment}
+      - {id: venerable-skill, kind: skill, points: 10, requires: {option: venerable}, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}], note: "Printed as 'the Furious Assault skill or the Tank Hunter skill'. The rulebook's Universal Special Rules have no Furious Assault; it is taken to be Furious Charge. The '+10' is slightly smudged in the scan but reads as 10."}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [extra-armour, searchlight, smoke-launchers]}
+    notes:
+      - Dreadnoughts are bound by the vows Suffer Not the Unclean to Live and Accept Any Challenge (pp. 24-25).
+    transport: [{unit: drop-pod}]
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, bt4.venerable, bt4.no-pity, bt4.drop-pod-assault]
+    unit_rules:
+      - id: bt4.venerable
+        title: Venerable
+        page: 35
+        summary: One Dreadnought per detachment may be Venerable. Whenever it suffers a glancing or penetrating hit, you may make the opponent re-roll the result on the Vehicle Damage table; the second result stands even if it is worse.
+        see_also: [vehicles.damage-tables, core.re-rolls]
+
+  - id: techmarine
+    name: Techmarine
+    title: "Techmarine (Codex Black Templars 4th ed.)"
+    slot: Elites
+    page: 36
+    unit_type: infantry
+    profiles:
+      - {name: Techmarine, points: 70, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Tech Servitor, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Combat Servitor, points: 25, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Gun Servitor, points: 10, points_note: plus the cost of its gun, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 1, max: 5, text: "A Techmarine and 0-4 Servitors, in any mix"}
+    composition:
+      - {profile: Techmarine, min: 1, max: 1}
+      - {profile: [Tech Servitor, Combat Servitor, Gun Servitor], min: 0, max: 4}
+    equipment: [bolter, power-weapon, signum, auspex, crusader-seals, servo-arm]
+    equipment_exceptions:
+      - {who: Tech Servitor, equipment: [close-combat-weapon]}
+      - {who: Combat Servitor, equipment: [power-fist, close-combat-weapon]}
+    options:
+      - {id: servo-harness, kind: add, who: {named: Techmarine}, takes: [servo-harness], points: 35}
+      - {id: armoury, kind: armoury, who: {named: Techmarine}}
+      - {id: gun-servitor-weapon, kind: choose, who: {named: Gun Servitor}, required: true, choices: [{item: multi-melta, points: 25}, {item: heavy-bolter, points: 15}, {item: plasma-cannon, points: 35, unit_limit: 1}]}
+    notes:
+      - The Techmarine is an independent character. With a Servitor retinue he may not leave it or join another unit.
+      - The Techmarine gets no Righteous Zeal move when one of his Servitors is killed.
+      - The unit keeps And They Shall Know No Fear while the Techmarine is alive (p. 22).
+      - No size limit is printed for any of the three transports.
+    transport: [{unit: razorback}, {unit: rhino}, {unit: land-raider-crusader}]
+    rules: [characters.types, characters.retinues, bt4.blessing-of-the-omnissiah, bt4.servo-harness, usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity]
+    unit_rules:
+      - id: bt4.blessing-of-the-omnissiah
+        title: Blessing of the Omnissiah
+        page: 36
+        summary: A Techmarine who starts his Movement phase in contact with a Space Marine vehicle that has suffered an Immobilised or Weapon Destroyed result may try to repair it. On a D6 roll of 6, one such result (owner's choice) is repaired.
+        points:
+          - He may not be inside the vehicle (he may disembark to begin repairs), falling back, locked in combat or pinned.
+          - The vehicle, the Techmarine and any unit he leads or has joined must stay stationary for the whole Movement phase. The repair is finished before the Shooting phase.
+          - Each Technical Servitor in the retinue adds +1 to the roll, to a maximum score of 6. A servo-harness allows the dice to be re-rolled.
+        see_also: [vehicles.damage-results]
+      - id: bt4.servo-harness
+        title: Servo-harness
+        page: 36
+        summary: Gives the Techmarine artificer armour (2+ save, which cannot be upgraded further to Terminator armour), a second servo-arm for two servo-arm attacks, a plasma cutter (a twin-linked plasma pistol) and a flamer.
+        points:
+          - In the Shooting phase he may fire both harness weapons, or one harness weapon and one of his own weapons.
+          - He may re-roll the dice when attempting a repair.
+        see_also: [bt4.blessing-of-the-omnissiah]

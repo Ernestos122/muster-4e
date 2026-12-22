@@ -1,0 +1,292 @@
+# Blood Angels Elites (Codex Blood Angels 2007 PDF, army list pp. 18-20; descriptions pp. 9, 10, 12).
+# Profiles and points checked against the page images and the p. 26 summary.
+# The Scout Squad is printed on a page headed Elites (p. 20) and is recorded here.
+units:
+  - id: death-company
+    name: Death Company
+    title: "Death Company (Codex Blood Angels 2007)"
+    slot: Elites
+    limit: "0-1"
+    slotless: {allowance: {per: army, max: 1}, rule: ba4.death-company}
+    page: 18
+    description_page: 9
+    unit_type: infantry
+    squad_points: 0
+    profiles:
+      - {name: Death Company, points: 0, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+", extra_model_points: 30}
+    size: {min: 1, max: null, text: "One free model for each qualifying unit in the army; bought models only up to a unit of 10"}
+    free_models:
+      per_unit_of: [honour-guard, terminator-squad, veteran-assault-squad, assault-squad, tactical-squad, devastator-squad]
+      models_each: 1
+      optional: true               # the player may field fewer than he has earned, or none
+      combat_squads_count_once: true
+    extra_models: {profile: Death Company, points_each: 30, until_unit_size: 10}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, power-armour]
+    equipment_choice: {who: any, one_of: [bolter, chainsword], points: 0, text: "Each model has a bolter or a chainsword"}
+    options:
+      - {id: jump-packs, kind: add, who: all, takes: [jump-pack], points_per_model: 5, effect: "Unit type becomes jump-infantry", excludes: {with: transport}}
+    transport:
+      - {unit: rhino, requires: {size_max: 10, without_option: jump-packs}}
+      - {unit: drop-pod, requires: {size_max: 10, without_option: jump-packs}}
+    rules: [usr.fearless, usr.feel-no-pain, usr.furious-charge, ba4.black-rage, ba4.death-company]
+    notes:
+      - Price 0. The unit exists only through free models (one per Honour Guard, Terminator, Veteran Assault, Assault, Tactical and Devastator squad) and models bought at +30 points each.
+      - Models may be bought only while the unit stays at 10 or fewer. Free models have no cap, so an army with more than ten qualifying squads may field a larger unit, which then cannot take a transport.
+      - Jump packs are +5 points for every model in the unit, free models included.
+      - No character leads it and none is needed; a Chaplain or Corbulo within 6" only removes the compulsory move.
+      - Power weapons and power fists on older models count as ordinary close combat weapons (design note, p. 18).
+      - "Victory Points (FAQ, p. 27): the unit is worth only what was spent on bought models and jump packs; the free models are worth nothing."
+
+  - id: terminator-squad
+    name: Terminator Squad
+    title: "Terminator Squad (Codex Blood Angels 2007)"
+    slot: Elites
+    page: 18
+    unit_type: infantry
+    squad_points: 200
+    profiles:
+      - {name: Terminator Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+", note: "No separate line is printed; the Sergeant uses the Terminator profile"}
+      - {name: Terminator, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 5, text: "1 Terminator Sergeant and 4 Terminators for 200 points; the squad cannot be enlarged"}
+    composition:
+      - {profile: Terminator Sergeant, min: 1, max: 1}
+      - {profile: Terminator, min: 4, max: 4}
+    equipment: [terminator-armour, storm-bolter, power-fist]
+    equipment_by_profile:
+      Terminator Sergeant: [terminator-armour, storm-bolter, power-weapon]
+      Terminator: [terminator-armour, storm-bolter, power-fist]
+    options:
+      - {id: chainfist, kind: swap, who: any, gives_up: [power-fist], takes: [chainfist], points_per_model: 5}
+      - id: assault-weapons
+        kind: swap
+        who: all
+        gives_up_note: Each model's usual weapons (storm bolter and power fist, or the Sergeant's power sword).
+        choices: [{item: lightning-claws-pair, points: 0}, {items: [thunder-hammer, storm-shield], points: 0}]
+        choice_per: model
+        excludes: {option: [chainfist, heavy-weapon]}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        choices:
+          - {item: cyclone-missile-launcher, points: 20, note: "Added; the model keeps its storm bolter"}
+          - {item: heavy-flamer, points: 5, gives_up: [storm-bolter]}
+          - {item: assault-cannon, points: 30, gives_up: [storm-bolter]}
+        excludes: {option: assault-weapons}
+    transport:
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, ba4.deep-strike]
+    notes:
+      - "The squad is either a shooting squad (one heavy weapon) or an assault squad (every model with lightning claws or thunder hammer and storm shield, free) - never both."
+      - In an assault squad each model takes one of the two sets; the text reads as a choice per model, but could be read as one choice for the whole squad.
+      - The entry prints "Terminator" where it says one model may take the heavy weapon; whether that includes the Sergeant is not stated.
+      - A Drop Pod holds 10 and Terminators count as two each, so the squad fills one exactly.
+      - "The entry sends the reader to 'p. 88' for the Drop Pod's cost, a White Dwarf page number; it is on p. 25."
+      - No Land Raider may be bought as its transport.
+
+  - id: furioso-dreadnought
+    name: Furioso Dreadnought
+    title: "Furioso Dreadnought (Codex Blood Angels 2007)"
+    slot: Elites
+    page: 19
+    description_page: 12
+    unit_type: vehicle
+    vehicle: {points: 100, front: 12, side: 12, rear: 10, BS: 4, WS: 4, S: "6(10)", I: 4, A: "2(3)", type: [walker], printed_differs: {S: "6(10) on p. 12; 6 in the army list on p. 19"}}
+    size: {min: 1, max: 1, text: "One Furioso Dreadnought"}
+    equipment: [dreadnought-close-combat-weapon, storm-bolter, meltagun, smoke-launchers, searchlight]
+    equipment_note: "Two Dreadnought close combat weapons, one with a built-in storm bolter and one with a built-in meltagun."
+    options:
+      - {id: venerable, kind: upgrade, becomes: Venerable Furioso Dreadnought, points: 20, rule: ba4.venerable-dreadnought}
+      - {id: death-company, kind: upgrade, becomes: Death Company Dreadnought, points: 25, rule: ba4.death-company-dreadnought}
+      - {id: heavy-flamer, kind: swap, gives_up: [storm-bolter], takes: [heavy-flamer], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+    transport:
+      - {unit: drop-pod}
+    rules: []
+    unit_rules:
+      - id: ba4.death-company-dreadnought
+        title: Death Company Dreadnought
+        page: 12
+        summary: A Furioso upgraded for +25 points gains D3 extra Attacks in close combat. Unless a Chaplain or the Sanguinary High Priest is within 6" of it at the start of the Movement phase, it must move as far as it can toward the nearest enemy unit.
+        points:
+          - It is still its own Elites choice; it does not join the Death Company unit and does not need one in the army.
+          - It does not gain Rending, Fearless, Feel No Pain or Furious Charge from the upgrade.
+          - The text does not say how often the D3 is rolled; rolling it each time the Dreadnought fights is the natural reading.
+        see_also: [ba4.black-rage, vehicles.walkers]
+    notes:
+      - The bracketed Attacks value 2(3) is the bonus for its two close combat weapons; S 6(10) is the doubled Strength.
+      - Nothing in the entry stops one Furioso taking both the Venerable and the Death Company upgrade; it is not stated either way.
+      - A Drop Pod carries one Dreadnought and nothing else.
+      - Each Furioso allows the army one Techmarine.
+
+  - id: dreadnought
+    name: Dreadnought
+    title: "Dreadnought (Codex Blood Angels 2007)"
+    slot: Elites
+    page: 19
+    unit_type: vehicle
+    vehicle: {points: 125, front: 12, side: 12, rear: 10, BS: 4, WS: 4, S: 6, I: 4, A: 2, type: [walker]}
+    size: {min: 1, max: 1, text: "One Dreadnought"}
+    equipment: [assault-cannon, dreadnought-close-combat-weapon, storm-bolter, smoke-launchers, searchlight]
+    equipment_note: "The storm bolter is built into the Dreadnought close combat weapon."
+    options:
+      - {id: venerable, kind: upgrade, becomes: Venerable Dreadnought, points: 20, rule: ba4.venerable-dreadnought}
+      - {id: missile-launcher, kind: swap, gives_up: [dreadnought-close-combat-weapon], takes: [missile-launcher], points: 10}
+      - {id: heavy-flamer, kind: swap, gives_up: [storm-bolter], takes: [heavy-flamer], points: 5, excludes: {option: missile-launcher}}
+      - id: main-weapon
+        kind: swap
+        gives_up: [assault-cannon]
+        choices: [{item: multi-melta, points: 0}, {item: plasma-cannon, points: 0}, {item: twin-linked-autocannon, points: 0}, {item: twin-linked-lascannon, points: 20}]
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+    transport:
+      - {unit: drop-pod}
+    rules: []
+    notes:
+      - The assault cannon is the standard weapon and is included in the 125 points.
+      - The storm bolter is part of the close combat weapon, so a Dreadnought that swaps that arm for a missile launcher has no storm bolter left to exchange (not spelled out in the entry).
+      - The profile prints S 6 with no bracket; the Dreadnought close combat weapon's effect is the rulebook's (vehicles.dreadnought-ccw).
+      - Printed in Elites only; this list has no Heavy Support Dreadnought.
+      - Each Dreadnought allows the army one Techmarine.
+
+  - id: techmarine
+    name: Techmarine
+    title: "Techmarine (Codex Blood Angels 2007)"
+    printed_name: Techmarines
+    slot: Elites
+    slotless: {allowance: {per: "vehicle chosen from Elites or Heavy Support, dedicated transports not counted", max: 1}, rule: ba4.techmarines}
+    page: 19
+    unit_type: infantry
+    squad_points: 75
+    profiles:
+      - {name: Techmarine, points: 75, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 9, Sv: "2+"}
+      - {name: Servitor, points: 25, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 9, Sv: "4+", printed_differs: {Ld: "8 in the summary (p. 26); 9 in the army list (p. 19)"}, unclear: true, note: "Leadership 9 is the army list reading; the summary prints 8."}
+    size: {min: 1, max: 5, text: "One Techmarine and 0-4 Servitors"}
+    composition:
+      - {profile: Techmarine, min: 1, max: 1}
+      - {profile: Servitor, min: 0, max: 4}
+    equipment: [artificer-armour, frag-grenades, krak-grenades, power-weapon, servo-arm]
+    equipment_choice: {who: {named: Techmarine}, one_of: [bolter, bolt-pistol], points: 0, text: "Boltgun or bolt pistol"}
+    equipment_by_profile:
+      Techmarine: [artificer-armour, frag-grenades, krak-grenades, power-weapon, servo-arm]
+      Servitor: [servo-arm, close-combat-weapon]
+    options:
+      - {id: plasma-pistol, kind: swap, who: {named: Techmarine}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: servo-harness, kind: swap, who: {named: Techmarine}, gives_up: [servo-arm], takes: [servo-harness], points: 25}
+      - {id: servitors, kind: add, who: {models: 4}, adds_profile: Servitor, points_per_model: 25}
+      - id: servitor-weapon
+        kind: swap
+        who: any
+        from_profile: Servitor
+        gives_up: [servo-arm]
+        choices: [{item: heavy-bolter, points: 0}, {item: multi-melta, points: 0}, {item: plasma-cannon, points: 10}]
+        requires: {option: servitors}
+    transport:
+      - {unit: drop-pod}
+      - {unit: rhino}
+      - {unit: razorback, requires: {size_max: 6}}
+    rules: [usr.and-they-shall-know-no-fear, ba4.blessing-of-the-omnissiah, ba4.techmarines]
+    notes:
+      - One Techmarine per vehicle chosen from Elites or Heavy Support (not dedicated transports); he uses no Force Organisation selection but is otherwise a separate Elites unit.
+      - He is not listed as an independent character, so he cannot join other squads.
+      - The plasma pistol replaces a bolt pistol, so it is for a Techmarine who took the pistol and not the boltgun.
+      - Only Servitors that keep their servo-arm add +1 to his repair roll.
+      - The Servitors' armour is not described; the profile gives a 4+ save.
+      - The unit keeps "And They Shall Know No Fear" while the Techmarine is alive (p. 4).
+
+  - id: veteran-assault-squad
+    name: Veteran Assault Squad
+    slot: Elites
+    page: 20
+    description_page: 10
+    unit_type: jump-infantry
+    squad_points: 150
+    profiles:
+      - {name: Veteran, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+", extra_model_points: 25}
+    size: {min: 5, max: 10, text: "5 Veteran Space Marines for 150 points; up to 5 more at +25 points each"}
+    composition:
+      - {profile: Veteran, min: 5, max: 10}
+    extra_models: {profile: Veteran, points_each: 25, max: 5}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, power-armour, jump-pack]
+    equipment_choice: {who: any, one_of: [bolter, chainsword], points: 0, text: "Each Veteran has a bolter or a chainsword"}
+    options:
+      - id: veteran-weapon
+        kind: swap
+        who: {models: 3}
+        gives_up_one_of: [bolter, chainsword]
+        choices:
+          - {item: storm-bolter, points: 5}
+          - {item: combi-flamer, points: 10}
+          - {item: combi-plasma-gun, points: 10}
+          - {item: combi-meltagun, points: 10}
+          - {item: power-weapon, points: 15}
+          - {item: plasma-pistol, points: 15}
+          - {item: power-fist, points: 25}
+          - {item: lightning-claw, points: 25}
+          - {item: lightning-claws-pair, points: 30}
+          - {item: thunder-hammer, points: 30}
+      - id: shield
+        kind: add
+        who: any
+        choices: [{item: combat-shield, points: 5}, {item: storm-shield, points: 10}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up_one_of: [bolter, chainsword]
+        choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}]
+      - {id: melta-bombs, kind: add, who: any, takes: [melta-bombs], points_per_model: 5}
+      - {id: remove-jump-packs, kind: swap, who: all, gives_up: [jump-pack], points: 0, effect: "Unit type becomes infantry; unlocks a free Drop Pod or Blood Angels Rhino"}
+    transport:
+      - {unit: drop-pod, points: 0, requires: {option: remove-jump-packs}}
+      - {unit: rhino, points: 0, requires: {option: remove-jump-packs}}
+    rules: [usr.and-they-shall-know-no-fear, ba4.combat-squads]
+    notes:
+      - A squad that removes its jump packs gets a Drop Pod or Blood Angels Rhino at no additional cost and pays only for the Rhino's options (p. 25).
+      - The pair of lightning claws replaces only the bolter or chainsword in the text; the model keeps its bolt pistol on paper.
+      - There is no Sergeant; every model is a Veteran.
+      - A ten-man squad may split into Combat Squads.
+      - Not given Deep Strike, unlike the Assault Squad.
+      - Each squad earns one free Death Company model.
+
+  - id: scout-squad
+    name: Scout Squad
+    title: "Scout Squad (Codex Blood Angels 2007)"
+    slot: Elites
+    slot_note: "Printed on a page headed Elites (p. 20), after the Veteran Assault Squad; Troops (p. 21) holds only Assault and Tactical Squads."
+    page: 20
+    unit_type: infantry
+    squad_points: 80
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "4+"}
+      - {name: Scout, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 5, max: 10, sizes_allowed: [5, 10], text: "1 Veteran Sergeant and 4 Scouts for 80 points; five more Scouts for +65 points"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Scout, min: 4, max: 9}
+    extra_models: {profile: Scout, block: 5, points: 65}
+    equipment: [scout-armour, bolt-pistol, frag-grenades, krak-grenades, bolter]
+    options:
+      - id: scout-weapon
+        kind: swap
+        who: any
+        gives_up: [bolter]
+        choices: [{item: shotgun, points: 0}, {item: chainsword, points: 0}, {item: combat-blade, points: 0}, {item: sniper-rifle, points: 5}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        from_profile: Scout
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}]
+      - {id: sergeant-plasma-pistol, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - id: sergeant-weapon
+        kind: swap
+        who: {named: Veteran Sergeant}
+        gives_up: [bolter]
+        choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Veteran Sergeant}, takes: [melta-bombs], points: 5}
+    transport:
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.move-through-cover, ba4.combat-squads]
+    notes:
+      - The extra five Scouts come as a block for +65 points; the squad is 5 or 10 strong.
+      - A ten-man squad may split into Combat Squads.
+      - Scout Squads earn no Death Company model.
+      - The summary (p. 26) has no line for the Scout Veteran Sergeant.

@@ -1,0 +1,300 @@
+# Dark Eldar special characters (Codex Dark Eldar, second printing, printed pp. 36-41; PDF pp. 39, 41-44).
+# All profiles and points read from the page images. The p. 13 summary does not list special characters.
+# All six are used exactly as written, with no extra equipment. This printing does not ask for the opponent's
+# agreement; each entry sets its own condition (army type, size or a required unit).
+#
+# Extra fields used here (as in the Space Marines file): special_character, unique, unique_equipment,
+# counts_as, led_by, restrictions. Profile values such as "2(3)" are printed that way: the bracketed
+# figure includes the bonuses the entry says are already counted.
+units:
+  - id: asdrubael-vect
+    name: Asdrubael Vect
+    title: "Asdrubael Vect (Codex Dark Eldar 2nd printing)"
+    epithet: Supreme Lord of the Kabal of the Black Heart
+    slot: HQ
+    page: 36
+    pdf_page: 39
+    special_character: true
+    unique: true
+    army_variant: de.variant.kabal
+    restrictions: {armoury_access: false, min_army_points: 2000, army: "Kabal of the Black Heart", counts_as: Archon, excludes: [any other Archon or Archite], never_joins_units: true}
+    unit_type: vehicle
+    size: {min: 1, max: 1}
+    vehicle: {points: 277, WS: 6, BS: 6, S: 4, front: "14/11", side: "14/11", rear: "14/10", I: 7, A: 5, type: [fast, skimmer, open-topped]}
+    profile_note: "Vect, the Dais and his bodyguard share one profile, printed under the name 'Asdrubael'. First armour value: against shooting (energy field). Second: against close combat attacks."
+    equipment: [dais-of-destruction]
+    unique_equipment: [{rule: de.dais-of-destruction}]
+    options: []
+    rules: [de.dais-of-destruction, de.vect-energy-field, de.vect-firepower, de.vect-close-combat, characters.types, de.one-archon]
+    unit_rules:
+      - id: de.dais-of-destruction
+        title: Dais of Destruction
+        page: 36
+        kind: unique_wargear
+        summary: A heavily modified Ravager. Vect, the Dais and his bodyguard are one model with one profile; enemies cannot pick out parts of it, and Vect and his bodyguard cannot dismount. Fast, skimmer, open-topped.
+      - id: de.vect-energy-field
+        title: Energy Field
+        page: 36
+        summary: Armour 14 on every facing against shooting. Close combat attacks are made against the Dais' own armour, 11 front and sides and 10 rear.
+        see_also: [vehicles.armour-penetration, vehicles.assault]
+      - id: de.vect-firepower
+        title: Firepower
+        page: 36
+        summary: Two disintegrators and a dark lance. Vect and his two bodyguards also fire splinter pistols, as passengers on an open-topped skimmer do. Everything fires at BS 6.
+        weapons: [disintegrator, disintegrator, dark-lance, splinter-pistol, splinter-pistol, splinter-pistol]
+      - id: de.vect-close-combat
+        title: Close Combat
+        page: 36
+        summary: If the Dais moved 12 inches or less it may assault up to 6 inches when within 6 inches of an enemy. It fights like a Dreadnought with the profile's WS, S, I and Attacks, which already include the bonus for two weapons. The attacks are power weapon attacks, so no armour saves. As a vehicle it never falls back, even if it loses the combat.
+        see_also: [vehicles.walkers, assault.special-attacks]
+    notes:
+      - Only for an army of the Kabal of the Black Heart of 2,000 points or more. He is the army's Archon and takes one HQ choice; no other Archon or Archite may be fielded.
+      - Used exactly as described; no extra equipment from the Armoury. The entry offers him no Retinue and no vehicle upgrades.
+      - Independent character who never joins another unit.
+      - As a vehicle he may not use Fleet of Foot.
+
+  - id: kruellagh-the-vile
+    name: Kruellagh the Vile
+    title: "Kruellagh the Vile (Codex Dark Eldar 2nd printing)"
+    epithet: Archon of the Emasculators
+    slot: HQ
+    page: 38
+    pdf_page: 41
+    special_character: true
+    unique: true
+    army_variant: de.variant.kabal
+    restrictions: {armoury_access: false, min_army_points: 1500, army: "Kabal of the Flayed Skull", counts_as: Archon, excludes: [any other Archon]}
+    unit_type: infantry
+    profiles:
+      - {name: Kruellagh, points: 125, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 7, A: "3(4)", Ld: 9, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [hell-mask, terrorfex, soul-flayer, damnation-grenades]
+    unique_equipment: [{rule: de.soul-flayer}, {rule: de.damnation-grenades}]
+    options:
+      - {id: retinue, kind: retinue, choices: [{unit: dark-eldar-retinue}]}
+    rules: [de.soul-flayer, de.damnation-grenades, characters.types, de.fleet-of-foot, de.lord-and-retinue, de.one-archon]
+    unit_rules:
+      - id: de.soul-flayer
+        title: Soul Flayer
+        page: 38
+        kind: unique_wargear
+        summary: Counts as two sets of poisoned blades - +1 Attack (already in the bracketed profile value) and always wounds on 2+. Each living model she kills in close combat while in base contact adds +1 to her Attacks during the next player's turn only.
+        see_also: [assault.special-attacks]
+      - id: de.damnation-grenades
+        title: Damnation Grenades
+        page: 38
+        kind: unique_wargear
+        summary: Her terrorfex may fire normally or fire a Damnation grenade.
+        weapon: {name: Damnation grenade, range: 6, S: 4, AP: 3, type: Assault 1, traits: [weapons.blast]}
+    notes:
+      - Only for an army of the Kabal of the Flayed Skull of 1,500 points or more. She is the army's Archon and takes one HQ choice; no other Archon may be fielded.
+      - Used exactly as described; no extra equipment from the Armoury.
+      - Independent character unless accompanied by a Retinue of Warriors and/or Incubi, bought from the Retinue entry (p. 7).
+      - The Fleet of Foot link is the army rule (5+ save); her entry does not restate it.
+
+  - id: lelith-hesperax
+    name: Lelith Hesperax
+    title: "Lelith Hesperax (Codex Dark Eldar 2nd printing)"
+    epithet: Leader of the Wych Cult of Strife
+    slot: HQ
+    page: 39
+    pdf_page: 42
+    special_character: true
+    unique: true
+    army_variant: de.variant.wych-cult
+    restrictions: {armoury_access: false, min_army_points: 1500, counts_as: Archite, excludes: [any other Archite], army: wych-army}
+    unit_type: infantry
+    profiles:
+      - {name: Lelith, points: 90, WS: 7, BS: 6, S: 3, T: 3, W: 3, I: 8, A: 3, Ld: 9, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: [agoniser, splinter-pistol, shadow-field, wych-weapons]
+    options:
+      - {id: retinue, kind: retinue, choices: [{unit: wych-retinue}], text: "Up to 10 Wyches at 12 points each, with the Wych squad's options, upgrades and rules; the player picks their combat drug result instead of rolling."}
+    rules: [de.lelith-wych-weapons, de.lelith-wych-army, de.lelith-retinue, characters.types, de.fleet-of-foot, de.one-archon]
+    unit_rules:
+      - id: de.lelith-wych-weapons
+        title: Wych Weapons (Lelith)
+        page: 39
+        summary: Nobody in a squad fighting Lelith counts as having an additional close combat weapon. Enemies with an unmodified Strength below 6 halve their WS, rounding up, for attacks made against her; Strength 6 or more is unaffected.
+        points:
+          - The same two effects as the Wyches' rule (de.wych-weapons), worded for her alone.
+        see_also: [de.wych-weapons, assault.two-weapons]
+      - id: de.lelith-wych-army
+        title: Wych Army
+        page: 39
+        summary: Lelith may only lead a Wych army, chosen from the Dark Eldar list with these changes.
+        points:
+          - Wych squads are Troops instead of Elites.
+          - Warrior and Raider squads are Elites instead of Troops.
+          - No Archons, Archites, Haemonculi, Grotesques or Talos.
+          - "A normal Dark Eldar army can only field her as an ally, using the rulebook's rules for a joint force (the designer's note cites p. 131 of the 3rd edition rulebook): her and as little as two squads of five Wyches."
+        see_also: [de.wych-cult]
+      - id: de.lelith-retinue
+        title: Lelith's Retinue
+        page: 39
+        summary: Lelith may have a Retinue in the same way as a Dark Eldar Lord, but made of Wyches - up to 10 models at 12 points each, with the Wych squad's normal options, upgrades and special rules. The player chooses which combat drug result they use instead of rolling.
+        see_also: [de.combat-drugs, characters.retinues]
+    retinue_size_call:
+      unclear: true
+      note: "The entry says the Retinue 'may include up to 10 models' and gives no minimum. Reading used: 5-10, the size of a Wych Lord's Retinue on p. 6 (wych-retinue)."
+    notes:
+      - Only for a Wych army of 1,500 points or more. She is the army's Archite and takes one HQ choice; no other Archite may be fielded.
+      - Used exactly as described; no extra equipment.
+      - Independent character unless accompanied by a Retinue.
+      - "Her entry does not list the Wych Lord's Dodge save. She carries a shadow field (2+ invulnerable until it fails), which also takes up the army's one shadow field."
+      - "Her list of barred troop types names Archons and Archites where the p. 6 Wych Cult box names Dark Eldar Lords; Wych Dracites are not barred by her entry."
+
+  - id: drazhar
+    name: Drazhar
+    title: "Drazhar (Codex Dark Eldar 2nd printing)"
+    epithet: Master of Blades
+    slot: HQ
+    slot_note: Joins a Dark Eldar Lord's Retinue in place of one of its Incubi; uses no slot of his own.
+    page: 40
+    pdf_page: 43
+    special_character: true
+    unique: true
+    army_variant: de.variant.kabal
+    restrictions: {armoury_access: false, attached_to: dark-eldar-retinue, replaces: Incubi}
+    unit_type: infantry
+    profiles:
+      - {name: Drazhar, points: 90, WS: 6, BS: 4, S: 4, T: 3, W: 3, I: 6, A: "2(3)", Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [tormentor-helm, disemboweller-blades]
+    unique_equipment: [{rule: de.disemboweller-blades}]
+    options: []
+    rules: [de.disemboweller-blades, de.drazhar-bodyguard]
+    unit_rules:
+      - id: de.disemboweller-blades
+        title: Disemboweller Blades
+        page: 40
+        kind: unique_wargear
+        counts_as: [power-weapon]
+        summary: A pair of power weapons that cause two wounds per hit - make two rolls to wound for every hit. The bonus Attack for the second blade is already in his profile (the bracketed 3).
+        see_also: [assault.special-attacks, assault.two-weapons]
+      - id: de.drazhar-bodyguard
+        title: Bodyguard
+        page: 40
+        summary: In the Assault phase of either player's turn Drazhar may swap places with the Lord whose Retinue he belongs to. The swap happens after charge moves and before any close combat is fought.
+        see_also: [assault.sequence]
+    notes:
+      - Any Dark Eldar Retinue may include him; he counts as one of the Incubi allowed.
+      - His 3+ save bars him from Fleet of Foot.
+      - The entry does not call him an independent character; he is a member of the Retinue.
+      - A Wych Lord cannot take a Dark Eldar Retinue, so a Wych Cult army cannot field him.
+
+  - id: urien-rakarth
+    name: Urien Rakarth
+    title: "Urien Rakarth (Codex Dark Eldar 2nd printing)"
+    epithet: Master Haemonculus
+    slot: HQ
+    page: 40
+    pdf_page: 43
+    special_character: true
+    unique: true
+    army_variant: de.variant.kabal
+    restrictions: {armoury_access: false, requires_army: "commanded by an Archon"}
+    requires: {army_has_profile: Archon}
+    unit_type: infantry
+    profiles:
+      - {name: Urien, points: 100, WS: 4, BS: 4, S: 3, T: 4, W: 2, I: 4, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [destructor, stinger, poisoned-blades, crucible-of-malediction]
+    options:
+      - {id: uber-grotesques, kind: retinue, choices: [{unit: uber-grotesques}]}
+    rules: [characters.types, de.fleet-of-foot, de.master-haemonculus, de.urien-retinue]
+    unit_rules:
+      - id: de.master-haemonculus
+        title: Master Haemonculus
+        page: 40
+        summary: Urien's weapons wound automatically whenever they hit; no roll to wound is made. Armour saves are taken as normal.
+      - id: de.urien-retinue
+        title: Retinue of Uber Grotesques
+        page: 40
+        summary: Urien may take up to five Uber Grotesques as a Retinue. They are picked like an ordinary Grotesque unit and cost the same per model, use no Elites slot, have a better profile and otherwise follow all the Grotesque rules.
+        points:
+          - Urien is an independent character only while he has no Retinue.
+        see_also: [characters.retinues]
+    archon_call:
+      unclear: true
+      note: "The entry asks for an army 'commanded by an Archon'. Reading used: the army must include an Archon, or a special character who counts as its Archon (Vect, Kruellagh); a Dracon-led or Wych Lord's army cannot take him."
+    notes:
+      - Counts as one of the army's HQ choices.
+      - His Crucible of Malediction is the army's one crucible.
+
+  - id: uber-grotesques
+    name: Uber Grotesques
+    title: "Uber Grotesques (Codex Dark Eldar 2nd printing)"
+    slot: HQ
+    slot_note: Urien Rakarth's Retinue; part of his HQ choice and does not use an Elites slot.
+    slot_free: true
+    page: 40
+    pdf_page: 43
+    army_variant: de.variant.kabal
+    led_by: [urien-rakarth]
+    unit_type: infantry
+    profiles:
+      - {name: Uber Grotesque, points: 15, points_as_printed: "+15", WS: 5, BS: 0, S: 4, T: 3, W: 2, I: 4, A: 2, Ld: 6, Sv: "5+"}
+    size: {min: 1, max: 5, text: "Up to five Uber Grotesques"}
+    size_call:
+      unclear: true
+      note: "The entry says 'up to five' and also 'chosen in the same manner as a normal unit of Grotesques', whose minimum is three. Reading used: 1 to 5 models."
+    equipment: []
+    options: []
+    transport:
+      - {unit: raider, points: 55, requires: {with: independent-character}}
+    rules: [de.stupid, usr.feel-no-pain, de.grotesque-feel-no-pain, de.terrifying-opponent, de.urien-retinue]
+    notes:
+      - "The points column prints '+15'; the text says they cost the same as ordinary Grotesques (15 points each)."
+      - Unlike ordinary Grotesques the profile prints a 5+ save.
+      - Follows the Grotesque rules, including the Raider option when accompanied by an independent character, and may not use Fleet of Foot.
+
+  - id: decapitator
+    name: Decapitator
+    title: "Decapitator (Codex Dark Eldar 2nd printing)"
+    epithet: Mandrake Champion
+    slot: HQ
+    page: 41
+    pdf_page: 44
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, may_join_units: false, requires_army: "at least one unit of Mandrakes"}
+    requires: {army_has: mandrakes}
+    unit_type: infantry
+    profiles:
+      - {name: Decapitator, points: 112, WS: "5(6)", BS: 5, S: 3, T: 3, W: 2, I: 6, A: "2(4)", Ld: 9, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [gruesome-talisman, trophy-rack, splinter-pistol, decapitator-blade]
+    unique_equipment: [{rule: de.additional-limbs}, {rule: de.decapitator-blade}]
+    options: []
+    rules: [characters.types, de.fleet-of-foot, de.additional-limbs, de.decapitator-blade, de.decapitator-shadow-skinned, de.master-infiltrator]
+    unit_rules:
+      - id: de.additional-limbs
+        title: Additional Limbs
+        page: 41
+        summary: Two grafted arms give +2 Attacks and +1 Weapon Skill. Both are already in the profile (the bracketed 6 and 4).
+      - id: de.decapitator-blade
+        title: Decapitator (weapon)
+        page: 41
+        kind: unique_wargear
+        counts_as: [power-weapon]
+        summary: A power weapon. Any of his to-hit rolls that comes up 6 is resolved at double Strength.
+        see_also: [assault.special-attacks]
+      - id: de.decapitator-shadow-skinned
+        title: Shadow-skinned (as printed for Decapitator)
+        page: 41
+        summary: He always counts as being in cover, even in the open, which gives him a 5+ save against most attacks and lets him strike first in an assault unless the attackers have frag grenades. Against attacks that ignore cover he uses his 5+ armour save.
+        unclear: true
+        note: "His entry reprints Shadow-skinned in the first printing's wording, without the +2 to the cover save in real cover that the Mandrakes entry gained on p. 8. Reading used: his own entry applies as printed (no +2). Giving him the Mandrakes' version, de.shadow-skinned, is the other defensible reading."
+        see_also: [de.shadow-skinned, shooting.cover-saves, assault.cover, assault.grenades]
+      - id: de.master-infiltrator
+        title: Master Infiltrator
+        page: 41
+        summary: Decapitator is never deployed normally, even in missions without Infiltrate. The player secretly writes down where he is hiding, which must be outside both deployment zones, and reveals him at any time by showing the note.
+        points:
+          - He must be revealed in the Dark Eldar player's third turn at the latest.
+        see_also: [usr.infiltrate, battle.deployment]
+    notes:
+      - Counts as one of the army's HQ choices. Any Dark Eldar army may take him, provided it contains at least one unit of Mandrakes.
+      - An independent character who will never join another unit.
+      - "His 'severed heads' count as a trophy rack; recorded as trophy-rack."

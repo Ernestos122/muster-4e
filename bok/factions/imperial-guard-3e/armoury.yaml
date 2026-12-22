@@ -1,0 +1,71 @@
+# Imperial Guard Armoury and vehicle upgrade prices (Codex Imperial Guard 3rd ed., 1999, p. 7).
+# Read from the page image at 200 dpi.
+# `only` lists who may take a restricted item. "Officers" means the Colonel, Captain, Lieutenant and
+# Veteran Officer. The Hardened Veterans' Veteran Sergeant may also buy Officer-only items (p. 14).
+page: 7
+rules:
+  max_weapons: 2
+  max_two_handed: 1
+  may_add_to_or_replace_existing_weapons: true
+  wargear_points_cap: 50             # per model; weapons do not count toward it
+  no_duplicate_items: true
+  must_be_modelled: true
+  notes:
+    - Only the 15-point master-crafting upgrade counts toward the wargear cap, not the weapon's own price (p. 8).
+    - "Who may use the Armoury: Officers, Veteran Sergeants, Commissars and the Standard Bearer (regimental standard or holy relic only)."
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 3}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: hellpistol, name: Hellpistol, points: 2}
+  - {id: laspistol, name: Laspistol, points: 1}
+  - {id: plasma-pistol, name: Plasma pistol, points: 10}
+  - {id: power-fist, name: Power fist, points: 15, only: [Officers, Commissars]}
+  - {id: power-weapon, name: Power weapon, points: 10, only: [Officers, Commissars]}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: combi-flamer, name: Combi-weapon (bolter-flamer), points: 10, only: [Officers, Commissars]}
+  - {id: combi-grenade-launcher, name: Combi-weapon (bolter-grenade launcher), points: 10, only: [Officers, Commissars]}
+  - {id: combi-meltagun, name: Combi-weapon (bolter-meltagun), points: 15, only: [Officers, Commissars]}
+  - {id: combi-plasma-gun, name: Combi-weapon (bolter-plasma gun), points: 15, only: [Officers, Commissars]}
+  - {id: lasgun, name: Lasgun, points: 1}
+  - {id: shotgun, name: Shotgun, points: 1}
+  - {id: storm-bolter, name: Storm bolter, points: 5, only: [Officers, Commissars]}
+
+wargear:
+  - {id: bionics, name: Bionics, points: 5}
+  - {id: carapace-armour, name: Carapace armour, points: 5}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: holy-relic, name: Holy relic, points: 30, only: [Standard Bearer, Commissars], one_per_army: true}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 15, only: [Officers, Commissars]}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: refractor-field, name: Refractor field, points: 15, only: [Officers, Commissars]}
+  - {id: regimental-standard, name: Regimental standard, points: 20, only: [Standard Bearer], requires: "The Standard Bearer of a Command HQ led by a Colonel"}
+  - {id: surveyor, name: Surveyor, printed_name: Scanner, points: 2, note: "Printed as 'Scanner'; the wargear text says it is also called an auspex or surveyor. Same id as the later printing's surveyor."}
+  - {id: targeter, name: Targeter, points: 1}
+  - {id: trademark-item, name: Trademark item, points: 5}
+
+# Sold only through unit entries, never from the Armoury lists (prices are in the unit options).
+unit_only_items: [comm-link, company-standard, medi-pack, hunting-lance, hellgun, ogryn-close-combat-weapon, needle-sniper-rifle, autogun, autopistol]
+
+vehicle_upgrades:
+  page: 7
+  rules:
+    no_duplicate_upgrades: true
+    must_be_modelled: true
+    only_where_the_vehicle_entry_lists_it: true
+  items:
+    - {id: armoured-crew-compartment, name: Armoured crew compartment, points: 20, requires: open-topped}
+    - {id: camo-netting, name: Camo netting, points: 1}
+    - {id: crew-escape-mechanism, name: Crew escape mechanism, points: 10}
+    - {id: extra-armour, name: Extra armour, points: 5}
+    - {id: hunter-killer-missile, name: Hunter-killer missile, points: 10}
+    - {id: improved-comms, name: Improved comms, points: 20, one_per_army: true, note: "Printed '(One vehicle only)'"}
+    - {id: mine-sweeper, name: Mine sweeper, points: 5}
+    - {id: pintle-storm-bolter, name: Pintle storm bolter, printed_name: Pintle-mounted storm bolter, points: 10}
+    - {id: rough-terrain-modification, name: Rough terrain modification, points: 5}
+    - {id: searchlight, name: Searchlight, points: 1}
+    - {id: smoke-launchers, name: Smoke launchers, points: 3}
+    - {id: track-guards, name: Track guards, points: 10}

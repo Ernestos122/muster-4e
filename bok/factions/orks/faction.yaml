@@ -1,0 +1,108 @@
+# Orks: period army list, from Codex Orks (3rd edition era, 1999). Numbers read from page images.
+# The scan has no summary/reference page, so profiles could not be cross-checked against one.
+faction:
+  id: orks
+  name: Orks
+  kind: period
+  source: {book: codex-orks, pdf_page_offset: 0}   # PDF page = printed page
+  strategy_rating: 1
+  qa: qa-ork-v1                 # rulings in qa.yaml
+  page_map:
+    army_list_intro: 4
+    army_special_rules: "5-6"
+    armoury: 7
+    hq: "8-9"
+    elites: "10-11"
+    troops: "11-13"
+    fast_attack: "13-14"
+    heavy_support: "14-16"
+    wargear: "34-36"
+    vehicle_upgrades: 37
+    special_characters: "40-44"
+    summary: null               # not present in the scan
+
+army_rules:
+  - id: ork.mixed-armour
+    title: Mixed Armour (codex version)
+    page: 5
+    superseded_by: usr.mixed-armour
+    summary: The codex lets a mob with different armour saves roll all its saves on the best armour while the models wearing it outnumber the rest, removing the best-armoured models first; otherwise it uses the worse save and removes lightly armoured models.
+    points:
+      - The 4th edition rulebook has its own Mixed Armour rule with the same name, which allocates wounds to the majority armour type first. That version is the definitive one.
+      - Invulnerable saves such as a Cybork body are not armour and play no part in working out the majority (Q&A).
+    see_also: [usr.mixed-armour]
+
+  - id: ork.mob-rule
+    title: Ork Mob Rule (mob size check)
+    page: 5
+    summary: When an Ork mob fails a Morale check or Pinning test, roll 2D6. If the result is no more than the number of Orks left in the mob, the test counts as passed.
+    points:
+      - Gretchin are never counted, and Gretchin mobs do not use this rule at all.
+      - A mob of 12 or more Orks therefore cannot fail.
+      - The size check is taken after the failed test, so it also follows a Morale check that was failed automatically (Q&A).
+    see_also: [morale.morale-check, weapons.pinning]
+
+  - id: ork.mobbing-up
+    title: Mobbing Up
+    page: 5
+    summary: A falling back Ork unit of any size may try to merge with another Ork mob instead of regrouping.
+    points:
+      - When falling back, the Orks may head for any Ork mob that lies behind their own position.
+      - If they are within 6" of that mob once moves are complete, roll 2D6 against the Leadership of the falling back mob. On a pass the two mobs become one, and the joining Orks may move up to 6" at once to get into formation.
+      - Only Orks on foot mob up. Slavers and Meks leading Grot mobs or Big Gunz, Stormboyz and warbikes may not.
+      - A mob carrying a bosspole lets the joining mob re-roll the Leadership test.
+      - "Victory Points: the mob that joined counts as destroyed. The mob it joined is still valued at its own starting strength and points."
+    see_also: [morale.fall-back, morale.regroup, battle.victory-points]
+
+  - id: ork.power-of-the-waaagh
+    title: The Power of the Waaagh!
+    page: 6
+    summary: When an Ork mob charges, roll 2D6 at the start of the Assault phase. If the result is no more than the number of Orks in the mob, every Ork in it doubles his Initiative for that Assault phase.
+    points:
+      - In later Assault phases the Orks use their normal Initiative.
+      - A mob that makes a sweeping advance into a new enemy also takes the test.
+      - Because the test is taken at the start of the Assault phase, casualties from enemy fire reduce the chance of passing.
+      - A Waaagh! banner within 12" allows a re-roll. Killer Kans never take the test (Q&A). Gretchin never benefit.
+    see_also: [assault.initiative, assault.sweeping-advance]
+
+  - id: ork.gretchin-mobs
+    title: Gretchin Mobs
+    page: 6
+    summary: A Gretchin mob takes Morale checks on its Slaver's Leadership and has no Mob Rule. Instead of running, Gretchin go to ground and the Slaver rounds them up again.
+    points:
+      - They test for losing an assault like any other unit.
+      - If they fail a Morale check caused by shooting or Tank Shock, or fail to regroup after falling back from close combat, remove the Gretchin models and leave the Slaver in place. Hidden Gretchin cannot be harmed.
+      - While the Slaver lives he may try to regroup them every turn, even below 50% strength or with enemy within 6". On a success the Gretchin return in coherency with him and within 6".
+      - A Slaver rounding up his mob may not move, shoot or charge, but can be shot and assaulted and fights back if attacked.
+      - If the Slaver is dead or absent when the mob goes to ground, or is killed while it is hidden, the mob counts as destroyed.
+    see_also: [morale.morale-check, morale.regroup, vehicles.tank-shock]
+
+  - id: ork.bodyguard
+    title: Bodyguards
+    page: "8-9"
+    summary: A Warboss, Big Mek or Painboss may buy a bodyguard. Leader and bodyguard fight as a single unit and together use one HQ choice.
+    points:
+      - Without a bodyguard the leader is an independent character.
+      - With a bodyguard he is part of that unit and is not an independent character.
+      - Leader and bodyguard may buy a wartrukk for +30 points. For a Warboss the unit must number 10 models or fewer, counting Grots and squigs.
+    see_also: [characters.types, characters.retinues]
+
+  - id: ork.characters
+    title: Ork characters and the Armoury
+    page: 7
+    summary: A Nob or other character upgraded from a mob keeps the mob's basic weapons and wargear and may add items from the Armoury, within the usual weapon limits.
+    points:
+      - Models with upgraded weapons (big shootas, rokkit launchas, burnas) must be ordinary mob members, never the character (p. 4).
+      - Wargear and weapons must be shown on the model.
+    see_also: [characters.types]
+
+  - id: ork.grots-and-squigs
+    title: Grots and squigs as wargear
+    page: 7
+    summary: Ammo runts, Grot oilers, Grot orderlies, attack squigs and squighounds are bought as wargear but are separate models that join the character's mob.
+    points:
+      - They must stay within 2" coherency of the unit. A character may have at most three Grots and/or squigs in total; these are the only items he may take more than once.
+      - The Gretchin Mobs morale rules do not apply to them.
+      - They are removed if their character dies, count as members of the unit for casualties, and a character with them is still an independent character (Q&A).
+      - A unit moves at the speed of its slowest member, so they slow down bikers and Stormboyz (Q&A).
+    see_also: [movement.coherency]

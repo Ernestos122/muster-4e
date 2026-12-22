@@ -1,0 +1,22 @@
+# The Lost and the Damned weapons (Codex Eye of Terror, p. 42). The two profiles under `ranged`
+# were read from the page image. The book prints no other weapon profiles.
+# Weapons shared with Codex Chaos Space Marines use the parent profile (../chaos-space-marines/weapons.yaml).
+# The Imperial Guard weapons that Traitors may carry are not in that codex; they are listed by id and
+# point at ../imperial-guard-3e/weapons.yaml (under `referenced`).
+page: 42
+ranged:
+  - {id: firearms, name: Firearms, page: 42, range: 24, S: 4, AP: 6, type: Rapid Fire, traits: [weapons.gets-hot], note: "Gets hot as plasma weapons do"}
+  - {id: heavy-stubber, name: Heavy stubber, page: 42, range: 36, S: 4, AP: 6, type: Heavy 3, type_when: {big-mutants: Assault 3}, note: "Assault 3 when carried by Big Mutants"}
+referenced:                # profiles live in the named list; nothing is copied here
+  - {id: lasgun, name: Lasgun, profile_from: {faction: imperial-guard-3e, item: lasgun}}
+  - {id: autogun, name: Autogun, profile_from: {faction: imperial-guard-3e, item: autogun}}
+  - {id: shotgun, name: Shotgun, profile_from: {faction: imperial-guard-3e, item: shotgun}}
+  - {id: sniper-rifle, name: Sniper rifle, profile_from: {faction: imperial-guard-3e, item: sniper-rifle}}
+  - {id: grenade-launcher, name: Grenade launcher, profile_from: {faction: imperial-guard-3e, item: grenade-launcher}}
+  - {id: mortar, name: Mortar, profile_from: {faction: imperial-guard-3e, item: mortar}}
+  - {id: flamer-equivalent, name: Flamer equivalent (Mutants), page: 44, profile_as: flamer, note: "A Mutant weapon that counts as a flamer; Big Mutants likewise 'count as carrying a flamer'"}
+close_combat:
+  - {id: big-mutant-weapons, core: "Close combat weapon", page: 43}
+  - {id: mutant-weapons, core: "Close combat weapon", page: 44, note: "Counts as one close combat weapon only"}
+  - {id: hound-teeth, core: "Close combat weapon", page: 45}
+  - {id: spawn-appendages, core: "Close combat weapon", page: 45}

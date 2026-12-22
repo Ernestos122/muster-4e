@@ -1,0 +1,260 @@
+# Chaos Space Marines (first 3rd edition printing): period army list, from Codex Chaos Space Marines
+# (47-page scan, (c) 1999). Second version of the Chaos list; the later, larger printing is in
+# factions/chaos-space-marines/. Unit and item ids match that folder where the thing is the same;
+# every number and rule here is from this book's page images.
+faction:
+  id: chaos-space-marines-3e
+  name: Chaos Space Marines
+  family: chaos-space-marines
+  kind: period
+  source: {book: codex-chaos-space-marines-a, pdf_page_offset: 0, year: 1999}   # PDF page = printed page
+  strategy_rating: 2            # core rule battle.strategy-ratings (this book prints none)
+  files:
+    special_characters: units-special-characters.yaml
+
+# The scan stops at printed page 47 and the contents list (p. 2) names no reference page.
+summary_page:
+  title: Reference page (if this printing has one)
+  optional: true
+  placeholder: true
+  needs: "A reference/summary page for this printing, if one exists on the unscanned page 48 or the covers. Profiles here were checked against 168 dpi crops and the OCR text instead."
+
+# Who must and may lead the army (p. 5 and the special character entries).
+army_requirements:
+  - rule: csm3.there-can-be-only-one
+    exactly_one_of: [chaos-lord, daemon-prince]
+    satisfied_also_by: [abaddon-the-despoiler, fabius-bile]
+    unclear: true
+    note: "Abaddon and Fabius Bile are described as leading the army; read here as standing in for the Chaos Lord or Daemon Prince. The book does not spell this out."
+
+# Units whose Force Organisation slot depends on the Mark of the Chaos Lord leading the army (pp. 10-12, 17).
+marks_and_force_organisation:
+  - {unit: chaos-veterans, base_slot: Elites, also: Troops, lord_mark: csm3.mark.undivided}
+  - {unit: khorne-berzerkers, base_slot: Elites, also: Troops, lord_mark: csm3.mark.khorne}
+  - {unit: plague-marines, base_slot: Elites, also: Troops, lord_mark: csm3.mark.nurgle}
+  - {unit: thousand-sons, base_slot: Elites, also: Troops, lord_mark: csm3.mark.tzeentch}
+  - {unit: noise-marines, base_slot: Heavy Support, also: Troops, lord_mark: csm3.mark.slaanesh}
+
+army_rules:
+  # ------------------------------------------------------------------ army special rules (p. 5)
+  - id: csm3.there-can-be-only-one
+    title: There Can Be Only One
+    page: 5
+    summary: The army has a single leader, who is either a Chaos Lord or a Daemon Prince. It can never contain both.
+    points:
+      - Both entries are 0-1, so there is exactly one of the two in every army.
+
+  - id: csm3.summoning
+    title: Summoning
+    page: 5
+    summary: Greater Daemons and packs of Daemons, Daemonic Beasts and Daemonic Cavalry always start off the table, whether or not the mission uses Reserves. From turn 2, roll a D6 for each waiting unit at the start of the Assault phase of the Chaos turn; a unit that makes its roll must be summoned at once.
+    table:
+      columns: [turn, d6_needed]
+      rows: [[2, "4+"], [3, "3+"], ["4 and later", "2+"]]
+    modifiers:
+      columns: [god, add_1_if]
+      rows:
+        - [khorne, "Any Chaos troops are within 6\" of the enemy at the start of the Assault phase"]
+        - [nurgle, "Any enemy model was killed or enemy vehicle destroyed in that Shooting phase"]
+        - [slaanesh, "Any enemy unit failed a Morale check this turn"]
+        - [tzeentch, "Any psychic power was used this turn"]
+    points:
+      - Place the Ordnance blast marker touching at least one model of the Chaos Space Marine army and roll the Scatter dice. A HIT leaves it in place; an arrow moves it 2D6" that way.
+      - The pack is set up anywhere on the marker and may assault as normal in the turn it appears.
+      - Daemon Princes and Nurglings are not summoned; they deploy with the army.
+      - Greater Daemons never use this roll. They arrive by Daemonic Possession.
+      - Juggernauts of Khorne and Doomrider are also summoned this way (their own entries).
+    see_also: [csm3.daemonic-possession, battle.mission-special-rules, core.scatter]
+
+  - id: csm3.daemonic-possession
+    title: Daemonic Possession
+    page: 5
+    summary: A Greater Daemon enters play by taking over a character. From turn 2, at the start of the Chaos Assault phase (before or after other summoning), choose a character in the army that is not itself a Daemon and roll a D6; on a 6 it is possessed.
+    points:
+      - No modifiers apply to the roll.
+      - If the roll fails, pick another character and roll again, until a 6 is rolled or every character has been tried. All characters must be rolled for; the Chaos player picks the order.
+      - If nobody is possessed the Daemon stays away this turn and the whole check must be repeated next turn.
+      - The possessed model is removed and replaced by the Greater Daemon. It is destroyed and counts as killed for Victory Points.
+    see_also: [csm3.summoning]
+
+  - id: csm3.corrupted
+    title: Corrupted
+    page: 5
+    summary: Chaos Space Marines do not have the And They Shall Know No Fear rule of loyal Space Marines.
+    see_also: [usr.and-they-shall-know-no-fear]
+
+  # ------------------------------------------------------------------ Marks of Chaos (costs p. 6, effects p. 29)
+  - id: csm3.marks
+    title: Marks of Chaos
+    page: 29
+    summary: A character may carry the Mark of one Chaos power, bought from the Armoury. The Mark gives a bonus, opens that power's Gifts list and, on a Chaos Lord, decides which cult squads count as Troops.
+    points:
+      - One Mark per character at most.
+      - A Mark does not count toward the 100 points of wargear and gifts.
+      - Only characters buy Marks. Cult squads (Berzerkers, Plague Marines, Noise Marines, Thousand Sons) have fixed profiles; the book never says whether their ordinary members count as bearing the Mark.
+    see_also: [csm3.mark.undivided, csm3.mark.khorne, csm3.mark.nurgle, csm3.mark.slaanesh, csm3.mark.tzeentch, csm3.marks-and-force-organisation]
+
+  - id: csm3.mark.undivided
+    title: Mark of Chaos Undivided
+    kind: mark
+    page: 29
+    cost: {character: 0}
+    summary: The bearer may re-roll failed Morale checks.
+    effects:
+      - {game_rule: {reroll: failed-morale-check}}
+      - {armoury_access: [chaos_undivided_gifts]}
+
+  - id: csm3.mark.khorne
+    title: Mark of Khorne
+    kind: mark
+    page: 29
+    cost: {character: 5}
+    summary: The bearer has +1 Strength.
+    points:
+      - Not available to a Chaos Sorcerer or a Chaos Sorcerer Lord.
+    effects:
+      - {stat_mod: {S: 1}}
+      - {forbid_items: [sorcerer]}
+      - {armoury_access: [khorne_gifts]}
+
+  - id: csm3.mark.nurgle
+    title: Mark of Nurgle
+    kind: mark
+    page: 29
+    cost: {character: 10}
+    summary: The bearer has +1 Toughness.
+    effects:
+      - {stat_mod: {T: 1}}
+      - {armoury_access: [nurgle_gifts]}
+
+  - id: csm3.mark.slaanesh
+    title: Mark of Slaanesh
+    kind: mark
+    page: 29
+    cost: {character: 5}
+    summary: The bearer has +1 Attack.
+    points:
+      - Models with this Mark gain nothing from the Banner of Rage.
+    effects:
+      - {stat_mod: {A: 1}}
+      - {armoury_access: [slaanesh_gifts]}
+
+  - id: csm3.mark.tzeentch
+    title: Mark of Tzeentch
+    kind: mark
+    page: 29
+    cost: {character: 5}
+    summary: The bearer uses psychic powers automatically, with no Psychic test.
+    effects:
+      - {game_rule: {psychic_test: not-needed}}
+      - {armoury_access: [tzeentch_gifts]}
+    see_also: [characters.psychic-powers]
+
+  - id: csm3.marks-and-force-organisation
+    title: Cult squads as Troops
+    page: 10
+    summary: When the army is led by a Chaos Lord with a given Mark, the matching squads may be bought as Troops as well as from their usual slot.
+    points:
+      - "Mark of Chaos Undivided: Chaos Space Marine Veterans (Elites or Troops)."
+      - "Mark of Khorne: Khorne Berzerkers (Elites or Troops)."
+      - "Mark of Nurgle: Plague Marines (Elites or Troops)."
+      - "Mark of Tzeentch: Thousand Sons (Elites or Troops)."
+      - "Mark of Slaanesh: Noise Marines (Heavy Support or Troops)."
+      - Every entry names a Chaos Lord. An army led by a Daemon Prince gets no such choice as written.
+    see_also: [csm3.marks, battle.force-organisation]
+
+  # ------------------------------------------------------------------ rules shared by several entries
+  - id: csm3.aspiring-champion
+    title: Aspiring Champions
+    page: 4
+    summary: Most squads may upgrade one model to an Aspiring Champion, a character who may buy from the Chaos Armoury.
+    points:
+      - The squad's own upgraded weapons (heavy weapons, plasma guns and the like) go to ordinary members, never to the character.
+      - As a character the champion follows the Armoury limits - two weapons, one Mark, 100 points of wargear and gifts.
+      - In a Chaos Lord's Retinue any number of models may be upgraded.
+    see_also: [csm3.retinue, characters.types]
+
+  - id: csm3.retinue
+    title: Chaos Lord's Retinue
+    page: 7
+    summary: A Chaos Lord may lead a squad of five to nine models as his Retinue. Lord and Retinue are one HQ choice, and while it accompanies him he is not an independent character.
+    points:
+      - "The squad type follows the Lord's Mark: Tzeentch - Thousand Sons; Khorne - Khorne Berzerkers; Nurgle - Plague Marines; Slaanesh - Noise Marines; any Mark - Chaos Space Marine Veterans."
+      - A Lord in Terminator armour may take Chaos Terminators instead.
+      - Points, weapons and options are those of the squad's own entry.
+      - Any number of Retinue members may become Aspiring Champions at the squad's usual price. Thousand Sons cannot, having no champion.
+      - One Aspiring Champion may be the Icon Bearer and carry one of the Armoury's standards at its listed cost.
+      - Veterans in a Retinue cannot infiltrate.
+    see_also: [characters.retinues, csm3.aspiring-champion]
+
+  - id: csm3.chaos-psychic-powers
+    title: Psychic powers
+    page: 8
+    summary: Chaos Sorcerers, Chaos Sorcerer Lords and Daemon Princes may buy psychic powers from the Gifts lists in the Armoury. Greater Daemons other than the Bloodthirster each have one fixed power.
+    points:
+      - A power comes from the Gifts list of the model's own Mark, so the model needs that Mark.
+      - Powers need a Psychic test unless the user has the Mark of Tzeentch or is a Lord of Change.
+      - The book sets no limit on how many powers a model knows or uses each turn; the core rules apply.
+    see_also: [characters.psychic-powers, characters.perils]
+
+  - id: csm3.fearless
+    title: Fearless
+    page: 8
+    summary: As the universal special rule - never falls back, passes every Morale check automatically and cannot be pinned.
+    see_also: [usr.fearless]
+
+  - id: csm3.invulnerable
+    title: Invulnerable
+    page: 8
+    summary: The model's printed save is an invulnerable save. It is taken against every wound, including those that pierce armour or normally allow no save.
+    see_also: [shooting.invulnerable-saves]
+
+  - id: csm3.monstrous-creature
+    title: Monstrous Creature
+    page: 8
+    summary: Treated as a monstrous creature - 2D6 for armour penetration, and its close combat attacks ignore armour saves.
+    see_also: [unit-types.monstrous-creatures]
+
+  - id: csm3.wings
+    title: Wings
+    page: 8
+    summary: The model's assault move is 12" and ignores terrain between it and its target.
+    points:
+      - A Daemon Prince buys wings for +10 points. The Bloodthirster and the Lord of Change always have them.
+
+  - id: csm3.fearsome
+    title: Fearsome
+    page: 9
+    summary: When the model or squad wins an assault the losers fall back automatically, with no Morale check.
+    points:
+      - Opponents that never fall back, or that ignore Morale checks, are unaffected.
+    see_also: [assault.loser-morale, morale.fall-back]
+
+  - id: csm3.summoned
+    title: Summoned
+    page: 13
+    summary: The unit never deploys. It waits off the table and arrives by the Summoning rule.
+    see_also: [csm3.summoning]
+
+  - id: csm3.infighting
+    title: Infighting
+    page: 13
+    summary: A pack contains Daemons of one Chaos power only; creatures of different powers are never mixed. Each power's pack has its own bonus, shown in its entry.
+
+  - id: csm3.troop-choice
+    title: Troop Choice
+    page: 10
+    summary: The squad moves to (or may also be taken from) the Troops section when the Chaos Lord leading the army has the matching Mark. Otherwise it uses its normal slot only.
+    see_also: [csm3.marks-and-force-organisation]
+
+  - id: csm3.deep-strike
+    title: Deep Strike
+    page: 10
+    summary: The unit may teleport in using the Deep Strike rules when the mission allows them. If it does not, the unit deploys normally.
+    see_also: [battle.mission-special-rules]
+
+  - id: csm3.transporting-troops
+    title: Transporting Troops
+    page: 14
+    summary: A Rhino bought for a squad is not part of the squad and uses no Force Organisation choice.
+    see_also: [vehicles.transports]

@@ -1,0 +1,46 @@
+# Cityfighting Imperial Guard Elites (Chapter Approved 2003, p. 32). Hardened Veterans (0-1) and Ratlings
+# (0-1) are the parent entries. Numbers read from the page image; Sniper profile re-read on a 2.5x crop.
+units:
+  - id: guerrillas
+    name: Guerrillas
+    slot: Elites
+    page: 32
+    inherits: hardened-veterans
+    changes:
+      name: Guerrillas
+      limit: null
+      limit_unclear: true
+      rules_removed: [ig3.battle-honours]
+      rules_added: [cfg.guerrillas, cfg.cityfight-veterans]
+      options_changed:
+        - {id: sergeant-armoury, kind: armoury, who: {named: Veteran Sergeant}, officers_only_items: true, wargear_points_cap: 25}
+    battle_honours_table:
+      roll: D6
+      rolls: 2
+      when: before deployment
+      results:
+        - {roll: 1, name: City Fighters}
+        - {roll: 2, name: Citizens}
+        - {roll: 3, name: Tank Hunters}
+        - {roll: 4, name: Sewer Rats}
+        - {roll: 5, name: Stealthy}
+        - {roll: 6, name: Cunning}
+    notes:
+      - A separate entry beside Hardened Veterans, not a replacement for it; profile, price and options are the Hardened Veterans entry.
+      - The two fixed honours of Hardened Veterans are swapped for two rolled on the chart (effects under cfg.guerrillas in faction.yaml).
+
+  - id: urban-snipers
+    name: Urban Snipers
+    slot: Elites
+    limit: "0-2"
+    page: 32
+    unit_type: infantry
+    profiles:
+      - {name: Sniper, points: 15, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+    size: {min: 1, max: 3, text: "Up to three Urban Snipers as one Elites choice; each operates alone"}
+    equipment: [sniper-rifle]
+    rules: [cfg.loners, cfg.sniper-infiltrators, cfg.concealment, cfg.disappear, cfg.cityfight-veterans]
+    notes:
+      - They never move once set up; a Sniper may only be removed from play voluntarily (cfg.disappear).
+      - They cannot hold objectives or table quarters.
+      - No options are printed.

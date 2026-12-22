@@ -1,0 +1,66 @@
+# Black Templars special characters (Codex Armageddon, p. 22). Numbers read from the page image at 190 dpi.
+# The book prints rules for one named figure only, the Emperor's Champion, and prints him in full.
+# High Marshal Helbrecht (p. 24) has a portrait and background text but no profile or rules; a player
+# uses the High Marshal profile of the Marshal entry for him.
+# Extra fields as in the parent's special characters file: special_character, unique, restrictions,
+# unique_equipment, counts_as. `epithet` is the printed subtitle.
+units:
+  - id: emperors-champion
+    name: Emperor's Champion
+    title: "Emperor's Champion (Codex Armageddon)"
+    slot: HQ
+    limit: "1"
+    limit_note: "Headed '1 Emperor's Champion': every Black Templars army must include exactly one."
+    uses_slot: false
+    page: 22
+    inherits: emperors-champion
+    replaces_parent: true
+    special_character: true
+    unique: true
+    unit_type: infantry
+    # Printed in full on p. 22, so profile, equipment and rules are given here as well as the link to the
+    # parent entry. Profile, cost and wargear are identical to the parent's.
+    profiles:
+      - {name: Emperor's Champion, points: 105, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [artificer-armour, terminator-honours, purity-seals, iron-halo, bolt-pistol, master-crafted-weapon]
+    unique_equipment: [{rule: bt.black-sword}]
+    options: []
+    rules: [characters.types, bt.black-sword, bt.challenge, bt.always-independent, bt.righteous-zeal, bt.purity-seals, bt.vows]
+    changes:                        # what differs from the parent entry
+      limit: "1"
+      uses_slot: false
+      restrictions: {chapter: Black Templars, opponent_consent: false, armoury_access: false, compulsory: true}
+      rules_added: [bt.righteous-zeal, bt.purity-seals, bt.vows, bt.always-independent]
+      rules_removed: [sm3.special-characters]
+    unit_rules:
+      - id: bt.black-sword
+        title: The Black Sword
+        page: 22
+        kind: unique_wargear
+        counts_as: [power-weapon, power-fist]
+        same_as_parent: sm3.black-sword
+        summary: Wielded in one hand it is a power weapon with +1 Strength and may be used together with his bolt pistol. Wielded in both hands it counts as a power fist.
+        see_also: [assault.special-attacks]
+      - id: bt.challenge
+        title: Challenge
+        page: 22
+        same_as_parent: sm3.challenge
+        summary: At the start of any Assault phase in which he is in combat, the Champion may challenge. The opponent must pick an enemy character from the same combat to face him; base contact is not needed and the challenge cannot be refused.
+        points:
+          - The two models are moved together and fight as normal. Nobody else may attack either of them.
+          - Only the wounds these two inflict on each other decide who wins the combat they are part of; wounds caused by other models there are not counted.
+        see_also: [assault.results, characters.assault]
+      - id: bt.always-independent
+        title: Always an Independent Character
+        page: 22
+        summary: The Champion always fights as an independent character and may never be given a Command squad.
+        points:
+          - "Q&A: he is an ordinary independent character in every other way, so he may join units."
+        see_also: [characters.types, characters.joining]
+    notes:
+      - Compulsory, even when the players have agreed not to use special characters. He uses none of the army's Force Organisation choices.
+      - He cannot be given any extra equipment.
+      - The master-crafted item is his bolt pistol. The Terminator Honours bonus Attack is already in his profile.
+      - His Iron Halo is the army's one and only; no other model may buy one (Q&A).
+      - Profile, cost and wargear are the same as the entry in Codex Space Marines p. 39.

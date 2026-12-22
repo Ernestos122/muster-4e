@@ -1,0 +1,98 @@
+# Imperial Guard Armoured Vehicle Inventory (Chapter Approved 2002, printed pp. 36-39). Every table and price
+# read from the page images at 170 dpi and checked against the summary on p. 30.
+# These are NOT Force Organisation choices: each is bought by an army list entry (see its `vehicle` option or
+# `transport`). `slot: Vehicle Inventory` marks that. Eight of the eleven are the parent codex's vehicles;
+# an entry with `inherits` and no `changes` was compared line by line with the parent and is identical.
+_russ_upgrades: &russ_upgrades [camo-netting, crew-escape-mechanism, extra-armour, hunter-killer-missile, improved-comms, mine-sweeper, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers]
+_russ_upgrades_no_pintle: &russ_upgrades_no_pintle [camo-netting, crew-escape-mechanism, extra-armour, hunter-killer-missile, improved-comms, mine-sweeper, rough-terrain-modification, searchlight, track-guards, smoke-launchers]
+_hull_weapon: &hull_weapon {id: hull-weapon, kind: add, required: true, choices: [{item: lascannon, points: 15}, {item: heavy-bolter, points: 5}]}
+units:
+  - {id: basilisk, name: Basilisk, slot: Vehicle Inventory, page: 36, inherits: basilisk, used_by: [artillery-battery], notes: ["100 points, armour 12/10/10, BS 3, tank, open-topped; Indirect Fire +25. Identical to the parent."]}
+  - {id: chimera, name: Chimera, slot: Vehicle Inventory, page: 36, inherits: chimera, used_by: [storm-troopers, armoured-fist-platoon, armoured-fist-squad, heavy-weapon-squad, armoured-fist-reconnaissance-patrol, reconnaissance-squadron], notes: ["70 points plus a compulsory turret weapon at +10 (multi-laser, heavy flamer or heavy bolter); optional hull heavy bolter or heavy flamer +5. Carries 12. Identical to the parent."]}
+  - {id: griffon, name: Griffon, slot: Vehicle Inventory, page: 36, inherits: griffon, used_by: [artillery-battery], notes: ["75 points, armour 12/10/10, BS 3, tank, open-topped; siege shells +5. Identical to the parent."]}
+  - {id: hellhound, name: Hellhound, slot: Vehicle Inventory, page: 37, inherits: hellhound, used_by: [reconnaissance-squadron], notes: ["70 points, armour 12/10/10, BS 3. Inferno Cannon, Move 'n' Shoot and Fuel Tanks rules as the parent. Identical to the parent."]}
+
+  - id: salamander-scout-vehicle
+    name: Salamander Scout Vehicle
+    title: "Salamander Scout Vehicle (Chapter Approved 2002)"
+    slot: Vehicle Inventory
+    page: 37
+    forge_world: true
+    unit_type: vehicle
+    vehicle: {points: 100, front: 12, side: 10, rear: 10, BS: 3, type: [tank, open-topped, fast], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [autocannon, heavy-bolter]
+    equipment_note: Autocannon and hull-mounted heavy bolter.
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *russ_upgrades}
+    used_by: [company-commander, commissar-tank, reconnaissance-squadron]
+    rules: [ac.souped-up-engines, vehicles.open-topped]
+    notes:
+      - No armoured crew compartment in its upgrade list, although it is open-topped.
+
+  - id: destroyer-tank-hunter
+    name: Destroyer Tank Hunter
+    title: "Destroyer Tank Hunter (Chapter Approved 2002)"
+    slot: Vehicle Inventory
+    page: 37
+    forge_world: true
+    unit_type: vehicle
+    vehicle: {points: 160, front: 14, side: 12, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [laser-destroyer]
+    equipment_note: Hull-mounted laser destroyer (profile in the summary; weapons.yaml).
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *russ_upgrades}
+    used_by: [tank-ace, support-tank-squadron]
+    rules: []
+
+  - {id: leman-russ, name: Leman Russ Battle Tank, slot: Vehicle Inventory, page: 38, inherits: leman-russ, used_by: [company-commander, commissar-tank, tank-ace, tank-squadron], notes: ["140 points plus a compulsory hull lascannon +15 or heavy bolter +5; sponson pair of heavy bolters or heavy flamers +10. Identical to the parent."]}
+
+  - id: leman-russ-vanquisher
+    name: Leman Russ Vanquisher
+    title: "Leman Russ Vanquisher (Chapter Approved 2002)"
+    slot: Vehicle Inventory
+    page: 38
+    inherits: leman-russ-vanquisher
+    used_by: [company-commander, commissar-tank, tank-ace, tank-squadron]
+    changes:
+      limit_removed: "0-1"
+      options_removed: [veteran-crew]
+    notes:
+      - "175 points, armour 14/12/10, BS 3; battle cannon with AT shells and co-axial storm bolter, compulsory hull weapon, sponsons and upgrades as the parent."
+      - The parent's 0-1 limit and +20 Veteran crew upgrade are not printed here.
+
+  - {id: leman-russ-exterminator, name: Leman Russ Exterminator, slot: Vehicle Inventory, page: 38, inherits: leman-russ-exterminator, used_by: [company-commander, commissar-tank, tank-ace, tank-squadron], notes: ["120 points plus a compulsory hull weapon; sponson heavy bolters +10. Identical to the parent."]}
+
+  - id: leman-russ-demolisher
+    name: Leman Russ Demolisher
+    title: "Leman Russ Demolisher (Chapter Approved 2002)"
+    slot: Vehicle Inventory
+    page: 39
+    inherits: leman-russ-demolisher
+    used_by: [support-tank-squadron]
+    changes:
+      vehicle: {points: 140}
+    notes:
+      - "140 points here against 150 in the parent codex. Armour 14/13/11, BS 3, weapons, sponson prices (heavy bolters +10, multi-meltas +30, plasma cannons +20, heavy flamers +10) and upgrades are the same."
+
+  - id: leman-russ-conqueror
+    name: Leman Russ Conqueror
+    title: "Leman Russ Conqueror (Chapter Approved 2002)"
+    slot: Vehicle Inventory
+    page: 39
+    forge_world: true
+    unit_type: vehicle
+    vehicle: {points: 145, points_note: "Plus weapons: at least 150 with the compulsory hull weapon", front: 14, side: 12, rear: 11, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [conqueror-cannon, co-axial-storm-bolter]
+    equipment_note: Turret-mounted Conqueror cannon with a co-axial storm bolter that counts as a pintle-mounted storm bolter.
+    options:
+      - *hull_weapon
+      - {id: sponsons, kind: add, choices: [{item: sponson-heavy-bolters, points: 10}, {item: sponson-heavy-flamers, points: 10}], note: "Price is for the pair"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *russ_upgrades_no_pintle}
+    used_by: [company-commander, commissar-tank, tank-ace, support-tank-squadron]
+    rules: [ac.conqueror-cannon]
+    notes:
+      - No separate pintle storm bolter upgrade; the co-axial one fills that place.
+      - Rear armour 11, one better than the standard Leman Russ.

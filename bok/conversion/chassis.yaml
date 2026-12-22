@@ -1,0 +1,31 @@
+# Chassis table: the bodies a unit can be built on. Each chassis points at a period
+# profile, so its statline and cost are always the book's own numbers
+# (scripts/skeleton_tables.py resolves them). Add a faction's chassis when its
+# period list is done. `steps` name the related chassis it is compared with, so the
+# script can show what each stat change costs in that army.
+space-marines:
+  infantry:
+    - {id: sm.scout,      ref: [scout-squad, Space Marine Scout], role: "Light infantry, recruits"}
+    - {id: sm.marine,     ref: [tactical-squad, Space Marine], role: "Standard power-armoured infantry", steps_from: sm.scout}
+    - {id: sm.veteran,    ref: [veteran-squad, Space Marine], role: "Marine with a built-in skill", steps_from: sm.marine}
+    - {id: sm.assault,    ref: [assault-squad, Space Marine], role: "Marine with jump pack and assault kit", steps_from: sm.marine}
+    - {id: sm.terminator, ref: [terminator-squad, Terminator], role: "Heavy infantry, 2+ save", steps_from: sm.marine}
+    - {id: sm.biker,      ref: [bike-squadron, Biker], role: "Marine on a bike", steps_from: sm.marine}
+    - {id: sm.scout-biker, ref: [scout-bike-squadron, Scout Biker], role: "Scout on a bike", steps_from: sm.scout}
+    - {id: sm.attack-bike, ref: [attack-bike-squadron, Attack Bike], role: "Two-man heavy weapon bike", steps_from: sm.biker}
+  characters:
+    - {id: sm.captain,     ref: [commander, Captain], role: "Leader, lower tier"}
+    - {id: sm.master,      ref: [commander, Master], role: "Leader, upper tier", steps_from: sm.captain}
+    - {id: sm.reclusiarch, ref: [chaplain, Reclusiarch], role: "Support leader, lower tier", steps_from: sm.captain}
+    - {id: sm.codicier,    ref: [librarian, Codicier], role: "Psyker, lower tier", steps_from: sm.captain}
+    - {id: sm.techmarine,  ref: [techmarine, Techmarine], role: "Specialist minor character", steps_from: sm.marine}
+  vehicles:
+    - {id: sm.speeder,     ref: [land-speeder-squadron], role: "Light fast skimmer"}
+    - {id: sm.rhino,       ref: [rhino], role: "Light tank hull, transport"}
+    - {id: sm.razorback,   ref: [razorback], role: "Armed transport", steps_from: sm.rhino}
+    - {id: sm.whirlwind,   ref: [whirlwind], role: "Light hull artillery", steps_from: sm.rhino}
+    - {id: sm.predator,    ref: [predator-destructor], role: "Medium battle tank", steps_from: sm.rhino}
+    - {id: sm.vindicator,  ref: [vindicator], role: "Siege tank", steps_from: sm.predator}
+    - {id: sm.land-raider, ref: [land-raider], role: "Heavy tank and assault transport", steps_from: sm.predator}
+    - {id: sm.dreadnought, ref: [dreadnought], role: "Walker"}
+    - {id: sm.drop-pod,    ref: [drop-pod], role: "Immobile deep-strike transport"}

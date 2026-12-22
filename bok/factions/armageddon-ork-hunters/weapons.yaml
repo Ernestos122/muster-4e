@@ -1,0 +1,8 @@
+# Armageddon Ork Hunters weapons (Chapter Approved 2003, table on p. 21). Read from the page image.
+# All other weapons use the profiles of the parent lists.
+page: 21
+ranged:
+  - {id: slugga, name: Slugga, range: 12, S: 4, AP: 6, type: Pistol}
+  - {id: shoota, name: Shoota, range: 24, S: 4, AP: 6, type: Rapid Fire, note: "The firer counts as BS 2"}
+close_combat:
+  - {id: choppa, name: Choppa, note: "Enemy saves limited to 4+ at best; the user counts as Initiative 2"}

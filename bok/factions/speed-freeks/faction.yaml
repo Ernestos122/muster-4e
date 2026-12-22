@@ -1,0 +1,195 @@
+# Ork Speed Freeks (the "Kult of Speed"): period army list from Codex Armageddon (2000), pp. 10-12.
+# A supplement list: it is used together with Codex Orks (1999), which is the parent folder ../orks/.
+# Every number was read from the page images (112 dpi, tables and the list box re-read at 190 dpi).
+# The book has no summary page, so profiles could not be cross-checked against one.
+#
+# Extra fields used in this folder (not in the base schema):
+#   army_requirements         a rule every unit of a kind must satisfy (infantry mounted; grot riggers on vehicles)
+#   non_unit_choices          a Force Organisation choice that puts no models on the table (Fighta-bommerz Raid),
+#                             as in the Catachans list
+#   replaces_parent           on an `inherits` entry: true = takes the place of the parent unit
+#   composition, upgrade_cost, groups, armoury_excludes, required   as in the parent's unit files
+#   edition_note              where a 3rd edition mechanic meets the 4th edition core rules (the core rules win)
+faction:
+  id: speed-freeks
+  name: Ork Speed Freeks
+  list_name: Kult of Speed
+  kind: period
+  family: orks
+  source_label: "Codex Armageddon"
+  parent: orks
+  source: {book: codex-armageddon, pdf_page_offset: 0}   # PDF page = printed page for pp. 1-29
+  strategy_rating: 1
+  strategy_rating_note: Not printed in this book. 1 is the Orks value in battle.strategy-ratings.
+  list_type: supplement         # "used with a standard army list from another Codex" (p. 9); not a stand-alone list
+  codex_required: "Codex: Orks (p. 9 table)"
+  usage: "May be used for Armageddon campaign battles and for ordinary games alike (p. 9). No opponent's consent is asked for."
+  qa: qa.yaml
+  page_map:
+    using_the_new_lists: 9
+    special_rules_and_vehicle_upgrades: 10
+    army_list_box: 11
+    hq: 11
+    fast_attack: "11-12"
+    heavy_support: 12
+    painting_guide: 16          # no rules
+  added_from_other_sources:
+    - {id: kult-of-speed-warboss, source: "White Dwarf 270 (UK), Chapter Approved, p. 89 (PDF p. 93)", added: "2026-12-22", note: "The Warboss on a warbike that the Q&A points to. Entry in units-hq.yaml."}
+
+list_changes:
+  # The box on p. 11 names every entry the army may use. Anything not named there is not available.
+  uses_parent_units:
+    [warboss, warboss-bodyguard, big-mek, big-mek-bodyguard, stormboyz, ard-boyz, skarboyz,
+     warbike-squadron, warbuggies-wartraks, trukk-boyz, tankbustas, burna-boyz,
+     battlewagon, looted-vehicle, wartrukk]
+  removes_parent_units:
+    [painboss, painboss-bodyguard, kommandos, flash-gitz, slugga-boyz, shoota-boyz, stikk-bommas,
+     gretchin-mob, big-gunz-battery, lootas, ork-dreadnought, killer-kans]
+  modified_parent_units:          # every parent unit kept has an `inherits` entry in this folder
+    [warboss, warboss-bodyguard, big-mek, big-mek-bodyguard, stormboyz, ard-boyz, skarboyz,
+     warbike-squadron, warbuggies-wartraks, trukk-boyz, tankbustas, burna-boyz,
+     battlewagon, looted-vehicle, wartrukk]
+  slot_changes:                   # Fast Attack in Codex Orks, Troops here
+    warbike-squadron: Troops
+    warbuggies-wartraks: Troops
+    trukk-boyz: Troops
+  limit_changes:
+    warboss: "0-1"                # parent "1"
+    stormboyz: "0-1"              # parent unlimited
+    tankbustas: "0-1"             # parent "0-2"
+    burna-boyz: "0-1"             # parent "0-2"
+  new_units: [nobz-warbike-mob, warbike-outriders, deth-kopta-squadron, guntrukk, kult-of-speed-warboss]   # the last from White Dwarf 270
+  new_non_unit_choices: [fighta-bommerz-raid]
+  parent_special_characters:
+    title: Codex Orks special characters in a Kult of Speed
+    unclear: true
+    note: "The list box names no special characters, and p. 9 only says in general that Ghazghkull 'could (indeed should)' appear in Armageddon battles. Reading used - a special character may be taken, with the opponent's agreement as always, where the entry he stands in for is in the list: Ghazghkull and Nazdreg (Warboss), Zagstruk (the 0-1 Stormboyz) and Wazzdakka (a biker). Grotsnik (Painboss) and Snikrot (Kommandos) are out, because those entries are not in the list. Infantry characters must be mounted like everyone else."
+    allowed: [ghazghkull, nazdreg, zagstruk, wazzdakka]
+    removed: [grotsnik, snikrot]
+  notes:
+    - Unless this list says otherwise, every rule, option and limit of the parent list applies (p. 9).
+    - A Warboss or a Big Mek must lead the army; either or both may have a bodyguard.
+    - There are no foot-slogging mobs, Gretchin, Dreadnoughts, Killer Kans or Big Gunz batteries. Big gunz appear only on Guntrukks and the Battlewagon.
+    - Battlewagon and Looted Vehicle keep their parent limit of 0-1 as Heavy Support choices. Battlewagons bought as transports are extra (Q&A).
+
+army_requirements:
+  - id: mounted
+    rule: sf.mount-up
+    page: "10, 11"
+    text: All infantry start the battle aboard a wartrukk, Battlewagon or looted vehicle with transport capacity.
+    wartrukk: {unit: wartrukk, points: 30, capacity: 10}
+    battlewagon: {unit: battlewagon, points: 120, capacity: 20}
+    wartrukk_or_battlewagon: [warboss, big-mek, ard-boyz, skarboyz]     # one star in the list box
+    wartrukk_only: [tankbustas, burna-boyz]                              # two stars in the list box
+    already_mounted: [trukk-boyz]
+    not_infantry: [stormboyz, warbike-squadron, nobz-warbike-mob, warbike-outriders, deth-kopta-squadron, kult-of-speed-warboss]
+  - id: grot-riggers
+    rule: sf.vehicle-upgrades
+    page: 10
+    text: Every vehicle in the army must buy Grot riggers (+2 points).
+    applies_to_units: [wartrukk, battlewagon, looted-vehicle, warbuggies-wartraks, guntrukk]
+
+army_rules:
+  - id: sf.using-the-list
+    title: Choosing a Kult of Speed
+    page: "9, 11"
+    summary: The army is picked from the entries named in the list box - some from Codex Orks, the rest printed here - inside the normal Force Organisation chart and points limit.
+    points:
+      - A Warboss or a Big Mek must be chosen to lead the army. Either may be given a bodyguard.
+      - Warbike squadrons, Warbuggies/Wartraks and Trukk Boyz are Troops choices.
+      - "Starred entries must be transported: Warboss, Big Mek, 'Ard Boyz and Skarboyz in a wartrukk (10 models, +30 points) or a Battlewagon (20 models, +120 points); Tankbustas and Burna Boyz in a wartrukk only."
+    see_also: [battle.force-organisation]
+
+  - id: sf.mount-up
+    title: Mount Up!
+    page: 10
+    summary: All Speed Freek infantry must begin the battle aboard a trukk, Battlewagon or looted vehicle that can carry troops. During the game a mob may board any transport it fits in, not only the one it started in.
+    see_also: [vehicles.transports, vehicles.embarking]
+
+  - id: sf.mobbing-up
+    title: Mobbing Up (Speed Freeks)
+    page: 10
+    replaces: ork.mobbing-up
+    summary: Speed Freeks never merge with other mobs. A mob that fails a Morale check falls back towards an empty transport, climbs aboard and regroups there automatically.
+    points:
+      - The fall back is aimed at an empty transport vehicle. If several are available, the mob heads for the one that takes it furthest from the enemy.
+      - Models that pass through an enemy unit on the way are destroyed by crossfire, unless that enemy was already locked in an assault.
+      - The mob embarks when its fall back move brings it within 2" of a transport that carries nobody and has room for the whole mob.
+      - Once aboard it regroups at once, ignoring the usual bars for enemy within 6" or being under half strength.
+      - It may not disembark in the turn it regroups aboard. It can regroup in the same turn it failed the check if a transport is close enough to reach.
+      - A mob caught by an enemy advance as it falls back from close combat is destroyed as normal.
+      - If there is no transport it can fall back to, the mob scatters and counts as destroyed.
+      - Stormboyz do not use this rule. They fall back and regroup by the ordinary rulebook rules.
+    edition_note: "'Crossfire' and being caught by an 'advance' are 3rd edition mechanics. Under the 4th edition core rules use trapped units (morale.trapped) and the sweeping advance roll-off instead."
+    see_also: [morale.fall-back, morale.regroup, morale.trapped, assault.sweeping-advance, vehicles.embarking]
+
+  - id: sf.mob-size-and-waaagh
+    title: Mob size checks and the Power of the Waaagh!
+    page: 10
+    summary: Although they do not mob up, Speed Freeks still take mob size checks and still gain the Power of the Waaagh! exactly as other Orks do.
+    see_also: [ork.mob-rule, ork.power-of-the-waaagh]
+
+  - id: sf.fast-response
+    title: Fast Response
+    page: 10
+    summary: In a scenario that uses the Reserves rule, Speed Freeks start rolling for their reserves in the first turn of the game instead of the second.
+    see_also: [battle.mission-special-rules]
+
+  - id: sf.scenarios
+    title: Scenarios
+    page: 10
+    summary: A Kult of Speed has no special restrictions or bonuses in any mission; it plays every scenario as written.
+
+  - id: sf.vehicle-upgrades
+    title: Speed Freek vehicle upgrades
+    page: 10
+    summary: Three new vehicle upgrades - krusher, armoured top and force field - and a rule that every vehicle in the army must carry Grot riggers.
+    points:
+      - "Q&A: Speed Freeks may also use the ordinary vehicle upgrades in Codex Orks."
+    see_also: [grot-riggers, krusher, armoured-top, force-field]
+
+  - id: sf.warbikes
+    title: Warbikes (new units)
+    page: "11, 12"
+    summary: Nobz warbikes, Outrider warbikes and Deth Koptas follow every special rule of the warbikes in Codex Orks.
+    points:
+      - That is the parent's Short Ranged, Hard to Hit, Speed Freeks and Psycho Blastas rules.
+      - "Q&A: the psycho blasta attack is optional, like a power fist. A biker or Deth Kopta may fight normally instead, for example against a vehicle."
+    see_also: [ork.short-ranged, ork.hard-to-hit, ork.speed-freeks, ork.psycho-blastas, unit-types.bikes]
+
+# What this book adds to the parent list in the BOK.
+fills_for_parent:
+  - parent_item: "orks transports.yaml, wartrukk.vehicle.transport (marked transport_inferred)"
+    page: 11
+    found: "Wartrukk transport capacity is printed here as 10 models. Battlewagon capacity is printed as 20 models, agreeing with the parent."
+
+verified_against_parent:
+  - {page: 11, quote: "wartrukk +30 pts; battlewagon +120 pts, capacity 20", parent: "wartrukk 30; battlewagon 120, transport 20", result: match}
+  - {page: 10, quote: "Grot riggers +2 pts, see page 37 of Codex Orks", parent: "armoury.yaml grot-riggers 2; wargear.yaml page 37", result: match}
+  - {page: 11, quote: "Outrider Nob +22, no mega armour; stripped warbike 10 points cheaper", parent: "warbike-squadron Nob +22, armoury_excludes mega-armour; stripped Boyz 20 against 30", result: match}
+  - {page: 12, quote: "Guntrukk big shoota +8, rokkit launcha +5", parent: "wartrukk weapon option", result: match}
+
+parent_mismatches:
+  - ref: Battlewagon bought as a transport for +120 points
+    parent: battlewagon (Heavy Support, 0-1, not a dedicated transport)
+    note: New in this list. The Q&A rules that transport Battlewagons do not count against the 0-1 limit, giving up to six - one Heavy Support choice and five transports.
+  - ref: "Guntrukk big gunz: zzap gun +40, kannon +25, lobba +15"
+    parent: battlewagon big-gun option (+15 each); big-gunz-battery (30 points per gun with krew)
+    note: Different prices for the same guns on a different vehicle. Profiles are the parent's (weapons.yaml).
+  - ref: "'Grot Krew' in the Guntrukk Big Gun rule"
+    parent: zzap-gun (an 11 or 12 for Strength overheats the gun and costs a krewman in a battery)
+    note: The rule points at the parent's zzap gun misfire. On a Guntrukk the gun just does not fire that turn, as the parent Q&A rules for the Battlewagon.
+  - ref: Burna Boyz with a Mekboy in a wartrukk
+    parent: burna-boyz (5-10 Boyz plus a Mekboy as an eleventh model, by the Ork Q&A)
+    note: A wartrukk carries 10 models, so a mounted mob with a Mekboy can have at most nine Burna Boyz.
+  - ref: Deth Kopta Boyz printed with Strength 4
+    parent: warbike-squadron Boyz (Strength 3)
+    title: Deth Kopta Strength
+    unclear: true
+    note: Both lines of the Deth Kopta table read Strength 4 at 190 dpi, where every other Ork Boy, including the Outriders on the facing page, is Strength 3. Recorded as printed.
+  - ref: "'Jetbikes in the Warhammer 40,000 rulebook (not Codex: Eldar)'"
+    parent: 3rd edition rulebook
+    note: The 4th edition equivalent is unit-types.jetbikes.
+  - ref: "'Preliminary barrage ... scenario special rules on p. 135 of the Warhammer 40,000 rulebook'"
+    parent: 3rd edition rulebook (reference/rulebook-3e, Preliminary Bombardment, p. 135)
+    note: A 3rd edition scenario special rule. The 4th edition core rules in the BOK have no such rule, so the Fighta-bommerz Raid carries a summary of the 3rd edition procedure.

@@ -1,0 +1,29 @@
+# Tyranid bio-weapons (Codex Tyranids pp. 8 and 16; summary p. 7). Read from the page images.
+# Strength is relative to the creature carrying the weapon ("user"), capped at 10.
+# "Assault X" = one shot per Attack on the creature's basic profile; "Assault 2X" = two per Attack.
+page: 8
+rules:
+  strength_cap: 10
+  strength_base: "The firing creature's Strength, including toxin sacs."
+  assault_x: "Shots equal the Attacks on the creature's basic profile, before bonuses from other bio-weapons (scything talons do not add shots)."
+  one_ranged_weapon_per_phase: true
+ranged:
+  - {id: fleshborer, name: Fleshborer, range: 12, S: "user+1", AP: "-", type: Assault X, shots_per_attack: 1}
+  - {id: spinefists, name: Spinefists, range: 12, S: "user", AP: 5, type: Assault X, shots_per_attack: 1, note: "Printed as Spinefist in the singular for Gaunts and Rippers. A White Dwarf version listed Assault 2X; the Q&A confirms Assault X."}
+  - {id: devourer, name: Devourer, range: 12, S: "user-1", AP: 6, type: Assault 2X, shots_per_attack: 2}
+  - {id: deathspitter, name: Deathspitter, range: 18, S: "user+1", AP: 5, type: Assault 1, traits: [weapons.blast]}
+  - {id: barbed-strangler, name: Barbed strangler, range: 24, S: "user-2", AP: "-", type: Assault 1, traits: [weapons.large-blast], note: "Printed as Assault 1 Ord Blast: it uses the large (Ordnance) Blast marker but is not an ordnance weapon (Q&A)."}
+  - {id: venom-cannon, name: Venom cannon, range: 36, S: "user+2", AP: 4, type: Assault X, shots_per_attack: 1, rule: "Can only ever cause glancing hits on vehicles; any penetrating hit counts as glancing."}
+spore_mines:            # fired by Biovores (p. 16); the launch itself is Range 48", Heavy 1, no line of sight needed
+  launch: {range: 48, type: Heavy 1, scatter: "Place the mine anywhere within 48\" and roll the Scatter dice: 2D6\" in the direction shown, no scatter on a HIT.", pinning: false}
+  types:
+    - {id: spore-mine-poison, name: Spore Mine (Poison), range: 48, S: "target's Toughness", AP: 4, type: Heavy 1, traits: [weapons.large-blast], rule: "Always wounds on 4+. Affects only open-topped vehicles, which take one automatic glancing hit."}
+    - {id: spore-mine-frag, name: Spore Mine (Frag), range: 48, S: 4, AP: 5, type: Heavy 1, traits: [weapons.large-blast], note: "Called Explosive in the Preliminary Barrage rule."}
+    - {id: spore-mine-bio-acid, name: Spore Mine (Bio Acid), range: 48, S: 3, AP: 3, type: Heavy 1, traits: [weapons.template], rule: "Flamer template with its narrow end touching the mine, pointed where the Scatter dice shows; on a HIT it points at the nearest enemy model. Rolls 2D6+3 for armour penetration."}
+psychic_attacks:        # see psychic.yaml
+  - {id: warp-blast, name: Warp Blast, modes: [{name: Standard, range: 24, S: 5, AP: 3, type: Assault 1, traits: [weapons.blast]}, {name: Focused (Psychic test), range: 18, S: 10, AP: 2, type: Assault 1}]}
+close_combat:           # symbiotes; effects are in wargear.yaml
+  - {id: scything-talons, core: "Close combat weapon", note: "Counts as two close combat weapons; see wargear.yaml"}
+  - {id: rending-claws, core: "Rending", see_also: [weapons.rending]}
+  - {id: lash-whips, note: "No core equivalent; see wargear.yaml"}
+  - {id: gigantic-crushing-claws, note: "Old One Eye only; see units-heavy-support.yaml"}

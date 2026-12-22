@@ -1,0 +1,25 @@
+# Tyranid symbiotes and biomorphs (Codex Tyranids pp. 8-9, 38-40). Plain-words summaries.
+# The Tyranid list has no characters and no wargear; these items take that place.
+items:
+  # Close combat symbiotes (p. 8). A creature uses all of them at once, in base contact only (or within 2" with Leaping).
+  - {id: scything-talons, name: Scything talons, kind: close-combat-symbiote, page: 8, summary: "The creature counts as having two close combat weapons, so gains +1 Attack. A second set gives +2 in total; no more than +2 can be gained.", points: ["Does not add shots to Assault X weapons.", "This is the only way a Tyranid gets extra Attacks for multiple weapons; extra limbs are already in the profile.", "Profiles printed as 2+1 or 1+1 already show the bonus."], see_also: [assault.two-weapons]}
+  - {id: rending-claws, name: Rending claws, kind: close-combat-symbiote, page: 8, summary: "A close combat attack that rolls a 6 to hit wounds automatically and allows no armour save. Against a vehicle, an armour penetration roll of 6 adds one more D6 (never a third).", see_also: [weapons.rending]}
+  - {id: lash-whips, name: Lash whips, kind: close-combat-symbiote, page: 8, summary: "Every enemy model in base contact with one or more lash whip creatures loses 1 Attack, to a minimum of 1. The effect does not stack.", points: ["Cannot be used by a creature fighting from 2\" away with Leaping."]}
+  # Biomorph enhancements (p. 9). They never stop the creature using its other symbiotes.
+  - {id: implant-attack, name: Implant attack, kind: biomorph-enhancement, page: 9, summary: "A model that fails its save against a wound from this creature takes two wounds instead of one.", points: ["Does not apply to wounds from bio-plasma.", "Where the save is ignored (rending 6s, monstrous creatures) it counts as failed (Q&A)."]}
+  - {id: flesh-hooks, name: Flesh hooks, kind: biomorph-enhancement, page: 9, summary: "The creature counts as having frag grenades in close combat, and treats vertically impassable terrain such as cliffs and high walls as difficult terrain.", see_also: [assault.grenades]}
+  - {id: bio-plasma, name: Bio-plasma attack, kind: biomorph-enhancement, page: 9, summary: "One extra close combat attack made at double the creature's Initiative. It hits on 4+ whatever the target, at the creature's Strength +1 (maximum 10), and normal armour saves apply.", points: ["Usable within 2\" of the enemy as well as in base contact.", "Casualties are close combat casualties. The creature still makes its normal Attacks at its own Initiative even if the model it was touching has been removed.", "A save is allowed even when a monstrous creature uses it (Q&A)."]}
+  # Characteristic biomorphs. In the standard list only toxin sacs and extended carapace are sold; the rest appear in mutations.yaml.
+  - {id: toxin-sacs, name: Toxin sacs, kind: characteristic-biomorph, page: "8, 12, 39-40", summary: "+1 Strength, which also raises the Strength of the creature's ranged bio-weapons.", modifies: {S: "+1"}}
+  - {id: extended-carapace, name: Extended carapace, kind: characteristic-biomorph, page: "12, 15, 39-40", summary: "Improves the armour save by one step (6+ to 5+, 5+ to 4+, 3+ to 2+).", modifies: {Sv: "+1"}}
+  - {id: adrenal-glands-ws, name: Adrenal glands (Weapon Skill), kind: characteristic-biomorph, page: "39-40", summary: "+1 Weapon Skill. Genetic modification only.", modifies: {WS: "+1"}}
+  - {id: adrenal-glands-i, name: Adrenal glands (Initiative), kind: characteristic-biomorph, page: "39-40", summary: "+1 Initiative (+2 for Ripper Swarms). Genetic modification only.", modifies: {I: "+1"}}
+  - {id: enhanced-senses, name: Enhanced senses, kind: characteristic-biomorph, page: "39-40", summary: "+1 Ballistic Skill (Ripper Swarms go from BS 0 to BS 2). Genetic modification only.", modifies: {BS: "+1"}}
+  - {id: leaping, name: Leaping, kind: movement-biomorph, page: 38, summary: "Doubles the assault move, counts full Attacks within 2\" and gives 3D6\" fall back and advance. Genetic modification only; Hormagaunts have it as Bounding Leap.", rule: tyr.leaping}
+  - {id: winged, name: Winged, kind: movement-biomorph, page: 38, summary: "Doubles the move and ignores terrain passed over, but the creature may not enter difficult or impassable terrain. Genetic modification only; Gargoyles have it as Wings.", rule: tyr.winged}
+unit_equipment:        # fixed to specific creatures
+  - {id: spineshield, name: Spineshield, page: 10, summary: "Tyrant Guard only. Counts as spinefists.", counts_as: spinefists}
+  - {id: gigantic-crushing-claws, name: Gigantic crushing claws, page: 34, summary: "Old One Eye only. See his entry.", rule: tyr.gigantic-crushing-claws}
+notes:
+  - Bio-weapons and biomorphs must be shown on the model (p. 5).
+  - Ranged bio-weapon profiles and Spore Mines are in weapons.yaml; costs per creature are in armoury.yaml.

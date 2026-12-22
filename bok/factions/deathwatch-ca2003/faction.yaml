@@ -1,0 +1,120 @@
+# Deathwatch Kill Team: Chapter Approved 2003, "Using Deathwatch Kill Teams in Warhammer 40,000" by
+# Andy Chambers and Pete Haines (printed pp. 74-75, PDF pp. 76-77). One unit entry (the Kill Team, an HQ
+# choice for Imperial armies) and an upgrade that turns Space Marines of another army into Deathwatch
+# Veterans. It leans on Codex Space Marines (3rd ed.) for its armoury, the Smite power and the Rhino:
+# parent folder ../space-marines-3e/. All numbers read from the page image at 150 dpi and re-read on crops.
+#
+# Extra fields used in this folder (not in the base schema):
+#   usage                   the two ways the article lets Deathwatch be used
+#   deathwatch_upgrade      the per-model upgrade for other Space Marine armies
+#   ammunition              special bolter loads, with their profiles (weapons.yaml)
+faction:
+  id: deathwatch-ca2003
+  name: Deathwatch Kill Team
+  kind: period
+  family: space-marines
+  source_label: "Chapter Approved 2003"
+  parent: space-marines-3e
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: null
+  strategy_rating_note: Not an army of its own; the host army's rating is used.
+  list_type: allied-unit
+  page_map:
+    how_to_use_and_upgrade: 74
+    kill_team_entry_and_ammunition: 75
+
+usage:
+  page: 74
+  opponents_consent: {required: false, note: "None is asked for."}
+  own_army: false
+  kill_team_in_an_imperium_army:
+    summary: Up to one Kill Team may be included in any Imperium army as an HQ choice.
+    slot: HQ
+    max: 1
+    hosts:
+      - {name: any Space Marine army, families: [space-marines], note: "Any Chapter - see the footnote on Chapter rules below."}
+      - {name: any Imperial Guard army, families: [imperial-guard], note: "Catachans, Steel Legion and other Guard lists are named as included."}
+      - {name: any Sisters of Battle army, factions: [sisters-of-battle-rb3, sisters-of-battle-ca2002, witch-hunters]}
+  upgraded_models_in_a_space_marine_army:
+    summary: In place of a whole Kill Team, one or more models of any Space Marine army may be upgraded to Deathwatch Veterans. See `deathwatch_upgrade`.
+  chapter_rules_footnote: Deathwatch models and squads are never subject to Chapter-specific rules that change how they fight or behave (Space Wolves counter-attack, Blood Angels Black Rage, Black Templars vows and the like). They do follow Chapter rules that affect the mission itself, such as the Salamanders' Never Give Up.
+
+deathwatch_upgrade:
+  page: 74
+  rule: dw.deathwatch-veteran
+  points_per_model: 5
+  who: [independent characters, members of Headquarters squads, members of Veteran squads, members of Tactical squads]
+  host: any Space Marine army
+  profile_change: none
+  requires:
+    - The model must wear the Deathwatch shoulder pad.
+    - The model must be armed with a bolter, or a combi-weapon with a bolter component.
+  then_may_take_one_of:
+    - {item: m40-targeter-and-stalker-shells, points: 10, basis: "Kill Team entry, p. 75"}
+    - {item: metal-storm-ammunition, points: 5}
+    - {item: inferno-bolts, points: 5}
+    - {item: kraken-bolts, points: 5}
+  note: The ammunition is paid for at the price given in the Kill Team entry and works only in a bolter or the bolter part of a combi-weapon.
+
+list_changes:
+  uses_parent_units: [rhino]
+  uses_parent_files: [armoury.yaml, wargear.yaml, weapons.yaml, psychic.yaml]
+  new_units: [deathwatch-kill-team]
+  notes:
+    - Only the Kill Team is fielded from this folder; the parent's other units are not part of it.
+    - The Captain uses the Space Marine Armoury; as a Librarian he may also take its Librarian-only items and the Smite power.
+
+army_rules:
+  - id: dw.using-deathwatch
+    title: Using the Deathwatch
+    page: 74
+    summary: Deathwatch join a normal army in one of two ways - one whole Kill Team as an HQ choice of a Space Marine, Imperial Guard or Sisters of Battle army, or individual Space Marines of a Space Marine army upgraded to Deathwatch Veterans.
+    see_also: [battle.force-organisation]
+
+  - id: dw.deathwatch-veteran
+    title: Deathwatch Veteran upgrade
+    page: 74
+    summary: For +5 points an independent character or a member of a Headquarters, Veteran or Tactical squad in any Space Marine army becomes a Deathwatch Veteran. His profile does not change. He must carry a bolter or bolter combi-weapon and may then buy one of the four special ammunition types.
+    points:
+      - "M.40 targeter with Stalker shells, metal storm ammunition, inferno bolts or kraken bolts, at the Kill Team entry's prices."
+      - The ammunition is used only in the bolter or the bolter part of a combi-weapon.
+
+  - id: dw.chapter-rules
+    title: Chapter special rules
+    page: 74
+    summary: Whatever Chapter they came from, Deathwatch are never subject to Chapter rules that affect fighting ability or battlefield behaviour. Rules that affect the mission still apply to them.
+
+  - id: dw.true-grit
+    title: True Grit
+    page: 75
+    summary: All Deathwatch Marines may use their bolter one-handed as a bolt pistol in close combat, gaining the extra attack for two weapons when they also carry a pistol or close combat weapon. A model fighting this way gets no bonus attack for charging.
+    see_also: [usr.true-grit, assault.two-weapons]
+
+  - id: dw.deep-strike
+    title: Deep Strike
+    page: 75
+    summary: A Kill Team without a Rhino may always start the game in reserve and arrive by Deep Strike, whatever the mission.
+    see_also: [battle.mission-special-rules, sm3.deep-strike]
+
+  - id: dw.special-ammunition
+    title: Special ammunition
+    page: 75
+    summary: Every Kill Team model that carries neither a special weapon nor a veteran weapon may be issued one special bolter load - metal storm, inferno bolts or kraken bolts, +5 points each. The whole squad must use the same type.
+    points:
+      - "Metal storm: 18\", Strength 3, no AP, Assault 2."
+      - "Inferno bolts: normal bolter profile; failed rolls to wound are re-rolled (not armour penetration rolls)."
+      - "Kraken bolts: 30\", Strength 4, AP 4, Rapid Fire."
+    see_also: [core.re-rolls]
+
+parent_mismatches:
+  - ref: "'Smite' psychic power; 'Librarian only items from the Space Marine Armoury'"
+    parent: "space-marines-3e psychic.yaml smite; armoury items marked only: Librarian"
+    note: Matches the parent list.
+  - ref: "Rhino at +50 pts"
+    parent: "rhino 50 (transports.yaml)"
+    note: Match.
+
+unclear_values:
+  - {page: 75, what: "Whether special ammunition is +5 per model or per squad", reading: "Per model", note: "The entry is priced per model throughout and p. 74 sells the same ammunition to single upgraded models 'at the cost specified in the squad rules'."}
+  - {page: 75, what: "Who may take the two special weapons", reading: "Any two squad members, Veterans included", note: "Printed 'up to 2 Space Marines'; the next option says a Veteran may take a veteran weapon 'unless they are also armed with a special weapon'."}
+  - {page: 75, what: "AP of the M.40 targeter / Stalker bolter", reading: "5 (normal bolter)", note: "The text says it matches a normal bolter in range, accuracy and strength and does not mention AP."}

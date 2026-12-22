@@ -1,0 +1,50 @@
+# Space Wolves Fast Attack (Codex Space Wolves, p. 11). All numbers read from page images and checked against the summary (p. 31).
+# The book also names the parent Land Speeder Squadron (with its Tornado and Typhoon variants) and Attack Bike
+# Squadron; both are used unchanged from factions/space-marines/. The parent Assault, Bike and Scout Bike squads are not used.
+units:
+  - id: blood-claws-bike-pack
+    name: Blood Claws Bike Pack
+    slot: Fast Attack
+    page: 11
+    unit_type: bike
+    profiles:
+      - {name: Blood Claw Biker, points: 30, WS: 3, BS: 3, S: 4, T: "4 (5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 3, max: 8, text: "3-8 Blood Claws"}
+    equipment: [space-marine-bike, twin-linked-bolters]
+    options:
+      - {id: hand-weapon, kind: choose, who: any, required: true, points: 0, choices: [{item: bolt-pistol}, {item: close-combat-weapon}]}
+      - id: pack-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up_one_of: [bolt-pistol, close-combat-weapon]
+        choices: [{item: power-weapon, points: 8}, {item: power-fist, points: 12}, {item: plasma-pistol, points: 8}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up_one_of: [bolt-pistol, close-combat-weapon]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 8}, {item: plasma-gun, points: 10}]
+      - id: jump-packs
+        kind: swap
+        who: all
+        gives_up: [space-marine-bike, twin-linked-bolters]
+        takes: [jump-pack, bolt-pistol, close-combat-weapon, frag-grenades, krak-grenades]
+        points: 0
+        effect: "Unit type becomes jump infantry; Toughness is 4; may Deep Strike where the mission allows it"
+        note: "Points cost and weapon options stay the same. The frag and krak grenades were added by the Q&A"
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 5, requires: {option: jump-packs}, note: "Added by the Q&A for packs with jump packs"}
+      - {id: wolf-guard-leader, kind: leader, choices: [{unit: wolf-guard-leader}]}
+    rules: [sw.headstrong, sw.berserk-charge, sw.blood-claw-jump-packs, unit-types.bikes, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    unit_rules:
+      - id: sw.blood-claw-jump-packs
+        title: Jump Packs
+        page: 11
+        summary: The whole pack may swap its bikes for jump packs at no change in cost. Each model then has a jump pack, bolt pistol and close combat weapon, uses Toughness 4 and may Deep Strike in missions that allow it.
+        points:
+          - A pack with jump packs has frag and krak grenades for free and may add meltabombs at +5 points per model (Q&A).
+          - A Wolf Guard leading such a pack is the only other Space Wolf who may buy a jump pack.
+        see_also: [unit-types.jump-infantry, battle.mission-special-rules]
+    notes:
+      - On bikes each model carries a bolt pistol or a close combat weapon, not both.
+      - With jump packs the models have both a bolt pistol and a close combat weapon.
+      - The entry prints no grenades for the bike-mounted pack and does not list True Grit.
+      - The book does not say how a Wolf Guard leader keeps up with the pack; the Armoury sells Wolf Guard a bike for 20 points and, for a pack with jump packs, a jump pack for 10.

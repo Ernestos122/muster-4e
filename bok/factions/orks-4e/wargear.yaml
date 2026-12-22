@@ -1,0 +1,120 @@
+# Ork wargear rules (Codex Orks 2008). Items used by one unit are described on that unit's page
+# (pp. 33-63); shared items are in the wargear section (pp. 89, 91-93; p. 90 is a picture page).
+# Plain-words summaries; `page` is the printed page. Ids match factions/orks/wargear.yaml where the
+# item is the same thing (printed_name = this book's spelling where the id differs); the rules are this book's.
+items:
+  # ---- Weapons (pp. 89, 91) ----
+  - {id: choppa, name: Choppa, page: 89, summary: "An ordinary close combat weapon. It has no effect on armour saves in this codex.", edition_note: "The 4th edition rulebook's close combat table lists the Ork choppa as a heavy close combat weapon (best save 4+); that line reflects the 1999 codex. This book's wording replaces it for this list.", see_also: [assault.special-attacks]}
+  - {id: big-choppa, name: Big choppa, page: 89, summary: "Two-handed close combat weapon that adds +2 to the user's Strength.", see_also: [assault.two-weapons]}
+  - {id: power-claw, name: Power klaw, printed_name: Power klaw, page: 89, summary: "A power fist in every respect.", see_also: [assault.special-attacks]}
+  - {id: slugga, name: Slugga, page: 91, summary: "The Ork pistol. Profile in weapons.yaml."}
+  - {id: shoota, name: Shoota, page: 91, summary: "The Ork rifle, an 18\" Assault 2 weapon. Profile in weapons.yaml."}
+  - {id: twin-linked-shoota, name: Twin-linked shoota, page: 91, summary: "A shoota with re-rolls to hit; built into mega armour and an option for Warbosses and Nobz.", see_also: [weapons.twin-linked]}
+  - {id: big-shoota, name: Big shoota, page: 89, summary: "Profile in weapons.yaml."}
+  - {id: rokkit-launcha, name: Rokkit launcha, page: 89, summary: "Profile in weapons.yaml."}
+  - {id: skorcha, name: Skorcha, page: 89, summary: "Heavy flamethrower using the template. Profile in weapons.yaml.", see_also: [weapons.template]}
+  - {id: kustom-mega-blasta, name: Kustom mega-blasta, page: 89, summary: "Single-shot assault weapon that Gets Hot!. Profile in weapons.yaml.", see_also: [weapons.gets-hot]}
+  - {id: kombi-shoota-rokkit, name: Shoota/rokkit kombi-weapon, page: 89, summary: "A shoota with a rokkit launcha bolted on. The shoota fires normally; the rokkit launcha may be fired once per battle, and never in the same turn as the shoota."}
+  - {id: kombi-shoota-skorcha, name: Shoota/skorcha kombi-weapon, page: 89, summary: "A shoota with a skorcha bolted on. The shoota fires normally; the skorcha may be fired once per battle, and never in the same turn as the shoota."}
+  - {id: frag-stikkbombz, name: Stikkbombz, printed_name: Stikkbomb, page: 91, summary: "Frag grenades in every respect.", see_also: [assault.grenades]}
+
+  # ---- Armour (p. 91) ----
+  - {id: cybork-body, name: Cybork body, page: 91, summary: "5+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: eavy-armour, name: "'Eavy armour", page: 91, summary: "4+ armour save."}
+  - {id: mega-armour, name: Mega armour, page: 39, summary: "2+ armour save. The suit has a built-in twin-linked shoota and a power klaw, and the wearer is Slow and Purposeful.", points: ["A model in mega armour counts as two models in a transport (pp. 41, 54, 55)."], see_also: [usr.slow-and-purposeful]}
+
+  # ---- Other equipment (p. 92) ----
+  - {id: ammo-runt, name: Ammo runt, page: 92, summary: "Once per game the owner may re-roll one to-hit roll for a shooting attack; the runt is then used up. Decorative model.", decorative: true}
+  - {id: attack-squig, name: Attack squig, page: 92, summary: "The character has +1 Attack."}
+  - {id: bosspole, name: Bosspole, page: 92, summary: "Each time the unit fails a Morale test it may inflict one wound on itself (never on the model with the bosspole) to re-roll that test.", see_also: [morale.morale-check]}
+  - {id: waaagh-banner, name: Waaagh! banner, page: 33, summary: "The mob that includes the banner has +1 Weapon Skill."}
+  - {id: warbike, name: Warbike, page: 46, summary: "The rider has +1 Toughness (not counted for Instant Death), becomes a Bike, has a 4+ armour save and gains the Exhaust Cloud rule (4+ cover save). The bike carries twin-linked dakkaguns.", see_also: [unit-types.bikes, shooting.instant-death]}
+  - {id: rokkit-pack, name: Rokkit pack, printed_name: Stormboyz rokkit pack, page: 47, summary: "Counts as a jump pack. Each time the unit uses its packs to move or fall back roll a D6: the unit may add that many inches to the move, and on a 1 one Stormboy is removed as a casualty.", see_also: [unit-types.jump-infantry]}
+
+  # ---- Meks (pp. 34-35) ----
+  - {id: mekboys-tools, name: Mek's tools, printed_name: Mek's tools, page: 34, summary: "A Mek who starts his Shooting phase inside a vehicle or in base contact with one may try a repair instead of shooting: on a D6 roll of 4+ one Weapon Destroyed or Immobilised result is cancelled (a repaired weapon may fire that same phase). On a 1 the vehicle counts as shaken.", see_also: [vehicles.damage-results]}
+  - {id: grot-oiler, name: Grot oiler, page: 34, summary: "Lets the Mek re-roll one failed Mek's tools roll; the oiler is then removed. Decorative model.", decorative: true}
+  - {id: kustom-force-field, name: Kustom force field, page: 34, summary: "Every unit within 6\" of the Mek has a 5+ cover save, and vehicles within 6\" count as obscured targets. It does nothing in an assault.", see_also: [shooting.cover-saves, vehicles.obscured]}
+  - id: shokk-attack-gun
+    name: Shokk attack gun
+    page: 35
+    summary: "A 60\" Ordnance 1 large blast weapon with AP 2 and a Strength of 2D6, rolled after placing the template and before scattering it. It counts as a Heavy weapon for moving and assaulting. A double, or a roll of 11, is also looked up on the chart."
+    table:
+      columns: [roll, name, effect]
+      rows:
+        - ["1,1", Boom, "The gun blows up and no shot is fired. The Mek is removed as a casualty and models within D6\" of him are removed from play."]
+        - ["2,2", Oops, "The opposing player picks the target for this turn, which may be a unit on the Mek's own side."]
+        - ["3,3", Gah, "Resolve the shot against the unit nearest the intended target, friend or foe."]
+        - ["4,4", Sploosh, "The shot lands on the target but uses the small blast template at Strength 6, AP 6."]
+        - ["5,5", Zoink, "No shot. Put the Mek in base contact with the target; he counts as having charged it this turn."]
+        - ["5,6", Bzzap, "Only the model under the template's hole is hit, at Strength 10. The gun may not fire next turn."]
+        - ["6,6", Raargh, "Every model hit this turn is removed from play; a vehicle takes an automatic penetrating hit."]
+    see_also: [weapons.ordnance, weapons.large-blast, core.scatter]
+
+  # ---- Painboyz (p. 38) ----
+  - {id: doks-tools, name: Dok's tools, page: 38, summary: "The Painboy's unit has Feel No Pain.", see_also: [usr.feel-no-pain]}
+  - {id: urty-syringe, name: "'Urty syringe", page: 38, summary: "A poisoned close combat weapon that always wounds on 4+.", see_also: [assault.special-attacks]}
+  - {id: grot-orderly, name: Grot orderly, page: 38, summary: "Lets the unit re-roll a single Feel No Pain roll; the orderly is then removed. Decorative model.", decorative: true}
+
+  # ---- Tankbustas (p. 42) ----
+  - {id: tankbusta-bombz, name: Tankbusta bombz, page: 42, summary: "Used like krak grenades, but with armour penetration 2D6+6.", see_also: [vehicles.grenades]}
+  - {id: tankhammer, name: Tankhammer, page: 42, summary: "Two-handed weapon that makes the user Strength 10 in the Assault phase.", see_also: [assault.two-weapons]}
+  - {id: bomb-squig, name: Bomb-squig, page: 42, summary: "May be let loose instead of the unit shooting. On a D6 roll of 2+ it runs into the nearest enemy vehicle within 18\" and causes a Strength 8 hit on the facing towards the Tankbustas; on a 1 it does the same to the nearest friendly vehicle within 18\". It is removed once released, whether or not anything was in range. Decorative model, no profile.", decorative: true}
+
+  # ---- Lootas, Burna Boyz, bikes, koptas (pp. 43-48) ----
+  - {id: deffgun, name: Deffgun, page: 43, summary: "48\" Strength 7 AP 4, Heavy D3. One D3 is rolled per Shooting phase for the whole unit's number of shots, after the target is chosen."}
+  - {id: burna, name: Burna, page: 45, summary: "In the Shooting phase a Strength 4, AP 5 template weapon; or, in an assault, a power weapon. It cannot do both in the same turn.", see_also: [weapons.template, assault.special-attacks]}
+  - {id: dakkagun, name: Dakkagun, page: 46, summary: "The warbike's gun: 18\" Strength 5 AP 5 Assault 3, fitted twin-linked.", see_also: [weapons.twin-linked]}
+  - {id: twin-linked-dakkagun, name: Twin-linked dakkaguns, page: 46, summary: "The pair of dakkaguns built into every warbike. The army list entry (p. 101) prints simply 'Dakkagun'.", see_also: [weapons.twin-linked]}
+  - {id: buzzsaw, name: Buzzsaw, page: 48, summary: "The Deffkopta counts as having a power klaw.", see_also: [assault.special-attacks]}
+  - {id: bigbomm, name: Bigbomm, page: 48, summary: "Once per game, even after turbo-boosting, the Deffkopta may drop it: centre the large blast template on a model the kopta flew over in its Movement phase, scatter it D6\", and resolve hits at Strength 4, AP 5.", see_also: [weapons.large-blast, core.scatter, usr.turbo-boosters]}
+
+  # ---- Buggies (p. 49) ----
+  - {id: trakk-units, name: Trakk units, page: 49, summary: "A Warbuggy upgraded to a Wartrakk or to a Skorcha may re-roll Dangerous Terrain tests.", see_also: [movement.dangerous-terrain]}
+
+  # ---- Gretchin and Big Gunz (pp. 50-51) ----
+  - {id: grot-blasta, name: Grot blasta, printed_name: Blasta, page: 50, summary: "The Gretchin gun. Profile in weapons.yaml."}
+  - {id: grabba-stik, name: Grabba stikk, printed_name: Grabba stikk, page: 50, summary: "The Runtherd attacks normally, and in each Assault phase he may also make one enemy model in base contact lose an Attack (to a minimum of 1)."}
+  - {id: grot-prod, name: Grot-prod, page: 50, summary: "A poisoned close combat weapon that always wounds on 4+.", see_also: [assault.special-attacks]}
+  - {id: squighound, name: Squig hound, page: 50, summary: "Each time the unit fails a Morale test the Runtherd may remove D3 Gretchin as casualties to re-roll it.", see_also: [morale.morale-check]}
+  - {id: kannon, name: Kannon, page: 51, summary: "Fires a frag blast or a solid shell, declared each time. Profile in weapons.yaml."}
+  - {id: lobba, name: Lobba, page: 51, summary: "Guess-range barrage blast weapon. Profile in weapons.yaml.", see_also: [weapons.barrage]}
+  - {id: zzap-gun, name: Zzap gun, page: 51, summary: "36\" AP 2 Heavy 1 with Strength 2D6, rolled each time the battery fires. Over 10 kills one Gretchin crewman but still fires at Strength 10. Any glancing or penetrating hit on a vehicle adds a Crew Shaken result.", see_also: [vehicles.damage-results]}
+
+  # ---- Walkers and wagons (pp. 53-55) ----
+  - {id: grotzooka, name: Grotzooka, page: 53, summary: "Killa Kan weapon: 18\" Strength 6 AP 5, Heavy 2, Blast."}
+  - {id: boomgun, name: Boomgun, page: 54, summary: "Looted Wagon main gun: 36\" Strength 8 AP 3, Ordnance 1, Large Blast. A wagon with one carries no passengers (p. 103).", see_also: [weapons.ordnance]}
+  - {id: killkannon, name: Killkannon, page: 55, summary: "Battlewagon main gun: 24\" Strength 7 AP 3, Ordnance 1, Large Blast. It cuts the wagon's transport capacity from 20 to 12.", see_also: [weapons.ordnance]}
+  - {id: deff-rolla, name: Deff rolla, page: 55, summary: "The Battlewagon may re-roll Dangerous Terrain tests. Any unit it Tank Shocks takes D6 Strength 10 hits, and a unit that chooses Death or Glory takes a further D6 Strength 10 hits on top of the usual effects.", see_also: [vehicles.tank-shock, vehicles.death-or-glory, movement.dangerous-terrain]}
+
+  # ---- Flash Gitz (p. 56) ----
+  - {id: gitfinda, name: Gitfinda, page: 56, summary: "When shooting, the unit may measure the range before it declares its target.", see_also: [shooting.range]}
+  - {id: snazzgun, name: Snazzgun, page: 56, summary: "24\" Strength 5 Assault 1 with AP D6, rolled once per Shooting phase for the whole unit after the target is chosen."}
+  - {id: snazzgun-more-dakka, name: More dakka, page: 56, summary: "Snazzgun upgrade: the guns become Assault 2."}
+  - {id: snazzgun-shootier, name: Shootier, page: 56, summary: "Snazzgun upgrade: the guns become Strength 6."}
+  - {id: snazzgun-blasta, name: Blastas, page: 56, summary: "Snazzgun upgrade: subtract 1 from the AP roll (minimum 1), and the guns Get Hot!.", see_also: [weapons.gets-hot]}
+
+  # ---- Special characters' own wargear (pp. 57-63) ----
+  - {id: goldtoof-armour, name: Goldtoof armour, page: 57, only: Kaptin Badrukk, summary: "3+ armour save and a 5+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: da-rippa, name: Da Rippa, page: 57, only: Kaptin Badrukk, summary: "24\" Strength 7 AP 2 Assault 3, Gets Hot!.", see_also: [weapons.gets-hot]}
+  - {id: powder-grotz, name: Da Powder Grotz, page: 57, only: Kaptin Badrukk, summary: "Three ammo runts of his own, on top of any ammo runts his Flash Gitz mob buys.", decorative: true}
+  - {id: adamantium-skull, name: Adamantium skull, page: 58, only: Ghazghkull Thraka, summary: "Ghazghkull gains +2 Attacks when he charges instead of +1, and he is immune to Instant Death.", see_also: [shooting.instant-death]}
+  - {id: bike-of-the-aporkalypse, name: Bike of the Aporkalypse, page: 60, only: Wazdakka Gutsmek, summary: "A warbike (all the warbike rules apply) that lets Wazdakka fire his weapons even in a turn in which he turbo-boosts. It mounts the dakkakannon.", see_also: [usr.turbo-boosters, unit-types.bikes]}
+  - {id: dakkakannon, name: Dakkakannon, page: 60, only: Wazdakka Gutsmek, summary: "The gun on Wazdakka's bike: 24\" Strength 8 AP 4 Assault 4."}
+  - {id: nest-of-vipers, name: Nest of Vipers, page: 61, only: Old Zogwort, summary: "Zogwort makes D6 extra Attacks at Initiative 4, and all of his attacks are poisoned, always wounding on 2+.", see_also: [assault.special-attacks]}
+  - {id: morks-teeth, name: Mork's Teeth, page: 62, only: Boss Snikrot, summary: "Count as an additional close combat weapon and let Snikrot re-roll every failed to-hit roll in an assault.", see_also: [assault.two-weapons]}
+  - {id: vulchas-klaws, name: Da Vulcha's Klaws, page: 63, only: Boss Zagstruk, summary: "In any turn in which he charges, Zagstruk counts as having a power klaw that strikes in normal Initiative order (Initiative 4 with Furious Charge).", see_also: [assault.special-attacks, usr.furious-charge]}
+
+  # ---- Vehicle upgrades (p. 93) ----
+  - {id: ard-case, name: "'Ard case", page: 93, vehicle_upgrade: true, summary: "The vehicle no longer counts as open-topped. Its access points and fire points are then as given in its own entry: Looted Wagon three fire points (one each side, one rear) and one rear access point; Battlewagon five fire points (two each side, one rear) and three access points (one each side, one rear).", see_also: [vehicles.open-topped]}
+  - {id: armour-plates, name: Armour plates, page: 93, vehicle_upgrade: true, summary: "A Crew Stunned result is treated as Crew Shaken.", see_also: [vehicles.damage-results]}
+  - {id: boarding-plank, name: Boarding plank, page: 93, vehicle_upgrade: true, summary: "One embarked Ork may make his close combat attacks against an enemy vehicle within 2\", exactly as if he had disembarked and charged, provided neither vehicle moved more than 12\".", see_also: [vehicles.assault]}
+  - {id: grabbin-klaw, name: "Grabbin' klaw", page: 93, vehicle_upgrade: true, summary: "At the start of the enemy Movement phase pick one enemy vehicle within 2\" of the klaw; on a D6 roll of 4+ it may not move this turn."}
+  - {id: grot-riggers, name: Grot riggers, page: 93, vehicle_upgrade: true, summary: "An Immobilised vehicle rolls a D6 in each Ork Shooting phase; on 4+ the result is cancelled and it may move again from the next turn.", see_also: [vehicles.damage-results]}
+  - {id: red-paint-job, name: Red paint job, page: 93, vehicle_upgrade: true, summary: "The vehicle moves 1\" further in the Movement phase with no penalty for the extra inch (a 13\" move counts as 12\").", see_also: [vehicles.movement]}
+  - {id: reinforced-ram, name: Reinforced ram, page: 93, vehicle_upgrade: true, summary: "The vehicle may Tank Shock, counts its front armour as 2 higher (maximum 14) against Death or Glory attacks, and may re-roll Dangerous Terrain tests.", see_also: [vehicles.tank-shock, vehicles.death-or-glory]}
+  - {id: stikkbomb-chucka, name: Stikkbomb chukka, printed_name: Stikkbomb chukka, page: 93, vehicle_upgrade: true, summary: "A unit that disembarks from the vehicle and charges in the same turn counts as having stikkbombs.", see_also: [assault.grenades]}
+  - {id: wrecker-ball, name: "Wreckin' ball", printed_name: "Wreckin' ball", page: 93, vehicle_upgrade: true, summary: "At the start of the Assault phase, on a D6 roll of 4+, one unengaged enemy unit within 2\" takes a Strength 9 hit. It cannot be used if the vehicle moved more than 12\" that turn.", note: "The printed sentence reads 'may use not use'; the intended meaning (may not be used) is taken."}
+
+  # ---- Named but not separately explained ----
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 102, summary: "Not explained in the codex; the rulebook's Dreadnought close combat weapon. Each one a Deff Dread carries beyond the first two adds +1 Attack (p. 102).", see_also: [vehicles.dreadnought-ccw]}

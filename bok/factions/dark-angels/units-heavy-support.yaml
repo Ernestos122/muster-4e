@@ -1,0 +1,16 @@
+# Dark Angels Heavy Support (Codex Dark Angels, p. 9). Every entry is "see Codex: Space Marines".
+# The vehicles (Whirlwind, Predators, Land Raider, Vindicator) are unchanged apart from Intractable,
+# which list_changes in faction.yaml applies to the whole army.
+units:
+  - id: devastator-squad
+    name: Dark Angels Devastator Squad
+    slot: Heavy Support
+    page: 9
+    inherits: devastator-squad
+    changes:
+      options_added:
+        - {id: deathwing-sergeant, kind: skill, who: {named: Sergeant}, points: 5, requires: {option: sergeant-honours}, gives_rule: da.stubborn, effect: "The Veteran Sergeant is stubborn and so is the squad he leads while he is alive", page: 9}
+      rules_added: [da.intractable, da.veteran-sergeants]
+    notes:
+      - As the parent entry, with two additions - Intractable applies, and a Veteran Sergeant (Terminator Honours) may join the Deathwing for +5 points, making himself and his squad stubborn while he lives.
+

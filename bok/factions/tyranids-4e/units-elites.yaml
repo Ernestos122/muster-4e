@@ -1,0 +1,48 @@
+# Tyranids Elites (Codex Tyranids 4th edition, printed p. 38). Numbers read from the page image and
+# checked against the p. 48 reference page.
+# Tyranid Warrior Broods (HQ or Elites, p. 37) are in units-hq.yaml; a Carnifex costing under 115 points
+# may be an Elites choice in games of 1,500 points or more (Shock Troops, units-heavy-support.yaml).
+units:
+  - id: lictors
+    name: Lictors
+    title: "Lictors (Codex Tyranids 4th ed.)"
+    slot: Elites
+    limit: "0-1"
+    page: 38
+    unit_type: infantry
+    profiles:
+      - {name: Lictor, points: 80, WS: 6, BS: 0, S: 6, T: 4, W: 2, I: 6, A: "2+1", Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 3, text: "1-3 Lictors as one Elites choice"}
+    deploys_as: independent models
+    equipment: [scything-talons, rending-claws, feeder-tendrils, flesh-hooks]
+    options: []
+    rules: [tyr4.secret-deployment, tyr4.lictor-stealth, tyr4.pheromone-trail, tyr4.non-scoring, usr.fearless, usr.hit-and-run, tyr4.biomorphs, tyr4.move-through-cover]
+    notes:
+      - Only one Lictors choice per army, so at most three Lictors. They need not be placed together and act independently of one another during the game.
+      - No options. The printed Attacks of 2+1 include the scything talons.
+      - "Loner: Lictors never capture table quarters, hold objectives or count as scoring units."
+      - Fearless, so they do not use Instinctive Behaviour.
+    unit_rules:
+      - id: tyr4.secret-deployment
+        title: Secret Deployment
+        page: 38
+        summary: Lictors always arrive by Deep Strike, whatever the mission, and must aim for a piece of area terrain. A Lictor may assault in the turn it arrives.
+        points:
+          - Landing in area terrain that counts as impassable does not destroy the Lictor; it is placed as normal.
+          - If the scatter would carry it outside the chosen terrain piece, place it as near to the indicated point as possible with its whole base inside that terrain.
+        see_also: [battle.mission-special-rules, movement.area-terrain]
+      - id: tyr4.lictor-stealth
+        title: Stealth (Lictor)
+        page: 38
+        summary: A Lictor always has a 5+ cover save, even in the open. When it really is in cover, that cover save is improved by 2, to a best of 2+ (3+ in woods or jungle, for example).
+        points:
+          - None of this applies in close combat, where it has only its 5+ armour save.
+        differs_from_core: "The rulebook's Stealth gives +1 to an existing cover save; this version gives a save in the open and +2 in cover."
+        see_also: [usr.stealth, shooting.cover-saves]
+      - id: tyr4.pheromone-trail
+        title: Pheromone Trail
+        page: 38
+        summary: For each Lictor in the army the Tyranid player may re-roll one Reserves roll each turn, whether or not that Lictor is on the table yet.
+        points:
+          - The re-roll cannot be used on a roll for Lictors.
+        see_also: [battle.mission-special-rules, core.re-rolls]

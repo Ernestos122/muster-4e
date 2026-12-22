@@ -1,0 +1,68 @@
+# Black Templars Troops (Codex Black Templars 4th ed, p. 37). All numbers read from page images
+# (options re-read at 250 dpi) and both profiles checked against the p. 48 summary.
+# The Crusader squad is the army's only Troops entry. `composition` and `applies_to` handle the two profiles.
+units:
+  - id: crusader-squad
+    name: Crusader Squad
+    slot: Troops
+    page: 37
+    unit_type: infantry
+    profiles:
+      - {name: Initiate, points: 16, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Neophyte, points: 10, WS: 3, BS: 3, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 7, Sv: "4+"}
+    size: {min: 5, max: 20, text: "5-10 Initiates, plus any number of Neophytes up to the number of Initiates"}
+    composition:
+      - {profile: Initiate, min: 5, max: 10}
+      - {profile: Neophyte, min: 0, max: 10, max_rule: "no more Neophytes than Initiates"}
+    equipment: []
+    equipment_note: Initiates and Neophytes each choose their basic weapons; see the first two options.
+    options:
+      - id: initiate-weapons
+        kind: choose
+        who: any
+        applies_to: Initiate
+        required: true
+        points: 0
+        choices: [{items: [bolt-pistol, close-combat-weapon]}, {items: [bolter]}]
+        note: Any mix of the two is allowed within the squad.
+      - id: neophyte-weapons
+        kind: choose
+        who: any
+        applies_to: Neophyte
+        required: true
+        points: 0
+        choices: [{items: [shotgun]}, {items: [bolt-pistol, close-combat-weapon]}]
+        note: Any mix of the two is allowed within the squad.
+      - id: heavy-or-combat-weapon
+        kind: swap
+        who: {models: 1}
+        applies_to: Initiate
+        choices:
+          - {items: [power-weapon, bolt-pistol], points: 10}
+          - {items: [power-fist, bolt-pistol], points: 15}
+          - {item: heavy-bolter, points: 5}
+          - {item: missile-launcher, points: 10}
+          - {item: multi-melta, points: 10}
+          - {item: lascannon, points: 15}
+          - {item: plasma-cannon, points: 20}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        applies_to: Initiate
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
+        note: "A different Initiate from the one above ('one other Initiate'). The plasma gun is printed at +6 points here, cheaper than the meltagun; read twice at 250 dpi."
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: crusader-seals, kind: add, who: all, applies_to: Initiate, takes: [crusader-seals], points_per_model: 2}
+    notes:
+      - Neophytes may not be given crusader seals. A seal carried by any model lets the whole unit re-roll its Righteous Zeal distance (p. 27).
+      - Grenades are bought for the entire squad, Neophytes included.
+      - Neophytes are not bound by the vows Suffer Not the Unclean to Live or Accept Any Challenge (pp. 24-25).
+      - The squad has no Sergeant and no Armoury access.
+      - Transport size limits count every model in the squad, Initiates and Neophytes.
+    transport:
+      - {unit: razorback, requires: {size_max: 6}}
+      - {unit: rhino, requires: {size_max: 10}}
+      - {unit: land-raider-crusader, requires: {size_max: 15}}
+      - {unit: drop-pod, requires: {size_max: 10}}
+    rules: [usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity, bt4.mixed-armour, usr.mixed-armour, bt4.drop-pod-assault]

@@ -1,0 +1,34 @@
+# Jungle battlefields (Codex Catachans, p. 18). Plain-words summary of the terrain set-up method.
+# The rules for fighting in jungle (pp. 19-21) are in faction.yaml: cat.jungle.*, cat.ambush, cat.booby-traps.
+# This is a terrain generator, not a mission; any mission may be played on the table it produces.
+scenario:
+  id: cat.jungle-battlefield
+  name: Jungle battlefield
+  kind: terrain
+  page: 18
+  summary: Cover between half and nine tenths of the table with jungle and mark clearly where it ends. Everything that is not a placed feature or a trail counts as jungle.
+  setup:
+    - Mark the jungle's edge with lichen, pebbles, string or chalk, or lay cloth or paper under the jungle areas.
+    - "Features may be generated at random: one roll on the table below for each 12\" of the table's longest edge. Players take turns to roll and to place the feature anywhere on the table."
+    - The rulebook's ordinary terrain methods may be used in place of the generator.
+    - After all features are down, players take turns to pick a feature and lay the trails that run from it.
+  terrain_generator:
+    roll: 2D6
+    rows:
+      - {roll: 2, feature: Dangerous Terrain, detail: "Up to 12\" across. Roll a D6 for its kind: 1 Marshes, 2 Thermotropic Vines, 3 Venus Mantrap, 4 Spitting Cactus or Strangle Vines, 5 Carnivore Lair, 6 Boiling Mud or Tar Pits. Their rules are in the Deathworld Terrain Generator of the 3rd edition rulebook (p. 128)."}
+      - {roll: 3, feature: Settlement, detail: "2-4 buildings with up to 12\" of adjoining walls or fences.", trails: D3}
+      - {roll: 4, feature: Stream, detail: "Flows on from one table edge and off at another. At least one ford along its length, crossed as normal ground.", trails: "One in each direction from the ford"}
+      - {roll: 5, feature: Clearing, detail: "12\" across. Or add a 6\" belt clear of jungle around an existing settlement.", trails: D3}
+      - {roll: 6, feature: Hill, detail: "Covered in jungle (cat.jungle.hills)."}
+      - {roll: 7, feature: Clearing, detail: "As for a roll of 5.", trails: D3}
+      - {roll: 8, feature: Barren Hill, detail: "Bare of vegetation, so clear of jungle (cat.jungle.hills)."}
+      - {roll: 9, feature: Clearing, detail: "As for a roll of 5.", trails: D3}
+      - {roll: 10, feature: Road, detail: "About 4\" wide. Enters from a table edge and either leaves by another edge or ends at a settlement or clearing. Crosses a stream or ravine by a bridge or ford."}
+      - {roll: 11, feature: Ravine, detail: "Starts at a table edge; 12-24\" long and 1-6\" wide. Impassable, except by a single fallen tree halfway along that counts as difficult terrain. Roll a D6 for each model crossing the tree: on a 1 it falls and is removed.", trails: "One in each direction from the crossing"}
+      - {roll: 12, feature: Overgrown Ruins, detail: "Up to 12\" of adjoining broken walls or fences. Difficult terrain."}
+  trails:
+    - Trails are 2" wide and count as clear terrain.
+    - Each runs from its feature to a table edge, to another feature or to another trail, is 12-36" long and must end somewhere different from the others.
+    - The canopy covers them. Models on hills cannot see into a trail; a model on the same level can see along a trail but not down into it.
+  see_also: [battle.terrain, cat.jungle.terrain, cat.jungle.hills, movement.difficult-terrain]
+  note: "The Dangerous Terrain sub-table points to p. 128 of the 3rd edition rulebook, which is not part of the 4th edition core rules; the 4th edition Dangerous Terrain test (movement.dangerous-terrain) is the nearest stand-in."

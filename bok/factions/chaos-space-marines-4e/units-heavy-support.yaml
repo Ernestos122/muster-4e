@@ -1,0 +1,160 @@
+# Chaos Space Marines Heavy Support (Codex Chaos Space Marines 4th ed., army list pp. 100-101; unit pages
+# 26, 35, 41, 43-44). All numbers read from the page images and checked against the p. 104 Summary.
+# Extra fields: `invulnerable` on a profile; `upgrade_cost` on a champion profile.
+_pintle: &pintle [{item: pintle-twin-linked-bolter, points: 5}, {item: pintle-combi-weapon, points: 10}, {item: havoc-launcher, points: 15}]
+units:
+  - id: chaos-havocs
+    name: Chaos Havocs
+    title: "Chaos Havocs (Codex Chaos Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 100
+    rules_page: 26
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Havoc, printed_name: Chaos Havocs, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, upgrade_of: Chaos Havoc, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 20}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, close-combat-weapon, bolter]
+    options:
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15}
+      - {id: champion-bolter, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, gives_up: [bolter], choices: [{item: twin-linked-bolter, points: 5}, {item: combi-weapon, points: 10}]}
+      - {id: champion-plasma-pistol, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: champion-meltabombs, kind: add, who: {named: Aspiring Champion}, requires: {option: champion}, takes: [meltabombs], points: 5}
+      - {id: champion-ccw, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, gives_up: [close-combat-weapon], choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]}
+      - id: icon
+        kind: add
+        who: {models: 1}
+        text: One model may carry one Icon
+        choices: [{item: icon-of-chaos-glory, points: 10}, {item: icon-of-slaanesh, points: 20}, {item: icon-of-khorne, points: 30}, {item: icon-of-nurgle, points: 50}, {item: icon-of-tzeentch, points: 40}]
+      - id: heavy-weapons
+        kind: swap
+        who: {models: 4}
+        gives_up: [bolter]
+        text: "Up to four Havocs may swap the bolter for a heavy or special weapon."
+        choices: [{item: lascannon, points: 35}, {item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: heavy-bolter, points: 15}, {item: plasma-gun, points: 15}, {item: meltagun, points: 10}, {item: flamer, points: 5}]
+    transport:
+      - {unit: chaos-rhino}
+    rules: [csm4.icons-and-deep-strike]
+    notes:
+      - "The Summary (p. 104) has no separate Havoc line; the profile is the Chaos Space Marine's."
+
+  - id: obliterator-cult
+    name: Obliterator Cult
+    title: "Obliterator Cult (Codex Chaos Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 100
+    rules_page: 35
+    unit_type: infantry
+    profiles:
+      - {name: Obliterator, points: 75, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 9, Sv: "2+", invulnerable: "5+"}
+    size: {min: 1, max: 3}
+    equipment: [power-fist, obliterator-weapons]
+    options: []
+    rules: [usr.fearless, usr.slow-and-purposeful, csm4.obliterator-weapons, csm4.icons-and-deep-strike]
+    unit_rules:
+      - id: csm4.obliterator-weapons
+        title: Obliterator Weapons
+        page: 35
+        summary: In each Shooting phase Obliterators fire one weapon from their list, and the whole squad must choose the same one.
+        points:
+          - "Lascannon, multi-melta, plasma cannon, twin-linked plasma gun, twin-linked meltagun or twin-linked flamer."
+        weapons: [lascannon, multi-melta, plasma-cannon, twin-linked-plasma-gun, twin-linked-meltagun, twin-linked-flamer]
+    notes:
+      - "Deep Strike is a printed special rule; within 6\" of an Icon they do not scatter (p. 81)."
+      - Each has a single power fist.
+      - Obliterators cannot ride in a Chaos Rhino or Chaos Land Raider.
+
+  - id: chaos-predator
+    name: Chaos Predator
+    title: "Chaos Predator (Codex Chaos Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 100
+    rules_page: 43
+    unit_type: vehicle
+    vehicle: {points: 70, front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+    equipment: [autocannon, smoke-launchers, searchlight]
+    options:
+      - {id: turret-lascannon, kind: swap, gives_up: [autocannon], takes: [twin-linked-lascannon], points: 35, text: "Upgrade the turret autocannon to a twin-linked lascannon."}
+      - id: sponsons
+        kind: add
+        text: Side sponsons (a pair)
+        choices: [{item: heavy-bolter, points: 30, count: 2}, {item: lascannon, points: 60, count: 2}]
+      - {id: dozer-blade, kind: add, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+      - {id: daemonic-possession, kind: add, takes: [daemonic-possession], points: 20}
+      - {id: dirge-caster, kind: add, takes: [dirge-caster], points: 5}
+      - {id: pintle-weapon, kind: add, text: One pintle-mounted weapon, choices: *pintle}
+    rules: [vehicles.types]
+    notes:
+      - The autocannon is turret-mounted.
+
+  - id: chaos-vindicator
+    name: Chaos Vindicator
+    slot: Heavy Support
+    page: 101
+    rules_page: 43
+    unit_type: vehicle
+    vehicle: {points: 125, front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+    equipment: [demolisher-cannon, smoke-launchers, searchlight, dozer-blade]
+    options:
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+      - {id: daemonic-possession, kind: add, takes: [daemonic-possession], points: 20}
+      - {id: dirge-caster, kind: add, takes: [dirge-caster], points: 5}
+      - {id: pintle-weapon, kind: add, text: One pintle-mounted weapon, choices: *pintle}
+    rules: [vehicles.types, weapons.ordnance]
+    notes:
+      - The Demolisher cannon is hull-mounted; the dozer blade is standard.
+
+  - id: chaos-defiler
+    name: Chaos Defiler
+    title: "Chaos Defiler (Codex Chaos Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 101
+    rules_page: 41
+    unit_type: vehicle
+    vehicle: {points: 150, front: 12, side: 12, rear: 10, BS: 3, WS: 3, S: 6, I: 3, A: 3, type: [walker]}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon, battle-cannon, reaper-autocannon, twin-linked-heavy-flamer, daemonic-possession, smoke-launchers, searchlight]
+    options:
+      - id: replace-heavy-flamer
+        kind: swap
+        gives_up: [twin-linked-heavy-flamer]
+        choices: [{item: defiler-close-combat-arm, points: 0, effect: "+1 Attack"}, {item: havoc-launcher, points: 5}]
+      - id: replace-reaper-autocannon
+        kind: swap
+        gives_up: [reaper-autocannon]
+        choices: [{item: twin-linked-heavy-bolter, points: 0}, {item: defiler-close-combat-arm, points: 0, effect: "+1 Attack"}, {item: twin-linked-lascannon, points: 20}]
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, usr.fleet, weapons.ordnance]
+    notes:
+      - "It has two Dreadnought close combat weapons; the extra Attack for the pair is already in A 3."
+      - "Daemonic Possession is standard: it ignores Crew Shaken and Crew Stunned, and its BS of 3 already reflects the upgrade."
+      - "With both guns swapped for close combat arms it has 5 Attacks."
+      - "The option line says 'the heavy flamer' for what the wargear list calls a twin-linked heavy flamer."
+      - It has no access to the other vehicle upgrades.
+
+  - id: chaos-land-raider
+    name: Chaos Land Raider
+    title: "Chaos Land Raider (Codex Chaos Space Marines 4th ed.)"
+    slot: Heavy Support
+    page: 101
+    rules_page: 44
+    unit_type: vehicle
+    vehicle: {points: 220, front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 10, fire_points: 0, access_points: "3: front access ramp and a hatch on each side of the hull"}
+    equipment: [twin-linked-lascannon, twin-linked-lascannon, twin-linked-heavy-bolter, smoke-launchers, searchlight]
+    options:
+      - {id: dozer-blade, kind: add, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, takes: [extra-armour], points: 15}
+      - {id: daemonic-possession, kind: add, takes: [daemonic-possession], points: 20}
+      - {id: dirge-caster, kind: add, takes: [dirge-caster], points: 5}
+      - {id: pintle-weapon, kind: add, text: One pintle-mounted weapon, choices: *pintle}
+    rules: [vehicles.types, vehicles.transports, csm4.assault-vehicle]
+    unit_rules:
+      - id: csm4.assault-vehicle
+        title: Assault Vehicle
+        page: 44
+        summary: Models that disembark from a Chaos Land Raider may assault in the same turn.
+        see_also: [vehicles.embarking]
+    notes:
+      - "Two sponson-mounted twin-linked lascannons and one hull-mounted twin-linked heavy bolter."
+      - "Carries ten models; a model in Terminator armour counts as two. Obliterators and Summoned Daemons cannot be carried."
+      - "Also the dedicated transport of a Chaos Terminator squad (p. 94); bought that way it uses no Heavy Support choice."
+      - "No fire points: the top hatches are for the crew."

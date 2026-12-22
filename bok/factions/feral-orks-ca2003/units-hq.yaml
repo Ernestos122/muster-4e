@@ -1,0 +1,86 @@
+# Feral Orks HQ (Chapter Approved 2003, pp. 6-7). All numbers read from page images.
+# `page` is the printed page of the annual.
+# Extra fields are the parent's (../orks/units-hq.yaml): composition, upgrade_cost, groups (restricted
+# Armoury groups the model may also choose from), required, not_for. Added here: printed_header_points.
+# "armoury" always means the Feral Ork Armoury in this folder, never the parent's.
+units:
+  - id: warboss
+    name: Warboss
+    title: "Warboss (Chapter Approved 2003)"
+    slot: HQ
+    limit: "1"
+    limit_unclear: true
+    limit_note: "No number is printed. The parent requires one Warboss per army and the same is assumed here (fo.call.warboss-limit)."
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Warboss, points: 60, WS: 5, BS: 2, S: 5, T: 4, W: 3, I: 4, A: 4, Ld: 9, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all, groups: [Warboss, "Warboss & Nobz", "Warboss and bodyguard"], wargear_points_cap: 60}
+      - {id: bodyguard, kind: retinue, choices: [{unit: warboss-bodyguard}]}
+    rules: [characters.types, ork.bodyguard, ork.mob-rule, ork.power-of-the-waaagh, fo.characters]
+    notes:
+      - Same profile and price as the parent Warboss. His wargear limit is 60 points, not the parent's 80.
+      - Without a Bodyguard he is an independent character. With one, he and the Bodyguard are a single unit that uses one HQ choice.
+      - Only he may take the power claw and the Super Cyboar.
+      - A mounted Warboss (Boar, Cyboar or Super Cyboar) counts as cavalry and forces his Bodyguard to be mounted as well.
+
+  - id: warboss-bodyguard
+    name: Warboss's Bodyguard
+    title: "Warboss's Bodyguard (Chapter Approved 2003)"
+    slot: HQ
+    uses_slot: false
+    slot_note: Taken with the Warboss; part of his HQ choice and one unit with him.
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Nob, points: 20, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+      - {name: Pigdok, points: 10, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 12, text: "5-10 Nobz, plus up to 2 Pigdoks"}
+    composition:
+      - {profile: Nob, min: 5, max: 10}
+      - {profile: Pigdok, min: 0, max: 2}
+    equipment: []
+    options:
+      - {id: nobz-armoury, kind: armoury, who: any, applies_to: Nob, groups: ["Warboss & Nobz", "Warboss and bodyguard"]}
+      - {id: pigdoks-armoury, kind: armoury, who: any, applies_to: Pigdok, groups: [Pigdok, "Warboss and bodyguard"]}
+    rules: [ork.bodyguard, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh, fo.pigdoks, fo.characters]
+    mount_rules:
+      - {if: "Warboss has a Boar, Cyboar or Super Cyboar", then: "Every model of the Bodyguard must have a Boar or Cyboar"}
+      - {if: "Warboss has a Super Cyboar", then: "Every Nob in the unit must have a Cyboar"}
+      - {if: "Any model takes a Cyboar", then: "The Bodyguard must include at least one Pigdok"}
+    notes:
+      - No starting weapons are listed; everything is bought from the Feral Ork Armoury.
+      - Pigdoks take the place of the parent's Mekboyz and Mad Doks. There is no transport option.
+      - Each Pigdok may try to dope one unit before the game (fo.pigdoks) and may buy Grot Styboyz.
+      - The article says 'his Bodyguards must also be mounted on Boars or Cyboars'; whether that covers the Pigdoks is not spelled out, and it is read here as the whole unit.
+
+  - id: wyrdboy
+    name: Wyrdboy
+    title: "Wyrdboy (Chapter Approved 2003)"
+    slot: HQ
+    limit: "0-1"
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Wyrdboy, points: 50, note: "Heading and table both read 50 in this printing", WS: 3, BS: 3, S: 3, T: 4, W: 2, I: 3, A: 1, Ld: 8, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    psyker: true
+    powers: [psychic-vomit, gorkll-get-em]
+    options:
+      - {id: armoury, kind: armoury, who: all, groups: [Wyrdboy]}
+      - id: minderz
+        kind: retinue
+        who: all
+        takes_models_from: {unit: brutes, min: 2, max: 5, requires_unit_size_min: 10}
+        points: 0
+        note: "If the army has a Brute mob of 10 or more, 2-5 of its Brutes may be detached to form a unit with the Wyrdboy. Not Brutes with upgraded weapons, and not the Brute Nob."
+    rules: [characters.types, fo.wyrdboyz, characters.psychic-powers]
+    notes:
+      - Without Minderz he is an independent character, but one that must test for Last Man Standing each turn while on his own (fo.wyrdboyz).
+      - With Minderz he is not an independent character. The Minderz are paid for as part of their Brute mob.
+      - He may take 'any equipment allowed for Wyrdboyz'; the Wyrdboy stikk is the one item reserved for him.
+      - The article does not say whether the Brute mob may fall below five models after detaching Minderz.

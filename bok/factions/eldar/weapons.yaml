@@ -1,0 +1,53 @@
+# Eldar ranged weapons (Codex Eldar summary, p. 5, checked against the wargear entries on pp. 34-35).
+# All profiles read from the page images. "Guess" ranges are written in the 4th edition form (G = barrage).
+page: 5
+ranged:
+  - {id: shuriken-pistol, name: Shuriken pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: shuriken-catapult, name: Shuriken catapult, range: 12, S: 4, AP: 5, type: Assault 2}
+  - {id: shuriken-cannon, name: Shuriken cannon, range: 24, S: 6, AP: 5, type: Heavy 3}
+  - {id: death-spinner, name: Death spinner, range: 12, S: 6, AP: "-", type: Rapid Fire}
+  - {id: exarch-death-spinner, name: Exarch death spinner (paired), range: 12, S: 6, AP: "-", type: Assault 2, note: "A Warp Spider Exarch with a second death spinner (p. 9)."}
+  - {id: fusion-gun, name: Fusion gun, range: 12, S: 6, AP: 1, type: Assault 1, traits: [weapons.melta], wargear_page: 34}
+  - {id: firepike, name: Firepike, range: 18, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], wargear_page: 34}
+  - {id: wraithcannon, name: Wraithcannon, range: 12, S: X, AP: 1, type: Assault 1, special: true, page: 36, note: "No Strength: wounds on 4+ (6 is instant death); against vehicles a D6 roll of 4 glances and 5-6 penetrates. See wargear.yaml."}
+  - {id: ranger-long-rifle, name: Ranger long rifle, range: 36, S: X, AP: 6, type: Heavy 1, traits: [weapons.sniper, weapons.pinning], rule: "A to-hit roll of 6 makes that shot AP 1.", wargear_page: 35}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1}
+  - {id: scatter-laser, name: Scatter laser, range: 36, S: 6, AP: 6, type: Heavy D6, special: true, note: "Marked in the summary as having extra rules, but the codex has no wargear entry for it on the pages in the scan."}
+  - id: eldar-missile-launcher
+    name: Eldar missile launcher
+    wargear_page: 34
+    modes:
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+      - {name: Plasma, range: 48, S: 4, AP: 4, type: Heavy 1, traits: [weapons.blast, weapons.pinning]}
+  - {id: bright-lance, name: Bright lance, range: 36, S: 8, AP: 2, type: Assault 1, traits: [weapons.lance], wargear_page: 34, printed_check: "Printed as Assault 1 on both p. 5 and p. 34. The 4th edition rulebook's lance example (p. 32) gives the bright lance as Heavy 1, Lance."}
+  - {id: starcannon, name: Starcannon, range: 36, S: 6, AP: 2, type: Heavy 3, wargear_page: 35, note: "Plasma weapon that never overheats."}
+  - {id: lasblaster, name: Lasblaster, range: 24, S: 3, AP: 6, type: Assault 2, wargear_page: 34}
+  - {id: hawks-talon, name: Hawk's Talon, range: 24, S: 4, AP: 6, type: Assault 3, wargear_page: 34}
+  - {id: prism-cannon, name: Prism cannon, range: 60, S: 9, AP: 2, type: Heavy 1, traits: [weapons.blast], wargear_page: 35}
+  - {id: pulse-laser, name: Pulse laser, range: 48, S: 8, AP: 2, type: Heavy D3, wargear_page: 35, note: "Not in the p. 5 summary; profile from p. 35. Roll the D3 each time it fires."}
+  - {id: d-cannon, name: D-cannon (distort cannon), range: G24, S: 10, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.barrage], printed_range: "Guess 24\"", wargear_page: 34, rule: "Hits on vehicles use the Ordnance damage tables."}
+  - {id: shadow-weaver, name: Shadow weaver, range: G48, S: 6, AP: "-", type: Heavy 1, traits: [weapons.blast, weapons.barrage, weapons.pinning], printed_range: "Guess 48\"", wargear_page: 35}
+  - {id: vibro-cannon, name: Vibro cannon, range: 36, S: 4, AP: "-", type: Heavy 1, special: true, page: 36, note: "Hits D6 times every unit on the line to its target point; +1 Strength per extra cannon in the battery. See wargear.yaml."}
+  - {id: reaper-launcher, name: Reaper launcher, range: 48, S: 5, AP: 3, type: Heavy 2}
+  - {id: laser-lance, name: Laser lance, range: "n/a", S: 5, AP: 5, type: Assault 1, wargear_page: 35, note: "Fired in the Assault phase as the unit charges; see wargear.yaml. Not in the p. 5 summary."}
+  - {id: singing-spear, name: Singing spear (thrown), range: 12, S: Special, AP: "n/a", type: Assault 1, wargear_page: 35, note: "Always wounds on 2+; see wargear.yaml. Not in the p. 5 summary."}
+ordnance: []
+twin_linked_variants: [twin-linked-shuriken-catapults, twin-linked-shuriken-cannons, twin-linked-scatter-lasers, twin-linked-eldar-missile-launchers, twin-linked-bright-lances, twin-linked-starcannons]   # base profile plus weapons.twin-linked
+no_profile_in_scan:      # weapons named in unit entries whose rules were on the missing pp. 36-37
+  - {id: web-of-skulls, name: Web of Skulls, range: 24, S: 4, AP: 5, type: Assault 1, special: true, page: 36, note: "Keeps hitting until a miss or four hits; a power weapon in close combat. See wargear.yaml."}
+  - {id: wailing-doom, name: The Wailing Doom, note: "No profile or rule in this codex; see wargear.yaml."}
+  - {id: swooping-hawk-grenade-pack, name: Swooping Hawk grenade pack, S: 4, AP: 5, type: Large Blast, placeholder: true, provisional: true, basis: "bok: eldar-4e weapons.yaml", needs: "see wargear.yaml", traits: [weapons.large-blast]}
+close_combat:          # "core" names a row of the rulebook table assault.special-attacks; codex effects are in wargear.yaml
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: chainsword, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: witch-blade, core: "Witchblade", note: "Codex text (p. 36): wounds on 2+, armour saves as normal, triples Strength against vehicle armour. See wargear.yaml; where the 4th edition rulebook entry differs, the rulebook wins."}
+  - {id: biting-blade, core: "Close combat weapon", note: "Extra effect in wargear.yaml"}
+  - {id: scorpions-claw, core: "Power fist or claw", note: "Also fires as a shuriken catapult; see wargear.yaml"}
+  - {id: executioner, core: "Power weapon", note: "+2 Strength, two-handed; see wargear.yaml"}
+  - {id: diresword, core: "Power weapon", note: "Extra effect in wargear.yaml"}
+  - {id: powerblades, core: "Power weapon", note: "+1 Attack; see wargear.yaml"}
+  - {id: singing-spear, core: null, note: "Two-handed in close combat; see wargear.yaml"}
+  - {id: laser-lance, core: null, note: "Strength 5 in close combat; see wargear.yaml"}
+  - {id: mandiblaster, core: null, note: "Extra close combat attack; see wargear.yaml"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}

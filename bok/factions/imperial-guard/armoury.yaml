@@ -1,0 +1,83 @@
+# Imperial Guard Armoury (Codex Imperial Guard, p. 34) and vehicle upgrades (p. 36). Read from the page images.
+# `only` lists who may take a restricted item. "Officers" means Heroic Senior, Senior and Junior Officers,
+# plus the models whose entries say they may pick 'Officer only' items: Commissars, the Hardened Veteran
+# Sergeant, Kell and Last Chancer specialists. Priests and the Ogryn Bone 'ead are expressly not Officers.
+page: 34
+rules:
+  max_weapons: 2
+  max_two_handed: 1
+  wargear_points_cap: {senior_officer: 100, other: 50}   # per model; weapons do not count toward it
+  wargear_points_cap_exceptions:
+    - {who: Last Chancer specialist, cap: 15, page: 54}
+  no_duplicate_items: true
+  no_duplicate_exception: A model may carry more than one master-crafted weapon.
+  must_be_modelled: true
+  notes:
+    - Only the 15-point master-crafting upgrade counts toward the wargear cap, not the weapon's own price.
+    - The full cost of an Enginseer's Servitors counts toward his 50-point cap (Q&A).
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 1}
+  - {id: plasma-pistol, name: Plasma pistol, points: 10}
+  - {id: power-fist, name: Power fist, points: 20, only: [Officers]}
+  - {id: power-weapon, name: Power weapon, points: 5, only: [Officers, Priests, Rough Rider Sergeants, Storm Trooper Sergeants]}
+  - {id: force-weapon, name: Force weapon, points: 25, only: [Sanctioned Psyker]}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 1}
+  - {id: eviscerator, name: Eviscerator, points: 25, only: [Priests]}
+  - {id: shotgun, name: Shotgun, points: 1}
+  - {id: storm-bolter, name: Storm bolter, points: 5}
+
+wargear:
+  - {id: bionics, name: Bionics, points: 5}
+  - {id: carapace-armour, name: Carapace armour, points: 5}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: holy-relic, name: Holy relic, points: 30, only: [Priests], one_per_army: true}
+  - {id: honorifica-imperialis, name: Honorifica Imperialis, points: 25, one_per_army: true}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: macharian-cross, name: Macharian cross, points: 20, only: [Officers]}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 15}
+  - {id: medallion-crimson, name: Medallion Crimson, points: 15}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: purity-seals, name: Purity seals, points: 5, only: [Priests]}
+  - {id: refractor-field, name: Refractor field, points: 15, only: [Officers, Enginseers]}
+  - {id: regimental-standard, name: Regimental standard, points: 20, only: [Standard Bearer], note: "Kell's entry (p. 50) speaks of 'the one regimental banner allowed in the army'; the Armoury itself prints no per-army limit."}
+  - {id: rosarius, name: Rosarius, points: 25, only: [Priests]}
+  - id: servitor
+    name: Servitor
+    points: varies
+    only: [Enginseer]
+    max_per_model: 4
+    types:                      # p. 35; profiles are in units-elites.yaml (techpriest-enginseers)
+      - {type: Technical Servitor, points: 10}
+      - {type: Combat Servitor, points: 25}
+      - {type: Gun Servitor, points: 10, plus_weapon: [{item: heavy-bolter, points: 15}, {item: multi-melta, points: 25}, {item: plasma-cannon, points: 35, max_per_enginseer: 1}]}
+  - {id: signum, name: Signum, points: 15, only: [Enginseer]}
+  - {id: surveyor, name: Surveyor, points: 2}
+  - {id: trademark-item, name: Trademark item, points: 10, only: [Officers]}
+
+# Sold only through unit entries, never from the Armoury lists (prices are in the unit options).
+unit_only_items: [vox-caster, master-vox, company-standard, medi-pack, targeter, demolition-charge, hunting-lance]
+
+vehicle_upgrades:
+  page: 36
+  rules:
+    no_duplicate_upgrades: true
+    max_pintle_weapons: 1
+    must_be_modelled: true
+    not_for_sentinels: [mine-sweeper, pintle-storm-bolter, pintle-heavy-stubber, track-guards]
+  items:
+    - {id: armoured-crew-compartment, name: Armoured crew compartment, points: 20, points_sentinel: 15, requires: open-topped}
+    - {id: camo-netting, name: Camo netting, points: 1}
+    - {id: extra-armour, name: Extra armour, points: 5}
+    - {id: hunter-killer-missile, name: Hunter-killer missile, points: 10}
+    - {id: improved-comms, name: Improved comms, points: 20}
+    - {id: mine-sweeper, name: Mine sweeper, points: 5, not_for: [sentinel-squadron]}
+    - {id: pintle-storm-bolter, name: Pintle storm bolter, points: 10, not_for: [sentinel-squadron]}
+    - {id: pintle-heavy-stubber, name: Pintle heavy stubber, points: 12, not_for: [sentinel-squadron]}
+    - {id: rough-terrain-modification, name: Rough terrain modification, points: 5}
+    - {id: searchlight, name: Searchlight, points: 1}
+    - {id: smoke-launchers, name: Smoke launchers, points: 3}
+    - {id: track-guards, name: Track guards, points: 10, not_for: [sentinel-squadron]}

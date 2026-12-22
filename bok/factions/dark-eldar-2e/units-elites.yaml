@@ -1,0 +1,149 @@
+# Dark Eldar Elites (Codex Dark Eldar, second printing, pp. 8-9). All numbers read from page images and checked against the p. 13 summary.
+# See units-hq.yaml for the extra fields used (points_is_upgrade, composition, not_for, gives_up_not_stated, unlocks, army_variant).
+# In a Wych Cult army (de.wych-cult) Wyches are Troops and Grotesques may not be used; `slot` below is the Kabal army's slot.
+units:
+  - id: grotesques
+    name: Grotesques
+    title: "Grotesques (Codex Dark Eldar 2nd printing)"
+    slot: Elites
+    page: 8
+    army_variant: de.variant.kabal
+    unit_type: infantry
+    profiles:
+      - {name: Grotesque, points: 15, WS: 4, BS: 0, S: 4, T: 3, W: 2, I: 3, A: 2, Ld: 5, Sv: "-", save_note: "Printed as 'none' in the entry and 'n/a' in the summary"}
+    size: {min: 3, max: 10, text: "3-10 Grotesques"}
+    equipment: []                  # "Weapons: None"
+    options: []
+    transport:
+      - {unit: raider, points: 55, requires: {with: independent-character}}
+    rules: [de.stupid, usr.feel-no-pain, de.grotesque-feel-no-pain, de.terrifying-opponent]
+    unit_rules:
+      - id: de.stupid
+        title: Stupid
+        summary: Unless an independent character is with them, Grotesques must pass a Leadership test in order to move in the Movement phase. No test is needed to make an assault move.
+        see_also: [core.leadership-test]
+      - id: de.grotesque-feel-no-pain
+        title: Feel No Pain (codex wording)
+        summary: As printed, Grotesques ignore every shooting hit whose Strength is less than twice their Toughness, so only Strength 6 or more affects them - and a ranged hit that does affect them kills outright. Close combat hits work normally.
+        points:
+          - "This is not the 4th edition Feel No Pain (a 4+ roll to ignore each wound, none against instant death or armour-ignoring close combat attacks). Under the project convention the rulebook version, usr.feel-no-pain, is the definitive one."
+          - Per the Q&A, damage that is rolled as a fixed 4+ rather than by Strength (for example a crashing Raider) costs a Grotesque one wound.
+        see_also: [usr.feel-no-pain, shooting.instant-death]
+      - id: de.terrifying-opponent
+        title: Terrifying Opponent
+        summary: An enemy beaten by Grotesques in close combat falls back automatically, with no Morale check.
+        see_also: [assault.loser-morale, morale.fall-back]
+    notes:
+      - May not use Fleet of Foot.
+      - A Raider (+55 points) is only available when an independent character, bought as a separate HQ choice, accompanies the squad; he must be with them for them to embark or disembark.
+      - Not available to an army led by a Wych Lord.
+
+  - id: mandrakes
+    name: Mandrakes
+    title: "Mandrakes (Codex Dark Eldar 2nd printing)"
+    slot: Elites
+    page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Mandrake, points: 15, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5-10 Mandrakes"}
+    equipment: [splinter-pistol, close-combat-weapon]
+    options: []
+    rules: [de.fleet-of-foot, de.shadow-skinned, de.hidden-deployment]
+    unit_rules:
+      - id: de.shadow-skinned
+        title: Shadow-skinned
+        summary: Mandrakes always count as being in cover, even in the open, which gives them a 5+ cover save. In an assault they count as in cover too, so they strike first unless the attackers have frag grenades. Against attacks that ignore cover they use their ordinary 5+ armour save.
+        points:
+          - When they really are in cover they add +2 to that cover's normal save (the book's example is a 3+ save in woods or rubble).
+        see_also: [shooting.cover-saves, assault.cover, assault.grenades]
+      - id: de.hidden-deployment
+        title: Hidden Deployment
+        summary: Mandrakes always start on the table, even when the mission would put them in reserve. Instead of the squad, place three Mandrake models (whatever the squad's size) separately, anywhere the mission's deployment rules allow; one of them marks where the squad really is, and the player need not decide which until it is revealed.
+        points:
+          - Until revealed, the enemy cannot shoot, assault or otherwise attack the markers, and the markers do not affect the enemy - no crossfire, no blocking line of sight.
+          - A hidden marker may only move up to 6" in the Movement phase. It does nothing else and may not use Fleet of Foot.
+          - The squad may be revealed at the start of any phase of the Dark Eldar player's own turn, and must be revealed by the end of the third turn.
+          - To reveal, pick one marker, remove the other two and place the rest of the squad within 4" of the one chosen. From then on the squad follows the normal rules and cannot hide again.
+        see_also: [battle.deployment]
+    notes:
+      - No character upgrade, no options and no Raider.
+
+  - id: wyches
+    name: Wyches
+    title: "Wyches (Codex Dark Eldar 2nd printing)"
+    slot: Elites
+    slot_by_variant: {de.variant.kabal: Elites, de.variant.wych-cult: Troops}
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Wych, points: 12, printed_name: Wyches, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Wych Succubus, points: 8, points_is_upgrade: true, upgrade_of: Wych, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 8, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5-20 Wyches"}
+    equipment: [splinter-pistol, close-combat-weapon]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        not_for: character
+        gives_up: []
+        gives_up_not_stated: true
+        choices: [{item: shredder, points: 10}, {item: blaster, points: 5}]
+      - {id: plasma-grenades, kind: add, who: all, takes: [plasma-grenades], points_per_model: 1}
+      - {id: haywire-grenades, kind: add, who: all, takes: [haywire-grenades], points_per_model: 4}
+      - {id: wych-weapons, kind: add, who: all, takes: [wych-weapons], points_per_model: 1}
+      - {id: succubus, kind: upgrade, who: {models: 1}, becomes: Wych Succubus, points: 8, unlocks: armoury}
+    transport:
+      - {unit: raider, points: 55, requires: {size_max: 10}}
+    rules: [de.fleet-of-foot, de.combat-drugs, de.dodge, de.wych-weapons, de.squad-upgrades]
+    notes:
+      - "Wych weapons are bought for the whole squad at +1 point per model. Models still count as carrying a splinter pistol and close combat weapon, or their shredder or blaster."
+      - "Plasma grenades cost +1 point per model here; the Armoury and the Dark Eldar Retinue charge 2. Printed that way."
+      - The Succubus has a splinter pistol and close combat weapon and may add equipment from the Armoury.
+      - "Dodge: 4+ invulnerable save while fighting in an assault; 6+ armour save against shooting."
+      - Having any Wych squad in the army unlocks one Warp Beast pack; a Wych Lord's army gets one pack per Wych squad.
+      - Troops in an army led by a Wych Lord.
+      - A Wych Lord's Retinue is 5-10 of these Wyches; see wych-retinue in units-hq.yaml.
+
+  - id: warp-beast-pack
+    name: Warp Beast Pack
+    title: "Warp Beast Pack (Codex Dark Eldar 2nd printing)"
+    slot: Elites
+    slot_note: Does not use up an Elites choice. Available only if the army includes at least one squad of Wyches.
+    slot_free: true
+    limit: "0-1"
+    limit_by_variant: {de.variant.kabal: "0-1", de.variant.wych-cult: "one per Wych squad in the army"}
+    requires: {army_has: wyches}
+    page: 9
+    unit_type: beasts-cavalry
+    profiles:
+      - {name: Warp Beast, points: 12, WS: 4, BS: 0, S: 4, T: 3, W: 1, I: 5, A: 3, Ld: 3, Sv: "6+"}
+      - {name: Beastmaster, points: 15, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 1, Ld: 8, Sv: "6+"}
+    size: {min: 4, max: 6, text: "A Beastmaster and 3-5 Warp Beasts"}
+    composition:
+      - {profile: Beastmaster, min: 1, max: 1}
+      - {profile: Warp Beast, min: 3, max: 5}
+    equipment: []                  # by model type; see equipment_by_profile
+    equipment_by_profile:
+      Beastmaster: [agoniser, splinter-pistol]
+      Warp Beast: []
+    options: []
+    rules: [de.fleet-of-foot, unit-types.beasts-cavalry, de.warp-beasts, de.beastmaster, de.combat-drugs]
+    unit_rules:
+      - id: de.warp-beasts
+        title: Warp Beasts
+        summary: Warp Beasts have Fleet of Foot and charge up to 12" in the Assault phase like cavalry. They cross difficult terrain as infantry do, and when assaulting through it they move double the highest dice rolled.
+        points:
+          - If the Beastmaster is dead and the pack is forced to fall back, the beasts vanish into the warp and are removed from play.
+        see_also: [unit-types.beasts-cavalry, usr.fleet, movement.difficult-terrain]
+      - id: de.beastmaster
+        title: Beastmaster
+        summary: The Beastmaster uses combat drugs as Wyches do, but does not roll - he always has the 12" assault move result, so he keeps up with his pack.
+        points:
+          - If he is killed, in each Dark Eldar turn the pack moves toward the nearest unit, friend or foe, and assaults it if it can.
+        see_also: [de.combat-drugs]
+    notes:
+      - The Beastmaster is priced as a model (15 points), not as an upgrade; a pack costs 15 plus 12 per Warp Beast.
+      - The Beastmaster is not offered Armoury access.
+      - "Wych Cult: an army led by a Wych Lord may buy as many packs as it has Wych squads (p. 9)."
+      - The Beastmaster is not given the Wyches' Dodge save or Wych weapons.

@@ -1,0 +1,218 @@
+# Chaos Space Marines Troops (Codex Chaos Space Marines 4th ed., army list pp. 96-98 and 102; unit pages
+# 26-27, 36-39, 63). All numbers read from the page images and checked against the p. 104 Summary.
+# Extra fields: `invulnerable` on a profile; `upgrade_cost` on a champion profile (added to the model's cost);
+# `T_modified` for a Toughness printed with a bracket, e.g. 4(5); `force_organisation: none`.
+# The four cult squads have their Mark built into the profile and may only take a Personal Icon.
+_champion_ccw: &champion_ccw [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]
+_champion_bolter: &champion_bolter [{item: twin-linked-bolter, points: 5}, {item: combi-weapon, points: 10}]
+units:
+  - id: chaos-space-marines
+    name: Chaos Space Marines
+    title: "Chaos Space Marines (Codex Chaos Space Marines 4th ed.)"
+    slot: Troops
+    page: 96
+    rules_page: 27
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, upgrade_of: Chaos Space Marine, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 20}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, close-combat-weapon, bolter]
+    options:
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15}
+      - {id: champion-bolter, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, gives_up: [bolter], choices: *champion_bolter}
+      - {id: champion-ccw, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, gives_up: [close-combat-weapon], choices: *champion_ccw}
+      - {id: champion-plasma-pistol, kind: swap, who: {named: Aspiring Champion}, requires: {option: champion}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: champion-meltabombs, kind: add, who: {named: Aspiring Champion}, requires: {option: champion}, takes: [meltabombs], points: 5}
+      - id: icon
+        kind: add
+        who: {models: 1}
+        text: One model may carry one Icon
+        choices: [{item: icon-of-chaos-glory, points: 10}, {item: icon-of-slaanesh, points: 20}, {item: icon-of-khorne, points: 30}, {item: icon-of-nurgle, points: 50}, {item: icon-of-tzeentch, points: 40}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        text: "One Chaos Space Marine may swap his bolt pistol for a plasma pistol, or instead swap his bolter for a special weapon."
+        choices:
+          - {item: plasma-pistol, points: 15, gives_up: [bolt-pistol]}
+          - {item: plasma-gun, points: 15, gives_up: [bolter]}
+          - {item: meltagun, points: 10, gives_up: [bolter]}
+          - {item: flamer, points: 5, gives_up: [bolter]}
+      - id: second-weapon
+        kind: swap
+        who: {models: 1}
+        requires: {size_min: 10}
+        gives_up: [bolter]
+        text: "With ten or more models a second Chaos Space Marine may swap his bolter for a heavy or special weapon."
+        choices: [{item: missile-launcher, points: 10}, {item: autocannon, points: 10}, {item: heavy-bolter, points: 10}, {item: lascannon, points: 20}, {item: plasma-gun, points: 15}, {item: meltagun, points: 10}, {item: flamer, points: 5}]
+      - {id: enhanced-warriors, kind: skill, who: all, points_per_model: 3, rule: csm4.enhanced-warriors, requires: {army_includes: fabius-bile}, text: "Only if Fabius Bile is in the army (p. 53)."}
+    transport:
+      - {unit: chaos-rhino}
+    rules: [csm4.icons-and-deep-strike]
+    notes:
+      - Every model carries bolter, bolt pistol and close combat weapon.
+      - A squad with an Icon of a god has that god's Mark on every model.
+
+  - id: plague-marines
+    name: Plague Marines
+    title: "Plague Marines (Codex Chaos Space Marines 4th ed.)"
+    slot: Troops
+    page: 97
+    rules_page: 38
+    unit_type: infantry
+    profiles:
+      - {name: Plague Marine, points: 23, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 3, A: 1, Ld: 9, Sv: "3+", T_modified: 5}
+      - {name: Plague Champion, points: "+15", upgrade_cost: 15, upgrade_of: Plague Marine, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 3, A: 2, Ld: 10, Sv: "3+", T_modified: 5}
+    printed_profile_note: "Toughness is printed 4(5): the Mark of Nurgle is included in the profile."
+    size: {min: 5, max: 20}
+    equipment: [power-armour, bolter, blight-grenades, frag-grenades, krak-grenades, close-combat-weapon, bolt-pistol]
+    options:
+      - {id: personal-icon, kind: add, who: {models: 1}, takes: [personal-icon], points: 5}
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Plague Champion, points: 15}
+      - {id: champion-ccw, kind: swap, who: {named: Plague Champion}, requires: {option: champion}, gives_up: [close-combat-weapon], choices: *champion_ccw}
+      - {id: champion-plasma-pistol, kind: swap, who: {named: Plague Champion}, requires: {option: champion}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: champion-bolter, kind: swap, who: {named: Plague Champion}, requires: {option: champion}, gives_up: [bolter], choices: *champion_bolter}
+      - {id: champion-meltabombs, kind: add, who: {named: Plague Champion}, requires: {option: champion}, takes: [meltabombs], points: 5}
+      - id: special-weapons
+        kind: swap
+        who: {models: 2}
+        text: "Up to two Plague Marines may swap the bolt pistol for a plasma pistol, or swap the bolter for a special weapon."
+        choices:
+          - {item: plasma-pistol, points: 15, gives_up: [bolt-pistol]}
+          - {item: plasma-gun, points: 15, gives_up: [bolter]}
+          - {item: meltagun, points: 10, gives_up: [bolter]}
+          - {item: flamer, points: 5, gives_up: [bolter]}
+    transport:
+      - {unit: chaos-rhino}
+    rules: [csm4.mark-of-nurgle, usr.fearless, usr.feel-no-pain, csm4.blight-grenades]
+    unit_rules:
+      - id: csm4.blight-grenades
+        title: Blight Grenades
+        page: 38
+        summary: Enemy units assaulting Plague Marines do not gain their bonus Attacks for charging.
+        edition_note: "The book calls these 'defensive grenades', a term the 4th edition rulebook does not define (it became a category in 5th edition). The effect is spelled out in full on p. 38, so it can be played as printed."
+        see_also: [assault.attacks, assault.grenades]
+
+  - id: noise-marines
+    name: Noise Marines
+    title: "Noise Marines (Codex Chaos Space Marines 4th ed.)"
+    slot: Troops
+    page: 97
+    rules_page: 39
+    unit_type: infantry
+    profiles:
+      - {name: Noise Marine, points: 20, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 5, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Noise Champion, points: "+15", upgrade_cost: 15, upgrade_of: Noise Marine, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 5, A: 2, Ld: 10, Sv: "3+"}
+    printed_profile_note: "Initiative 5 includes the Mark of Slaanesh."
+    size: {min: 5, max: 20}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, close-combat-weapon, bolter]
+    options:
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Noise Champion, points: 15}
+      - {id: champion-ccw, kind: swap, who: {named: Noise Champion}, requires: {option: champion}, gives_up: [close-combat-weapon], choices: *champion_ccw}
+      - {id: champion-doom-siren, kind: add, who: {named: Noise Champion}, requires: {option: champion}, takes: [doom-siren], points: 15}
+      - {id: champion-meltabombs, kind: add, who: {named: Noise Champion}, requires: {option: champion}, takes: [meltabombs], points: 5}
+      - {id: personal-icon, kind: add, who: {models: 1}, takes: [personal-icon], points: 5}
+      - {id: sonic-blasters, kind: swap, who: any, gives_up: [bolter], takes: [sonic-blaster], points_per_model: 5}
+      - {id: blastmaster, kind: swap, who: {models: 1}, gives_up: [bolter], takes: [blastmaster], points: 40}
+    transport:
+      - {unit: chaos-rhino}
+    rules: [csm4.mark-of-slaanesh, usr.fearless]
+    notes:
+      - "Unlike the other champions, the Noise Champion is offered no plasma pistol, twin-linked bolter or combi-weapon."
+      - "Sonic weapon profiles are on p. 39 (weapons.yaml)."
+
+  - id: khorne-berzerkers
+    name: Khorne Berzerkers
+    title: "Khorne Berzerkers (Codex Chaos Space Marines 4th ed.)"
+    slot: Troops
+    page: 98
+    rules_page: 36
+    unit_type: infantry
+    profiles:
+      - {name: Berzerker, points: 21, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Skull Champion, points: "+15", upgrade_cost: 15, upgrade_of: Berzerker, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    printed_profile_note: "Attacks include the Mark of Khorne's +1."
+    size: {min: 5, max: 20}
+    equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, close-combat-weapon]
+    options:
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Skull Champion, points: 15}
+      - {id: champion-ccw, kind: swap, who: {named: Skull Champion}, requires: {option: champion}, gives_up: [close-combat-weapon], choices: *champion_ccw}
+      - {id: champion-plasma-pistol, kind: swap, who: {named: Skull Champion}, requires: {option: champion}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: champion-meltabombs, kind: add, who: {named: Skull Champion}, requires: {option: champion}, takes: [meltabombs], points: 5}
+      - {id: personal-icon, kind: add, who: {models: 1}, takes: [personal-icon], points: 5}
+      - {id: plasma-pistols, kind: swap, who: {models: 2}, gives_up: [bolt-pistol], takes: [plasma-pistol], points_per_model: 15}
+    transport:
+      - {unit: chaos-rhino, requires: {size_max: 10}}
+    rules: [csm4.mark-of-khorne, usr.fearless, usr.furious-charge]
+    notes:
+      - Berzerkers carry no bolters.
+      - The squad may take a Chaos Rhino only if it numbers ten models or fewer.
+
+  - id: thousand-sons
+    name: Thousand Sons
+    title: "Thousand Sons (Codex Chaos Space Marines 4th ed.)"
+    slot: Troops
+    page: 98
+    rules_page: 37
+    unit_type: infantry
+    profiles:
+      - {name: Thousand Son, points: 23, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+", invulnerable: "4+"}
+      - {name: Aspiring Sorcerer, points: 60, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+", invulnerable: "4+"}
+    size: {min: 5, max: 20, text: "1 Aspiring Sorcerer and 4-19 Thousand Sons Chaos Space Marines"}
+    composition:
+      - {profile: Aspiring Sorcerer, min: 1, max: 1, points: 60}
+      - {profile: Thousand Son, min: 4, max: 19, points: 23}
+    equipment: [power-armour]
+    equipment_exceptions:
+      - {who: Thousand Son, equipment: [power-armour, inferno-bolter]}
+      - {who: Aspiring Sorcerer, equipment: [power-armour, inferno-bolt-pistol, force-weapon]}
+    options:
+      - id: sorcerer-power
+        kind: psychic
+        who: {named: Aspiring Sorcerer}
+        min: 1
+        max: 1
+        choices: [{power: doombolt, points: 10}, {power: warptime, points: 25}, {power: wind-of-chaos, points: 30}, {power: gift-of-chaos, points: 30}, {power: bolt-of-change, points: 25}]
+        text: "The Aspiring Sorcerer is a psyker and must be given one power."
+      - {id: sorcerer-meltabombs, kind: add, who: {named: Aspiring Sorcerer}, takes: [meltabombs], points: 5}
+      - {id: personal-icon, kind: add, who: {models: 1}, takes: [personal-icon], points: 5}
+    transport:
+      - {unit: chaos-rhino}
+    rules: [csm4.mark-of-tzeentch, usr.fearless, usr.slow-and-purposeful, characters.psychic-powers, csm4.psykers, csm4.the-sorcerer-commands, csm4.inferno-bolts]
+    unit_rules:
+      - id: csm4.the-sorcerer-commands
+        title: The Sorcerer Commands
+        page: 37
+        summary: The Aspiring Sorcerer leads the squad and is a psyker. If he is killed, the Thousand Sons roll only one dice for their Slow and Purposeful movement, unless an independent character with the Mark of Tzeentch has been with the squad since the start of the turn.
+        points:
+          - The Aspiring Sorcerer himself is not Slow and Purposeful.
+        see_also: [usr.slow-and-purposeful, movement.difficult-terrain]
+      - id: csm4.inferno-bolts
+        title: Inferno Bolts
+        page: 37
+        summary: The Thousand Sons' bolters and the Aspiring Sorcerer's bolt pistol are AP 3 instead of AP 5.
+        points:
+          - Ahriman's bolt pistol has the same ammunition (p. 51).
+    notes:
+      - "The Aspiring Sorcerer costs a flat 60 points (not an upgrade price) plus his compulsory power, so the smallest squad is 60 + 10 + 4 x 23 = 162 points."
+      - "The 4+ invulnerable save already includes the Mark of Tzeentch. With that Mark the Sorcerer could use two powers a turn, but he may only buy one."
+      - "The army list writes '+4 Invunerable save'; p. 37 has 4+."
+
+  - id: summoned-lesser-daemons
+    name: Summoned Lesser Daemons
+    slot: Troops
+    force_organisation: none
+    page: 102
+    rules_page: 63
+    unit_type: infantry
+    profiles:
+      - {name: Summoned Lesser Daemon, points: 13, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "-", invulnerable: "5+"}
+    size: {min: 5, max: 20}
+    equipment: [close-combat-weapon]
+    options: []
+    rules: [usr.fearless, csm4.summoning-daemons, csm4.icons-and-deep-strike]
+    notes:
+      - Any number of units. They use no Force Organisation selection but are otherwise treated as a Troops unit.
+      - They start in Reserve and must arrive within 6" of an Icon of Chaos; with no Icon on the table the unit is destroyed (p. 61).
+      - No god is named and they have no options; they cannot be carried in transports.
+      - "The entry heading prints 'Cost: 13 points'; the profile box shows it is 13 per model."

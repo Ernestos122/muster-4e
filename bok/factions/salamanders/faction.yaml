@@ -1,0 +1,196 @@
+# Salamanders: period army list from Codex Armageddon (2000), pp. 25-27. A supplement list: it is used
+# together with Codex Space Marines (3rd edition), which is the parent folder ../space-marines-3e/.
+# Every number was read from the page images (112 dpi, tables re-read at 190 dpi).
+# The book has no summary page, so profiles could not be cross-checked against one.
+#
+# Extra fields used in this folder (not in the base schema):
+#   profile_modifiers         an army-wide characteristic change (Sturdy) and the parent profiles it produces
+#   army_options              an option that many units gain at once (reinforced ceramite)
+#   slot_groups               several entries that share one limit (the Land Speeder choice)
+#   replaces_parent           on an `inherits` entry: true = takes the place of the parent unit
+#   derived: true             a value worked out from a printed rule and the parent's printed profile, not printed itself
+#   edition_note              where a 3rd edition mechanic meets the 4th edition core rules (the core rules win)
+faction:
+  id: salamanders
+  name: Salamanders
+  kind: period
+  family: space-marines
+  source_label: "Codex Armageddon"
+  parent: space-marines-3e
+  source: {book: codex-armageddon, pdf_page_offset: 0}   # PDF page = printed page for pp. 1-29
+  strategy_rating: 3
+  strategy_rating_note: Not printed in this book. 3 is the Space Marines value in battle.strategy-ratings.
+  list_type: supplement         # "used with a standard army list from another Codex" (p. 9); not a stand-alone list
+  codex_required: "Codex: Space Marines (p. 9 table)"
+  usage: "May be used for Armageddon campaign battles and for ordinary games alike (p. 9). No opponent's consent is asked for."
+  qa: qa.yaml
+  page_map:
+    using_the_new_lists: 9
+    special_rules_wargear_vehicle_upgrade: 25
+    army_list_box: 26
+    hq: 26
+    elites: 26
+    troops: 27
+    fast_attack: 27
+    painting_guide: 14          # no rules
+
+list_changes:
+  # The box on p. 26 names every entry the army may use. Anything not named there is not available.
+  uses_parent_units:
+    [commander, chaplain, librarian, command-squad, veteran-squad, dreadnought, scout-squad,
+     scout-bike-squadron, land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon,
+     devastator-squad, predator-annihilator, predator-destructor, vindicator, land-raider, whirlwind,
+     rhino, razorback, chaplain-xavier]
+  removes_parent_units:
+    [terminator-squad, terminator-assault-squad, tactical-squad, assault-squad, bike-squadron, attack-bike-squadron,
+     # parent special characters of other Chapters
+     marneus-calgar, chief-librarian-tigurius, captain-cortez, emperors-champion, veteran-sergeant-lysander]
+  replacements:                   # parent unit -> the entry in this folder that takes its place
+    terminator-squad: salamanders-terminator-squad
+    terminator-assault-squad: salamanders-terminator-squad
+    tactical-squad: salamanders-tactical-squad
+    assault-squad: salamanders-assault-squad
+    bike-squadron: salamanders-bike-squadron
+    attack-bike-squadron: salamanders-bike-squadron    # an Attack Bike is only available inside the bike squadron
+  modified_parent_units:          # have an `inherits` entry in this folder
+    [chaplain, librarian, scout-bike-squadron, land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon,
+     predator-destructor, chaplain-xavier]
+  new_units: [salamanders-terminator-squad, salamanders-tactical-squad, salamanders-assault-squad, salamanders-bike-squadron, land-raider-crusader]
+  parent_units_named_unchanged:   # still subject to sal.sturdy (see profile_modifiers) where they are not vehicles
+    [commander, command-squad, veteran-squad, dreadnought, scout-squad, devastator-squad, predator-annihilator,
+     vindicator, land-raider, whirlwind]
+  slot_groups:
+    - id: land-speeders
+      title: One Land Speeder choice
+      page: 26
+      units: [land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon]
+      max_choices: 1
+      note: Each of the three is 0-1, and the army may take only one of them - a squadron, or a Tornado, or a Typhoon.
+  notes:
+    - Unless this list says otherwise, every rule, option and limit of the parent list applies (p. 9).
+    - An entry printed here that replaces a parent entry or option must be used in its place (p. 9).
+    - "Fast Attack is rationed: one Assault squad, one Bike squadron, one Scout Bike squadron and one Land Speeder choice at most."
+    - There is no separate Attack Bike squadron and no Terminator Assault squad; the Salamanders Terminator squad may be armed either way.
+    - The Land Raider Crusader (0-1) is the entry printed in the Black Templars list on p. 24; it is repeated in units-heavy-support.yaml.
+
+profile_modifiers:
+  - id: sturdy
+    rule: sal.sturdy
+    page: 25
+    stat: I
+    modifier: -1
+    applies_to: Every Salamanders model with a profile, in units taken from the parent list
+    except: [dreadnought]
+    already_applied_to: Units printed in this book (Terminator, Tactical, Assault and Bike squads) - their tables show Initiative 3.
+    derived: true
+    derived_profiles:             # parent Initiative (read from ../space-marines-3e/) minus 1; not printed in this book
+      - {unit: commander, profile: Leader, I: 3}
+      - {unit: commander, profile: Commander, I: 4}
+      - {unit: commander, profile: Force Commander, I: 4}
+      - {unit: librarian, profile: Librarian, I: 4}
+      - {unit: chaplain, profile: Chaplain, I: 4}
+      - {unit: command-squad, profile: Bodyguard, I: 3}
+      - {unit: command-squad, profile: Veteran Sergeant, I: 3}
+      - {unit: veteran-squad, profile: Veteran Space Marine, I: 3}
+      - {unit: veteran-squad, profile: Veteran Sergeant, I: 3}
+      - {unit: scout-squad, profile: Scout, I: 3}
+      - {unit: scout-squad, profile: Scout Sergeant, I: 3}
+      - {unit: scout-squad, profile: Veteran Scout Sergeant, I: 3}
+      - {unit: scout-bike-squadron, profile: Scout Biker, I: 3}
+      - {unit: scout-bike-squadron, profile: Scout Sergeant, I: 3}
+      - {unit: scout-bike-squadron, profile: Veteran Scout Sergeant, I: 3}
+      - {unit: devastator-squad, profile: Space Marine, I: 3}
+      - {unit: devastator-squad, profile: Veteran Sergeant, I: 3}
+      - {unit: chaplain-xavier, profile: Xavier, I: 4}
+
+army_options:
+  - id: reinforced-ceramite
+    kind: add
+    takes: [reinforced-ceramite]
+    page: 25
+    points: 10
+    points_by_unit: {land-raider: 25, land-raider-crusader: 25}
+    applies_to_units: [dreadnought, rhino, razorback, predator-annihilator, predator-destructor, vindicator, land-raider, land-raider-crusader, whirlwind]
+    not_for: [land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon]
+    note: A vehicle upgrade for any Salamanders vehicle or Dreadnought except Land Speeders. The book prices it at +25 for "a Land Raider" and +10 for everything else; the Crusader is read as a Land Raider.
+
+army_rules:
+  - id: sal.using-the-list
+    title: Choosing a Salamanders army
+    page: "9, 26"
+    summary: The army is picked from the entries named in the list box - some from Codex Space Marines, the rest printed here - inside the normal Force Organisation chart and points limit.
+    points:
+      - Assault squad, Bike squadron, Scout Bike squadron and Land Raider Crusader are each 0-1.
+      - "Only one Land Speeder choice in the army: a Land Speeder Squadron, a Tornado or a Typhoon."
+      - A Chaplain may trade his crozius arcanum for a thunder hammer at no cost.
+      - A Predator Destructor may mount heavy flamers in its side sponsons for +10 points.
+    see_also: [battle.force-organisation]
+
+  - id: sal.never-give-up
+    title: Never Give Up
+    page: 25
+    summary: When the game would end, the Salamanders player may choose to fight on for one more full game turn. Each player takes one more turn and the result is worked out after it.
+    points:
+      - Available in every game, whether its length is fixed or random.
+      - It adds one turn only, to whatever length the game would otherwise have had.
+    see_also: [battle.missions, battle.mission-special-rules]
+
+  - id: sal.self-reliant
+    title: Self-Reliant
+    page: 25
+    summary: Salamanders models never take the Morale check for being the last survivor of their unit.
+    edition_note: The book calls this the "All On Your Own" check, its 3rd edition name. In the 4th edition core rules the same test is Last Man Standing.
+    see_also: [morale.last-man-standing]
+
+  - id: sal.sturdy
+    title: Sturdy
+    page: 25
+    summary: Every Salamander except a Dreadnought has Initiative one lower than the Codex Space Marines profile, so most are Initiative 3. They also take 1" off every advance and fall back move.
+    points:
+      - The units printed in this book already show the reduced Initiative.
+      - For units taken from Codex Space Marines the reduction has to be applied; the results are listed under profile_modifiers.
+      - An advance or fall back is normally 2D6" - 1".
+    edition_note: "'Advance' is the 3rd edition after-combat move. In 4th edition the lower Initiative already counts against Salamanders in the sweeping advance roll-off; take the 1\" off fall back moves and, if you wish to keep the spirit of the rule, off consolidation moves."
+    see_also: [morale.fall-back, assault.sweeping-advance, assault.consolidation]
+
+  - id: sal.artificers
+    title: Artificer armour and weapons
+    page: 25
+    summary: The Chapter's craftsmen make three items of the Space Marine Armoury cheaper or more widely available.
+    points:
+      - A master-crafted weapon costs 10 points, not 15.
+      - Characters who are not independent characters, such as Apothecaries and Veteran Sergeants, may buy artificer armour for 15 points. Independent characters pay the usual 20.
+      - Any character may carry a signum, not only a Techmarine.
+    see_also: [master-crafted-weapon, artificer-armour, signum]
+
+  - id: sal.deep-strike
+    title: Deep Strike (Terminator armour and jump packs)
+    page: "26, 27"
+    summary: Salamanders in Terminator armour and Salamanders with jump packs may deploy by Deep Strike where the mission uses that rule.
+    see_also: [battle.mission-special-rules, sm3.deep-strike]
+
+# Costs this list quotes from Codex Space Marines, compared with ../space-marines-3e/.
+verified_against_parent:
+  - {page: 25, quote: "Chaplain Xavier, p. 40 of Codex Space Marines; mantle raises his cost to 200", parent: "chaplain-xavier 165 (p. 40) + mantle 35 = 200", result: match}
+  - {page: 25, quote: "master-crafted weapons 'rather than +15'; independent characters pay +20 for artificer armour 'as normal'", parent: "master-crafted-weapon 15, artificer-armour 20", result: match}
+  - {page: 27, quote: "Tactical Salamander 15, Veteran Sergeant +15; heavy bolter +5, missile launcher +10; flamer +6, meltagun +10, plasma gun +6; frag +1, krak +2; Rhino +50, Razorback +70", parent: "tactical-squad, rhino, razorback", result: match}
+  - {page: 27, quote: "Assault Salamander 25, Veteran Sergeant +15; krak +2, melta bombs +4", parent: assault-squad, result: match}
+  - {page: 27, quote: "bike squadron flamer +3, meltagun +10, plasma gun +6; Sergeant's close combat weapon +1; Veteran Sergeant +15", parent: bike-squadron, result: match}
+  - {page: 26, quote: "Terminator heavy flamer +10", parent: terminator-squad, result: match}
+
+parent_mismatches:
+  - ref: Salamanders Terminator at 37 points
+    parent: terminator-squad and terminator-assault-squad (42 points, Initiative 4)
+    note: A deliberate change, not a misquote - the Salamander is Initiative 3 and 5 points cheaper, and loses the assault cannon, Cyclone launcher, chainfist and lightning claw options.
+  - ref: Salamander Biker at 40 points and Attack Bike at 55 points
+    parent: bike-squadron (biker 35; Attack Bike 50 with heavy bolter, multi-melta +15)
+    note: The Salamanders pay 5 points more per bike despite the lower Initiative. Their Attack Bike is 55 with a multi-melta, against 65 for the same thing in the parent.
+  - ref: "Tactical squad: 'flamer at +10 pts' in the heavy weapon list, and no lascannon"
+    parent: tactical-squad heavy-weapon (heavy bolter 5, missile launcher 10, lascannon 15)
+    note: Confirmed by the Q&A as intended - the heavy weapon slot may be spent on a second flamer at 10 points. Multi-melta at +15 is added; the lascannon is dropped.
+  - ref: Land Raider Crusader
+    parent: none
+    note: Not in the 3rd edition Codex Space Marines. The entry is the one printed in this book's Black Templars list (p. 24), limited to 0-1 here.
+  - ref: Reinforced ceramite and melta bombs "8+D6"
+    parent: melta-bombs
+    note: The book gives a melta bomb against reinforced ceramite as 8+D6. That agrees with the core rule vehicles.grenades, where a melta bomb is normally 8+2D6 - the upgrade takes away the second dice.

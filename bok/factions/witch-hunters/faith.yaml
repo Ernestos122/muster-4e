@@ -1,0 +1,106 @@
+# Acts of Faith (Codex Witch Hunters, p. 18; summary on p. 48). Read from the page image.
+# Not psychic powers: nothing that affects psychic powers affects these, and the users are not psykers.
+# Extra structure for the builder: `faith_point_sources` says what each unit adds to the pool.
+page: 18
+rules:
+  - id: wh.faith.faith-points
+    title: Faith Points
+    page: 18
+    summary: The army has a pool of Faith Points, built from the Faithful characters and units it contains. Points are spent to attempt Acts of Faith and the running total is tracked through the game.
+    see_also: [wh.faithful]
+
+  - id: wh.faith.who-can-use
+    title: Who can use Acts of Faith
+    page: 18
+    summary: Only Faithful units and characters. An Adepta Sororitas unit that includes or is joined by a Faithful character counts as Faithful while that character is with it, and a successful Act affects the whole unit.
+    points:
+      - An Adepta Sororitas unit joined by a character who is not Faithful cannot use Acts of Faith at all.
+      - The exception is a Priest assigned to the unit; he counts toward its size and gains the benefit of its Acts.
+      - If the Faithful character is killed, the unit stays Faithful until the end of that phase.
+
+  - id: wh.faith.tests-of-faith
+    title: Tests of Faith
+    page: 18
+    summary: Each attempt costs one Faith Point. Roll 2D6 and compare the total with the number of models currently in the unit; each Act says whether you need to roll at or under, or at or over, that number. On a failure nothing happens and the point is still spent.
+    points:
+      - A unit may not attempt the same Act more than once in a phase, but may attempt several different Acts.
+      - For the two "at or under" Acts a roll of 12 always fails.
+      - A Simulacrum Imperialis lets the unit roll three dice and pick two, once per player turn (wargear.yaml).
+      - Litanies of Faith let a Heroine perform one Act per game with no test and no Faith Point (wargear.yaml).
+
+  - id: wh.faith.independent-characters
+    title: Independent characters and Acts of Faith
+    page: 18
+    summary: A Faithful independent character may use Acts of Faith on her own or while with an Adepta Sororitas unit, but not while with any other kind of unit.
+    points:
+      - With a unit, test as normal and count her toward its size.
+      - On her own she takes an unmodified Leadership test instead of the 2D6 roll against unit size.
+
+  - id: wh.faith.martyrdom
+    title: Martyrdom
+    page: 18
+    summary: When a Faithful character is removed as a casualty, or a Faithful unit loses its last model, the Faith Points it originally added are put back into the pool.
+    points:
+      - Nothing is returned for Faithful models that leave the table by falling back.
+      - Saint Celestine does not trigger it; her loss removes D6 points from the pool instead (p. 47).
+
+faith_point_sources:               # read from the unit entries, pp. 27-36 and 47
+  - {unit: adepta-sororitas-heroine, profile: Canoness, faith_points: 2, page: 27}
+  - {unit: adepta-sororitas-heroine, profile: Palatine, faith_points: 1, page: 27}
+  - {unit: celestian-squad, faith_points: 1, per: squad, always_faithful: true, page: 29}
+  - {unit: seraphim-squad, faith_points: 1, per: squad, always_faithful: true, page: 35}
+  - {unit: battle-sisters-squad, faith_points: 1, requires: {option: veteran-superior}, page: 34}
+  - {unit: dominion-squad, faith_points: 1, requires: {option: veteran-superior}, page: 35}
+  - {unit: retributor-squad, faith_points: 1, requires: {option: veteran-superior}, page: 36}
+  - {unit: celestine, faith_points: 3, martyrdom: false, page: 47}
+
+# `test`: under = succeed on 2D6 equal to or under the current number of models (12 always fails);
+#         over  = succeed on 2D6 equal to or over the current number of models.
+acts:
+  - id: wh.faith.hand-of-the-emperor
+    name: Hand of the Emperor
+    page: 18
+    phase: [assault, enemy-assault]
+    test: under
+    summary: Tested before rolling to hit. Every model in the unit gains +2 Strength but strikes at Initiative 1.
+    points:
+      - Cannot be used in the same phase as The Passion.
+
+  - id: wh.faith.divine-guidance
+    name: Divine Guidance
+    page: 18
+    phase: [shooting, assault, enemy-assault]
+    test: under
+    summary: Tested after hits are worked out and before rolling to wound. In the unit's own Shooting phase, every roll to wound of 6 counts as AP 1. In an assault, every roll to wound of 6 counts as made with a power weapon.
+    points:
+      - Usable in the army's own Shooting phase and in either player's Assault phase.
+
+  - id: wh.faith.the-passion
+    name: The Passion
+    page: 18
+    phase: [assault, enemy-assault]
+    test: over
+    summary: Tested at the start of the Assault phase. Every model in the unit gains +2 Initiative.
+    points:
+      - Cannot be used in the same phase as Hand of the Emperor.
+      - Does not help weapons that always strike last or at Initiative 1, and does not change what grenades do.
+
+  - id: wh.faith.light-of-the-emperor
+    name: Light of the Emperor
+    page: 18
+    phase: [movement]
+    test: over
+    summary: Tested at the start of the army's own Movement phase. The unit is Fearless until its next Movement phase begins, so it passes every Morale check and Pinning test.
+    points:
+      - A unit that is falling back regroups at once with no Morale check, whatever the usual restrictions on regrouping.
+    see_also: [usr.fearless, morale.regroup]
+
+  - id: wh.faith.spirit-of-the-martyr
+    name: Spirit of the Martyr
+    page: 18
+    phase: [enemy-shooting, assault, enemy-assault]
+    test: over
+    summary: Tested at the start of the phase. For the rest of that phase the unit has an invulnerable save equal to its normal armour save.
+    points:
+      - It cannot be combined with any other save.
+    see_also: [shooting.invulnerable-saves, shooting.one-save]

@@ -1,0 +1,133 @@
+# BOK rules reference: Basics (Warhammer 40,000 4th edition)
+# Models, units, characteristics, dice and the turn. Summarised in plain words;
+# `page` points at the printed page in your rulebook.
+
+chapter:
+  id: core
+  title: Basics
+  source: {book: core-rulebook-4e, pages: "4-14"}
+
+rules:
+  - id: core.dice
+    title: Dice
+    page: 5
+    summary: All rolls use six-sided dice (D6), sometimes modified, added together or multiplied.
+    points:
+      - "D6+2 means roll and add 2. 2D6 means roll two dice and add them. D6x5 means roll and multiply by 5."
+      - "D3: roll a D6 and halve it, rounding up (1-2 = 1, 3-4 = 2, 5-6 = 3)."
+
+  - id: core.scatter
+    title: Scatter dice
+    page: 5
+    summary: Roll the Scatter dice near the target point; an arrow shows the direction the shot deviates, a HIT means it lands on target.
+    points:
+      - For weapons that always scatter, use the small arrow on the HIT face for direction.
+      - Without a Scatter dice, roll a D6 against the book's diagram. 5 or 6 is on target; 1-4 give a direction.
+    see_also: [weapons.blast, weapons.barrage, weapons.ordnance]
+
+  - id: core.re-rolls
+    title: Re-rolls
+    page: 5
+    summary: A re-rolled dice must keep its second result, and no dice can ever be re-rolled more than once.
+
+  - id: core.models
+    title: Models
+    page: 6
+    summary: Every miniature is either a non-vehicle model, with a characteristics profile, or a vehicle model, with a vehicle profile.
+    points:
+      - Vehicles are machines that enclose their crew. Bikes are not vehicles; they are treated as part of their rider.
+      - "'Model' on its own covers both kinds."
+    see_also: [core.characteristics, vehicles.profile]
+
+  - id: core.bases
+    title: Bases and measuring
+    page: 6
+    summary: A model occupies the area of its base; measure to and from the closest edge of the base.
+    points:
+      - For models without a base (usually vehicles), measure to the hull or main body.
+      - The base supplied with a model is the minimum size. A larger base is allowed, a smaller one is not.
+
+  - id: core.model-height
+    title: Model height (Size)
+    page: 7
+    summary: Every model and Area Terrain feature belongs to one of three height bands, used for line of sight and target priority.
+    table:
+      columns: [size, covers]
+      rows:
+        - [1, "Small Targets"]
+        - [2, "Standard Targets: every model not in the other two bands"]
+        - [3, "Large Targets: monstrous creatures and vehicles"]
+    points:
+      - If either the observer or the observed is in a higher band than whatever is in the way, line of sight is clear.
+    see_also: [shooting.line-of-sight, shooting.area-terrain, usr.small-targets]
+
+  - id: core.units
+    title: Units
+    page: "8-10"
+    summary: Models fight in units. A unit is several models acting together, or a single large or powerful model.
+    points:
+      - The Movement, Shooting, Assault and Morale rules are written for infantry; other unit types modify them.
+    table:
+      columns: [unit_type, what_it_is, rules]
+      rows:
+        - [Infantry, "Foot troops; the default unit type", "core rules"]
+        - [Jump infantry, "Jump packs, jet packs, wings, teleport devices", "unit-types.jump-infantry"]
+        - [Bikes and jetbikes, "Riders on bikes or jetbikes", "unit-types.bikes, unit-types.jetbikes"]
+        - [Beasts and cavalry, "Hunting animals, or riders on living mounts; one combined profile, riders never dismount", "unit-types.beasts-cavalry"]
+        - [Monstrous creatures, "Huge creatures, usually single models", "unit-types.monstrous-creatures"]
+        - [Artillery, "Gun models plus crew; hits can land on either", "unit-types.artillery"]
+        - [Vehicles, "War machines; single models or squadrons of one to three", "vehicles.*"]
+
+  - id: core.characteristics
+    title: Characteristics
+    page: 12
+    summary: Non-vehicle models have nine characteristics, each rated 0 to 10. Higher is better for all except Save.
+    table:
+      columns: [abbr, name, used_for]
+      rows:
+        - [WS, Weapon Skill, "Hitting in close combat"]
+        - [BS, Ballistic Skill, "Hitting with ranged attacks"]
+        - [S, Strength, "Wounding in close combat"]
+        - [T, Toughness, "Resisting wounds"]
+        - [W, Wounds, "Damage the model can take before removal"]
+        - [I, Initiative, "Order of striking in close combat"]
+        - [A, Attacks, "Number of close combat attacks"]
+        - [Ld, Leadership, "Leadership tests and Morale checks"]
+        - [Sv, Save, "Armour saving throw, written as 3+, 4+ and so on"]
+    points:
+      - A characteristic of 0 means no ability at all in that area (BS 0 cannot shoot, A 0 cannot attack).
+      - "Reference points given by the rulebook: a human is WS 3, S 3, T 3; a Space Marine is WS 4, BS 4, S 4, T 4, I 4, Ld 8, Sv 3+."
+
+  - id: core.leadership-test
+    title: Leadership tests
+    page: 13
+    summary: Roll 2D6; the test is passed if the total is equal to or under the unit's Leadership.
+    points:
+      - Modifiers apply to the Leadership value, for example -1 when the unit is below half its starting strength.
+    see_also: [morale.morale-check, shooting.choose-target]
+
+  - id: core.points-values
+    title: Points values
+    page: 13
+    summary: Each profile carries a points cost per model that expresses its battlefield value.
+    points:
+      - "The rulebook's own benchmark: a Space Marine costs 15 points and a Termagant 7."
+    note: This benchmark is one of the anchors for converting modern points costs.
+
+  - id: core.turn
+    title: The turn
+    page: 14
+    summary: Players alternate player turns. Each player turn has three phases, in order - Movement, Shooting, Assault.
+    points:
+      - A game turn is one player turn for each player.
+      - Both sides fight in every Assault phase, but only the player whose turn it is may launch assaults.
+      - Events that interrupt a turn are resolved, then the turn sequence carries on as normal.
+    see_also: [movement.summary, shooting.unit-fire, assault.sequence]
+
+  - id: core.first-turn
+    title: First turn and game length
+    page: 14
+    summary: Normally both players roll a D6 and the higher roller chooses to go first or second; most games last six game turns.
+    points:
+      - Missions can fix who goes first, set a random length, or end the game at once when an objective is met.
+    see_also: [battle.missions]

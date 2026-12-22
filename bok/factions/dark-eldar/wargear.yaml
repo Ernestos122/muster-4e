@@ -1,0 +1,117 @@
+# Dark Eldar wargear rules (Codex Dark Eldar, 1998 first printing, pp. 14-15). Plain-words summaries.
+# Where an item is also in the core rules, the codex entry takes precedence (de.wargear-precedence).
+# Wych weapons are described in the Wyches entry (p. 9) and are listed at the end of this file.
+items:
+  - {id: agoniser, name: Agoniser, page: 14, summary: "Close combat weapon that needs no roll to wound. Each hit causes a wound on a D6 roll of 4+ whatever the Strength and Toughness, and armour saves are not allowed (invulnerable saves are). A vehicle that is hit takes a glancing hit on a D6 roll of 6, whatever its Armour Value.", see_also: [assault.to-wound, shooting.invulnerable-saves, vehicles.damage-tables]}
+  - {id: blaster, name: Blaster, page: 14, summary: "Short-ranged version of the dark lance: any Armour Value above 12 counts as 12. Profile in weapons.yaml.", see_also: [weapons.lance]}
+  - id: combat-drugs
+    name: Combat drugs (dispenser)
+    page: 14
+    summary: At the start of any Assault phase the character may pick any number of the six effects below, each lasting for that Assault phase only. Roll one D6 for every effect picked - a double among the dice costs the model 1 wound with no save of any kind, and a triple kills it outright. Picking a single effect is therefore safe.
+    points:
+      - Wounds lost to the drugs are permanent.
+      - Per the Q&A, the same effect cannot be picked twice, and a character on a jetbike gains nothing from the 12" assault effect.
+      - On a squad's Succubus, the dispenser replaces the squad's own combat drugs result for her (de.combat-drugs).
+    table:
+      columns: [option, effect]
+      rows:
+        - [a, "May make a 12\" assault move, and rolls 3D6\" for pursuit or fall back moves"]
+        - [b, "+1 Weapon Skill"]
+        - [c, "+1 Strength"]
+        - [d, "Always strikes first, regardless of cover or weapons"]
+        - [e, "Re-roll any misses in close combat"]
+        - [f, "+1 Attack"]
+    see_also: [assault.initiative, assault.to-hit, de.combat-drugs]
+  - id: crucible-of-malediction
+    name: Crucible of Malediction
+    page: 14
+    summary: Used once per battle, in the Shooting phase, by a character who neither moves nor shoots that turn. The nearest enemy psyker takes a Leadership test; if he fails he is removed from play with no save, however many Wounds he has. If he passes, the next nearest psyker tests, and so on until one fails or all have passed.
+    points:
+      - "The psyker's Leadership is at -1 if he is within 12\" of the crucible and at +1 if he is more than 24\" away."
+      - One per army.
+      - May not be used by a model on a Reaver jetbike.
+    see_also: [core.leadership-test, characters.psychic-powers]
+  - {id: dark-lance, name: Dark lance, page: 14, summary: "Anti-tank beam that treats any Armour Value above 12 as 12. Profile in weapons.yaml.", see_also: [weapons.lance]}
+  - {id: destructor, name: Destructor, page: 14, summary: "Haemonculi only. Template weapon with no fixed AP: roll a D6 for each model hit and use the result as the AP of that hit. Models hit get no cover save. Profile in weapons.yaml.", see_also: [weapons.template, shooting.cover-saves]}
+  - {id: disintegrator, name: Disintegrator, page: 14, summary: "Fires in one of two modes, declared before shooting: a single maximal blast or a sustained burst of three shots. Profiles in weapons.yaml.", see_also: [weapons.blast]}
+  - {id: gruesome-talisman, name: Gruesome talismans, page: 14, summary: "The wearer counts as two models when working out which side outnumbers the other in close combat. It works against every enemy, Daemons included.", see_also: [morale.outnumbering]}
+  - id: haywire-grenades
+    name: Haywire grenades
+    page: 14
+    summary: Usable only in an assault against vehicles. The model makes a single attack with no bonus attacks of any kind; if it hits, roll a D6 for the effect.
+    table:
+      columns: [d6, effect]
+      rows:
+        - [1, "No effect"]
+        - ["2-5", "Glancing hit"]
+        - [6, "Penetrating hit"]
+    points:
+      - Against a Dreadnought they only work if it is already immobilised.
+    see_also: [vehicles.grenades, vehicles.assault]
+  - {id: hellglaive, name: Hellglaive, page: 14, summary: "The Hellions' weapon: it shoots as a splinter rifle or fights as a close combat weapon, but not both in the same turn. When the bearer charges, it adds +1 Strength in the first round of that combat. It needs two hands, so it never combines with another weapon. A character who buys one must also buy a Hellion skyboard.", see_also: [assault.special-attacks, assault.two-weapons]}
+  - {id: hellion-skyboard, name: Hellion skyboard, page: 14, summary: "Treated as a jump pack: the rider moves 12\" in the Movement phase, ignoring difficult and impassable terrain. The rider's armour save improves by 1.", see_also: [unit-types.jump-infantry]}
+  - {id: hell-mask, name: Hell mask, page: 14, summary: "Every enemy fighting the wearer in close combat takes a Leadership test in each round of combat. Those that fail need 6s to hit the wearer that round.", see_also: [core.leadership-test, assault.to-hit]}
+  - {id: plasma-grenades, name: Plasma grenades, page: 14, summary: "Cover gives the enemy no advantage in an assault; everyone strikes in Initiative order.", see_also: [assault.grenades]}
+  - {id: poisoned-blades, name: Poisoned blades, page: 14, summary: "Hits in close combat wound on 2+ whatever the victim's Toughness. This cannot be combined with the benefit of anything else in close combat - not a power weapon's armour-ignoring attacks, not plasma grenades, not the +1 Attack for a second weapon.", see_also: [assault.special-attacks, assault.two-weapons]}
+  - {id: punisher, name: Punisher, page: 15, summary: "The Incubi's two-handed power weapon: ignores armour saves and adds +1 to the user's Strength.", see_also: [assault.special-attacks]}
+  - id: reaver-jetbike
+    name: Reaver jetbike
+    page: 15
+    summary: Uses the jetbike rules and has a turbo-booster. In any Movement phase the booster raises the move to 24"; the model may not shoot or assault that turn, and its save counts as invulnerable for that turn and the enemy's next turn. If one model in a Reaver unit boosts, all must.
+    points:
+      - A character riding one may carry only single-handed weapons and use one at a time, and may not use a webway portal or Crucible of Malediction.
+      - "The squad's jetbikes are fitted with a splinter rifle (p. 11); the wargear entry does not list a weapon for a character's jetbike."
+      - Per the Q&A the jetbike gives +1 Toughness like every bike, and the codex should also have said +1 Strength. The Reaver profile (S4 T4) already includes both.
+      - "4th edition: Turbo-boosters is a universal special rule. Its version differs - no entering difficult terrain, and the invulnerable save applies only in the next enemy Shooting phase after a move ending at least 18\" away - and is the definitive one."
+    see_also: [unit-types.jetbikes, unit-types.bikes, usr.turbo-boosters, shooting.invulnerable-saves]
+  - {id: scissorhand, name: Scissorhand, page: 15, summary: "Haemonculi only. Works as two sets of poisoned blades: the Haemonculus has +1 Attack in close combat and all his hits wound on 2+.", see_also: [assault.special-attacks]}
+  - {id: shadow-field, name: Shadow field, page: 15, summary: "Gives a 2+ invulnerable save. The first time that save is failed the field burns out for the rest of the battle. One per army. The wearer may still use Fleet of Foot despite the 2+ save.", see_also: [shooting.invulnerable-saves, de.fleet-of-foot]}
+  - {id: soul-seeker-ammunition, name: Soul seeker ammunition, page: 15, summary: "The model re-rolls missed to-hit rolls, and its target gets no cover save. It only works with a splinter rifle, splinter pistol, tormentor helm or hellglaive.", see_also: [core.re-rolls, shooting.cover-saves]}
+  - id: stinger
+    name: Stinger
+    page: 15
+    summary: Haemonculi only. It has no Strength and always wounds on a D6 roll of 2+. If the target is killed, centre a Blast marker on it and roll to hit the other models under it as for a blast weapon; those hits have Strength equal to the dead model's Toughness and AP equal to its save. Profile in weapons.yaml.
+    points:
+      - Counts as Strength 1 when fired at a vehicle.
+      - "The book's example: an exploding Space Marine causes Strength 4, AP 3 hits."
+    see_also: [weapons.blast]
+  - id: terrorfex
+    name: Terrorfex
+    page: 15
+    summary: Wrist-mounted grenade launcher. Roll to hit, but there is no roll to wound and no save. If it hits one or more models, their unit takes a Leadership test and is pinned if it fails. Profile in weapons.yaml.
+    points:
+      - "-1 to the test if the unit is below half its starting strength."
+      - "-1 to the test for each model hit, when more than one model is hit."
+    see_also: [weapons.pinning, weapons.blast, core.leadership-test]
+  - {id: tormentor-helm, name: Tormentor helm, page: 15, summary: "Worn by Incubi. A built-in splinter pistol fired by thought, usable even with both hands full. The wearer therefore gets the +1 Attack for an additional close combat weapon even while using a two-handed weapon.", see_also: [assault.two-weapons]}
+  - {id: trophy-rack, name: Trophy rack, page: 15, summary: "When the wearer kills an enemy in close combat he may take the head: +1 Leadership for the rest of the battle. Only the first head counts."}
+  - id: webway-portal
+    name: Webway portal
+    page: 15
+    summary: The carrier opens it in the Shooting phase of a turn in which he neither moves nor shoots - place a Blast marker touching his base. From then on reserves may arrive on the marker instead of at the table edge, with no scatter and no risk. The portal cannot be destroyed and the carrier is free to move away afterwards.
+    points:
+      - An army with a portal may hold units in reserve even in missions that do not use Reserves.
+      - Units held back that way may only arrive through the portal. If it is not yet open on the turn they become available, they wait until it is.
+      - May not be used by a model on a Reaver jetbike.
+      - Per the Q&A, treat the marker's edge as a piece of table edge - units move on from it, may not come within 1" of the enemy, may not arrive in part and may not charge through it; if the enemy surrounds the marker nothing can arrive.
+    see_also: [battle.mission-special-rules]
+
+wych_weapons:          # p. 9; one ordinary Wych may carry each combination at no cost, and a Wych Succubus may choose one
+  - {id: shardnet-and-impaler, name: Shardnet and impaler, page: 9, summary: "Enemies suffer -1 to hit the bearer in close combat. The bearer always strikes first in the first round of a combat, even against enemies in cover. Counts as two close combat weapons (+1 Attack).", see_also: [assault.to-hit, assault.initiative, assault.two-weapons]}
+  - {id: hydraknives, name: Hydraknives, page: 9, summary: "The bearer always strikes last, but doubles her Attacks after all other modifiers. Counts as two close combat weapons (+1 Attack).", see_also: [assault.attacks, assault.two-weapons]}
+  - {id: razorsnare-and-falchion, name: Razorsnare and falchion, page: 9, summary: "The falchion is a close combat weapon and the razorsnare counts as the second (+1 Attack). The snare lets the bearer drag an enemy model within 2\" into base contact. Enemies fighting her lose the +1 Attack they would get for two close combat weapons.", see_also: [assault.two-weapons, assault.who-fights]}
+
+unit_equipment:        # items the codex names in unit entries or the Armoury without a wargear description
+  - {id: close-combat-weapon, name: Close combat weapon, page: 6, summary: "As the rulebook.", see_also: [assault.special-attacks]}
+  - {id: power-weapon, name: Power weapon, page: 6, summary: "As the rulebook: ignores armour saves.", see_also: [assault.special-attacks]}
+  - {id: splinter-pistol, name: Splinter pistol, page: 13, summary: "Profile in weapons.yaml. No wargear entry."}
+  - {id: splinter-rifle, name: Splinter rifle, page: 13, summary: "Profile in weapons.yaml. No wargear entry."}
+  - {id: splinter-cannon, name: Splinter cannon, page: 13, summary: "Profile in weapons.yaml. No wargear entry."}
+  - {id: shredder, name: Shredder, page: 13, summary: "Profile in weapons.yaml. No wargear entry.", see_also: [weapons.blast]}
+  - {id: talos-sting, name: Talos sting, page: 12, summary: "The Talos's gun; fired with the Wildfire rule (de.wildfire). Profile in weapons.yaml."}
+  - {id: talos-claws, name: Talos claws, page: 12, summary: "The Talos's close combat weapons; see de.talos-claws in units-heavy-support.yaml."}
+  - {id: disemboweller-blades, name: Disemboweller Blades, page: 40, summary: "Drazhar's paired blades; see de.disemboweller-blades in units-special-characters.yaml."}
+  - {id: decapitator-blade, name: Decapitator (weapon), page: 41, summary: "Decapitator's weapon; see de.decapitator-blade in units-special-characters.yaml."}
+  - {id: dais-of-destruction, name: Dais of Destruction, page: 36, summary: "Asdrubael Vect's modified Ravager; see de.dais-of-destruction in units-special-characters.yaml.", from_other_printing: true}
+  - {id: soul-flayer, name: Soul Flayer, page: 38, summary: "Kruellagh's weapon; see de.soul-flayer in units-special-characters.yaml.", from_other_printing: true}
+  - {id: wych-weapons, name: Wych weapons (Lelith), page: 39, summary: "Lelith's collection of Wych weapons; see de.lelith-wych-weapons in units-special-characters.yaml.", from_other_printing: true}

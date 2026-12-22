@@ -1,0 +1,133 @@
+# Tyranids Heavy Support (Codex Tyranids 4th edition, printed pp. 44-47). Numbers read from the page
+# images and checked against the p. 48 reference page. Extra option fields are explained in units-hq.yaml.
+units:
+  - id: zoanthropes
+    name: Zoanthropes
+    title: "Zoanthropes (Codex Tyranids 4th ed.)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 44
+    unit_type: infantry
+    profiles:
+      - {name: Zoanthrope, points: 35, WS: 3, BS: 3, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 3, text: "1-3 Zoanthropes as one Heavy Support choice"}
+    deploys_as: "a single unit; the models then operate independently"
+    equipment: [toxic-miasma]
+    powers: [warp-field]
+    options:
+      - id: hive-mind-powers
+        kind: psychic
+        who: any
+        required: true
+        min_choices: 1
+        max_choices: 2
+        list: zoanthrope_hive_mind_powers
+        choices: [{power: catalyst, points: 5}, {power: psychic-scream, points: 10}, {power: synapse-creature, points: 10}, {power: the-horror, points: 5}, {power: warp-blast, points: 20}]
+    rules: [tyr4.hive-mind-powers, tyr4.non-scoring, tyr4.synapse, tyr4.instinctive-behaviour, tyr4.biomorphs, tyr4.move-through-cover]
+    notes:
+      - Only one Zoanthropes choice per army, so at most three. They are deployed as a single unit, need not be placed together and act independently during the game.
+      - Every Zoanthrope has Warp Field (already shown in the 2+ save; it also gives a 6+ invulnerable save) and must buy a second power; it may buy a third.
+      - "The entry does not say whether each Zoanthrope chooses its own powers; `who: any` is a reading."
+      - Only a Zoanthrope that buys Synapse Creature is a Synapse Creature; the others are subject to Instinctive Behaviour.
+      - "Living Artillery: Zoanthropes never capture table quarters, hold objectives or count as scoring units."
+      - No weapon-symbiotes; they fight with basic claws and teeth and have the toxic miasma biomorph.
+
+  - id: biovores
+    name: Biovores
+    title: "Biovores (Codex Tyranids 4th ed.)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 45
+    unit_type: infantry
+    profiles:
+      - {name: Biovore, points: 40, WS: 3, BS: 3, S: 4, T: 4, W: 2, I: 1, A: 1, Ld: 5, Sv: "6+"}
+      - {name: Spore Mine, points: 0, points_note: "Printed '-': mines are bought as the Biovore's ammunition.", WS: 0, BS: 0, S: 1, T: 3, W: 1, I: 1, A: 0, Ld: 5, Sv: "-", not_a_model_choice: true}
+    size: {min: 1, max: 3, text: "1-3 Biovores as one Heavy Support choice"}
+    deploys_as: a single unit
+    equipment: []
+    options:
+      - id: spore-mines
+        kind: choose
+        who: all
+        required: true
+        count: 1
+        points_basis: per_model
+        list: biovore_spore_mines
+        choices: [{item: spore-mine-toxin, points: 12}, {item: spore-mine-frag, points: 10}, {item: spore-mine-bio-acid, points: 15}]
+    rules: [tyr4.brood-telepathy, tyr4.spore-mines, tyr4.move-through-cover]
+    notes:
+      - Only one Biovores choice per army, so at most three.
+      - Each Biovore buys one type of Spore Mine, all Biovores in the brood take the same type, and each carries enough for the whole battle.
+      - The brood fires one mine per Biovore as a barrage (48", Heavy 1); see tyr4.spore-mines and weapons.yaml.
+      - In an assault they fight with tooth and claw only.
+      - The Spore Mine profile line is for the mines once they are on the table.
+
+  - id: carnifex
+    name: Carnifex
+    title: "Carnifex (Codex Tyranids 4th ed.)"
+    slot: Heavy Support
+    also_slots: [Elites]
+    slot_note: "Shock Troops: in a game of 1,500 points or more, a Carnifex with a total cost under 115 points may be an Elites choice instead."
+    page: 46
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Carnifex, points: 85, WS: 3, BS: 2, S: 9, T: 6, W: 4, I: 1, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1, text: "1 Carnifex"}
+    equipment: []
+    options:
+      - id: weapon-symbiotes
+        kind: choose
+        who: all
+        required: true
+        count: 2
+        same_choice_twice: true
+        list: carnifex_weapon_symbiotes
+        choices:
+          - {item: barbed-strangler, points: 20, points_with_toxin_sacs: 25, unclear: true, note: "The table prints 20/25; the Thornback example on the same page (which has toxin sacs) charges 30."}
+          - {item: crushing-claws, points: 25, max_sets: 1}
+          - {item: lash-whips, points: 10}
+          - {item: rending-claws, points: 3}
+          - {item: scything-talons, points: 8}
+          - {item: twin-linked-deathspitter, points: 15}
+          - {item: twin-linked-devourer, points: 10}
+          - {item: venom-cannon, points: 35}
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: null
+        list: carnifex_biomorphs
+        choices:
+          - {item: acid-maw, points: 6}
+          - {item: adrenal-glands-i, points: 6}
+          - {item: adrenal-glands-ws, points: 4}
+          - {item: bio-plasma, points: 8}
+          - {item: bonded-exoskeleton, points: 20}
+          - {item: enhanced-senses, points: 8}
+          - {item: extended-carapace, points: 25}
+          - {item: flesh-hooks, points: 1}
+          - {item: implant-attack, points: 8}
+          - {item: regenerate, points: 30}
+          - {item: reinforced-chitin, points: 15}
+          - {item: spine-banks, points: 5, one_of_group: carnifex-double-starred}
+          - {item: spore-cysts, points: 5, one_of_group: carnifex-double-starred}
+          - {item: symbiote-rippers, points: 2}
+          - {item: mace-tail, points: 5, one_of_group: tail-weapon}
+          - {item: scythe-tail, points: 10, one_of_group: tail-weapon}
+          - {item: thornback, points: 15, one_of_group: carnifex-double-starred}
+          - {item: toxin-sacs, points: 6}
+          - {item: toxic-miasma, points: 8}
+          - {item: tusked, points: 10}
+    rules: [unit-types.monstrous-creatures, usr.fearless, tyr4.shock-troops, tyr4.weapon-symbiotes, tyr4.biomorphs, tyr4.move-through-cover]
+    notes:
+      - Must take exactly two weapon-symbiotes; the same one may be picked twice (the examples take two venom cannons and two sets of scything talons), except crushing claws, of which only one set is allowed.
+      - Only one tail weapon, and only one of spine banks, spore cysts and thornback.
+      - "Only the barbed strangler prints two prices in this entry; the other ranged symbiotes cost the same with or without toxin sacs."
+      - As a monstrous creature it may fire two ranged weapon-symbiotes each Shooting phase (p. 30).
+      - Fearless, so it does not use Instinctive Behaviour.
+      - "Printed examples (pp. 46-47): Thornback 154 points (3 3 10 6 4 1 2 10, Sv printed '3'); Venomspitter 168 points (3 3 9 6 4 1 2 10 3+); Screamer-Killer 113 points (4 2 9 6 4 1 2+2 10 3+); Shovel-tusker 174 points (3 2 10 7 5 1 D6+1 10 3+); Bile-beast 154 points (4 2 10 6 4 1 D6 10 3+). Details in examples.yaml."
+    unit_rules:
+      - id: tyr4.shock-troops
+        title: Shock Troops
+        page: 46
+        summary: In games of 1,500 points or more, any Carnifex whose total cost is less than 115 points may be taken as an Elites choice rather than a Heavy Support choice.
+        see_also: [battle.force-organisation]

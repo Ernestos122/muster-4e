@@ -1,0 +1,128 @@
+# Space Marines HQ (Codex Space Marines 4th ed, pp. 28-30). All numbers read from page images.
+units:
+  - id: commander
+    name: Commander
+    title: "Commander (Codex Space Marines 4th ed.)"
+    slot: HQ
+    page: 28
+    unit_type: infantry
+    profiles:
+      - {name: Master, points: 75, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+      - {name: Captain, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}, {unit: terminator-command-squad}]}
+    rules: [characters.types, sm.characters, sm.rites-of-battle]
+    unit_rules:
+      - id: sm.rites-of-battle
+        title: Rites of Battle
+        summary: While a Commander is on the table, every other Space Marine squad may use his Leadership for Morale checks, Pinning tests and Leadership tests, but not Psychic tests.
+
+  - id: chaplain
+    name: Chapter Chaplain
+    title: "Chapter Chaplain (Codex Space Marines 4th ed.)"
+    slot: HQ
+    page: 28
+    unit_type: infantry
+    profiles:
+      - {name: Master of Sanctity, points: 100, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+      - {name: Reclusiarch, points: 85, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [crozius-arcanum, rosarius]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}, {unit: terminator-command-squad}]}
+    rules: [characters.types, sm.characters, sm.honour-of-the-chapter, sm.litanies-of-hate]
+    notes:
+      - A Standard Bearer in one Reclusiam Command squad may carry a Holy Relic for +30 points.
+    unit_rules:
+      - id: sm.honour-of-the-chapter
+        title: Honour of the Chapter
+        summary: The Chaplain and every member of a Space Marine squad he has joined, leads or is attached to are Fearless.
+      - id: sm.litanies-of-hate
+        title: Litanies of Hate
+        summary: In a player turn in which he charges, the Chaplain and the squad he has joined, leads or is attached to may re-roll failed rolls to hit in close combat.
+
+  - id: librarian
+    name: Chapter Librarian
+    title: "Chapter Librarian (Codex Space Marines 4th ed.)"
+    slot: HQ
+    page: 28
+    unit_type: infantry
+    profiles:
+      - {name: Epistolary, points: 115, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+      - {name: Codicier, points: 100, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [force-weapon, psychic-hood]
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}, {unit: terminator-command-squad}]}
+      - {id: psychic-power, kind: psychic, text: "Has Storm of the Emperor's Wrath. May replace it with another power at that power's cost. An Epistolary may add a second power at its cost."}
+    rules: [characters.types, sm.characters, characters.psychic-powers]
+
+  - id: command-squad
+    name: Command Squad
+    title: "Command Squad (Codex Space Marines 4th ed.)"
+    slot: HQ
+    slot_note: Taken with a Commander, Chaplain or Librarian; counts as part of that character's HQ choice.
+    page: 29
+    unit_type: infantry
+    profiles:
+      - {name: Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: multi-melta, points: 20}, {item: plasma-cannon, points: 35}, {item: lascannon, points: 35}, {item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}]
+      - {id: apothecary, kind: upgrade, who: {models: 1}, becomes: Apothecary, takes: [narthecium, reductor], points: 25, excludes: {option: special-weapon}}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Company Standard Bearer, takes: [company-standard], points: 25, excludes: {option: special-weapon}}
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Company Champion, takes: [power-weapon, combat-shield, bolt-pistol], points: 20, excludes: {option: special-weapon}}
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 15, unlocks: armoury}
+      - {id: squad-honours, kind: add, who: any, takes: [terminator-honours], points_per_model: 10, requires: {option: sergeant-honours}}
+      - {id: special-skill, kind: skill, who: all, includes_attached_characters: true, points_per_model: 3, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}, {rule: usr.infiltrate, requires: {without: transport}}]}
+    notes:
+      - Specialists with Terminator Honours may take further equipment from the Armoury.
+      - Independent characters in Terminator armour may not lead or be attached to a Command squad, though they may join it during play.
+    transport:
+      - {unit: razorback, requires: {size_max: 6, counting: attached characters}}
+      - {unit: rhino, requires: {size_max: 10, counting: attached characters}}
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, sm.drop-pod-assault]
+
+  - id: terminator-command-squad
+    name: Terminator Command Squad
+    slot: HQ
+    slot_note: Taken with a Commander, Chaplain or Librarian; counts as part of that character's HQ choice.
+    page: 30
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 40, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 4, max: 10, text: "Sergeant and 3-9 Terminators"}
+    equipment: [storm-bolter, power-fist]
+    equipment_exceptions: [{who: Sergeant, equipment: [storm-bolter, power-weapon]}]
+    options:
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: assault-cannon, points: 20, gives_up: [storm-bolter]}, {item: heavy-flamer, points: 10, gives_up: [storm-bolter]}, {item: cyclone-missile-launcher, points: 25, gives_up: []}]
+      - {id: chainfist, kind: swap, who: any, gives_up: [power-fist], takes: [chainfist], points_per_model: 5}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Sergeant}}
+      - {id: special-skill, kind: skill, who: all, includes_attached_characters: true, points_per_model: 3, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}]}
+    notes:
+      - Only characters and models in Terminator armour may be attached to this squad.
+    transport:
+      - {unit: land-raider, requires: {size_max: 5, counting: attached characters}}
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, sm.teleport, sm.drop-pod-assault]
+    unit_rules:
+      - id: sm.teleport
+        title: Teleport
+        summary: The squad may always start the game in reserve and arrive by Deep Strike, even when the mission does not use that rule.

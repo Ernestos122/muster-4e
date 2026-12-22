@@ -1,0 +1,159 @@
+# The Cursed Founding: period variant list from Chapter Approved 2004 ("The Fourth Book of the
+# Astronomican"), printed pp. 4-9, by Andy Hoare, Graham McNeill and Phil Kelly. Headed TRIAL RULES.
+# A supplement to Codex Space Marines: a restricted unit list, six Chapter Traits bought per model
+# (Black Dragons, Minotaurs, Legion of the Damned, Lamenters, Flame Falcons, Sons of Antaeus) and two
+# new troop types (Cursed Knights, Abominations).
+# PARENT: the 3rd edition codex (../space-marines-3e/). The article names the "Space Marine Hero", the
+# Librarian's Smite power, the 'Drop Pods' special rule, separate Predator Annihilator and Destructor
+# entries and a 50-point Rhino - all features of the 1998 codex, none of the 2004 one - and the book is
+# dated 2003, before the 4th edition codex existed.
+# Every number was read from the page images (160 dpi; p. 9 re-read at 230 dpi). The article has no
+# summary page. Rules are summarised in plain words. `page` is the printed page; PDF page = printed + 2.
+#
+# Extra fields used in this folder (beyond schema v1):
+#   usage                    the two ways the article says the rules may be used
+#   traits.yaml              the six Cursed Founding Chapter Traits, one per army, bought per model
+#   rules_removed            (on `inherits` entries) parent rules the unit loses
+#   limit_added              (on `inherits` entries) a 0-1 limit the parent entry does not have
+#   pre_battle_roll          (Cursed Knights) a table rolled once after deployment
+#   edition_note             where a 3rd edition mechanic meets the 4th edition core rules
+faction:
+  id: cursed-founding
+  name: The Cursed Founding
+  list_name: Cursed Founding Space Marines
+  family: space-marines
+  source_label: "Chapter Approved 2004"
+  kind: period
+  parent: space-marines-3e
+  parent_basis: "Text relies on the 1998 codex (Space Marine Hero, Smite, Drop Pods rule, Predator Annihilator / Destructor, Rhino +50)."
+  source: {book: chapter-approved-2004, pdf_page_offset: 2}
+  strategy_rating: 3
+  strategy_rating_basis: "Not printed in the article. The parent's value (battle.strategy-ratings: Space Marines 3)."
+  status: extracted            # needs central check
+  rules_status: trial          # "These rules should be considered 'trial rules' at present" (p. 4)
+  page_map:
+    introduction_and_using_the_rules: 4
+    force_selection_special_rules_psychic_power: 5
+    chapter_traits_black_dragons_minotaurs: 6
+    legion_of_the_damned_lamenters: 7
+    lamenters_flame_falcons_sons_of_antaeus_allies: 8
+    new_troop_types: 9
+  files:
+    - units-hq.yaml              # Cursed Knights (new); Hero, Command Squad, Chaplain, Librarian (parent)
+    - units-elites.yaml          # Abominations (new); Dreadnought, Terminator squads (parent)
+    - units-troops.yaml          # Tactical Squad (parent, no Razorback)
+    - units-fast-attack.yaml     # Assault Squad, Bike Squadron (parent)
+    - units-heavy-support.yaml   # Devastator Squad, Land Raider, Predators, Vindicator, Whirlwind (parent)
+    - traits.yaml                # the six Chapter Traits
+    - psychic.yaml               # Howl of the Cursed
+  uses_parent_files: [armoury.yaml, wargear.yaml, weapons.yaml, transports.yaml]
+  not_extracted:
+    - "Chapter histories (pp. 6-8) and the two conversion boxes (pp. 6, 9): no rules."
+
+usage:
+  page: "4, 8"
+  opponents_consent: required     # trial rules: "you will need to check with your opponent that it's OK to use them"
+  own_army:
+    allowed: true
+    chart: battle.force-organisation
+    summary: An army of Cursed Founding Space Marines chosen from the force selection box on p. 5. Every model takes the same Chapter Trait.
+    allies: none                  # cf.outcasts
+  as_allies:
+    allowed: true
+    for: "Any 'Codex' Space Marine chapter - one drawn wholly from Codex Space Marines with no modifications or variants (p. 4)."
+    summary: Pick entries from the force selection box and apply one Chapter Trait to them; all Cursed Founding allies share the same trait. Each stays in its own Force Organisation category.
+    conditions:
+      - The main army must first fill the compulsory choices of the mission.
+      - No more Cursed Founding units than the main army has Troops units.
+      - Cursed Knights and Abominations are not available as allies.
+
+force_organisation:
+  chart: battle.force-organisation
+  page: 5
+  slot_contents:
+    HQ: "Space Marine Hero, Command Squad, Chaplain, Librarian, Cursed Knights (0-1)."
+    Elites: "Dreadnought, Abominations, Terminator Squad (0-1), Terminator Assault Squad (0-1)."
+    Troops: "Space Marine Tactical Squad (no Razorback)."
+    Fast Attack: "Assault Squad, Bike Squadrons (0-1)."
+    Heavy Support: "Devastator Squad (no Razorback), Land Raider (0-1), Predator Annihilator (0-1), Predator Destructor (0-1), Vindicator (0-1), Whirlwind (0-1)."
+
+list_changes:
+  uses_parent_units: [commander, command-squad, chaplain, librarian, dreadnought, terminator-squad, terminator-assault-squad, tactical-squad, assault-squad, bike-squadron, devastator-squad, land-raider, predator-annihilator, predator-destructor, vindicator, whirlwind, rhino, razorback]
+  removes_parent_units: [veteran-squad, scout-squad, attack-bike-squadron, scout-bike-squadron, land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon, marneus-calgar, chief-librarian-tigurius, captain-cortez, emperors-champion, chaplain-xavier, veteran-sergeant-lysander]
+  modified_parent_units: [commander, command-squad, chaplain, librarian, dreadnought, terminator-squad, terminator-assault-squad, tactical-squad, assault-squad, bike-squadron, devastator-squad, land-raider, predator-annihilator, predator-destructor, vindicator, whirlwind]
+  new_units: [cursed-knights, abominations]
+  notes:
+    - Only the units named in the box on p. 5 may be taken. Rules, options and points for the parent units are those of Codex Space Marines.
+    - Tactical and Devastator squads may not be mounted in Razorbacks. The Razorback stays available to the Command Squad, which the footnote does not name.
+    - Every Cursed Founding model pays for the army's Chapter Trait; vehicles pay only where the trait prints a price for them (traits.yaml).
+    - No unit benefits from And They Shall Know No Fear unless its entry says so (only the Cursed Knights' does), and none may use the Drop Pods rule.
+
+army_rules:
+  - id: cf.using-the-rules
+    title: Using the rules
+    page: 4
+    summary: The rules work in two ways - as a whole Cursed Founding army, or as allied squads inside a Codex Space Marine army. They are trial rules and need the opponent's agreement.
+
+  - id: cf.ill-fated
+    title: Ill-fated
+    page: 5
+    summary: Unless an entry says otherwise, Cursed Founding Space Marines do not benefit from And They Shall Know No Fear. They may never deploy using the Drop Pods special rule.
+    removes: [usr.and-they-shall-know-no-fear, sm3.drop-pods]
+
+  - id: cf.outcasts
+    title: Outcasts
+    page: 5
+    summary: An army made up wholly of Cursed Founding Space Marines takes no allies of any kind - no Heroes of the Imperium, Grey Knights, Deathwatch or Assassins.
+
+  - id: cf.chapter-traits
+    title: Cursed Founding Chapter Traits
+    page: 6
+    summary: Choose one trait for the Chapter. Every Cursed Founding Space Marine in the force must be upgraded with it, and so must every vehicle for which the trait gives a points value.
+    points:
+      - The six traits and their prices are in traits.yaml.
+      - Cursed Knights never buy a trait. Abominations add the trait's cost to their basic cost.
+
+  - id: cf.allies
+    title: Using Cursed Founding Space Marines as allies
+    page: 8
+    summary: Other Space Marine chapters may take Cursed Founding units as allies - one entry at a time from the force selection box, all with the same Chapter Trait.
+    points:
+      - Compulsory choices of the main army come first.
+      - No more allied units than the main army has Troops units.
+      - Cursed Knights and Abominations cannot be allies.
+    see_also: [battle.force-organisation]
+
+  - id: cf.genetic-corruption
+    title: Genetic Corruption
+    page: 9
+    summary: Cursed Knights buy no Chapter Trait. After both sides have set up and before the first turn, roll a D6 for the squad.
+    table:
+      - {roll: "1", name: Berserk Rage, effect: "Take an armour save for each Knight and remove those that fail; they count as casualties for Victory Points. The survivors have +1 Strength."}
+      - {roll: "2-5", name: Stable Mutation, effect: "All Knights have +1 Strength and +1 Initiative."}
+      - {roll: "6", name: Created a Monster, effect: "All Knights have +1 Strength, +1 Initiative and +1 Attack. Any Knight alive at the end counts as a casualty for Victory Points."}
+    see_also: [battle.victory-points]
+
+  - id: cf.death-spasm
+    title: Death Spasm
+    page: 9
+    summary: Each 6 an Abomination rolls to hit in close combat forces one more attack, and so on until no more 6s come up. Any of those extra attacks that rolls a 1 to hit is inflicted on the Abominations' own squad.
+    see_also: [assault.to-hit]
+
+parent_mismatches:
+  - ref: "'Assault Squad' in the force selection box (p. 5)"
+    parent: assault-squad
+    unclear: true
+    note: "Abominations and the Assault Squad are the two entries without the dagger that points to Codex Space Marines. Abominations get an entry on p. 9; the Assault Squad gets none. Reading used - the parent's Assault Squad, unchanged."
+  - ref: "Cursed Knight Champion cost (p. 9)"
+    parent: none
+    unclear: true
+    note: "The profile table prints +10; the Character paragraph prints +12. Reading used - 12, the text (the same figure as the parent's Command Squad Veteran Sergeant)."
+  - ref: "Cursed Knights plasma gun +6 (p. 9)"
+    parent: "tactical-squad special-weapon: plasma gun 6"
+    note: "Matches the parent data."
+  - ref: "'Space Marine Hero' (p. 5)"
+    parent: commander
+    note: "The parent entry's three ranks (Leader, Commander, Force Commander)."
+  - ref: "Deep Strike 'before the game begins' (Apparitions, p. 7)"
+    parent: sm3.deep-strike
+    note: "Written for the 3rd edition Deep Strike scenario rule; the 4th edition equivalent is in battle.mission-special-rules."

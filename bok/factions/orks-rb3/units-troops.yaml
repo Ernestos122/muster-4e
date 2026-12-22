@@ -1,0 +1,101 @@
+# Orks Troops (3rd edition rulebook list, printed pp. 250-251; Weirdboy from the appendix, p. 254).
+# Read from page images, checked against the summary on p. 247.
+_nobz_list: &nobz_list [power-claw, big-choppa, frag-and-krak-stikkbombz, slugga-and-choppa, shoota, big-shoota, eavy-armour, mega-armour]
+_mob_guns: &mob_guns [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}]
+units:
+  - id: slugga-boyz
+    name: Slugga Boyz
+    title: "Slugga Boyz (3rd ed. rulebook list)"
+    slot: Troops
+    page: 250
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 10, max: 30, text: "10-30 Boyz"}
+    equipment: [slugga, choppa]
+    options:
+      - {id: special-weapon, kind: swap, who: {models: 3}, choices: *mob_guns}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List", points: 11, unlocks: armoury, max_items: 1, allowed: *nobz_list}
+    rules: [orr.nobz-wargear-list, orr.ork-mobs, orr.mobbing-up]
+
+  - id: stikk-bommas
+    name: Stikk Bommas
+    title: "Stikk Bommas (3rd ed. rulebook list)"
+    printed_name: Ork Stikk Bommas
+    slot: Troops
+    limit: "0-2"
+    page: 251
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+10", upgrade_cost: 10, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+", unclear: true, note: "Table prints +10; the Character paragraph prints +11. Table value used."}
+    size: {min: 10, max: 30, text: "10-30 Stikk Bommas"}
+    equipment: [slugga, choppa, frag-stikkbombz, krak-stikkbombz]
+    options:
+      - {id: special-weapon, kind: swap, who: {models: 3}, choices: *mob_guns}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List", points: 10, points_in_text: 11, unclear: true, unlocks: armoury, max_items: 1, allowed: *nobz_list}
+    rules: [orr.nobz-wargear-list, orr.ork-mobs, orr.mobbing-up]
+    notes:
+      - The Nob keeps his slugga, hand weapon and both kinds of stikkbombz.
+      - The Nob's price is +10 in the table and +11 in the text (see judgement_calls in faction.yaml).
+
+  - id: shoota-boyz
+    name: Shoota Boyz
+    title: "Shoota Boyz (3rd ed. rulebook list)"
+    slot: Troops
+    page: 251
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 8, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+12", upgrade_cost: 12, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 10, max: 30, text: "10-30 Shoota Boyz"}
+    equipment: [shoota]
+    options:
+      - {id: special-weapon, kind: swap, who: {models: 3}, choices: *mob_guns}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List", points: 12, unlocks: armoury, max_items: 1, allowed: *nobz_list}
+    rules: [orr.nobz-wargear-list, orr.ork-mobs, orr.mobbing-up]
+
+  - id: gretchin-mob
+    name: Gretchin Mobz
+    title: "Gretchin Mobz (3rd ed. rulebook list)"
+    slot: Troops
+    page: 251
+    unit_type: infantry
+    profiles:
+      - {name: Gretchin, points: 3, WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
+      - {name: Slaver, points: "+9", upgrade_cost: 9, upgrade_only: true, added_model: true, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 10, max: 31, text: "10-30 Gretchin; an Ork Slaver may be added"}
+    composition:
+      - {profile: Gretchin, min: 10, max: 30}
+      - {profile: Slaver, min: 0, max: 1}
+    equipment: [grot-blasta]
+    equipment_exceptions: [{who: Slaver, equipment: []}]
+    options:
+      - {id: slaver, kind: add_model, who: {models: 1}, adds: Slaver, text: "add an Ork Slaver with one choice from the Ork Nobz Wargear List", points: 9, unlocks: armoury, max_items: 1, allowed: *nobz_list}
+      - {id: slaver-weapons, kind: choose, who: {named: Slaver}, required: true, requires: {option: slaver}, choices: [{items: [shoota], points: 0}, {items: [slugga, close-combat-weapon], points: 0}]}
+    rules: [orr.gretchin, orr.nobz-wargear-list]
+    notes:
+      - The Slaver is an optional extra model here, not a compulsory one as in the codex.
+      - His whip, catchpole or grot-prod counts as a close combat weapon.
+      - No mob size check for Gretchin.
+
+  - id: weirdboy
+    name: Weirdboy
+    title: "Weirdboy (3rd ed. rulebook list)"
+    slot: Troops
+    limit: "0-2"
+    appendix: true
+    page: 254
+    unit_type: infantry
+    profiles:
+      - {name: Weirdboy, points: 40, WS: 3, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 7, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    psychic_powers: [stomp]
+    options: []
+    rules: [characters.types, characters.psychic-powers, orr.appendix, orr.ork-mobs]
+    notes:
+      - Appendix entry, headed "0-2 Weirdboy (Troops)". Not in the list's summary, so there is no second printing to check the profile against.
+      - A character, but he must be bought as part of a Boyz mob and may never leave it.
+      - No weapons and no options.

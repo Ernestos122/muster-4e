@@ -1,0 +1,207 @@
+# Harlequins: period army list, from the experimental "Codex Harlequins" article by Gav Thorpe
+# (marked "Beta test v3.2", introduction dated 13th June 2000; written for 3rd edition).
+# A stand-alone list of eight entries that can also supply units or a detachment to other armies.
+# Every number was read from the page images. Rules text is summarised in plain words.
+faction:
+  id: harlequins
+  name: Harlequins
+  kind: period
+  family: eldar
+  source_label: "Harlequins list"
+  list_type: standalone-small-list      # extra field: a full (short) army list, also usable inside other armies (see `usage`)
+  source:
+    book: harlequins
+    pdf_page_offset: -3                 # PDF page = printed page - 3 (PDF pp. 1-10 are printed pp. 4-13)
+  strategy_rating: 1
+  strategy_rating_note: The article prints no Strategy Rating. 1 is the "Other armies" row of battle.strategy-ratings; Craftworld Eldar have 3.
+  status: needs_central_check
+  files:
+    - units-hq.yaml                     # Great Harlequin, Shadowseer
+    - units-elites.yaml                 # Solitaire, Death Jesters
+    - units-troops.yaml                 # Harlequin Troupe (the article heads the section "Troupes")
+    - units-fast-attack.yaml            # Harlequin Jetbike Squad
+    - units-heavy-support.yaml          # Venom
+    - armoury.yaml
+    - wargear.yaml
+    - weapons.yaml
+    - psychic.yaml                      # the Shadowseer's two powers
+  not_extracted:
+    - "Background text (pp. 4-5), the generic how-to-use-an-army-list box (p. 5), picture captions (p. 10) and the short story on p. 13: no game content."
+
+# Where the list comes from, as far as the pages themselves say.
+publication:
+  page: 4
+  title_as_printed: "Experimental Codex Harlequins"
+  version_as_printed: "Beta test v3.2"
+  author: Gav Thorpe                    # title banner on p. 4 and the credits box on p. 12
+  introduction_by: Jervis Johnson
+  introduction_dated: "13th June 2000"
+  printed_in: "\"the Journal\" (the introduction's words)"
+  printed_in_note: The pages name no issue number and do not spell out the magazine's full title. The page numbers run 4-13.
+  status: experimental                  # the introduction calls it an experimental version put out for players' feedback
+  not_an_official_codex: true           # the introduction says a Harlequin Codex was planned for later
+  credits: {page: 12, army_list_and_rules: Gav Thorpe, artwork: "Jes Goodwin & John Blanche", painted_miniatures: Mark Owen}
+
+# How the article says the list may be used (extra block; the army builder needs it).
+usage:
+  page: "4-5"
+  own_army:
+    allowed: true
+    chart: standard                     # "the Force Organisation chart from a scenario"; no special chart is printed
+    see_also: [battle.force-organisation]
+  opponents_consent:
+    required: false
+    note: "Page 4 invites players to use the list in any game. For a tournament it tells the player to clear the list with the organisers first, because it has not appeared in a Codex."
+  units_in_eldar_armies:
+    page: 5
+    hosts:
+      - {name: Craftworld Eldar, factions: [eldar, eldar-rb3, craftworld-eldar]}
+      - {name: Dark Eldar, factions: [dark-eldar, dark-eldar-rb3]}
+      - {name: Exodites}                # no faction folder in the BOK
+    slot: Elites                        # every Harlequin unit counts as an Elites choice of the host, whatever its section here
+    max_units: null                     # no number is given; the host's free Elites slots are the only limit
+  one_unit_against_chaos:
+    page: 5
+    hosts: any army except Chaos        # the text expressly includes Necrons and Tyranids
+    condition: the host army is fighting a Chaos army
+    slot: Elites
+    max_units: 1
+  allied_detachment:
+    page: 5
+    with:
+      - {name: Craftworld Eldar, factions: [eldar, eldar-rb3, craftworld-eldar]}
+      - {name: Dark Eldar, factions: [dark-eldar, dark-eldar-rb3]}
+      - {name: Exodites}
+    either_way_round: true              # the Harlequins may be the detachment, or may take the Eldar army as theirs
+    rules_reference: "Detachment rules, p. 131 of the 3rd edition rulebook"
+    fourth_edition_note: The 4th edition rules in the BOK only cover several detachments in games above 2,500 points (battle.force-organisation); agree with the opponent how an allied detachment is built.
+  separate_player:
+    note: When Harlequins fight inside or beside another army, the article suggests (does not require) that a different player controls them.
+  unclear: true
+  note: "The 0-1 limits and the Death Jesters' 1-3 per choice are not restated for units taken by a host army. Reading used: the limits of the unit entries still apply."
+
+force_organisation:
+  page: 5
+  chart: standard
+  section_names: {Troops: Troupes}      # the Troops section is headed "Troupes"
+  see_also: [battle.force-organisation]
+
+army_rules:
+  - id: hq.experimental-list
+    title: Experimental list
+    page: 4
+    summary: The list is a test version put out for feedback, not a published Codex. It may be used in any game; a tournament player should get the organisers' agreement first.
+
+  - id: hq.in-other-armies
+    title: Harlequins in other armies
+    page: 5
+    summary: Craftworld Eldar, Dark Eldar and Exodite armies may take Harlequin units as Elites choices, or field Harlequins as an allied detachment. Any other non-Chaos army may take a single Harlequin unit as an Elites choice when its opponent is a Chaos army.
+    points:
+      - In an Eldar host every Harlequin unit uses an Elites slot, whichever section of this list it comes from.
+      - The single unit against Chaos is open even to Necrons and Tyranids; the Harlequins are attacking the same enemy, not truly allied.
+      - The detachment can be read either way round - Harlequins with Eldar allies, or Eldar with Harlequin allies.
+      - A second player controlling the Harlequins is recommended in these cases.
+    see_also: [battle.force-organisation, battle.choose-forces]
+
+  - id: hq.applies-to-all
+    title: Harlequin special rules
+    page: 6
+    summary: Holo-suit, Flip Belts, Mask of Fear, Fleet of Foot and Dispersed Formation apply to every Harlequin unit and character unless its entry says otherwise.
+    points:
+      - The Jetbike Squad loses Flip Belts and Fleet of Foot (hq.mounted-on-jetbikes).
+      - The Venom is a vehicle and has none of them.
+
+  - id: hq.holo-suit
+    title: Holo-suit
+    page: 6
+    summary: Harlequins have no armour save. Instead they always have a 4+ save that counts as a cover save, in the open and in close combat alike, and enemies fighting them in an assault halve their Weapon Skill.
+    points:
+      - Being in real cover adds nothing to it.
+      - Weapons that ignore cover ignore the holo-suit save.
+      - It cannot be taken against any attack that uses a template or a blast marker.
+      - It cannot save a model riding in a vehicle that is destroyed.
+      - In close combat the Harlequins always count as being behind a defended obstacle, unless the enemy assaults with grenades that cancel cover.
+      - Every model fighting a Harlequin in an assault halves its Weapon Skill, rounding up.
+    fourth_edition_note: "Under the 4th edition rules cover gives no save in close combat and its only assault effect is Initiative 10 for defenders who are charged (assault.cover). This list expressly keeps the 4+ save in close combat; how 'defended obstacle' is played in 4th edition needs a ruling."
+    unclear: true
+    note: "Reading used: the 4+ holo-suit save is taken in close combat as printed; the defended-obstacle benefit is whatever the edition in use gives charged models in cover."
+    see_also: [shooting.cover-saves, assault.cover, assault.grenades, assault.to-hit, weapons.template, weapons.blast]
+
+  - id: hq.flip-belts
+    title: Flip Belts
+    page: 6
+    summary: Harlequins treat difficult terrain as open ground when they move. They advance 3D6" instead of 2D6" after winning an assault, and fight with all their Attacks and special close combat weapons when within 2" of an enemy rather than in base contact.
+    points:
+      - Their own fall back move stays at 2D6".
+      - Models that assault must still try to reach base contact.
+    fourth_edition_note: "Written for the 3rd edition assault rules. In 4th edition a sweeping advance is an Initiative roll-off, not a 2D6\" move (assault.sweeping-advance), and every engaged model already fights with its full Attacks (assault.who-fights), so only the difficult-terrain benefit carries over unchanged."
+    see_also: [movement.difficult-terrain, assault.sweeping-advance, assault.consolidation, assault.who-fights]
+
+  - id: hq.mask-of-fear
+    title: Mask of Fear
+    page: 6
+    summary: Any enemy unit fighting in an assault against a Harlequin has its Leadership reduced by 1.
+    points:
+      - It can be combined with a dread mask and a rictus mask on the same model (wargear note 2, p. 11).
+    see_also: [assault.loser-morale, morale.morale-check]
+
+  - id: hq.fleet-of-foot
+    title: Fleet of Foot
+    page: 6
+    summary: As the Fleet universal special rule - a unit that does not shoot may instead run D6" in the Shooting phase, ignoring difficult terrain.
+    points:
+      - Not available to the Jetbike Squad or to the Venom.
+      - A model that uses a phase field may not run in the same turn.
+    see_also: [usr.fleet]
+
+  - id: hq.dispersed-formation
+    title: Dispersed Formation
+    page: 6
+    summary: A Harlequin unit keeps coherency with its models up to 4" apart instead of the usual 2".
+    see_also: [movement.coherency]
+
+  - id: hq.wargear-precedence
+    title: Harlequin wargear and the rulebook
+    page: 11
+    summary: Where a wargear entry in the article differs from the rulebook, the article's entry is used; anything it does not describe works as the rulebook says.
+
+  - id: hq.one-grenade-type
+    title: One grenade type per charge
+    page: 11
+    summary: A unit carrying several kinds of assault grenade (hallucinogen, tanglefoot, plasma) uses only one kind in a charge, named before the chargers are moved.
+    points:
+      - Two or more Harlequin units charging the same enemy may each use a different kind.
+    see_also: [assault.grenades]
+
+  - id: hq.masks-combine
+    title: Combining masks
+    page: 11
+    summary: One Harlequin may benefit from the Mask of Fear, a dread mask and a rictus mask at the same time.
+
+  - id: hq.one-special-weapon
+    title: Two special close combat weapons
+    page: 11
+    summary: A character with two special close combat weapons uses the special rule of only one of them, but still gains the extra Attack for a second weapon.
+    points:
+      - "The article's example: with a Harlequin's Kiss and a power weapon, either wound on 2+ or ignore armour saves."
+    see_also: [assault.two-weapons, assault.special-attacks]
+
+# Places where the article disagrees with itself (entry on pp. 7-10 against the summary on p. 12).
+# The unit files use the army list entry and carry unclear: true with the summary's value.
+printed_discrepancies:
+  - {unit: solitaire, characteristic: S, entry: 3, summary: 4, entry_page: 8, summary_page: 12, used: 3}
+  - {unit: harlequin-troupe, profile: Troupe leader, characteristic: Ld, entry: 9, summary: 10, entry_page: 9, summary_page: 12, used: 9}
+  - {unit: harlequin-jetbike-squad, profile: Harlequin Jetbike, characteristic: Ld, entry: 9, summary: 10, entry_page: 9, summary_page: 12, used: 9}
+  - {unit: harlequin-jetbike-squad, profile: Troupe leader, characteristic: Ld, entry: 9, summary: 10, entry_page: 9, summary_page: 12, used: 9}
+  - {unit: harlequin-jetbike-squad, characteristic: T, entry: "3(4)", summary: 4, entry_page: 9, summary_page: 12, used: "3(4)", note: "Not a real conflict: the summary prints only the mounted value."}
+
+# Links to the other Eldar books in the BOK (ids are shared where the item is the same).
+related_lists:
+  - list: eldar
+    relation: "Same item ids for shuriken weapons, fusion gun, bright lance, Eldar missile launcher, powerblades, plasma and haywire grenades, Eldar jetbike and holo-field. Codex Eldar is a possible host army (see usage)."
+    differences:
+      - "Haywire grenades: this list lets them affect a Dreadnought only if it is immobilised; the BOK's Codex Eldar entry also allows a stunned one."
+      - "Holo-field: 20 points on the Venom here, 25 points in the Codex Eldar armoury. The Codex Eldar description is on a page missing from that scan; this article prints one (wargear.yaml)."
+      - "Powerblades here are a wargear item costing 15 points that any character may buy; in Codex Eldar they are an option for the Warp Spider and Howling Banshee Exarchs only. The effect is the same."
+  - list: dark-eldar
+    relation: "No shared units. Plasma grenades and haywire grenades carry the same ids. Codex Dark Eldar is a possible host army (see usage)."

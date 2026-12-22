@@ -1,0 +1,78 @@
+# Dark Angels dedicated transports (Codex Dark Angels 4th edition, army list p. 87; unit pages 32, 35).
+# All numbers read from the page images and checked against the summary on p. 88.
+# A dedicated transport is bought with a unit and uses no Force Organisation selection (da4.dedicated-transports).
+# Who may buy what:
+#   Drop Pod, Rhino or Razorback: Command Squad, Techmarine, Company Veterans Squad, Tactical Squad, Devastator Squad
+#   Drop Pod only: Dreadnought, Scout Squad
+#   Drop Pod or Rhino at no cost: Assault Squad that has removed its jump packs
+units:
+  - id: rhino
+    name: Rhino
+    title: "Rhino (Codex Dark Angels 4th ed.)"
+    slot: Transport
+    page: 87
+    rules_page: 32
+    unit_type: vehicle
+    vehicle: {points: 35, front: 11, side: 11, rear: 10, BS: 4, type: [tank], transport: 10, fire_points: 2, fire_points_note: "Up to two models may fire from the top hatch", access_points: "One on each side of the hull and one at the rear", transport_note: "May not carry models in Terminator armour"}
+    equipment: [storm-bolter, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, who: all, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, who: all, takes: [hunter-killer-missile], points: 15}
+      - {id: dozer-blade, kind: add, who: all, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, who: all, takes: [extra-armour], points: 15}
+    rules: [vehicles.transports, da4.rhino-repair, da4.dedicated-transports]
+    unit_rules:
+      - id: da4.rhino-repair
+        title: Repair
+        page: 32
+        summary: An immobilised Rhino may try a repair in a later turn instead of shooting. Roll a D6 in the Shooting phase; on a 6 it is no longer immobilised.
+        see_also: [vehicles.damage-results]
+    notes:
+      - Free for an Assault Squad that has removed its jump packs; that squad still pays for the Rhino's options.
+
+  - id: razorback
+    name: Razorback
+    title: "Razorback (Codex Dark Angels 4th ed.)"
+    slot: Transport
+    page: 87
+    rules_page: 32
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], transport: 6, fire_points: 0, access_points: "One on each side of the hull and one at the rear", transport_note: "May not carry models in Terminator armour"}
+    equipment: [twin-linked-heavy-bolter, smoke-launchers, searchlight]
+    options:
+      - {id: pintle-storm-bolter, kind: add, who: all, takes: [pintle-storm-bolter], points: 5}
+      - {id: hunter-killer-missile, kind: add, who: all, takes: [hunter-killer-missile], points: 15}
+      - {id: dozer-blade, kind: add, who: all, takes: [dozer-blade], points: 5}
+      - {id: extra-armour, kind: add, who: all, takes: [extra-armour], points: 15}
+      - {id: lascannon, kind: swap, who: all, gives_up: [twin-linked-heavy-bolter], takes: [twin-linked-lascannon], points: 30}
+    rules: [vehicles.transports, da4.dedicated-transports]
+    notes:
+      - Carries six models. The entries that offer it set no squad-size limit, so a larger squad may buy one but cannot all ride in it.
+      - The Rhino's Repair rule is not printed for the Razorback.
+
+  - id: drop-pod
+    name: Drop Pod
+    title: "Drop Pod (Codex Dark Angels 4th ed.)"
+    slot: Transport
+    page: 87
+    rules_page: 35
+    unit_type: vehicle
+    vehicle: {points: 50, front: 12, side: 12, rear: 12, BS: 2, type: [open-topped], transport: 10, fire_points: 0, access_points: "Open-topped", transport_note: "Ten models; a model in Terminator armour counts as two; or one Dreadnought, which counts as ten"}
+    equipment: [storm-bolter]
+    options: []
+    rules: [vehicles.transports, vehicles.open-topped, da4.inertial-guidance-system, da4.immobile, da4.dedicated-transports]
+    unit_rules:
+      - id: da4.inertial-guidance-system
+        title: Inertial Guidance System
+        page: 35
+        summary: A Drop Pod always arrives by Deep Strike, even in a mission that does not normally allow it. If it would scatter onto impassable terrain or another model, friend or foe, the scatter distance is reduced by the least needed to clear the obstacle.
+        see_also: [battle.mission-special-rules, core.scatter]
+      - id: da4.immobile
+        title: Immobile
+        page: 35
+        summary: Once it has landed a Drop Pod cannot move. It counts in every way as a vehicle that has suffered an Immobilised result, and that result cannot be repaired.
+        see_also: [vehicles.damage-results]
+    notes:
+      - When the pod lands its hatches open and every passenger must disembark at once under the normal rules. Nobody may embark on it for the rest of the game.
+      - The only weapon is a storm bolter, fired at BS 2; no other weapon and no upgrades are offered.
+      - No unit in Terminator armour is given the option to buy a Drop Pod, although the capacity rule allows for Terminator-armoured passengers (a character joining a squad, for example).

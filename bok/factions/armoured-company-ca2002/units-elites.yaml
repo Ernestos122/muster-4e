@@ -1,0 +1,35 @@
+# Armoured Company Elites (Chapter Approved 2002, printed p. 32). Read from the page image (re-read at 170 dpi), checked against the summary on p. 30.
+units:
+  - id: tank-ace
+    name: Tank Ace
+    title: "Tank Ace (Chapter Approved 2002)"
+    slot: Elites
+    page: 32
+    unit_type: vehicle-crew
+    profiles:
+      - {name: Tank Ace, points: 25, points_note: "Plus his vehicle from the inventory", WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+", not_in_summary: true}
+    size: {min: 1, max: 1, text: "One vehicle"}
+    equipment: []
+    options:
+      - {id: crew-weapon, kind: add, required: true, choices: [{item: laspistol, points: 0}, {item: lasgun, points: 0}]}
+      - {id: vehicle, kind: vehicle, required: true, choices: [{unit: leman-russ}, {unit: leman-russ-exterminator}, {unit: leman-russ-vanquisher}, {unit: leman-russ-conqueror, forge_world: true}, {unit: destroyer-tank-hunter, forge_world: true}]}
+      - {id: armoury, kind: armoury, who: all, wargear_points_cap: 50}
+    rules: [ac.vehicle-inventory, ac.tank-ace-veterans]
+    notes:
+      - His vehicle uses his BS 4 for its weapons and has one Vehicle Battle Honour.
+      - Armoury equipment is usable only if his vehicle has a crew escape mechanism and he escapes its destruction.
+
+  - id: storm-troopers
+    name: Storm Troopers
+    title: "Storm Troopers (Chapter Approved 2002)"
+    slot: Elites
+    page: 32
+    inherits: storm-troopers
+    changes:
+      transport_changed:
+        - {unit: chimera, points: 70, required: true, unless: "the squad infiltrates or deep strikes (ac.storm-trooper-deployment)", note: "Optional in the parent; here compulsory unless one of the two deployment rules is used. Bought from the vehicle inventory."}
+      rules_added: [ac.storm-trooper-deployment]
+      rules_removed: [ig3.storm-trooper-deep-strike]
+    notes:
+      - "Profiles, size (Veteran Sergeant and nine Storm Troopers, 12 points each and 22 for the Sergeant), weapons and option prices are the same as the parent: flamer +5, meltagun +10, plasma gun +10, grenade launcher +10, krak grenades +20 for the squad, comm-link +5."
+      - The Veteran Sergeant may use the Armoured Company armoury.

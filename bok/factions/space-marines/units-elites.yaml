@@ -1,0 +1,137 @@
+# Space Marines Elites (Codex Space Marines 4th ed, pp. 31-33). All numbers read from page images.
+units:
+  - id: terminator-squad
+    name: Terminator Squad
+    title: "Terminator Squad (Codex Space Marines 4th ed.)"
+    slot: Elites
+    page: 31
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 40, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Terminators"}
+    equipment: [storm-bolter, power-fist]
+    equipment_exceptions: [{who: Sergeant, equipment: [storm-bolter, power-weapon]}]
+    options:
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: assault-cannon, points: 20, gives_up: [storm-bolter]}, {item: heavy-flamer, points: 10, gives_up: [storm-bolter]}, {item: cyclone-missile-launcher, points: 25, gives_up: []}]
+      - {id: chainfist, kind: swap, who: any, gives_up: [power-fist], takes: [chainfist], points_per_model: 5}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Sergeant}}
+      - {id: special-skill, kind: skill, who: all, points_per_model: 3, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}]}
+    transport:
+      - {unit: land-raider, requires: {size_max: 5}}
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, sm.teleport, sm.drop-pod-assault]
+
+  - id: terminator-assault-squad
+    name: Terminator Assault Squad
+    title: "Terminator Assault Squad (Codex Space Marines 4th ed.)"
+    slot: Elites
+    page: 31
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 40, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Terminators"}
+    equipment: []
+    options:
+      - {id: weapons, kind: choose, who: any, required: true, points: 0, choices: [{item: lightning-claws-pair}, {items: [thunder-hammer, storm-shield]}]}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Sergeant}}
+      - {id: special-skill, kind: skill, who: all, points_per_model: 3, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}]}
+    transport:
+      - {unit: land-raider, requires: {size_max: 5}}
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, sm.teleport, sm.drop-pod-assault]
+
+  - id: veteran-squad
+    name: Veteran Squad
+    title: "Veteran Squad (Codex Space Marines 4th ed.)"
+    slot: Elites
+    page: 32
+    unit_type: infantry
+    profiles:
+      - {name: Space Marine, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marine Veterans"}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - id: heavy-or-fist
+        kind: swap
+        who: {models: 1}
+        choices: [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: multi-melta, points: 10}, {item: lascannon, points: 15}, {item: plasma-cannon, points: 20}, {item: lightning-claws-pair, points: 30}, {item: power-fist, points: 25}]
+      - id: special-or-power
+        kind: swap
+        who: {models: 1}
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 10}, {item: power-weapon, points: 15}]
+      - {id: sergeant-honours, kind: add, who: {named: Sergeant}, takes: [terminator-honours], points: 15, unlocks: armoury}
+      - {id: squad-honours, kind: add, who: any, takes: [terminator-honours], points_per_model: 10, requires: {option: sergeant-honours}}
+      - {id: special-skill, kind: skill, who: all, required: true, points_per_model: 0, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}, {rule: usr.infiltrate, requires: {without: transport}}]}
+    transport:
+      - {unit: razorback, requires: {size_max: 6}}
+      - {unit: rhino, requires: {size_max: 10}}
+      - {unit: drop-pod}
+    rules: [usr.and-they-shall-know-no-fear, sm.drop-pod-assault]
+
+  - id: dreadnought
+    name: Dreadnought
+    title: "Dreadnought (Codex Space Marines 4th ed.)"
+    slot: Elites
+    page: 32
+    unit_type: vehicle
+    vehicle: {points: 105, front: 12, side: 12, rear: 10, WS: 4, BS: 4, S: "6 (10)", I: 4, A: 2, type: [walker], crew: One Space Marine}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, storm-bolter, assault-cannon]
+    options:
+      - {id: heavy-flamer, kind: swap, gives_up: [storm-bolter], takes: [heavy-flamer], points: 10}
+      - {id: gun-arm, kind: swap, gives_up: [assault-cannon], choices: [{item: twin-linked-lascannon, points: 20}, {item: multi-melta, points: 10}]}
+      - {id: missile-arm, kind: swap, gives_up: [dreadnought-close-combat-weapon, storm-bolter], takes: [missile-launcher], points: 10, effect: "Fights at basic Strength 6 and no longer ignores armour saves"}
+      - {id: venerable, kind: upgrade, becomes: Venerable Dreadnought, points: 20, army_limit: 1}
+      - {id: venerable-skill, kind: skill, points: 10, requires: {option: venerable}, choices: [{rule: usr.furious-charge}, {rule: usr.tank-hunters}]}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [extra-armour, searchlight, smoke-launchers]}
+    transport: [{unit: drop-pod}]
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, sm.drop-pod-assault]
+    unit_rules:
+      - id: sm.venerable
+        title: Venerable
+        summary: One Dreadnought per detachment may be Venerable. When it suffers a glancing or penetrating hit, you may make the opponent re-roll the damage table result; the second result stands.
+
+  - id: techmarine
+    name: Techmarine
+    title: "Techmarine (Codex Space Marines 4th ed.)"
+    slot: Elites
+    page: 33
+    unit_type: infantry
+    profiles:
+      - {name: Techmarine, points: 65, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Tech Servitor, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Combat Servitor, points: 25, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Gun Servitor, points: 10, points_note: plus the cost of its gun, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 1, max: 5, text: "A Techmarine and 0-4 Servitors, in any mix"}
+    equipment: [bolter, power-weapon, signum, auspex, servo-arm]
+    equipment_exceptions:
+      - {who: Tech Servitor, equipment: [close-combat-weapon]}
+      - {who: Combat Servitor, equipment: [power-fist, close-combat-weapon]}
+    options:
+      - {id: servo-harness, kind: add, who: {named: Techmarine}, takes: [servo-harness], points: 35}
+      - {id: armoury, kind: armoury, who: {named: Techmarine}}
+      - {id: gun-servitor-weapon, kind: choose, who: {named: Gun Servitor}, required: true, choices: [{item: multi-melta, points: 25}, {item: heavy-bolter, points: 15}, {item: plasma-cannon, points: 35, unit_limit: 1}]}
+    notes:
+      - The Techmarine is an independent character. With a Servitor retinue he may not leave it or join another unit.
+    transport: [{unit: razorback}, {unit: rhino}]
+    rules: [characters.types, sm.blessing-of-the-omnissiah]
+    unit_rules:
+      - id: sm.blessing-of-the-omnissiah
+        title: Blessing of the Omnissiah
+        summary: A Techmarine who starts the Movement phase in contact with a damaged Space Marine vehicle (and not inside it) may try to repair it; on a D6 roll of 6 one Weapon Destroyed or Immobilised result is repaired.
+        points:
+          - The owning player chooses which result is repaired.
+          - Vehicle, Techmarine and his unit stay stationary for that Movement phase. The repair is complete before the Shooting phase.
+          - Not possible while falling back, locked in combat or pinned.
+          - Each Technical Servitor in the retinue adds +1 to the roll. A servo-harness allows a re-roll.
+      - id: sm.servo-harness
+        title: Servo-harness
+        summary: Gives artificer armour (2+ save), a second servo-arm (two servo-arm attacks), a plasma cutter (a twin-linked plasma pistol) and a flamer.
+        points:
+          - In the Shooting phase the Techmarine fires both harness weapons, or one harness weapon and one of his own.

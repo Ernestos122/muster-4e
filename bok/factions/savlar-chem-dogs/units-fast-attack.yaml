@@ -1,0 +1,27 @@
+# Savlar Chem-Dogs Fast Attack (Chapter Approved 2003, p. 26). Hellhounds are the parent entry unchanged.
+units:
+  - id: chem-rider-squad
+    name: Chem-Rider Squad
+    slot: Fast Attack
+    page: 26
+    inherits: rough-rider-squadron
+    replaces_parent: true
+    changes:
+      name: Chem-Rider Squad
+      invulnerable_save: "5+"
+      points_change: none
+      rules_added: [scd.chem-riders, scd.acquisitions, scd.scavengers, scd.nitro-chem-inhaler]
+    notes:
+      - No price change is printed for the invulnerable save.
+
+  - id: armageddon-sentinel-squadron
+    name: Armageddon Sentinel Squadron
+    slot: Fast Attack
+    page: 26
+    inherits: sentinel-squadron
+    replaces_parent: true
+    changes:
+      name: Armageddon Sentinel Squadron
+      options_changed:
+        - {id: weapon, kind: add, who: any, required: true, choices: [{item: heavy-flamer, points: 5}, {item: multi-laser, points: 10}, {item: lascannon, points: 20}], note: "Each Sentinel takes one"}
+      rules_added: [scd.armageddon-sentinel]

@@ -1,0 +1,123 @@
+# Tau Empire Heavy Support (Codex Tau Empire, printed pp. 40-41). All numbers read from the page
+# images and checked against the summary on p. 48. See units-hq.yaml for the `battlesuit` block.
+units:
+  - id: broadside-team
+    name: XV88 Broadside Battlesuit Team
+    tau_name: "Shas'ui"
+    slot: Heavy Support
+    page: 40
+    race: tau
+    unit_type: infantry
+    profiles:
+      - {name: "Shas'ui", points: 70, WS: 2, BS: 3, S: 5, T: 4, W: 2, I: 2, A: 2, Ld: 8, Sv: "2+"}
+      - {name: "Shas'vre", points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 3, BS: 3, S: 5, T: 4, W: 2, I: 3, A: 2, Ld: 8, Sv: "2+"}
+    size: {min: 1, max: 3, text: "1-3 Broadside Shas'ui"}
+    equipment: [xv88-broadside-battlesuit, twin-linked-railgun, smart-missile-system]
+    battlesuit: {type: xv88, hard_points: 1, must_fill: true, lists: [battlesuit_support_systems], wargear_access: team-leader, special_issue_access: none}
+    options:
+      - {id: support-system, kind: armoury, who: any, lists: [battlesuit_support_systems], hard_points: 1, must_fill: true, special_issue: false, text: "each must take one battlesuit support system (no Special Issue items)"}
+      - {id: plasma-rifle, kind: swap, who: any, gives_up: [smart-missile-system], takes: [twin-linked-plasma-rifle], points: 10}
+      - {id: team-leader, kind: upgrade, who: {models: 1}, becomes: Team Leader, points: 5, unlocks: battlesuit_wargear}
+      - {id: leader-wargear, kind: armoury, who: {named: Team Leader}, list: battlesuit_wargear, requires: {option: team-leader}, text: "may take up to 100 points from the Battlesuit Wargear list"}
+      - {id: shasvre, kind: upgrade, who: {named: Team Leader}, becomes: "Shas'vre", points: 5, requires: {option: team-leader}}
+    rules: [tau.xv88-broadside-battlesuit, usr.night-vision, tau.drones]
+    notes:
+      - Every team member must take exactly one support system.
+      - "The +10 on the Shas'vre profile line is the two steps added together: team leader (+5), then Shas'vre (+5)."
+      - The entry gives the Broadside Shas'vre no Special Issue access.
+      - The plasma rifle swap is read as a per-model choice; the entry does not say whether the whole team must match.
+      - An advanced stabilisation system must be taken by every member or by none.
+
+  - id: sniper-drone-teams
+    name: Sniper Drone Teams
+    tau_name: "Or'mon'kor"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 40
+    race: tau
+    unit_type: infantry
+    base_points: 80               # per team
+    points_per_team: 80
+    teams_per_choice: {min: 1, max: 3}
+    profiles:
+      - {name: Spotter, points: 80, points_covers: "one whole team (Spotter and three Sniper Drones)", WS: 2, BS: 4, S: 3, T: 3, W: 1, I: 2, A: 1, Ld: 8, Sv: "4+", printed: {BS: "3(4)"}}
+      - {name: Sniper Drone, points: 0, included: true, WS: 2, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 7, Sv: "4+", printed: {BS: "2(3)"}}
+    size: {min: 4, max: 4, text: "One Spotter and three Sniper Drones per team"}
+    composition:
+      - {profile: Spotter, min: 1, max: 1}
+      - {profile: Sniper Drone, min: 3, max: 3}
+    equipment: [stealth-field-generator, targeting-array]
+    equipment_by_profile:
+      Spotter: [stealth-field-generator, targeting-array, pulse-pistol, drone-controller, networked-markerlight]
+      Sniper Drone: [stealth-field-generator, targeting-array, rail-rifle, target-lock]
+    options: []
+    rules: [tau.sniper-drone-teams, tau.drones]
+    unit_rules:
+      - id: tau.sniper-drone-teams
+        title: Sniper Drone teams
+        page: 40
+        summary: One Heavy Support choice buys one, two or three teams at 80 points each, and an army may make that choice only once. A team is never a scoring unit.
+        see_also: [battle.scoring-units]
+    notes:
+      - The targeting array bonus is already included in the Ballistic Skills shown.
+      - The team has no options.
+    unclear: true
+    note: "Whether the 1-3 teams of one choice act as separate units is not stated. Reading used: separate units."
+
+  - id: hammerhead
+    name: Hammerhead Gunship
+    slot: Heavy Support
+    page: 41
+    race: tau
+    unit_type: vehicle
+    vehicle: {points: 90, front: 13, side: 12, rear: 10, BS: 4, printed: {BS: "3(4)"}, type: [tank, skimmer], crew: Tau Fire caste}
+    equipment: [landing-gear, vehicle-targeting-array]
+    options:
+      - id: primary-weapon
+        kind: add
+        required: true
+        mount: turret
+        text: "Primary weapon system (must take one): ion cannon +15 or railgun +50"
+        choices: [{item: ion-cannon, points: 15}, {item: hammerhead-railgun, points: 50}]
+      - id: secondary-weapon
+        kind: add
+        required: true
+        mount: hull
+        text: "Secondary weapon system (must take one): two burst cannons +10 (not twin-linked), a pair of Gun Drones +20, or a smart missile system +20"
+        choices: [{items: [burst-cannon, burst-cannon], points: 10, note: "Two separate burst cannons, not twin-linked"}, {item: vehicle-gun-drones, points: 20}, {item: smart-missile-system, points: 20}]
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [sensor-spines, vehicle-multi-tracker, vehicle-blacksun-filter, vehicle-target-lock, flechette-discharger, disruption-pod, decoy-launchers, seeker-missile]}
+    rules: [vehicles.skimmers, tau.drones]
+    notes:
+      - The base cost of 90 points buys the hull only. A primary and a secondary weapon system must both be added, so the cheapest Hammerhead is 115 points.
+      - The targeting array is built in at no cost and its +1 is already in the Ballistic Skill of 4, so it is left out of the upgrade list here.
+      - "The entry allows 'any of the vehicle upgrades permitted by the Tau Armoury'."
+
+  - id: sky-ray
+    name: Sky Ray Missile Defence Gunship
+    slot: Heavy Support
+    page: 41
+    race: tau
+    unit_type: vehicle
+    vehicle: {points: 125, front: 13, side: 12, rear: 10, BS: 3, type: [tank, skimmer], crew: Tau Fire caste}
+    equipment: [landing-gear, seeker-missile, networked-markerlight, vehicle-target-lock]
+    equipment_counts: {seeker-missile: 6, networked-markerlight: 2}
+    options:
+      - id: secondary-weapon
+        kind: add
+        required: true
+        mount: hull
+        text: "Secondary weapon system (must take one): two burst cannons +10 (not twin-linked), a pair of Gun Drones +20, or a smart missile system +20"
+        choices: [{items: [burst-cannon, burst-cannon], points: 10, note: "Two separate burst cannons, not twin-linked"}, {item: vehicle-gun-drones, points: 20}, {item: smart-missile-system, points: 20}]
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [sensor-spines, vehicle-targeting-array, vehicle-blacksun-filter, vehicle-multi-tracker, flechette-discharger, disruption-pod, decoy-launchers]}
+    rules: [vehicles.skimmers, tau.sky-ray-missiles, tau.drones]
+    unit_rules:
+      - id: tau.sky-ray-missiles
+        title: Sky Ray seeker missiles
+        page: 41
+        summary: The Sky Ray carries six turret-mounted seeker missiles and can launch them itself, using its two networked markerlights and its target lock to engage up to two different targets in a Shooting phase.
+        points:
+          - The two networked markerlights count as defensive weapons.
+        see_also: [tau.markerlight, vehicles.shooting]
+    notes:
+      - A secondary weapon system must be added, so the cheapest Sky Ray is 135 points.
+      - The Sky Ray's upgrade list leaves out the target lock (already fitted) and extra seeker missiles.

@@ -1,0 +1,104 @@
+# Blood Angels wargear (Codex Blood Angels 2007 PDF: wargear summary p. 5, unique items in the
+# characters' entries pp. 6-8). Plain-words summaries of what this file prints.
+# The summary on p. 5 also lists seven special rules as if they were wargear (Assault Vehicle, Blessing
+# of the Omnissiah, Inertial Guidance System, Power of the Machine Spirit, Repair, Rites of Battle,
+# Venerable Dreadnought); those are in faction.yaml under army_rules.
+# Items the army list uses but the file never explains carry `placeholder: true`.
+items:
+  # --- Armour ---
+  - {id: power-armour, name: Power armour, page: 5, summary: "3+ armour save."}
+  - {id: scout-armour, name: Scout armour, page: 5, summary: "4+ armour save."}
+  - {id: artificer-armour, name: Artificer armour, page: 5, summary: "2+ armour save."}
+  - id: terminator-armour
+    name: Terminator armour
+    page: 5
+    summary: "2+ armour save and 5+ invulnerable save. The wearer may move and fire heavy weapons, and may assault after firing rapid fire or heavy weapons, but may never make a sweeping advance."
+    points:
+      - The wearer may always be held in Reserve and brought on by the Deep Strike rules.
+      - Counts as two models in a Land Raider or Drop Pod; may not ride in a Rhino or Razorback (pp. 23, 25).
+    edition_note: "'May always ... Deep Strike' gives the wearer Deep Strike whatever the mission; in the 4th edition core rules Deep Strike is a mission special rule (battle.mission-special-rules). 'Sweeping advance' is the same term in both editions."
+    see_also: [ba4.deep-strike, assault.sweeping-advance, shooting.invulnerable-saves]
+  # --- Protective items ---
+  - {id: iron-halo, name: Iron halo, page: 5, summary: "4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: rosarius, name: Rosarius, page: 5, summary: "4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: combat-shield, name: Combat shield, page: 5, summary: "5+ invulnerable save in close combat. It does not count toward the number of weapons the model may carry."}
+  - {id: storm-shield, name: Storm shield, page: 5, summary: "4+ invulnerable save in close combat only. It takes one hand, and the model can never claim the +1 Attack for two close combat weapons.", edition_note: "This is the 4th edition storm shield (close combat only), not the later 3+ save against everything."}
+  # --- Weapons with rules of their own ---
+  - {id: chainfist, name: Chainfist, page: 5, summary: "A power fist in every way, except that it rolls 2D6 for armour penetration.", see_also: [assault.special-attacks, vehicles.armour-penetration]}
+  - {id: chainsword, name: Chainsword, page: 5, summary: "An ordinary close combat weapon."}
+  - {id: combat-blade, name: Combat blade, page: 5, summary: "An ordinary close combat weapon."}
+  - {id: crozius-arcanum, name: Crozius Arcanum, page: 5, summary: "A power weapon.", see_also: [assault.special-attacks]}
+  - id: combi-weapon
+    name: Combi-weapons
+    page: 5
+    summary: "A bolter joined to a flamer, meltagun or plasma gun. Each Shooting phase the model chooses which half to fire. The bolter may fire every turn; the other weapon may fire once in the battle."
+    variants: [combi-flamer, combi-plasma-gun, combi-meltagun]
+  - {id: master-crafted-weapon, name: Master-crafted weapon, page: 5, summary: "Re-roll one failed roll to hit with the weapon in each player turn.", note: "Not an option anywhere in the list; only Dante's Axe Mortalis is master-crafted."}
+  - {id: servo-arm, name: Servo-arm, page: 5, summary: "One extra close combat Attack at Initiative 1 and Strength 8 that allows no armour save.", see_also: [ba4.blessing-of-the-omnissiah]}
+  - id: servo-harness
+    name: Servo-harness
+    page: 5
+    summary: "Counts as a twin-linked plasma pistol that cannot be used in close combat, a flamer, and two servo-arms in close combat. The wearer may re-roll his repair rolls."
+    points:
+      - In the Shooting phase he may fire both harness weapons, or one of them and a weapon of his own.
+    see_also: [ba4.blessing-of-the-omnissiah]
+  # --- Standards and specialist equipment ---
+  - {id: company-standard, name: Company Standard, page: 5, summary: "Friendly Blood Angels units within 12\" of the Standard Bearer may re-roll failed Morale checks and Pinning tests.", see_also: [morale.morale-check, weapons.pinning]}
+  - id: blood-angels-chapter-banner
+    name: Blood Angels Chapter Banner
+    page: 6
+    summary: "If Dante is in the army, one Standard Bearer may carry this in place of his Company Standard (+15 points). Blood Angels units within 12\" may re-roll failed Morale checks and Pinning tests, and every model in the bearer's unit has +1 Attack."
+    points:
+      - One in the army. The army list limits it to the Standard Bearer of one Honour Guard (p. 15).
+  - id: exsanguinator
+    name: Exsanguinator
+    page: 5
+    summary: "Once per player turn, one friendly model within 6\" of the bearer may ignore a save it has just failed."
+    points:
+      - Not usable while the bearer is falling back, in close combat or pinned.
+      - Not usable against a wound that causes Instant Death or a close combat attack that ignores armour saves.
+      - Carried by Corbulo and by an Honour Guard's Sanguinary Priest.
+    see_also: [shooting.instant-death]
+  - id: psychic-hood
+    name: Psychic hood
+    page: 5
+    summary: "Declared after an opponent uses a psychic power. Each player rolls a D6 and adds his model's Leadership; if the Librarian's total is higher the power does not work."
+    points:
+      - No range is printed in this file.
+    see_also: [characters.psychic-powers]
+  # --- Unique items ---
+  - {id: axe-mortalis, name: The Axe Mortalis, page: 6, owner: dante, summary: "A master-crafted power weapon.", see_also: [assault.special-attacks]}
+  - {id: perdition-pistol, name: Perdition Pistol, page: 6, owner: dante, summary: "Fired as if it were a meltagun; in close combat it counts as an ordinary pistol.", see_also: [weapons.melta]}
+  - id: death-mask-of-sanguinius
+    name: Death Mask of Sanguinius
+    page: 6
+    owner: dante
+    summary: "While an enemy model is within 6\" of Dante its Weapon Skill and Ballistic Skill are each reduced by 1."
+  - id: death-mask
+    name: Death Mask
+    page: 8
+    owner: lemartes
+    summary: "Every enemy unit within 6\" of the wearer takes -1 to its Leadership."
+    points:
+      - A different item from Dante's Death Mask of Sanguinius.
+  - id: red-grail
+    name: The Red Grail
+    page: 8
+    owner: corbulo
+    summary: "Any Blood Angels unit within 12\" of Corbulo at the start of one of its own Assault phases has Furious Charge for the rest of that turn. The Grail also gives its bearer a 4+ invulnerable save."
+    points:
+      - The unit must be in range at the start of its own side's Assault phase, not the enemy's.
+    see_also: [usr.furious-charge, shooting.invulnerable-saves]
+  # --- Vehicle equipment ---
+  - {id: dozer-blade, name: Dozer blade, page: 5, summary: "The vehicle may re-roll a failed Difficult Terrain test, provided it is moving no more than 6\".", see_also: [vehicles.terrain]}
+  - {id: extra-armour, name: Extra armour, page: 5, summary: "The vehicle treats Crew Stunned results as Crew Shaken.", see_also: [vehicles.damage-results]}
+  - {id: frag-assault-launchers, name: Frag assault launchers, page: 5, summary: "Models that disembark from the vehicle count as having frag grenades in that turn.", see_also: [assault.grenades]}
+  - {id: searchlight, name: Searchlight, page: 5, summary: "When this unit spots and fires at a target in a night fight, every other unit may ignore the night fighting rules when shooting at that same target.", edition_note: "Uses the rulebook's Night Fighting rules (in 4th edition a mission special rule, battle.mission-special-rules). Unlike some other versions, nothing is printed about the searchlight's owner being lit up in return.", see_also: [battle.mission-special-rules]}
+  - {id: smoke-launchers, name: Smoke launchers, page: 5, summary: "As the Warhammer 40,000 rulebook.", see_also: [vehicles.smoke-launchers]}
+  # --- Used by the army list but never explained in this file ---
+  - {id: frag-grenades, name: Frag grenades, page: null, summary: null, placeholder: true, needs: "Not described in this file; the rulebook's grenade rules apply.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: null, summary: null, placeholder: true, needs: "Not described in this file; the rulebook's grenade rules apply.", see_also: [assault.grenades, vehicles.grenades]}
+  - {id: melta-bombs, name: Meltabombs, page: null, summary: null, placeholder: true, needs: "Not described in this file (+5 points wherever offered); the rulebook's grenade rules apply.", see_also: [vehicles.grenades]}
+  - {id: jump-pack, name: Jump pack, page: null, summary: null, placeholder: true, needs: "Not described in this file. The unit entries change the unit type to Jump Infantry, so the rulebook's jump infantry rules apply. Only the Assault Squad and Terminators are given Deep Strike.", see_also: [unit-types.jump-infantry]}
+  - {id: space-marine-bike, name: Space Marine bike, page: null, summary: null, placeholder: true, needs: "Not described in this file. The Bike Squadron entry shows what it gives: twin-linked bolters, Toughness 4(5) and the Bike unit type.", see_also: [unit-types.bikes]}
+  - {id: space-marine-attack-bike, name: Space Marine attack bike, page: null, summary: null, placeholder: true, needs: "Not described in this file. The entry shows twin-linked bolters, a heavy bolter or multi-melta, Toughness 4(5), 2 Wounds and the Bike unit type.", see_also: [unit-types.bikes]}

@@ -1,0 +1,93 @@
+# Space Marines HQ (3rd edition rulebook list, printed pp. 170-172). Read from page images, checked against the summary on p. 169.
+_hero_weapons: &hero_weapons [close-combat-weapon, power-weapon, power-fist, bolter, plasma-pistol, storm-bolter, combi-flamer, combi-melta, combi-plasma, frag-and-krak-grenades]
+units:
+  - id: commander
+    name: Commander
+    title: "Commander (3rd ed. rulebook list)"
+    printed_name: Space Marine Heroes
+    slot: HQ
+    page: 170
+    unit_type: infantry
+    profile_choice: one
+    profiles:
+      - {name: Leader, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Commander, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+      - {name: Force Commander, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol]
+    options:
+      - {id: hero-weapons, kind: armoury, list: weapons, max_items: 2, allowed: *hero_weapons}
+      - {id: terminator-armour, kind: upgrade, who: all, takes: [terminator-armour], points_by_profile: {Leader: 15, Commander: 20, Force Commander: 30}, requires: {army_includes: terminator-squad}, replaces_all_weapons_with: [storm-bolter, power-fist]}
+    retinue: {unit: command-squad}
+    rules: [characters.types, smr.heroes-weapon-list, smr.command-squad, smr.terminator-deep-strike]
+
+  - id: librarian
+    name: Chapter Librarian
+    title: "Chapter Librarian (3rd ed. rulebook list)"
+    printed_name: Librarian
+    slot: HQ
+    page: 171
+    unit_type: infantry
+    profiles:
+      - {name: Librarian, points: 70, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, force-weapon]
+    psychic_powers: [smite, storm-of-destruction]
+    options:
+      - {id: hero-weapons, kind: armoury, list: weapons, max_items: 2, allowed: *hero_weapons}
+      - {id: terminator-armour, kind: upgrade, who: all, takes: [terminator-armour], points: 30, requires: {army_includes: terminator-squad}, replaces_all_weapons_with: [storm-bolter, force-weapon]}
+    retinue: {unit: command-squad}
+    rules: [characters.types, smr.heroes-weapon-list, smr.command-squad, smr.terminator-deep-strike]
+
+  - id: chaplain
+    name: Chapter Chaplain
+    title: "Chapter Chaplain (3rd ed. rulebook list)"
+    printed_name: Chaplain
+    slot: HQ
+    page: 171
+    unit_type: infantry
+    profiles:
+      - {name: Chaplain, points: 70, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, crozius-arcanum, rosarius]
+    options:
+      - {id: hero-weapons, kind: armoury, list: weapons, max_items: 2, allowed: *hero_weapons}
+      - {id: terminator-armour, kind: upgrade, who: all, takes: [terminator-armour], points: 30, requires: {army_includes: terminator-squad}, excludes: {option: bike}, replaces_all_weapons_with: [storm-bolter, crozius-arcanum, rosarius]}
+      - {id: bike, kind: upgrade, who: all, takes: [space-marine-bike], points: 25, requires: {army_includes: bike-squadron}, excludes: {option: terminator-armour}, replaces_all_weapons_with: [twin-linked-bolters, crozius-arcanum, rosarius]}
+    retinue: {unit: command-squad}
+    rules: [characters.types, smr.heroes-weapon-list, smr.command-squad, smr.terminator-deep-strike]
+
+  - id: command-squad
+    name: Command Squad
+    title: "Command Squad (3rd ed. rulebook list)"
+    printed_name: Space Marine Command Squad
+    slot: HQ
+    uses_slot: false
+    page: 172
+    unit_type: infantry
+    profiles:
+      - {name: Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+15", upgrade_cost: 15, upgrade_only: true, upgrade_of: Sergeant, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: squad-weapons
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolter]
+        choices: [{item: missile-launcher, points: 20}, {item: heavy-bolter, points: 15}, {item: lascannon, points: 35}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}, {item: meltagun, points: 10}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: apothecary, kind: upgrade, who: {models: 1}, becomes: Apothecary, points: 20, group: characters, text: "May swap bolter for bolt pistol and close combat weapon free. The squad ignores its first failed armour save each turn."}
+      - {id: techmarine, kind: upgrade, who: {models: 1}, becomes: Techmarine, points: 18, group: characters, text: "May swap bolter for bolt pistol and close combat weapon free. The squad re-rolls one missed shooting to-hit roll each turn.", sub_options: [{item: servo-arm, points: 10}]}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Standard Bearer, takes: [company-standard], points: 18, group: characters, text: "May swap bolter for bolt pistol and close combat weapon free, and take one weapon from the Heroes Weapon List.", unlocks: armoury, max_items: 1}
+      - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 15, group: characters, unlocks: armoury, max_items: 1}
+    group_limits: {characters: 4}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+      - {unit: razorback, points: 70, requires: {size_max: 6}}
+    rules: [usr.and-they-shall-know-no-fear, smr.command-squad, smr.heroes-weapon-list, smr.transports]
+    notes:
+      - Up to four members may be upgraded to characters; only one may be the Standard Bearer.
+      - Bought only to accompany a Hero, Librarian or Chaplain; the pair is one HQ choice.

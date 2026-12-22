@@ -1,0 +1,72 @@
+# Black Templars Troops (Codex Armageddon, p. 23). All numbers read from page images (re-read at 190 dpi).
+# The Black Templars squad is the army's only Troops entry; it replaces the parent's Tactical and Scout squads.
+# `composition` and `applies_to` handle the two profiles, as in the Ork lists.
+units:
+  - id: black-templars-squad
+    name: Black Templars Squad
+    slot: Troops
+    page: 23
+    replaces_parent_unit: tactical-squad
+    unit_type: infantry
+    profiles:
+      - {name: Initiate, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Neophyte, points: 11, WS: 3, BS: 3, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 7, Sv: "4+"}
+    size: {min: 5, max: 15, text: "5-10 Initiates, plus up to 5 Neophytes"}
+    composition:
+      - {profile: Initiate, min: 5, max: 10}
+      - {profile: Neophyte, min: 0, max: 5}
+    equipment: []
+    equipment_note: Initiates and Neophytes each choose their basic weapons; see the first two options.
+    options:
+      - id: initiate-weapons
+        kind: choose
+        who: all
+        applies_to: Initiate
+        required: true
+        points: 0
+        choices: [{items: [bolt-pistol, close-combat-weapon]}, {items: [bolter]}]
+        note: Every Initiate in the squad must be armed the same way.
+      - id: neophyte-weapons
+        kind: choose
+        who: any
+        applies_to: Neophyte
+        required: true
+        points: 0
+        choices: [{items: [shotgun]}, {items: [bolt-pistol, close-combat-weapon]}]
+        note: Neophytes may mix the two within one squad.
+      - id: heavy-or-combat-weapon
+        kind: swap
+        who: {models: 1}
+        applies_to: Initiate
+        gives_up: []
+        gives_up_note: The book says the Initiate "may be armed with" the weapon; taken to replace his normal armament, as the next option says outright.
+        choices:
+          - {items: [power-weapon, bolt-pistol], points: 10}
+          - {items: [power-fist, bolt-pistol], points: 15}
+          - {item: heavy-bolter, points: 5}
+          - {item: missile-launcher, points: 10}
+          - {item: lascannon, points: 15}
+          - {item: plasma-cannon, points: 15}
+          - {item: multi-melta, points: 15}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        applies_to: Initiate
+        gives_up: []
+        gives_up_note: His normal armament (bolter, or bolt pistol and close combat weapon). A different Initiate from the one above.
+        excludes: {option: heavy-or-combat-weapon, same_model: true}
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: purity-seals, kind: add, who: any, applies_to: Initiate, takes: [purity-seals], points_per_model: 2, page: 21}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+      - {unit: razorback, points: 70, requires: {size_max: 6}}
+    rules: [bt.righteous-zeal, bt.mixed-armour, bt.vows, bt.purity-seals, sm3.transporting-troops, sm3.drop-pods]
+    notes:
+      - There is no Sergeant in the squad and no Veteran Sergeant upgrade.
+      - The first weapon list mixes close combat weapons (power weapon or power fist, each with a bolt pistol) with heavy weapons, and includes a plasma cannon and multi-melta that the parent Tactical squad cannot take.
+      - Grenades are bought for the entire squad; read as including the Neophytes.
+      - Transport limits count every model, Neophytes included - 10 or fewer for a Rhino, 6 or fewer for a Razorback. Upgrades for both vehicles are in the parent list.
+      - Neophytes cannot be given purity seals.
+      - "Smallest squad: 5 Initiates, 75 points. Largest: 10 Initiates and 5 Neophytes, 205 points before weapons."

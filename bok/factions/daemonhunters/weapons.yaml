@@ -1,0 +1,58 @@
+# Daemonhunters ranged weapons (Codex Daemonhunters summary, p. 64). Read from the page image at 200 dpi.
+# Profiles are recorded AS PRINTED in this 2003 book. Where the 4th edition Space Marine codex or the
+# book's own Q&A gives a different profile, `note` says so; nothing was changed silently.
+page: 64
+ranged:
+  - {id: assault-cannon, name: Assault cannon, range: 24, S: 6, AP: 4, type: Heavy 3, note: "Printed profile (3rd edition pattern). Codex Space Marines 4th ed. has Heavy 4, Rending."}
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: bolter, name: Bolter, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - {id: grenade-launcher, name: Grenade launcher, modes: [{name: Frag, range: 24, S: 3, AP: 6, type: Assault 1, traits: [weapons.blast]}, {name: Krak, range: 24, S: 6, AP: 4, type: Assault 1}]}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, printed_type: Heavy 1, traits: [weapons.template], note: "The summary prints Heavy 1; the Q&A v1.0 corrects it to Assault 1."}
+  - {id: hellgun, name: Hellgun, range: 24, S: 3, AP: 5, type: Rapid Fire}
+  - {id: hellpistol, name: Hellpistol, range: 12, S: 3, AP: 5, type: Pistol}
+  - {id: incinerator, name: Incinerator, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], special: "No invulnerable or cover saves; armour saves only."}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: lasgun, name: Lasgun, range: 24, S: 3, AP: "-", type: Rapid Fire}
+  - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta]}
+  - {id: missile-launcher, name: Missile launcher, modes: [{name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}, {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}]}
+  - {id: multi-laser, name: Multi-laser, range: 36, S: 6, AP: 6, type: Heavy 3}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta]}
+  - {id: needle-pistol, name: Needle pistol, range: 12, S: X, AP: 6, type: Pistol, special: "Always wounds on 4+. Armour Penetration D6 against vehicles."}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot]}
+  - {id: psycannon, name: Psycannon, special: "Ignores invulnerable saves.", modes: [{name: Moving, range: 18, S: 6, AP: 4, type: Assault 3}, {name: Stationary, range: 36, S: 6, AP: 4, type: Heavy 3}]}
+  - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+
+assassin_weapons:        # read from the unit entries, pp. 26-28; not on the summary page
+  - {id: exitus-rifle, name: Exitus rifle, page: 26, range: 36, S: X, AP: 2, type: Heavy 1, traits: [weapons.sniper], special: "Hits on 2+, wounds on 4+. Special rounds are in wargear.yaml.", note: "The entry gives range, to-hit, to-wound and AP and calls it a sniper rifle; the type is taken from the core sniper rifle."}
+  - {id: exitus-pistol, name: Exitus pistol, page: 26, range: 12, S: 5, AP: 2, type: Pistol}
+  - {id: animus-speculum, name: Animus speculum, page: 27, range: 12, S: 5, AP: 1, type: Assault 2, special: "+1 shot for each psyker within 12\" of the Culexus."}
+  - {id: neural-shredder, name: Neural shredder, page: 28, range: Template, S: X, AP: 1, type: Assault 1, traits: [weapons.template], special: "Wounds using Strength 8 against Leadership."}
+  - {id: executioner-pistol, name: Executioner pistol, page: 28, modes: [{name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}, {name: Needle pistol, range: 12, S: X, AP: 6, type: Pistol, special: "Always wounds on 4+. Armour Penetration D6 against vehicles."}]}
+
+orbital:                 # p. 31 and summary p. 64; see the Orbital Strike entry in units-heavy-support.yaml
+  - {id: lance-strike, name: Lance strike, range: null, S: 10, AP: 1, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance-barrage]}
+  - {id: melta-torpedo, name: Melta torpedo, range: null, S: 8, AP: 3, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance-barrage], special: "2D6 armour penetration."}
+  - {id: barrage-bomb, name: Barrage bomb, range: null, S: 6, AP: 4, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance-barrage]}
+
+twin_linked_variants: [twin-linked-lascannon, twin-linked-heavy-bolter, twin-linked-assault-cannon, twin-linked-autocannon]   # base profile plus weapons.twin-linked
+
+close_combat:            # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: chainfist, core: "Power fist or claw", note: "Extra effect listed in wargear.yaml"}
+  - {id: eviscerator, core: "Power fist or claw", note: "Two-handed chainfist; see wargear.yaml"}
+  - {id: lightning-claw, core: "Lightning claw"}
+  - {id: thunder-hammer, core: "Thunder hammer"}
+  - {id: daemonhammer, core: "Thunder hammer", note: "Strikes in Initiative order against Daemons; see wargear.yaml"}
+  - {id: force-weapon, core: "Force weapon"}
+  - {id: nemesis-force-weapon, core: null, note: "Rank table in wargear.yaml"}
+  - {id: null-rod, core: "Power weapon", note: "Extra effect listed in wargear.yaml"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}

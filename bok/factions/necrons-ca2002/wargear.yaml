@@ -1,0 +1,13 @@
+# Necron wargear rules (Chapter Approved 2002, printed p. 20). Plain-words summaries.
+items:
+  - {id: disruption-field, name: Disruption Field, page: 20, summary: "Used in assaults against vehicles. A hit by a model with the field causes a glancing hit on an armour penetration roll of 6 whatever the Armour Value, as gauss weapons do. A model using it makes only one Attack, with no bonus Attacks of any kind.", see_also: [ncc.gauss-weapons, vehicles.assault]}
+  - {id: gaze-of-flame, name: Gaze of Flame, page: 20, summary: "Models that charge the Necron Lord get no bonus Attack for charging, even those normally immune to such effects. Enemy units in an assault that involves him take a further -1 to their Leadership.", see_also: [assault.attacks, assault.loser-morale]}
+  - id: phylactery
+    name: Phylactery
+    page: 20
+    summary: "When the Lord makes his self-repair roll, use this table instead of the normal result: he may stand up with more than one Wound."
+    table: [{roll: "1-3", result: "Removed as a casualty"}, {roll: "4", result: "Stands up with 1 Wound"}, {roll: "5", result: "Stands up with 2 Wounds"}, {roll: "6", result: "Stands up with 3 Wounds"}]
+    see_also: [ncc.well-be-back]
+  - {id: phase-shifter, name: Phase Shifter, page: 20, one_per_army: true, summary: "The Lord has a 4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: nightmare-shroud, name: Nightmare Shroud, page: 20, one_per_army: true, summary: "Used in the Shooting phase instead of firing a weapon. Every enemy unit within 12\" of the Lord takes a Morale check as if it had lost 25% casualties. Units that never fall back are unaffected.", see_also: [morale.morale-check]}
+  - {id: veil-of-darkness, name: Veil of Darkness, page: 20, one_per_army: true, summary: "At the start of his Movement phase, instead of moving, the Lord and up to one Necron unit within 6\" are lifted from the table and placed anywhere using the Deep Strike rule. It works even if they are in base contact with the enemy, who are left behind.", see_also: [battle.mission-special-rules]}

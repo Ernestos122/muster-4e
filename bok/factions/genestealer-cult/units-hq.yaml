@@ -1,0 +1,189 @@
+# Genestealer Cult HQ (Genestealer Cult list, pp. 6-8). All numbers read from the page images
+# (100 dpi scan, tables and cost lines checked at 400% zoom). The article has no summary page to cross-check against.
+units:
+  - id: genestealer-magus
+    name: Genestealer Magus
+    slot: HQ
+    limit: "0-1"
+    limit_note: "Never more than one Magus in the whole army, even with detachments (gc.one-magus-one-patriarch)."
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Genestealer Magus, points: 40, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 1, Ld: 9, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [flak-armour]
+    options:
+      - {id: pistol, kind: add, who: all, required: true, choices: [{item: laspistol, points: 0}, {item: autopistol, points: 0}], note: "Armed with a laspistol or an autopistol"}
+      - {id: armoury, kind: armoury, who: all, lists: [single_handed_weapons, two_handed_weapons, wargear], wargear_points_cap: 50}
+      - {id: bodyguard, kind: retinue, choices: [{unit: initiates-bodyguard}]}
+    transport:
+      - {unit: coven-limousine, points: 15, requires: {option: bodyguard}}
+    rules: [characters.types, characters.psychic-powers, gc.accompanied-character, gc.hypnotic-gaze, gc.he-who-runs-away, gc.they-killed-the-father, gc.our-father-watches-us]
+    psychic_powers: [hypnotic-gaze]
+    unit_rules:
+      - id: gc.accompanied-character
+        title: Independent character unless accompanied
+        summary: A Magus, Patriarch or Hierarch on his own is an independent character. With a bodyguard he is not; he and the bodyguard form a single unit.
+        points:
+          - "The article states this for the Magus and the Patriarch. For the Hierarch it is the reading used (see that entry)."
+        see_also: [characters.types, characters.retinues]
+      - id: gc.he-who-runs-away
+        title: He who runs away...
+        summary: A Magus with a bodyguard may leave an assault by passing a Leadership test. He makes a voluntary fall back move while the bodyguard fights on, and regroups automatically when the move ends or when he reaches the table edge.
+        points:
+          - Only possible while he is joined by a bodyguard.
+          - It is the one way a Magus with a bodyguard can fall back at all (gc.we-fall-so-that-he-may-live).
+        see_also: [core.leadership-test, morale.fall-back, morale.regroup]
+    notes:
+      - "Wargear cap 50 points (other characters 25). Only the Magus may buy a master-crafted weapon; the starred items are open to him and to Hierarchs."
+      - The Coven Limousine (+15 points) is only available when a bodyguard is taken and carries both.
+      - An army need not include a Magus (gc.without-magus-or-patriarch).
+
+  - id: initiates-bodyguard
+    name: Brood Brother Initiates Bodyguard
+    slot: HQ
+    slot_note: Bought with a Magus or a Hierarch; not a separate HQ choice.
+    sub_unit_of: [genestealer-magus, genestealer-hierarch]
+    page: "6-7"
+    unit_type: infantry
+    profiles:
+      - {name: Initiate Bodyguard, points: 5, points_by_leader: {genestealer-magus: 5, genestealer-hierarch: 4}, WS: 2, BS: 2, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 6, Sv: "6+", unclear: true, note: "5 points each in the Magus entry (table and text, p. 6); 4 points each in the Hierarch's table (p. 8). Reading used: each price as printed for its leader."}
+    size: {min: 5, max: 10, text: "5-10 Initiates"}
+    equipment: [flak-jacket]
+    options:
+      - id: basic-weapon
+        kind: add
+        who: any
+        required: true
+        note: "Lasgun, autogun or shotgun; any member may instead carry a close combat weapon and a laspistol or autopistol, free"
+        choices:
+          - {item: lasgun, points: 0}
+          - {item: autogun, points: 0}
+          - {item: shotgun, points: 0}
+          - {items: [close-combat-weapon, laspistol], points: 0}
+          - {items: [close-combat-weapon, autopistol], points: 0}
+      - id: bolt-weapon
+        kind: swap
+        who: any
+        gives_up: []
+        gives_up_one_of: [laspistol, autopistol]
+        requires: {basic_weapon_includes: pistol}
+        choices: [{item: bolt-pistol, points: 3}, {item: bolter, points: 3}]
+        note: "Printed: any Bodyguard Initiates may substitute their pistol for a bolt pistol or boltgun at +3 pts"
+      - id: power-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [close-combat-weapon]
+        choices: [{item: power-weapon, points: 15}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up_basic_weapon: true
+        no_duplicate_choices: true
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 13}, {item: grenade-launcher, points: 13}, {item: plasma-gun, points: 13}]
+        note: "No two models may take the same weapon"
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up_basic_weapon: true
+        choices: [{item: lascannon, points: 30}, {item: autocannon, points: 30}, {item: missile-launcher, points: 20}, {item: heavy-stubber, points: 10}, {item: heavy-bolter, points: 20}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: relic-bearer, kind: upgrade, who: {models: 1}, becomes: Relic Bearer, points: 0, takes: [cult-relic], item_points: 16, excludes: {carrying: heavy-weapon}, note: "No cost is printed for the upgrade; the Cult Relic is 16 points from the Armoury"}
+    rules: [gc.we-fall-so-that-he-may-live, gc.relic-bearers, gc.accompanied-character, gc.our-father-watches-us, gc.they-killed-the-father]
+    unit_rules:
+      - id: gc.we-fall-so-that-he-may-live
+        title: We fall so that He may live
+        summary: The bodyguard never falls back for any reason, which also keeps its leader from falling back except by He Who Runs Away. It shields the leader from shooting, and may swap a bodyguard into his place in assaults and under templates.
+        points:
+          - "Shooting: up to 3 hits may be put on each Bodyguard Initiate before any hit has to be allocated to the leader."
+          - "Assault: after all models have moved, the Cult player may swap the leader's position with a Bodyguard Initiate."
+          - "Templates and area weapons: once the template or marker is in its final position, the same swap may be made."
+          - "Errata: the rule belongs to the Magus's bodyguard only. A Hierarch's bodyguard does not have it."
+        applies_when_leader: [genestealer-magus]
+        errata: "Citadel Journal 41 p. 3 (errata to part one): applies just for the Magus and not the Hierarch too"
+        fourth_edition_note: "Written for 3rd edition hit allocation. In 4th edition the defender allocates wounds, not hits (shooting.remove-casualties); how the 3-hits allowance carries over needs a ruling."
+        see_also: [usr.fearless, shooting.remove-casualties, weapons.template, weapons.blast]
+    notes:
+      - "Heavy weapons here are carried by one model at a single-model price; the entry does not mention a two-man team."
+      - "The heavy weapon costs here: lascannon and autocannon are both +30 as printed."
+      - "A Relic Bearer cannot be the model with the heavy weapon."
+      - "With a Hierarch the unit is the same but costs 4 points per model (p. 8)."
+      - "The Limousine holds the leader and bodyguard only up to 8 models in all (transports.yaml)."
+    unclear: true
+    note: "The rule is written for the Magus. Reading used: a Hierarch's bodyguard protects the Hierarch in the same way (the Hierarch entry says 'see Genestealer Magus entry for details')."
+
+  - id: genestealer-patriarch
+    name: Genestealer Patriarch
+    title: "Genestealer Patriarch (Citadel Journal 40)"
+    slot: HQ
+    limit: "0-1"
+    limit_note: "Never more than one Patriarch in the whole army, even with detachments (gc.one-magus-one-patriarch)."
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Patriarch, points: 50, WS: 6, BS: 0, S: 5, T: 5, W: 3, I: 5, A: 2, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [rending-claws]
+    options:
+      - {id: bodyguard, kind: retinue, choices: [{unit: genestealer-bodyguard}]}
+    transport:
+      - {unit: coven-limousine, points: 15, requires: {option: bodyguard}}
+    rules: [characters.types, characters.psychic-powers, gc.accompanied-character, gc.hypnotic-gaze, gc.rending-claws, gc.unwavering-strength-of-will, gc.patriarch-bulk, gc.they-killed-the-father, gc.our-father-watches-us]
+    psychic_powers: [hypnotic-gaze]
+    unit_rules:
+      - id: gc.unwavering-strength-of-will
+        title: Unwavering Strength of Will
+        summary: The Patriarch never falls back for any reason, and while he lives no unit he leads falls back either.
+        see_also: [usr.fearless, morale.fall-back]
+      - id: gc.patriarch-bulk
+        title: No special Genestealer movement
+        summary: The Patriarch cannot use Master Predator or Hive Mind Link, and neither can the Genestealers of his bodyguard.
+        see_also: [gc.master-predator, gc.hive-mind-link]
+    notes:
+      - The entry gives no Armoury access and no options other than the bodyguard.
+      - The Coven Limousine (+15 points) is only available when a bodyguard is taken; it holds the Patriarch and up to 5 Genestealers.
+      - An army need not include a Patriarch (gc.without-magus-or-patriarch).
+
+  - id: genestealer-bodyguard
+    name: Genestealer Bodyguard
+    slot: HQ
+    slot_note: Bought with the Patriarch; not a separate HQ choice.
+    sub_unit_of: [genestealer-patriarch]
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Genestealer, points: 16, WS: 6, BS: 0, S: 4, T: 4, W: 1, I: 6, A: 2, Ld: 10, Sv: "6+"}
+    size: {min: 3, max: 12, text: "3-12 Genestealers"}
+    equipment: [rending-claws]
+    options: []
+    rules: [gc.rending-claws, gc.patriarch-bulk, gc.unwavering-strength-of-will, gc.accompanied-character]
+    notes:
+      - These Genestealers do not get Master Predator or Hive Mind Link.
+      - While the Patriarch lives the unit never falls back.
+      - "Only 5 of them fit in the Limousine with the Patriarch."
+      - Genestealer broods are exempt from They Killed the Father (p. 4).
+
+  - id: genestealer-hierarch
+    name: Genestealer Hierarch
+    slot: HQ
+    page: 8
+    unit_type: infantry
+    profiles:
+      - {name: Genestealer Hierarch, printed_name: Genestealer Magus, points: 20, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+", note: "The table row is labelled 'Genestealer Magus' under the heading Genestealer Hierarch; read as the Hierarch's profile."}
+    size: {min: 1, max: 1}
+    equipment: [flak-armour]
+    options:
+      - {id: pistol, kind: add, who: all, required: true, choices: [{item: laspistol, points: 0}, {item: autopistol, points: 0}], note: "Armed with a laspistol or an autopistol"}
+      - {id: armoury, kind: armoury, who: all, lists: [single_handed_weapons, two_handed_weapons, wargear], wargear_points_cap: 25}
+      - {id: bodyguard, kind: retinue, choices: [{unit: initiates-bodyguard}], points_per_model: 4}
+    transport:
+      - {unit: coven-limousine, points: 15, requires: {option: bodyguard}}
+    rules: [characters.types, gc.accompanied-character]
+    notes:
+      - No 0-1 limit is printed; each Hierarch is one HQ choice.
+      - "He has no psychic power, gives no Leadership benefit and his death triggers no test (gc.without-magus-or-patriarch)."
+      - The starred Armoury items (plasma pistol, combi-weapons, storm bolter, scanner, targeter) are open to him.
+      - His Initiate Bodyguard costs 4 points per model.
+    unclear: true
+    note: "The entry has no Special Rules box, so it does not say whether he is an independent character. Reading used: as the Magus - independent when alone, part of the unit when he has a bodyguard. He Who Runs Away is the Magus's own rule and is not given to him."

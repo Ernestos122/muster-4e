@@ -1,0 +1,27 @@
+# Salamanders wargear (Codex Armageddon, p. 25). Plain-words summaries.
+# Items not listed here use the parent entry in ../space-marines-3e/wargear.yaml.
+items:
+  - id: salamander-mantle
+    name: Salamander Mantle
+    page: 25
+    summary: A cloak of salamander hide. The wearer cannot be killed outright by a hit whose Strength is at least double his Toughness; he loses one Wound instead.
+    points:
+      - Other causes of instant death still work - the book's example is an Eldar wraithcannon rolling a 6 to wound.
+      - One per army, 35 points.
+    see_also: [shooting.instant-death]
+
+  - id: reinforced-ceramite
+    name: Reinforced ceramite
+    page: 25
+    kind: vehicle_upgrade
+    summary: Heat-reflecting plates. Melta weapons, melta bombs included, never roll the extra armour penetration dice for being at half range against this vehicle.
+    points:
+      - A melta bomb therefore penetrates at 8+D6.
+      - For any Salamanders vehicle or Dreadnought except Land Speeders. +25 points on a Land Raider, +10 on anything else.
+    see_also: [weapons.melta, vehicles.armour-penetration, vehicles.grenades]
+
+  - id: frag-assault-launchers
+    name: Frag assault launchers
+    page: 24
+    summary: Fitted to every Land Raider Crusader. A unit that assaults in the turn it disembarks from the vehicle counts as having frag grenades.
+    see_also: [sal.frag-assault-launchers, assault.grenades]

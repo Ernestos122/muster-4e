@@ -1,0 +1,21 @@
+# 13th Company psychic power (Codex Eye of Terror, p. 35). Read from the page image; no cost is printed.
+page: 35
+rules:
+  - A 13th Company Rune Priest has The Gate in place of the parent's Storm Caller. He has no other power.
+  - Each use needs a Psychic test as normal.
+powers:
+  - id: the-gate
+    name: The Gate
+    page: 35
+    cost: [0, null]
+    only: Rune Priest
+    replaces: storm-caller
+    psychic_test: true
+    phase: movement
+    summary: "Used at the start of the Movement phase instead of moving normally. If the Psychic test is passed, the Rune Priest and up to one squad of Grey Slayers, Storm Claws or Long Fangs within 6\" of him are taken off the table and set down again anywhere on it, using the Deep Strike rules."
+    points:
+      - Storm Claws bikers may not be taken along.
+      - It works even when enemy models are in base contact with the Rune Priest or the squad; those enemies are left where they stand.
+      - It may not be used during the army's free Scouts move before the first turn.
+    edition_note: Under the 4th edition core rules a unit that arrives by Deep Strike may not move further or assault that turn; the book says nothing to change that.
+    see_also: [characters.psychic-powers, characters.perils, battle.mission-special-rules, tc.scouts]

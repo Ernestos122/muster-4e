@@ -1,0 +1,44 @@
+# Eldar weapon summary (3rd edition rulebook list, printed p. 196). Read from the page image.
+# starred: true = marked * in the summary ("additional special rules, see the Weapons section of the rules").
+# Profiles that the summary omits were read from the unit entry that prints them (page given on the line).
+# Ids follow the Codex Eldar list where the weapon is the same thing. The heavy weapons this list calls
+# missile launcher, lascannon and plasma cannon are the Imperial weapons, not the codex's Eldar ones.
+page: 196
+ranged:
+  - {id: shuriken-pistol, name: Shuriken pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: shuriken-catapult, name: Shuriken catapult, range: 12, S: 4, AP: 5, type: Assault 2}
+  - {id: shuriken-cannon, name: Shuriken cannon, range: 24, S: 6, AP: 5, type: Heavy 3}
+  - {id: death-spinner, name: Death spinner, range: 12, S: 6, AP: "-", type: Rapid Fire}
+  - {id: exarch-death-spinner, name: Exarch death spinner (paired), range: 12, S: 6, AP: "-", type: Assault 2, page: 198, note: "A Warp Spider Exarch with a second death spinner: the pair counts as one death spinner with Assault 2."}
+  - {id: fusion-gun, name: Fusion gun, range: 12, S: 6, AP: 2, type: Assault 1, starred: true, traits: [weapons.melta], unclear: true, note: "AP 2 as printed in the summary. The Fire Dragons entry (p. 199) describes it as a meltagun with Strength 6, and the meltagun is AP 1."}
+  - {id: lasblaster, name: Lasblaster, range: 24, S: 3, AP: 6, type: Assault 1}
+  - {id: reaper-launcher, name: Reaper launcher, range: 48, S: 5, AP: 3, type: Heavy 2}
+  - {id: scatter-laser, name: Scatter laser, range: 36, S: 6, AP: 6, type: Heavy D6, starred: true}
+  - {id: d-cannon, name: D-cannon (distort cannon), printed_name: D-cannon, range: "Guess 24", S: 10, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.barrage]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, starred: true, traits: [weapons.blast, weapons.gets-hot]}
+  - id: missile-launcher
+    name: Missile launcher
+    starred: true
+    modes:
+      - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}
+      - {name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}
+  - {id: sniper-rifle, name: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, starred: true, traits: [weapons.sniper]}
+  - {id: ranger-long-rifle, name: Ranger long rifle, printed_name: Eldar long rifle, range: 36, S: X, AP: 6, type: Heavy 1, traits: [weapons.sniper], page: 202, note: "Counts as a sniper rifle; the profile is the summary's sniper rifle line."}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, starred: true, traits: [weapons.melta]}
+  - {id: wraithcannon, name: Wraithcannon, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], page: 200, note: "Counts as a meltagun; the profile is the summary's meltagun line."}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: pulse-laser, name: Pulse laser, range: 48, S: 9, AP: 2, type: Heavy 1, traits: [weapons.twin-linked], page: 204, note: "Counts as a twin-linked lascannon; the profile is the summary's lascannon line."}
+  - {id: prism-cannon, name: Prism cannon, range: 60, S: 9, AP: 2, type: Heavy 1, traits: [weapons.blast], page: 205, note: "Not in the summary; profile from the Fire Prism entry."}
+  - {id: silent-death, name: The Silent Death, range: 18, S: 4, AP: 5, type: Assault 3, page: 197, note: "Not in the summary; profile from the Phoenix Lord entry (Howling Banshee option)."}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], source: "Not in this list's summary; profile read from the Space Marine weapon summary of the same book (printed p. 169)."}
+ordnance: []
+twin_linked_variants: [twin-linked-shuriken-catapults, twin-linked-shuriken-cannons]   # base profile plus weapons.twin-linked
+close_combat:          # "Hand-to-hand weapons" box on p. 196
+  - {id: close-combat-weapon, name: Close combat weapon, summary: "Wounds at the user's Strength; armour saves as normal.", also: [sword, chainsword]}
+  - {id: power-weapon, name: Power weapon, summary: "Wounds at the user's Strength; no armour save.", also: [power-sword]}
+  - {id: power-fist, name: Power fist, summary: "Doubles the user's Strength (maximum 10); no armour save; always strikes last."}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, summary: "Doubles the user's Strength (maximum 10); no armour save; does not have to strike last."}
+  - {id: witch-blade, name: Witch blade, printed_name: Witchblade, page: 195, summary: "Wounds on 2+, one wound per hit; armour saves as normal; triples the bearer's Strength for armour penetration.", rule: elr.witchblades}
+  - {id: wailing-doom, name: The Wailing Doom, page: 197, summary: "The Avatar's weapon; no armour saves allowed."}
+  - {id: laser-lance, name: Laser lance, page: 203, summary: "+2 Strength, already in the Shining Spears' bracketed Strength of 5. This list gives it no shooting profile."}
+  - {id: mandiblaster, name: Mandiblasters, page: 199, summary: "+1 Strength in close combat, already in the Scorpions' bracketed Strength of 4."}

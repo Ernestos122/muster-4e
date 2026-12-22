@@ -1,0 +1,353 @@
+# Chapter Approved - Codex: Chaos Space Marines Q&A (v3.0), 13 pages. Source text: text/qa-chaos-space-marines-v3/ (text layer).
+# Rulings summarised in plain words, in document order. Written under 3rd edition, with some answers
+# already referring to the trial ("new") assault rules.
+# `superseded_by` marks rulings a 4th edition core rule clearly replaces;
+# `consistent_with` marks rulings the 4th edition core rules also reach.
+# `applies_to` is a unit, item, rule or power id from this faction, or a list of them.
+
+# --- Errata ---
+- applies_to: [csm.fearless, servo-arm, juggernaut-of-khorne, talisman-of-burning-blood, csm.marks, bionics, terminator-armour, obliterator-cult, chaos-raptors, screamers, chaos-predator, chaos-defiler, axe-of-khorne, kharn-the-betrayer, csm.mark.tzeentch, disc-of-tzeentch, thrall-wizard]
+  question: What are the typographical errors in the Codex?
+  ruling: Seventeen corrections, all applied in this data and itemised with the printed values under `errata` in faction.yaml.
+  note: Includes Fearless covering Pinning, Obliterator T 4(5), Predator side armour 11, Juggernaut 35 points, Talisman of Burning Blood 10/5, Axe of Khorne 20/15, Disc of Tzeentch 30, Thrall Wizard T3 W1, Defiler indirect range 72".
+  consistent_with: usr.fearless
+
+# --- Gifts, Marks and close combat ---
+- applies_to: [nurgling-infestation, greater-daemon]
+  question: Do a Great Unclean One's Nurgling Infestation attacks ignore armour saves because it is a monstrous creature?
+  ruling: No. Infestation attacks use the host's Weapon Skill but the Nurglings' Strength 3 and Initiative 3, and gain nothing from the host's weapons or special attacks.
+- applies_to: [csm.mark.nurgle]
+  question: Can True Grit be used with combi-weapons?
+  ruling: No; bolters only.
+  consistent_with: usr.true-grit
+- applies_to: [csm.warp-scream, power-fist]
+  question: Does a power fist user with Warp Scream strike at the same time as an Initiative 2 enemy?
+  ruling: Yes under the revised assault rules; the enemy drops to Initiative 1 and the fist strikes at 1.
+  consistent_with: assault.special-attacks
+- applies_to: [lucius-the-eternal]
+  question: Is Lucius an independent character?
+  ruling: Yes.
+- applies_to: [csm.warp-scream, frag-grenades]
+  question: Does a model with Warp Scream and frag grenades strike first against models in cover?
+  ruling: Defenders in cover fight at Initiative 10 whatever their base value, so the Scream changes nothing there. Under the 3rd edition rulebook defenders in cover simply struck first.
+  superseded_by: assault.grenades
+  note: In 4th edition frag grenades put the chargers at Initiative 10 too, so both sides strike together; the Scream still has no effect on models fighting at Initiative 10.
+
+# --- Summoning and Icons ---
+- applies_to: [csm.daemon-summoning, csm.chaos-icons]
+  question: The summoning roll succeeds but every Icon bearer is inside a Rhino. Do the Daemons arrive?
+  ruling: No.
+- applies_to: [csm.daemon-summoning, csm.chaos-icons]
+  question: Can Daemons be summoned to an Icon carried inside a Rhino when another bearer is outside?
+  ruling: No; only the Icon outside the vehicle can be used.
+- applies_to: [chaos-predator, sonic-blaster, csm.legion.emperors-children]
+  question: Is it a misprint that sonic blaster sponsons cost the same as heavy bolters?
+  ruling: No. The option exists for conversions and consistency, not as an extra advantage.
+- applies_to: [gift-of-chaos]
+  question: Does Gift of Chaos ignore invulnerable saves?
+  ruling: No.
+- applies_to: [csm.daemon-summoning]
+  question: Is summoning done before or after Deep Strike?
+  ruling: It is rolled with all other Reserve rolls, before any unit is placed. Daemons can therefore only arrive at Icons of units already on the table.
+- applies_to: [daemonic-stature]
+  question: Must a model with Daemonic Stature really be 10 feet tall?
+  ruling: Only to scale.
+- applies_to: [terminator-armour, daemonic-speed, daemonic-flight, chaos-space-marine-bike]
+  question: Can Terminators use special movement modes?
+  ruling: No. Daemonic Speed, the bike and Daemonic Flight carry no asterisk.
+- applies_to: [chosen, csm.mark.tzeentch]
+  question: Can Tzeentch Chosen take Tzeentch wargear without being Aspiring Champions?
+  ruling: Only items from the Psychic Powers list, which includes the Tzeentch powers.
+
+# --- Wargear limits ---
+- applies_to: [csm.veteran-skills, csm.marks, csm.daemon-weapons]
+  question: Which Armoury headings count toward a character's wargear limit?
+  ruling: Wargear, Daemonic Gifts, Veteran Skills, Gifts of the Gods and Daemon Weapons count. Marks, Weapons and Psychic Abilities and Equipment do not.
+  note: Encoded in armoury.yaml rules.counts_toward_cap.
+- applies_to: [thrall-wizard, inferno-bolts, doom-siren, bolt-of-change, twisting-path]
+  question: How do cult Armoury items map to the main Armoury's categories?
+  ruling: All count as Daemonic Gifts, except psychic abilities (every minor power and the Tzeentch powers), which belong with Psychic Abilities. Thrall Wizards and Inferno bolts are not psychic abilities, so only models with full Armoury access can have them.
+- applies_to: [abaddon-the-despoiler, fabius-bile, csm.daemon-weapons]
+  question: Is Abaddon's sword a Daemon weapon?
+  ruling: Yes, but he is not subject to the Daemon weapon rules. Fabius Bile's Rod of Torment is not a Daemon weapon. A special character's Daemon weapon counts toward the one-per-army limit if the Armoury lists that weapon as one.
+- applies_to: [furies, csm.daemon-summoning]
+  question: Can Furies be summoned to an Icon that is not Undivided?
+  ruling: No.
+- applies_to: [gift-of-chaos, warp-focus]
+  question: Gift of Chaos through a Warp Focus creates a Spawn more than 2" from the Sorcerer. What happens?
+  ruling: Move the Spawn into coherency with the Sorcerer.
+
+# --- Alpha Legion ---
+- applies_to: [csm.legion.alpha-legion]
+  question: Can the Alpha Legion have Marks other than Undivided?
+  ruling: No. The Infiltrators paragraph makes Chaos Undivided the only Mark.
+- applies_to: [csm.legion.alpha-legion, flesh-hounds, screamers, furies]
+  question: Can the Alpha Legion use Daemonic Beasts?
+  ruling: No. Cultists can summon only Daemon Packs.
+- applies_to: [csm.legion.alpha-legion, personal-icon]
+  question: Can an Alpha Legion character have a Personal Icon?
+  ruling: No. Only Cultist Icons summon Daemons in that list.
+- applies_to: [csm.mark.tzeentch]
+  question: Do Sorcerers with the Mark of Tzeentch pass Psychic tests automatically?
+  ruling: Yes, with no dice roll.
+- applies_to: [doom-siren]
+  question: What does the Doom Siren do in close combat under the new assault rules?
+  ruling: Its rule takes precedence, so everyone strikes in Initiative order. A Slaanesh Lord charging Guardsmen in a wood strikes at Initiative 5 and they strike at 2 (3, less 1 for Warp Scream).
+  consistent_with: assault.cover
+  note: In 4th edition terms the Siren cancels the defenders' Initiative 10 for being in cover.
+- applies_to: [chosen, chaos-lord]
+  question: Is a Lord's Chosen retinue an Elites choice?
+  ruling: Yes. All the army's Chosen together count as one Elites choice.
+- applies_to: [csm.veteran-skills, csm.legion.system]
+  question: Does a model that cannot take Veteran skills get its Legion's free skill?
+  ruling: No.
+- applies_to: [chaos-defiler, battle-cannon]
+  question: What is the range of the Defiler's battle cannon?
+  ruling: 72" fired directly, 36-72" fired indirectly.
+
+# --- Skills and frenzy ---
+- applies_to: [tank-hunters]
+  question: Does Tank Hunters help against a Monolith?
+  ruling: No.
+- applies_to: [csm.veteran-skills, terminator-armour]
+  question: Can Terminators have Veteran skills, as none is asterisked?
+  ruling: Generally yes, unless the skill's description rules it out, as Infiltrate does.
+- applies_to: [berserker-glaive, csm.blood-frenzy, daemonic-flight]
+  question: Does a Glaive bearer with Daemonic Flight move faster under Blood Frenzy?
+  ruling: No. Flight takes precedence and no extra distance is gained with any special movement mode; the other frenzy effects still apply.
+- applies_to: [daemonic-strength, power-fist]
+  question: How strong is an Aspiring Champion with Daemonic Strength and a power fist?
+  ruling: Strength 9. Doubling is done before additions.
+  consistent_with: assault.special-attacks
+- applies_to: [chaos-dreadnought, csm.fire-frenzy]
+  question: How many Attacks has a Dreadnought with two close combat weapons in Blood Rage?
+  ruling: Seven. Three doubled to six, plus one for the extra weapon.
+- applies_to: [greater-daemon, csm.greater-daemon-possession]
+  question: Is a Greater Daemon's Leadership 7 for an Instability test within range of a Necron Pariah?
+  ruling: Yes.
+- applies_to: [daemonic-flight, daemonic-speed]
+  question: Can Daemonic Flight be combined with Daemonic Speed?
+  ruling: No; one movement mode only.
+- applies_to: [csm.favoured-units]
+  question: Do Favoured units get the free Aspiring Champion only in the relevant cult army?
+  ruling: Yes.
+- applies_to: [daemonic-stature, bolt-pistol, chaos-lord]
+  question: Can a Daemon Prince use a bolt pistol?
+  ruling: Not with Daemonic Stature. A Daemon Prince without it may.
+- applies_to: [chaos-defiler]
+  question: Does a Defiler get an extra Attack for two arms?
+  ruling: It is already in the profile.
+- applies_to: [doom-siren, csm.mark.slaanesh]
+  question: When a meltagun is replaced by a Doom Siren at no cost, must the meltagun be paid for, and is the number of Sirens limited to the number of meltaguns?
+  ruling: Yes to both.
+- applies_to: [twisting-path, chosen]
+  question: Can a Sorcerer in a retinue aim Twisting Path at a different unit from the one his Chosen shoot?
+  ruling: No. It is used instead of shooting and must go at the same target.
+  consistent_with: characters.shooting
+- applies_to: [sonic-blaster]
+  question: Does a vehicle-mounted sonic blaster work differently?
+  ruling: No. Treat it like any other vehicle weapon.
+- applies_to: [csm.veteran-skills]
+  question: What counts as wargear for the points limits?
+  ruling: Everything except Marks, one- and two-handed weapons and psychic abilities or equipment.
+- applies_to: [chaos-raptors, chaos-land-raider, chaos-rhino]
+  question: May Raptors ride in a Land Raider or any other transport?
+  ruling: No.
+- applies_to: [chosen, csm.mark.tzeentch, sorcerer]
+  question: What does the Sorcerer ability mean for a unit of Tzeentch Chosen?
+  ruling: Each may buy from the Psychic Abilities list, including Tzeentch powers, and uses powers with no risk of failing the test. Upgraded to Aspiring Champions they get the full Armoury. They never pay for the Sorcerer upgrade.
+- applies_to: [sorcerer]
+  question: Is there a separate profile for Sorcerers?
+  ruling: No. Sorcery is a skill; the profile does not change.
+- applies_to: [abaddon-the-despoiler]
+  question: Is Drach'nyen's automatic penetration of a vehicle a glancing or a penetrating hit?
+  ruling: A penetrating hit.
+- applies_to: [obliterator-cult, chaos-land-raider, chaos-rhino]
+  question: May Obliterators ride in a Land Raider or any other transport?
+  ruling: No.
+- applies_to: [sonic-blaster, tank-hunters, csm.daemon-weapons]
+  question: Can sonic blasters use Tank Hunters?
+  ruling: No, and neither can any Daemon weapon.
+  superseded_by: usr.tank-hunters
+  note: The 4th edition rule gives +1 armour penetration with any weapon.
+- applies_to: [combi-melta, combi-flamer, tank-hunters]
+  question: Can the melta and flamer parts of combi-weapons use Tank Hunters?
+  ruling: Yes.
+  consistent_with: usr.tank-hunters
+- applies_to: [csm.mark.undivided, csm.daemon-weapons]
+  question: Does the Mark of Chaos Undivided re-roll a failed Mastery test?
+  ruling: No.
+- applies_to: [csm.legion.alpha-legion, greater-daemon]
+  question: Can the Alpha Legion use Greater Daemons?
+  ruling: No. Daemon Packs are the only Daemons it may take.
+- applies_to: [dreadaxe, needle-of-desire, daemonic-stature]
+  question: Does a Dreadaxe wielded by a model with Daemonic Stature ignore both armour and invulnerable saves?
+  ruling: Yes.
+- applies_to: [fabius-bile, chaos-space-marines]
+  question: Can Fabius Bile enhance Berzerkers, Noise Marines and the like?
+  ruling: No. Only unmarked squads from the Chaos Space Marines entry; not Bikers, Raptors, Obliterators or others.
+- applies_to: [chaos-defiler]
+  question: Which vehicle upgrades can a Defiler take?
+  ruling: Any, except that Living Vehicle and the Havoc launcher can only replace its heavy flamer, and Daemonic Possession is pointless because it already has it.
+  note: Dozer blades and pintle combi-bolters remain barred by their own descriptions.
+- applies_to: [greater-daemon, csm.greater-daemon-possession]
+  question: Does a Greater Daemon take Instability tests if its host was alive when possessed?
+  ruling: No. Only when it takes a host that was removed as a casualty.
+- applies_to: [nurgles-rot, chaos-hound, chaos-spawn]
+  question: Does Nurgle's Rot affect Followers?
+  ruling: Followers and steeds are wargear; if their owner has the Mark of Nurgle they are immune too.
+- applies_to: [csm.followers, csm.veteran-skills]
+  question: Can a Lord with followers use his Veteran skills?
+  ruling: Only Night Vision and Skilled Riders; no other skill while accompanied.
+- applies_to: [chaos-bikers, csm.mark.khorne]
+  question: Can Khorne Bikers take bike weapon upgrades such as meltaguns?
+  ruling: No. Their only ranged upgrade is the plasma pistol, and the bike has no such option.
+
+# --- Night Lords ---
+- applies_to: [csm.legion.night-lords, furies]
+  question: How many Daemons are the "few" a Night Lords army may have?
+  ruling: Furies only.
+- applies_to: [csm.legion.night-lords, night-vision]
+  question: Do all Night Lords units get Night Vision, vehicles included?
+  ruling: Only units that can take Veteran skills.
+- applies_to: [blasted-standard]
+  question: Does the Blasted Standard work as a normal Icon for summoning?
+  ruling: Yes, in addition to its own power.
+  note: Asked twice in the document; both answers agree.
+- applies_to: [horrors]
+  question: Can Horrors upgraded to Flamers still use Daemon Fire?
+  ruling: No.
+- applies_to: [plaguebearers, daemonettes]
+  question: Should Plaguebearers' Attacks read 1+1 for Daemonic Venom, as the Daemonettes' do?
+  ruling: Yes, though the Daemonettes' extra Attack is not from Daemonic Venom.
+- applies_to: [combat-drugs]
+  question: Can the same Combat Drugs effect be taken more than once?
+  ruling: No.
+- applies_to: [doom-siren]
+  question: Does a Doom Siren count toward the two-weapon limit, and can its owner still get the extra-weapon Attack with a pistol and power weapon?
+  ruling: It does not count as a weapon, and yes he keeps the bonus.
+- applies_to: [chaos-dreadnought, doom-siren, csm.legion.emperors-children]
+  question: Emperor's Children Dreadnoughts may swap "their flamer" for a Doom Siren, but have no flamer. What is meant?
+  ruling: The Siren replaces the heavy flamer option.
+- applies_to: [axe-of-khorne, khornate-chainaxe, plague-sword]
+  question: Do the weapons under Gifts of the Gods count as wargear?
+  ruling: They are Gifts and count toward the Daemonic Gifts total.
+- applies_to: [csm.followers]
+  question: Do the targeting protections of an independent character apply when he has followers?
+  ruling: He may still join a unit. On his own, he and his followers can be targeted like a unit.
+- applies_to: [csm.followers, chaos-spawn, thrall-wizard]
+  question: How fast do Thralls and Spawn move when their owner has Speed, Flight or a steed?
+  ruling: As infantry, and the owner can move no faster. A Spawn is allowed to keep up with a Blood Frenzy move.
+- applies_to: [chaos-predator, chaos-dreadnought, chaos-land-raider, chaos-defiler, chaos-rhino]
+  question: Vehicles may have "vehicle upgrades and Gifts allowed". Can a Dreadnought have Daemonic Flight?
+  ruling: No. Vehicles may have only vehicle gifts.
+- applies_to: [thrall-wizard]
+  question: Can a Thrall be sacrificed when it or the Sorcerer is in base contact with the enemy?
+  ruling: Yes, whenever the power itself can be used in that situation.
+- applies_to: [chaos-raptors, csm.veteran-skills]
+  question: Are Raptors with the Mark of Chaos Undivided still limited to one Veteran skill?
+  ruling: Yes.
+- applies_to: [infiltrate, daemonic-flight]
+  question: Can Daemonic Flight be combined with Infiltrate?
+  ruling: Yes.
+- applies_to: [daemonic-flight, daemonic-speed, daemonic-steed]
+  question: Do Daemonic Flight, Speed and Steed give a 3D6 pursuit and fall back move?
+  ruling: Yes, all three.
+  superseded_by: assault.sweeping-advance
+  note: 4th edition resolves pursuit with a D6 plus Initiative roll-off; fall back distance follows the unit type (morale.fall-back).
+- applies_to: [daemonic-talons, daemonic-venom]
+  question: Can Daemonic Talons be combined with Daemonic Venom?
+  ruling: No.
+- applies_to: [daemonic-talons, daemonic-venom]
+  question: Can the extra-weapon Attack from Talons or Venom be cancelled by things that remove that bonus, such as Wych weapons?
+  ruling: Yes.
+- applies_to: [doom-siren, daemonic-talons, daemonic-venom]
+  question: Can a model have a Doom Siren with Daemonic Talons or Venom?
+  ruling: Yes.
+- applies_to: [daemonic-stature, daemonic-flight, greater-daemon]
+  question: Does a Lord with Daemonic Stature and Flight ignore the difficult terrain test for landing, as winged Greater Daemons do?
+  ruling: No.
+- applies_to: [juggernaut-of-khorne, disc-of-tzeentch, steed-of-slaanesh, daemonic-steed]
+  question: Do Juggernauts, Discs and Steeds of Slaanesh also follow the Daemonic Steed rules?
+  ruling: They are daemonic steeds but each uses only its own rules.
+- applies_to: [master-crafted-weapon, khornate-chainaxe, plague-sword, axe-of-khorne]
+  question: Can Gifts of the Gods weapons that are not Daemon weapons be master-crafted?
+  ruling: No.
+- applies_to: [greater-daemon, dreadaxe]
+  question: Does a Greater Daemon's invulnerable save work against weapons such as the C'tan phase knife, warscythe or Dreadaxe?
+  ruling: The entry means wounds that allow no armour save. A weapon that cancels invulnerable saves still cancels the Daemon's.
+
+# --- Units ---
+- applies_to: [possessed]
+  question: Is the Possessed Aspiring Champion really +15 points?
+  ruling: Yes.
+- applies_to: [possessed]
+  question: Are Possessed Fearless?
+  ruling: Only if they carry a Mark of Chaos.
+  note: The Marks of Khorne, Nurgle, Slaanesh and Tzeentch grant Fearless; the Mark of Chaos Undivided grants only its Morale re-roll.
+- applies_to: [chaos-space-marines, chosen, possessed, chaos-havocs, chaos-raptors, chaos-bikers]
+  question: Must an Aspiring Champion pay separately for his weapons?
+  ruling: He has the unit's basic weapons for free; anything else comes from the Armoury.
+- applies_to: [chosen, chaos-space-marines, chaos-havocs]
+  question: Can Chosen, Havocs and Chaos Space Marines all have a bolter and a close combat weapon?
+  ruling: Yes. Each has a close combat weapon plus either a bolt pistol or a bolter.
+- applies_to: [csm.chaos-icons, csm.daemon-summoning]
+  question: Can an Icon whose bearer is in hand-to-hand combat be used for summoning?
+  ruling: Yes, though enemy models may make the Daemons hard to place.
+- applies_to: [chaos-defiler, battle-cannon]
+  question: Walkers can fire while moving, but the battle cannon needs a stationary firer. Which applies to the Defiler?
+  ruling: The cannon is move-or-shoot.
+- applies_to: [csm.daemons]
+  question: Which models count as Daemons for effects that single them out?
+  ruling: Greater Daemons, Daemon Packs, Daemonic Beasts, Nurglings, Possessed, and a Chaos Lord with Daemonic Stature and/or 51 or more points of Daemonic Gifts.
+- applies_to: [daemonic-talons, daemonic-venom, furious-charge]
+  question: Do models "throwing rocks" in support of a close combat use built-in weapons or skills such as Talons, Venom or Furious Charge?
+  ruling: No. They make one basic attack.
+  superseded_by: assault.who-fights
+  note: 4th edition has no supporting attacks of this kind; a model within 2" of an engaged friend is engaged and fights normally.
+- applies_to: [csm.greater-daemon-possession]
+  question: What happens when the Daemonvessel is removed in unusual ways?
+  ruling: Anything that removes the host as a casualty brings the Daemon into play. If the host never arrives or leaves the table (falling back off it, lost in a Deep Strike), the Daemon is lost with it.
+- applies_to: [chosen, csm.mark.nurgle, reaper-autocannon]
+  question: Can Nurgle Chosen in Terminator armour carry a reaper autocannon?
+  ruling: Yes.
+- applies_to: [csm.daemon-summoning, csm.chaos-icons]
+  question: Can Daemons be summoned to the Icon of a unit that Deep Strikes in this turn?
+  ruling: No. The Icon must be on the table at the very start of the turn, before Reserve rolls.
+- applies_to: [destroyer, chaos-defiler]
+  question: What does Destroyer do on a Defiler?
+  ruling: It re-rolls one miss per Close Combat phase, as on a Dreadnought. There is no Fire Frenzy effect.
+- applies_to: [chaos-rhino, csm.applying-marks]
+  question: Can a transport be dedicated to a different god from its unit's Mark?
+  ruling: No.
+- applies_to: [csm.legion.word-bearers, demagogue]
+  question: Can a Word Bearers army have more than one model with Demagogue?
+  ruling: Yes.
+- applies_to: [stealth-adept, demagogue, accursed-crozius, terminator-armour]
+  question: Can Legion abilities and wargear be used with Terminator armour?
+  ruling: Generally yes, unless the description rules it out, as Stealth Adept does.
+- applies_to: [pintle-combi-bolter, chaos-rhino]
+  question: Can a vehicle's standard combi-bolter be upgraded?
+  ruling: No, only an additional pintle one.
+- applies_to: [chosen, icon-of-chaos-undivided, daemon-icon]
+  question: Can a Chosen who is not an Aspiring Champion carry a special Icon?
+  ruling: Yes.
+- applies_to: [chaos-space-marines, csm.mark.khorne]
+  question: Is it deliberate that Khorne Berzerkers can carry bolters?
+  ruling: The option was simply not excluded.
+- applies_to: [doom-siren]
+  question: Foreign-language editions describe the Doom Siren differently. Which is right?
+  ruling: The English version.
+- applies_to: [eye-of-tzeentch]
+  question: Can the Eye of Tzeentch re-roll invulnerable saves or armour penetration rolls?
+  ruling: No. Armour saves, rolls to hit and rolls to wound only.
+- applies_to: [chaos-raptors, daemonic-flight]
+  question: Can Raptors still Hit and Run when an independent character with Daemonic Flight has joined them?
+  ruling: No.
+  consistent_with: usr.hit-and-run
+- applies_to: [thrall-wizard, csm.mark.tzeentch]
+  question: Does sacrificing a Thrall Wizard require a Psychic test?
+  ruling: No. The test reference is a mistake; the extra power is cast automatically.
+- applies_to: [warp-blade]
+  question: Does the Warp Blade work against every psychic power, Synapse for example?
+  ruling: Only against abilities that need a Psychic test. Synapse and Warlock powers are unaffected.

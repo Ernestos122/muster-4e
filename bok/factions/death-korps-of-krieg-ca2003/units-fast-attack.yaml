@@ -1,0 +1,17 @@
+# Death Korps of Krieg Fast Attack (Chapter Approved 2003, p. 24). Hellhounds and Sentinels are the parent
+# entries unchanged. No profile or price is printed for the Death Riders: they use the Rough Rider entry.
+units:
+  - id: krieg-death-riders
+    name: Krieg Death Riders
+    slot: Fast Attack
+    page: 24
+    inherits: rough-rider-squadron
+    replaces_parent: true
+    changes:
+      name: Krieg Death Riders
+      equipment_added: [bionics]
+      points_change: none
+      rules_added: [dkk.death-riders, dkk.hardened-fighters, dkk.death-before-dishonour]
+    notes:
+      - The bionics are free; the price per rider stays the parent's.
+      - The article describes the mounts as slightly faster and hardier, but the only rules given are the bionics and the re-roll of 1s on difficult terrain tests.

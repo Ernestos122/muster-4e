@@ -1,0 +1,65 @@
+# Space Marine Armoury (Codex Space Marines 4th ed, p. 22). Read from the page image.
+# Two costs = [models with 2+ Wounds, models with 1 Wound]. terminator: true marks
+# the items a model in Terminator armour is allowed to take.
+page: 22
+rules:
+  max_weapons: 2
+  max_two_handed: 1
+  wargear_points_cap: 100          # per model; weapons do not count toward it
+  no_duplicate_items: true
+  terminator_armour_only_marked_items: true
+  must_be_modelled: true
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 1}
+  - {id: chainfist, name: Chainfist, points: 30, terminator: true, requires: terminator-armour}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: lightning-claw, name: Single lightning claw, points: [25, 15], terminator: true}
+  - {id: lightning-claws-pair, name: Pair of lightning claws, points: 30, terminator: true, counts_as_weapons: 2}
+  - {id: plasma-pistol, name: Plasma pistol, points: [15, 10]}
+  - {id: power-fist, name: Power fist, points: [25, 15], terminator: true}
+  - {id: power-weapon, name: Power weapon, points: [15, 10], terminator: true}
+  - {id: storm-shield, name: Storm shield, points: 10, terminator: true}
+  - {id: thunder-hammer, name: Thunder hammer, points: 30, terminator: true}
+
+two_handed_weapons:
+  - {id: bolter, name: Bolter, points: 1}
+  - {id: combi-meltagun, name: Combi-meltagun, points: [15, 10], terminator: true}
+  - {id: combi-plasma-gun, name: Combi-plasma gun, points: [15, 10], terminator: true}
+  - {id: combi-flamer, name: Combi-flamer, points: [10, 5], terminator: true}
+  - {id: storm-bolter, name: Storm bolter, points: 5, terminator: true}
+
+wargear:
+  - {id: artificer-armour, name: Artificer armour, points: 20}
+  - {id: auspex, name: Auspex, points: 2, terminator: true}
+  - {id: bionics, name: Bionics, points: 5, terminator: true}
+  - {id: combat-shield, name: Combat shield, points: [10, 5]}
+  - {id: familiar, name: Familiar, points: 10, only: Librarian}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: jump-pack, name: Jump pack, points: 20}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 15, terminator: true}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: purity-seals, name: Purity seals, points: 5, terminator: true}
+  - {id: space-marine-bike, name: Space Marine bike, points: 30}
+  - {id: teleport-homer, name: Teleport homer, points: 5, terminator: true}
+  - {id: terminator-armour, name: Terminator armour, points: 25, note: No weapons included}
+  - {id: terminator-honours, name: Terminator Honours, points: 15}
+
+relics_and_artefacts:
+  limit_text: Each army may have a single item from this list
+  items:
+    - {id: chapter-banner, name: Chapter banner, points: 25, terminator: true, only: Standard Bearer}
+    - {id: holy-relic, name: Holy relic, points: 30, terminator: true, only: Reclusiam Standard Bearer}
+    - {id: iron-halo, name: Iron Halo, points: 25}
+    - {id: sacred-standard, name: Sacred standard, points: 20, terminator: true, only: Standard Bearer}
+    - {id: adamantine-mantle, name: Adamantine mantle, points: 35, terminator: true}
+
+vehicle_upgrades:
+  - {id: dozer-blade, name: Dozer blade, points: 5}
+  - {id: extra-armour, name: Extra armour, points: 5}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, points: 15}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, points: 10}
+  - {id: power-of-the-machine-spirit, name: Power of the Machine Spirit, points: 30}
+  - {id: searchlight, name: Searchlight, points: 1}
+  - {id: smoke-launchers, name: Smoke launchers, points: 3}

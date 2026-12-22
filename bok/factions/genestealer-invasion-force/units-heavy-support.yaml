@@ -1,0 +1,17 @@
+# Invasion Force Heavy Support (Citadel Journal 41, p. 3).
+units:
+  - id: additional-hybrid-broods
+    name: Additional Hybrid Broods
+    slot: Heavy Support
+    page: 3
+    inherits: genestealer-hybrids
+    same_as: genestealer-hybrids
+    changes:
+      slot_changed: {from: Elites, to: Heavy Support}
+      options_removed: [transport, leader]
+      options_limited:
+        - {option: special-or-heavy-weapon, limit: "one weapon of type Heavy per brood"}
+    notes:
+      - Chosen exactly as the Elites entry (units-elites.yaml); only the Force Organisation slot differs.
+    unclear: true
+    note: "The sentence is cut short at the foot of the column ('chosen in the same manner as the Genestealer Hybrid broods'). Reading used: as the Elites entry above."

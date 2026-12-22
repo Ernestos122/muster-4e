@@ -1,0 +1,116 @@
+# Tau Armoury (Codex Tau Empire, printed pp. 25, 28, 30). All costs read from the page images.
+# The Armoury has three parts: battlesuit (p. 25), infantry (p. 28) and vehicle (p. 30).
+#
+# NOTE on two costs: in this book a weapon system with two costs is single-mounted / twin-linked,
+# NOT the 2+ Wounds / 1 Wound split used by other armouries. They are written here as
+# `points` (single) and `twin_linked_points` (twin-linked) to avoid confusion.
+page: 25
+
+rules:
+  # ---- how to validate a battlesuit loadout -------------------------------------------------
+  # A unit entry carries `battlesuit: {hard_points: N, must_fill: bool, lists: [...]}`.
+  # Sum `hard_points` over the model's chosen weapon and support systems:
+  #   single weapon system = 1, twin-linked weapon system = 2, support system = 1.
+  # Hard-wired systems, drones and other wargear use no hard point.
+  battlesuit:
+    page: 25
+    hard_point_cost: {weapon_single: 1, weapon_twin_linked: 2, support_system: 1, wargear: 0}
+    max_same_weapon_system: 2          # twin-linked counts as two; never three of one weapon
+    no_duplicate_items: true           # a model may not pick the same list entry twice
+    duplicate_exceptions: [gun-drone, marker-drone, shield-drone]   # a drone controller takes 1-2 drones in any mix
+    any_combination: true              # weapons and support systems may be mixed freely within the hard points
+    wargear_requires: wargear_access   # only models whose entry gives access to the Battlesuit Wargear list
+    wargear_points_cap: 100            # per model, Battlesuit Wargear list only; weapon and support systems do not count
+    special_issue:
+      army_limit_per_item: 1           # each Special Issue item once per army
+      requires: special_issue_access   # only models whose entry says they may take Special Issue systems
+    hard_wired:
+      uses_hard_point: false
+      requires: wargear_access
+      same_rules_as_mounted_system: true
+    must_be_modelled: "All weapon and support systems; wargear is assumed to be built in"
+    notes:
+      - "Reading used: two single mounts of one weapon would be picking the same item twice, so a pair is bought at the twin-linked price and fires as one twin-linked weapon."
+      - A model needs a multi-tracker (mounted or hard-wired) to fire two weapon systems in one turn.
+      - The book does not say whether a mounted system and its hard-wired copy may be combined on one model; they give the same effect, so nothing is gained except with the drone controller.
+  infantry:
+    page: 28
+    wargear_requires: wargear_access   # models not in a battlesuit whose entry gives access to the Infantry Wargear list
+    wargear_points_cap: 100
+    no_duplicate_items: true
+    duplicate_exceptions: [gun-drone, marker-drone, shield-drone]
+    must_be_modelled: "Everything except hard-wired wargear"
+  vehicle:
+    page: 30
+    allowed_from_unit_entry: true      # each vehicle entry lists the upgrades it may take
+    max_per_upgrade: 1
+    max_exceptions: {seeker-missile: 2}
+    must_be_modelled: true
+  drone_controller:
+    items: [drone-controller, hard-wired-drone-controller]
+    must_take_drones: {min: 1, max: 2, from: [gun-drone, marker-drone, shield-drone]}
+    drones_require_controller: true
+    note: "Reading used: a model with a drone controller buys its drones from the Wargear list even if it has no other access to that list (the controller's rule obliges it to take them)."
+
+# ---- Battlesuit Armoury, p. 25 ---------------------------------------------------------------
+battlesuit_weapon_systems:
+  - {id: airbursting-fragmentation-projector, name: Airbursting fragmentation projector, points: 20, hard_points: 1, special_issue: true}
+  - {id: burst-cannon, name: Burst cannon, points: 8, twin_linked_points: 12, twin_linked_id: twin-linked-burst-cannon}
+  - {id: cyclic-ion-blaster, name: Cyclic ion blaster, points: 15, hard_points: 1, special_issue: true}
+  - {id: flamer, name: Flamer, points: 4, twin_linked_points: 6, twin_linked_id: twin-linked-flamer}
+  - {id: fusion-blaster, name: Fusion blaster, points: 12, twin_linked_points: 18, twin_linked_id: twin-linked-fusion-blaster}
+  - {id: missile-pod, name: Missile pod, points: 12, twin_linked_points: 18, twin_linked_id: twin-linked-missile-pod}
+  - {id: plasma-rifle, name: Plasma rifle, points: 20, twin_linked_points: 30, twin_linked_id: twin-linked-plasma-rifle}
+
+battlesuit_support_systems:
+  - {id: advanced-stabilisation-system, name: Advanced stabilisation system, points: 10, hard_points: 1, team_wide: true}
+  - {id: blacksun-filter, name: Blacksun filter, points: 3, hard_points: 1}
+  - {id: command-and-control-node, name: Command & control node, points: 10, hard_points: 1, special_issue: true}
+  - {id: drone-controller, name: Drone controller, points: 0, hard_points: 1}
+  - {id: multi-tracker, name: Multi-tracker, points: 5, hard_points: 1}
+  - {id: positional-relay, name: Positional relay, points: 15, hard_points: 1, special_issue: true}
+  - {id: shield-generator, name: Shield generator, points: 20, hard_points: 1}
+  - {id: target-lock, name: Target lock, points: 5, hard_points: 1}
+  - {id: targeting-array, name: Targeting array, points: 10, hard_points: 1}
+  - {id: vectored-retro-thrusters, name: Vectored retro-thrusters, points: 10, hard_points: 1, special_issue: true, only: "Independent characters and one-model teams, without drones"}
+
+battlesuit_wargear:
+  - {id: bonding-knife, name: Bonding knife, points: 5}
+  - {id: ejection-system, name: Ejection system, points: 15, special_issue: true, only: "Independent characters and one-model teams, without drones"}
+  - {id: failsafe-detonator, name: Failsafe detonator, points: 15, special_issue: true}
+  - {id: gun-drone, name: Gun Drone, points: 10, requires: drone-controller, max: 2}
+  - {id: iridium-armour, name: Iridium armour, points: 20, special_issue: true}
+  - {id: hard-wired-blacksun-filter, name: Hard-wired blacksun filter, points: 3, hard_wired: true, same_as: blacksun-filter}
+  - {id: hard-wired-drone-controller, name: Hard-wired drone controller, points: 0, hard_wired: true, same_as: drone-controller}
+  - {id: hard-wired-multi-tracker, name: Hard-wired multi-tracker, points: 5, hard_wired: true, same_as: multi-tracker}
+  - {id: hard-wired-target-lock, name: Hard-wired target lock, points: 5, hard_wired: true, same_as: target-lock}
+  - {id: marker-drone, name: Marker Drone, points: 30, requires: drone-controller, max: 2}
+  - {id: shield-drone, name: Shield Drone, points: 15, requires: drone-controller, max: 2}
+  - {id: stimulant-injector, name: Stimulant injector, points: 10, special_issue: true}
+
+# ---- Infantry Armoury, p. 28 -----------------------------------------------------------------
+infantry_wargear:
+  - {id: bonding-knife, name: Bonding knife, points: 5}
+  - {id: emp-grenades, name: EMP grenades, points: 3}
+  - {id: honour-blade, name: Honour blade, points: 10, only: Ethereal}
+  - {id: hard-wired-blacksun-filter, name: Hard-wired blacksun filter, points: 3, hard_wired: true, same_as: blacksun-filter}
+  - {id: hard-wired-drone-controller, name: Hard-wired drone controller, points: 0, hard_wired: true, same_as: drone-controller}
+  - {id: hard-wired-multi-tracker, name: Hard-wired multi-tracker, points: 5, hard_wired: true, same_as: multi-tracker}
+  - {id: hard-wired-target-lock, name: Hard-wired target lock, points: 5, hard_wired: true, same_as: target-lock}
+  - {id: gun-drone, name: Gun Drone, points: 10, requires: drone-controller, max: 2}
+  - {id: marker-drone, name: Marker Drone, points: 30, requires: drone-controller, max: 2}
+  - {id: shield-drone, name: Shield Drone, points: 15, requires: drone-controller, max: 2}
+
+# ---- Tau Vehicle Armoury, p. 30 --------------------------------------------------------------
+# The vehicle versions of the blacksun filter, multi-tracker, target lock and targeting array have
+# their own costs and rules, so they carry their own ids.
+vehicle_upgrades:
+  - {id: sensor-spines, name: Sensor spines, points: 10}
+  - {id: vehicle-targeting-array, name: Targeting array, points: 5}
+  - {id: vehicle-multi-tracker, name: Multi-tracker, points: 10}
+  - {id: vehicle-blacksun-filter, name: Blacksun filter, points: 5}
+  - {id: vehicle-target-lock, name: Target lock, points: 5}
+  - {id: flechette-discharger, name: Flechette discharger, points: 10}
+  - {id: disruption-pod, name: Disruption pod, points: 5}
+  - {id: decoy-launchers, name: Decoy launchers, points: 5}
+  - {id: seeker-missile, name: Seeker missile, points: 10, per: each, max: 2}

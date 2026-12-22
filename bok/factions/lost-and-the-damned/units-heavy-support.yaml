@@ -1,0 +1,36 @@
+# The Lost and the Damned Heavy Support (Codex Eye of Terror, p. 45). Numbers read from the page image
+# (150 dpi; table re-read at 220 dpi).
+# Also Heavy Support in this list: the parent's Chaos Defiler unchanged, and Traitor Tank units (Leman
+# Russ, Basilisk) from Codex Imperial Guard (faction.yaml, borrowed_units).
+units:
+  - id: chaos-spawn
+    name: Chaos Spawn
+    title: "Chaos Spawn (Codex Eye of Terror)"
+    slot: Heavy Support
+    page: 45
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Spawn, points: 20, WS: 3, BS: 0, S: 5, T: 5, W: 2, I: 3, A: "D6", Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 5, text: "3-5 Chaos Spawn"}
+    equipment: [spawn-appendages]
+    options: []
+    rules: [ld.random-attacks, usr.fearless, ld.insanely-stupid]
+    unit_rules:
+      - id: ld.random-attacks
+        title: Random attacks
+        page: 45
+        summary: Each Spawn's number of Attacks is rolled on a D6 at the start of every Assault phase in which it is fighting.
+        see_also: [assault.attacks]
+      - id: ld.insanely-stupid
+        title: Insanely stupid
+        page: 45
+        summary: At the start of each Chaos turn every Spawn unit takes a Leadership test. If it fails, the unit may neither move nor assault that turn.
+        points:
+          - A unit already locked in an assault does not test and fights as normal.
+          - Independent characters may not join Chaos Spawn.
+        see_also: [core.leadership-test, characters.joining]
+    notes:
+      - Fearless - the entry says they pass every Morale check and Pinning test automatically.
+      - Not the same purchase as the parent's Chaos Spawn follower (a 20-point Daemonic Gift); this is a unit of 3-5 with its own rules.
+      - The book does not call them Daemons, so they deploy normally.
+      - No options.

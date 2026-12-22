@@ -1,0 +1,18 @@
+# Space Marine Librarian psychic power (Codex Space Marines 3rd ed, p. 7). Read from the page image.
+# This book gives the Librarian a single power, included in his points. The general rules for
+# psychic powers are in the rulebook (the book points to its p. 74; core id characters.psychic-powers).
+page: 7
+rules:
+  - Every Librarian has Smite at no extra cost. There are no other powers to buy.
+  - "Q&A: the 'Storm of Destruction' power mentioned elsewhere in the book (p. 18) was cut before printing and has no rules."
+powers:
+  - id: smite
+    name: Smite
+    cost: [0, null]
+    phase: shooting
+    summary: Attempted in the Librarian's own Shooting phase. It counts as a weapon and hits automatically.
+    profile: {range: 12, S: 4, AP: 2, type: "Assault 1, Blast"}
+    printed_type: Assault 1/Blast
+    see_also: [characters.psychic-powers]
+    variants:
+      - {who: chief-librarian-tigurius, range: 24, page: 38, note: "The Hood of Hellfire doubles the range. His profile heads the AP column 'Pene'."}

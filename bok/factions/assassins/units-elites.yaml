@@ -1,0 +1,157 @@
+# Imperial Assassins (Codex Assassins, pp. 3-7). All numbers read from page images.
+# The book prints ONE entry, "0-1 Imperial Assassin" (p. 3): a 50-point profile plus a Temple
+# supplement. Each Temple is given its own unit entry here so that a builder can price and equip it.
+# `limit_group` (extra field) says the four entries share a single 0-1 limit per army.
+# `points` on each profile is the total; `points_breakdown` keeps the two printed figures.
+units:
+  - id: vindicare-assassin
+    name: Vindicare Assassin
+    title: "Vindicare Assassin (Codex Assassins)"
+    slot: Elites
+    limit: "0-1"
+    limit_group: imperial-assassin
+    page: 4
+    entry_page: 3
+    unit_type: infantry
+    independent_character: true
+    profiles:
+      - {name: Vindicare Assassin, points: 110, points_breakdown: {assassin: 50, temple: 60}, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: [exitus-rifle, exitus-pistol, spy-mask, stealth-suit]
+    options: []
+    rules: [asn.inclusion, asn.independent-character, asn.infiltrators, asn.fearless, asn.dodge, asn.temple, usr.infiltrate, usr.fearless, characters.types, asn.marksman]
+    notes:
+      - Counts against the single Assassin allowed per army, whatever the Temple.
+      - The 4+ save is an invulnerable save.
+      - Equipment is fixed; no Armoury and no extra wargear.
+      - The Q&A rules that Marksman lets him shoot into a close combat, if he has line of sight (qa.yaml).
+    unit_rules:
+      - id: asn.marksman
+        title: Marksman
+        page: 4
+        summary: His player picks the exact model he shoots at, for example a Sergeant or heavy weapon trooper, and that model is the casualty. He may shoot at any model in range and line of sight, ignoring every targeting restriction.
+        points:
+          - The book's example of a restriction is an independent character close to another unit. In 4th edition this also covers target priority and the closest-target rule for lone characters.
+        see_also: [shooting.choose-target, characters.shooting, shooting.remove-casualties, assault.shooting-and-combat]
+
+  - id: culexus-assassin
+    name: Culexus Assassin
+    title: "Culexus Assassin (Codex Assassins)"
+    slot: Elites
+    limit: "0-1"
+    limit_group: imperial-assassin
+    page: 5
+    entry_page: 3
+    unit_type: infantry
+    independent_character: true
+    profiles:
+      - {name: Culexus Assassin, points: 105, points_breakdown: {assassin: 50, temple: 55}, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: [etherium, animus-speculum, psyk-out-grenades]
+    options: []
+    rules: [asn.inclusion, asn.independent-character, asn.infiltrators, asn.fearless, asn.dodge, asn.temple, usr.infiltrate, usr.fearless, characters.types, asn.psychic-abomination, asn.soulless, asn.psyker-assassin, asn.life-drain]
+    notes:
+      - Counts against the single Assassin allowed per army, whatever the Temple.
+      - The 4+ save is an invulnerable save.
+      - Equipment is fixed; no Armoury and no extra wargear.
+      - Soulless affects friendly units as well as enemy ones.
+    unit_rules:
+      - id: asn.psychic-abomination
+        title: Psychic Abomination
+        page: 5
+        summary: A psyker who starts his own turn within 6" of the Culexus must pass a Morale check or fall back. If he is with a unit, the unit falls back too.
+        see_also: [morale.morale-check, morale.fall-back]
+      - id: asn.soulless
+        title: Soulless
+        page: 5
+        summary: Any unit, friendly or enemy, with a model within 12" of the Culexus counts as Leadership 7, unless its Leadership is already lower.
+      - id: asn.psyker-assassin
+        title: Psyker Assassin
+        page: 5
+        summary: When shooting, the Culexus may always pick out a psyker as his target, whether the psyker is in a unit, an independent character or anything else. When charging he may ignore other models if doing so gets him into contact with a psyker.
+        see_also: [shooting.choose-target, characters.shooting, assault.move-chargers]
+      - id: asn.life-drain
+        title: Life Drain
+        page: 5
+        summary: In close combat with a psyker, at the start of every round (after models are moved, before any attacks) both players roll 2D6 and add their model's Leadership. If the Culexus has the higher total the psyker loses one Wound with no save of any kind, invulnerable included.
+        points:
+          - Soulless applies, so the psyker normally counts as Leadership 7.
+          - Wounds caused count toward the combat result.
+          - The Culexus then makes his normal close combat attacks as well.
+          - No limit on the number of psykers is printed (Codex Daemonhunters adds one per turn).
+        see_also: [assault.results]
+
+  - id: callidus-assassin
+    name: Callidus Assassin
+    title: "Callidus Assassin (Codex Assassins)"
+    slot: Elites
+    limit: "0-1"
+    limit_group: imperial-assassin
+    page: 6
+    entry_page: 3
+    unit_type: infantry
+    independent_character: true
+    profiles:
+      - {name: Callidus Assassin, points: 120, points_breakdown: {assassin: 50, temple: 70}, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: [ctan-phase-sword, neural-shredder, polymorphine, poison-blades]
+    options: []
+    deployment: {always_in_reserve: true, arrives: anywhere on the table}   # extra field; see polymorphine in wargear.yaml
+    rules: [asn.inclusion, asn.independent-character, asn.infiltrators, asn.fearless, asn.dodge, asn.temple, usr.infiltrate, usr.fearless, characters.types, asn.jump-back, asn.a-word-in-your-ear]
+    notes:
+      - Counts against the single Assassin allowed per army, whatever the Temple.
+      - The 4+ save is an invulnerable save.
+      - Equipment is fixed; no Armoury and no extra wargear.
+      - Polymorphine keeps her in reserve in every mission, so the Infiltrators rule never comes into play for her.
+    unit_rules:
+      - id: asn.jump-back
+        title: Jump Back
+        page: 6
+        summary: At the start of any Assault phase the Callidus may try to leave a close combat. Roll a D6 - on a 1 she stays and fights as normal; on 2 or more she moves that many inches away from the enemy.
+        points:
+          - The move may not take her into contact with a different enemy model.
+          - If the enemy unit is left with nobody to fight, it may make a consolidation move at the end of the Assault phase.
+        see_also: [assault.consolidation]
+      - id: asn.a-word-in-your-ear
+        title: A Word in Your Ear...
+        page: 6
+        summary: Once both sides have deployed and before the first turn begins, the Callidus player moves one enemy unit up to 6". The unit must end inside its normal deployment zone, and its owner then chooses which way it faces.
+        see_also: [battle.deployment]
+
+  - id: eversor-assassin
+    name: Eversor Assassin
+    title: "Eversor Assassin (Codex Assassins)"
+    slot: Elites
+    limit: "0-1"
+    limit_group: imperial-assassin
+    page: 7
+    entry_page: 3
+    unit_type: infantry
+    independent_character: true
+    profiles:
+      - {name: Eversor Assassin, points: 95, points_breakdown: {assassin: 50, temple: 45}, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: "4+", save_is_invulnerable: true}
+    size: {min: 1, max: 1}
+    equipment: [executioner-pistol, power-weapon, melta-bombs, neuro-gauntlet, combat-drugs]
+    options: []
+    rules: [asn.inclusion, asn.independent-character, asn.infiltrators, asn.fearless, asn.dodge, asn.temple, usr.infiltrate, usr.fearless, characters.types, asn.fast-shot, asn.bio-meltdown]
+    notes:
+      - Counts against the single Assassin allowed per army, whatever the Temple.
+      - The 4+ save is an invulnerable save.
+      - Equipment is fixed; no Armoury and no extra wargear.
+      - He carries two special close combat weapons (power weapon and neuro-gauntlet); under the 4th edition rules he picks one to strike with each round and the other only counts as his second weapon (assault.two-weapons).
+    unit_rules:
+      - id: asn.fast-shot
+        title: Fast Shot
+        page: 7
+        summary: The Eversor never counts as having moved when he fires his executioner pistol, so he always fires it twice.
+        unclear: true
+        note: "Written for the 3rd edition pistol rule. Under the 4th edition rule (weapons.pistol) a model that fires a pistol twice has stayed still and may not charge. Reading used: he fires two shots every Shooting phase however far he moved, and may still charge that turn, since the rule exists to let him do both."
+        see_also: [weapons.pistol]
+      - id: asn.bio-meltdown
+        title: Bio-Meltdown!
+        page: 7
+        summary: When the Eversor is killed, centre a Blast marker on the model before removing it. Every model the marker touches takes an automatic Strength 5 hit, with saves allowed as normal.
+        points:
+          - No AP value is printed, so armour saves apply.
+          - The hit is automatic for any model touched; no 4+ roll for partly covered models.
+        see_also: [weapons.blast]

@@ -1,0 +1,20 @@
+# Ork transport vehicles (Codex Orks, p. 8). Numbers read from page images.
+# A wartrukk is bought with a unit for +30 points and uses no Force Organisation slot.
+units:
+  - id: wartrukk
+    name: Wartrukk
+    title: "Wartrukk (Codex Orks 3rd ed.)"
+    slot: Transport
+    page: 8
+    unit_type: vehicle
+    vehicle: {points: 30, front: 10, side: 10, rear: 10, BS: 2, type: [fast, open-topped], crew: Orks, transport: 10, transport_inferred: true, transport_note: "Capacity is not printed in the entry; every unit allowed to buy one numbers 10 models or fewer"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: weapon, kind: add, required: true, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}]}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [armour-plates, big-grabber, boarding-plank, grot-riggers, bolt-on-big-shoota, red-paint-job, reinforced-ram, searchlight, vehicle-stikkbomb-chucka, turbo-boosta, wrecker-ball]}
+    rules: [vehicles.transports, vehicles.open-topped]
+    notes:
+      - "Available to: the Warboss with his bodyguard (10 models or fewer in all), the Big Mek with his bodyguard, the Painboss with his bodyguard, and Trukk Boyz, who must take one."
+      - The wartrukk is armed with one of the two weapons, so it costs 35 or 38 points before upgrades.
+      - Wartrukks may not take spikes 'n blades. A bolt-on big shoota is fired by a passenger.

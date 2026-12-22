@@ -1,0 +1,180 @@
+# Chaos Daemons: period army list, from Codex Chaos Daemons (2008, the last codex written during 4th edition).
+# Every number was read from the page images (printed pp. 27-55 unit pages, 73-76 gifts, 77-87 army list)
+# and every profile was checked against the Summary on printed p. 88.
+#
+# Extra fields used in this folder (not in the base schema):
+#   edition_note              a rule that leans on something the 4th edition core rules do not have (often a
+#                             5th edition term). The rule is recorded as printed; the note says what it relies on.
+#   invulnerable / armour     on a profile: this army's printed Sv is an INVULNERABLE save (cd4.daemon); `armour`
+#                             is the separate armour save a model has from Iron Hide or a Chariot of Slaanesh.
+#   chaos_god                 khorne | tzeentch | nurgle | slaanesh | undivided: needed for Daemonic Rivalry.
+#   hq_slot_share             Heralds: up to two models fill one HQ choice (see force_organisation).
+#   mounted_profiles          the printed profile of a Herald on each Daemonic Steed (p. 76).
+#   max_choices / different_model   on options: "may have three of the following" / "gift another model".
+faction:
+  id: chaos-daemons-4e
+  name: Chaos Daemons
+  family: chaos-daemons
+  source_label: "Codex Chaos Daemons"
+  kind: period
+  source:
+    book: codex-chaos-daemons-4e
+    pdf_page_offset: 2              # PDF page = printed page + 2 (PDF 1 = front cover, PDF 3 = title page = printed 1)
+  strategy_rating: 1
+  strategy_rating_note: "The codex prints no Strategy Rating and the rulebook table has no Chaos Daemons row, so the 'Other armies' rating of 1 is used. A judgement call: the rating matters little, since the whole army arrives by Daemonic Assault whatever the mission."
+  strategy_rating_unclear: true
+  usage: "A complete stand-alone army chosen with the standard Force Organisation chart (p. 77). The book borrows nothing from another codex and gives no allies rule. It does not say whether these Daemons may be summoned by a Chaos Space Marine army."
+  status: needs_central_check
+
+page_map:
+  pdf_pages: 92
+  relation: "printed page = PDF page - 2, throughout"
+  missing_pages: []                 # all 88 printed pages plus covers are in the scan
+  out_of_order: []
+  double_page_spreads: []
+  scan_notes:
+    - "PDF 87 (printed 85, Troops) is cropped a few millimetres at the left edge; every number is still readable."
+    - "PDF 1-2 and 91-92 are covers; PDF 7 and 24 are full-page art."
+  sections:
+    background: "4-26"
+    daemonic_forces_army_rules: 27
+    greater_daemons: "28-31"
+    lesser_daemons_and_heralds: "32-35"
+    other_units: "36-46"
+    special_characters: "47-55"
+    collecting_and_sample_army: 56
+    hobby_and_colour_pages: "57-72"      # skipped: painting and modelling
+    daemonic_gifts: "73-75"
+    daemonic_steeds_and_marks: 76
+    army_list_intro_and_force_organisation: 77
+    army_list: {hq_greater_daemons: "78-79", hq_heralds: "80-81", elites: "82-83", troops: "84-85", fast_attack: 86, heavy_support: 87}
+    summary: 88
+
+force_organisation:
+  page: 77
+  chart: {compulsory: {HQ: 1, Troops: 2}, optional: {HQ: 1, Troops: 4, Elites: 3, Fast Attack: 3, Heavy Support: 3}}
+  see_also: [battle.force-organisation]
+  hq:
+    greater_daemons: "Each Greater Daemon (pp. 78-79) uses one HQ choice. Those marked Unique may be taken once per army."
+    heralds: "One HQ choice may be filled by UP TO TWO models from the Daemonic Heralds pages (pp. 80-81), which may be two different Unique ones. So an army can hold up to four Heralds, or a Greater Daemon and two Heralds (p. 80; p. 56 repeats the 'up to four Heralds')."
+  unique: "A model whose Number/squad line reads Unique is an individual: never more than one of it in the army (pp. 78, 80)."
+  upgrade_characters: "The Changeling (Pink Horrors) and Karanak (Flesh Hounds) are bought as upgrades to one model of a unit, once per army, and use no slot of their own."
+
+army_rules:
+  - id: cd4.daemon
+    title: Daemon
+    page: 27
+    summary: Every model in the army has this rule. It bundles four rules - Fearless, Invulnerable!, Daemonic Assault and Daemonic Rivalry - each recorded below.
+    points:
+      - "A Soul Grinder is a vehicle, so for it Daemon only means two things: it deploys like every other Daemon, and it ignores 'Shaken' and 'Stunned' damage results (p. 45)."
+    includes: [cd4.fearless, cd4.invulnerable, cd4.daemonic-assault, cd4.daemonic-rivalry]
+    see_also: [usr.fearless]
+
+  - id: cd4.fearless
+    title: Fearless
+    page: 27
+    part_of: cd4.daemon
+    summary: Every model in the army is Fearless, exactly as the rulebook's universal special rule.
+    see_also: [usr.fearless, morale.no-retreat]
+
+  - id: cd4.invulnerable
+    title: Invulnerable!
+    page: 27
+    part_of: cd4.daemon
+    summary: Every model in the army has Eternal Warrior and so can never be killed outright by Instant Death. The Save printed on a Daemon's profile is an invulnerable save, not an armour save.
+    points:
+      - A model that also has an armour save has it stated separately in its entry (Iron Hide gives 3+; a Chariot of Slaanesh gives 4+). The usual one-save rule then applies - the player uses the better save available.
+      - "Recorded on each profile here as Sv (the printed value) with `invulnerable` repeating it, and `armour` where there is one."
+    edition_note: "Eternal Warrior is not a universal special rule in the 4th edition rulebook (it arrives with 5th edition); the codex cites the rulebook for it and gives the whole effect itself: immune to Instant Death. Play it that way - a wound that would cause Instant Death just removes one Wound."
+    see_also: [shooting.instant-death, shooting.invulnerable-saves, shooting.one-save]
+
+  - id: cd4.daemonic-assault
+    title: Daemonic Assault
+    page: 27
+    part_of: cd4.daemon
+    summary: The army never deploys. Every unit starts in reserve whatever the mission says, and the army arrives in two waves by Deep Strike - one on the Daemon player's first turn, the rest as reserves.
+    points:
+      - "Before the game the player declares, for each independent character, whether it waits alone (its own unit) or attached to a unit (the two then count as one unit in reserve)."
+      - The enemy deploys normally.
+      - At the start of the Daemon player's first turn he splits the army into two groups holding as near as possible the same number of units, and names the group he would like to arrive first.
+      - "He then rolls a D6: on 3-6 the group he named makes the Daemonic Assault; on 1-2 the other group does."
+      - Every unit of the chosen group arrives on that first turn using the Deep Strike rules.
+      - The other group stays in reserve and is rolled for in the normal way; each unit that becomes available also arrives by Deep Strike.
+      - A friendly unit Deep Striking within 6" of a Chaos Icon that was already on the table at the start of the turn does not scatter (p. 73).
+    edition_note: "In the 4th edition rulebook Reserves and Deep Strike are mission special rules that a mission switches on; this codex overrides that ('even in missions that do not normally allow this rule'). Use the core Deep Strike placement and scatter and the core Reserves rolls (4+ on turn 2, 3+ on turn 3, 2+ from turn 4) for the second group. The 4th edition Deep Strike rule forbids moving or assaulting on the turn of arrival and counts the unit as having moved for shooting; the codex changes none of that."
+    see_also: [battle.mission-special-rules, battle.deployment, core.scatter, chaos-icon]
+
+  - id: cd4.daemonic-rivalry
+    title: Daemonic Rivalry
+    page: 27
+    part_of: cd4.daemon
+    summary: An independent character of this list may not join a unit of Daemons that belongs to a different Chaos God, and may never join Furies of Chaos.
+    points:
+      - "Each unit here carries `chaos_god` so a program can check this. Furies, Soul Grinders and unmarked Daemon Princes are `undivided`."
+      - The book does not say whether two independent characters of different gods may join each other; the rule as written only covers joining units.
+    see_also: [characters.joining]
+
+  - id: cd4.daemonic-gifts
+    title: Daemonic Gifts
+    page: 27
+    summary: Daemons carry no wargear. Instead each has Daemonic Gifts - some built into its points cost, others bought as options in its army list entry. Gifts stand in for weapons and wargear and are not psychic powers.
+    points:
+      - "Gift rules are on pp. 73-75 (wargear.yaml; ranged profiles in weapons.yaml). Prices differ from entry to entry: the full price table is in armoury.yaml."
+      - Because gifts are not psychic powers, no Psychic test is taken and psychic defences do not stop them (p. 73).
+    see_also: [characters.psychic-powers]
+
+  - id: cd4.heralds-share-hq
+    title: Daemonic Heralds
+    page: 80
+    summary: Heralds rank below Greater Daemons, so one HQ choice buys up to two models from the Heralds pages. Unique Heralds may be among them, but never two of the same Unique model.
+    points:
+      - "The Heralds pages hold the four Heralds plus The Masque, Epidemius, The Blue Scribes and Skulltaker."
+    see_also: [battle.force-organisation]
+
+  - id: cd4.marks-of-chaos
+    title: Marks of Chaos
+    page: 76
+    summary: A Daemon Prince may be given the Mark of one of the four gods. The Mark changes one value of its profile and opens that god's list of gifts in its army list entry.
+    table:
+      columns: [mark, points, effect]
+      rows:
+        - [Mark of Khorne, 15, "5 Attacks instead of 4"]
+        - [Mark of Slaanesh, 10, "Initiative 6 instead of 5"]
+        - [Mark of Nurgle, 30, "Toughness 6 instead of 5"]
+        - [Mark of Tzeentch, 25, "4+ invulnerable save instead of 5+"]
+    points:
+      - Only one Mark per Daemon Prince; points are from the army list (p. 87).
+      - A marked Daemon Prince belongs to that god for Daemonic Rivalry.
+    edition_note: "The Mark of Nurgle's Toughness 6 is printed as a replacement profile value, not as a bonus; the codex makes every Daemon immune to Instant Death anyway, so the core rule about Toughness bonuses and Instant Death never comes up."
+
+# Places where the book disagrees with itself. The army list entry is used in every case.
+printed_inconsistencies:
+  - {page: 55, about: flesh-hounds, text: "Karanak's page says Flesh Hounds are 'a normal Elites choice'; the army list prints Flesh Hounds (and Karanak) under Fast Attack (p. 86).", used: "Fast Attack"}
+  - {page: 56, about: lord-of-change, text: "The sample 2,000-point army prices a Lord of Change at 240 points; the army list says 250 (p. 79).", used: 250}
+  - {page: 56, about: pink-horrors, text: "The sample army charges 25 points for Bolt of Tzeentch in a Pink Horror unit; the army list says +10 (p. 85).", used: 10}
+  - {page: 56, about: plaguebearers, text: "The sample army charges 35 points for 'all options' on Plaguebearers; the three options in the army list add up to 40 (p. 84).", used: 40}
+  - {page: 32, about: hellblade, text: "Unit pages call the gift 'Hellblades'; the gift entry and army list say 'Hellblade'. One gift.", used: hellblade}
+  - {page: 80, about: the-masque, text: "The Masque sits on the Heralds pages but neither her page (51) nor her entry (80) lists Independent Character, unlike Epidemius, The Blue Scribes and Skulltaker.", used: "recorded as printed, flagged unclear on the unit"}
+  - {page: 38, about: beasts-of-nurgle, text: "Beasts of Nurgle are unit type Infantry; the Chaos Spawn of Boon of Mutation (p. 73) is unit type Beasts. Both as printed."}
+  - {page: 80, about: chariot-of-khorne, text: "Chariot of Khorne costs +15 for a Herald of Khorne (p. 81) and +20 for Skulltaker (p. 80). Both as printed."}
+
+# The sample army on p. 56, kept as a cross-check of the list's prices (see printed_inconsistencies).
+sample_army:
+  page: 56
+  printed_total: 1998
+  rows:
+    - [1, The Masque, 100, HQ]
+    - [1, Epidemius, 110, HQ]
+    - [1, "Lord of Change with We are Legion (40)", 280, HQ]
+    - [10, "Bloodletters, all options (40)", 200, Troops]
+    - [10, "Plaguebearers, all options (35)", 185, Troops]
+    - [10, "Horrors, Bolt of Tzeentch (25)", 195, Troops]
+    - [10, "Daemonettes, all options (35)", 175, Troops]
+    - [3, Nurglings, 39, Troops]
+    - [5, Flamers, 175, Elites]
+    - [1, "Fiend with Unholy Might (10)", 40, Elites]
+    - [1, Beast, 35, Elites]
+    - [4, Screamers, 64, Fast Attack]
+    - [6, Furies, 90, Fast Attack]
+    - [1, "Soul Grinder with Phlegm (25)", 160, Heavy Support]
+    - [1, "Daemon Prince with Unholy Might (20), Daemonic Gaze (20), Iron Hide (30)", 150, Heavy Support]

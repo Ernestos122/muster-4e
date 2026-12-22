@@ -1,0 +1,35 @@
+# 13th Company Armoury (Codex Eye of Terror, p. 34). Read from the page image.
+# The warband buys from the Space Wolves Armoury (../space-wolves/armoury.yaml) under its normal
+# restrictions. This file holds only what the book changes: one repriced item and who pays which column.
+page: 34
+uses_parent_armoury: true
+price_columns: [wolf_guard, other]      # as the parent: Wolf Guard pack leaders pay the first, everyone else the second
+rules:
+  parent_rules_apply: true
+  column_for:
+    Wolf Guard pack leader: wolf_guard  # "equipped as per Wolf Guard leaders in the Space Wolves armoury"
+    Wolf Lord: other
+    Rune Priest: other
+    Wolf Priest: other
+
+changed_items:
+  - id: mark-of-the-wulfen
+    name: Mark of the Wulfen
+    page: 34
+    points: {wolf_guard: 20, other: 30}
+    parent_points: {wolf_guard: 10, other: null}
+    only: [Wolf Lord, Rune Priest, Wolf Guard pack leader]
+    not_for: [Wolf Priest]
+    army_limit: null              # the parent's one-per-army limit is read as not applying; see tc.mark-of-the-wulfen
+    rule: tc.mark-of-the-wulfen
+
+unusable_parent_items:
+  title: Parent Armoury items with nobody to buy them
+  unclear: true
+  note: The book does not strike anything from the Space Wolves Armoury. Reading used - items the parent ties to a model this list does not have cannot be bought (great-company-banner needs a Wolf Guard bodyguard, servo-arm an Iron Priest, jump-pack a Blood Claws pack with jump packs), and the vehicle upgrades are moot because the list has no vehicles.
+  items: [great-company-banner, servo-arm, jump-pack, dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]
+
+notes:
+  - The wolf totem (20 points in the parent) goes to the army's one Grey Slayer Standard Bearer instead of a Grey Hunter.
+  - A Wolf Lord needs a Space Marine bike from the Armoury (35 points in the parent) before he can take a Storm Claws biker bodyguard.
+  - The parent's Rune Priest-only and Wolf Priest-only items are still available to those two characters.

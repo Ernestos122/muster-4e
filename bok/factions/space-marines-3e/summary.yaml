@@ -1,0 +1,33 @@
+# Space Marine Summary (Codex Space Marines 3rd ed, p. 15), as printed. Read from the page image (170 and 260 dpi).
+# Kept as the cross-check for the unit files: every profile below matches its unit entry.
+# The ranged weapon and ordnance tables from the same page are in weapons.yaml.
+page: 15
+profiles:
+  - {name: Force Commander, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", unit: commander}
+  - {name: Commander, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+", unit: commander}
+  - {name: Leader, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+", unit: commander}
+  - {name: Librarian, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+", unit: librarian}
+  - {name: Chaplain, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+", unit: chaplain}
+  - {name: Space Marine, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+", unit: [tactical-squad, assault-squad, devastator-squad]}
+  - {name: Vet. S/Marine, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+", unit: [veteran-squad, command-squad]}
+  - {name: Vet. Sergeant, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+", unit: [command-squad, veteran-squad, tactical-squad, assault-squad, devastator-squad]}
+  - {name: Terminator, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+", unit: [terminator-squad, terminator-assault-squad]}
+  - {name: Scout, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+", unit: scout-squad}
+  - {name: S/Marine Biker, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+", unit: bike-squadron}
+  - {name: Scout Biker, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "4+", unit: scout-bike-squadron}
+  - {name: Attack Bike, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 2, Ld: 8, Sv: "2+", unit: [bike-squadron, attack-bike-squadron]}
+vehicles:
+  - {name: Rhino, front: 11, side: 11, rear: 10, BS: 4, unit: rhino}
+  - {name: Razorback, front: 11, side: 11, rear: 10, BS: 4, unit: razorback}
+  - {name: Land speeder, front: 10, side: 10, rear: 10, BS: 4, unit: [land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon]}
+  - {name: Whirlwind, front: 11, side: 11, rear: 10, BS: 4, unit: whirlwind}
+  - {name: Predator, front: 13, side: 11, rear: 10, BS: 4, unit: [predator-annihilator, predator-destructor]}
+  - {name: Vindicator, front: 13, side: 11, rear: 10, BS: 4, unit: vindicator}
+  - {name: Land Raider, front: 14, side: 14, rear: 14, BS: 4, unit: land-raider}
+walkers:
+  - {name: Dreadnought, WS: 4, BS: 4, S: "6 (10)", front: 12, side: 12, rear: 10, I: 4, A: 2, unit: dreadnought}
+not_in_summary: [Scout Sergeant, Veteran Scout Sergeant, Bodyguard (Command squad), all special characters]
+notes:
+  - The summary has no points values.
+  - The Attack Bike line (1 Wound, 2+ save) agrees with both unit entries on p. 12.
+  - No mismatch was found between the summary and the unit entries.

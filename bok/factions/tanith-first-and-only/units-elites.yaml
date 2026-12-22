@@ -1,0 +1,60 @@
+# Tanith First-and-Only Elites (Chapter Approved 2003, p. 12). All numbers read from the page image at 150 dpi.
+units:
+  - id: tanith-master-snipers
+    name: Tanith Master Snipers
+    slot: Elites
+    limit: "0-2"
+    page: 12
+    unit_type: infantry
+    requires_unit: gaunts-command-hq
+    profiles:
+      - {name: Sniper, points: 20, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+    size: {min: 1, max: 3, text: "Up to three Master Snipers as one Elites choice; each operates alone"}
+    equipment: [long-las, camo-cloak]
+    rules: [tan.loners, tan.sniper-ambush, tan.camouflage, tan.master-snipers, tan.disappear, tan.absolute-direction, tan.infiltrate]
+    notes:
+      - The 3+ cover save replaces the ordinary camo-cloak bonus.
+      - They never move; a Sniper may only be removed voluntarily (tan.disappear).
+      - No options are printed.
+
+  - id: tanith-hardened-veterans
+    name: Tanith Hardened Veterans Squad
+    slot: Elites
+    limit: "0-2"
+    page: 12
+    unit_type: infantry
+    requires_unit: gaunts-command-hq
+    profiles:
+      - {name: Veteran Trooper, points: 11, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Veteran Sergeant, points: 22, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - {name: Veteran Officer, points: "+45", upgrade_cost: 45, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "5+"}
+    size: {min: 5, max: 11, text: "Veteran Sergeant and 4-9 Veteran Troopers, plus an optional Veteran Officer"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Veteran Trooper, min: 4, max: 9}
+      - {profile: Veteran Officer, min: 0, max: 1, unclear: true, note: "Read as an added model, as in the parent entry"}
+    equipment: [lasgun, frag-grenades, camo-cloak]
+    options:
+      - {id: long-las, kind: swap, who: {models: 2}, gives_up: [lasgun], takes: [long-las], points_per_model: 5}
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        gives_up: []
+        gives_up_note: Not stated in the article.
+        choices: [{item: flamer, points: 6}, {item: bolter, points: 2}, {item: meltagun, points: 15}, {item: plasma-gun, points: 15}, {item: tube-charges, points: 10}, {item: grenade-launcher, points: 15}]
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Veteran Trooper
+        choices: [{item: heavy-bolter, points: 12}, {item: missile-launcher, points: 18}, {item: autocannon, points: 18}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Veteran Sergeant}, officers_only_items: true, wargear_points_cap: 50, note: "The cap is the parent armoury's; the article prints none."}
+      - {id: veteran-officer, kind: add, who: {models: 1}, becomes: Veteran Officer, points: 45, unlocks: armoury, officers_only_items: true, note: "Armed with a lasgun, or a laspistol and close combat weapon"}
+      - {id: officer-pistol-and-ccw, kind: swap, who: {named: Veteran Officer}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0, requires: {option: veteran-officer}}
+    rules: [tan.battle-honours, tan.camo-cloak, tan.absolute-direction, tan.tanith-knife, tan.infiltrate, ig3.heavy-weapon-teams]
+    notes:
+      - Always has the Steadfast and Guerrillas battle honours.
+      - The Veteran Sergeant may buy Armoury items normally reserved for Officers, and has a free Trademark Item (tan.tanith-knife).
+      - The heading prices the squad at 11 points per model; the Veteran Sergeant is 22.
+      - No transport option is printed.

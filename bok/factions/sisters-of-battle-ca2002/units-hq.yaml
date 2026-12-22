@@ -1,0 +1,76 @@
+# Sisters of Battle HQ (Chapter Approved 2002, printed pp. 10-11). Read from the page images, checked against the summary on p. 9.
+units:
+  - id: canoness
+    name: Canoness
+    slot: HQ
+    limit: "0-1"
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Canoness, points: 45, WS: 4, BS: 5, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "3+", faith_points: 2}
+    size: {min: 1, max: 1}
+    equipment: []
+    faith_points: 2
+    options:
+      - {id: armoury, kind: armoury, who: all, text: "any equipment allowed by the Ministorum armoury"}
+    retinue: {unit: celestian-bodyguard}
+    rules: [characters.types, sbc.independent-character, sbc.bodyguard, sbc.sacred-rites, sbc.faith-points, sbc.acts-of-faith]
+    notes:
+      - An independent character unless accompanied by a Celestian Bodyguard; with one, the two are a single HQ choice.
+      - Adds 2 Faith points. Any unit she is with is Faithful.
+      - The entry lists no starting weapons; the profile shows a 3+ save.
+
+  - id: celestian-superior
+    name: Celestian Superior
+    slot: HQ
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Celestian Superior, points: 32, WS: 4, BS: 5, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 9, Sv: "3+", faith_points: 1}
+    size: {min: 1, max: 1}
+    equipment: []
+    faith_points: 1
+    options:
+      - {id: armoury, kind: armoury, who: all, text: "any equipment allowed by the Ministorum armoury"}
+    retinue: {unit: celestian-bodyguard}
+    rules: [characters.types, sbc.independent-character, sbc.bodyguard, sbc.sacred-rites, sbc.faith-points, sbc.acts-of-faith]
+    notes:
+      - An independent character unless accompanied by a Celestian Bodyguard; with one, the two are a single HQ choice.
+      - Adds 1 Faith point. Any unit she is with is Faithful.
+      - The entry lists no starting weapons; the profile shows a 3+ save.
+
+  - id: celestian-bodyguard
+    name: Celestian Bodyguard
+    title: "Celestian Bodyguard (Chapter Approved 2002)"
+    slot: HQ
+    uses_slot: false
+    slot_note: Bought with a Canoness or Celestian Superior; part of her HQ choice.
+    page: 11
+    unit_type: infantry
+    profiles:
+      - {name: Celestian, points: 12, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Veteran Sister Superior, points: "+10", upgrade_cost: 10, upgrade_only: true, upgrade_of: Sister Superior, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sister Superior and 4-9 Celestians"}
+    equipment: [bolter]
+    options:
+      - {id: superior-pistol-and-ccw, kind: swap, who: {named: Sister Superior}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - {id: heavy-weapon, kind: swap, who: {models: 1}, gives_up: [bolter], choices: [{item: heavy-bolter, points: 10}, {item: heavy-flamer, points: 15}, {item: multi-melta, points: 25}]}
+      - {id: special-weapon, kind: swap, who: {models: 1}, gives_up: [bolter], choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}]}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: banner-bearer, kind: upgrade, who: {models: 1}, becomes: Banner Bearer, points: 0, unlocks: armoury, text: "one Celestian becomes a Banner Bearer at no cost and may select equipment from the Ministorum armoury"}
+      - {id: imagifer, kind: upgrade, who: {models: 1}, becomes: Imagifer, points: 0, unlocks: armoury, text: "one Celestian becomes an Imagifer at no cost and may select equipment from the Ministorum armoury"}
+      - {id: sister-hospitaller, kind: upgrade, who: {models: 1}, becomes: Sister Hospitaller, points: 0, unlocks: armoury, rule: sbc.sister-hospitaller}
+      - {id: sister-famulous, kind: upgrade, who: {models: 1}, becomes: Sister Famulous, points: 5, unlocks: armoury, rule: sbc.sister-famulous}
+      - {id: sister-dialogus, kind: upgrade, who: {models: 1}, becomes: Sister Dialogus, points: 15, unlocks: armoury, rule: sbc.sister-dialogus, faith_points: 1}
+      - {id: veteran-sister-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Sister Superior, points: 10, unlocks: armoury}
+    transport:
+      - {unit: rhino, points: 40}
+      - {unit: immolator, points: 70, requires: {size_max: 6}}
+    rules: [sbc.bodyguard, sbc.holy-hatred, sbc.sister-hospitaller, sbc.sister-famulous, sbc.sister-dialogus, sbc.transports]
+    notes:
+      - Banner Bearer, Imagifer, Hospitaller, Famulous and Dialogus are five separate upgrades, one model each; the entry does not say whether one model may hold two of them.
+      - The entry says 'armed with' for the special and heavy weapons without saying the boltgun is given up; read as a swap.
+      - "The Sacred Standard is for the Banner Bearer only; the Sacred Banner of the Order Militant only for the Standard Bearer of the Canoness' bodyguard in armies of 2,000 points or more."
+      - The Immolator line reads 'if the squad numbers six models' (see judgement_calls in faction.yaml).
+      - The bodyguard is not itself a Faith point source; it is Faithful while its Canoness or Celestian Superior (or a Sister Dialogus) is with it.

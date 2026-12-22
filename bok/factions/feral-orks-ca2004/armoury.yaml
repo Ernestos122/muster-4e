@@ -1,0 +1,75 @@
+# Feral Ork Armoury (Chapter Approved 2004, p. 11). Every cost read from the page image at high resolution.
+# This list REPLACES the parent Ork Armoury for a Feral Ork army: several shared items are priced differently
+# (see parent_mismatches in faction.yaml). `only` names the kind of model that may take an item.
+page: 11
+replaces: orks
+rules:
+  max_weapons: 2                 # two single-handed, or one single-handed and one two-handed
+  max_two_handed: 1
+  wargear_points_cap: 40         # per character
+  wargear_points_cap_by_role: {Warboss: 60}
+  no_duplicate_items: true
+  duplicates_allowed: [ammo-runt, attack-squig, grot-styboy, squighound]   # "Grots and Squigs"
+  max_grots_and_squigs: 3        # per character, all kinds together (Codex Orks p. 7)
+  must_be_modelled: true
+  characters_keep_mob_equipment: true
+  notes:
+    - "Mounts: a model has one of Boar, Cyboar or Super Cyboar. Boarboyz need a Pigdok in the army for Cyboars."
+    - "Warboss's retinue (p. 12): with a Pigdok in it any model, the Warboss included, may be mounted; without one, none may. If the Warboss rides a Super Cyboar every member of the retinue must ride a Cyboar."
+    - "'Eavy armour may not be bought for a model on a Cyboar, which already gives a 4+ save."
+    - The full rules for items shared with Codex Orks are on pp. 34-37 of that book (parent wargear.yaml).
+
+restricted_groups:               # `only:` values below, and the profiles that belong to each
+  Warboss: [Warboss]
+  "Warboss & Nobz": [Warboss, Nob]
+  "Warboss and bodyguard": [Warboss, Nob, Pigdok]     # models of the Warboss's Bodyguard unit
+  Pigdok: [Pigdok]
+  Slaver: [Slaver]
+  Wyrdboy: [Wyrdboy]
+
+single_handed_weapons:
+  - {id: choppa, name: Choppa, points: 1}
+  - {id: power-claw, name: Powerclaw, points: 30, only: Warboss}
+  - {id: slugga, name: Slugga, points: 2}
+
+two_handed_weapons:
+  - {id: bangstikk, name: Bangstikk, printed_name: Bangstick, points: 5, requires: "Mounted on a Boar or Cyboar"}
+  - {id: big-shoota, name: Big shoota, points: 12}
+  - {id: burna, name: Burna, points: 12}
+  - {id: grabba-stik, name: Grabba stik, printed_name: Grabba stick, points: 5, only: Slaver}
+  - {id: shoota, name: Shoota, points: 2}
+  - {id: uge-choppa, name: "'Uge choppa", points: 5}
+  - {id: rokkit-launcha, name: Rokkit launcha, points: 8}
+
+wargear:
+  - {id: ammo-runt, name: Ammo runt, points: 5, model: true}
+  - {id: attack-squig, name: Attack Squig, points: 5, model: true}
+  - {id: big-horns-iron-gob, name: Big horns/iron gob, points: 5, only: "Warboss & Nobz"}
+  - {id: bosspole, name: Bosspole, points: 3, only: "Warboss & Nobz"}
+  - {id: boar, name: Boar, points: 5, group: mount, note: "In the Warboss's retinue a Boar also needs a Pigdok in the retinue (p. 12)"}
+  - {id: cyboar, name: Cyboar, points: 15, only: "Warboss and bodyguard", group: mount, requires: "A Pigdok in the retinue"}
+  - {id: eavy-armour, name: "'Eavy armour", points: 8, excludes: cyboar}
+  - {id: frag-stikkbombz, name: Frag stikkbombz, points: 1}
+  - {id: flash-furs, name: Flash furs / Skull trophies / Toof necklace, points: 2}
+  - {id: grot-styboy, name: Grot Styboy, points: 5, only: Pigdok, model: true}
+  - {id: krak-stikkbombz, name: Krak stikkbombz, points: 2}
+  - {id: shiny-bitz, name: Shiny bitz, points: 3}
+  - {id: squighound, name: Squighound, points: 5, only: Slaver, model: true}
+  - {id: super-cyboar, name: Super Cyboar, points: 30, only: Warboss, group: mount}
+  - {id: waaagh-banner, name: Waaagh! banner, points: 20, army_limit: 1}
+  - {id: warpaint, name: Warpaint, points: 3}
+  - {id: wyrdboy-stikk, name: Wyrdboy stikk, points: 5, only: Wyrdboy, note: "Printed '(Weirdboyz only)'"}
+
+# "Feral Ork Junka upgrades": any Feral Ork vehicle, which in practice means the Junkatrukk.
+vehicle_upgrades:
+  - {id: armour-plates, name: Armour plates, printed_name: Armor plates, points: 5}
+  - {id: big-grabber, name: Big grabber, points: 5}
+  - {id: boarding-plank, name: Boarding plank, points: 5}
+  - {id: bolt-on-big-shoota, name: Bolt-on big shoota, points: 10}
+  - {id: reinforced-ram, name: Reinforced ram, points: 5}
+  - {id: vehicle-stikkbomb-chucka, name: Stikkbomb chucka, points: 3, requires: "A Pigdok in the army"}
+  - {id: wrecker-ball, name: Wrecker ball, points: 5}
+
+vehicle_upgrade_rules:
+  no_duplicate_upgrades: true
+  must_be_modelled: true

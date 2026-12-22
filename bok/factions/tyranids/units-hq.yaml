@@ -1,0 +1,113 @@
+# Tyranids HQ (Codex Tyranids p. 10; Warrior Brood p. 12). All numbers read from page images.
+# The Warrior Brood is printed under Elites but may fill HQ or Elites slots; it is listed here once (also_slots).
+# Option fields beyond the schema: `count` (exact number of picks), `max_choices`, `same_choice_twice`,
+# `points_basis: per_model`, and psychic choices as {power, points}.
+units:
+  - id: hive-tyrant
+    name: Hive Tyrant
+    title: "Hive Tyrant (Codex Tyranids 3rd ed.)"
+    slot: HQ
+    page: 10
+    genus: {class: mutable, genus: hive-tyrant}
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Hive Tyrant, points: 90, WS: 6, BS: 3, S: 6, T: 6, W: 4, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    powers: [synapse-creature, the-horror]
+    options:
+      - id: bio-weapons
+        kind: choose
+        who: all
+        required: true
+        count: 2
+        same_choice_twice: true
+        choices: [{item: venom-cannon, points: 40}, {item: barbed-strangler, points: 25}, {item: deathspitter, points: 25}, {item: devourer, points: 20}, {item: spinefists, points: 15}, {item: scything-talons, points: 8}, {item: lash-whips, points: 8}, {item: rending-claws, points: 4}]
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: 3
+        choices: [{item: flesh-hooks, points: 2}, {item: implant-attack, points: 8}, {item: bio-plasma, points: 10}]
+      - id: hive-mind-powers
+        kind: psychic
+        max_choices: 2
+        choices: [{power: psychic-scream, points: 15}, {power: warp-blast, points: 20}, {power: catalyst, points: 10}, {power: warp-field, points: 25}]
+      - {id: tyrant-guard, kind: retinue, choices: [{unit: tyrant-guard}]}
+    rules: [tyr.monstrous-creatures, tyr.synapse-creature, tyr.bio-weapons, tyr.mutable-genus, tyr.tyrants-bodyguard, characters.psychic-powers]
+    notes:
+      - Must take exactly two bio-weapons. Scything talons taken twice give +2 Attacks.
+      - Warp Field would replace the 3+ save with a 2+ armour save.
+    unit_rules:
+      - id: tyr.tyrants-bodyguard
+        title: Tyrant's Bodyguard
+        page: 10
+        summary: A Hive Tyrant may be accompanied by a Tyrant Guard brood, which does not use up an HQ choice. A second Tyrant Guard brood may be taken as a second HQ choice.
+        points:
+          - A monstrous creature that has joined a unit made up of Tyrant Guards cannot be picked out as a separate target (p. 6).
+          - "Q&A: Tyrant Guard cannot be taken without a Hive Tyrant; a brood protects one monstrous creature at a time, which may be a Carnifex; the Tyrant is free to leave them."
+        see_also: [tyr.monstrous-creatures, characters.retinues]
+
+  - id: tyrant-guard
+    name: Tyrant Guard Brood
+    title: "Tyrant Guard Brood (Codex Tyranids 3rd ed.)"
+    slot: HQ
+    slot_note: Taken as a Hive Tyrant's bodyguard without using an HQ choice; a second brood may be taken as the army's second HQ choice.
+    requires: {unit: hive-tyrant}
+    page: 10
+    genus: {class: genofixed}
+    unit_type: infantry
+    profiles:
+      - {name: Tyrant Guard, points: 45, WS: 5, BS: 3, S: 5, T: 6, W: 2, I: 5, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 2, max: 3, text: "2-3 Tyrant Guards"}
+    equipment: [lash-whips, rending-claws, spineshield]
+    options:
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: 2
+        points_basis: per_model
+        choices: [{item: flesh-hooks, points: 1}, {item: implant-attack, points: 6}]
+    rules: [tyr.tyrants-bodyguard, tyr.bio-weapons, tyr.instinctive-behaviour, tyr.fast-and-deadly]
+    notes:
+      - Not a Synapse creature (Q&A).
+      - The spineshield counts as spinefists.
+
+  - id: warrior-brood
+    name: Warrior Brood
+    title: "Warrior Brood (Codex Tyranids 3rd ed.)"
+    slot: HQ
+    also_slots: [Elites]
+    slot_note: Printed in the Elites section; a Warrior brood may be taken as an HQ choice or as an Elites choice.
+    page: 12
+    genus: {class: mutable, genus: warrior}
+    unit_type: infantry
+    profiles:
+      - {name: Warrior, points: 22, WS: 5, BS: 3, S: 5, T: 4, W: 2, I: 5, A: 2, Ld: 10, Sv: "5+"}
+    size: {min: 3, max: 9, text: "3-9 Tyranid Warriors"}
+    equipment: []
+    powers: [synapse-creature]
+    options:
+      - id: bio-weapons
+        kind: choose
+        who: any
+        required: true
+        count: 2
+        same_choice_twice: true
+        choices: [{item: deathspitter, points: 10}, {item: devourer, points: 8}, {item: spinefists, points: 6}, {item: lash-whips, points: 5}, {item: scything-talons, points: 2}, {item: rending-claws, points: 6}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        replaces_picks: {option: bio-weapons, count: 1}
+        choices: [{item: venom-cannon, points: 20}, {item: barbed-strangler, points: 15}]
+      - id: biomorphs
+        kind: add
+        who: all
+        max_choices: 2
+        points_basis: per_model
+        choices: [{item: flesh-hooks, points: 1}, {item: implant-attack, points: 4}, {item: extended-carapace, points: 3}]
+    rules: [tyr.synapse-creature, tyr.bio-weapons, tyr.fast-and-deadly, tyr.mutable-genus]
+    notes:
+      - Each Warrior takes exactly two bio-weapons and may be armed differently from the others.
+      - One Warrior per brood may take a venom cannon or barbed strangler; it replaces one of his two picks, so he still takes one weapon from the main list (Q&A).
+      - Biomorph enhancements are bought for the whole brood at the price per model.
+      - Extended carapace improves the save to 4+.

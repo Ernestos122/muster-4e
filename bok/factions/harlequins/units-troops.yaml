@@ -1,0 +1,38 @@
+# Harlequins Troops (Harlequins list, p. 9; the section is headed "Troupes").
+# All numbers read from the page image and checked against the p. 12 summary.
+units:
+  - id: harlequin-troupe
+    name: Harlequin Troupe
+    title: "Harlequin Troupe (Harlequins list)"
+    slot: Troops
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Harlequin, points: 25, WS: 5, BS: 3, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "-"}
+      - {name: Troupe leader, points: 12, points_is_upgrade: true, upgrade_of: Harlequin, WS: 6, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 9, Sv: "-", summary_Ld: 10, unclear: true, note: "The entry on p. 9 prints Leadership 9; the summary on p. 12 prints Leadership 10. Reading used: 9, from the army list entry."}
+    size: {min: 5, max: 10, text: "5-10 Harlequins"}
+    equipment: [shuriken-pistol, close-combat-weapon]
+    options:
+      - id: close-combat-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [close-combat-weapon]
+        choices: [{item: harlequins-kiss, points: 5}, {item: power-weapon, points: 6}]
+      - id: pistol
+        kind: swap
+        who: {models: 2}
+        gives_up: [shuriken-pistol]
+        choices: [{item: plasma-pistol, points: 5}, {item: fusion-pistol, points: 8}]
+      - {id: hallucinogen-grenades, kind: add, who: all, takes: [hallucinogen-grenades], points_per_model: 2}
+      - {id: plasma-grenades, kind: add, who: all, takes: [plasma-grenades], points_per_model: 2}
+      - {id: tanglefoot-grenades, kind: add, who: all, takes: [tanglefoot-grenades], points_per_model: 4}
+      - {id: haywire-grenades, kind: add, who: all, takes: [haywire-grenades], points_per_model: 3}
+      - {id: troupe-leader, kind: upgrade, who: {models: 1}, becomes: Troupe leader, points: 12}
+      - {id: leader-armoury, kind: armoury, who: {named: Troupe leader}, lists: [single_handed_weapons, wargear], requires: {option: troupe-leader}}
+    rules: [hq.holo-suit, hq.flip-belts, hq.mask-of-fear, hq.fleet-of-foot, hq.dispersed-formation]
+    notes:
+      - "Per the p. 5 box, upgraded weapons go to ordinary squad members, not to the Troupe leader; the leader's equipment comes from the armoury."
+      - Each grenade type is bought for the whole squad; a squad may carry several types but uses one per charge (hq.one-grenade-type).
+      - "Squad prices differ from the armoury: Harlequin's Kiss +5 (armoury 10), power weapon +6 (10), plasma pistol +5 (15), fusion pistol +8 (18)."
+      - The Troupe leader is not an independent character, so the phase field and jetbike are closed to him.
+      - The entry has no transport option; a Venom is a separate Heavy Support choice.

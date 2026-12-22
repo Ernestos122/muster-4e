@@ -1,0 +1,53 @@
+# Blood Angels Elites (Codex Blood Angels, p. 7). All numbers read from page images.
+# Parent units used unchanged (named on p. 7): terminator-squad, terminator-assault-squad, veteran-squad.
+units:
+  - id: veteran-assault-squad
+    name: Blood Angels Veteran Assault Squad
+    slot: Elites
+    page: 7
+    unit_type: jump-infantry
+    profiles:
+      - {name: Veteran Space Marine, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+12", upgrade_cost: 12, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Veteran Space Marines"}
+    equipment: [bolt-pistol, close-combat-weapon, frag-grenades, jump-pack]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up: [bolt-pistol, close-combat-weapon]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}, {items: [plasma-pistol, close-combat-weapon], points: 5}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 5}
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 12, unlocks: armoury}
+      - {id: squad-honours, kind: add, who: all, except: Veteran Sergeant, takes: [terminator-honours], points_per_model: 10, requires: {option: veteran-sergeant}}
+    rules: [usr.and-they-shall-know-no-fear, unit-types.jump-infantry, ba.veteran-sergeants]
+    notes:
+      - The squad text says it has a Veteran Sergeant, but the Q&A rules that it comes with an ordinary Sergeant who must pay the +12 to become a Veteran Sergeant and gain wargear.
+      - The ordinary Sergeant has no printed profile of his own; he uses the Veteran Space Marine line.
+      - The jump packs are included in the cost and let the squad Deep Strike where the mission allows it.
+      - No transport or drop pod option is printed.
+
+  - id: furioso-dreadnought
+    name: "'Furioso' Dreadnought"
+    title: "'Furioso' Dreadnought (Codex Blood Angels)"
+    slot: Elites
+    page: 7
+    unit_type: vehicle
+    vehicle: {points: 95, front: 12, side: 12, rear: 10, WS: 4, BS: 4, S: "6 (10)", I: 4, A: "2 (3)", type: [walker], crew: One Space Marine}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon, storm-bolter, meltagun]
+    options:
+      - {id: heavy-flamer, kind: swap, gives_up: [storm-bolter], takes: [heavy-flamer], points: 10}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [extra-armour, searchlight, smoke-launchers]}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, ba.tear-attack]
+    notes:
+      - The bracketed Attacks value already includes the bonus for a second Dreadnought close combat weapon.
+      - The storm bolter and meltagun are built into the two close combat arms.
+      - No drop pod option is printed, and none of the parent Dreadnought's Venerable options.
+    unit_rules:
+      - id: ba.tear-attack
+        title: Tear Attack
+        page: 7
+        summary: With its two close combat weapons the Dreadnought rolls 2D6 plus Strength for armour penetration against vehicles.
+        see_also: [vehicles.armour-penetration, vehicles.assault]

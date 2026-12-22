@@ -1,0 +1,127 @@
+# Genestealer Cult wargear rules (Genestealer Cult list, printed pp. 15-16). Plain-words summaries.
+# The article describes only its new items. For the rest it sends the reader to Codex Imperial Guard
+# (1999) or the rulebook: those entries carry `borrowed_from` and repeat the BOK's own summary of
+# the Guard item, so they were NOT read from this article's pages.
+items:
+  # --- special characters' equipment (part two of the article, Citadel Journal 41, pp. 11-13) ---
+  - {id: shepherds-staff, name: The Shepherd's Staff, page: 11, only: Janos Armistadt, source: "Citadel Journal 41 p. 11", summary: "A power weapon in assaults. It needs both hands, so no bonus attack for an extra weapon may be claimed while using it. It also counts as a Sacred Item."}
+  - {id: serpents-tooth, name: The Serpent's Tooth, page: 11, only: Janos Armistadt, source: "Citadel Journal 41 p. 11", summary: "A dagger that works like Genestealer rending claws and may be used together with another close combat weapon."}
+  - {id: refractor-field, name: Refractor field, page: 11, only: Janos Armistadt, borrowed_from: imperial-guard-3e/refractor-field, summary: "Named in Janos Armistadt's wargear with no rules; works as the Codex Imperial Guard (1999) item."}
+  - {id: brazier-of-damnation, name: Brazier of Damnation, page: 13, only: Manos the Mad, source: "Citadel Journal 41 p. 13", summary: "Manos has a 5+ cover save at all times and strikes first as if he were in cover. A Cult unit he has joined gains +1 Initiative and +1 Attack for each member in the first round of an assault."}
+  - {id: eye-of-judgement, name: The Eye of Judgement, page: 13, only: Manos the Mad, source: "Citadel Journal 41 p. 13", summary: "A 12-inch beam that always targets the closest enemy model in any direction and hits automatically; vehicles and models with no Leadership are ignored. The model hit takes a Leadership test on its own unmodified Leadership; if it fails it takes a Strength 5 hit with no saves allowed. Manos may fire it in the same turn as his flamer."}
+  - {id: crown-of-iron, name: The Crown of Iron, page: 13, only: Manos the Mad, source: "Citadel Journal 41 p. 13", summary: "Manos cannot be wounded by a ranged weapon whose Strength is lower than his Toughness. Sniper rifles and other weapons that wound without comparing Strength and Toughness work as normal. His Toughness of 5 already includes the Crown."}
+  - id: patriarch-ichor-vial
+    name: Patriarch Ichor Vial
+    page: 15
+    summary: Once per battle, at any time in an Assault phase of either player, the bearer may break the vial. Roll once on the table; the result applies until the end of that turn to every Cult unit with a model within 2D6" of the bearer.
+    points:
+      - Genestealers and Hybrids are affected like other Cult members.
+      - "Open-topped vehicles within the distance are included, so the models riding them benefit."
+      - One vial per Cult (army).
+    table:
+      columns: [d6, effect]
+      rows:
+        - [1, "+1 Initiative"]
+        - [2, "+1 Attack"]
+        - [3, "+1 Strength"]
+        - [4, "+1 Weapon Skill"]
+        - [5, "May re-roll any misses in the assault"]
+        - [6, "May re-roll any failed rolls to wound or to penetrate vehicle armour"]
+    see_also: [assault.to-hit, assault.to-wound, vehicles.armour-penetration]
+
+  - id: flak-jacket
+    name: Flak jacket
+    page: 15
+    summary: A makeshift substitute for flak armour that gives a 6+ armour save.
+
+  - id: flak-armour
+    name: Flak armour
+    page: "5, 6"
+    summary: Standard flak armour with a 5+ armour save, as the unit entries state.
+
+  - id: heavy-stubber
+    name: Heavy stubber
+    page: 15
+    summary: The article gives no rules and points to the Hive Militia in Codex Armageddon. That entry (p. 30) defines it as a heavy bolter with Strength 4 and AP 6. Profile in weapons.yaml.
+    source: "Codex Armageddon p. 30; see ../steel-legion/weapons.yaml"
+
+  - id: firebombs
+    name: Firebombs
+    page: 15
+    summary: Home-made incendiaries that work exactly like frag grenades, usable once per game.
+    points:
+      - "Cult units in an assault where firebombs were used may only consolidate afterwards; they may not advance."
+    fourth_edition_note: "'May not advance' was written for the 3rd edition advance move; in 4th edition read it as no sweeping advance (assault.sweeping-advance)."
+    see_also: [assault.grenades, assault.sweeping-advance, assault.consolidation]
+
+  - id: cult-relic
+    name: Cult Relic
+    page: 16
+    summary: A unit carrying the Relic that fails a Morale test and falls back may take another Morale test to regroup as soon as its fall back move is finished, before the enemy consolidates or pursues.
+    points:
+      - "The test uses the unit's own Leadership; Our Father Watches Us cannot be used for it."
+      - The normal restrictions on regrouping apply.
+      - "It works after falling back from an assault or from shooting casualties, not for the ordinary start-of-turn regroup attempt."
+      - Carried only by a Relic Bearer; one Relic per unit (gc.relic-bearers).
+      - "The Relic may be carried in one hand or strapped to the bearer's back, mount or bike."
+    see_also: [morale.regroup, morale.fall-back, gc.our-father-watches-us, gc.relic-bearers]
+
+  - id: rending-claws
+    name: Rending claws
+    page: 5
+    same_as: tyranids/rending-claws
+    summary: A close combat attack that rolls a 6 to hit wounds automatically and allows no armour save. Against a vehicle, an armour penetration roll of 6 adds one more D6.
+    points:
+      - They give no extra Attack.
+    see_also: [weapons.rending, gc.rending-claws]
+
+  # ---- Items the article refers to Codex Imperial Guard for (p. 15). Summaries are the BOK's, from imperial-guard-3e. ----
+  - {id: carapace-armour, name: Carapace armour, page: 15, borrowed_from: imperial-guard-3e/carapace-armour, summary: "The model's armour save becomes 4+."}
+  - id: combi-weapon
+    name: Combi-weapons
+    page: 15
+    borrowed_from: imperial-guard-3e/combi-weapon
+    summary: "A bolter joined to a second weapon. Each Shooting phase the model fires one or the other, never both. The bolter may fire every turn; the second weapon only once per battle."
+    variants: [combi-flamer, combi-grenade-launcher, combi-plasma-gun, combi-meltagun]
+  - id: master-crafted-weapon
+    name: Master-crafted weapon
+    page: 15
+    borrowed_from: imperial-guard-3e/master-crafted-weapon
+    summary: "Upgrade to a weapon the model already carries: one failed roll to hit per turn may be re-rolled. Grenades cannot be master-crafted."
+    points:
+      - Magus only; 20 points in the Cult Armoury (15 in the Guard book).
+    unclear: true
+    note: "The Guard book counts only the upgrade's price toward the wargear cap. Reading used: the same here, 20 points of the Magus's 50."
+  - id: surveyor
+    name: Scanner
+    printed_name: Scanner
+    page: 15
+    borrowed_from: imperial-guard-3e/surveyor
+    summary: "If enemy infiltrators set up within 4D6\" of the bearer, he takes a free shot at them before the battle begins. If he is part of a unit the whole unit shoots. The shots can make the infiltrators fall back."
+    see_also: [usr.infiltrate]
+  - {id: targeter, name: Targeter, page: 15, borrowed_from: imperial-guard-3e/targeter, summary: "The model may measure the range to a target before choosing what to shoot at in the Shooting phase. In a turn in which a targeter is used, Guess-range weapons may not fire."}
+
+vehicle_upgrades:
+  - id: sacred-item
+    name: Sacred Item
+    page: 15
+    summary: Any unit with models within 6" of a vehicle carrying a Sacred Item may re-roll a failed Morale test taken after losing an assault or after shooting casualties.
+    points:
+      - A test is re-rolled once only, however many Sacred Items are within 6".
+    see_also: [morale.morale-check, assault.loser-morale, morale.shooting-casualties, core.re-rolls]
+  # ---- Upgrades the article refers to Codex Imperial Guard and the rulebook for (p. 15). Summaries are the BOK's, from imperial-guard-3e. ----
+  - {id: extra-armour, name: Extra armour, page: 15, borrowed_from: imperial-guard-3e/extra-armour, summary: "Crew Stunned results count as Crew Shaken.", see_also: [vehicles.damage-results]}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, page: 15, borrowed_from: imperial-guard-3e/hunter-killer-missile, summary: "A krak missile with unlimited range, usable once per battle. Rolls to hit and to wound or penetrate as normal."}
+  - {id: pintle-storm-bolter, name: Pintle storm bolter, printed_name: Pintle-Mounted Storm Bolter, page: 15, borrowed_from: imperial-guard-3e/pintle-storm-bolter, summary: "An extra storm bolter fired in addition to the weapons the vehicle may otherwise fire, so a vehicle that moved may fire one weapon and the storm bolter.", see_also: [vehicles.shooting]}
+  - {id: rough-terrain-modification, name: Rough terrain modification, printed_name: Rough Terrain Modifications, page: 15, borrowed_from: imperial-guard-3e/rough-terrain-modification, summary: "Re-roll a failed Difficult Terrain test, provided the vehicle moves no more than 6\" that turn.", see_also: [vehicles.terrain]}
+  - {id: searchlight, name: Searchlight, page: 15, borrowed_from: imperial-guard-3e/searchlight, summary: "Under night fighting, one enemy unit spotted by the vehicle may be fired on by any other unit of the army with range and a line of fire. In return, any enemy unit may fire at the vehicle in its next turn.", see_also: [battle.mission-special-rules]}
+  - {id: smoke-launchers, name: Smoke launchers, page: 15, borrowed_from: imperial-guard-3e/smoke-launchers, summary: "Once per game, after moving. Matches the core rule: no firing that turn, and penetrating hits in the enemy's next Shooting phase count as glancing.", see_also: [vehicles.smoke-launchers]}
+
+unit_equipment:        # items the article names but does not describe; they work as in the rulebook (p. 15)
+  - {id: close-combat-weapon, name: Close combat weapon, page: 4, summary: "As the rulebook.", see_also: [assault.special-attacks]}
+  - {id: power-weapon, name: Power weapon, page: 4, summary: "As the rulebook: ignores armour saves.", see_also: [assault.special-attacks]}
+  - {id: power-fist, name: Power fist, page: 4, summary: "As the rulebook.", see_also: [assault.special-attacks]}
+  - {id: frag-grenades, name: Frag grenades, page: 4, summary: "As the rulebook.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, page: 4, summary: "As the rulebook.", see_also: [vehicles.grenades]}
+  - {id: melta-bombs, name: Melta bombs, page: 4, summary: "As the rulebook.", see_also: [vehicles.grenades]}
+  - {id: bike, name: Bike, page: 12, summary: "As the rulebook's bike rules. Cult bikes carry no built-in weapons.", see_also: [unit-types.bikes]}

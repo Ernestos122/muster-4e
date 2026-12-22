@@ -1,0 +1,80 @@
+# Orks Fast Attack (3rd edition rulebook list, printed p. 252; Boarboyz from the appendix, p. 254).
+# Read from page images, checked against the summary on p. 247.
+_nobz_list: &nobz_list [power-claw, big-choppa, frag-and-krak-stikkbombz, slugga-and-choppa, shoota, big-shoota, eavy-armour, mega-armour]
+_nobz_list_no_mega: &nobz_list_no_mega [power-claw, big-choppa, frag-and-krak-stikkbombz, slugga-and-choppa, shoota, big-shoota, eavy-armour]
+units:
+  - id: warbuggies-wartraks
+    name: Warbuggies/Wartraks
+    title: "Warbuggies/Wartraks (3rd ed. rulebook list)"
+    printed_name: War Buggies/Wartraks
+    slot: Fast Attack
+    page: 252
+    unit_type: vehicle
+    vehicle: {points: 30, front: 10, side: 10, rear: 10, BS: 2, type: [fast, open-topped], crew: Orks}
+    size: {min: 1, max: 3, text: "Squadron of 1-3 warbuggies or wartraks"}
+    equipment: []
+    options:
+      - {id: weapon, kind: add, who: any, choices: [{item: twin-linked-rokkit-launcha, points: 10}, {item: skorcha, points: 10}, {item: twin-linked-big-shoota, points: 16}]}
+    rules: [vehicles.squadrons, vehicles.open-topped]
+    notes:
+      - One weapon per vehicle. The scorcher counts as a heavy flamer.
+
+  - id: warbike-squadron
+    name: Warbike Squadron
+    title: "Warbike Squadron (3rd ed. rulebook list)"
+    slot: Fast Attack
+    page: 252
+    unit_type: bike
+    profiles:
+      - {name: Boyz, points: 30, WS: 4, BS: 2, S: 3, T: "4(5)", W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+    size: {min: 3, max: 5, text: "3-5 Ork warbikes"}
+    equipment: [warbike, twin-linked-big-shoota]
+    options:
+      - {id: strip-big-shootas, kind: swap, who: any, gives_up: [twin-linked-big-shoota], takes: [slugga, close-combat-weapon], sets_points_per_model: 20, effect: "Rider fights as an assault trooper"}
+    rules: [unit-types.bikes, orr.ork-mobs]
+    notes:
+      - No Nob option in this list. Bikes may not mob up.
+      - The entry says "some warbikes" are stripped, so it is read as a choice for each bike.
+
+  - id: trukk-boyz
+    name: Trukk Boyz
+    title: "Trukk Boyz (3rd ed. rulebook list)"
+    printed_name: Wartrukks
+    slot: Fast Attack
+    page: 252
+    unit_type: infantry
+    profiles:
+      - {name: Boyz, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Nob, points: "+11", upgrade_cost: 11, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Ork Boyz"}
+    equipment: []
+    options:
+      - {id: basic-weapons, kind: choose, who: any, required: true, choices: [{items: [shoota], points: 0}, {items: [slugga, choppa], points: 0}]}
+      - {id: special-weapon, kind: swap, who: {models: 1}, choices: [{item: big-shoota, points: 8}, {item: rokkit-launcha, points: 5}]}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List", points: 11, unlocks: armoury, max_items: 1, allowed: *nobz_list}
+    transport:
+      - {unit: wartrukk, points: 30, required: true}
+    rules: [orr.wartrukk-transport, orr.nobz-wargear-list, orr.ork-mobs, orr.mobbing-up]
+    notes:
+      - The mob always rides in a wartrukk; the trukk's 30 points are paid on top of the Boyz.
+
+  - id: boarboyz
+    name: Boarboyz
+    title: "Boarboyz (3rd ed. rulebook list)"
+    slot: Fast Attack
+    appendix: true
+    page: 254
+    unit_type: beasts-cavalry
+    profiles:
+      - {name: Boyz, points: 16, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "4+"}
+      - {name: Nob, points: "+22", upgrade_cost: 22, upgrade_only: true, upgrade_of: Boyz, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "4+"}
+    size: {min: 5, max: 10, text: "5-10 Boarboyz"}
+    equipment: [slugga, choppa, warboar]
+    options:
+      - {id: frag-stikkbombz, kind: add, who: all, takes: [frag-stikkbombz], points_per_model: 1}
+      - {id: krak-stikkbombz, kind: add, who: all, takes: [krak-stikkbombz], points_per_model: 2}
+      - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, text: "becomes a Nob with one choice from the Ork Nobz Wargear List (not mega armour)", points: 22, unlocks: armoury, max_items: 1, allowed: *nobz_list_no_mega, armoury_excludes: [mega-armour]}
+    rules: [unit-types.beasts-cavalry, orr.appendix, orr.nobz-wargear-list, orr.ork-mobs]
+    notes:
+      - Appendix entry. Not in the list's summary, so there is no second printing to check the profile against.
+      - Count as Cavalry. Boarboyz may not mob up.

@@ -1,0 +1,38 @@
+# The Lost and the Damned Armoury (Codex Eye of Terror, pp. 42-44). Read from the page images.
+# The list has no armoury page of its own. Models with Armoury access use the Chaos Space Marines
+# Armoury (../chaos-space-marines/armoury.yaml) within the limits below; Chaos Space Marine units
+# taken from the parent (Arch Heretic, allies) use it exactly as the parent says.
+page: 42
+uses_parent_armoury: true
+rules:
+  parent_rules_apply: true
+  access:
+    - {model: Aspiring Champion, page: 43, points_cap: 75, lists: all, excludes: [marks], marks: champion_marks,
+       note: "Up to 75 points at the printed prices. Marks are bought at this list's prices below; a Champion with a Mark may also buy that god's Gifts"}
+    - {model: Agitator, page: 44, points_cap: 15, lists: [single_handed_weapons, two_handed_weapons, wargear], note: "Weapons and wargear only - no Marks, Gifts or anything else"}
+    - {model: Mutant Boss, page: 44, points_cap: 15, lists: [single_handed_weapons, two_handed_weapons, wargear], note: "Weapons and wargear only - no Marks, Gifts or anything else"}
+    - {model: Boss Mutant, page: 43, access: false, note: "A Big Mutant boss gets a better profile and nothing from the Armoury"}
+  veteran_skills: chaos_space_marine_units_only     # ld.veteran-skills
+  vehicle_upgrades: from_each_vehicles_own_codex    # ld.vehicle-upgrades
+
+# Marks of Chaos as sold to this list's Aspiring Champion (p. 43). They replace the parent prices and
+# effects for him alone. Apart from Chaos Undivided, his Mark does not pass to the unit he leads.
+champion_marks:
+  - {id: ld-mark-of-khorne, name: Mark of Khorne, points: 10, effect: "3 Attacks on his profile", god: khorne}
+  - {id: ld-mark-of-nurgle, name: Mark of Nurgle, points: 10, effect: "Toughness 5; the original 4 is used for Instant Death", god: nurgle}
+  - {id: ld-mark-of-slaanesh, name: Mark of Slaanesh, points: 5, effect: "Initiative 5", god: slaanesh}
+  - {id: ld-mark-of-tzeentch, name: Mark of Tzeentch, points: 10, effect: "Gains the Sorcerer ability", god: tzeentch}
+  - {id: ld-mark-of-chaos-undivided, name: Mark of Chaos Undivided, points: 20, effect: "Re-roll Morale checks; the only Mark that also applies to the unit he leads", god: undivided}
+
+# Mutant squad blessings (p. 44): one per squad, bought for every model.
+blessings:
+  - {id: bloated, name: Bloated, flavour: Nurglesque, points_per_model: 3, effect: "Armour save becomes 4+"}
+  - {id: burly, name: "Burly, brawny and/or goatheaded", flavour: Khornate / Chaos Undivided, points_per_model: 3, counts_as: daemonic-strength, effect: "+1 Strength"}
+  - {id: horrifying, name: "Horrifying, hypnotic or brightly coloured", flavour: Slaaneshi, points_per_model: 2, counts_as: daemonic-visage, effect: "-1 Leadership to the enemy in assaults"}
+  - {id: leaping, name: "Leaping, floating or winged", flavour: Tzeentchian, points_per_model: 6, counts_as: daemonic-speed, effect: "Move as cavalry"}
+
+upgrades_bought_in_unit_entries:    # not Armoury purchases; listed so their ids resolve
+  - {id: icon-bearer, name: Icon bearer (Chaos icon), points: {traitors: 5, mutants: 3}, page: "42, 44"}
+  - {id: scaly, name: Scaly, points_per_model: 5, page: 43, only: Big Mutants, effect: "4+ save, -1 Initiative"}
+  - {id: firearms, name: Firearms, points: {big-mutants: 2, mutants: 0}, per: model, page: "42-44"}
+  - {id: heavy-stubber, name: Heavy stubber, points: {big-mutants: 5, mutants: 5, traitors: 10}, page: "42-44"}

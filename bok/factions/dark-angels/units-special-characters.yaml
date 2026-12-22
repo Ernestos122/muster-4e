@@ -1,0 +1,179 @@
+# Dark Angels special characters (Codex Dark Angels, pp. 18-20). All profiles and points read from page images.
+# Extra fields follow the parent's special characters file:
+#   special_character: true   a named individual, used exactly as described with no extra equipment
+#   unique: true              one per army
+#   restrictions              machine-readable limits: army_points_min, opponent_consent, armoury_access
+#   unique_equipment          links to the unit rules that describe one-off equipment
+#   upgrade_for               (Naaman) the squad whose Sergeant he replaces
+# Members of the Deathwing already have Terminator Honours in their profiles (da.deathwing-honours).
+units:
+  - id: azrael
+    name: Commander Azrael
+    slot: HQ
+    page: 18
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 2001, opponent_consent: true, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Azrael, points: 213, WS: 5, BS: 5, S: 4, T: 4, W: 4, I: 5, A: 4, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [sword-of-secrets, lion-helm, combi-plasma-gun, frag-grenades, krak-grenades]
+    options:
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}], note: "May be built from a Deathwing, Ravenwing or Tactical squad"}
+    rules: [characters.types, da.no-retreat, da.no-surrender, da.stubborn, da.intractable]
+    unit_rules:
+      - id: da.no-retreat
+        title: No Retreat
+        page: 18
+        summary: While Azrael is on the table every Dark Angel in the army counts as stubborn, Ravenwing included.
+        see_also: [da.stubborn]
+      - id: da.no-surrender
+        title: No Surrender
+        page: 18
+        summary: In a mission with a variable number of turns, the Dark Angels player may re-roll the dice when it would end the game.
+        see_also: [battle.mission-special-rules]
+    notes:
+      - The book allows him in armies of "over 2,000 points", so an army of exactly 2,000 does not qualify.
+      - Counts as one HQ choice. An independent character unless he has a Command squad.
+      - He is the army's Grand Master, of which only one is allowed (Q&A).
+
+  - id: master-of-the-ravenwing
+    name: Master of the Ravenwing
+    slot: HQ
+    page: 19
+    special_character: true
+    unique: true
+    restrictions: {opponent_consent: "not needed in a Ravenwing army; needed in any other Dark Angels army", armoury_access: false}
+    unit_type: vehicle
+    vehicle: {points: 255, front: 10, side: 10, rear: 10, BS: 5, type: [fast, skimmer], crew: Grand Master and gunner}
+    size: {min: 1, max: 1}
+    equipment: [twin-linked-heavy-bolter, twin-linked-assault-cannon]
+    unique_equipment: [{rule: da.raven-sword}, {rule: da.shield-of-night}, {rule: da.all-seeing-eye}]
+    options:
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}], note: "A Ravenwing Bike squadron or Ravenwing Land Speeder squadron (p. 7)"}
+    rules: [vehicles.skimmers, da.ravenwing, da.raven-sword, da.shield-of-night, da.all-seeing-eye]
+    unit_rules:
+      - id: da.raven-sword
+        title: The Raven Sword
+        page: 19
+        kind: unique_wargear
+        summary: Once per turn, if the speeder moves within 2" of an enemy model in the Movement phase, the Master makes one roll to hit that model as a close combat attack at Weapon Skill 5. A hit is Strength 6 with no armour save.
+        points:
+          - The enemy may not strike back.
+          - The speeder may still shoot in the Shooting phase.
+        see_also: [assault.to-hit]
+      - id: da.shield-of-night
+        title: Shield of Night
+        page: 19
+        kind: unique_wargear
+        summary: The speeder has a 4+ invulnerable save against every glancing or penetrating hit, in place of the 6+ Ravenwing jink save.
+        see_also: [da.ravenwing, vehicles.armour-penetration]
+      - id: da.all-seeing-eye
+        title: All-Seeing Eye
+        page: 19
+        kind: unique_wargear
+        summary: While the Master is on the table, one Ravenwing unit of the player's choice may re-roll all its rolls to hit in each Shooting phase.
+        points:
+          - In a mission using Night Fighting the player may instead double the distance one unit can see.
+        see_also: [battle.mission-special-rules]
+    notes:
+      - He has no profile of his own; he always rides this Land Speeder, so the model is a vehicle and not an independent character.
+      - Compulsory HQ of a Ravenwing army. Chosen through the Hero option master-of-the-ravenwing; this entry replaces that Hero's profile and cost.
+      - Not open-topped, because the crew wear power armour.
+      - Not stubborn, and ignores Intractable.
+      - The Q&A describes a later version on a bike (Grand Master 110 points, Master 95, Raven Sword optional at 30) from a revised list that is not in the library.
+
+  - id: veteran-sergeant-naaman
+    name: Veteran Sergeant Naaman
+    slot: Troops
+    slot_note: Replaces the Sergeant of one Scout squad and is part of that squad's Troops choice.
+    page: 19
+    special_character: true
+    unique: true
+    upgrade_for: scout-squad
+    restrictions: {opponent_consent: true, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Sgt. Naaman, points: 80, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 2, Ld: 9, Sv: "4+", unclear: true, note: "Read as 80 points in place of the Sergeant model he replaces, not 80 on top of that model's cost; the book does not say which."}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, close-combat-weapon, master-crafted-weapon, frag-grenades, melta-bombs, auspex, teleport-homer]
+    rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.move-through-cover, da.evade-detection, da.silent-death, da.brush-aside-blow, da.stubborn, da.intractable]
+    unit_rules:
+      - id: da.evade-detection
+        title: Evade Detection
+        page: 19
+        summary: If Naaman and his squad did not fire in their previous turn, an enemy unit must pass the Night Fighting visibility check before it can shoot at them.
+        points:
+          - When the battle is already being fought at night, the distance rolled is halved after the usual multiplication by 3.
+        see_also: [battle.mission-special-rules]
+      - id: da.silent-death
+        title: Silent Death
+        page: 19
+        summary: The squad's pistols are silenced. In a mission using Sentries their fire does not raise the alarm, and a sentry they kill in close combat raises it only on a D6 roll of 6 instead of 4+.
+        note: Sentries are a 3rd edition mission rule that the 4th edition core rules do not include.
+      - id: da.brush-aside-blow
+        title: Brush Aside Blow
+        page: 19
+        summary: In each round of close combat the first hit scored on Naaman is treated as a miss.
+        see_also: [assault.to-hit]
+    notes:
+      - Both his bolt pistol and his chainsword are master-crafted.
+      - As a stubborn Veteran Sergeant he makes his squad stubborn while he is alive.
+      - Infiltrate and Move Through Cover are the parent Scout squad's rules, carried over to him as its Sergeant.
+
+  - id: asmodai
+    name: Asmodai
+    slot: HQ
+    page: 20
+    special_character: true
+    unique: true
+    restrictions: {opponent_consent: true, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Asmodai, points: 110, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [power-weapon, rosarius, blades-of-reason]
+    rules: [characters.types, da.master-interrogator, da.fearful-reputation, da.stubborn, da.intractable]
+    unit_rules:
+      - id: da.master-interrogator
+        title: Master Interrogator
+        page: 20
+        summary: Each prisoner Asmodai takes with the Blades of Reason is worth 2D6 Victory Points instead of D6.
+      - id: da.fearful-reputation
+        title: Fearful Reputation
+        page: 20
+        summary: Any enemy unit with a model within 16" of Asmodai takes its Morale checks at -1.
+        see_also: [morale.morale-check]
+    notes:
+      - His wargear line gives a power sword and no crozius arcanum.
+      - His entry mentions no Command squad, unlike the other HQ characters.
+
+  - id: ezekiel
+    name: Ezekiel
+    title: "Ezekiel (Codex Dark Angels)"
+    slot: HQ
+    page: 20
+    special_character: true
+    unique: true
+    restrictions: {opponent_consent: true, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Ezekiel, points: 225, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [book-of-salvation, force-weapon, psychic-hood, bionics, bolt-pistol, frag-grenades, krak-grenades]
+    options:
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+      - {id: psychic-power, kind: psychic, text: "Has Weaken Resolve."}
+    rules: [characters.types, characters.psychic-powers, da.know-thine-enemy, da.stubborn, da.intractable]
+    unit_rules:
+      - id: da.know-thine-enemy
+        title: Know Thine Enemy
+        page: 20
+        summary: Before any Dark Angels unit deploys, the Dark Angels player may make the opponent set up D6 units of the Dark Angels player's choosing.
+        points:
+          - This overrides any special deployment order in the mission.
+        see_also: [battle.deployment]
+    notes:
+      - Counts as one HQ choice. An independent character unless he has a Command squad.
+      - Despite the Grand Master title his profile has Leadership 9.

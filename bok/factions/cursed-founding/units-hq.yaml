@@ -1,0 +1,53 @@
+# Cursed Founding HQ (Chapter Approved 2004, pp. 5 and 9). Cursed Knights read at 230 dpi.
+_cf: &cf {rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods], rules_added: [cf.ill-fated, cf.chapter-traits]}
+
+units:
+  - id: cursed-knights
+    name: Cursed Knights
+    slot: HQ
+    limit: "0-1"
+    page: 9
+    unit_type: infantry
+    profiles:
+      - {name: Cursed Knight, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Cursed Knight Champion, points: "+12", upgrade_cost: 12, table_prints: "+10", unclear: true, note: "Table +10, text +12; the text is used", WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Cursed Knights"}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: lascannon, points: 15}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolter]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: champion, kind: upgrade, who: {models: 1}, becomes: Cursed Knight Champion, points: 12, unlocks: armoury, note: "Uses the Armoury of Codex Space Marines"}
+    transport:
+      - {unit: rhino, points: 50}
+    rules: [usr.and-they-shall-know-no-fear, cf.genetic-corruption]
+    pre_battle_roll: cf.genetic-corruption
+    notes:
+      - The one Cursed Founding unit with And They Shall Know No Fear.
+      - Takes no Chapter Trait and pays for none. Not available as allies.
+      - The heavy weapon and the special weapon go to two different Knights ('in addition, one Cursed Knight may').
+      - Under the Flame Falcons trait this is the only unit that may have a transport.
+
+  - {id: commander, name: Space Marine Hero, slot: HQ, page: 5, inherits: commander, changes: *cf, notes: ["Printed as 'Space Marine Hero': the parent's Leader, Commander and Force Commander."]}
+  - {id: command-squad, name: Command Squad, title: "Command Squad (Chapter Approved 2004)", slot: HQ, page: 5, inherits: command-squad, changes: *cf}
+  - {id: chaplain, name: Chaplain, title: "Chaplain (Chapter Approved 2004)", slot: HQ, page: 5, inherits: chaplain, changes: *cf}
+  - id: librarian
+    name: Librarian
+    title: "Librarian (Chapter Approved 2004)"
+    slot: HQ
+    page: 5
+    inherits: librarian
+    changes:
+      rules_removed: [usr.and-they-shall-know-no-fear, sm3.drop-pods]
+      rules_added: [cf.ill-fated, cf.chapter-traits]
+      psychic: {removes: [smite], adds: [howl-of-the-cursed], points: 0}

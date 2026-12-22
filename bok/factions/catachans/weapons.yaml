@@ -1,0 +1,23 @@
+# Catachan weapons (Codex Catachans). Only profiles printed in this book are listed. The summary on p. 17
+# refers to the Imperial Guard summary (Codex Imperial Guard p. 7) for everything else, so every other
+# weapon uses the parent profile in ../imperial-guard-3e/weapons.yaml.
+# Profiles read from the page images (pp. 2, 8, 17, 22); pp. 2 and 17 agree on the demolition charge,
+# pp. 8 and 17 agree on the booby traps.
+page: 17
+ranged:
+  - {id: demolition-charge, name: Demolition charge, page: "2, 17", range: 6, S: 8, AP: 2, type: Ordnance, printed_notes: "Ordnance. May move and fire, one shot only.", uses: 1,
+     traits: [weapons.ordnance, weapons.large-blast], note: "One thrown per unit per turn. See wargear.yaml."}
+  - {id: ripper-pistol, name: Ripper pistol, page: 22, range: 12, S: X, AP: 6, type: Pistol, only: Sly Marbo, traits: [weapons.pistol], wounds_as: weapons.sniper, rerolls_to_wound: true, rule: cat.ripper-pistol,
+     note: "Wounds as a sniper rifle and re-rolls failed rolls to wound. The book links only the wounding rule to the sniper rifle, not its roll to hit."}
+
+# Booby traps (table on p. 8, repeated in the summary on p. 17). Not carried by models.
+# Each ignores cover saves and forces a Pinning test on a unit that loses a model to it (cat.booby-traps).
+booby_traps:
+  - {id: plasma-charge, name: Plasma Charge, points: 20, S: 7, AP: 2, effect: "Hits the triggering model automatically", vs_vehicles: rear armour}
+  - {id: shredder-mine, name: Shredder Mine, points: 20, S: 3, AP: 5, effect: "Flamer template", traits: [weapons.template]}
+  - {id: spring-mine, name: Spring Mine, points: 25, S: 4, AP: 6, effect: "Large Ordnance Blast marker, scatters", traits: [weapons.large-blast]}
+  - {id: trap, name: Trap, points: 10, S: 3, AP: 6, effect: "Small Blast marker", traits: [weapons.blast], vs_vehicles: rear armour}
+
+close_combat:
+  - {id: envenomed-blade, core: "Power weapon", note: "Sly Marbo only. Re-rolls failed rolls to wound."}
+  - {id: unique-bionics, core: "Power fist or claw", note: "Straken only. Strikes at his Initiative, not last. Lost if he passes his bionics roll."}

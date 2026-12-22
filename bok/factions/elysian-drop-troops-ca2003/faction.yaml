@@ -1,0 +1,194 @@
+# Elysian Drop Troops: variant Imperial Guard list from Chapter Approved 2003, "The Regiments on Armageddon"
+# (printed pp. 28-30; list box and rules on pp. 29-30, PDF pp. 31-32). Trial rules.
+# A mixed list: four entries come from Codex Imperial Guard (1999) - the parent folder ../imperial-guard-3e/ -
+# three from Codex Catachans (../catachans/), the Sentinels from Codex Armageddon, and two are new
+# (Elysian Special Weapons Team, Air Strike). Read from the page images at 150 dpi.
+#
+# Extra fields used in this folder (not in the base schema):
+#   list_changes.borrowed_units   units taken from a list that is not this folder's direct parent, with their
+#                                 changes; they have no entry in the units files (the validator follows one parent)
+#   mission_table                 the D6 chart that picks the mission an all-Elysian army plays
+#   not_a_unit                    a Force Organisation choice that puts no models on the table (Air Strike)
+faction:
+  id: elysian-drop-troops-ca2003
+  name: Elysian Drop Troops
+  kind: period
+  family: imperial-guard
+  source_label: "Chapter Approved 2003"
+  parent: imperial-guard-3e
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: 1
+  strategy_rating_note: Not printed in the article. 1 is the Imperial Guard value in battle.strategy-ratings.
+  list_type: supplement
+  codex_required: ["Codex Imperial Guard", "Codex Catachans"]
+  codex_required_note: "Unlike the other boxes in the article, this one has no 'you will need' line; both books are named in the entries."
+  status_as_printed: trial rules
+  usage:
+    page: 18
+    opponents_consent: {required: true, note: "The Armageddon regiment lists are 'recommended optional' and experimental: the opponent must agree, and tournaments need the organiser's consent."}
+    own_army: true
+    as_allies: {allowed: "single squads", page: 33, note: "The conclusion suggests adding one squad from a regiment to an ordinary Imperial Guard army. No rule for doing so is given."}
+  page_map:
+    background: 28
+    army_list_box_and_rules: 29
+    missions_new_units_air_strike: 30
+    modelling: 30                       # lower half of the page; no rules
+
+force_organisation:
+  chart: battle.force-organisation
+  page: 29
+  slot_contents:
+    HQ: "1 Elysian Veteran Command HQ (Deathworld Veteran Command HQ entry, adjusted); 0-5 Commissars (Codex Imperial Guard)."
+    Elites: "0-1 Elysian Drop Troop Veterans (Hardened Veterans entry); Elysian Veteran Assault Team (Deathworld Veteran Assault Team entry); Storm Troopers."
+    Troops: "Elysian Drop Troop Platoon (Infantry Platoon entry); Storm Troopers."
+    Fast Attack: "Elysian Recon Squad (Deathworld Veterans Patrol entry); Storm Troopers; Armageddon Sentinels."
+    Heavy Support: "Elysian Special Weapons Team; 0-1 Air Strike."
+
+mission_table:                          # p. 29-30: an all-Elysian army rolls for its mission (3rd edition rulebook missions)
+  page: "29-30"
+  roll: D6
+  results:
+    - {roll: 1, mission: Rearguard, elysians: defenders, note: "No Elysian may Deep Strike; all deploy as usual."}
+    - {roll: 2, mission: Bunker Assault, elysians: attackers}
+    - {roll: 3, mission: Sabotage, elysians: attackers}
+    - {roll: 4, mission: Strongpoint Attack, elysians: attackers}
+    - {roll: 5, mission: Take and Hold, elysians: attackers}
+    - {roll: 6, mission: Rescue, elysians: null, note: "No role is stated for Rescue."}
+  attackers_option: When the Elysians are the attackers they may choose to attack at night, using the Night Fighting rule.
+  edition_note: These are 3rd edition rulebook missions. The 4th edition missions in the BOK (battle.missions) have no direct equivalents for most of them; agree the mission with your opponent.
+
+list_changes:
+  uses_parent_units: [commissar, hardened-veterans, storm-troopers, infantry-platoon, infantry-squad, sentinel-squadron]
+  removes_parent_units:
+    [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, ogryns, ratlings, armoured-fist-squad, hellhound, rough-rider-squadron,
+     leman-russ, leman-russ-vanquisher, leman-russ-exterminator, leman-russ-demolisher, basilisk, griffon, chimera,
+     macharius, yarrick, nork-deddog, last-chancers]
+  removed_note: Not named in the list box. The Command Platoon is replaced by the Elysian Veteran Command HQ; no Chimera or other vehicle except Sentinels appears.
+  modified_parent_units: [commissar, hardened-veterans, storm-troopers, infantry-platoon, infantry-squad, sentinel-squadron]
+  new_units: [elysian-special-weapons-team, air-strike]
+  borrowed_units:
+    - id: elysian-veteran-command-hq
+      name: Elysian Veteran Command HQ
+      slot: HQ
+      limit: "1"
+      page: 29
+      from_list: catachans
+      unit: deathworld-command-hq
+      changes:
+        rules_removed: [cat.deathworld-veterans]
+        rules_added: [edt.deep-strike, edt.move-out]
+        options_removed: [straken]
+        options_added:
+          - {id: carapace-armour, kind: add, who: all, takes: [carapace-armour], points_per_model: 2, note: "Squad members pay +2 each. Officers pay the normal price for the upgrade (5 points in the Codex Imperial Guard armoury)."}
+    - id: elysian-veteran-assault-team
+      name: Elysian Veteran Assault Team
+      slot: Elites
+      page: 29
+      from_list: catachans
+      unit: deathworld-assault-team
+      changes:
+        rules_removed: [cat.deathworld-veterans]
+        rules_added: [edt.deep-strike, edt.move-out]
+    - id: elysian-recon-squad
+      name: Elysian Recon Squad
+      slot: Fast Attack
+      page: 29
+      from_list: catachans
+      unit: deathworld-patrol
+      changes:
+        rules_removed: [cat.deathworld-veterans, cat.ambush]
+        rules_added: [edt.deep-strike, edt.on-time-on-target, edt.move-out]
+        note: The Patrol is the only one of the three borrowed entries with the Catachans ambush rule, so it is the one that gains On Time, On Target.
+  notes:
+    - Wherever a Catachans entry lists Deathworld Veterans among its special rules, read the Elysian Deep Strike rule instead; otherwise those entries are unchanged.
+    - "The Catachans 'Oops, Sorry Sir' rule does not apply to Commissars in this army."
+    - Storm Troopers may be taken as Elites, Troops or Fast Attack.
+
+army_rules:
+  - id: edt.deep-strike
+    title: Deep Strike (Elysian Drop Troops)
+    page: 29
+    summary: Every unit in the army must arrive by Deep Strike, whatever the mission says, and the army arrives in two waves.
+    points:
+      - Before the game split the army's units into two equal halves; a platoon counts as one unit. With an odd number, the first half is the larger.
+      - Every unit in the first half must be deployed by Deep Strike on the Elysian player's first turn.
+      - The second half then rolls for Reserves as normal, adding +1 to each roll.
+      - The mission need not include the Deep Strike rule.
+      - "Exception: in the Rearguard mission nobody may Deep Strike (see mission_table)."
+    see_also: [battle.mission-special-rules, core.scatter]
+
+  - id: edt.on-time-on-target
+    title: On Time, On Target
+    page: 29
+    summary: Replaces the ambush ability wherever Codex Catachans gives it. The unit may re-roll its Reserves roll once per turn (even a successful one) and may re-roll both the Scatter dice and the scatter distance when it Deep Strikes.
+    points:
+      - Commissars attached to such squads benefit too.
+      - Elysian Drop Troop Veterans (the Hardened Veterans entry) also have this rule.
+    see_also: [core.re-rolls, core.scatter]
+
+  - id: edt.move-out
+    title: Move Out
+    page: 29
+    summary: When the Imperial Guard player's whole army is Elysian Drop Troops, he may cut the game short.
+    points:
+      - "In a mission that lasts six turns: at the end of turn five he may choose to end the game there."
+      - "In a mission with Random Game Length: he may subtract 1 from the dice rolled to see whether the game ends."
+      - This cancels the Salamanders rule that allows an extra turn; game length is then as the scenario states.
+    see_also: [battle.missions]
+
+  - id: edt.armageddon-sentinels
+    title: Armageddon Sentinels
+    page: 29
+    summary: Sentinels follow the Armageddon Sentinel rules (heavy flamer, multi-laser or lascannon) and must Deep Strike like the rest of the army.
+    see_also: [edt.deep-strike]
+
+  - id: edt.storm-troopers
+    title: Storm Troopers
+    page: 29
+    summary: Storm Troopers cost 9 points each before upgrades, may not take a Chimera and must Deep Strike. They may fill Elites, Troops or Fast Attack choices. The rest of the Codex Imperial Guard entry is unchanged.
+
+  - id: edt.special-scenarios
+    title: Special Scenarios
+    page: "29-30"
+    summary: An Elysian army does not play Cleanse or Recon style missions. Roll a D6 on the mission table to find the mission; the Elysians attack in four of them and defend in Rearguard. As attackers they may choose to fight at night.
+    see_also: [battle.missions]
+
+  - id: edt.special-weapons-deep-strike
+    title: Deep Strike (Special Weapons Team)
+    page: 30
+    summary: Elysian Special Weapons troopers may always deploy by Deep Strike, whatever the mission.
+    see_also: [edt.deep-strike]
+
+  - id: edt.air-strike
+    title: Air Strike
+    page: 30
+    summary: A 30-point Heavy Support choice (0-1) that gives the Elysian player a preliminary bombardment against the whole enemy army, reserves included.
+    points:
+      - Resolved as the Preliminary Bombardment scenario special rule, after both sides have deployed and before the first Movement phase.
+      - If the enemy moves on at the start of the battle instead of deploying, resolve it at the end of the enemy's first Movement phase.
+      - If the mission already has a preliminary bombardment, roll twice for each vulnerable unit and resolve each hit separately - a unit hit twice takes 2D6 wounds and two Pinning tests.
+    edition_note: Refers to p. 135 of the 3rd edition rulebook; use the Preliminary Bombardment rule under battle.mission-special-rules.
+    see_also: [battle.mission-special-rules, weapons.pinning]
+
+parent_mismatches:
+  - ref: "'Storm Troopers ... cost 9 points each (before upgrades)'"
+    parent: "storm-troopers: Storm Trooper 12, Veteran Sergeant 22, fixed squad of ten (130 points)"
+    unclear: true
+    note: The article gives one figure for 'each'. Reading used - every model, the Veteran Sergeant included, is priced from a 9-point base, the Sergeant keeping the parent's 10-point premium (19); squad of ten = 100 points. The Sergeant's price is not printed.
+  - ref: "'Armageddon Sentinels'"
+    parent: sentinel-squadron
+    note: Codex Armageddon's Sentinel with the lascannon option (../steel-legion/units-fast-attack.yaml); this article reprints the prices on p. 26 (heavy flamer +5, multi-laser +10, lascannon +20).
+  - ref: "'Deathworld Veterans Patrol' / 'Deathworld Veteran Assault Teams' / 'Deathworld Veteran Command HQ'"
+    parent: none in imperial-guard-3e; ../catachans/ deathworld-patrol, deathworld-assault-team, deathworld-command-hq
+    note: Entries from a third book. Recorded under list_changes.borrowed_units.
+  - ref: "Storm Troopers 'must Deep Strike'"
+    parent: ig3.storm-trooper-deep-strike (at most one Storm Trooper unit may Deep Strike)
+    note: The parent's one-unit limit is overridden.
+  - ref: "Elysian Special Weapons Team Veteran Sergeant: W 2, I 4, 22 points"
+    parent: "storm-troopers Veteran Sergeant: W 1, I 3, 22 points"
+    note: Printed as shown (checked on a 2.5x crop). The profile differs from every other Guard Veteran Sergeant; kept as printed.
+
+unclear_values:
+  - {page: 29, what: "Storm Trooper Veteran Sergeant price", reading: "19 (9 + 10)", note: "Not printed; see parent_mismatches."}
+  - {page: 29, what: "Which units have On Time, On Target", reading: "Elysian Recon Squad (replaces ambush) and Elysian Drop Troop Veterans (stated)", note: "The Catachans Command HQ and Assault Team have no ambush rule to replace."}
+  - {page: 30, what: "Role of the Elysians in the Rescue mission", reading: null, note: "Not stated."}

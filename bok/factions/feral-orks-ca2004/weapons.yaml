@@ -1,0 +1,20 @@
+# Feral Ork weapons (Chapter Approved 2004, pp. 10-16). The article prints only one ranged profile - the Wyrdboy
+# power Gork'll Get 'Em - and the booby trap table. Shoota, slugga, big shoota, rokkit launcha, burna,
+# lobba and kannon use the parent profiles in ../orks/weapons.yaml.
+page: 11
+ranged:
+  - {id: gorkll-get-em, name: "Gork'll Get 'Em (Wyrdboy power)", page: 11, range: 72, S: 8, AP: "-", type: "Assault 1, Blast", traits: [weapons.blast], power: gorkll-get-em}
+twin_linked_variants: [twin-linked-rokkit-launcha, twin-linked-big-shoota]   # Squiggoth big guns; parent profiles plus weapons.twin-linked
+
+# Trappas' booby traps (table on p. 13). Not carried by models; used only with the Jungle Fighting rules.
+# Each ignores cover saves and forces a Pinning test on a unit that loses a model to it (fo.booby-traps).
+booby_traps:
+  - {id: bang-trap, name: Bang Trap, points: 20, S: 7, AP: 3, effect: "Hits the triggering model only"}
+  - {id: fire-bomb, name: Fire Bomb, points: 20, S: 4, AP: 5, effect: "Small Blast marker", traits: [weapons.blast]}
+  - {id: punji-pit, name: Punji Pit, points: 15, S: 3, AP: 6, effect: "Small Blast marker; may leave difficult terrain", traits: [weapons.blast]}
+
+grenades:
+  - {id: bangstikk, armour_penetration: "6 + (D6 x 2)", page: 12, requires: "Mounted on a boar", see_also: [vehicles.grenades]}
+
+close_combat:
+  - {id: huge-teeth, core: "Close combat weapon", note: "Squighounds. No special effect printed."}

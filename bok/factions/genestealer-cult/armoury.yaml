@@ -1,0 +1,72 @@
+# Genestealer Cult Armoury and vehicle upgrade prices (Genestealer Cult list, p. 4).
+# All costs read from the page image (100 dpi scan, checked at 400% zoom).
+# Items marked * in the article are for the Magus or a Hierarch only: `only: [Magus, Hierarch]`.
+page: 4
+rules:
+  who: [Magus, Hierarch, Hybrid Leader, Relic Bearer]   # "Genestealer characters"; the Patriarch has no Armoury option
+  max_weapons: 2                       # "up to two single-handed weapons"
+  max_two_handed: null                 # the article lists double-handed weapons but gives no rule for them
+  wargear_points_cap: 25               # per character
+  wargear_points_cap_by_model: {Magus: 50}
+  weapons_count_toward_cap: false      # the cap is stated for wargear items only
+  no_duplicate_items: true             # stated for wargear
+  must_be_modelled: true               # p. 3 box
+  relic_bearer_only_item: cult-relic   # the one item a Relic Bearer carries (p. 16); see the errata note on the item itself
+  unclear: true
+  note: "The introduction to the Armoury only mentions single-handed weapons. Reading used: as in Codex Imperial Guard (1999), a model carries at most two weapons, of which one may be double-handed."
+
+single_handed_weapons:
+  - {id: bolt-pistol, name: Bolt pistol, points: 2}
+  - {id: close-combat-weapon, name: Close combat weapon, printed_name: Close Combat Wpn, points: 1}
+  - {id: laspistol, name: Laspistol, points: 1}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15, only: [Magus, Hierarch]}
+  - {id: power-weapon, name: Power weapon, points: 15}
+  - {id: power-fist, name: Power fist, points: 25, printed_points: 2, errata: "Citadel Journal 41 p. 3 (errata to part one): the 2 pts printed in part one is corrected to 25"}
+
+two_handed_weapons:                    # headed "Double Handed Weapons"
+  - {id: autogun, name: Autogun, points: 2}
+  - {id: bolter, name: Boltgun, points: 3}
+  - {id: combi-flamer, name: Combi-weapon (bolter-flamer), points: 12, only: [Magus, Hierarch]}
+  - {id: combi-grenade-launcher, name: Combi-weapon (bolter-grenade launcher), points: 12, only: [Magus, Hierarch]}
+  - {id: combi-plasma-gun, name: Combi-weapon (bolter-plasma gun), points: 17, only: [Magus, Hierarch]}
+  - {id: combi-meltagun, name: Combi-weapon (bolter-meltagun), points: 17, only: [Magus, Hierarch]}
+  - {id: lasgun, name: Lasgun, points: 2}
+  - {id: shotgun, name: Shotgun, points: 2}
+  - {id: storm-bolter, name: Storm bolter, points: 10, only: [Magus, Hierarch]}
+
+wargear:
+  - {id: carapace-armour, name: Carapace armour, points: 12}
+  - {id: frag-grenades, name: Frag grenades, points: 2}
+  - {id: krak-grenades, name: Krak grenades, points: 3}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, printed_name: Master Crafted Wpn, points: 20, only: [Magus]}
+  - {id: melta-bombs, name: Melta bombs, points: 7}
+  - {id: patriarch-ichor-vial, name: Patriarch Ichor Vial, points: 40, one_per_army: true, note: "Printed '(one per cult)'."}
+  - {id: cult-relic, name: Cult Relic, points: 16, only: [Magus, Hierarch], errata: "Citadel Journal 41 p. 3 (errata to part one): Hierarch/Magus only, not Relic Bearer only", unclear: true, note: "The correction makes the Relic a Magus or Hierarch purchase, yet a Relic Bearer (p. 16) still needs one to carry. Reading used: the Magus or Hierarch buys the Relic and a Relic Bearer in his bodyguard carries it; a Brood Brothers Initiates unit pays the same 16 points for its own bearer's Relic."}
+  - {id: surveyor, name: Scanner, printed_name: Scanner, points: 5, only: [Magus, Hierarch], note: "Same id as the Scanner of Codex Imperial Guard (1999), which the BOK files as surveyor."}
+  - {id: targeter, name: Targeter, points: 7, only: [Magus, Hierarch]}
+
+# Sold only through unit entries, never from the Armoury lists (prices are in the unit options).
+unit_only_items: [autopistol, flak-armour, flak-jacket, firebombs, heavy-stubber, flamer, meltagun, plasma-gun, grenade-launcher, lascannon, autocannon, missile-launcher, heavy-bolter, multi-melta, plasma-cannon, rending-claws]
+
+vehicle_upgrades:
+  page: 4
+  rules:
+    must_be_modelled: true
+    only_where_the_vehicle_entry_lists_it: true   # "Many cult vehicles may be fitted"; tanks take any (gc.cult-tank-options), Sentinels a fixed list, Limousines none
+  items:
+    - {id: sacred-item, name: Sacred Item, points: 15}
+    - {id: extra-armour, name: Extra armour, points: 5}
+    - {id: pintle-storm-bolter, name: Pintle storm bolter, printed_name: Pintle Mtd Storm Bolter, points: 15}
+    - {id: rough-terrain-modification, name: Rough terrain modification, printed_name: Rough Terrain Modifications, points: 5}
+    - {id: searchlight, name: Searchlight, points: 1}
+    - {id: smoke-launchers, name: Smoke launchers, points: 3}
+    - id: hunter-killer-missile
+      name: Hunter-killer missile
+      points: 10
+      placeholder: true
+      needs: "a Cult price; the Sentinel entry (p. 12) and the wargear page (p. 15) name the upgrade but the Armoury on p. 4 does not list it"
+      basis: "bok: imperial-guard-3e/armoury.yaml hunter-killer-missile (10 points)"
+
+notes:
+  - "Cult prices are higher than Codex Imperial Guard (1999) for most shared items: carapace armour 12 (5 there), plasma pistol 15 (10), power weapon 15 (10), pintle storm bolter 15 (10), targeter 7 (1), scanner 5 (2), melta bombs 7 (5)."
+  - The autopistol has no Armoury price; leaders choose laspistol or autopistol as their starting weapon.

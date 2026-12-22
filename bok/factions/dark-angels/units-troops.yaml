@@ -1,0 +1,30 @@
+# Dark Angels Troops (Codex Dark Angels, p. 8). The book lists both squads as "see Codex: Space Marines";
+# the changes below are the army-wide Dark Angels rules that touch them.
+_sergeant: &deathwing_sergeant {id: deathwing-sergeant, kind: skill, who: {named: Sergeant}, points: 5, requires: {option: sergeant-honours}, gives_rule: da.stubborn, effect: "The Veteran Sergeant is stubborn and so is the squad he leads while he is alive", page: 9}
+units:
+  - id: tactical-squad
+    name: Dark Angels Tactical Squad
+    title: "Dark Angels Tactical Squad (Codex Dark Angels)"
+    slot: Troops
+    page: 8
+    inherits: tactical-squad
+    changes:
+      options_added: [*deathwing_sergeant]
+      rules_added: [da.intractable, da.veteran-sergeants]
+    notes:
+      - As the parent entry, with two additions - Intractable applies, and a Veteran Sergeant (Terminator Honours) may join the Deathwing for +5 points, making himself and his squad stubborn while he lives.
+      - The squad type used for a Command squad led by anyone other than the Masters of the Deathwing and Ravenwing.
+
+  - id: scout-squad
+    name: Dark Angels Scout Squad
+    slot: Troops
+    page: 8
+    inherits: scout-squad
+    changes:
+      options_added:
+        - *deathwing_sergeant
+        - {id: sergeant-naaman, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant Naaman, uses_unit: veteran-sergeant-naaman, army_limit: 1, excludes: {option: [sergeant-honours, deathwing-sergeant]}, page: 19}
+      rules_added: [da.intractable, da.veteran-sergeants]
+    notes:
+      - As the parent entry, with two additions - Intractable applies, and a Veteran Sergeant (Terminator Honours) may join the Deathwing for +5 points, making himself and his squad stubborn while he lives.
+      - One Scout squad may be led by Veteran Sergeant Naaman in place of its Sergeant (special character, p. 19).

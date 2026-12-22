@@ -1,0 +1,364 @@
+# Imperial Guard Regimental Doctrines (Codex Imperial Guard, pp. 55-57; sample regiments pp. 58-61).
+# Read from the page images. Optional system: an army built from the plain list uses none of this
+# and is always legal.
+#
+# Each doctrine costs one of the regiment's five doctrine points (`cost.doctrine_points`).
+# `cost.points` is what it then adds to the army in points, if anything.
+# `points` on a doctrine is a list of short rule points, as in faction.yaml.
+#
+# `effects` is the machine-readable part. Each entry is one change to the army list:
+#   {enables_units: [...]}                             the entry may be used again (buy-back of a restricted entry)
+#   {units: ..., adds_option: {...}}                   extra option, written in the unit option model
+#   {units: ..., slots: [...], slot_rules: [...]}      the units may be bought in these slots
+#   {units: ..., removes_limit: true}                  lifts the unit's per-army limit
+#   {units: ..., must_take: {...}}                     something the units are obliged to buy
+#   {units: ..., forbid_items: [...]}                  items the units may no longer buy
+#   {units: ..., sets: {...}}                          changes fields of the unit entry
+#   {game_rule: {...}}                                 changes how the game is played, nothing to validate in a list
+# `units` is a list of unit ids or the name of a group in `unit_groups`. A platoon id in a group
+# stands for that platoon's Command squad. Option ids added by doctrines start with `doctrine-`.
+# In an added option: `points` is per unit, `points_per_model` per model; `profile_change` gives
+# characteristic modifiers; `sets_save` / `invulnerable` change saves; `rule` names the doctrine whose
+# text applies; `mandatory: true` means every unit able to take it must take it.
+page: 55
+
+system:
+  id: ig.doctrine.system
+  title: Regimental Doctrines
+  page: 55
+  doctrine_points: 5
+  summary: A regiment using doctrines has five doctrine points. Each doctrine taken uses one. There is no benefit in spending fewer than five.
+  points:
+    - Using doctrines at all makes the ten Restricted Troops entries unavailable, unless each wanted entry is bought back with a doctrine point.
+    - There are four categories - Restricted Troops, Alternate Regimental Organisation, Skills and Drills, Special Equipment.
+    - A doctrine cannot be taken twice and doctrines never stack, unless the doctrine says otherwise. Restricted Troops and Special Equipment may be taken several times, once per troop type or item.
+    - Some doctrines raise the price of the units that use them.
+    - Guard fielded as allies of another army can never use doctrines.
+    - The sample regiments on pp. 58-61 may list more than five doctrines. The Q&A confirms a player fielding one of them gets every doctrine listed.
+    - Colonel Schaeffer's Last Chancers can never be given doctrines.
+  when_used:
+    restricted_units_unavailable: true
+    restricted_units: [priest, techpriest-enginseers, sanctioned-psyker, storm-troopers, ratlings, ogryns, special-weapons-squad, conscript-platoon, rough-rider-squadron, heavy-weapons-platoon]
+
+unit_groups:
+  guard-infantry:
+    title: Guard Infantry
+    page: 55
+    units: [command-platoon, infantry-platoon, heavy-weapons-platoon, anti-tank-squad, fire-support-squad, mortar-squad, special-weapons-squad, hardened-veterans, infantry-squad, remnant-squad, armoured-fist-squad]
+    summary: Every Command squad with its Officer and any attached Advisors, Anti-tank, Fire Support, Mortar and Special Weapons squads, Hardened Veterans, Infantry Platoon squads and Armoured Fist squads.
+    points:
+      - Not included - Conscripts, Storm Troopers (also when taken as Grenadiers), Ogryns, Ratlings, Enginseers, Rough Riders and vehicles.
+      - "Q&A: a per-unit doctrine price covers the squad and any Advisors attached to it."
+      - "Q&A: wherever a doctrine says 'infantry', this definition is meant."
+      - Special Weapons squads count only if the regiment has bought them back.
+
+doctrines:
+  # ------------------------------------------------------------ Restricted Troops (p. 55)
+  - {id: ig.doctrine.restricted.priests, title: "Restricted Troops: Priests", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field Priests.", effects: [{enables_units: [priest]}]}
+  - {id: ig.doctrine.restricted.techpriest-enginseers, title: "Restricted Troops: Techpriest Enginseers", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field Techpriest Enginseers.", effects: [{enables_units: [techpriest-enginseers]}]}
+  - {id: ig.doctrine.restricted.sanctioned-psykers, title: "Restricted Troops: Sanctioned Psykers", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field Sanctioned Psykers.", points: ["Q&A: a Last Chancer specialist may become a Psyker even without this doctrine."], effects: [{enables_units: [sanctioned-psyker]}]}
+  - {id: ig.doctrine.restricted.storm-trooper-squads, title: "Restricted Troops: Storm Trooper squads", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field Storm Trooper squads as Elites.", points: ["Q&A: not needed for the Grenadiers doctrine, which is bought separately."], effects: [{enables_units: [storm-troopers]}]}
+  - {id: ig.doctrine.restricted.ratling-squads, title: "Restricted Troops: Ratling squads", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field a Ratling squad.", effects: [{enables_units: [ratlings]}]}
+  - {id: ig.doctrine.restricted.ogryn-squads, title: "Restricted Troops: Ogryn squads", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field Ogryn squads.", effects: [{enables_units: [ogryns]}]}
+  - {id: ig.doctrine.restricted.special-weapon-squads, title: "Restricted Troops: Special Weapon squads", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The Command Platoon may include Special Weapons Support squads.", effects: [{enables_units: [special-weapons-squad]}]}
+  - {id: ig.doctrine.restricted.conscript-platoons, title: "Restricted Troops: Conscript Platoons", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field Conscript Platoons.", effects: [{enables_units: [conscript-platoon]}]}
+  - {id: ig.doctrine.restricted.rough-rider-squadrons, title: "Restricted Troops: Rough Rider squadrons", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field Rough Rider squadrons.", effects: [{enables_units: [rough-rider-squadron]}]}
+  - {id: ig.doctrine.restricted.heavy-weapon-platoons, title: "Restricted Troops: Heavy Weapon platoons", category: restricted-troops, page: 55, cost: {doctrine_points: 1}, summary: "The regiment may field Heavy Weapons Platoons.", effects: [{enables_units: [heavy-weapons-platoon]}]}
+
+  # ------------------------------------------------------------ Alternate Regimental Organisations (p. 56)
+  - id: ig.doctrine.drop-troops
+    title: Drop Troops
+    category: alternate-organisation
+    page: 56
+    cost: {doctrine_points: 1, points: 0}
+    summary: Guard Infantry units without a Chimera, and Sentinel squadrons, may arrive by Deep Strike when the mission allows it. Everything else deploys normally.
+    excludes: [ig.doctrine.warrior-weapons]
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-drop-troops, kind: skill, who: all, points: 0, rule: ig.doctrine.drop-troops, requires: {"no": transport}}
+      - units: [sentinel-squadron]
+        adds_option: {id: doctrine-drop-troops, kind: skill, who: all, points: 0, rule: ig.doctrine.drop-troops}
+    see_also: [battle.mission-special-rules]
+
+  - id: ig.doctrine.grenadiers
+    title: Grenadiers
+    category: alternate-organisation
+    page: 56
+    cost: {doctrine_points: 1, points: 0}
+    summary: The regiment may include 0-3 Storm Trooper squads as Troops choices. These squads may not buy Deep Strike or Infiltrate.
+    points:
+      - "Q&A: the Storm Trooper squads doctrine is not needed for this, and no Infantry Platoon has to be taken first."
+      - "Q&A: Grenadiers are not Guard Infantry, so no other doctrine (Drop Troops, Light Infantry and so on) can be applied to them."
+    excludes: [ig.doctrine.warrior-weapons]
+    effects:
+      - units: [storm-troopers]
+        slots: [Troops]
+        slot_rules:
+          - {slot: Troops, max: 3, forbid_options: [infiltrate, deep-strike], needs_restricted_doctrine: false}
+
+  - id: ig.doctrine.mechanised
+    title: Mechanised
+    category: alternate-organisation
+    page: 56
+    cost: {doctrine_points: 1, points: "The price of a Chimera for every Guard Infantry unit"}
+    summary: Every Guard Infantry unit must buy a Chimera transport, including those that normally have no such option.
+    excludes: [ig.doctrine.warrior-weapons, ig.doctrine.light-infantry]
+    effects:
+      - units: guard-infantry
+        must_take: {transport: chimera}
+        grants_transport: {unit: chimera, points: 70, note: "For squads with no transport option of their own; the doctrine prints no price, so the usual +70 plus weapons is assumed"}
+
+  # ------------------------------------------------------------ Skills and Drills (pp. 56-57)
+  - id: ig.doctrine.die-hards
+    title: Die-hards
+    category: skills-and-drills
+    page: 56
+    cost: {doctrine_points: 1, points: "+5 per unit"}
+    summary: A unit given this ability ignores the Morale penalties for being outnumbered in close combat.
+    excludes: [ig.doctrine.chem-inhaler]
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-die-hards, kind: skill, who: all, points: 5, rule: ig.doctrine.die-hards}
+      - units: [rough-rider-squadron]
+        adds_option: {id: doctrine-die-hards, kind: skill, who: all, points: 5, rule: ig.doctrine.die-hards}
+    see_also: [morale.outnumbering]
+
+  - id: ig.doctrine.iron-discipline
+    title: Iron Discipline
+    category: skills-and-drills
+    page: 56
+    cost: {doctrine_points: 1, points: "+5 per Officer"}
+    summary: A unit that uses the Leadership of an Officer with this ability for a Morale check or Pinning test ignores the -1 for being under half strength, and may regroup even when below half strength.
+    points:
+      - Bought Officer by Officer, for any Officer in the army.
+      - "Q&A: it is not passed on through a vox-caster or master-vox."
+      - Creed and Kell have it as part of their entry.
+    excludes: [ig.doctrine.chem-inhaler]
+    effects:
+      - units: [command-platoon, infantry-platoon, heavy-weapons-platoon]
+        adds_option: {id: doctrine-iron-discipline, kind: skill, who: {named: Officer}, points: 5, rule: ig.doctrine.iron-discipline}
+    see_also: [morale.morale-check, morale.regroup, ig.officer-leadership]
+
+  - id: ig.doctrine.independent-commissars
+    title: Independent Commissars
+    category: skills-and-drills
+    page: 56
+    cost: {doctrine_points: 1, points: "+10 per Commissar"}
+    summary: Commissars are fielded as independent characters, not as Advisors. One to three of them form a single Elites choice, deployed at the same time but placed and acting separately.
+    points:
+      - An army cannot have Commissars both as an Elites choice and as HQ Advisors.
+      - "Q&A: an independent Commissar who joins a unit still only adds +1 to its leader's Leadership and still executes him on a failed Morale check."
+    effects:
+      - units: [commissar]
+        slots: [Elites]
+        sets: {advisor: false, uses_slot: true, size: {min: 1, max: 3}, points_change_per_model: 10, independent_character: true}
+
+  - id: ig.doctrine.close-order-drill
+    title: Close Order Drill
+    category: skills-and-drills
+    page: 56
+    cost: {doctrine_points: 1, points: 0}
+    summary: While every model of a unit is in base-to-base contact with another, the whole unit has +1 Leadership and +1 Initiative.
+    points:
+      - Only for units of standard Infantry Platoons and Conscript Platoons.
+      - The Leadership bonus counts only when the unit tests on its own Leadership, not when it borrows an Officer's.
+    effects:
+      - game_rule: {units: [infantry-platoon, infantry-squad, remnant-squad, conscript-platoon], condition: all models in base contact, profile_change: {Ld: 1, I: 1}}
+
+  - id: ig.doctrine.hardened-fighters
+    title: Hardened Fighters
+    category: skills-and-drills
+    page: 56
+    cost: {doctrine_points: 1, points: "+15 per Guard Infantry squad; +10 per Sentinel"}
+    summary: The unit's models have +1 Weapon Skill. Sentinels also gain +1 Attack.
+    points:
+      - "Q&A: available to the whole Guard Infantry group, bought squad by squad."
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-hardened-fighters, kind: skill, who: all, points: 15, profile_change: {WS: 1}}
+      - units: [sentinel-squadron]
+        adds_option: {id: doctrine-hardened-fighters, kind: skill, who: all, points_per_model: 10, profile_change: {WS: 1, A: 1}}
+
+  - id: ig.doctrine.jungle-fighters
+    title: Jungle Fighters
+    category: skills-and-drills
+    page: 56
+    cost: {doctrine_points: 1, points: "+10 per unit"}
+    summary: A Guard Infantry unit upgraded to Jungle Fighters fights better in forest and jungle, but swaps flak armour for a 6+ save.
+    points:
+      - Sees 12" through forest or jungle terrain.
+      - Has a 4+ cover save in forest or jungle.
+      - Moves at full speed in forest or jungle.
+      - May Infiltrate if the mission allows it and it deploys in woods or jungle.
+      - A squad that could take a heavy weapon crew but has none may give one Guardsman a heavy flamer for +15 points.
+      - Jungle Fighter units may never include lascannons.
+    excludes: [ig.doctrine.cameleoline, ig.doctrine.carapace-armour]
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-jungle-fighters, kind: skill, who: all, points: 10, sets_save: "6+", rule: ig.doctrine.jungle-fighters, forbid_items: [lascannon]}
+      - units: [command-platoon, infantry-platoon, heavy-weapons-platoon, hardened-veterans, infantry-squad, armoured-fist-squad]
+        adds_option: {id: doctrine-heavy-flamer, kind: swap, who: {models: 1}, takes: [heavy-flamer], points: 15, requires: {option: doctrine-jungle-fighters}, excludes: {option: heavy-weapon-crew}}
+        unclear: true
+        note: "The doctrine says 'any Infantry squad normally able to include a heavy weapon team'; the summary (p. 63) says 'Infantry platoon squad'. The wider reading is used: every Guard Infantry squad that has a heavy weapon crew option."
+
+  - id: ig.doctrine.light-infantry
+    title: Light Infantry
+    category: skills-and-drills
+    page: 57
+    cost: {doctrine_points: 1, points: "+10 per unit"}
+    summary: A Guard Infantry unit with no transport may be made Light Infantry. It rolls an extra dice for moving through difficult terrain and may Infiltrate where the mission allows.
+    points:
+      - A normal Infantry Platoon squad that takes no heavy weapon crew may swap one Guardsman's lasgun for a sniper rifle for +5 points.
+      - "Q&A: if only some squads of a platoon are Light Infantry, those squads deploy as infiltrators and the rest deploy normally."
+    excludes: [ig.doctrine.carapace-armour, ig.doctrine.mechanised]
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-light-infantry, kind: skill, who: all, points: 10, rules: [usr.infiltrate, usr.move-through-cover], requires: {"no": transport}}
+      - units: [infantry-squad, remnant-squad]
+        adds_option: {id: doctrine-sniper-rifle, kind: swap, who: {models: 1}, gives_up: [lasgun], takes: [sniper-rifle], points: 5, requires: {option: doctrine-light-infantry}, excludes: {option: heavy-weapon-crew}}
+    see_also: [usr.infiltrate, usr.move-through-cover]
+
+  - id: ig.doctrine.sharpshooters
+    title: Sharpshooters
+    category: skills-and-drills
+    page: 57
+    cost: {doctrine_points: 1, points: "10 per unit"}
+    summary: Each BS 3 model in the unit may re-roll shooting rolls to hit of 1. No dice is re-rolled twice.
+    points:
+      - For any Guard Infantry unit with at least one BS 3 model.
+      - No effect on plasma weapons or sniper rifles.
+      - "Q&A: when rapid firing, every 1 rolled may be re-rolled once."
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-sharpshooters, kind: skill, who: all, points: 10, rule: ig.doctrine.sharpshooters, requires: {model_with: {BS: 3}}}
+    see_also: [core.re-rolls]
+
+  - id: ig.doctrine.xeno-fighters
+    title: Xeno-fighters
+    category: skills-and-drills
+    page: 57
+    cost: {doctrine_points: 1, points: "+5 per infantry unit or Sentinel"}
+    summary: The regiment names one enemy - Orks, Eldar (including Dark Eldar) or Tyranids. In close combat against models of that race that have a Weapon Skill, upgraded units hit on 3+ whatever the Weapon Skills.
+    points:
+      - No benefit against independent characters or monstrous creatures.
+      - The chosen race must be shown on the models with trophies or standards, and may not be changed to suit the next opponent.
+    choice: {one_of: [Orks, Eldar, Tyranids], scope: army, note: "Eldar includes Dark Eldar"}
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-xeno-fighters, kind: skill, who: all, points: 5, rule: ig.doctrine.xeno-fighters}
+      - units: [sentinel-squadron]
+        adds_option: {id: doctrine-xeno-fighters, kind: skill, who: all, points_per_model: 5, rule: ig.doctrine.xeno-fighters}
+    see_also: [assault.to-hit]
+
+  - id: ig.doctrine.veterans
+    title: Veterans
+    category: skills-and-drills
+    page: 57
+    cost: {doctrine_points: 1, points: 0}
+    summary: The 0-1 limit on Hardened Veterans does not apply to this regiment.
+    effects:
+      - {units: [hardened-veterans], removes_limit: true}
+
+  # ------------------------------------------------------------ Special Equipment (p. 57)
+  # One doctrine point per item. Each item must be given to every unit able to have it, except that
+  # an item Rough Riders can use may be given to the Rough Riders alone.
+  - id: ig.doctrine.chem-inhaler
+    title: "Special Equipment: Chem-inhaler"
+    category: special-equipment
+    page: 57
+    cost: {doctrine_points: 1, points: "+10 per unit"}
+    summary: The unit takes Morale checks, Leadership tests and Pinning tests with no negative modifiers. If it fails the Morale check for 25% shooting casualties it is pinned and does not fall back.
+    points:
+      - "Q&A: for Guard Infantry units, like the other items."
+    excludes: [ig.doctrine.iron-discipline, ig.doctrine.die-hards]
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-chem-inhaler, kind: add, who: all, points: 10, mandatory: true, rule: ig.doctrine.chem-inhaler}
+    see_also: [morale.morale-check, shooting.casualty-morale]
+
+  - id: ig.doctrine.cameleoline
+    title: "Special Equipment: Cameleoline"
+    category: special-equipment
+    page: 57
+    cost: {doctrine_points: 1, points: "+10 per unit"}
+    summary: A Guard Infantry unit adds 1 to any cover save it is already entitled to.
+    excludes: [ig.doctrine.jungle-fighters]
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-cameleoline, kind: add, who: all, points: 10, mandatory: true, rule: ig.doctrine.cameleoline}
+    see_also: [shooting.cover-saves]
+
+  - id: ig.doctrine.carapace-armour
+    title: "Special Equipment: Carapace armour"
+    category: special-equipment
+    page: 57
+    cost: {doctrine_points: 1, points: "+20 per unit"}
+    summary: Guard Infantry units and Rough Rider squadrons improve their armour save from 5+ to 4+.
+    excludes: [ig.doctrine.light-infantry, ig.doctrine.jungle-fighters]
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-carapace-armour, kind: add, who: all, points: 20, mandatory: true, mandatory_unless: rough-riders-only, sets_save: "4+"}
+      - units: [rough-rider-squadron]
+        adds_option: {id: doctrine-carapace-armour, kind: add, who: all, points: 20, mandatory: true, sets_save: "4+"}
+
+  - id: ig.doctrine.cyber-enhancement
+    title: "Special Equipment: Cyber-enhancement"
+    category: special-equipment
+    page: 57
+    cost: {doctrine_points: 1, points: "+20 per unit"}
+    summary: Guard Infantry units and Rough Rider units gain a 6+ invulnerable save.
+    effects:
+      - units: guard-infantry
+        adds_option: {id: doctrine-cyber-enhancement, kind: add, who: all, points: 20, mandatory: true, mandatory_unless: rough-riders-only, invulnerable: "6+"}
+      - units: [rough-rider-squadron]
+        adds_option: {id: doctrine-cyber-enhancement, kind: add, who: all, points: 20, mandatory: true, invulnerable: "6+"}
+    see_also: [shooting.invulnerable-saves]
+
+  - id: ig.doctrine.warrior-weapons
+    title: "Special Equipment: Warrior Weapons"
+    category: special-equipment
+    page: 57
+    cost: {doctrine_points: 1, points: "+2 per model"}
+    summary: Every model normally armed with a lasgun, and with no access to the Armoury, replaces it with a laspistol and close combat weapon, or with a pair of close combat weapons.
+    points:
+      - "Q&A: a squad first upgrades lasguns to its special and heavy weapons; every lasgun left over is then replaced."
+    excludes: [ig.doctrine.drop-troops, ig.doctrine.mechanised, ig.doctrine.grenadiers]
+    effects:
+      - units: all
+        adds_option:
+          id: doctrine-warrior-weapons
+          kind: swap
+          who: all
+          mandatory: true
+          applies_to: Models carrying a lasgun that have no Armoury access
+          gives_up: [lasgun]
+          points_per_model: 2
+          choices: [{items: [laspistol, close-combat-weapon], points: 2}, {items: [close-combat-weapon, close-combat-weapon], points: 2}]
+
+# Sample regiments (pp. 58-61). The preferred weapons are background guidance, not rules.
+# A player fielding one of these regiments uses every doctrine listed, even where there are more than five (Q&A).
+sample_regiments:
+  - {id: cadian-shock-troops, name: Cadian Shock Troops, page: 58, preferred_special_weapon: grenade-launcher, preferred_heavy_weapon: autocannon,
+     doctrines: [ig.doctrine.grenadiers, ig.doctrine.restricted.sanctioned-psykers, ig.doctrine.restricted.special-weapon-squads, ig.doctrine.restricted.storm-trooper-squads, ig.doctrine.iron-discipline, ig.doctrine.sharpshooters, ig.doctrine.restricted.conscript-platoons]}
+  - {id: valhallan-ice-warriors, name: Valhallan Ice Warriors, page: 58, preferred_special_weapon: flamer, preferred_heavy_weapon: mortar,
+     doctrines: [ig.doctrine.restricted.heavy-weapon-platoons, ig.doctrine.restricted.priests, ig.doctrine.restricted.conscript-platoons, ig.doctrine.xeno-fighters, ig.doctrine.close-order-drill, ig.doctrine.veterans], xeno_fighters: Orks}
+  - {id: tallarn-desert-raiders, name: Tallarn Desert Raiders, page: 58, preferred_special_weapon: plasma-gun, preferred_heavy_weapon: missile-launcher,
+     doctrines: [ig.doctrine.restricted.priests, ig.doctrine.hardened-fighters, ig.doctrine.restricted.rough-rider-squadrons, ig.doctrine.light-infantry, ig.doctrine.sharpshooters]}
+  - {id: mordian-iron-guard, name: Mordian Iron Guard, page: 59, preferred_special_weapon: grenade-launcher, preferred_heavy_weapon: lascannon,
+     doctrines: [ig.doctrine.restricted.sanctioned-psykers, ig.doctrine.restricted.ratling-squads, ig.doctrine.restricted.heavy-weapon-platoons, ig.doctrine.sharpshooters, ig.doctrine.close-order-drill, ig.doctrine.die-hards]}
+  - {id: armageddon-steel-legions, name: Armageddon Steel Legions, page: 59, preferred_special_weapon: grenade-launcher, preferred_heavy_weapon: missile-launcher,
+     doctrines: [ig.doctrine.mechanised, ig.doctrine.restricted.storm-trooper-squads, ig.doctrine.xeno-fighters, ig.doctrine.restricted.ratling-squads, ig.doctrine.restricted.conscript-platoons], xeno_fighters: Orks}
+  - {id: tanith-first-and-only, name: Tanith First & Only, page: 59, preferred_special_weapon: flamer, preferred_heavy_weapon: missile-launcher,
+     doctrines: [ig.doctrine.light-infantry, ig.doctrine.restricted.priests, ig.doctrine.sharpshooters, ig.doctrine.veterans, ig.doctrine.hardened-fighters, ig.doctrine.independent-commissars, ig.doctrine.cameleoline]}
+  - {id: catachan-jungle-fighters, name: Catachan Jungle Fighters, page: 60, preferred_special_weapon: flamer, preferred_heavy_weapon: heavy-bolter,
+     doctrines: [ig.doctrine.veterans, ig.doctrine.jungle-fighters, ig.doctrine.hardened-fighters, ig.doctrine.restricted.special-weapon-squads, ig.doctrine.restricted.ogryn-squads]}
+  - {id: savlar-chem-dogs, name: Savlar Chem-Dogs, page: 60, preferred_special_weapon: flamer, preferred_heavy_weapon: heavy-bolter,
+     doctrines: [ig.doctrine.restricted.rough-rider-squadrons, ig.doctrine.restricted.ogryn-squads, ig.doctrine.chem-inhaler, ig.doctrine.light-infantry, ig.doctrine.xeno-fighters], xeno_fighters: Orks}
+  - {id: terrax-guard, name: Terrax Guard, page: 60, preferred_special_weapon: meltagun, preferred_heavy_weapon: lascannon,
+     doctrines: [ig.doctrine.independent-commissars, ig.doctrine.carapace-armour, ig.doctrine.close-order-drill, ig.doctrine.grenadiers, ig.doctrine.restricted.storm-trooper-squads]}
+  - {id: harakoni-warhawks, name: Harakoni Warhawks, page: 61, preferred_special_weapon: plasma-gun, preferred_heavy_weapon: heavy-bolter,
+     doctrines: [ig.doctrine.drop-troops, ig.doctrine.restricted.storm-trooper-squads, ig.doctrine.carapace-armour, ig.doctrine.restricted.heavy-weapon-platoons, ig.doctrine.restricted.special-weapon-squads]}
+  - {id: death-korps-of-krieg, name: Death Korps of Krieg, page: 61, preferred_special_weapon: meltagun, preferred_heavy_weapon: heavy-bolter,
+     doctrines: [ig.doctrine.restricted.rough-rider-squadrons, ig.doctrine.iron-discipline, ig.doctrine.die-hards, ig.doctrine.hardened-fighters, ig.doctrine.restricted.storm-trooper-squads, ig.doctrine.restricted.heavy-weapon-platoons]}
+  - {id: kanak-skull-takers, name: Kanak Skull Takers, page: 61, preferred_special_weapon: flamer, preferred_heavy_weapon: null, preferred_heavy_weapon_text: rarely used,
+     doctrines: [ig.doctrine.warrior-weapons, ig.doctrine.restricted.ogryn-squads, ig.doctrine.hardened-fighters, ig.doctrine.restricted.rough-rider-squadrons, ig.doctrine.die-hards]}

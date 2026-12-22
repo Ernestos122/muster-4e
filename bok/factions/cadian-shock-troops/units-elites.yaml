@@ -1,0 +1,19 @@
+# Cadian Shock Troops Elites (Codex Eye of Terror, p. 37). The book prints no Elites entry of its own:
+# Hardened Veterans are the parent unit unchanged (no entry needed) and Elites Kasrkin are the parent
+# Storm Troopers under another name.
+units:
+  - id: kasrkin-storm-troopers
+    name: Kasrkin Squad (Storm Trooper entry)
+    printed_name: Kasrkin Squads
+    slot: Elites
+    page: 37
+    inherits: storm-troopers
+    replaces_parent: true
+    changes:
+      name: Kasrkin Squad
+      options_added:
+        - {id: sharpshooters, kind: skill, who: all, takes: [sharpshooters], points: 10, points_basis: squad, rule: cad.sharpshooters, note: "No effect: the squad is BS 4"}
+      rules_added: [cad.kasrkin]
+    notes:
+      - Profiles, price, size, options, Infiltrate and Deep Strike are exactly the parent Storm Troopers entry.
+      - Up to three further Kasrkin squads may be taken as Troops with the cheaper entry printed in this book (kasrkin-squad).

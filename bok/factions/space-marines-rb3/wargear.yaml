@@ -1,0 +1,30 @@
+# Items named in the unit entries of the 3rd edition rulebook Space Marine list (printed pp. 168-180).
+# The list has no wargear section; each line records what the entry itself says.
+items:
+  - {id: frag-grenades, name: Frag grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: melta-bombs, name: Melta bombs, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: jump-pack, name: Jump pack, summary: "The squad moves as jump infantry.", see_also: [unit-types.jump-infantry]}
+  - {id: terminator-armour, name: Terminator armour, page: 170, summary: "2+ save. Replaces all of the character's weapons with a storm bolter and power fist (Librarian: force weapon; Chaplain: crozius arcanum and rosarius). Only if the army includes a Terminator squad."}
+  - {id: force-weapon, name: Force weapon, page: 171, summary: "Counts as a power sword or axe in this list."}
+  - {id: crozius-arcanum, name: Crozius arcanum, page: 171, summary: "Counts as a power axe."}
+  - {id: rosarius, name: Rosarius, page: 171, summary: "4+ Invulnerable save."}
+  - {id: space-marine-bike, name: Space Marine bike, page: 171, summary: "Chaplain only, +25, if the army includes Space Marine bikes: Toughness 5, and all weapons are replaced by twin-linked bolters, crozius arcanum and rosarius. Not with Terminator armour."}
+  - {id: twin-linked-bolters, name: Twin-linked bolters, summary: "Bike-mounted.", see_also: [weapons.twin-linked]}
+  - {id: servo-arm, name: Servo-arm, page: 172, summary: "Counts as a power fist."}
+  - {id: company-standard, name: Company standard, page: 172, summary: "Any Space Marine unit with a model within 6 inches of the Standard Bearer adds +1 to its assault result. Only +1 in a multiple combat, however many units are involved."}
+  - {id: storm-shield, name: Storm shield, page: 173, summary: "4+ Invulnerable save."}
+  - {id: thunder-hammer, name: Thunder hammer, page: 173, summary: "Counts as a power fist."}
+  - {id: lightning-claws-pair, name: Pair of lightning claws, page: 173, summary: "Count as power fists in this list."}
+  - {id: chainfist, name: Chainfist, page: 173, summary: "Counts as a power fist."}
+  - {id: power-sword, name: Power sword, summary: "A power weapon."}
+  - {id: cyclone-missile-launcher, name: Cyclone missile launcher, page: 173, summary: "Counts as a missile launcher."}
+  - {id: smoke-launchers, name: Smoke launchers, summary: "Vehicle upgrade, +3 points.", see_also: [vehicles.smoke-launchers]}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 179, summary: "Gives the Dreadnought its bracketed Strength of 10. The left arm's weapon has a built-in storm bolter."}
+  - {id: twin-linked-heavy-bolter, name: Twin-linked heavy bolter, see_also: [weapons.twin-linked]}
+  - {id: twin-linked-lascannon, name: Twin-linked lascannon, see_also: [weapons.twin-linked]}
+  - {id: twin-linked-autocannon, name: Twin-linked autocannon, see_also: [weapons.twin-linked]}
+  - {id: twin-linked-plasma-guns, name: Twin-linked plasma guns, see_also: [weapons.twin-linked]}
+psychic:
+  - {id: smite, name: Smite, page: 171, summary: "Used in the Librarian's own Shooting phase as a weapon: roll to hit; 12 inches, Strength 4, AP 2, Assault 1 Blast."}
+  - {id: storm-of-destruction, name: Storm of Destruction, page: 171, summary: "Used in the Assault phase: the Librarian re-rolls his missed attacks for that turn."}

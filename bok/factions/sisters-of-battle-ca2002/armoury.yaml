@@ -1,0 +1,71 @@
+# Ministorum Armoury (Chapter Approved 2002, printed p. 9). Prices read from the page image at 190 dpi.
+# `only:` records the restriction printed in brackets under the item or in the two footnotes.
+page: 9
+rules:
+  max_weapons: 2                   # two single-handed, or one single-handed and one two-handed
+  max_two_handed: 1
+  wargear_points_cap: 100          # per model
+  wargear_points_cap_exceptions:
+    - {who: [Preacher, Redemptor Priest], cap: 25}
+  no_duplicate_items: true
+  must_be_modelled: true
+  notes:
+    - A character who already carries weapons (a Veteran Sister Superior, for example) may replace or add to them within the same limits.
+    - Only a Canoness, Celestian Superior or Veteran Sister Superior may pick from the Sisters of Battle Wargear list.
+    - A Praesidium Protectiva is carried in one hand and counts as a single-handed weapon (footnote i).
+    - Only the 15-point master-crafting upgrade counts toward the wargear cap, not the weapon it is applied to (p. 7).
+    - "A Sacred Banner of the Order Militant needs an army of 2,000 points or more and may be carried only by the Standard Bearer of the Canoness' Celestian Bodyguard (footnote ii)."
+  who_has_access:                  # from the unit entries and the armoury text
+    - Canoness, Celestian Superior
+    - "Banner Bearer, Imagifer, Sister Hospitaller, Sister Famulous and Sister Dialogus of a Celestian Bodyguard"
+    - "Confessor, Missionary; Preacher and Redemptor Priest (25 points of wargear)"
+    - "Veteran Sister Superior (by the armoury text; see judgement_calls in faction.yaml)"
+
+single_handed_weapons:
+  - {id: blade-of-admonition, name: Blade of Admonition, points: 15}
+  - {id: bolt-pistol, name: Bolt pistol, points: 1}
+  - {id: brazier-of-holy-fire, name: Brazier of Holy Fire, points: 15}
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: plasma-pistol, name: Plasma pistol, points: 10}
+  - {id: power-weapon, name: Power weapon, points: 10}
+  - {id: praesidium-protectiva, name: Praesidium Protectiva, points: 15, only: independent-characters, footnote: i}
+
+two_handed_weapons:
+  - {id: axe-of-retribution, name: Axe of Retribution, points: 20}
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: combi-flamer, name: "Combi-weapon: bolter-flamer", points: 10}
+  - {id: combi-grenade-launcher, name: "Combi-weapon: bolter-grenade launcher", points: 10}
+  - {id: combi-plasma-gun, name: "Combi-weapon: bolter-plasma gun", points: 15}
+  - {id: combi-meltagun, name: "Combi-weapon: bolter-meltagun", points: 15}
+  - {id: flail-of-chastisement, name: Flail of Chastisement, points: 10}
+
+wargear:
+  - {id: bionics, name: Bionics, points: 10}
+  - {id: book-of-st-lucius, name: Book of St Lucius, points: 10}
+  - {id: carapace-armour, name: Carapace Armour (Save 4+), points: 10}
+  - {id: flak-armour, name: Flak Armour (Save 5+), points: 3}
+  - {id: frag-grenades, name: Frag grenades, points: 1}
+  - {id: rosarius, name: Rosarius, points: 25}
+  - {id: krak-grenades, name: Krak grenades, points: 2}
+  - {id: holy-censer, name: Holy Censer, points: 20, only: imagifer-or-independent-characters}
+  - {id: litanies-of-faith, name: Litanies of Faith, points: 25}
+  - {id: master-crafted-weapon, name: Master-crafted weapon, points: 15}
+  - {id: medicus-ministorum, name: Medicus Ministorum, points: 20, only: sisters-hospitaller}
+  - {id: melta-bombs, name: Melta bombs, points: 5}
+  - {id: purity-seals, name: Purity seals, points: 5}
+  - {id: simulacrum-imperialis, name: Simulacrum Imperialis, points: 50, only: imagifer-or-independent-characters}
+
+sisters_of_battle_wargear:         # Canoness, Celestian Superior and Veteran Sister Superior only
+  - {id: cloak-of-st-aspira, name: Cloak of St Aspira, points: 20, only: independent-characters}
+  - {id: jump-pack, name: Jump pack, points: 10, only: independent-characters}
+  - {id: sacred-banner-of-the-order-militant, name: Sacred Banner of the Order Militant, points: 60, only: canoness-bodyguard-standard-bearer, min_army_points: 2000, footnote: ii}
+  - {id: sacred-standard, name: Sacred Standard, points: 20, only: banner-bearer}
+
+vehicle_upgrades:                  # only those named in the vehicle's own entry; no duplicates on one vehicle
+  - {id: dozer-blade, name: Dozer blade, points: 5}
+  - {id: extra-armour, name: Extra armour, points: 5}
+  - {id: holy-icon, name: Holy icon, points: 10}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, points: 10}
+  - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, points: 6}
+  - {id: searchlight, name: Searchlight, points: 1}
+  - {id: smoke-launchers, name: Smoke launchers, points: 3}

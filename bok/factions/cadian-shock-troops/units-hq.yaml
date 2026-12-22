@@ -1,0 +1,101 @@
+# Cadian Shock Troops HQ (Codex Eye of Terror, pp. 37-39). Numbers read from the page images
+# (150 dpi; tables and option lines re-read at 220 dpi).
+# The Command Platoon, its heavy weapon squads and the Commissar are the parent entries
+# (../imperial-guard-3e/units-hq.yaml); see that file for the extra fields used (squad_points, sub_unit_of,
+# uses_slot, advisor, points_basis, included).
+_guardsman: &guardsman {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+", printed: {points: "-"}}
+units:
+  - id: command-platoon
+    name: Command Platoon
+    title: "Command Platoon (Codex Eye of Terror)"
+    slot: HQ
+    limit: "1"
+    page: 37
+    inherits: command-platoon
+    replaces_parent: true
+    changes:
+      options_added:
+        - {id: iron-discipline, kind: skill, who: {named: Officer}, takes: [iron-discipline], points: 5, rule: cad.iron-discipline}
+        - {id: sharpshooters, kind: skill, who: all, takes: [sharpshooters], points: 10, points_basis: squad, rule: cad.sharpshooters}
+      platoon:
+        sub_units_total: {min: 0, max: 5, counts: [anti-tank-squad, fire-support-squad, mortar-squad, special-weapons-squad]}
+        sub_units_added:
+          - {unit: special-weapons-squad, min: 0, max: 2}
+      rules_added: [cad.iron-discipline, cad.special-weapon-squads, cad.psyker-advisors]
+    notes:
+      - Up to two Special Weapons squads may be among the platoon's five support squads.
+      - The first Sanctioned Psyker in the army must join the Command HQ, as the first Commissar must.
+      - If the Command Platoon has a Chimera, Creed and Kell may take it over (see ursarkar-creed).
+      - Everything else - profiles, prices, options, the parent's three kinds of heavy weapon squad - is as Codex Imperial Guard.
+
+  - id: special-weapons-squad
+    name: Cadian Special Weapons Squad
+    slot: HQ
+    sub_unit_of: [command-platoon]
+    limit: "0-2"
+    slot_note: Bought only as part of the Command Platoon (0-2, counted among its 0-5 support squads); never a choice by itself.
+    page: 39
+    unit_type: infantry
+    squad_points: 35
+    profiles:
+      - *guardsman
+    size: {min: 6, max: 6, text: "Six Guardsmen. 35 points for the squad, plus weapons"}
+    equipment: [lasgun]
+    equipment_note: "Each model has a lasgun, or a laspistol and close combat weapon."
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points: 6, points_basis: squad}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points: 12, points_basis: squad}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points: 24, points_basis: squad}
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        gives_up: [lasgun]
+        gives_up_note: The model's whole weaponry - lasgun, or laspistol and close combat weapon.
+        choices:
+          - {item: meltagun, points: 15}
+          - {item: flamer, points: 9}
+          - {item: grenade-launcher, points: 12}
+          - {item: sniper-rifle, points: 10}
+          - {item: demolition-charge, points: 10, max_per_unit: 1}
+      - {id: sharpshooters, kind: skill, who: all, takes: [sharpshooters], points: 10, points_basis: squad, rule: cad.sharpshooters}
+    rules: [ig3.command-platoons, cad.special-weapon-squads, cad.demolition-charges]
+    unit_rules:
+      - id: cad.demolition-charges
+        title: Demolition Charges
+        page: 37
+        summary: A one-shot thrown charge with a 6" range, Strength 8 and AP 2, resolved as an ordnance attack. A unit may use only one in a turn, and a squad may carry only one.
+        points:
+          - The thrower may move and still throw it that turn.
+          - Place the ordnance blast marker, then roll for scatter.
+          - "Afterwards replace the thrower with a model armed with a lasgun, or a laspistol and close combat weapon; with no such model available he is removed."
+        see_also: [weapons.ordnance, core.scatter]
+    notes:
+      - "The grenade line reads 'frag at +6, krak at +12 or melta bombs at +24'; they are recorded as three separate squad purchases, and the 'or' could be read as one of the three only."
+      - The grenade prices are for the whole squad (1, 2 and 4 points a head).
+      - Sharpshooters does nothing for a model firing a sniper rifle.
+      - No comm-link, Veteran Sergeant or transport option is printed.
+
+  # ------------------------------------------------------------------ Advisors (cad.psyker-advisors)
+  - id: sanctioned-psyker
+    name: Sanctioned Psyker
+    title: "Sanctioned Psyker (Codex Eye of Terror)"
+    slot: HQ
+    uses_slot: false
+    advisor: true
+    limit: "0-5"
+    page: 38
+    unit_type: infantry
+    profiles:
+      - {name: Sanctioned Psyker, points: 12, WS: 2, BS: 2, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 1, text: "Each Psyker is bought singly and joins a separate unit"}
+    equipment: [laspistol, close-combat-weapon]
+    options:
+      - {id: armoury, kind: armoury, who: all, officers_only_items: false, wargear_points_cap: 50, note: "The 50-point cap is the parent Armoury's; this book prints no figure"}
+      - {id: psychic-power, kind: psychic, text: "One power rolled at random on the Sanctioned Psyker table (psychic.yaml). No cost.", random: D6}
+    rules: [cad.sanctioned-psykers, cad.psyker-advisors, cad.its-for-your-own-good, characters.psychic-powers, characters.perils]
+    notes:
+      - Up to five in the army. They are not HQ choices and come on top of the normal HQ allowance.
+      - "Order of assignment: the Command HQ first, then Platoon HQ squads, then Infantry Platoon squads, Armoured Fist squads and Kasrkin squads."
+      - He is not an Officer.
+      - A Commissar in the same unit executes him if he suffers Perils of the Warp.

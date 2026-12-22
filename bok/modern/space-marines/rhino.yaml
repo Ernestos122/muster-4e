@@ -1,0 +1,23 @@
+id: rhino
+name: Rhino
+source_url: https://wahapedia.ru/wh40k11ed/factions/space-marines/Rhino
+retrieved: 2026-12-22
+period_match: {list: space-marines, unit: rhino}
+anchor: true
+stats: {M: 12, T: 9, Sv: "3+", W: 10, Ld: "6+", OC: 2, Inv: null}
+composition: {size: 1}
+points: [{models: 1, points: 75}, {note: "fourth and later units cost 85"}]
+ranged:
+  - [storm bolter, 24, 2, "3+", 5, -1, 1, [Rapid Fire 2]]
+  - [hunter-killer missile, 48, 1, "2+", 14, -3, "D3+3", [One Shot]]
+melee:
+  - [armoured tracks, 3, "4+", 6, 0, 1, []]
+transport: {capacity: 12, carries: "power-armoured infantry; not Gravis, jump pack or Terminator models"}
+options:
+  - May take one hunter-killer missile.
+abilities:
+  - {name: Deadly Demise D3, kind: core}
+  - {name: Firing Deck 2, kind: core}
+  - {name: Veiling Smoke, does: "Cheaper and unrestricted use of the smoke stratagem."}
+  - {name: Combat Doctrines, kind: army-rule}
+keywords: [Vehicle, Dedicated Transport, Transport, Smoke, Imperium]

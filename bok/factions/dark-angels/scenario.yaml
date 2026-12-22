@@ -1,0 +1,27 @@
+# Death by Moonlight - the second assault on Koth Ridge (Codex Dark Angels, p. 22). Plain-words summary.
+# A one-off scenario; it cannot be generated from the mission charts. Written for Dark Angels against Orks,
+# but other armies may stand in for either side.
+scenario:
+  id: da.death-by-moonlight
+  name: Death by Moonlight
+  page: 22
+  attacker: Orks
+  defender: Dark Angels
+  force_organisation: "'Breakthrough' charts from the 3rd edition rulebook: Orks attack, Dark Angels defend"
+  table: "5' x 4' at least. A ridge of hills across the middle; otherwise fairly open with rocky outcrops, low hills and ruins"
+  restrictions:
+    - The Dark Angels may not include a Master or Grand Master.
+    - The Orks may include Nazdreg if the player has his rules.
+    - Ork vehicles are limited to Dreadnoughts, Buggies and Trukks; no looted Imperial vehicles.
+  setup:
+    - Dark Angels set up first, anywhere within 6" of the centre line.
+    - Orks set up second. Orks on foot deploy between their own table edge and a line 2D6+6" from the centre line.
+    - Ork vehicles, Dreadnoughts, warbikes, Boar Boyz and support weapons move on in the first Ork turn, from the Ork edge and at least 12" from the table sides.
+  special_rules:
+    - Hidden Set-Up, Random Game Length and Night Fighting.
+    - "Foxholes: defenders placed in the open count as in cover with a 5+ save until any model in the unit moves; the whole unit then loses it."
+  game_length: The Dark Angels take the first turn. Random number of turns.
+  victory: The Orks win if a straight line can be drawn from their table edge to the Dark Angels' edge that passes within 8" of at least one Ork model and not within 8" of any enemy model. Otherwise the Dark Angels win.
+  large_games: The Dark Angels player may add an Imperial Guard detachment for a very large game.
+  see_also: [battle.mission-special-rules]
+  note: Breakthrough charts and Hidden Set-Up are 3rd edition rulebook material not in the 4th edition core rules.

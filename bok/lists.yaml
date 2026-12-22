@@ -1,0 +1,75 @@
+# Registry of army lists. Every source book is its own list (one folder under
+# factions/). `family` groups lists of the same army; when a unit name appears in
+# more than one list of a family, each version gets the source in its title
+# (scripts/versions.py writes the titles and versions.yaml).
+lists:
+  space-marines:        {family: space-marines, source_label: "Codex Space Marines 4th ed."}
+  space-marines-3e:     {family: space-marines, source_label: "Codex Space Marines 3rd ed."}
+  space-wolves:         {family: space-marines, source_label: "Codex Space Wolves"}
+  space-marines-rb3:    {family: space-marines, source_label: "3rd ed. rulebook list"}
+  blood-angels:         {family: space-marines, source_label: "Codex Blood Angels"}
+  dark-angels:          {family: space-marines, source_label: "Codex Dark Angels"}
+  dark-angels-update:   {family: space-marines, source_label: "Chapter Approved update"}
+  eldar:                {family: eldar, source_label: "Codex Eldar 3rd ed."}
+  eldar-4e:             {family: eldar, source_label: "Codex Eldar 4th ed."}
+  eldar-rb3:            {family: eldar, source_label: "3rd ed. rulebook list"}
+  craftworld-eldar:     {family: eldar, source_label: "Codex Craftworld Eldar"}
+  daemonhunters:        {family: inquisition, source_label: "Codex Daemonhunters"}
+  witch-hunters:        {family: inquisition, source_label: "Codex Witch Hunters"}
+  assassins:            {family: inquisition, source_label: "Codex Assassins"}
+  sisters-of-battle-rb3: {family: inquisition, source_label: "3rd ed. rulebook list (Sisters of Battle)"}
+  heroes-of-the-imperium-rb3: {family: inquisition, source_label: "3rd ed. rulebook list (Heroes of the Imperium)"}
+  imperial-guard:       {family: imperial-guard, source_label: "Codex Imperial Guard 2003"}
+  imperial-guard-3e:    {family: imperial-guard, source_label: "Codex Imperial Guard 1999"}
+  imperial-guard-rb3:   {family: imperial-guard, source_label: "3rd ed. rulebook list"}
+  chaos-space-marines:  {family: chaos-space-marines, source_label: "Codex Chaos Space Marines 2002"}
+  chaos-space-marines-3e: {family: chaos-space-marines, source_label: "Codex Chaos Space Marines 1999"}
+  chaos-space-marines-rb3: {family: chaos-space-marines, source_label: "3rd ed. rulebook list"}
+  orks:                 {family: orks, source_label: "Codex Orks 3rd ed."}
+  orks-rb3:             {family: orks, source_label: "3rd ed. rulebook list"}
+  tyranids:             {family: tyranids, source_label: "Codex Tyranids 3rd ed."}
+  tyranids-rb3:         {family: tyranids, source_label: "3rd ed. rulebook list"}
+  necrons:              {family: necrons, source_label: "Codex Necrons"}
+  tau-empire:           {family: tau, source_label: "Codex Tau Empire"}
+  dark-eldar:           {family: dark-eldar, source_label: "Codex Dark Eldar 1st printing"}
+  dark-eldar-rb3:       {family: dark-eldar, source_label: "3rd ed. rulebook list"}
+  dark-eldar-2e: {family: dark-eldar, source_label: "Codex Dark Eldar 2nd printing"}
+  black-templars: {family: space-marines, source_label: "Codex Armageddon"}
+  salamanders: {family: space-marines, source_label: "Codex Armageddon"}
+  steel-legion: {family: imperial-guard, source_label: "Codex Armageddon"}
+  speed-freeks: {family: orks, source_label: "Codex Armageddon"}
+  thirteenth-company: {family: space-marines, source_label: "Codex Eye of Terror"}
+  cadian-shock-troops: {family: imperial-guard, source_label: "Codex Eye of Terror"}
+  lost-and-the-damned: {family: chaos-space-marines, source_label: "Codex Eye of Terror"}
+  ulthwe-strike-force: {family: eldar, source_label: "Codex Eye of Terror"}
+  catachans: {family: imperial-guard, source_label: "Codex Catachans"}
+  feral-orks: {family: orks, source_label: "Chapter Approved Feral Orks list"}
+  harlequins: {family: eldar, source_label: "Harlequins list"}
+  genestealer-cult: {family: tyranids, source_label: "Citadel Journal 40"}
+  genestealer-invasion-force: {family: tyranids, source_label: "Citadel Journal 41"}
+  sisters-of-battle-ca2002: {family: inquisition, source_label: "Chapter Approved 2002"}
+  armoured-company-ca2002: {family: imperial-guard, source_label: "Chapter Approved 2002"}
+  necrons-ca2002: {family: necrons, source_label: "Chapter Approved 2002"}
+  kroot-mercenaries-ca2003: {family: tau, source_label: "Chapter Approved 2003"}
+  armageddon-ork-hunters: {family: imperial-guard, source_label: "Chapter Approved 2003"}
+  death-korps-of-krieg-ca2003: {family: imperial-guard, source_label: "Chapter Approved 2003"}
+  savlar-chem-dogs: {family: imperial-guard, source_label: "Chapter Approved 2003"}
+  elysian-drop-troops-ca2003: {family: imperial-guard, source_label: "Chapter Approved 2003"}
+  cityfight-guard-ca2003: {family: imperial-guard, source_label: "Chapter Approved 2003"}
+  tanith-first-and-only: {family: imperial-guard, source_label: "Chapter Approved 2003"}
+  tyranid-seeding-swarm-ca2003: {family: tyranids, source_label: "Chapter Approved 2003"}
+  deathwatch-ca2003: {family: space-marines, source_label: "Chapter Approved 2003"}
+  feral-orks-ca2003: {family: orks, source_label: "Chapter Approved 2003"}
+  armoured-company-ca2004: {family: imperial-guard, source_label: "Chapter Approved 2004"}
+  kroot-mercenaries-ca2004: {family: tau, source_label: "Chapter Approved 2004"}
+  cursed-founding: {family: space-marines, source_label: "Chapter Approved 2004"}
+  feral-orks-ca2004: {family: orks, source_label: "Chapter Approved 2004"}
+  orks-4e: {family: orks, source_label: "Codex Orks 4th ed."}
+  tyranids-4e: {family: tyranids, source_label: "Codex Tyranids 4th ed."}
+  chaos-space-marines-4e: {family: chaos-space-marines, source_label: "Codex Chaos Space Marines 4th ed."}
+  chaos-daemons-4e: {family: chaos-daemons, source_label: "Codex Chaos Daemons"}
+  dark-angels-4e: {family: space-marines, source_label: "Codex Dark Angels 4th ed."}
+  black-templars-4e: {family: space-marines, source_label: "Codex Black Templars 4th ed."}
+  blood-angels-4e: {family: space-marines, source_label: "Codex Blood Angels 2007"}
+# names that mean the same unit although they are spelled differently: [family, name used in one list, name used in another]
+same_unit: []

@@ -1,0 +1,43 @@
+# Dark Eldar Elites (3rd edition rulebook list, printed pp. 184-185). Read from page images, checked against the summary on p. 182.
+units:
+  - id: mandrakes
+    name: Mandrakes
+    title: "Mandrakes (3rd ed. rulebook list)"
+    slot: Elites
+    limit: "0-1"
+    page: 184
+    unit_type: infantry
+    profiles:
+      - {name: Mandrake, printed_name: Mandrakes, points: 15, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "5-10 Mandrakes"}
+    equipment: [splinter-pistol, close-combat-weapon]
+    options: []
+    rules: [der.shadow-skinned, der.infiltrators]
+    notes:
+      - No character, no options and no Raider.
+      - Infiltrators here in place of the codex's Hidden Deployment.
+
+  - id: wyches
+    name: Wyches
+    title: "Wyches (3rd ed. rulebook list)"
+    slot: Elites
+    page: 185
+    unit_type: infantry
+    profiles:
+      - {name: Wych, points: 7, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Wych Succubus, printed_name: Succubus, points: "+8", upgrade_cost: 8, upgrade_only: true, upgrade_of: Wych, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 8, Sv: "6+"}
+    size: {min: 5, max: 20, text: "5-20 Wyches"}
+    equipment: [splinter-pistol, close-combat-weapon]
+    options:
+      - id: shredder
+        kind: swap
+        who: {models: 2}
+        gives_up: []
+        gives_up_not_stated: true
+        choices: [{item: shredder, points: 10}]
+      - {id: succubus, kind: upgrade, who: {models: 1}, becomes: Wych Succubus, points: 8, unlocks: armoury, max_items: 1}
+    transport:
+      - {unit: raider, points: 35, requires: {size_max: 10}}
+    rules: [der.weapons-list, der.raider-transport]
+    notes:
+      - No combat drugs, grenades or Wych weapons in this list.

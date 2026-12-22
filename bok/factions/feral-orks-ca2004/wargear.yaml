@@ -1,0 +1,77 @@
+# Feral Ork wargear (Chapter Approved 2004, p. 12). Plain-words summaries.
+# Only the items the article describes are listed. Everything else in the Feral Ork Armoury (ammo runt,
+# attack squig, big horns/iron gob, bosspole, 'eavy armour, stikkbombz, squighound, Waaagh! banner, choppa,
+# power claw, burna, grabba stik, 'uge choppa, and all the Junka upgrades) uses the parent entry in
+# ../orks/wargear.yaml.
+items:
+  - id: bangstikk
+    name: Bangstikk
+    page: 12
+    summary: A pole with explosives on the end, usable only by a model mounted on a boar. It attacks vehicles and bunkers in the same way as a krak grenade, but the D6 for armour penetration is doubled.
+    points:
+      - "Armour penetration 6 + (D6 x 2)."
+      - The Armoury allows it to models on a Boar or Cyboar.
+    see_also: [vehicles.grenades]
+
+  - id: boar
+    name: Boar
+    page: 12
+    summary: The rider counts as cavalry.
+    see_also: [unit-types.beasts-cavalry]
+
+  - id: cyboar
+    name: Cyboar
+    page: 12
+    summary: An armoured, bionic boar. The rider counts as cavalry, has a 4+ armour save as if in 'eavy armour, and gains one extra close combat attack.
+    points:
+      - "Hazard: during assaults and sweeping advances, a model on a Cyboar that passes through difficult terrain is killed on a D6 roll of 1-3."
+      - 15 points from the Armoury for the Warboss and his Bodyguard (needs a Pigdok in the retinue). Boarboyz upgrade their boars for 5 points per model if the army has a Pigdok.
+    edition_note: The 4th edition cavalry rules (unit-types.beasts-cavalry) have no such roll, so this stays as a Cyboar-only rule. The article does not say whether one D6 is rolled per model; that is the natural reading.
+    see_also: [unit-types.beasts-cavalry, movement.difficult-terrain, assault.sweeping-advance]
+
+  - id: super-cyboar
+    name: Super Cyboar
+    page: 12
+    summary: Warboss only. Works as a Cyboar but gives him a 3+ armour save, and its 'Big Red Knob' injector lets his whole mounted unit surge forward.
+    points:
+      - "Da Big Red Knob: the Warboss's injector is linked to every other Cyboar in his unit. The unit may use the Fleet of Foot rule, moving D6\" in each Shooting phase in place of shooting."
+      - Every member of his retinue must be mounted on a Cyboar.
+    edition_note: Fleet of Foot is the 4th edition Fleet rule. Cavalry already have Fleet under the 4th edition core rules, so the knob adds nothing new there.
+    see_also: [usr.fleet, unit-types.beasts-cavalry]
+
+  - id: flash-furs
+    name: Flash furs, skull trophies, toof necklace
+    page: 12
+    summary: Trophies of dangerous prey. A model wearing them counts as two models when the mob's size is counted for Mob Size checks, and for nothing else.
+    see_also: [ork.mob-rule]
+
+  - id: grot-styboy
+    name: Grot Styboy
+    page: 12
+    summary: A Grot who helps a Pigdok with his beasts. Each Styboy assisting adds +1 to the Pigdok's roll to dope a unit.
+    see_also: [fo.pigdoks, ork.grots-and-squigs]
+
+  - id: shiny-bitz
+    name: Shiny bitz
+    page: 12
+    summary: A lucky charm. The wearer may re-roll one failed armour save, once per game.
+    see_also: [core.re-rolls]
+
+  - id: warpaint
+    name: Warpaint
+    page: 12
+    summary: Dyes mixed by the Wyrdboy. A painted model is unaffected by a psychic power on a D6 roll of 6. The power still takes effect on everything else it would hit.
+    see_also: [characters.psychic-powers]
+
+  - id: wyrdboy-stikk
+    name: Wyrdboy stikk
+    page: 12
+    summary: A copper staff. A Wyrdboy who suffers an 'Eadbang may re-roll the Strength of the hit.
+    see_also: [fo.wyrdboyz]
+
+  # Not Armoury items: carried by a unit as standard, or bought through a unit entry.
+  - {id: huge-teeth, name: Huge teeth, page: 15, summary: "What the Herda's squighounds fight with; no special effect is given."}
+  - {id: howdah, name: Howdahs and turrets, page: 16, summary: "A Squiggoth's big guns ride in howdahs and turrets on its back, so all of them may fire even when the beast moves. See the Squiggoth entry."}
+  - {id: bang-trap, name: Bang Trap, page: 13, summary: "Booby trap. Hits only the model that set it off.", rule: fo.booby-traps}
+  - {id: fire-bomb, name: Fire Bomb, page: 13, summary: "Booby trap. Small Blast marker centred on the model that set it off.", rule: fo.booby-traps}
+  - {id: punji-pit, name: Punji Pit, page: 13, summary: "Booby trap. Small Blast marker centred on the model that set it off; may leave a piece of difficult terrain behind.", rule: fo.booby-traps}

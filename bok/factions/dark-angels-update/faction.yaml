@@ -1,0 +1,104 @@
+# Dark Angels as amended by the official Codex Dark Angels Update. First printed in White Dwarf 266 (UK,
+# February 2002, per the Q&A), reprinted in Chapter Approved 2003 (pp. 100-101, PDF pp. 102-103) and
+# Chapter Approved 2004 (pp. 114-115, PDF pp. 116-117). Read from the page images of the 2004 printing;
+# the points in the 2003 printing agree (checked against its text, not its images).
+# A supplement to ../dark-angels/ (Codex Dark Angels, 1999): every rule not mentioned here stays as in the
+# codex. The codex list is kept as printed in its own folder; this folder is the amended version.
+faction:
+  id: dark-angels-update
+  name: Dark Angels (Codex Update)
+  kind: period
+  family: space-marines
+  source_label: "Chapter Approved update"
+  parent: dark-angels
+  source: {book: chapter-approved-2004, pdf_page_offset: 2}   # PDF page = printed page + 2
+  strategy_rating: 3
+  strategy_rating_note: Not printed. 3 is the Space Marines value in battle.strategy-ratings.
+  list_type: supplement
+  codex_required: "Codex Dark Angels and Codex Space Marines"
+  usage: "An official modification to Codex Dark Angels; no opponent's consent is asked for. The Dark Angels Q&A already assumes these changes."
+  qa: ../dark-angels/qa.yaml
+  page_map:
+    codex_update: 114
+    master_of_the_ravenwing: 115
+  files: [units-hq.yaml, units-elites.yaml, units-troops.yaml, units-fast-attack.yaml]
+
+list_changes:
+  uses_parent_units: all
+  removes_parent_units: []
+  modified_parent_units: [deathwing-terminator-squad, ravenwing-bike-squadron, ravenwing-land-speeder-squadron, ravenwing-attack-bike-squadron, dark-angels-hero, dark-angels-librarian, interrogator-chaplain, command-squad, tactical-squad]
+  new_units: [master-of-the-ravenwing-on-bike]
+  adds_units_from_other_lists:
+    - {list: space-marines-3e, units: [bike-squadron, attack-bike-squadron, land-speeder-squadron, land-speeder-tornado, land-speeder-typhoon], rule: dau.battle-company-squadrons}
+  replaces_parent_rules:
+    da.intractable: dau.intractable
+  armoury_changes:
+    - {item: terminator-armour, for: [Hero, Librarian, Chaplain], points: 10, was: 25, note: "Weapons not included."}
+    - {items: [book-of-salvation, standard-of-devastation, standard-of-fortitude, standard-of-retribution, sword-of-secrets], change: "May be used by models in Terminator armour."}
+    - {item: lion-helm, change: "Only one in the army."}
+  notes:
+    - Unless this list says otherwise, every rule, option and limit of Codex Dark Angels applies.
+
+army_rules:
+  - id: dau.intractable
+    title: Intractable (revised)
+    page: 114
+    summary: A Dark Angels unit that fails a Morale check caused by 25% casualties in the enemy Shooting phase does not fall back. Instead it may not move in its next Movement phase or assault in its next Assault phase, but may shoot as normal.
+    points:
+      - Applies to all Dark Angels except the Deathwing, who are already Stubborn, and members of the Ravenwing.
+      - Every other Morale check follows the normal rules.
+      - A unit that fails a Morale check from being shot at while it makes a sweeping advance falls back as normal.
+      - This rule completely replaces Intractable as printed in Codex Dark Angels; there is no longer a roll at the start of the turn.
+    replaces: da.intractable
+    see_also: [morale.morale-check, morale.shooting-casualties, morale.fall-back, usr.stubborn, assault.sweeping-advance]
+
+  - id: dau.terminator-armour
+    title: Terminator armour and the Dark Angels Armoury
+    page: 114
+    summary: A Hero, Librarian or Chaplain pays +10 points for Terminator armour instead of 25, weapons not included. Five Dark Angels items may now be used with it.
+    points:
+      - "Usable in Terminator armour: Book of Salvation, Standard of Devastation, Standard of Fortitude, Standard of Retribution, Sword of Secrets."
+      - The Sword of Secrets is the best known of several such blades; a Grand Master may carry a sword of another name with the same game effects.
+      - The Lion Helm is unique - one per army.
+
+  - id: dau.master-of-the-deathwing
+    title: Master of the Deathwing
+    page: 114
+    summary: The Master of the Deathwing paragraph of the codex's Hero entry is dropped. Any independent character may be given Terminator armour, and any HQ character wearing it may lead an all-Deathwing army.
+    points:
+      - Every HQ character in an all-Deathwing army must wear Terminator armour.
+      - Such a character may be accompanied by a Deathwing Command squad.
+
+  - id: dau.deathwing-command-squad
+    title: Deathwing Command squad
+    page: 114
+    summary: In a Deathwing Command squad the Apothecary may take a narthecium and/or reductor, the Techmarine a servo-arm and/or signum, and the Standard Bearer any Dark Angels standard, although none of those items is marked for Terminator armour.
+    points:
+      - Anything else they take from the Armoury must be marked for Terminator armour as usual.
+      - A Deathwing Command squad may be fielded only in an all-Deathwing army.
+
+  - id: dau.ravenwing-command-squadron
+    title: Ravenwing Command squadron
+    page: 114
+    summary: The Master of the Ravenwing may be accompanied by a Ravenwing Land Speeder squadron if he rides a Land Speeder, or by a Ravenwing Bike squadron if he rides a bike.
+    points:
+      - A Land Speeder Command squadron has no Apothecary, Techmarine or Standard Bearer; it is an ordinary squadron acting as an honour guard.
+      - A Bike squadron acting as his Command squad may take character upgrades as normal.
+
+  - id: dau.battle-company-squadrons
+    title: Battle Company squadrons
+    page: 114
+    summary: A Dark Angels force may also take Bike squadrons, Attack Bike squadrons, Land Speeders, Land Speeder Tornados and Land Speeder Typhoons from Codex Space Marines at that book's cost. They are not Ravenwing.
+    points:
+      - They may not jink and do not re-roll Difficult Terrain tests.
+      - They may not be used in an all-Ravenwing army.
+      - Land Speeder Typhoons are never fielded in all-Ravenwing forces.
+    unclear: true
+    note: "'Codex Space Marines' was the 1998 codex when this was written, so the entries and costs of ../space-marines-3e/ are used."
+    see_also: [da.ravenwing]
+
+  - id: dau.librarian-powers
+    title: Dark Angels Librarian
+    page: 114
+    summary: A Dark Angels Librarian costs 80 points and has either Smite or Weaken Resolve.
+    see_also: [characters.psychic-powers]

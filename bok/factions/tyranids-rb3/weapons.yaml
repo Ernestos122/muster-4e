@@ -1,0 +1,17 @@
+# Tyranid weapon summary (3rd edition rulebook list, printed p. 188). Read from the page image.
+# Strengths are fixed numbers in this list, not relative to the creature as in the codex.
+page: 188
+ranged:
+  - {id: venom-cannon, name: Venom cannon, range: 36, S: 8, AP: 4, type: Assault 2}
+  - {id: bio-plasma, name: Bio-plasma attack, printed_name: Bio-plasma, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template]}
+  - {id: barbed-strangler, name: Barbed strangler, range: 24, S: 4, AP: 5, type: Assault 1, traits: [weapons.large-blast], printed_type: "Assault 1, 5\" Blast"}
+  - {id: deathspitter, name: Deathspitter, range: 18, S: 6, AP: 5, type: Assault 1, traits: [weapons.blast]}
+  - {id: devourer, name: Devourer, range: 12, S: 4, AP: 5, type: Assault 4}
+  - {id: fleshborer, name: Fleshborer, range: 12, S: 4, AP: "-", type: Assault 1}
+  - {id: warp-blast, name: Warp Blast, printed_name: Warp blast, range: 24, S: 6, AP: 2, type: Assault 1, traits: [weapons.blast]}
+  - {id: spore-mine, name: Spore Mine (Biovore), range: "Guess 48", S: 5, AP: 4, type: Heavy 1, traits: [weapons.large-blast], printed_notes: Ordnance blast, page: 194, rule: tyr.biovore-spore-mine}
+ordnance: []
+close_combat:
+  - {id: tyranid-close-combat-weapons, name: "Bone sword, lash whip, spine fist", summary: "Wounds at the user's Strength; armour saves as normal.", also: [bone-sword, lash-whips, spinefists], rule: tyr.hand-weapons}
+  - {id: flesh-hooks, name: Flesh hooks, summary: "As frag grenades: assaulting into cover, both sides strike simultaneously.", rule: tyr.flesh-hooks}
+  - {id: razor-sharp-claws, name: Razor-sharp claws, summary: "Genestealers: no armour save against their wounds.", rule: tyr.razor-sharp-claws, page: 191}

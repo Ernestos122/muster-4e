@@ -1,0 +1,106 @@
+# Imperial Guard Fast Attack (Codex Imperial Guard 3rd ed., 1999, pp. 18-19). All numbers read from page images.
+# See units-hq.yaml for the extra fields used (upgrade_cost, applies_to, printed_name).
+units:
+  - id: hellhound
+    name: Hellhound
+    title: "Hellhound (Codex Imperial Guard 1999)"
+    slot: Fast Attack
+    page: 18
+    unit_type: vehicle
+    vehicle: {points: 70, front: 12, side: 10, rear: 10, BS: 3, type: [tank], crew: Imperial Guard}
+    size: {min: 1, max: 1}
+    equipment: [inferno-cannon, heavy-bolter]
+    equipment_note: Turret-mounted Inferno cannon and hull-mounted heavy bolter.
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [camo-netting, extra-armour, pintle-storm-bolter, rough-terrain-modification, searchlight, track-guards, smoke-launchers]}
+    rules: [ig3.inferno-cannon, ig3.move-n-shoot, ig3.fuel-tanks]
+    notes:
+      - "This book's Hellhound is much cheaper and lighter than the later printing's (70 points, side armour 10, template-range cannon)."
+    unit_rules:
+      - id: ig3.inferno-cannon
+        title: Inferno Cannon
+        page: 18
+        summary: A squad that takes any casualties from the Inferno cannon must at once make a fall back move, as though it had failed a Morale check.
+        points:
+          - Units that ignore Morale checks ignore this.
+          - The unit is not broken and does not need to regroup at the start of its next turn.
+          - If it also lost 25% it takes the Morale check as usual, and still makes this fall back move if it passes.
+          - "Profile: Template, Strength 6, AP 4, Heavy 1."
+        see_also: [weapons.template, morale.fall-back, shooting.casualty-morale]
+      - id: ig3.move-n-shoot
+        title: "Move 'n Shoot"
+        page: 18
+        summary: A Hellhound that moves more than 6" may still fire in the Shooting phase, but only the Inferno cannon, and only out of a side or rear facing.
+        see_also: [vehicles.shooting]
+      - id: ig3.fuel-tanks
+        title: Fuel Tanks
+        page: 18
+        summary: Every glancing hit on a Hellhound is treated as a penetrating hit.
+        see_also: [vehicles.damage-tables]
+
+  - id: sentinel-squadron
+    name: Sentinel Squadron
+    title: "Sentinel Squadron (Codex Imperial Guard 1999)"
+    slot: Fast Attack
+    also_available_as: {sub_unit_of: command-platoon, max: 1, uses_slot: false, page: 12}
+    page: 18
+    unit_type: vehicle
+    vehicle: {points: 35, points_note: "Per Sentinel, plus its compulsory weapon", WS: 3, BS: 3, S: 5, front: 10, side: 10, rear: 10, I: 3, A: 1, type: [walker, open-topped], crew: One Imperial Guardsman}
+    size: {min: 1, max: 3, text: "1-3 Sentinels"}
+    equipment: []
+    options:
+      - {id: weapon, kind: add, who: any, required: true, choices: [{item: multi-laser, points: 10}, {item: heavy-flamer, points: 5}], note: "Each Sentinel must take one"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [armoured-crew-compartment, camo-netting, extra-armour, hunter-killer-missile, improved-comms, rough-terrain-modification, searchlight, smoke-launchers]}
+    rules: [vehicles.walkers, vehicles.open-topped, vehicles.squadrons, usr.scouts]
+    notes:
+      - "Scouts as the core rule: Sentinels deploy at the start even where the mission would hold them back, and after both sides deploy they make a free normal move before the first turn."
+      - "The codex adds that Sentinels deployed this way do not count against a scenario's limit on the number of units deployed."
+
+  - id: rough-rider-squadron
+    name: Rough Rider Squadron
+    title: "Rough Rider Squadron (Codex Imperial Guard 1999)"
+    printed_name: Rough Rider Squad
+    slot: Fast Attack
+    page: 19
+    unit_type: beasts-cavalry
+    profiles:
+      - {name: Rough Rider, points: 9, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Rough Riders. The Sergeant uses the Rough Rider profile and price (ig3.call.sergeant-price)"}
+    equipment: [close-combat-weapon, laspistol]
+    options:
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: hunting-lances, kind: add, who: all, takes: [hunting-lance], points_per_model: 3}
+      - {id: lasgun, kind: add, who: any, takes: [lasgun], points_per_model: 1, note: "In addition to the model's other weapons"}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        applies_to: Rough Rider
+        gives_up: []
+        gives_up_note: Not stated in the book.
+        choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 8}, {item: grenade-launcher, points: 8}]
+      - {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 50}
+    rules: [unit-types.beasts-cavalry, ig3.hunting-lance, ig3.trot]
+    notes:
+      - Frag grenades and hunting lances are bought for the whole squad, per model.
+      - "The special weapon prices are printed unevenly (flamer 5, meltagun 10, plasma gun 8, grenade launcher 8); checked at 260 dpi."
+      - A Commissar attached to the Sergeant is mounted for free.
+    unit_rules:
+      - id: ig3.hunting-lance
+        title: Hunting Lance
+        page: 19
+        summary: A one-use weapon that must be used in the first round of the first close combat the squad fights. The model makes a single attack at +2 Strength that ignores armour saves, and its Initiative is doubled if it charged.
+        points:
+          - The single attack replaces the model's Attacks value and every bonus it would normally get.
+          - It cannot be combined with any other weapon, and gives no benefit for carrying another close combat weapon.
+          - After that round the lance is spent and the riders fight with their other weapons.
+        see_also: [assault.special-attacks]
+      - id: ig3.trot
+        title: Trot
+        page: 19
+        summary: Declared in the Movement phase before the unit moves. The squad moves up to 9" but may then charge only 9" in the Assault phase.
+        points:
+          - While trotting they may shoot only pistols and may not enter or cross difficult terrain.
+          - Written for the 3rd edition cavalry rules (ig3.call.fourth-edition-movement).
+        see_also: [unit-types.beasts-cavalry]

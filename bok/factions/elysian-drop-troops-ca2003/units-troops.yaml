@@ -1,0 +1,26 @@
+# Elysian Drop Troops Troops (Chapter Approved 2003, p. 29).
+units:
+  - id: elysian-drop-troop-platoon
+    name: Elysian Drop Troop Platoon
+    slot: Troops
+    page: 29
+    inherits: infantry-platoon
+    replaces_parent: true
+    changes:
+      name: Elysian Drop Troop Platoon
+      rules_added: [edt.deep-strike, edt.move-out]
+    notes:
+      - "Printed as 'use the entry for Infantry Platoon from Codex Imperial Guard, may Deep Strike'."
+      - The whole platoon counts as one unit when the army is split into its two waves.
+
+  - id: infantry-squad
+    name: Infantry Squad
+    title: "Infantry Squad (Chapter Approved 2003)"
+    slot: Troops
+    page: 29
+    inherits: infantry-squad
+    replaces_parent: true
+    changes:
+      rules_added: [edt.deep-strike, edt.move-out]
+    notes:
+      - Part of the Elysian Drop Troop Platoon.

@@ -1,0 +1,44 @@
+# Harlequins HQ (Harlequins list, p. 7). All numbers read from the page image and checked against the p. 12 summary.
+units:
+  - id: great-harlequin
+    name: Great Harlequin
+    slot: HQ
+    limit: "0-1"
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Great Harlequin, points: 60, WS: 7, BS: 5, S: 3, T: 3, W: 3, I: 8, A: 4, Ld: 10, Sv: "-"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all, lists: [single_handed_weapons, wargear]}
+    rules: [characters.types, hq.holo-suit, hq.flip-belts, hq.mask-of-fear, hq.fleet-of-foot, hq.dispersed-formation]
+    notes:
+      - An independent character.
+      - The entry lists no weapons at all; everything he carries is bought from the armoury (up to two single-handed weapons and 125 points of wargear).
+      - "He has no armour save; the holo-suit gives the 4+ cover-type save (hq.holo-suit)."
+      - "Jetbike (armoury, 35 points): the article gives no mounted profile for him. The Jetbike Squad entry shows what a Harlequin jetbike gives its rider - Toughness 3(4), a 3+ armour save, twin-linked shuriken catapults, and the loss of Flip Belts and Fleet of Foot - but the article does not say these apply to a mounted character."
+    unclear: true
+    note: "Mounted profile not printed. Reading used: a Great Harlequin on a jetbike follows the Jetbike Squad's rules (hq.mounted-on-jetbikes, hq.jetbike-holofields)."
+
+  - id: shadowseer
+    name: Shadowseer
+    slot: HQ
+    limit: "0-1"
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Shadowseer, points: 70, WS: 6, BS: 5, S: 3, T: 3, W: 2, I: 7, A: 3, Ld: 10, Sv: "-"}
+    size: {min: 1, max: 1}
+    equipment: []
+    psychic_powers: [misdirection, veil-of-tears]     # both included in the 70 points (psychic.yaml)
+    options:
+      - {id: armoury, kind: armoury, who: all, lists: [single_handed_weapons, wargear]}
+    rules: [characters.types, characters.psychic-powers, hq.holo-suit, hq.flip-belts, hq.mask-of-fear, hq.fleet-of-foot, hq.dispersed-formation]
+    notes:
+      - An independent character and a psyker with two fixed powers, Misdirection and Veil of Tears.
+      - Both powers protect the Shadowseer and whatever unit the Shadowseer has joined.
+      - The entry lists no weapons; everything is bought from the armoury.
+      - "Jetbike (armoury, 35 points): no mounted profile is printed; see the note on the Great Harlequin."
+    unclear: true
+    note: "Mounted profile not printed. Reading used: a Shadowseer on a jetbike follows the Jetbike Squad's rules."

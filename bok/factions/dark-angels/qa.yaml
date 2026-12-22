@@ -1,0 +1,41 @@
+# Chapter Approved - Codex: Dark Angels Q&A (v2.0), 2 pages. Source text: text/qa-dark-angels-v2/ (text layer).
+# Rulings summarised in plain words. Written under 3rd edition.
+# `superseded_by` marks rulings a 4th edition core rule clearly replaces; none of these nine is.
+# `see_also` gives the 4th edition core rule a ruling now sits beside.
+# Several answers lean on White Dwarf 266 and a revised Dark Angels list, neither of which is in the library.
+# `applies_to` is a unit, item, rule or army variant id from this faction.
+- applies_to: [da.ravenwing-army, command-squad]
+  question: Does "no other type of character" in a Ravenwing army rule out Apothecaries, Techmarines, Standard Bearers and Veteran Sergeants?
+  ruling: The rule was amended in White Dwarf 266. The Master of the Ravenwing has no Command squad specialists when he is accompanied by a Land Speeder squadron, and all the usual options when accompanied by a Ravenwing Bike squadron.
+  note: The answer does not address Veteran Sergeants directly. The amended text is not in the library.
+- applies_to: da.allies
+  question: Can Assassins be taken in a Dark Angels army?
+  ruling: Only in a scenario of your own devising or in a campaign. Codex Dark Angels takes precedence over Codex Assassins.
+- applies_to: [book-of-salvation, sword-of-secrets, standard-of-devastation, standard-of-fortitude, standard-of-retribution]
+  question: No Dark Angels wargear is starred, so can models in Terminator armour take any of it?
+  ruling: Not by the printed rules. As amended in White Dwarf 266, the Book of Salvation, all three Standards and the Sword of Secrets may be used with Terminator armour.
+  note: Applied in armoury.yaml (terminator_from_qa). The Lion Helm, Blades of Reason and Cup of Retribution stay barred.
+- applies_to: [command-squad, ravenwing-land-speeder-squadron]
+  question: In a Land Speeder Command squad, can the speeders take the assault cannon, given that the rest of the Command squad options make no sense for vehicles?
+  ruling: Weapon upgrades are the only options such a squad can take. Other wargear does not apply to vehicles.
+  note: The answer points to White Dwarf 266 for the full list of Land Speeder weapon options.
+- applies_to: [da.deathwing-army, land-raider-crusader]
+  question: Can a Deathwing army take a Land Raider Crusader?
+  ruling: Yes. It counts as a Land Raider, and one at most may be chosen.
+  note: Applied as limit 0-1 on the parent Land Raider Crusader for the whole list; the question itself was about a Deathwing army.
+- applies_to: da.intractable
+  question: An intractable unit is charged, wins and the enemy falls back. Can it sweeping advance or consolidate?
+  ruling: A unit under the effect of Intractable never makes a sweeping advance. It must consolidate instead.
+  see_also: [assault.sweeping-advance, assault.consolidation]
+  note: The answer says Intractable was amended in White Dwarf 266 but that this ruling still holds.
+- applies_to: dark-angels-hero
+  question: Can an army have more than one Grand Master?
+  ruling: "No."
+  note: Applied as army_limit 1 on the Grand Master profile. Azrael is the army's Grand Master when taken.
+- applies_to: lion-helm
+  question: Does the Lion Helm's save extend to vehicles?
+  ruling: "No."
+- applies_to: master-of-the-ravenwing
+  question: Is the points cost of the Master of the Ravenwing on a bike right?
+  ruling: In the revised (3.2) list the bike-mounted cost included 30 points for the Raven Sword, which is optional. A Grand Master of the Ravenwing on a bike is 110 points and a Master on a bike is 95.
+  note: The 1999 book in the library only has the Land Speeder version at 255 points. 110 and 95 equal the Hero costs (80, 65) plus the parent armoury's 30-point bike.

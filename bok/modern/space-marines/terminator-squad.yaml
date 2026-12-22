@@ -1,0 +1,29 @@
+id: terminator-squad
+name: Terminator Squad
+source_url: https://wahapedia.ru/wh40k11ed/factions/space-marines/Terminator-Squad
+retrieved: 2026-12-22
+period_match: {list: space-marines, unit: terminator-squad}
+anchor: true
+stats: {M: 5, T: 6, Sv: "2+", W: 3, Ld: "6+", OC: 1, Inv: "4+"}
+composition: {size: "5-10", leader: Terminator Sergeant, text: "1 Sergeant and 4-9 Terminators"}
+points: [{models: 5, points: 190}, {models: 10, points: 400}, {note: "third and later units cost 230 / 440"}]
+option_points: {chainfist: 5, cyclone missile launcher: 10}
+ranged:
+  - [storm bolter, 24, 2, "3+", 5, -1, 1, [Rapid Fire 2]]
+  - [assault cannon, 24, 6, "3+", 6, -2, 1, [Sustained Hits 1]]
+  - [heavy flamer, 12, 3, auto, 5, -1, 1, [Torrent, Blast 2]]
+  - [cyclone missile launcher frag, 36, 8, "3+", 4, -1, 1, [Blast 2]]
+  - [cyclone missile launcher krak, 36, 2, "3+", 10, -2, "D3+3", []]
+melee:
+  - [power fist, 3, "3+", 8, -2, 2, []]
+  - [power weapon, 5, "3+", 5, -2, 1, []]
+  - [chainfist, 2, "4+", 8, -2, 2, ["second profile against monsters and vehicles: A3, 3+, S12, D3"]]
+options:
+  - One Terminator in five may take an assault cannon, heavy flamer or cyclone missile launcher.
+  - Any Terminator may swap the power fist for a chainfist; the Sergeant for a chainfist or power weapon.
+abilities:
+  - {name: Deep Strike, kind: core}
+  - {name: Teleport Homer, does: "Once per battle, a marker lets a reserve unit arrive next to it."}
+  - {name: Fury of the First, does: "Attacks against nearby enemies gain a point of AP."}
+  - {name: Combat Doctrines, kind: army-rule}
+keywords: [Infantry, Imperium, Terminator]

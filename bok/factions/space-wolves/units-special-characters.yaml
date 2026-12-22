@@ -1,0 +1,125 @@
+# Space Wolves special characters (Codex Space Wolves, pp. 27-29). All profiles and points read from page images.
+#
+# Extra fields, as in the parent's special characters file:
+#   special_character: true   a named individual
+#   unique: true              one per army; implied by being a named individual
+#   restrictions              machine-readable limits (army_points_min, armoury_access, needs_opponent_consent)
+#   unique_equipment          links a unit to the unit rules describing its one-off equipment
+#   counts_as (on a unit rule) existing item ids the unique equipment also behaves as
+# Common to all three (sw.special-characters): used exactly as printed, no extra equipment or wargear, one of
+# the army's HQ choices each, and only when all players have agreed to special characters.
+# None of the three appears on the summary page, so their profiles have no second printing to check against.
+units:
+  - id: logan-grimnar
+    name: Logan Grimnar
+    slot: HQ
+    page: 27
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 2000, armoury_access: false, needs_opponent_consent: true}
+    unit_type: infantry
+    profiles:
+      - {name: Logan Grimnar, points: 250, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [terminator-armour, storm-bolter, wolf-tooth-necklace, wolf-tail-talisman, wolf-pelt, belt-of-russ]
+    unique_equipment: [{rule: sw.axe-morkai}]
+    options:
+      - {id: bodyguard, kind: retinue, choices: [{unit: wolf-guard-bodyguard}]}
+    rules: [characters.types, sw.special-characters, sw.wolf-guard, sw.axe-morkai, sw.legendary-leader, sw.will-not-teleport, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    unit_rules:
+      - id: sw.axe-morkai
+        title: The Axe Morkai
+        page: 27
+        kind: unique_wargear
+        counts_as: [frost-blade, power-fist, master-crafted-weapon]
+        summary: A master-crafted weapon that Logan may use as a frost blade or as a power fist. He may split his attacks between the two in the same fight.
+        points:
+          - The book's example is two attacks as a frost blade and two as a power fist.
+        see_also: [assault.special-attacks, assault.two-weapons]
+      - id: sw.legendary-leader
+        title: Legendary Leader
+        page: 27
+        summary: Once per battle Logan may call on those around him. Every friendly model within 12", Space Wolf or not, gains +1 Attack for the rest of that turn.
+        points:
+          - He may make the call in the opponent's turn.
+        see_also: [assault.attacks]
+    notes:
+      - Armies of 2,000 points or more only.
+      - The title Great Wolf is from the book's background pages; his entry is headed Wolf Lord.
+      - The entry does not say whether he takes up the army's 0-1 Wolf Lord.
+      - The 2+ save is his Terminator armour. As a Space Wolf in Terminator armour he may not Deep Strike unless the whole army lands by drop pod.
+      - His Belt of Russ gives a 4+ invulnerable save and his wolf pelt +1 Attack when counter-attacking.
+      - An independent character unless accompanied by a Wolf Guard bodyguard. The entry lists no True Grit and no Fenrisian Wolves.
+
+  - id: ragnar-blackmane
+    name: Ragnar Blackmane
+    slot: HQ
+    page: 28
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false, needs_opponent_consent: true}
+    unit_type: infantry
+    profiles:
+      - {name: Ragnar Blackmane, points: 175, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [bolt-pistol, frost-blade, master-crafted-weapon, frag-grenades, krak-grenades, wolf-tooth-necklace, wolf-tail-talisman, wolf-pelt]
+    equipment_detail: "Both the bolt pistol and the frost blade are master-crafted."
+    options:
+      - {id: bodyguard, kind: retinue, choices: [{unit: wolf-guard-bodyguard}]}
+    rules: [characters.types, sw.special-characters, sw.wolf-guard, sw.ragnar-headstrong, sw.ragnar-berserk-charge, sw.dodge, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    unit_rules:
+      - id: sw.ragnar-headstrong
+        title: Headstrong (Ragnar)
+        page: 28
+        summary: Ragnar must charge if he is within 6" of the enemy and must advance after an enemy unit he defeats. A unit he has joined is bound by the same rules.
+        edition_note: As for sw.headstrong - "advance" is the 3rd edition after-combat move, and the Voluntary Fall Back he is barred from does not exist in the 4th edition core rules.
+        see_also: [sw.headstrong, assault.sweeping-advance]
+      - id: sw.ragnar-berserk-charge
+        title: Berserk Charge (Ragnar)
+        page: 28
+        summary: Ragnar gains +2 Attacks when he charges instead of +1, and so does any unit he has joined for as long as he is with it.
+        see_also: [sw.berserk-charge, assault.attacks]
+      - id: sw.dodge
+        title: Dodge
+        page: 28
+        summary: Ragnar has a 4+ invulnerable save, which he may use instead of his normal save.
+        see_also: [shooting.invulnerable-saves]
+    notes:
+      - Armies of 1,500 points or more only.
+      - The entry does not say whether he takes up the army's 0-1 Wolf Lord.
+      - Unlike Blood Claws, his Headstrong has no exception for being led by a character - he is the character.
+      - An independent character unless accompanied by a Wolf Guard bodyguard. The entry lists no True Grit and no Fenrisian Wolves.
+
+  - id: ulrik-the-slayer
+    name: Ulrik the Slayer
+    slot: HQ
+    page: 29
+    special_character: true
+    unique: true
+    restrictions: {armoury_access: false, needs_opponent_consent: true}
+    unit_type: infantry
+    profiles:
+      - {name: Ulrik, points: 200, WS: 6, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 10, Sv: "3+"}
+      - {name: Fenrisian Wolf, points: 10, per_model: true, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: "6+",
+         printed: {BS: 4}, title: Ulrik's Fenrisian Wolves - cost and Ballistic Skill, unclear: true,
+         note: "Printed as 'Wolf' at +10 points with BS 4. Every other entry charges +12 for a Fenrisian Wolf, and the Wolf Lord and Battle Leader entries and the summary give BS 0. Reading used - the +10 printed in his own entry, and BS 0"}
+    size: {min: 1, max: 5, text: "Ulrik and 0-4 Fenrisian Wolves"}
+    equipment: [plasma-pistol, frag-grenades, krak-grenades, frost-blade, iron-wolf-amulet, healing-potions-and-balms, fang-of-morkai, wolf-tooth-necklace, wolf-tail-talisman, wolf-pelt, wolf-helm-of-russ]
+    options:
+      - {id: fenrisian-wolves, kind: add_model, who: {models: 4}, profile: Fenrisian Wolf, points_per_model: 10}
+      - {id: bodyguard, kind: retinue, choices: [{unit: wolf-guard-bodyguard}]}
+    rules: [characters.types, sw.special-characters, sw.wolf-guard, sw.fenrisian-wolves, sw.mentor, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    unit_rules:
+      - id: sw.mentor
+        title: Mentor
+        page: 29
+        summary: Choose one other model in the army as having been trained by Ulrik. That model has +1 Weapon Skill.
+        points:
+          - If Logan Grimnar or Ragnar Blackmane is in the same army, the chosen model must be someone else; their Weapon Skill of 6 already includes his teaching.
+    notes:
+      - No minimum army size is printed for him.
+      - The entry does not say whether he takes up the army's 0-1 Wolf Priest.
+      - His Iron Wolf amulet gives a 4+ invulnerable save.
+      - He carries the Wolf Helm of Russ regardless of the 2,000 point minimum that applies when it is bought from the Armoury.
+      - The bodyguard rule in his entry speaks of "the Wolf Lord"; it is the same Wolf Guard bodyguard rule as the other characters.
+      - The entry lists no True Grit.

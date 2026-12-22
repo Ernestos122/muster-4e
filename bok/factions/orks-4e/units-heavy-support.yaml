@@ -1,0 +1,184 @@
+# Ork Heavy Support (Codex Orks 2008, army list pp. 102-103; unit pages 51-56). All numbers read
+# from the page images. Kaptin Badrukk (a +135-point leader for one Flash Gitz mob) is in
+# units-special-characters.yaml. p. 103 is the last page of the scan; the Heavy Support section
+# is complete on it (six entries, matching the six unit pages).
+units:
+  - id: battlewagon
+    name: Battlewagon
+    title: "Battlewagon (Codex Orks 4th ed.)"
+    slot: Heavy Support
+    page: 102
+    rules_page: 55
+    unit_type: vehicle
+    vehicle: {points: 90, front: 14, side: 12, rear: 10, BS: 2, type: [tank, open-topped], transport: 20, transport_note: "20 models, or 12 with a killkannon; a model in mega armour counts as two"}
+    size: {min: 1, max: 1, text: "1 Battlewagon"}
+    equipment: []
+    options:
+      - {id: killkannon, kind: add, takes: [killkannon], points: 60, effect: {transport: 12}}
+      - {id: ard-case, kind: add, takes: [ard-case], points: 15}
+      - {id: deff-rolla, kind: add, takes: [deff-rolla], points: 20, excludes: {option: reinforced-ram}}
+      - {id: red-paint-job, kind: add, takes: [red-paint-job], points: 5}
+      - {id: grot-riggers, kind: add, takes: [grot-riggers], points: 5}
+      - {id: stikkbomb-chukka, kind: add, takes: [stikkbomb-chucka], points: 5}
+      - {id: armour-plates, kind: add, takes: [armour-plates], points: 10}
+      - {id: boarding-plank, kind: add, takes: [boarding-plank], points: 5}
+      - {id: wreckin-ball, kind: add, takes: [wrecker-ball], points: 10}
+      - {id: grabbin-klaw, kind: add, takes: [grabbin-klaw], points: 5}
+      - {id: reinforced-ram, kind: add, takes: [reinforced-ram], points: 5, excludes: {option: deff-rolla}}
+      - {id: big-gun, kind: add, choices: [{item: kannon, points: 10}, {item: lobba, points: 15}, {item: zzap-gun, points: 15}], text: "A single big gun (does not include crew)"}
+      - {id: extra-guns, kind: add, max: 4, choices: [{item: big-shoota, points: 5}, {item: rokkit-launcha, points: 10}], text: "Up to four in any mix, priced per gun"}
+    rules: [vehicles.transports, vehicles.open-topped, vehicles.tank-shock]
+    notes:
+      - The entry lists no standard weapons; an unupgraded Battlewagon is unarmed.
+      - "With an 'ard case it is no longer open-topped and has five fire points (two each side, one rear) and three access points (one each side, one rear) (p. 55)."
+      - May not take both a deff rolla and a reinforced ram.
+      - "As a dedicated transport for Nobz or Meganobz it may not have the killkannon (p. 98)."
+      - "Printed examples: 'Gorbag's Gobsmasha' (killkannon, 'ard case, armour plates, kannon, 2 rokkit launchas) 210 points - the listed prices add up to 205; 'Da Gorespeeda' (red paint job, grot riggers, stikkbomb chukka, 4 big shootas) 125 points - agrees; 'Da Bonecruncha of Bork' (grabbin' klaw, deff rolla, wreckin' ball, boarding plank) 140 points - the listed prices add up to 130. The option prices are recorded as printed."
+
+  - id: deff-dread
+    name: Deff Dread
+    slot: Heavy Support
+    page: 102
+    rules_page: 52
+    unit_type: vehicle
+    vehicle: {points: 75, front: 12, side: 12, rear: 10, BS: 2, WS: 4, S: 5, I: 2, A: 3, type: [walker]}
+    size: {min: 1, max: 1, text: "1 Deff Dread"}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon]
+    options:
+      - id: arms
+        kind: choose
+        required: true
+        count: 2
+        choices: [{item: big-shoota, points: 5}, {item: rokkit-launcha, points: 10}, {item: kustom-mega-blasta, points: 15}, {item: skorcha, points: 5}, {item: dreadnought-close-combat-weapon, points: 15}]
+        text: "The Deff Dread must take two of the following (the same choice may be taken twice)"
+      - {id: grot-riggers, kind: add, takes: [grot-riggers], points: 5}
+      - {id: armour-plates, kind: add, takes: [armour-plates], points: 10}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw]
+    notes:
+      - Two Dreadnought close combat weapons as standard; each additional one bought adds +1 Attack (so 4 or 5 Attacks).
+      - The 75 points do not include the two compulsory arm choices, so the cheapest Deff Dread is 85 points.
+      - "Whether the same item may be chosen twice is not stated; the wording 'must take two of the following' is taken to allow it."
+      - May be taken as a Troops choice under Da Big Mek (one per Big Mek).
+      - The unit page (p. 52) prints no special rules or wargear rules.
+
+  - id: killa-kans
+    name: Killa Kans
+    slot: Heavy Support
+    page: 102
+    rules_page: 53
+    unit_type: vehicle
+    vehicle: {points: 35, front: 11, side: 11, rear: 10, BS: 3, WS: 2, S: 5, I: 2, A: 2, type: [walker]}
+    size: {min: 1, max: 3, text: "Vehicle squadron of 1 to 3 Killa Kans"}
+    equipment: [dreadnought-close-combat-weapon]
+    options:
+      - id: weapon
+        kind: choose
+        who: any
+        required: true
+        choices: [{item: big-shoota, points: 5}, {item: rokkit-launcha, points: 15}, {item: kustom-mega-blasta, points: 20}, {item: skorcha, points: 5}, {item: grotzooka, points: 10}]
+      - {id: grot-riggers, kind: add, who: any, takes: [grot-riggers], points_per_model: 5}
+      - {id: armour-plates, kind: add, who: any, takes: [armour-plates], points_per_model: 10}
+    rules: [vehicles.walkers, vehicles.squadrons, vehicles.dreadnought-ccw]
+    notes:
+      - The 35 points do not include the compulsory weapon, so the cheapest Killa Kan is 40 points.
+      - "Ballistic Skill 3 (a Gretchin pilot). Rokkit launcha and kustom mega-blasta cost more here than on a Deff Dread."
+
+  - id: flash-gitz
+    name: Flash Gitz
+    title: "Flash Gitz (Codex Orks 4th ed.)"
+    slot: Heavy Support
+    page: 103
+    rules_page: 56
+    unit_type: infantry
+    profiles:
+      - {name: Flash Git, printed_name: Flash Gitz, points: 25, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "4+"}
+      - {name: Painboy, points: 30, points_is_upgrade: true, upgrade_of: Flash Git, rules_page: 38, WS: 4, BS: 2, S: 4, T: 4, W: 2, I: 3, A: 3, Ld: 7, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5 to 10 Flash Gitz"}
+    equipment: [eavy-armour, snazzgun, gitfinda]
+    equipment_exceptions:
+      - {who: Painboy, equipment: [doks-tools, urty-syringe]}
+    options:
+      - {id: more-dakka, kind: add, who: all, takes: [snazzgun-more-dakka], points_per_model: 5}
+      - {id: shootier, kind: add, who: all, takes: [snazzgun-shootier], points_per_model: 5}
+      - {id: blastas, kind: add, who: all, takes: [snazzgun-blasta], points_per_model: 5}
+      - {id: ammo-runts, kind: add, takes: [ammo-runt], max: 3, points_each: 5}
+      - {id: kaptin-badrukk, kind: upgrade, choices: [{unit: badrukk, points: 135}], limit_per_army: 1, unclear: true, text: "One Flash Gitz mob may be led by Kaptin Badrukk"}
+      - {id: painboy, kind: upgrade, who: {models: 1}, becomes: Painboy, gives_up: [eavy-armour, snazzgun, gitfinda], takes: [doks-tools, urty-syringe], points: 30}
+      - {id: grot-orderly, kind: add, who: {named: Painboy}, takes: [grot-orderly], points: 5, requires: {option: painboy}}
+      - {id: cybork-bodies, kind: add, who: all, takes: [cybork-body], points_per_model: 5, requires: {option: painboy}}
+    rules: [usr.furious-charge, ork4.mob-rule, ork4.waaagh]
+    notes:
+      - "Snazzguns: 24\" S5 Assault 1 with AP D6 rolled once per Shooting phase for the unit. More dakka (Assault 2), shootier (S6) and blastas (AP roll -1, Gets Hot!) are bought for the unit as a whole; any or all three may be taken."
+      - Gitfindas let the mob measure range before declaring a target.
+      - "Ammo runts cost +5 each here (+3 elsewhere in the list). The Painboy loses his 4+ save along with the 'eavy armour."
+      - "Whether Kaptin Badrukk is an extra model or replaces a Flash Git is not stated; he is recorded as an extra +135-point model."
+      - No transport option.
+
+  - id: big-gunz
+    name: Big Gunz
+    slot: Heavy Support
+    page: 103
+    rules_page: 51
+    unit_type: artillery
+    profiles:
+      - {name: Gretchin, points: 3, points_note: "Two krew come with each gun; +3 is the price of each additional krew", WS: 2, BS: 3, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
+      - {name: Runtherd, points: 10, WS: 4, BS: 2, S: 3, T: 4, W: 2, I: 2, A: 3, Ld: 7, Sv: "6+", unclear: true, note: "Recorded as printed in this entry (p. 103): 2 Wounds and 3 Attacks. The Runtherd on pp. 50 and 100 has 1 Wound and 2 Attacks."}
+    gun: {name: Big Gun, points: 20, BS: 3, front: 10, side: 10, rear: 10, type: artillery, page: 51, includes: "2 Grot krew"}
+    size: {min: 1, max: 3, unit: guns, text: "1 to 3 Big Gunz, each with 2 Grot krew"}
+    equipment: []
+    equipment_exceptions:
+      - {who: Runtherd, equipment: [grabba-stik, slugga, squighound]}
+    options:
+      - id: gun-type
+        kind: choose
+        who: all
+        required: true
+        choices: [{item: kannon, points: 0}, {item: lobba, points: 5}, {item: zzap-gun, points: 10}]
+        points_basis: per gun
+        text: "All the Big Gunz in the battery must be the same type"
+      - {id: ammo-runts, kind: add, takes: [ammo-runt], max: 3, points_each: 3}
+      - {id: extra-krew, kind: add, max: 6, points_each: 3, text: "Up to six additional Grot krew"}
+      - {id: runtherd, kind: add, who: {models: 1}, becomes: Runtherd, points: 10}
+      - {id: grot-prod, kind: swap, who: {named: Runtherd}, gives_up: [grabba-stik], takes: [grot-prod], points: 5, requires: {option: runtherd}}
+    rules: [unit-types.artillery]
+    rules_by_profile:
+      Gretchin: []
+      Runtherd: [usr.furious-charge]
+    notes:
+      - "20 points per gun, which includes two Gretchin krew; kannons at no extra cost, lobbas +5 per gun, zzap guns +10 per gun."
+      - "The Gretchin krew carry no wargear and have no special rules. The Runtherd here is given Furious Charge only (no Mob Rule or Waaagh!)."
+      - "The Big Gun profile on p. 51 is BS 3, armour 10/10/10, type Artillery."
+
+  - id: looted-wagon
+    name: Looted Wagon
+    slot: Heavy Support
+    page: 103
+    rules_page: 54
+    unit_type: vehicle
+    vehicle: {points: 35, front: 11, side: 11, rear: 10, BS: 2, type: [tank, open-topped], transport: 12, transport_note: "12 models (mega armour counts as two); none at all with a boomgun"}
+    size: {min: 1, max: 1, text: "1 Looted Wagon"}
+    equipment: []
+    options:
+      - {id: main-gun, kind: add, choices: [{item: boomgun, points: 70, effect: {transport: 0}}, {item: skorcha, points: 15}], text: "May take one of the following"}
+      - {id: extra-guns, kind: add, max: 2, choices: [{item: big-shoota, points: 5}, {item: rokkit-launcha, points: 10}], text: "Up to two, priced per gun"}
+      - {id: ard-case, kind: add, takes: [ard-case], points: 10}
+      - {id: red-paint-job, kind: add, takes: [red-paint-job], points: 5}
+      - {id: grot-riggers, kind: add, takes: [grot-riggers], points: 5}
+      - {id: stikkbomb-chukka, kind: add, takes: [stikkbomb-chucka], points: 5}
+      - {id: armour-plates, kind: add, takes: [armour-plates], points: 10}
+      - {id: boarding-plank, kind: add, takes: [boarding-plank], points: 5}
+      - {id: wreckin-ball, kind: add, takes: [wrecker-ball], points: 10}
+      - {id: reinforced-ram, kind: add, takes: [reinforced-ram], points: 5}
+      - {id: grabbin-klaw, kind: add, takes: [grabbin-klaw], points: 5}
+    rules: [vehicles.transports, vehicles.open-topped, ork4.dont-press-dat]
+    unit_rules:
+      - id: ork4.dont-press-dat
+        title: Don't Press Dat!
+        page: 54
+        summary: Roll a D6 for each Looted Wagon at the start of every Ork Movement phase. On a 1 it must drive straight forward as far as it can; it may Tank Shock an enemy unit in doing so, and its passengers may not disembark that turn.
+        see_also: [vehicles.tank-shock, vehicles.movement]
+    notes:
+      - "The army list entry is headed 'Page 59'; the Looted Wagon's rules are actually on p. 54 (p. 59 is Mad Dok Grotsnik)."
+      - The entry lists no standard weapons. The unit page calls the profile 'Looted Vehicle'.
+      - "With an 'ard case (+10 here, +15 on a Battlewagon) it is no longer open-topped and has three fire points (one each side, one rear) and one rear access point."
+      - "p. 54 says a wagon without the boomgun carries 12 models; p. 103 says a wagon with a boomgun loses its transport capacity altogether."

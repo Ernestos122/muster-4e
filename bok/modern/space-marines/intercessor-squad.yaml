@@ -1,0 +1,30 @@
+id: intercessor-squad
+name: Intercessor Squad
+source_url: https://wahapedia.ru/wh40k11ed/factions/space-marines/Intercessor-Squad
+retrieved: 2026-12-22
+period_match: null        # no period entry: conversion target
+stats: {M: 6, T: 5, Sv: "3+", W: 2, Ld: "6+", OC: 2, Inv: null}
+composition: {size: "5-10", leader: Intercessor Sergeant, text: "1 Sergeant and 4-9 Intercessors"}
+points: [{models: 5, points: 80}, {models: 10, points: 150}]
+ranged:
+  - [bolt pistol, 12, 1, "3+", 5, -1, 1, [Close-quarters]]
+  - [bolt rifle focused fire, 24, 1, "3+", 6, -1, 2, [Rapid Fire 1, Heavy]]
+  - [bolt rifle saturation, 24, 2, "3+", 5, -1, 1, [Assault, Rapid Fire 1]]
+  - [grenade launcher frag, 24, 4, "3+", 4, -1, 1, [Blast 1]]
+  - [grenade launcher krak, 24, 1, "3+", 10, -2, 3, [Rapid Fire 1]]
+  - [hand flamer, 9, 3, auto, 4, 0, 1, [Close-quarters, Torrent]]
+  - [plasma pistol, 12, 1, "3+", "7 (8)", "-2 (-3)", "1 (2)", [Close-quarters, Hazardous when supercharged]]
+melee:
+  - [knives and fists, 3, "3+", 5, 0, 1, []]
+  - [chainsword, 5, "3+", 5, -1, 1, []]
+  - [power weapon, 4, "3+", 5, -2, 1, []]
+  - [power fist, 3, "3+", 8, -2, 2, []]
+  - [thunder hammer, 3, "4+", 8, -2, 3, [Devastating Wounds]]
+options:
+  - One Intercessor in five may take a grenade launcher.
+  - The Sergeant may swap his rifle for a pistol-class weapon or blade, and his fists for a chainsword, power weapon, power fist or thunder hammer.
+abilities:
+  - {name: Bolter Discipline, does: "Better to hit when shooting if the squad or its target is near an objective."}
+  - {name: Tactical Mainstay, does: "Can start and keep performing actions while engaged or shaken, and still shoot."}
+  - {name: Combat Doctrines, kind: army-rule}
+keywords: [Infantry, Battleline, Explosives, Imperium, Tacticus]

@@ -1,0 +1,93 @@
+# Eldar HQ (3rd edition rulebook list, printed pp. 197-198). Read from page images, checked against the summary on p. 196.
+units:
+  - id: avatar
+    name: Avatar of the Bloody-Handed God
+    title: "Avatar of the Bloody-Handed God (3rd ed. rulebook list)"
+    printed_name: Avatar
+    slot: HQ
+    limit: "0-1"
+    page: 197
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Avatar, points: 80, WS: 10, BS: 0, S: 6, T: 6, W: 4, I: 5, A: 3, Ld: 10, Sv: "5+", sv_type: invulnerable}
+    size: {min: 1, max: 1}
+    equipment: [wailing-doom]
+    options: []
+    rules: [characters.types, unit-types.monstrous-creatures, usr.fearless, elr.avatar-invulnerable]
+    notes:
+      - An independent character.
+      - "Fearless as printed here: automatically passes every Leadership test it has to take."
+      - "Monstrous Creature as printed here: 2D6 for armour penetration and no armour saves against its close combat attacks."
+      - May not be carried in a Falcon (p. 204).
+
+  - id: phoenix-lord
+    name: Phoenix Lord
+    slot: HQ
+    page: 197
+    unit_type: infantry
+    profiles:
+      - {name: Phoenix Lord, points: 55, points_note: "plus one compulsory wargear option", WS: 6, BS: 6, S: 4, T: 4, W: 3, I: 7, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [shuriken-pistol]
+    options:
+      - id: aspect
+        kind: choose
+        who: all
+        required: true
+        choices:
+          - {name: Dark Reaper, items: [shuriken-cannon, power-weapon], points: 20}
+          - {name: Howling Banshee, items: [banshee-mask, power-weapon, silent-death], points: 15}
+          - {name: Striking Scorpion, items: [mandiblaster, chainsword, power-fist], points: 18}
+          - {name: Swooping Hawk, items: [swooping-hawk-wings, power-weapon, power-weapon], points: 30, grants: [unit-types.jump-infantry, elr.deep-strike]}
+          - {name: Fire Dragon, items: [power-weapon, meltagun], points: 17}
+          - {name: Dire Avenger, items: [twin-linked-shuriken-catapults, power-weapon], points: 8}
+    rules: [characters.types]
+    notes:
+      - An independent character. A simplified stand-in for the named Phoenix Lords of Codex Eldar; the entry sets no limit on how many may be taken.
+      - Every Phoenix Lord has a shuriken pistol and exactly one of the six weapon sets, so he costs between 63 and 85 points.
+      - "Striking Scorpion: the mandiblaster gives +1 Strength; the printed profile shows Strength 4 without it."
+      - "Swooping Hawk: the wings count as both the Jump Pack and Deep Strike abilities."
+      - "Dire Avenger: printed as a single twin-linked shuriken catapult."
+
+  - id: farseer
+    name: Farseer
+    title: "Farseer (3rd ed. rulebook list)"
+    slot: HQ
+    page: 198
+    unit_type: infantry
+    profiles:
+      - {name: Farseer, points: 65, WS: 5, BS: 5, S: 3, T: 4, W: 3, I: 5, A: 1, Ld: 10, Sv: "4+", sv_type: invulnerable, printed_sv: "4+ (Rune)"}
+    size: {min: 1, max: 1}
+    equipment: [shuriken-pistol, witch-blade, rune-armour]
+    psychic_powers: [runesight]
+    options:
+      - {id: warlock-bodyguard, kind: retinue, choices: [{unit: warlock-bodyguard}], text: "May be accompanied by up to 5 Warlocks at +26 points per model"}
+    transport:
+      - {unit: wave-serpent, points: 110, requires: {counting: Farseer and his Warlocks}}
+    rules: [characters.types, characters.psychic-powers, elr.rune-armour, elr.witchblades, elr.farseer-and-bodyguard, elr.wave-serpent-transport]
+    notes:
+      - An independent character only while no Warlock accompanies him.
+      - The Farseer has the one psychic power, Runesight (wargear.yaml). No other powers and no wargear can be bought.
+
+  - id: warlock-bodyguard
+    name: Warlock Bodyguard
+    title: "Warlock Bodyguard (3rd ed. rulebook list)"
+    printed_name: Warlocks
+    slot: HQ
+    uses_slot: false
+    slot_note: Bought with a Farseer, 1 to 5 Warlocks per Farseer; printed inside the Farseer entry.
+    page: 198
+    unit_type: infantry
+    profiles:
+      - {name: Warlock, points: 26, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "4+", sv_type: invulnerable, printed_sv: "4+ (Rune)"}
+      - {name: Jetbike Warlock, points: "+22", upgrade_cost: 22, upgrade_only: true, upgrade_of: Warlock, WS: 4, BS: 4, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+", printed_sv: "3+/4+ (Rune)"}
+    size: {min: 1, max: 5, per: farseer, text: "1-5 Warlocks for each Farseer"}
+    equipment: [shuriken-pistol, witch-blade, rune-armour]
+    options:
+      - {id: jetbike, kind: upgrade, who: any, becomes: Jetbike Warlock, takes: [eldar-jetbike, twin-linked-shuriken-catapults], points_per_model: 22, mandatory_when: "the Warlock is assigned to a Guardian Jetbike Squadron", text: "Printed only for Warlocks assigned to a Guardian Jetbike squadron"}
+    rules: [elr.warlocks, elr.rune-armour, elr.witchblades]
+    notes:
+      - A Warlock on a jetbike costs 26 + 22 = 48 points and uses the 3+ bike save or the 4+ rune armour save, whichever is better.
+      - Warlocks have no psychic powers in this list.
+      - "May be assigned one per squad to: Wraithguard, Guardian Defender squads, Guardian Storm squads, Guardian Jetbike squadrons and Support Weapon Batteries."
+      - The jetbike is offered only to a Warlock joining a Jetbike squadron; the Farseer has no jetbike option.

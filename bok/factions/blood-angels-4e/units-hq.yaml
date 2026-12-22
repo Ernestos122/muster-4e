@@ -1,0 +1,149 @@
+# Blood Angels HQ (Codex Blood Angels 2007 PDF, army list pp. 16-17; Honour Guard description p. 10).
+# Profiles and points checked against the page images and the p. 26 summary.
+# The five named characters are in units-special-characters.yaml.
+units:
+  - id: chaplain
+    name: Chaplain
+    title: "Chaplain (Codex Blood Angels 2007)"
+    slot: HQ
+    page: 16
+    unit_type: infantry
+    profiles:
+      - {name: Chaplain, points: 100, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1, text: "One Chaplain"}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, rosarius, crozius-arcanum, power-armour]
+    options:
+      - {id: plasma-pistol, kind: swap, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - id: extra-weapon
+        kind: add
+        choices: [{item: storm-bolter, points: 5}, {item: combi-flamer, points: 10}, {item: combi-plasma-gun, points: 10}, {item: combi-meltagun, points: 10}, {item: power-fist, points: 25}]
+      - {id: melta-bombs, kind: add, takes: [melta-bombs], points: 5}
+      - id: mobility
+        kind: add
+        choices: [{item: jump-pack, points: 20}, {item: space-marine-bike, points: 30}]
+        effect: "Jump pack: unit type becomes jump-infantry. Bike: unit type becomes bike."
+      - {id: terminator-armour, kind: swap, replaces_all_other_wargear: true, takes: [terminator-armour, storm-bolter, rosarius, crozius-arcanum], points: 25, excludes: {option: [plasma-pistol, extra-weapon, melta-bombs, mobility]}}
+    rules: [ba4.honour-of-the-chapter, characters.types, ba4.litanies-of-hate]
+    notes:
+      - The weapon option is one choice from the list (storm bolter, a combi-weapon or a power fist), taken in addition to his pistol and crozius.
+      - Terminator armour replaces everything else he carries, grenades included, so none of the other options can be combined with it.
+      - A Chaplain within 6" of the Death Company or a Death Company Dreadnought at the start of the Movement phase releases it from its compulsory move (pp. 9, 12).
+      - He is not given "And They Shall Know No Fear"; Honour of the Chapter makes him Fearless.
+
+  - id: librarian
+    name: Librarian
+    title: "Librarian (Codex Blood Angels 2007)"
+    slot: HQ
+    page: 16
+    unit_type: infantry
+    psyker: true
+    profiles:
+      - {name: Librarian, points: 120, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1, text: "One Librarian"}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, force-weapon, psychic-hood, power-armour]
+    psychic_powers: [wings-of-sanguinius, might-of-heroes]
+    options:
+      - {id: plasma-pistol, kind: swap, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - id: extra-weapon
+        kind: add
+        choices: [{item: storm-bolter, points: 5}, {item: combi-flamer, points: 10}, {item: combi-plasma-gun, points: 10}, {item: combi-meltagun, points: 10}]
+      - {id: melta-bombs, kind: add, takes: [melta-bombs], points: 5}
+      - {id: bike, kind: add, takes: [space-marine-bike], points: 30, effect: "Unit type becomes bike"}
+      - {id: terminator-armour, kind: swap, replaces_all_other_wargear: true, takes: [terminator-armour, storm-bolter, force-weapon, psychic-hood], points: 25, excludes: {option: [plasma-pistol, extra-weapon, melta-bombs, bike]}}
+    rules: [usr.and-they-shall-know-no-fear, characters.types]
+    notes:
+      - Both powers are included in his price; there is no option to buy Transfixing Gaze (only Mephiston has it).
+      - No jump pack option - Wings of Sanguinius does that job, and works in Terminator armour and on a bike.
+      - One power per turn, each needing a Psychic test (p. 7).
+
+  - id: company-captain
+    name: Company Captain
+    slot: HQ
+    page: 17
+    unit_type: infantry
+    profiles:
+      - {name: Captain, points: 100, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1, text: "One Company Captain"}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, chainsword, iron-halo, power-armour]
+    options:
+      - {id: plasma-pistol, kind: swap, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - id: close-combat-weapon
+        kind: swap
+        gives_up: [chainsword]
+        choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}, {item: lightning-claw, points: 25}, {item: lightning-claws-pair, points: 30}, {item: thunder-hammer, points: 30}]
+      - id: extra-weapon
+        kind: add
+        choices: [{item: storm-bolter, points: 5}, {item: combi-flamer, points: 10}, {item: combi-plasma-gun, points: 10}, {item: combi-meltagun, points: 10}]
+      - {id: melta-bombs, kind: add, takes: [melta-bombs], points: 5}
+      - {id: jump-pack, kind: add, takes: [jump-pack], points: 20, effect: "Unit type becomes jump-infantry"}
+      - id: terminator-armour
+        kind: swap
+        replaces_all_other_wargear: true
+        takes: [terminator-armour]
+        points: 25
+        choices:
+          - {items: [storm-bolter, power-weapon], points: 0}
+          - {items: [storm-bolter, power-fist], points: 0}
+          - {items: [combi-flamer, power-weapon], points: 0}
+          - {items: [combi-flamer, power-fist], points: 0}
+          - {items: [combi-plasma-gun, power-weapon], points: 0}
+          - {items: [combi-plasma-gun, power-fist], points: 0}
+          - {items: [combi-meltagun, power-weapon], points: 0}
+          - {items: [combi-meltagun, power-fist], points: 0}
+          - {items: [lightning-claws-pair], points: 0}
+          - {items: [thunder-hammer, storm-shield], points: 0}
+        excludes: {option: [plasma-pistol, close-combat-weapon, extra-weapon, melta-bombs, jump-pack]}
+    rules: [usr.and-they-shall-know-no-fear, characters.types, ba4.rites-of-battle]
+    notes:
+      - "Terminator armour costs +25 points including one weapon set: storm bolter or any combi-weapon with a power sword or power fist; a pair of lightning claws; or thunder hammer and storm shield."
+      - Terminator armour replaces all his other wargear. The iron halo is not in the list of what he gets back, so a Captain in Terminator armour is left with the armour's own 5+ invulnerable save.
+      - The Terminator option says "power sword" where the option above says "power weapon"; recorded as power-weapon.
+      - No Space Marine bike option, unlike the Chaplain and Librarian.
+
+  - id: honour-guard
+    name: Honour Guard
+    slot: HQ
+    slotless: {allowance: {per: independent-character, max: 1}, rule: ba4.honour-guard}
+    page: 17
+    description_page: 10
+    unit_type: infantry
+    squad_points: 125
+    profiles:
+      - {name: Veteran, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 5, text: "5 Veteran Space Marines for 125 points; the squad cannot be enlarged"}
+    composition:
+      - {profile: Veteran, min: 5, max: 5}
+    equipment: [frag-grenades, krak-grenades, bolt-pistol, power-armour]
+    equipment_choice: {who: any, one_of: [bolter, chainsword], points: 0, text: "Each Veteran has a bolter or a chainsword"}
+    options:
+      - {id: jump-packs, kind: add, who: all, takes: [jump-pack], points: 25, points_basis: squad, effect: "Unit type becomes jump-infantry", excludes: {with: transport}}
+      - {id: plasma-pistol, kind: swap, who: {models: 2}, gives_up: [bolt-pistol], takes: [plasma-pistol], points_per_model: 15}
+      - id: power-weapon-or-fist
+        kind: swap
+        who: {models: 2}
+        gives_up_one_of: [bolter, chainsword]
+        choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        gives_up_one_of: [bolter, chainsword]
+        choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}]
+      - {id: sanguinary-priest, kind: upgrade, who: {models: 1}, becomes: Sanguinary Priest, takes: [exsanguinator], points: 20}
+      - {id: tech-adept, kind: upgrade, who: {models: 1}, becomes: Tech-Adept, gives_up: [power-armour], gives_up_one_of: [bolter, chainsword], takes: [artificer-armour, power-weapon], points: 30, rule: ba4.blessing-of-the-omnissiah}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Standard Bearer, takes: [company-standard], points: 10}
+      - {id: chapter-banner, kind: swap, who: {named: Standard Bearer}, gives_up: [company-standard], takes: [blood-angels-chapter-banner], points: 15, requires: {option: standard-bearer, army_includes: dante}, max_per_army: 1}
+      - {id: company-champion, kind: upgrade, who: {models: 1}, becomes: Company Champion, gives_up_one_of: [bolter, chainsword], takes: [power-weapon, combat-shield], points: 25}
+      - {id: melta-bombs, kind: add, who: any, takes: [melta-bombs], points_per_model: 5}
+    transport:
+      - {unit: drop-pod, requires: {without_option: jump-packs}}
+      - {unit: rhino, requires: {without_option: jump-packs}}
+      - {unit: razorback, requires: {without_option: jump-packs}}
+    rules: [usr.and-they-shall-know-no-fear, ba4.honour-guard]
+    notes:
+      - One Honour Guard per independent character in the army, named characters included; it uses no Force Organisation selection but is otherwise a separate HQ unit.
+      - Jump packs are 25 points for the whole squad, and rule out a dedicated transport.
+      - "The four named upgrades (Sanguinary Priest, Tech-Adept, Standard Bearer, Company Champion) are one Veteran each. The text does not say whether one Veteran may hold two of them or combine one with the 'up to two' weapon options."
+      - The Tech-Adept has Blessing of the Omnissiah but no servo-arm.
+      - The Chapter Banner (+15 points, on top of the +10 for the Standard Bearer) is open to one Standard Bearer in the army, and only if Dante is in it (p. 15).
+      - A Razorback carries 6, so it holds the whole squad; so does a Rhino or Drop Pod.
+      - Each Honour Guard earns one free Death Company model.

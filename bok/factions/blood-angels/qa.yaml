@@ -1,0 +1,78 @@
+# Chapter Approved - Codex: Blood Angels Q&A (v1.0). Rulings summarised in plain words.
+# Written under 3rd edition. `superseded_by` marks rulings the 4th edition core rules replace;
+# `consistent_with` marks rulings the 4th edition core rules also reach.
+# `errata: true` marks corrections to printed values; the unit data already carries the corrected value.
+# Source: qa-blood-angels-v1 (4 pages, text layer).
+# --- Characters and the Death Company ---
+- applies_to: chaplain
+  question: What happens if the army takes two Chaplains?
+  ruling: There is only ever one Death Company unit. Two Chaplains taken as two HQ choices, with both their Death Company contingents, form a single unit.
+- applies_to: lemartes
+  question: Can Lemartes be fielded without a Death Company?
+  ruling: Yes. Without one he is an independent character.
+- applies_to: commander
+  question: Is the Force Commander's Leadership really 9?
+  ruling: No. A Blood Angels Force Commander is Leadership 10, like other Space Marine Force Commanders.
+  errata: true
+  note: Applied to the Force Commander profile in units-hq.yaml; the printed 9 is kept there under `printed`.
+- applies_to: death-company
+  question: If a Librarian joins the Death Company, does he pass his Psychic test automatically?
+  ruling: No. The Death Company's automatic Leadership passes do not cover Psychic tests.
+  consistent_with: usr.fearless
+  note: 4th edition Fearless only covers Morale checks, falling back and pinning, so the same answer follows.
+- applies_to: death-company
+  question: When is the choice between a Rhino and jump packs made?
+  ruling: Before each game, after generating the unit, and the models must show what was chosen. The unit only ever gets one Rhino; if it is taken, models that do not fit are lost.
+- applies_to: ba.death-company
+  question: On a 4+ for a squad led by a Veteran Sergeant, does the Sergeant join as well as another model?
+  ruling: No. The Sergeant goes instead of another member of the squad.
+- applies_to: death-company
+  question: The Death Company passes all Leadership checks. Does that include Morale checks?
+  ruling: Yes.
+  superseded_by: usr.fearless
+  note: 4th edition Fearless states outright that the unit passes every Morale check.
+# --- Units and costs ---
+- applies_to: veteran-assault-squad
+  question: Does the Veteran Assault squad's Sergeant get wargear, or must he be upgraded first?
+  ruling: The squad comes with an ordinary Sergeant. He must pay for the upgrade to Veteran Sergeant to gain wargear access.
+- applies_to: honour-guard
+  question: Do the Honour Guard's cheaper Rhino and Razorback have over-charged engines?
+  ruling: The printed costs are wrong. The Rhino is 65 points and the Razorback 85, and both have the engines.
+  errata: true
+  note: Applied to the Honour Guard transport costs in units-hq.yaml.
+- applies_to: baal-predator
+  question: Does the Baal Predator really pay for each sponson separately?
+  ruling: No. The +10 points buys the pair.
+  errata: true
+  note: Applied to the sponson option in units-heavy-support.yaml.
+- applies_to: dreadnought
+  question: The supplement lists ordinary Dreadnoughts under Heavy Support, but Codex Space Marines has them as Elites. Which is it?
+  ruling: Blood Angels take Furioso Dreadnoughts as Elites and ordinary Dreadnoughts as Heavy Support, so an army may have up to six.
+# --- Over-charged engines ---
+- applies_to: ba.over-charged-engines
+  question: Can the extra 6" be in any direction?
+  ruling: No. It must be straight ahead.
+- applies_to: ba.over-charged-engines
+  question: Does a dozer blade's re-roll work on the Difficult Terrain test for the engines?
+  ruling: By the rules it does, when the vehicle is eligible to use the blade. The answer recommends agreeing a house rule that it does not, and notes the blade seldom applies because it only works on moves of 6" or less.
+  note: The parent dozer blade has the same 6" condition, so a vehicle using the engines after a normal move of over 6" gets no re-roll.
+- applies_to: ba.over-charged-engines
+  question: Can passengers disembark after a Rhino force marches (a White Dwarf trial rule), as they can after using over-charged engines?
+  ruling: No.
+  note: Force march is not part of the 4th edition core rules, so this only matters if that trial rule is in use.
+# --- The Black Rage ---
+- applies_to: ba.black-rage
+  question: Do Dreadnoughts benefit from the Black Rage?
+  ruling: Yes.
+- applies_to: ba.black-rage
+  question: A squad fails to regroup and falls back, but also rolls the Black Rage surge. Does it move forward?
+  ruling: No. Space Marines regroup automatically when eligible; if they cannot regroup they keep falling back and no Black Rage roll is made for them.
+  consistent_with: usr.and-they-shall-know-no-fear
+- applies_to: ba.black-rage
+  question: Is a squad inside a Rhino rolled for separately from the vehicle?
+  ruling: No. One roll covers the transport and its passengers; on a 1 the vehicle moves D6" forward with them inside.
+- applies_to: ba.black-rage
+  question: A Rhino has enemies at every access point and its passengers roll a 1 for the Black Rage. Are they destroyed trying to get out?
+  ruling: The case does not arise, because passengers and transport share one roll and the surge moves the vehicle. In general, models that try to disembark where the exits are blocked by enemies within 1" are killed.
+  consistent_with: vehicles.embarking
+  note: The 4th edition core rules also forbid disembarking within 1" of an enemy and remove models forced out with no room.

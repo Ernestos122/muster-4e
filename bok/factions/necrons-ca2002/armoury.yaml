@@ -1,0 +1,17 @@
+# Necron Wargear (Chapter Approved 2002, printed p. 20). Prices read from the page image at 180 dpi.
+# The only armoury list. Only the Necron Lord picks from it, up to 100 points (p. 22).
+page: 20
+rules:
+  only: Necron Lord
+  wargear_points_cap: 100
+  disruption_field_exception: "Disruption fields are also sold to whole Immortal and Warrior squads through their entries, at +2 points per model."
+  one_per_army: [phase-shifter, nightmare-shroud, veil-of-darkness]
+  duplicates: "The page states no rule about taking the same item twice."
+
+wargear:
+  - {id: disruption-field, name: Disruption Field, points: 5}
+  - {id: gaze-of-flame, name: Gaze of Flame, points: 15}
+  - {id: phylactery, name: Phylactery, points: 15}
+  - {id: phase-shifter, name: Phase Shifter, points: 30, limit: one per army}
+  - {id: nightmare-shroud, name: Nightmare Shroud, points: 50, limit: one per army}
+  - {id: veil-of-darkness, name: Veil of Darkness, points: 60, limit: one per army}

@@ -1,0 +1,373 @@
+# Chaos Space Marines: period army list, from Codex Chaos Space Marines (84-page printing, (c) 2002).
+# All numbers read from page images. Corrections published in the Chapter Approved Q&A v3.0
+# ("will be corrected at first reprint") are applied; the printed value is kept in `errata` below.
+faction:
+  id: chaos-space-marines
+  name: Chaos Space Marines
+  kind: period
+  source: {book: codex-chaos-space-marines-b, pdf_page_offset: 2, year: 2002}   # PDF page = printed page + 2
+  strategy_rating: 2            # core rule battle.strategy-ratings
+  files:
+    legions: legions.yaml       # Books of Chaos army variants (ids csm.legion.*)
+    special_characters: units-special-characters.yaml
+    qa: qa.yaml
+
+# Which units may be given which Mark (table on p. 38). Vehicles are never Marked; they are
+# "dedicated" by buying the god's vehicle upgrade (see armoury.yaml vehicle_upgrades).
+mark_availability:
+  page: 38
+  columns: [undivided, khorne, nurgle, slaanesh, tzeentch]
+  rows:
+    - {units: [chaos-lord, chaos-lieutenant], undivided: true, khorne: true, nurgle: true, slaanesh: true, tzeentch: true}
+    - {units: [chosen], undivided: true, khorne: true, nurgle: true, slaanesh: true, tzeentch: true}
+    - {units: [possessed], undivided: true, khorne: true, nurgle: true, slaanesh: true, tzeentch: true}
+    - {units: [chaos-space-marines], undivided: true, khorne: true, nurgle: true, slaanesh: true, tzeentch: true}
+    - {units: [chaos-bikers], undivided: true, khorne: true, nurgle: false, slaanesh: true, tzeentch: false}
+    - {units: [chaos-raptors], undivided: true, khorne: false, nurgle: false, slaanesh: false, tzeentch: false}
+    - {units: [chaos-havocs], undivided: true, khorne: false, nurgle: true, slaanesh: true, tzeentch: false}
+
+# Published corrections applied to the data (Q&A v3.0, first question).
+errata:
+  - {page: 12, applies_to: csm.fearless, printed: "Immune to Morale checks only", corrected: "Immune to Morale checks and Pinning tests"}
+  - {page: 14, applies_to: servo-arm, printed: "Listed in the general Wargear list", corrected: "Iron Warriors only"}
+  - {page: 14, applies_to: juggernaut-of-khorne, printed: 25, corrected: 35, note: "p. 47 already prints 35"}
+  - {page: 14, applies_to: talisman-of-burning-blood, printed: 5, corrected: [10, 5], note: "p. 47 already prints 10/5"}
+  - {page: 14, applies_to: marks, printed: "No asterisk", corrected: "All Marks may be taken by models in Terminator armour"}
+  - {page: 16, applies_to: bionics, printed: "Refers to 'Favour of Khorne'", corrected: "Feel No Pain"}
+  - {page: 17, applies_to: terminator-armour, printed: "No mention", corrected: "Counts as stationary when shooting even if it moved"}
+  - {page: 27, applies_to: obliterator-cult, printed: "T 5", corrected: "T 4(5)"}
+  - {page: 32, applies_to: chaos-raptors, printed: "The squad may be an Aspiring Champion", corrected: "The squad may include an Aspiring Champion"}
+  - {page: 33, applies_to: screamers, printed: "Furious Assault", corrected: "Furious Charge"}
+  - {page: 34, applies_to: chaos-predator, printed: "Side armour 12", corrected: "Side armour 11", note: "The summary on p. 64 already prints 11"}
+  - {page: 37, applies_to: chaos-defiler, printed: "Indirect range 36-60\"", corrected: "Indirect range 36-72\"", note: "The summary on p. 64 already prints G36-72\""}
+  - {page: 47, applies_to: axe-of-khorne, printed: 20, corrected: [20, 15], note: "p. 14 already prints 20/15"}
+  - {page: 49, applies_to: kharn-the-betrayer, printed: "Chaos armour", corrected: "Daemon armour"}
+  - {page: 59, applies_to: csm.mark.tzeentch, printed: "Fearless only for Rubric models", corrected: "All models with the Mark are Fearless; a Marked Aspiring Champion passes Psychic tests automatically"}
+  - {page: 59, applies_to: disc-of-tzeentch, printed: 25, corrected: 30, note: "p. 14 already prints 30"}
+  - {page: 60, applies_to: thrall-wizard, printed: "Profile line reads 3 3 3 I 3 1 1 7 -", corrected: "T 3, W 1"}
+
+army_rules:
+  # ------------------------------------------------------------------ Marks of Chaos (pp. 12, 14, 38 and the four Books)
+  - id: csm.marks
+    title: Marks of Chaos
+    page: 12
+    summary: A model may carry one of five Marks where its army list entry allows it. Everyone in a unit has the same Mark or none.
+    points:
+      - Never more than one Mark on a model.
+      - Marks cost nothing toward a character's wargear limit and may be worn with Terminator armour (Q&A).
+      - Followers and steeds count as part of their owner for Mark purposes.
+    see_also: [csm.mark.undivided, csm.mark.khorne, csm.mark.nurgle, csm.mark.slaanesh, csm.mark.tzeentch, csm.applying-marks]
+
+  - id: csm.mark.undivided
+    title: Mark of Chaos Undivided
+    kind: mark
+    page: 38
+    cost: {independent_character: 5, per_model_in_unit: 1}
+    summary: The character or unit may re-roll any failed Morale check, once; the second result stands.
+    points:
+      - Works only if every member of the testing unit carries this Mark, or is a Follower or Steed of a model that does.
+      - Does not re-roll a Daemon weapon Mastery test (Q&A).
+    effects:
+      - {game_rule: {reroll: failed-morale-check, condition: whole-unit-has-mark}}
+      - {veteran_skills_max: 1}
+
+  - id: csm.mark.khorne
+    title: Mark of Khorne
+    kind: mark
+    page: 47
+    cost: {independent_character: 10, per_model_in_unit: 5}
+    sacred_number: 8
+    summary: Every model with the Mark has Blood Frenzy. It may never be a Sorcerer or take anything from the Psychic Abilities and Equipment list.
+    points:
+      - A Marked unit of Chosen, Possessed, Chaos Space Marines or Bikers may swap every close combat weapon for a Khornate chainaxe at +1 point per model.
+      - Marked models in power armour cannot upgrade ranged weapons at all, except to replace a bolt pistol with a plasma pistol at the usual price.
+      - Independent characters and Aspiring Champions still use the Armoury normally.
+      - Marked models cannot use the Infiltrate or Move Through Cover skills.
+      - Not available to Raptors or Havocs.
+    effects:
+      - {adds_rules: [csm.blood-frenzy, usr.fearless]}
+      - {stat_mod: {A: 1}}
+      - {forbid_items: [sorcerer], forbid_armoury_list: psychic_abilities_and_equipment}
+      - {forbid_rules: [usr.infiltrate, usr.move-through-cover]}
+      - {veteran_skills_max: 1}
+      - units: [chosen, possessed, chaos-space-marines, chaos-bikers]
+        adds_option: {id: mark-khornate-chainaxes, kind: swap, who: all, gives_up: [close-combat-weapon], takes: [khornate-chainaxe], points_per_model: 1}
+      - units: [chosen, possessed, chaos-space-marines, chaos-bikers]
+        restricts_options: {ranged_weapon_upgrades: none, except: [{gives_up: [bolt-pistol], takes: [plasma-pistol]}], applies_to: models in power armour that are not Aspiring Champions}
+      - {armoury_access: [gifts_of_khorne]}
+    see_also: [csm.blood-frenzy, usr.fearless]
+
+  - id: csm.blood-frenzy
+    title: Blood Frenzy
+    page: 47
+    summary: The bearer has +1 Attack, is Fearless, and is driven toward the enemy.
+    points:
+      - Must charge if any enemy, even one it cannot hurt, is in range at the start of the Assault phase.
+      - At the start of its Movement phase roll a D6 for each frenzied unit or independent character. On a 1 or 2 it makes a normal move plus D6" toward the nearest enemy and may not shoot that turn. Passengers get out of their transport first.
+      - No roll is made for vehicles, Dreadnoughts, bikes or models with Daemonic Flight. Other movement modes gain no extra distance (Q&A).
+      - After winning an assault it must make a sweeping advance, unless any model wears Terminator armour.
+      - A frenzied character may not join a unit without Blood Frenzy, and an unfrenzied character may not join a frenzied unit.
+    see_also: [usr.fearless, assault.sweeping-advance]
+
+  - id: csm.mark.nurgle
+    title: Mark of Nurgle
+    kind: mark
+    page: 51
+    cost: {independent_character: 10, per_model_in_unit: 5}
+    sacred_number: 7
+    summary: The bearer is Fearless, has Daemonic Resilience (+1 Toughness, not counted for Instant Death) and True Grit.
+    points:
+      - A Marked unit may not carry a lascannon, autocannon, missile launcher or heavy bolter.
+      - True Grit works with bolters only, not combi-weapons (Q&A).
+      - Not available to Bikers or Raptors.
+      - The bearer, and its Followers and steeds, are immune to Nurgle's Rot.
+    effects:
+      - {adds_rules: [usr.fearless, usr.true-grit]}
+      - {adds_items: [daemonic-resilience]}
+      - {forbid_items: [lascannon, autocannon, missile-launcher, heavy-bolter]}
+      - {veteran_skills_max: 1}
+      - {armoury_access: [gifts_of_nurgle]}
+    see_also: [usr.fearless, usr.true-grit]
+
+  - id: csm.mark.slaanesh
+    title: Mark of Slaanesh
+    kind: mark
+    page: 55
+    cost: {independent_character: 10, per_model_in_unit: 5}
+    sacred_number: 6
+    summary: The bearer is Fearless and has Warp Scream.
+    points:
+      - Marked Chosen, Chaos Space Marines, Havocs and Bikers may trade weapons for sonic weapons (see effects).
+      - A doom siren replaces a meltagun the unit has already paid for, so a unit can have only as many sirens as it could have meltaguns (Q&A).
+      - Not available to Raptors.
+    effects:
+      - {adds_rules: [usr.fearless, csm.warp-scream]}
+      - {veteran_skills_max: 1}
+      - units: [chosen, chaos-space-marines, chaos-havocs, chaos-bikers]
+        adds_option: {id: mark-sonic-blaster-for-combi, kind: swap, who: any, gives_up_one_of: [combi-bolter, twin-linked-bolter], takes: [sonic-blaster], points_per_model: 2}
+      - units: [chosen, chaos-space-marines, chaos-havocs, chaos-bikers]
+        adds_option: {id: mark-sonic-blaster-for-bolter, kind: swap, who: any, gives_up: [bolter], takes: [sonic-blaster], points_per_model: 5}
+      - units: [chosen, chaos-space-marines, chaos-havocs, chaos-bikers]
+        adds_option: {id: mark-blastmaster, kind: swap, who: any, gives_up_one_of: [autocannon, reaper-autocannon], takes: [blastmaster], points: 0, note: "The autocannon is bought first at its normal price"}
+      - units: [chosen, chaos-space-marines, chaos-havocs, chaos-bikers]
+        adds_option: {id: mark-doom-siren, kind: swap, who: any, gives_up: [meltagun], takes: [doom-siren, bolt-pistol, close-combat-weapon], points: 0, note: "The meltagun is bought first. A biker gets the siren and either the pistol or the close combat weapon"}
+      - {armoury_access: [gifts_of_slaanesh]}
+    see_also: [usr.fearless, csm.warp-scream]
+
+  - id: csm.warp-scream
+    title: Warp Scream
+    page: 55
+    summary: In any turn in which enemies try to attack a model with this ability in close combat, their Initiative is one lower, to a minimum of 1.
+    points:
+      - Under the 4th edition assault rules a unit defending cover strikes at Initiative 10 whatever the Scream does (Q&A).
+    see_also: [assault.initiative, assault.cover]
+
+  - id: csm.mark.tzeentch
+    title: Mark of Tzeentch
+    kind: mark
+    page: 59
+    cost: {independent_character: 10, per_model_in_unit: 10}
+    sacred_number: 9
+    summary: Characters, Chosen and Possessed with the Mark are all Sorcerers who pass Psychic tests automatically. Ordinary Chaos Space Marines become Rubric automata instead.
+    points:
+      - Independent characters, Chosen and Possessed - every model has the Sorcerer ability for free and may buy from the Psychic Abilities and Equipment list. The one-Sorcerer-per-unit limit on Chosen is lifted.
+      - Chosen who are not Aspiring Champions may buy only from the psychic list, which includes the Tzeentch powers (Q&A).
+      - Chaos Space Marine squads - the Aspiring Champion, if any, is a Sorcerer. The rest carry the Rubric Sign.
+      - All models with the Mark are Fearless (erratum).
+      - No model or unit with the Mark may take Veteran skills.
+      - Marked Chaos Space Marines other than the Aspiring Champion must carry bolters and take no weapon upgrades, unless the unit is upgraded to Terminators.
+      - Any Marked unit may be upgraded to Terminators at +18 points per model, exchanging its weapons for power weapons and combi-bolters. Only its Aspiring Champion may upgrade further. Such a unit counts as an Elites choice.
+      - Not available to Bikers, Raptors or Havocs.
+    effects:
+      - {units: [chaos-lord, chaos-lieutenant, chosen, possessed], adds_items: [sorcerer], game_rule: {psychic_tests: auto-pass}}
+      - {units: [chaos-space-marines], adds_rules: [csm.rubric-sign], aspiring_champion_gains: [sorcerer], forces_equipment: [bolter], forbid_options: [heavy-weapon, special-weapon, second-special-weapon]}
+      - {adds_rules: [usr.fearless]}
+      - {veteran_skills_max: 0}
+      - {units: [chosen], removes_option_limit: {option: sorcerer, field: who}}
+      - units: all-marked
+        adds_option: {id: mark-terminators, kind: upgrade, who: all, becomes: Terminator, gives_up: all-weapons, takes: [terminator-armour, power-weapon, combi-bolter], points_per_model: 18, sets_slot: Elites}
+        unclear: true
+        note: The sentence sits under "Chaos Marines" but says "any units". Read here as any Marked unit that has no Terminator option of its own (Chosen already have one at +19).
+      - {armoury_access: [gifts_of_tzeentch]}
+    see_also: [csm.rubric-sign, csm.chaos-psychic-powers, usr.fearless]
+
+  - id: csm.rubric-sign
+    title: Rubric Sign
+    page: 59
+    summary: A Rubric model is Fearless, has Daemonic Essence (+1 Wound) and is Slow and Purposeful. It cannot be changed by Gift of Chaos or Mass Mutation.
+    points:
+      - Counts as stationary when shooting even after moving.
+      - Moves as if in difficult terrain when in the open, gets no bonus Attack for charging, strikes at Initiative 1 and never chooses to sweeping advance.
+      - The book's version of Slow and Purposeful adds the Initiative 1 and no-sweeping-advance points to the rulebook's rule.
+    see_also: [usr.fearless, usr.slow-and-purposeful]
+
+  # ------------------------------------------------------------------ Books of Chaos, general rules (p. 38)
+  - id: csm.applying-marks
+    title: Applying Marks and dedicating vehicles
+    page: 38
+    summary: Each Mark may be given only to the unit types in the availability table. Vehicles are not Marked; they are dedicated to a god by buying that god's vehicle upgrade.
+    points:
+      - A transport that uses no Force Organisation slot may be dedicated only to the god whose Mark its unit carries (and to no other god, Q&A).
+      - Gifts of the Gods count toward a character's wargear limit.
+    see_also: [csm.marks]
+
+  - id: csm.ancient-enemies
+    title: Ancient Enemies
+    page: 38
+    summary: The Mark of the army's leader limits which gods may be present.
+    points:
+      - Led by a Khorne character - no models with the Mark of Slaanesh, no Slaanesh Daemons, no vehicles dedicated to Slaanesh. The reverse holds for a Slaanesh leader.
+      - Led by a Tzeentch character - no Nurgle units, Daemons or dedicated vehicles. The reverse holds for a Nurgle leader.
+      - Led by a character with the Mark of Chaos Undivided or no Mark - anything may be taken.
+      - An independent character with any Mark other than Undivided may not join a unit with a different Mark.
+    effects:
+      - {when: {commander_mark: khorne}, forbid_marks: [slaanesh]}
+      - {when: {commander_mark: slaanesh}, forbid_marks: [khorne]}
+      - {when: {commander_mark: tzeentch}, forbid_marks: [nurgle]}
+      - {when: {commander_mark: nurgle}, forbid_marks: [tzeentch]}
+
+  - id: csm.favoured-units
+    title: Favoured Units
+    page: 38
+    summary: A Marked retinue, squad or pack that starts the battle with exactly its god's sacred number of models, or a multiple of it, is Favoured.
+    points:
+      - Sacred numbers - Tzeentch 9, Khorne 8, Nurgle 7, Slaanesh 6.
+      - An independent character leading a retinue is counted. Followers are not.
+      - Being Favoured does nothing by itself; the cult Legion lists in legions.yaml give the benefits, and only in those armies (Q&A).
+    sacred_numbers: {tzeentch: 9, khorne: 8, nurgle: 7, slaanesh: 6}
+
+  - id: csm.marks-and-force-organisation
+    title: Marks and the Force Organisation chart
+    page: 38
+    summary: A Troops, Fast Attack or Heavy Support unit given a Mark other than Chaos Undivided becomes an Elites choice, unless the army's commander carries the same Mark.
+    points:
+      - The commander is the Chaos Lord if there is one, otherwise the most expensive Lieutenant, otherwise the Aspiring Champion who hosts the Greater Daemon.
+      - Page 29 lists the usual results - Khorne Berzerkers, Noise Marines, Plague Marines and Thousand Sons are Marked Chaos Space Marine squads.
+    effects:
+      - {when: {unit_mark_not_in: [none, undivided], unit_mark_differs_from: commander}, unit_slots: [Troops, Fast Attack, Heavy Support], sets_slot: Elites}
+    see_also: [battle.force-organisation]
+
+  # ------------------------------------------------------------------ Special rules (pp. 12-13)
+  - id: csm.veteran-skills
+    title: Veteran Skills
+    page: 12
+    summary: Characters and units whose entry allows it may buy skills from the Veteran Skills list. Unmarked models may take any number; models with a Mark only one.
+    points:
+      - Everyone in a unit must have the same skills, including a character whose retinue it is.
+      - Skills given by a list entry, a Legion or a Mark do not count toward the maximum.
+      - No skill may be taken twice.
+      - A character who joins a unit with different skills can use only the skills both have, and so can the unit.
+      - Skills count toward a character's wargear limit (Q&A).
+      - Models in Terminator armour may have skills unless the skill says otherwise (Q&A).
+      - A model that cannot take Veteran skills gets no free Legion skill either (Q&A).
+    see_also: [usr.overview]
+
+  - id: csm.chaos-psychic-powers
+    title: Chaos Psychic Powers
+    page: 12
+    summary: A model with the Sorcerer ability may take one major psychic power and any number of minor powers. A Familiar allows a second major power.
+    points:
+      - Only one major power may be used each turn. If no major power is used, one minor power may be used in each phase.
+      - A model in base contact with the enemy may use only powers that work in the Assault phase.
+      - Powers are used following the rulebook's psychic rules.
+    see_also: [characters.psychic-powers, characters.perils]
+
+  - id: csm.fearless
+    title: Fearless Units
+    page: 12
+    summary: As the universal special rule - the unit never falls back, passes every Morale check and cannot be pinned.
+    points:
+      - The printed text mentions Morale only; the Q&A corrects it to the standard rule, including Pinning.
+    see_also: [usr.fearless]
+
+  - id: csm.daemons
+    title: Daemons
+    page: 12
+    summary: Daemon units must be summoned and are subject to Daemonic Instability. Daemon Princes and Nurglings are the exceptions to summoning.
+    points:
+      - For rules that single out Daemons, these count - Greater Daemons, Daemon Packs, Daemonic Beasts, Nurglings, Possessed, and a Chaos Lord with Daemonic Stature and/or 51 or more points of Daemonic Gifts (Q&A).
+    see_also: [csm.daemon-summoning, csm.daemonic-instability, csm.chaos-icons]
+
+  - id: csm.chaos-icons
+    title: Chaos Icons
+    page: 12
+    summary: Summoned Daemons can only appear next to a unit carrying an Icon.
+    points:
+      - Any unit with a Mark of Chaos may have a basic Icon for free.
+      - A Lord's or Lieutenant's retinue, or an independent unit of Chosen, may buy a special Icon instead.
+      - Any Chaos Space Marine in the unit may carry it, shown on the model. A bearer who is not the champion is treated like a heavy weapon trooper when removing casualties.
+      - An Icon inside a vehicle cannot summon. If no Icon is available, keep rolling in later turns.
+      - The Icon must be on the table at the very start of the turn, before Reserve rolls; a unit arriving that turn cannot be used (Q&A). An Icon locked in close combat still works (Q&A).
+
+  - id: csm.daemon-summoning
+    title: Daemon Summoning
+    page: 12
+    summary: Daemon units start in reserve whatever the mission says. From turn 2 roll a D6 for each at the start of the Chaos turn; it arrives on 4+ in turn 2, 3+ in turn 3 and 2+ from turn 4.
+    table:
+      columns: [turn, d6_needed]
+      rows: [[2, "4+"], [3, "3+"], ["4 and later", "2+"]]
+    points:
+      - Place the large Ordnance blast marker touching a model that carries an Icon and roll the Scatter dice. On an arrow the marker moves 2D6"; on a HIT it stays.
+      - Set the Daemons up within the area the marker covers. Any that cannot be placed, or cannot be placed more than 1" from an enemy, are destroyed.
+      - Daemons appear only at an Icon of Chaos Undivided or an Icon of a unit with their own god's Mark. Furies need an Undivided Icon (Q&A).
+      - They may move and assault normally in the turn they arrive.
+      - Summoning is rolled together with other Reserve rolls, before anything is placed (Q&A).
+    see_also: [csm.chaos-icons, battle.mission-special-rules]
+
+  - id: csm.daemonic-instability
+    title: Daemonic Instability
+    page: 12
+    summary: Whenever a Daemon unit would take a Morale check it takes an Instability test instead. It is rolled like a Morale check, but on a failure the unit stays put and loses one Wound, with no save, for each point it failed by.
+    points:
+      - Does not apply to Greater Daemons that entered through a living host, or to Possessed Chaos Space Marines.
+      - Daemon units cannot be joined by independent characters and always use their own Leadership.
+      - They gain nothing from re-rolls or Fearlessness granted by wargear, vehicle upgrades or skills.
+    see_also: [morale.morale-check]
+
+  - id: csm.greater-daemon-possession
+    title: Greater Daemons and Possession
+    page: 12
+    summary: A Greater Daemon enters play by possessing one Aspiring Champion in the army, the Daemonvessel, chosen and written down before the game.
+    points:
+      - The vessel must carry the Mark of Chaos Undivided or the Mark of the Daemon's own god. The opponent need not be told which model it is.
+      - Until the Daemon appears the host fights with the Daemon's Strength (never more than 10 whatever wargear it has).
+      - At the start of each Chaos turn after the host's first on the table, the player chooses to resist or invite and rolls a D6. Resisting - the Daemon appears only on a 6. Inviting - it appears on 4+.
+      - The Daemon model replaces the host, who counts as a casualty. A host inside a transport or bunker gets out first.
+      - If the host is removed as a casualty first, the Daemon appears where it stood at the end of that player turn, in contact with the same enemies.
+      - A Daemon that took a dead host rolls 3D6 at the end of each Chaos turn it started on the table. If the total beats its unmodified Leadership it loses the difference in Wounds, no save. Lost this way it counts as destroyed for Victory Points.
+      - A Daemon that took a living host takes no such tests (Q&A). A host that never reaches the table, or leaves it, takes the Daemon with it (Q&A).
+    see_also: [csm.daemonic-instability]
+
+  - id: csm.daemon-weapons
+    title: Daemon Weapons
+    page: 13
+    summary: An army may include only one Daemon weapon. Some need a particular Mark; some are two-handed, which rules out a second close combat weapon.
+    points:
+      - Mastery - in any player turn in which the bearer kills at least one enemy with the weapon, he takes a Leadership test at the end of that turn. If he fails he suffers a Perils of the Warp attack; if he passes or survives, he carries on as normal.
+      - It is a Leadership test, so Fearless bearers still take it.
+      - A Daemon weapon's cost counts toward the Daemonic Gifts total.
+      - Daemon weapons cannot be master-crafted and gain nothing from Tank Hunters (Q&A).
+      - A special character's Daemon weapon uses up the one-per-army allowance if the Armoury lists it as a Daemon weapon (Q&A).
+    army_limit: 1
+    see_also: [characters.perils, core.leadership-test]
+
+  - id: csm.followers
+    title: Followers and steeds
+    page: 16
+    summary: Followers (Chaos Hounds, Chaos Spawn, Thrall Wizards) accompany the model that bought them and are removed when it dies. A steed changes how its rider moves.
+    points:
+      - Followers of an independent character form a unit with him but do not stop him joining another unit. On his own, he and his followers can be shot at like any unit (Q&A).
+      - Followers of any other model simply join its unit.
+      - A model may have one steed only, may not then ride in a vehicle, and uses only the steed's way of moving.
+      - No model may have more than one special movement mode (jump pack, cavalry or bike), however it got them.
+      - Spawn and Thralls move as infantry and their owner can move no faster (Q&A).
+      - A character with followers can use only the Night Vision and Skilled Riders skills (Q&A).
+
+  - id: csm.toughness-and-instant-death
+    title: Toughness bonuses and Instant Death
+    page: 16
+    summary: Toughness gained from the Mark of Nurgle or from Daemonic Gifts is ignored when working out Instant Death; the unmodified value is used.
+    points:
+      - Daemonic Stature is the exception - its +1 Toughness does count.
+      - Profiles print such values as, for example, 4(5); the first number is the one used for Instant Death.
+    see_also: [shooting.instant-death]

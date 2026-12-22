@@ -1,0 +1,208 @@
+# Chaos Space Marines Troops (Codex Chaos Space Marines 2002, pp. 28-31; Chaos Cultists p. 40).
+# All numbers read from page images and checked against the summary on p. 64.
+# The book's single "Daemon Packs" entry lists four Daemons; each is a separate unit here
+# (list_entry: Daemon Packs) so that Marks, Icons and Legion limits can be checked per type.
+_marks_unit: &marks_unit
+  - {rule: csm.mark.undivided, points_per_model: 1}
+  - {rule: csm.mark.khorne, points_per_model: 5}
+  - {rule: csm.mark.nurgle, points_per_model: 5}
+  - {rule: csm.mark.slaanesh, points_per_model: 5}
+  - {rule: csm.mark.tzeentch, points_per_model: 10}
+_pack_rules: &pack_rules [csm.daemons, csm.daemon-summoning, csm.daemonic-instability, csm.daemon-pack]
+units:
+  - id: chaos-space-marines
+    name: Chaos Space Marines
+    title: "Chaos Space Marines (Codex Chaos Space Marines 2002)"
+    slot: Troops
+    page: 28
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Space Marine, points: 14, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+13", upgrade_cost: 13, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 20}
+    equipment: [bolter, close-combat-weapon]
+    options:
+      - {id: pistol, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol], points: 0}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: lascannon, points: 15}, {item: missile-launcher, points: 10}, {item: autocannon, points: 10}, {item: heavy-bolter, points: 5}]
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        choices: [{item: plasma-gun, points: 10}, {item: meltagun, points: 10}, {item: flamer, points: 6}, {item: plasma-pistol, points: 10}]
+      - id: second-special-weapon
+        kind: swap
+        who: {models: 1}
+        excludes: {option: heavy-weapon}
+        choices: [{item: plasma-gun, points: 10}, {item: meltagun, points: 10}, {item: flamer, points: 6}, {item: plasma-pistol, points: 10}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 13, unlocks: armoury, armoury_caps: {total: 75, daemonic_gifts: 50}}
+      - {id: mark, kind: mark, who: all, max: 1, choices: *marks_unit}
+      - {id: veteran-skills, kind: skill, who: all, list: veteran_skills, max: {unmarked: any, marked: 1}, costs: per-model column}
+    transport:
+      - {unit: chaos-rhino, requires: {size_max: 10}}
+    rules: [csm.marks, csm.veteran-skills, csm.marks-and-force-organisation]
+    cult_names:                   # p. 29: what a Marked squad is called
+      - {mark: csm.mark.khorne, name: Khorne Berzerkers}
+      - {mark: csm.mark.slaanesh, name: Slaanesh Noise Marines}
+      - {mark: csm.mark.nurgle, name: Nurgle Plague Marines}
+      - {mark: csm.mark.tzeentch, name: Thousand Sons}
+    notes:
+      - Every model has a close combat weapon plus either a bolter or a bolt pistol (Q&A).
+      - The book does not say which weapon the heavy or special weapon replaces.
+      - A squad given the Mark of Khorne, Nurgle, Slaanesh or Tzeentch moves to Elites unless the army's commander carries the same Mark.
+      - A Mark may change the weapon options; see the Mark's entry in faction.yaml.
+      - The Aspiring Champion keeps the squad's basic weapons and buys anything else from the Armoury (Q&A).
+      - With a free basic Icon (any Marked unit) the squad can be a focus for summoning.
+
+  - id: bloodletters
+    name: Bloodletters
+    title: "Bloodletters (Codex Chaos Space Marines 2002)"
+    list_entry: Daemon Packs
+    slot: Troops
+    page: 30
+    unit_type: infantry
+    mark: khorne
+    summoned: true
+    profiles:
+      - {name: Bloodletter, points: 26, WS: 4, BS: 0, S: 5, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+/5+", Inv: "5+"}
+    size: {min: 5, max: 15}
+    equipment: [hellblade, daemonic-aura]
+    options: []
+    rules: *pack_rules
+    unit_rules:
+      - id: csm.daemon-pack
+        title: Daemon Packs
+        page: 30
+        summary: Always summoned, never deployed. Every pack Daemon has Daemonic Aura (5+ invulnerable save) and is subject to Daemonic Instability.
+        points:
+          - A pack is summoned to an Icon of its own god or of Chaos Undivided.
+          - The book does not say outright that a pack holds one kind of Daemon; the summoning rule only makes sense that way and it is assumed here.
+        see_also: [csm.daemon-summoning, csm.daemonic-instability]
+    notes:
+      - Hellblades work as power weapons. Brass armour gives the 3+ armour save.
+      - Must charge and sweeping advance whenever possible.
+
+  - id: plaguebearers
+    name: Plaguebearers
+    title: "Plaguebearers (Codex Chaos Space Marines 2002)"
+    list_entry: Daemon Packs
+    slot: Troops
+    page: 30
+    unit_type: infantry
+    mark: nurgle
+    summoned: true
+    profiles:
+      - {name: Plaguebearer, points: 16, WS: 4, BS: 0, S: 4, T: "4 (5)", W: 1, I: 4, A: 2, Ld: 8, Sv: "-/5+", Inv: "5+"}
+    size: {min: 5, max: 15}
+    equipment: [nurgles-rot, daemonic-venom, daemonic-aura]
+    options: []
+    rules: *pack_rules
+    notes:
+      - The second Attack from Daemonic Venom is already in the profile.
+
+  - id: horrors
+    name: Horrors
+    title: "Horrors (Codex Chaos Space Marines 2002)"
+    list_entry: Daemon Packs
+    slot: Troops
+    page: 30
+    unit_type: infantry
+    mark: tzeentch
+    summoned: true
+    profiles:
+      - {name: Horror, points: 17, WS: 2, BS: 3, S: 4, T: 3, W: 2, I: 2, A: 1, Ld: 8, Sv: "-/5+", Inv: "5+"}
+      - {name: Flamer of Tzeentch, points: "+6", upgrade_cost: 6, WS: 2, BS: 3, S: 4, T: 3, W: 2, I: 2, A: 1, Ld: 8, Sv: "-/5+", Inv: "5+"}
+    size: {min: 5, max: 15}
+    equipment: [daemonic-fire, daemonic-aura]
+    options:
+      - {id: flamer-of-tzeentch, kind: upgrade, who: any, becomes: Flamer of Tzeentch, gives_up: [daemonic-fire], takes: [doombolt], points_per_model: 6}
+    rules: *pack_rules
+    notes:
+      - A Flamer has the Horror's profile and uses Doombolt with no Psychic test. It loses Daemon Fire (Q&A).
+
+  - id: daemonettes
+    name: Daemonettes
+    title: "Daemonettes (Codex Chaos Space Marines 2002)"
+    list_entry: Daemon Packs
+    slot: Troops
+    page: 30
+    unit_type: infantry
+    mark: slaanesh
+    summoned: true
+    profiles:
+      - {name: Daemonette, points: 15, WS: 4, BS: 0, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 8, Sv: "-/5+", Inv: "5+", printed: {A: "1+1"}}
+    size: {min: 5, max: 15}
+    equipment: [daemonic-talons, daemonic-aura]
+    options: []
+    rules: [csm.daemons, csm.daemon-summoning, csm.daemonic-instability, csm.daemon-pack, csm.warp-scream]
+    notes:
+      - The entry prints Attacks as 1+1 (the second from Daemonic Talons); the summary prints 2.
+
+  - id: nurglings
+    name: Nurglings
+    title: "Nurglings (Codex Chaos Space Marines 2002)"
+    slot: Troops
+    page: 31
+    unit_type: infantry
+    mark: nurgle
+    summoned: false
+    profiles:
+      - {name: Nurgling base, points: 10, WS: 3, BS: 0, S: 3, T: 3, W: 3, I: 3, A: 3, Ld: 7, Sv: "5+", Inv: "5+", save_is_invulnerable: true}
+    size: {min: 3, max: 10, text: "3-10 Nurgling bases"}
+    equipment: [claws-and-teeth]
+    options: []
+    army_limit: {per: "independent character or unit with the Mark of Nurgle", max: 1}
+    rules: [csm.daemons, csm.daemonic-instability, usr.vulnerable-to-blasts, usr.small-targets, csm.children-of-father-nurgle, csm.mischievous]
+    unit_rules:
+      - id: csm.children-of-father-nurgle
+        title: Children of Father Nurgle
+        page: 31
+        summary: The army may include one unit of Nurglings for each independent character or unit that carries the Mark of Nurgle.
+      - id: csm.mischievous
+        title: Mischievous
+        page: 31
+        summary: Nurglings can never hold a table quarter or an objective.
+        see_also: [battle.scoring-units]
+    notes:
+      - Deployed normally; Nurglings are not summoned.
+      - The 5+ save on the profile is an invulnerable save.
+      - Template, Ordnance and Blast weapons cause two wounds for each one inflicted; Strength 6 or more kills a base outright by Instant Death if the save fails.
+      - Their cover save is one better, but they get none where they would not normally have one. They block line of sight only to other Nurglings.
+
+  - id: chaos-cultists
+    name: Chaos Cultists
+    slot: Troops
+    page: 40
+    unit_type: infantry
+    restrictions: {legion: csm.legion.alpha-legion}
+    profiles:
+      - {name: Chaos Cultist, points: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "6+"}
+      - {name: Cult Champion, points: "+5", upgrade_cost: 5, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "6+"}
+    size: {min: 10, max: 20}
+    equipment: [close-combat-weapon, laspistol]
+    options:
+      - {id: autopistol, kind: swap, who: any, gives_up: [laspistol], takes: [autopistol], points: 0}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 1}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 2}
+      - {id: mark, kind: mark, who: all, max: 1, choices: [{rule: csm.mark.undivided, points_per_model: 1}]}
+      - {id: icon, kind: add, who: {models: 1}, takes: [basic-icon], points: 0, requires: {option: mark}}
+      - {id: cult-champion, kind: upgrade, who: {models: 1}, becomes: Cult Champion, points: 5, unlocks: armoury, armoury_caps: {weapons_list_points: 10}}
+      - id: skill-set
+        kind: skill
+        who: all
+        required: true
+        points: 0
+        choices:
+          - {name: Scouts, rules: [usr.infiltrate, usr.move-through-cover]}
+          - {name: Assassins, rules: [usr.infiltrate, usr.furious-charge]}
+          - {name: Saboteurs, rules: [usr.infiltrate], skills: [siege-specialists]}
+    rules: [csm.marks, csm.chaos-icons]
+    notes:
+      - Alpha Legion armies only (legions.yaml).
+      - Krak grenades cost 1 point per model here, not the Armoury's 2.
+      - The Cult Champion may use the Armoury, with at most 10 points from its Weapons list.
+      - In an Alpha Legion army only Cultist Icons can summon Daemons.

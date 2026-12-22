@@ -1,0 +1,157 @@
+# Witch Hunters Heavy Support (Codex Witch Hunters, pp. 36-37). All numbers read from page images
+# and cross-checked against the reference page (p. 48).
+units:
+  - id: retributor-squad
+    name: Retributor Squad
+    title: "Retributor Squad (Codex Witch Hunters)"
+    slot: Heavy Support
+    page: 36
+    unit_type: infantry
+    profiles:
+      - {name: Retributor, points: 11, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Superior, points: 25, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 9, Sv: "3+", upgrade_only: true, printed_points: "+14"}
+    size: {min: 5, max: 10, text: "1 Sister Superior and 4-9 Retributors"}
+    equipment: [bolter]
+    faith: {faithful: {requires: {option: veteran-superior}}, faith_points: 1}
+    options:
+      - {id: superior-pistol-and-ccw, kind: swap, who: {named: Sister Superior}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 4}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: multi-melta, points: 25}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: imagifer, kind: upgrade, who: {models: 1}, becomes: Imagifer, takes: [simulacrum-imperialis], points: 20, excludes: {option: heavy-weapon, scope: same-model}}
+      - {id: veteran-superior, kind: upgrade, who: {named: Sister Superior}, becomes: Veteran Superior, points: 14, unlocks: armoury}
+    transport:
+      - {unit: immolator, points: 65, requires: {size_max: 6}}
+    rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+    notes:
+      - The Sister Superior has the Retributor profile and price until she is upgraded to Veteran Superior (+14, 25 in all).
+      - The weapon option says a Retributor "may be armed with" the weapon; read here as replacing her bolter.
+      - The Imagifer must be a Retributor without a heavy weapon.
+      - The only transport the entry offers is an Immolator, for a squad of six or fewer; no Rhino is listed.
+      - No heavy flamer is listed for this squad.
+      - A Veteran Superior is Faithful and adds 1 Faith Point; without her the squad is Faithful only while a Faithful character is with it.
+
+  - id: immolator
+    name: Immolator
+    title: "Immolator (Codex Witch Hunters)"
+    slot: Heavy Support
+    also_dedicated_transport: true
+    page: 36
+    unit_type: vehicle
+    vehicle: {points: 65, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Battle Sisters, transport: 6, fire_points: 1, access_points: 3}
+    equipment: [twin-heavy-flamers]
+    options:
+      - id: main-weapon
+        kind: swap
+        gives_up: [twin-heavy-flamers]
+        choices: [{item: twin-linked-multi-melta, points: 20}, {item: twin-linked-heavy-bolter, points: 5}]
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [blessed-ammunition, dozer-blade, extra-armour, holy-icon, hunter-killer-missile, laud-hailer, searchlight, smoke-launchers, holy-promethium]}
+    requires_in_army: {group: adepta_sororitas}
+    rules: [wh.requires-sororitas, wh.twin-heavy-flamers, wh.transports, vehicles.transports]
+    slot_reading:
+      unclear: true
+      note: "The entry sits in the Heavy Support section with its own price, and Celestian, Dominion and Retributor squads of six or fewer may buy one for +65. Reading used: bought on its own it is a Heavy Support choice; bought for a squad it is that squad's dedicated transport and uses no slot."
+    notes:
+      - Carries up to six models; none may wear Terminator armour.
+      - Its upgrade list has no pintle-mounted storm bolter.
+      - Holy Promethium only works while the twin heavy flamers are fitted.
+    unit_rules:
+      - id: wh.twin-heavy-flamers
+        title: Twin heavy flamers
+        page: 36
+        summary: Fired like one heavy flamer, but failed rolls to wound and failed armour penetration rolls may be re-rolled. The Immolator may move 12" and still fire them.
+        see_also: [weapons.template, vehicles.shooting]
+
+  - id: exorcist
+    name: Exorcist
+    title: "Exorcist (Codex Witch Hunters)"
+    slot: Heavy Support
+    page: 36
+    unit_type: vehicle
+    vehicle: {points: 135, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Battle Sisters}
+    equipment: [exorcist-launcher]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [blessed-ammunition, dozer-blade, extra-armour, holy-icon, hunter-killer-missile, laud-hailer, pintle-storm-bolter, searchlight, smoke-launchers]}
+    rules: [wh.exorcist-launcher]
+    notes:
+      - Not a transport; the entry gives no fire points, access points or capacity.
+      - The entry does not require Adepta Sororitas in the army, unlike the Immolator.
+    unit_rules:
+      - id: wh.exorcist-launcher
+        title: Exorcist launcher
+        page: 36
+        summary: Each turn, after choosing the Exorcist's target, roll a D6 for the number of missiles fired and roll to hit separately for each. Each missile is range 48", Strength 8, AP 1.
+
+  - id: penitent-engines
+    name: Penitent Engines
+    slot: Heavy Support
+    page: 37
+    unit_type: vehicle
+    vehicle: {points: 80, WS: 4, BS: 2, S: 5, S_with_ccw: 10, front: 11, side: 11, rear: 10, I: 3, A: D6, type: [walker, open-topped], crew: Penitent}
+    size: {min: 1, max: 3, text: "Squadron of 1-3 Penitent Engines"}
+    equipment: [dreadnought-close-combat-weapon, dreadnought-close-combat-weapon, penitent-engine-flamers]
+    options: []
+    requires_in_army: {any_of: [priests]}
+    rules: [wh.requires-priest, wh.holy-rage, wh.rampage, wh.battle-frenzy, wh.penitent-weapon-damage, vehicles.walkers, vehicles.open-topped, vehicles.squadrons, vehicles.dreadnought-ccw]
+    notes:
+      - The profile prints Strength 5(10); the bracketed value is with the Dreadnought close combat weapons.
+      - Two Dreadnought close combat weapons, but no bonus Attack for the second.
+      - Attacks are D6, rolled at the start of every Assault phase it is fighting in; the +1 for charging is added to the roll.
+      - The entry lists no vehicle upgrades.
+    unit_rules:
+      - id: wh.rampage
+        title: Rampage
+        page: 37
+        summary: Penitent Engines ignore Crew Shaken and Crew Stunned results.
+        see_also: [vehicles.damage-results]
+      - id: wh.battle-frenzy
+        title: Battle Frenzy
+        page: 37
+        summary: A Penitent Engine must fire its weapons whenever it can and must place the flamer template over as many targets as possible. In base contact it rolls a D6 at the start of each Assault phase for its Attacks, adding +1 if it charged.
+      - id: wh.penitent-weapon-damage
+        title: Penitent Engine weapon damage
+        page: 37
+        summary: The first Weapon Destroyed result takes 1 from the Engine's Attacks (minimum 1) and turns its heavy flamer into a flamer. The second takes a further 1 from its Attacks (minimum 1), drops its Strength to 5 and destroys the flamer.
+        see_also: [vehicles.damage-results]
+
+  - id: orbital-strike
+    name: Orbital Strike
+    title: "Orbital Strike (Codex Witch Hunters)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 37
+    unit_type: off-table           # not a model; no characteristics. The stat keys are null to keep one profile shape
+    profile_choice: strike         # pick exactly one
+    profiles:
+      - {name: Lance Strike, points: 70, WS: null, BS: null, S: null, T: null, W: null, I: null, A: null, Ld: null, Sv: null, weapon: lance-strike}
+      - {name: Melta Torpedo, points: 80, WS: null, BS: null, S: null, T: null, W: null, I: null, A: null, Ld: null, Sv: null, weapon: melta-torpedo}
+      - {name: Psyk-out Warhead, points: 30, WS: null, BS: null, S: null, T: null, W: null, I: null, A: null, Ld: null, Sv: null, weapon: psyk-out-warhead}
+    size: {min: 1, max: 1}
+    equipment: []
+    options: []
+    requires_in_army: {any_of: [inquisitor-lord, inquisitor]}
+    rules: [wh.requires-inquisitor, wh.orbital-strike, wh.psyk-out-warhead, weapons.ordnance-barrage]
+    unit_rules:
+      - id: wh.orbital-strike
+        title: Orbital Strike
+        page: 37
+        summary: A bombardment tied to one terrain piece noted down before deployment. Once it arrives from reserve it lands in every Witch Hunters Shooting phase for the rest of the game.
+        points:
+          - "Plotting: after deployment zones are decided but before forces deploy, write down one terrain piece."
+          - "Timing: it always uses the Reserves rule, even in missions without it. You may hold back from rolling for it, but once the roll is passed it lands every turn and cannot be stopped."
+          - "Placement: put the Blast marker anywhere within the chosen terrain piece; if the piece is too small, keep the marker's central hole over it."
+          - "Scatter: as an Ordnance weapon, but on a miss it moves twice the distance rolled. On a HIT it still moves the distance on the dice, in the direction of the small arrow on the HIT symbol."
+          - "The Lance Strike and Melta Torpedo count as Ordnance barrages for Pinning tests; the Psyk-out Warhead does not."
+        see_also: [weapons.ordnance, weapons.ordnance-barrage, weapons.large-blast, core.scatter]
+      - id: wh.psyk-out-warhead
+        title: Psyk-out warhead
+        page: 37
+        summary: After the impact point is fixed, roll 2D6 for the radius in inches of the fallout; every model even partly inside is affected. It does nothing to ordinary troops. Against a psyker it is a Strength 9, AP 1 hit rolled against Leadership instead of Toughness, and invulnerable saves may be taken.
+        points:
+          - An affected psyker does not lose a Wound; he loses one psychic power, chosen by the Witch Hunters player.
+          - Only powers bought as upgrades can be lost; innate powers and abilities are safe.
+          - It affects the Witch Hunters' own psykers too, and then the opponent chooses the power removed.

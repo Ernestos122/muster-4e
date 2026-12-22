@@ -1,0 +1,27 @@
+# Necron wargear rules (Codex Necrons, pp. 14-15). Plain-words summaries.
+items:
+  - {id: chronometron, name: Chronometron, page: 14, summary: "The Lord, and any unit he has joined, rolls one extra dice and discards the lowest when working out sweeping advance and fall back distances.", see_also: [assault.sweeping-advance, morale.fall-back]}
+  - {id: disruption-field, name: Disruption Field, page: 14, summary: "Used in assaults against vehicles: any hit from a unit equipped with them causes a glancing hit on an armour penetration D6 roll of 6, whatever the Armour Value, in the same way as ranged gauss weapons.", see_also: [nec.gauss-weapons, vehicles.assault]}
+  - {id: destroyer-body, name: Destroyer Body, page: 15, summary: "The Lord rides an otherwise unarmed Destroyer platform: he moves as a jetbike and has +1 Toughness. The book notes that Strength 10 weapons therefore do not kill him instantly.", points: ["4th edition conflict, left open: the core Instant Death rule ignores Toughness bonuses from wargear and bikes, so under it a Strength 10 hit would still kill the Lord outright."], see_also: [unit-types.jetbikes, shooting.instant-death]}
+  - {id: gaze-of-flame, name: Gaze of Flame, page: 15, summary: "Models in a unit that charges into combat with the Lord do not get the +1 Attack charge bonus; other charge abilities still work. Enemy models fighting in a close combat that involves the Lord are at -1 Leadership, on top of any other modifiers.", points: ["Works on every opponent, including those normally immune to such effects."]}
+  - {id: lightning-field, name: Lightning Field, page: 15, summary: "For every wound an enemy unit or independent character inflicts in close combat on the Lord or the unit he has joined, that enemy takes one Strength 3 hit with no AP in return.", points: ["Return hits are worked out after all other attacks have been resolved and strike the enemy that caused the wounds."]}
+  - {id: nightmare-shroud, name: Nightmare Shroud, page: 15, summary: "One per army. Used in the Shooting phase instead of firing a weapon: every enemy unit with a model within 12\" of the Lord takes a Morale check as if it had suffered 25% casualties.", points: ["Units that never fall back are immune, as are all other normal exceptions."], see_also: [morale.morale-check]}
+  - {id: phase-shifter, name: Phase Shifter, page: 15, summary: "One per army. The Lord has a 4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - id: phylactery
+    name: Phylactery
+    page: 15
+    summary: "When the Lord is at 0 Wounds and makes his We'll Be Back roll, use this table instead of the normal result."
+    table:
+      columns: [d6, result]
+      rows:
+        - ["1-3", "Removed as a casualty"]
+        - ["4", "Stands up with 1 Wound"]
+        - ["5", "Stands up with 2 Wounds"]
+        - ["6", "Stands up with 3 Wounds"]
+    see_also: [nec.well-be-back]
+  - {id: resurrection-orb, name: Resurrection Orb, page: 15, summary: "Every Necron unit with a model within 6\" of the Lord, the Lord included, may make We'll Be Back rolls even for models destroyed by weapons that cause instant death or by close combat weapons that allow no armour save.", see_also: [nec.well-be-back]}
+  - {id: solar-pulse, name: Solar Pulse, page: 15, summary: "One per army, one use only, at the start of a Necron turn. If Night Fighting is in force it is suspended for that Necron turn. If it is not, then in the following enemy turn the Night Fighting rules apply to every unit that fires at the Lord or the unit he has joined.", points: ["An enemy unit that cannot see the Lord because of this may pick another target."], see_also: [battle.mission-special-rules]}
+  - {id: veil-of-darkness, name: Veil of Darkness, page: 15, summary: "One per army. At the start of his Movement phase, instead of moving normally, the Lord and up to one Necron unit within 6\" are removed and placed back together anywhere on the table using the Deep Strike rules.", points: ["Eligible units: Immortals, Flayed Ones, Warriors, Destroyers, Heavy Destroyers or Wraiths.", "May be used while the Lord or the unit is in base contact with enemy models, which are left behind.", "Counts as a teleport move for Chain Teleportation."], see_also: [battle.mission-special-rules, nec.chain-teleportation]}
+unit_equipment:        # fitted to specific units; rules are in the unit entry or weapons.yaml
+  - {id: particle-projector, name: Particle projector, page: 20, summary: "Tomb Spyder option: replaces one claw, shoots with the Staff of Light profile and costs the Spyder one Attack.", weapon: staff-of-light}
+  - {id: power-matrix, name: Power matrix, page: 21, summary: "Monolith system used each Necron turn either as a particle whip or as the portal; see the Monolith entry.", rule: nec.power-matrix}

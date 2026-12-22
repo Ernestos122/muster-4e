@@ -1,0 +1,54 @@
+# Wargear printed in the scanned part of the 3rd edition rulebook (pp. 1-163).
+# The army lists and their armouries (p. 166 onwards) are NOT in the scan, so there are no
+# priced armoury lists here. What the scan does print is: the armour-type save table (p. 49),
+# the special close combat attacks (p. 66), anti-vehicle grenades (p. 90), the Dreadnought
+# close combat weapon (p. 91) and the scenario obstacles (pp. 133-135).
+# No points cost is printed for any of them: `points: null` throughout (see `points_note`).
+# Summaries are in our own words. 3rd edition wording: the 4th edition core rules are definitive.
+source: {book: core-rulebook-3e, pdf_page_offset: 0}
+points_note: "No points values appear in the scanned pages for any wargear. Costs were in the army lists, which are missing."
+
+armies:
+  # Armour types from the save table on p. 49. `save` is the minimum D6 roll, as printed.
+  space-marines:
+    - {id: terminator-armour, name: Terminator Armour, points: null, save: 2, summary: "Armour save of 2+. Background on p. 50 calls it Tactical Dreadnought armour, reserved for elite Space Marines.", page: 49}
+    - {id: power-armour, name: Space Marine Armour, points: null, save: 3, summary: "Armour save of 3+. The table calls it 'Space Marine Armour'; the p. 49 example and p. 50 call it power armour.", page: 49}
+  imperial-guard:
+    - {id: flak-armour, name: Imperial Guard Flak, points: null, save: 5, summary: "Armour save of 5+.", page: 49}
+  eldar:
+    - {id: aspect-armour, name: Eldar Aspect Armour, points: null, save: 4, summary: "Armour save of 4+.", page: 49}
+    - {id: mesh-armour, name: Eldar Mesh Armour, points: null, save: 5, summary: "Armour save of 5+. Page 39 also gives the Dark Eldar warrior a 5+ save from mesh armour.", page: 49}
+  orks:
+    - {id: ork-body-armour, name: Ork Body Armour, points: null, save: 6, summary: "Armour save of 6+ (the basic Ork save; p. 54 example also uses 'Orks (save 6)').", page: 49}
+    - {id: eavy-armour, name: "Ork 'Eavy-Armour", points: null, save: 4, summary: "Armour save of 4+.", page: 49}
+    - {id: mega-armour, name: Ork Mega-Armour, points: null, save: 2, summary: "Armour save of 2+.", page: 49}
+  dark-eldar:
+    - {id: incubi-armour, name: Dark Eldar Incubi Armour, points: null, save: 3, summary: "Armour save of 3+.", page: 49}
+  tyranids:
+    - {id: warrior-carapace, name: Tyranid Warrior Carapace, points: null, save: 5, summary: "Armour save of 5+.", page: 49}
+
+  # Items the rules section describes without tying them to one army.
+  general:
+    - {id: power-fist, name: Power Fist or Claw, points: null, summary: "Doubles the user's Strength (maximum 10) and ignores armour saves, but always strikes last; two power-fist users strike each other simultaneously.", core: assault.special-attacks, page: 66}
+    - {id: power-weapon, name: Power Weapon, points: null, summary: "Close combat attacks ignore armour saves.", core: assault.special-attacks, page: 66}
+    - {id: close-combat-weapon, name: Close Combat Weapon, points: null, summary: "Swords, axes, chainswords, pistols and the like: no bonus by themselves, but a model with a weapon in each hand gets one extra attack.", core: assault.special-attacks, page: 66}
+    - {id: frag-grenades, name: Frag Grenades, points: null, summary: "When assaulting troops in cover, Initiative is ignored and both sides strike at the same time.", core: assault.special-attacks, page: 66}
+    - {id: monstrous-creature-attacks, name: Monstrous Creature attacks, points: null, summary: "Not wargear: a monstrous creature's close combat attacks ignore armour saves (p. 66) and roll 2D6 plus Strength for armour penetration (p. 90).", page: 66}
+    - {id: melta-bombs, name: Melta Bombs, points: null, summary: "Against a vehicle in assault each hit penetrates with Strength 8 plus 2D6. The user makes a single attack with no bonus attacks. Usable for a Death or Glory attack. Useless against a mobile Dreadnought (p. 91).", page: 90}
+    - {id: krak-grenades, name: Krak Grenades, points: null, summary: "Against a vehicle in assault each hit is Strength 6 (6 plus D6 penetration). The user makes a single attack with no bonus attacks. Usable for a Death or Glory attack. Useless against a mobile Dreadnought (p. 91).", page: 90}
+    - {id: dreadnought-close-combat-weapon, name: Dreadnought Close Combat Weapon, points: null, summary: "Doubles the Dreadnought's Strength (maximum 10) and ignores armour saves, striking at normal Initiative. Two such weapons give one extra attack.", core: vehicles.dreadnought-ccw, page: 91}
+
+  # Battles Book scenario defences. They are placed by scenario rules, not bought.
+  scenario-defences:
+    - {id: fortifications, name: Fortifications, points: null, summary: "Sandbags, trenches, barricades, walls: models in them get a 4+ cover save. The defender places as many as the scenario allows.", page: 133}
+    - {id: bunker, name: Bunker, points: null, summary: "Treated as an immobile vehicle with armour 13 on every facing; has its own glancing and penetrating damage tables. Flamers hit every model inside instead of rolling to penetrate. Models on the roof are a separate target.", page: 133}
+    - {id: razorwire, name: Razorwire, points: null, summary: "6 inch sections; a defender with obstacles gets D3+3 sections. Difficult ground for infantry, cavalry and bikes; no effect on vehicles, skimmers, jetbikes or jump pack troops.", page: 135}
+    - {id: tank-traps, name: Tank Traps, points: null, summary: "6 inch sections; a defender with obstacles gets D3+3 sections. Impassable to vehicles other than skimmers; cover for infantry. Armour 10; a penetrating hit destroys the section, glancing hits do nothing.", page: 135}
+    - {id: booby-trap, name: Booby Trap, points: null, summary: "Hidden set-up marker that deals one Strength 8, AP 2 hit when triggered (profile in weapons.yaml).", page: 134}
+    - {id: minefield, name: Minefield, points: null, summary: "Hidden set-up 8 by 4 inch area dealing Strength 6 hits on a 4+ (profile in weapons.yaml).", page: 134}
+
+# Armoury lists that the contents page implies but the scan does not contain.
+not_in_scan:
+  - {id: army-armouries, name: "Armoury and wargear lists for all nine army lists", points: null, placeholder: true, needs: "3rd edition rulebook army lists (printed p. 166 onwards), not in this scan"}
+
+counts: {armour_types: 10, general: 8, scenario_defences: 6}

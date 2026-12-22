@@ -1,0 +1,58 @@
+# Steel Legion Elites (Codex Armageddon, p. 29). The book prints no Elites entries: these are the parent's
+# Elites units with the Chimera made compulsory. Profiles, costs and options are in ../imperial-guard-3e/units-elites.yaml.
+units:
+  - id: hardened-veterans
+    name: "Hardened Veterans"
+    title: "Hardened Veterans (Codex Armageddon)"
+    slot: Elites
+    page: 29
+    inherits: hardened-veterans
+    replaces_parent: true
+    changes:
+      transport_changed:
+        - {unit: chimera, points: 70, required: true, note: "Optional in the parent entry; compulsory here"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+
+  - id: storm-troopers
+    name: "Storm Troopers"
+    title: "Storm Troopers (Codex Armageddon)"
+    slot: Elites
+    page: 29
+    inherits: storm-troopers
+    replaces_parent: true
+    changes:
+      transport_changed:
+        - {unit: chimera, points: 70, required: true, note: "Optional in the parent entry; compulsory here"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+      rules_removed: [usr.infiltrate, ig3.storm-trooper-deep-strike]
+    notes:
+      - "The parent allows Infiltrate and Deep Strike only to a squad without a Chimera, so neither is available here (see parent_mismatches in faction.yaml)."
+
+  - id: ogryns
+    name: "Ogryns"
+    title: "Ogryns (Codex Armageddon)"
+    slot: Elites
+    page: 29
+    inherits: ogryns
+    replaces_parent: true
+    changes:
+      transport_changed:
+        - {unit: chimera, points: 70, required: true, note: "Optional in the parent entry; compulsory here"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "Each Ogryn counts as two models in the Chimera. The parent rule that Ogryns need an Officer or Commissar nearby to embark still applies."
+
+  - id: ratlings
+    name: "Ratling Squad"
+    title: "Ratling Squad (Codex Armageddon)"
+    slot: Elites
+    page: 29
+    inherits: ratlings
+    replaces_parent: true
+    changes:
+      transport_added:
+        - {unit: chimera, points: 70, required: true, note: "Not offered in the parent entry; bought under the p. 29 rule at +70 points plus weapons and upgrades"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "The parent entry has no transport option, so the Chimera is bought under the general rule on p. 29."
+      - "The book does not say whether mounted Ratlings may still infiltrate; see parent_mismatches in faction.yaml."

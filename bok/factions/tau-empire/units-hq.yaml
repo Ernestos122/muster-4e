@@ -1,0 +1,127 @@
+# Tau Empire HQ (Codex Tau Empire, printed pp. 32-33). All numbers read from the page images
+# and checked against the summary on p. 48.
+#
+# Battlesuit loadouts: each suit entry has a `battlesuit` block. A program validates a model's
+# picks against it with the rules in armoury.yaml (rules.battlesuit):
+#   hard_points          how many hard points the suit has
+#   must_fill            true = every hard point must be used
+#   lists                armoury lists the hard points are filled from
+#   wargear_access       who may buy from the Battlesuit Wargear list (up to 100 points)
+#   special_issue_access who may take Special Issue items (one of each per army)
+#   Values for the two access fields: all | team-leader | shasvre | none.
+#   all_or_none          (Stealth team) either every member uses the hard point or nobody does
+units:
+  - id: commander
+    name: Commander
+    tau_name: "Shas'el or Shas'o"
+    slot: HQ
+    limit: "1+"
+    page: 32
+    race: tau
+    unit_type: jump-infantry
+    unit_type_note: Jump Infantry (jet pack)
+    profiles:
+      - {name: "Shas'o", points: 75, WS: 4, BS: 5, S: 5, T: 4, W: 4, I: 3, A: 4, Ld: 10, Sv: "3+"}
+      - {name: "Shas'el", points: 50, WS: 3, BS: 4, S: 5, T: 4, W: 3, I: 3, A: 3, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [xv8-crisis-battlesuit]
+    battlesuit: {type: xv8, hard_points: 3, must_fill: true, lists: [battlesuit_weapon_systems, battlesuit_support_systems], wargear_access: all, special_issue_access: all}
+    options:
+      - {id: hard-points, kind: armoury, who: all, lists: [battlesuit_weapon_systems, battlesuit_support_systems], hard_points: 3, must_fill: true, special_issue: true, text: "must fill three hard points with battlesuit weapon systems and/or support systems (twin-linked weapon = 2 hard points); Special Issue items allowed"}
+      - {id: wargear, kind: armoury, who: all, list: battlesuit_wargear, special_issue: true, text: "may take up to 100 points from the Battlesuit Wargear list, including Special Issue items"}
+      - {id: bodyguard, kind: retinue, choices: [{unit: crisis-bodyguard-team}]}
+    rules: [characters.types, tau.compulsory-choices, tau.xv8-crisis-battlesuit, unit-types.jet-packs, usr.night-vision, tau.drones]
+    notes:
+      - Independent character unless he has a Bodyguard; with a Bodyguard he is part of that unit.
+      - A Commander with drones may still join other units as an independent character.
+      - Commander and Bodyguard together are one HQ choice.
+
+  - id: crisis-bodyguard-team
+    name: XV8 Crisis Battlesuit Bodyguard Team
+    tau_name: "Shas'vre"
+    slot: HQ
+    slot_note: 0-1 team per Commander; never taken on its own. Counts as part of the Commander's HQ choice.
+    limit_per: {unit: commander, max: 1}
+    page: 32
+    race: tau
+    led_by: [commander, commander-farsight]
+    unit_type: jump-infantry
+    unit_type_note: Jump Infantry (jet pack)
+    profiles:
+      - {name: "Shas'vre", points: 35, WS: 3, BS: 3, S: 5, T: 4, W: 2, I: 3, A: 2, Ld: 8, Sv: "3+"}
+    size: {min: 1, max: 2, text: "1-2 Shas'vre"}
+    equipment: [xv8-crisis-battlesuit]
+    battlesuit: {type: xv8, hard_points: 3, must_fill: true, lists: [battlesuit_weapon_systems, battlesuit_support_systems], wargear_access: all, special_issue_access: all}
+    options:
+      - {id: hard-points, kind: armoury, who: any, lists: [battlesuit_weapon_systems, battlesuit_support_systems], hard_points: 3, must_fill: true, special_issue: true, text: "must fill three hard points with battlesuit weapon systems and/or support systems (twin-linked weapon = 2 hard points); Special Issue items allowed"}
+      - {id: wargear, kind: armoury, who: any, list: battlesuit_wargear, special_issue: true, text: "may take up to 100 points from the Battlesuit Wargear list, including Special Issue items"}
+    rules: [tau.xv8-crisis-battlesuit, unit-types.jet-packs, usr.night-vision, tau.drones]
+    notes:
+      - Commander Farsight's Bodyguard is 1-7 models instead of 1-2 (see units-special-characters.yaml).
+
+  - id: ethereal
+    name: Ethereal
+    tau_name: Aun
+    slot: HQ
+    page: 33
+    race: tau
+    unit_type: infantry
+    profiles:
+      - {name: Ethereal, points: 50, WS: 4, BS: 3, S: 3, T: 3, W: 2, I: 3, A: 3, Ld: 10, Sv: "-"}
+    size: {min: 1, max: 1}
+    equipment: [symbols-of-office]
+    options:
+      - {id: honour-blade, kind: swap, who: all, gives_up: [symbols-of-office], takes: [honour-blade], points: 10}
+      - {id: wargear, kind: armoury, who: all, list: infantry_wargear, text: "may take up to 100 points from the Infantry Wargear list"}
+      - {id: honour-guard, kind: retinue, choices: [{unit: ethereal-honour-guard}]}
+    rules: [characters.types, tau.inspiring-presence, tau.price-of-failure, tau.drones]
+    unit_rules:
+      - id: tau.inspiring-presence
+        title: Inspiring Presence
+        page: 33
+        summary: The Ethereal, and every Tau unit that can draw a line of sight to him, may re-roll any Morale check. A Tau unit he joins is Fearless.
+        points:
+          - Kroot, Vespid and drones get no benefit.
+          - A passed check may be re-rolled too. The second result stands.
+          - Under Night Fighting, roll to see whether the unit can see him.
+        see_also: [morale.morale-check, usr.fearless, core.re-rolls]
+      - id: tau.price-of-failure
+        title: Price of Failure
+        page: 33
+        summary: If a friendly Ethereal is killed, every Tau unit on the table takes a Morale check at the start of its next turn, unless it is in close combat or falling back.
+        points:
+          - Kroot, Vespid and drones are not affected.
+          - Every Tau model in a unit that took the test has Preferred Enemy against the whole enemy army for the rest of the game, pass or fail.
+        see_also: [morale.morale-check, usr.preferred-enemy]
+    notes:
+      - Independent character unless he has an Honour Guard; with an Honour Guard he is part of that unit.
+      - An Ethereal with drones may still join friendly units.
+      - The honour blade swap is printed in the entry; the Infantry Armoury lists the same blade at the same 10 points (Ethereal only).
+
+  - id: ethereal-honour-guard
+    name: Ethereal's Honour Guard
+    slot: HQ
+    slot_note: Veteran Fire Warrior team bought for an Ethereal. Chosen like a Fire Warrior team but uses no Force Organisation slot and does not count as the compulsory Fire Warrior team.
+    limit_per: {unit: ethereal, max: 1}
+    page: 33
+    race: tau
+    led_by: [ethereal]
+    derived_from: {unit: fire-warrior-team, points_per_model: "+2", BS: "+1"}
+    unit_type: infantry
+    profiles:        # the book prints only the modifiers (+2 points, +1 BS); these lines apply them to the p. 36 profiles
+      - {name: "Veteran Shas'la", points: 12, WS: 2, BS: 4, S: 3, T: 3, W: 1, I: 2, A: 1, Ld: 7, Sv: "4+", derived: true}
+      - {name: "Veteran Shas'ui", points: "+10", upgrade_cost: 10, upgrade_only: true, WS: 2, BS: 4, S: 3, T: 3, W: 1, I: 2, A: 2, Ld: 8, Sv: "4+", derived: true}
+    size: {min: 6, max: 12, text: "6-12 Veteran Fire Warriors"}
+    equipment: [pulse-rifle]
+    options:
+      - {id: pulse-carbines, kind: swap, who: any, gives_up: [pulse-rifle], takes: [pulse-carbine], points: 0}
+      - {id: photon-grenades, kind: add, who: all, takes: [photon-grenades], points_per_model: 1}
+      - {id: emp-grenades, kind: add, who: all, takes: [emp-grenades], points_per_model: 3}
+      - {id: shasui, kind: upgrade, who: {models: 1}, becomes: "Veteran Shas'ui", points: 10, unlocks: infantry_wargear}
+      - {id: shasui-wargear, kind: armoury, who: {named: "Veteran Shas'ui"}, list: infantry_wargear, requires: {option: shasui}, text: "may take up to 100 points from the Infantry Wargear list"}
+      - {id: shasui-markerlight, kind: add, who: {named: "Veteran Shas'ui"}, takes: [markerlight], points: 10, requires: {option: shasui}}
+    transport:
+      - {unit: devilfish, requires: {size_max: 12, counting: drones}}
+    rules: [tau.drones]
+    notes:
+      - Same unit size, weapons and options as a Fire Warrior team; each model costs 2 points more and has +1 Ballistic Skill.

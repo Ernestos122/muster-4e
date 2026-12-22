@@ -1,0 +1,105 @@
+# Savlar Chem-Dogs: variant Imperial Guard list from Chapter Approved 2003, "The Regiments on Armageddon"
+# (printed pp. 25-27; the list is the box on p. 26, PDF p. 28). Trial rules.
+# A Force Organisation box plus special rules; the army is picked from Codex Imperial Guard (1999), parent
+# folder ../imperial-guard-3e/. The only prices printed are the Sentinel weapons and the Archeotech.
+# Read from the page image at 150 dpi.
+faction:
+  id: savlar-chem-dogs
+  name: Savlar Chem-Dogs
+  kind: period
+  family: imperial-guard
+  source_label: "Chapter Approved 2003"
+  parent: imperial-guard-3e
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: 1
+  strategy_rating_note: Not printed in the article. 1 is the Imperial Guard value in battle.strategy-ratings.
+  list_type: supplement
+  codex_required: ["Codex Imperial Guard"]
+  status_as_printed: trial rules
+  usage:
+    page: 18
+    opponents_consent: {required: true, note: "The Armageddon regiment lists are 'recommended optional' and experimental: the opponent must agree, and tournaments need the organiser's consent."}
+    own_army: true
+    as_allies: {allowed: "single squads", page: 33, note: "The conclusion suggests adding one squad from a regiment to an ordinary Imperial Guard army. No rule for doing so is given."}
+  page_map:
+    story: 25
+    army_list_box_rules_and_wargear: 26
+    modelling: 27                       # no rules
+
+force_organisation:
+  chart: battle.force-organisation
+  page: 26
+  slot_contents:
+    HQ: "1 Command Platoon; 1-5 Commissars."
+    Elites: "1 Hardened Criminals (as Hardened Veterans); 0-1 Ogryns."
+    Troops: "Infantry Platoon; 0-1 Armoured Fist Squad."
+    Fast Attack: "Hellhound; Chem-Rider Squad; Armageddon Sentinel Squadron."
+    Heavy Support: "Leman Russ Battle Tank; 0-1 Leman Russ Vanquisher; Leman Russ Exterminator; Leman Russ Demolisher; Basilisk; Griffon."
+
+list_changes:
+  uses_parent_units:
+    [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, commissar, hardened-veterans, ogryns, infantry-platoon,
+     infantry-squad, armoured-fist-squad, hellhound, sentinel-squadron, leman-russ, leman-russ-vanquisher, leman-russ-exterminator,
+     leman-russ-demolisher, basilisk, griffon, chimera]
+  removes_parent_units: [storm-troopers, ratlings, rough-rider-squadron, macharius, yarrick, nork-deddog, last-chancers]
+  removed_note: Storm Troopers and Ratlings are not named in the list box. Rough Riders are replaced by Chem-Riders. Special characters are barred by scd.unrepentant.
+  modified_parent_units: [commissar, hardened-veterans, ogryns, armoured-fist-squad, rough-rider-squadron, sentinel-squadron, infantry-squad]
+  army_wide_rules: [scd.acquisitions, scd.scavengers, scd.nitro-chem-inhaler]
+  notes:
+    - Everything not changed here is as printed in Codex Imperial Guard.
+    - The Sergeant of every Chem-Dog squad may use the Armoury without the Veteran Sergeant upgrade (scd.acquisitions).
+
+army_rules:
+  - id: scd.unrepentant
+    title: Unrepentant
+    page: 26
+    summary: No Heroes of the Imperium ever join a Savlar Chem-Dogs force.
+    note: "Read as covering the Imperial special characters of Codex Imperial Guard as well as the rulebook's Heroes of the Imperium list (heroes-of-the-imperium-rb3)."
+
+  - id: scd.acquisitions
+    title: Acquisitions
+    page: 26
+    summary: The Sergeant of any Savlar Chem-Dog squad may buy equipment from the Imperial Guard Armoury without first being upgraded to a Veteran Sergeant.
+
+  - id: scd.scavengers
+    title: Scavengers
+    page: 26
+    summary: Chem-Dogs may never make a sweeping advance after a combat; they must always consolidate.
+    see_also: [assault.sweeping-advance, assault.consolidation]
+
+  - id: scd.nitro-chem-inhaler
+    title: Nitro-chem inhaler
+    page: 26
+    summary: All Chem-Dogs ignore negative modifiers to Morale checks, always testing on the unmodified Leadership of the unit or of the character leading it. A unit that fails a Morale check is pinned instead of falling back - except in close combat, where it falls back as normal.
+    see_also: [morale.morale-check, morale.fall-back, weapons.pinning]
+
+  - id: scd.chem-riders
+    title: Chem-Riders
+    page: 26
+    summary: Replace Rough Riders. The entry is the Rough Rider entry, and every Chem-Rider has a 5+ invulnerable save.
+    points:
+      - The article asks that the models be mounted on different steeds from ordinary Rough Riders.
+    see_also: [shooting.invulnerable-saves]
+
+  - id: scd.armageddon-sentinel
+    title: Armageddon Sentinel
+    page: 26
+    summary: Each Sentinel is armed with a heavy flamer (+5 points), a multi-laser (+10) or a lascannon (+20). Otherwise the Sentinel Squadron entry of Codex Imperial Guard is unchanged.
+    see_also: [sentinel-squadron]
+
+  - id: scd.archeotech
+    title: Archeotech
+    page: 26
+    summary: One model in the army may carry a piece of Archeotech for 10 points. Before the game its owner rolls a D6 to find out what it does. See wargear.yaml.
+
+parent_mismatches:
+  - ref: "'Armageddon Sentinel Squadron'"
+    parent: sentinel-squadron
+    note: The Sentinel with the lascannon option first printed in Codex Armageddon (see ../steel-legion/units-fast-attack.yaml). Prices here match that book - heavy flamer +5, multi-laser +10, lascannon +20.
+  - ref: "'1 Hardened Criminals (as Hardened Veterans)'"
+    parent: "hardened-veterans (0-1)"
+    note: The parent's 0-1 becomes exactly one here.
+
+unclear_values:
+  - {page: 26, what: "'1 Hardened Criminals'", reading: "Exactly one squad, compulsory", note: "Printed with a bare 1, like '1 Command Platoon'."}
+  - {page: 26, what: "Who may carry the Archeotech", reading: "Any one character able to use the Armoury (with scd.acquisitions that includes every squad Sergeant)", note: "It is listed under Wargear with a price and 'one per army'; the text speaks of 'the Savlar Chem-Dog with the Archeotech'."}

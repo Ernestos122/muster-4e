@@ -1,0 +1,226 @@
+# Blood Angels: period army list, from Codex Blood Angels (1998), a supplement to Codex Space Marines.
+# Every number read from the page images. The supplement was written against the 1998 Codex Space
+# Marines; the BOK parent is the 4th edition codex, so see parent_mismatches at the end.
+#
+# Extra fields used in this faction (not in the base schema):
+#   replaces_parent (on an `inherits` unit)  true = this entry takes the place of the parent unit;
+#                                            false = an extra variant, the parent unit stays as well
+#   printed / errata (on a value)            the value in the book where the Chapter Approved Q&A corrected it;
+#                                            the data carries the corrected value
+#   generated (on death-company)             how the unit's size is rolled before the battle
+#   edition_note (on a rule)                 where a 3rd edition mechanic meets the 4th edition core rules
+faction:
+  id: blood-angels
+  name: Blood Angels
+  kind: period
+  parent: space-marines
+  source: {book: codex-blood-angels, pdf_page_offset: 0}   # PDF page = printed page
+  strategy_rating: 3            # as Space Marines in battle.strategy-ratings; the supplement prints none
+  qa: qa.yaml
+
+list_changes:
+  uses_parent_units: all
+  removes_parent_units:
+    - command-squad               # replaced by honour-guard (p. 3, p. 5)
+    - terminator-command-squad    # see parent_mismatches: not in the codex the supplement was written for
+    # parent special characters and their squads belong to other Chapters
+    - kayvaan-shrike
+    - shrikes-wing
+    - captain-lysander
+    - chaplain-cassius
+    - chief-librarian-tigurius
+    - marneus-calgar
+    - ultramarines-honour-guard
+    - tyrannic-war-veterans
+  replaced_parent_units:          # parent units that have an `inherits` entry here with replaces_parent: true
+    [commander, chaplain, librarian, scout-squad, dreadnought, rhino, razorback]
+  new_units:
+    [sanguinary-high-priest, honour-guard, death-company, veteran-assault-squad, furioso-dreadnought,
+     blood-angels-scout-squad, baal-predator, dante, corbulo, lemartes, mephiston, tycho, moriar]
+  parent_units_named_unchanged:   # the supplement lists these by name as "see Codex: Space Marines"
+    [terminator-squad, terminator-assault-squad, veteran-squad, tactical-squad, assault-squad, bike-squadron,
+     scout-bike-squadron, land-speeder-squadron, attack-bike-squadron, devastator-squad, whirlwind,
+     predator-annihilator, predator-destructor, land-raider, vindicator]
+  parent_units_not_in_supplement:
+    title: Parent units newer than the supplement
+    units: [techmarine, land-raider-crusader, drop-pod]
+    unclear: true
+    note: These parent units were added to Codex Space Marines after the supplement was printed, so it neither lists nor bans them. Reading used - they stay available, following the supplement's rule that everything in the parent list applies unless noted.
+  parent_traits: not_used         # the parent's Chapter traits system (traits.yaml) postdates the supplement
+  notes:
+    - Unless the supplement says otherwise, every rule, option and limit of the parent list applies.
+    - Where a Blood Angels entry or option replaces a parent one, only the Blood Angels version may be chosen.
+    - Parent items Holy Relic, Sacred Standard and Narthecium are not available; see armoury.yaml.
+
+army_rules:
+  - id: ba.using-the-list
+    title: Choosing a Blood Angels army
+    page: 3
+    summary: The army is picked from the Space Marines list and this list together, inside the usual Force Organisation chart and points limit.
+    points:
+      - An entry or option printed here that replaces a Space Marines one must be used in its place.
+      - Blood Angels follow the Space Marines version of And They Shall Know No Fear.
+    see_also: [battle.force-organisation, sm.atsknf]
+
+  - id: ba.successor-chapters
+    title: Successor Chapters
+    page: 3
+    summary: The list may be used as written for any Chapter founded from Blood Angels gene-seed, such as the Flesh Tearers or Blood Drinkers.
+    points:
+      - Such a Chapter does not use the named Blood Angels special characters; players invent their own.
+
+  - id: ba.scouts
+    title: Blood Angels Scouts
+    page: 3
+    summary: Only one Scout squad in the army may use the full Space Marines options (sniper rifles and heavy weapons). Every other Scout squad is a Blood Angels Scout squad with the reduced weapon choice.
+    see_also: [usr.infiltrate, usr.move-through-cover]
+
+  - id: ba.black-rage
+    title: The Black Rage
+    page: 4
+    summary: Blood Angels hit harder on the charge, must press on after winning a combat, and may surge towards the enemy at the start of their turn.
+    points:
+      - "Charge bonus: +1 Strength and +1 Initiative in a turn in which the model charges. Not when charged, and not in later rounds of a combat."
+      - The charge bonus also applies in the first round after a sweeping advance carries the unit into a new enemy.
+      - A unit that breaks or wipes out its opponents in close combat must advance if it is able to; it may not choose to consolidate.
+      - "Start of every Blood Angels turn: roll a D6 for each unit, including vehicles, squadrons and independent characters. On a 1 it moves D6\" forward, ending closer to the enemy than it began."
+      - The surge is a bonus move; the unit still moves and assaults normally afterwards, but counts as having moved when firing rapid fire, pistol and heavy weapons.
+      - A unit inside a transport takes one roll together with its vehicle; on a 1 the vehicle moves D6" (Q&A).
+      - A unit that is falling back and cannot regroup does not roll (Q&A). Dreadnoughts are affected (Q&A).
+    edition_note: The charge bonus is the same as 4th edition Furious Charge. "Advance" and "consolidate" are the 3rd edition after-combat moves; under the 4th edition core rules the nearest reading is that the unit must attempt a sweeping advance whenever it is allowed one. 4th edition sweeping advances no longer carry a unit into a fresh enemy, so the second point seldom arises.
+    see_also: [usr.furious-charge, assault.sweeping-advance, assault.consolidation, shooting.moving-and-shooting]
+
+  - id: ba.death-company
+    title: The Death Company
+    page: 4
+    summary: Before deployment, roll to see which warriors have fallen to the Black Rage. They leave their squads and fight together as one Death Company unit, which costs no points.
+    points:
+      - "Roll a D6 for each eligible squad: 1-3 nothing; 4-5 one model of your choice joins the Death Company; 6 one model joins and you roll again, so a squad can lose several."
+      - "Eligible squads: Honour Guard, Terminator, Terminator Assault, Veteran, Veteran Assault, Tactical, Scout, Assault, Bike, Scout Bike and Devastator squads."
+      - A model that joins swaps its own equipment for the Death Company's.
+      - On a 4+ for a squad led by a Veteran Sergeant, the Sergeant may be the model that goes, in place of another squad member (Q&A). He may carry a power weapon or power fist.
+      - All Death Company models form a single unit. If the army has a Chaplain they join the Death Company that accompanies him.
+      - Models you cannot represent with miniatures are lost.
+    table:
+      columns: [d6, result]
+      rows:
+        - ["1-3", "Squad fights as normal"]
+        - ["4-5", "One model becomes Death Company"]
+        - ["6", "One model becomes Death Company; roll again for the same squad"]
+    eligible_units: [honour-guard, terminator-squad, terminator-assault-squad, veteran-squad, veteran-assault-squad, tactical-squad, scout-squad, blood-angels-scout-squad, assault-squad, bike-squadron, scout-bike-squadron, devastator-squad]
+
+  - id: ba.veteran-sergeants
+    title: Veteran Sergeants
+    page: 5
+    summary: A squad that upgrades its leader to a Veteran Sergeant gives him Terminator Honours and access to the Space Marine and Blood Angels Armouries.
+    points:
+      - The +1 Attack for Terminator Honours is already in the Veteran Sergeant's printed profile.
+
+  - id: ba.honour-guard
+    title: Honour Guard
+    page: 6
+    summary: Blood Angels Heroes, Librarians and Sanguinary High Priests may be accompanied by an Honour Guard, which takes the place of the Space Marine Command squad.
+    points:
+      - The character and his Honour Guard are a single HQ choice.
+      - A Blood Angels Chaplain never has an Honour Guard; he always leads the Death Company.
+      - A named character with an Honour Guard is not an independent character while accompanied by it.
+    see_also: [sm.characters, characters.retinues]
+
+  - id: ba.over-charged-engines
+    title: Over-charged engines
+    page: 17
+    summary: Every Blood Angels Rhino and Razorback has these. At the end of its move the vehicle may try for extra speed by taking a Difficult Terrain test; if it passes it moves up to a further 6".
+    points:
+      - The extra move is straight ahead (Q&A).
+      - Passengers may still disembark from a Rhino or Razorback that has travelled more than 12" this way.
+      - A vehicle that uses the engines may not shoot that turn.
+      - A dozer blade's re-roll may be used on the test if the vehicle is otherwise eligible; the Q&A suggests agreeing a house rule against it.
+    edition_note: The book describes failure only as a risk of burning out the engines. A vehicle's "Difficult Terrain test" is the test the 4th edition core rules call a Dangerous Terrain test for vehicles (vehicles.terrain) - a D6, with a 1 immobilising the vehicle.
+    see_also: [vehicles.terrain, vehicles.embarking, movement.difficult-terrain]
+
+  - id: ba.special-characters
+    title: Special characters
+    page: "18-21"
+    summary: Each named character is used exactly as printed, takes no extra equipment, fills one Force Organisation choice and needs both players' agreement.
+    points:
+      - Dante may only lead armies of more than 2,000 points.
+
+missions:
+  - id: ba.frontal-assault
+    title: Frontal Assault
+    page: 22
+    summary: A Blood Angels mission. The defender sets up first across one end of the table; the Blood Angels set up facing him and take the first turn.
+    points:
+      - "Special rules in use: Victory Points, Reserves, Random Game Length, Infiltrators, Deep Strike."
+      - Defender deploys everything within 24" of one short table edge.
+      - Blood Angels deploy everything at least 18" from the defender's zone. Units able to Deep Strike may be held in reserve. Infiltrators may set up anywhere outside the defender's zone.
+      - Blood Angels score double Victory Points for enemy units destroyed, including units falling back at the end or already off the table.
+      - The defender scores extra Victory Points equal to the value of each of his units that is not destroyed.
+      - Units fall back towards the short edge of their own deployment zone.
+    edition_note: The book plays this in place of the 3rd edition "Meat Grinder" Battle mission (a 3-4 on that mission table) when the Blood Angels attack. The 4th edition standard missions have no such table, so use it by agreement.
+    see_also: [battle.missions, battle.mission-special-rules, battle.victory-points]
+
+# References in the supplement that do not line up with the parent list held in the BOK (4th edition codex).
+# The codex the supplement was actually written for is in the library as codex-space-marines-3e (1998,
+# PDF page = printed page) but is not extracted as a faction. Where it is cited below, the value was
+# read from its page image.
+true_parent_in_library: codex-space-marines-3e
+parent_mismatches:
+  - ref: Blood Angels Hero (Leader 30 / Commander 45 / Force Commander 60)
+    parent: commander (Captain 60 / Master 75)
+    note: The 1998 codex had three ranks at exactly these costs and profiles (p. 7, Force Commander Ld 10); the parent has two. The printed Blood Angels profiles replace the parent's.
+  - ref: Blood Angels Chaplain, one profile at 180 points including D3+3 Death Company
+    parent: chaplain (Reclusiarch 85 / Master of Sanctity 100)
+    note: The 1998 Chaplain was one profile at 70 points with crozius and rosarius (p. 7). The printed profile and cost replace the parent's two ranks; equipment is as the parent.
+  - ref: Blood Angels Librarian, one profile at 60 points
+    parent: librarian (Codicier 100 / Epistolary 115, force weapon and psychic hood included)
+    note: The 1998 Librarian was 60 points with no equipment (p. 7); force weapon (40) and psychic hood (25) were Armoury items (p. 6). The Blood Angels Librarian is recorded the same way, with provisional prices in armoury.yaml.
+  - ref: Smite (the Librarian's normal psychic power)
+    parent: storm-of-the-emperors-wrath
+    note: The same power under its later name. 1998 profile - 12", S4, AP2, Assault 1/Blast, hits automatically (p. 7).
+  - ref: Character rules "as their equivalent in Codex Space Marines"
+    parent: sm.rites-of-battle, sm.honour-of-the-chapter, sm.litanies-of-hate
+    title: 4th edition character rules on Blood Angels characters
+    unclear: true
+    note: The 1998 Hero and Chaplain entries have no such rules; they were added in the 4th edition codex. Reading used - the Blood Angels Hero and Chaplain inherit them from the parent, since the BOK parent is the 4th edition list.
+  - ref: Space Marine Command squad
+    parent: command-squad, terminator-command-squad
+    title: Terminator Command squad for Blood Angels characters
+    unclear: true
+    note: The supplement replaces "the Command squad" with the Honour Guard. The parent also has a Terminator Command squad, which did not exist in 1998. Reading used - both are replaced, since Blood Angels characters take an Honour Guard or Death Company instead.
+  - ref: Honour Guard upgrades to Sanguinary Priest, Techmarine and Standard Bearer (no costs printed)
+    parent: command-squad options apothecary (25), standard-bearer (25), champion (20); techmarine is an Elites unit (65)
+    note: The 1998 Command squad (p. 8) has the same three upgrades with no cost, the specialists buying their gear from the Armoury. Recorded as free upgrades. The parent's priced upgrades with gear included do not apply.
+  - ref: "'Apothecary only' items of wargear"
+    parent: armoury.yaml
+    note: In the 1998 Armoury these are the narthecium (25) and reductor (5). The parent sells neither. Blood Angels swap the narthecium for the Exsanguinator; the reductor is kept with a provisional price.
+  - ref: Holy Relic, Sacred Standard and Narthecium removed from the Armoury
+    parent: holy-relic, sacred-standard (relics list), narthecium (not sold in the parent Armoury)
+    note: All three are barred to Blood Angels. The parent's other relics (Chapter banner, Iron Halo, adamantine mantle) are not mentioned and stay available.
+  - ref: Space Marine Armoury prices and limits
+    parent: armoury.yaml (4th edition)
+    note: "The supplement relies on the 1998 Armoury (p. 6), which differs from the parent in places - for example bionics 10 (parent 5), bolter 2 (parent 1), Chapter banner 60 (parent 25), and jump packs, bikes, artificer and Terminator armour for independent characters only. The parent's prices and limits are used; only the five items the parent does not sell are taken from 1998."
+  - ref: Veteran Sergeant upgrade at +12 points (+13 for Scouts), with Terminator Honours included
+    parent: sergeant-honours option at +15 (+13 for Scouts)
+    note: Same idea under an older name. Blood Angels units printed here use +12; parent units used unchanged keep the parent cost.
+  - ref: Land Speeder Tornado and Land Speeder Typhoon as separate Fast Attack entries
+    parent: land-speeder-squadron (Tornado and Typhoon are options of it)
+    note: Covered by the single parent unit.
+  - ref: Dreadnought listed under Heavy Support
+    parent: dreadnought (Elites)
+    note: The Q&A confirms it - Furioso Dreadnoughts are Elites and ordinary Dreadnoughts are Heavy Support, so up to six in total.
+  - ref: Page references to Codex Space Marines pages 12-13 and 14-15, and to the Jump Pack rules in its Wargear section
+    parent: Fast Attack pp. 36-37, Heavy Support pp. 38-40, jump-pack p. 24
+    note: Old page numbers only.
+  - ref: Honour Guard transports quoted as Rhino +50, Razorback +70, Land Raider +250
+    parent: rhino 50, razorback 70, land-raider 250
+    note: These match the parent and the 1998 Command squad, but the Q&A corrects the first two to the Blood Angels costs of 65 and 85.
+  - ref: Vehicle upgrade lists (no Power of the Machine Spirit)
+    parent: power-of-the-machine-spirit
+    note: The upgrade postdates the supplement. Blood Angels units printed here list their upgrades without it; parent vehicles keep their parent lists.
+  - ref: Rules added to the parent after the supplement
+    parent: sm.drop-pod-assault, squad special skills, traits.yaml
+    note: Drop pods and squad skills come with parent units used unchanged. Units printed in the supplement have no drop pod or skill options. Chapter traits are not used.
+  - ref: Weapon profiles and parent unit costs
+    parent: weapons.yaml, units-*.yaml
+    note: The supplement prints no weapon summary; all standard weapons use the parent's 4th edition profiles (for example the Heavy 4 rending assault cannon on the Baal Predator). Parent units used unchanged keep their 4th edition costs, which differ from 1998 in places (Terminators 40 against 42).

@@ -1,0 +1,73 @@
+# Space Wolves Troops (Codex Space Wolves, p. 10). All numbers read from page images and checked against the summary (p. 31).
+# Every army must include at least one Grey Hunter pack. The parent Tactical and Scout squads are not used.
+units:
+  - id: grey-hunters
+    name: Grey Hunter Pack
+    slot: Troops
+    limit: "1+"
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Grey Hunter, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 6, max: 10, text: "6-10 Grey Hunters"}
+    equipment: [bolt-pistol, close-combat-weapon]
+    options:
+      - {id: bolter, kind: swap, who: any, gives_up: [bolt-pistol], takes: [bolter], points_per_model: 1,
+         note: "Printed as swapping pistol and close combat weapon for a bolter and close combat weapon"}
+      - id: power-weapon-or-fist
+        kind: swap
+        who: {models: 2}
+        gives_up: [close-combat-weapon]
+        choices: [{item: power-weapon, points: 10}, {item: power-fist, points: 15}]
+      - {id: plasma-pistol, kind: swap, who: {models: 2}, gives_up: [bolt-pistol], takes: [plasma-pistol], points_per_model: 10}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolt-pistol, close-combat-weapon]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 12}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Standard Bearer, takes: [wolf-totem], points: 20, army_limit: 1}
+      - {id: wolf-guard-leader, kind: leader, choices: [{unit: wolf-guard-leader}]}
+    transport:
+      - {unit: rhino, points: 50}
+      - {unit: razorback, points: 70}
+    rules: [usr.true-grit, sw.transport-vehicles, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - Only one Grey Hunter in the whole army may be the Standard Bearer; the 20 points is the wolf totem's Armoury price.
+      - "'In addition' in the entry means the two plasma pistols are on top of the two power weapons or fists."
+      - No size limit is printed for the transports; a Rhino carries 10 models and a Razorback 6.
+      - In missions with Sentries the army's sentries are four Grey Hunters.
+
+  - id: blood-claws
+    name: Blood Claws Pack
+    slot: Troops
+    page: 10
+    unit_type: infantry
+    profiles:
+      - {name: Blood Claw, points: 14, WS: 3, BS: 3, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 8, max: 15, text: "8-15 Blood Claws"}
+    equipment: [bolt-pistol, close-combat-weapon, frag-grenades]
+    options:
+      - id: pack-weapon
+        kind: swap
+        who: {one_in: 5, round: up}
+        gives_up_one_of: [close-combat-weapon, bolt-pistol]
+        choices: [{item: power-weapon, points: 8}, {item: power-fist, points: 12}, {item: plasma-pistol, points: 8}]
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2, excludes: {option: melta-bombs}}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4, excludes: {option: krak-grenades}}
+      - id: special-weapon
+        kind: swap
+        who: {models: 1}
+        gives_up: [bolt-pistol, close-combat-weapon]
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 8}, {item: plasma-gun, points: 10}]
+      - {id: wolf-guard-leader, kind: leader, choices: [{unit: wolf-guard-leader}]}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+    rules: [sw.headstrong, sw.berserk-charge, sw.transport-vehicles, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - "Pack weapon limit by size: 8-10 models may have two, 11-15 models three."
+      - The entry offers krak grenades "or" meltabombs; they are recorded as one or the other.
+      - Blood Claws never take a Razorback.
+      - The entry does not list True Grit for Blood Claws.
+      - A Wolf Guard in Terminator armour may not lead them (Q&A).

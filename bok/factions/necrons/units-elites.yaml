@@ -1,0 +1,63 @@
+# Necrons Elites (Codex Necrons p. 17). All numbers read from page images and checked against the p. 22 summary.
+units:
+  - id: pariahs
+    name: Pariahs
+    slot: Elites
+    limit: "0-1"
+    page: 17
+    unit_type: infantry
+    profiles:
+      - {name: Pariah, points: 36, WS: 4, BS: 4, S: 5, T: 5, W: 1, I: 3, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 4, max: 10}
+    equipment: [warscythe-with-gauss-blaster]
+    options: []
+    rules: [nec.soulless, nec.psychic-abomination, usr.fearless]
+    notes:
+      - Pariahs do not have the Necron rule - no We'll Be Back, not counted for Phase Out, and not eligible for the Monolith portal or Veil of Darkness.
+    unit_rules:
+      - id: nec.soulless
+        title: Soulless
+        summary: Every enemy unit with a model within 12" of a Pariah counts as Leadership 7, unless its Leadership is already lower.
+      - id: nec.psychic-abomination
+        title: Psychic Abomination
+        summary: A psyker within 6" of a Pariah at the start of the psyker's own turn must pass a Morale check or fall back, together with any squad he is leading.
+        points:
+          - If he is in close combat and fails, he stays put but hits only on a 6 in that turn's Assault phase.
+        see_also: [morale.morale-check, nec.soulless]
+
+  - id: immortals
+    name: Immortals
+    slot: Elites
+    page: 17
+    unit_type: infantry
+    profiles:
+      - {name: Immortal, points: 28, WS: 4, BS: 4, S: 4, T: 5, W: 1, I: 2, A: 1, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [gauss-blaster]
+    options:
+      - {id: disruption-fields, kind: add, who: all, takes: [disruption-field], points_per_model: 2}
+    rules: [nec.necron, nec.well-be-back]
+
+  - id: flayed-ones
+    name: Flayed Ones
+    slot: Elites
+    page: 17
+    unit_type: infantry
+    profiles:
+      - {name: Flayed One, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 4, max: 10}
+    equipment: [claws]
+    options:
+      - {id: disruption-fields, kind: add, who: all, takes: [disruption-field], points_per_model: 3}
+    rules: [nec.necron, nec.well-be-back, usr.infiltrate, usr.move-through-cover, nec.flayed-ones-deep-strike, nec.terrifying-visage]
+    unit_rules:
+      - id: nec.flayed-ones-deep-strike
+        title: Deep Strike
+        summary: Flayed Ones may be held in reserve and arrive by Deep Strike, even in missions that do not normally allow Deep Strike or Reserves.
+        see_also: [battle.mission-special-rules, nec.chain-teleportation]
+      - id: nec.terrifying-visage
+        title: Terrifying Visage
+        summary: A unit in close combat with Flayed Ones takes a Leadership test at the start of each round of combat. If it fails, it hits the Flayed Ones only on a 6 that round, whatever its Weapon Skill.
+        points:
+          - "Q&A: Fearless units are not affected. The answer is loosely worded (it opens with No, then says Fearless should work with Terrifying Visage); it is read here as an exception to the normal position that Fearless does not help with Leadership tests."
+        see_also: [core.leadership-test]

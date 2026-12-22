@@ -1,0 +1,119 @@
+# Daemonhunters Heavy Support (Codex Daemonhunters, pp. 31-32). All numbers read from page images
+# and cross-checked against the summary on p. 64.
+_all_upgrades: &all_upgrades [blessed, dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, vehicle-psycannon-bolts, sacred-hull, searchlight, smoke-launchers]
+units:
+  - id: grey-knights-purgation-squad
+    name: Grey Knights Purgation Squad
+    slot: Heavy Support
+    page: 31
+    unit_type: infantry
+    profiles:
+      - {name: Grey Knight, points: 25, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Grey Knight Justicar, points: 50, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 3, max: 10, text: "1 Grey Knight Justicar and 2-9 Grey Knights"}
+    equipment: [storm-bolter, nemesis-force-weapon]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 4}
+        gives_up: [storm-bolter, nemesis-force-weapon]
+        choices: [{item: psycannon, points: 30}, {item: incinerator, points: 15}]
+      - {id: justicar-armoury, kind: armoury, who: {named: Grey Knight Justicar}}
+    rules: [dh.grey-knights, usr.fearless, usr.true-grit, dh.aegis, dh.shrouding, dh.rites-of-exorcism, dh.daemonic-infestation, dh.psychic-focus]
+    notes:
+      - The Justicar's Nemesis force weapon counts as a power weapon as well as giving +2 Strength.
+      - Each psycannon and incinerator costs 5 points more here than in the Troops squad.
+
+  - id: orbital-strike
+    name: Orbital Strike
+    title: "Orbital Strike (Codex Daemonhunters)"
+    slot: Heavy Support
+    limit: "0-1"
+    page: 31
+    unit_type: off-table           # not a model; no characteristics. The stat keys are null to keep one profile shape
+    profile_choice: strike         # pick exactly one
+    profiles:
+      - {name: Lance Strike, points: 70, WS: null, BS: null, S: null, T: null, W: null, I: null, A: null, Ld: null, Sv: null, weapon: lance-strike}
+      - {name: Melta Torpedo, points: 80, WS: null, BS: null, S: null, T: null, W: null, I: null, A: null, Ld: null, Sv: null, weapon: melta-torpedo}
+      - {name: Barrage Bomb, points: 60, WS: null, BS: null, S: null, T: null, W: null, I: null, A: null, Ld: null, Sv: null, weapon: barrage-bomb}
+    size: {min: 1, max: 1}
+    equipment: []
+    options: []
+    rules: [dh.orbital-strike, weapons.ordnance-barrage]
+    unit_rules:
+      - id: dh.orbital-strike
+        title: Orbital Strike
+        page: 31
+        summary: A bombardment tied to one terrain piece chosen in secret. Once it arrives from reserve it lands in every Daemonhunters Shooting phase for the rest of the game.
+        points:
+          - "Plotting: after deployment zones are decided but before forces deploy, write down one terrain piece. The opponent is not told (Q&A)."
+          - "Timing: it always uses the Reserves rule, even in missions without it. You may hold back from rolling for it, but once the roll is passed it lands every turn and cannot be stopped."
+          - "Placement: put the Ordnance Blast marker anywhere within the chosen terrain piece; it may be placed afresh each turn (Q&A)."
+          - "Scatter: as an Ordnance weapon, but on a miss it moves twice the distance rolled. On a HIT it still moves the distance on the dice, in the direction of the small arrow on the HIT symbol."
+          - "All three strikes count as Ordnance barrages for Pinning tests."
+        see_also: [weapons.ordnance, weapons.ordnance-barrage, weapons.large-blast, core.scatter]
+
+  - id: grey-knights-land-raider
+    name: Grey Knights Land Raider
+    slot: Heavy Support
+    page: 32
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Grey Knights, transport: 10, fire_points: 0, access_points: 3}
+    equipment: [twin-linked-lascannon, twin-linked-lascannon, twin-linked-heavy-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    requires_in_army: {any_of: [grey-knight-hero]}
+    rules: [dh.requires-grey-knight-hero, vehicles.transports]
+    notes:
+      - One twin-linked lascannon in each side sponson and forward-firing twin-linked heavy bolters in the hull.
+      - Carries ten Grey Knights in power armour or five Grey Knight Terminators.
+      - Not a dedicated transport, so one squad of the player's choice may ride in it, plus independent characters (Q&A).
+
+  - id: grey-knights-land-raider-crusader
+    name: Grey Knights Land Raider Crusader
+    slot: Heavy Support
+    page: 32
+    unit_type: vehicle
+    vehicle: {points: 255, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Grey Knights, transport: 15, fire_points: 0, access_points: 3}
+    equipment: [hurricane-bolters, hurricane-bolters, twin-linked-assault-cannon, multi-melta, frag-assault-launchers]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    requires_in_army: {any_of: [grey-knight-hero]}
+    rules: [dh.requires-grey-knight-hero, vehicles.transports]
+    notes:
+      - Carries 15 Grey Knights in power armour or 8 Grey Knight Terminators, but only one squad at a time (Q&A).
+      - Always counts as having Extra Armour, so buying that upgrade adds nothing.
+      - Hurricane bolters may always fire, however far it moved and whatever else it fires.
+      - A unit assaulting in the turn it disembarks counts as having frag grenades.
+
+  - id: grey-knights-dreadnought
+    name: Grey Knights Dreadnought
+    slot: Heavy Support
+    page: 32
+    unit_type: vehicle
+    vehicle: {points: 80, WS: 5, BS: 4, S: 6, S_with_ccw: 10, front: 12, side: 12, rear: 10, I: 4, A: 2, type: [walker], crew: One Space Marine}
+    equipment: [dreadnought-close-combat-weapon, storm-bolter]
+    options:
+      - id: right-arm
+        kind: add
+        required: true
+        choices:
+          - {item: assault-cannon, points: 30}
+          - {item: twin-linked-lascannon, points: 50}
+          - {item: twin-linked-heavy-bolter, points: 30}
+          - {item: multi-melta, points: 40}
+          - {item: plasma-cannon, points: 40}
+          - {item: twin-linked-autocannon, points: 35}
+      - id: built-in-weapon
+        kind: swap
+        gives_up: [storm-bolter]
+        choices: [{item: heavy-flamer, points: 10}, {item: incinerator, points: 15}]
+      - {id: missile-launcher-arm, kind: swap, gives_up: [dreadnought-close-combat-weapon], takes: [missile-launcher], points: 10}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [blessed, extra-armour, hunter-killer-missile, vehicle-psycannon-bolts, sacred-hull, searchlight, smoke-launchers]}
+    requires_in_army: {any_of: [grey-knight-hero]}
+    rules: [dh.requires-grey-knight-hero, vehicles.walkers, vehicles.dreadnought-ccw]
+    notes:
+      - The 80 points buys the chassis with its close combat arm; the right-arm weapon is compulsory and priced separately, so the cheapest legal Dreadnought is 110 points.
+      - Strength is 6, or 10 with the Dreadnought close combat weapon.
+      - The storm bolter is built into the close combat weapon. Whether it (or its replacement) is lost when that arm becomes a missile launcher is not stated.
+      - Not covered by the Grey Knights special rules unless it buys Blessed, which gives it The Aegis at Leadership 10.

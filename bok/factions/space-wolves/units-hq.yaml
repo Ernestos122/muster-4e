@@ -1,0 +1,152 @@
+# Space Wolves HQ (Codex Space Wolves, pp. 5-7). All numbers read from page images and checked against the summary (p. 31).
+# A Space Wolves army has exactly one HQ unit per 750 points (sw.retinues), not the chart's 1-2.
+# None of these characters has printed starting equipment unless listed; everything else is bought from the
+# Space Wolves Armoury (armoury.yaml), paying the `other` price column.
+_wolf: &wolf {name: Fenrisian Wolf, points: 12, per_model: true, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: "6+"}
+units:
+  - id: wolf-lord
+    name: Wolf Lord
+    title: "Wolf Lord (Codex Space Wolves)"
+    slot: HQ
+    limit: "0-1"
+    page: 5
+    unit_type: infantry
+    profiles:
+      - {name: Wolf Lord, points: 75, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: "3+"}
+      - *wolf
+    size: {min: 1, max: 5, text: "Wolf Lord and 0-4 Fenrisian Wolves"}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: {named: Wolf Lord}, column: other}
+      - {id: fenrisian-wolves, kind: add_model, who: {models: 4}, profile: Fenrisian Wolf, points_per_model: 12}
+      - {id: bodyguard, kind: retinue, choices: [{unit: wolf-guard-bodyguard}]}
+    rules: [characters.types, sw.wolf-guard, sw.fenrisian-wolves, usr.true-grit, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - An independent character unless he has a Wolf Guard bodyguard; with one, they are a single unit and one HQ choice.
+      - Fenrisian Wolves stay within 2" of him and form a unit with him.
+      - The Attack that Terminator honours would give is already in his profile.
+
+  - id: wolf-guard-battle-leader
+    name: Wolf Guard Battle Leader
+    slot: HQ
+    page: 5
+    unit_type: infantry
+    profiles:
+      - {name: Battle Leader, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+      - *wolf
+    size: {min: 1, max: 5, text: "Battle Leader and 0-4 Fenrisian Wolves"}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: {named: Battle Leader}, column: other, excludes_items: [mark-of-the-wulfen],
+         note: "He pays the 'other' prices, not the Wolf Guard ones, and may not take the Mark of the Wulfen (Q&A)"}
+      - id: wolf-guard-heavy-weapon
+        kind: add
+        who: {named: Battle Leader}
+        title: Battle Leader and "the Wolf Guard entry"
+        unclear: true
+        note: The entry lets him take equipment "from the Space Wolves Armoury and/or the Wolf Guard entry". The only equipment the Wolf Guard entry sells is its heavy weapons. Reading used - he may take one of them on the same terms as a bodyguard model.
+        choices:
+          - {item: assault-cannon, points: 20, requires: {equipment: terminator-armour}}
+          - {item: heavy-flamer, points: 10, requires: {equipment: terminator-armour}}
+          - {item: cyclone-missile-launcher, points: 30, requires: {equipment: terminator-armour}}
+          - {item: heavy-bolter, points: 15, requires: {no_equipment: terminator-armour}}
+          - {item: missile-launcher, points: 20, requires: {no_equipment: terminator-armour}}
+          - {item: lascannon, points: 35, requires: {no_equipment: terminator-armour}}
+          - {item: multi-melta, points: 35, requires: {no_equipment: terminator-armour}}
+          - {item: plasma-cannon, points: 35, requires: {no_equipment: terminator-armour}}
+      - {id: fenrisian-wolves, kind: add_model, who: {models: 4}, profile: Fenrisian Wolf, points_per_model: 12}
+      - {id: bodyguard, kind: retinue, choices: [{unit: wolf-guard-bodyguard}]}
+    rules: [characters.types, sw.wolf-guard, sw.fenrisian-wolves, usr.true-grit, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - No 0-1 limit is printed; any number may be taken within the HQ count.
+      - An independent character unless he has a Wolf Guard bodyguard.
+      - He is not one of the army's 20 Wolf Guard (Q&A).
+
+  - id: rune-priest
+    name: Rune Priest
+    title: "Rune Priest (Codex Space Wolves)"
+    slot: HQ
+    limit: "0-1"
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Rune Priest, points: 80, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all, column: other}
+      - {id: bodyguard, kind: retinue, choices: [{unit: wolf-guard-bodyguard}]}
+      - {id: psychic-power, kind: psychic, text: "Has Storm Caller.", powers: [storm-caller]}
+    rules: [characters.types, characters.psychic-powers, sw.wolf-guard, usr.true-grit, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - An independent character unless he has a Wolf Guard bodyguard.
+      - The entry gives him no Fenrisian Wolves option.
+      - Rune weapon, runic staff and Chooser of the Slain are Rune Priest-only Armoury items; none is included in his cost.
+
+  - id: wolf-priest
+    name: Wolf Priest
+    title: "Wolf Priest (Codex Space Wolves)"
+    slot: HQ
+    limit: "0-1"
+    page: 6
+    unit_type: infantry
+    profiles:
+      - {name: Wolf Priest, points: 95, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 10, Sv: "3+"}
+      - {name: Fenrisian Wolf, points: 12, per_model: true, WS: 4, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: "6+",
+         printed: {BS: 4}, title: Fenrisian Wolf Ballistic Skill in the Wolf Priest entry, unclear: true,
+         note: "This entry prints BS 4 for the Wolf; the Wolf Lord and Battle Leader entries and the summary print BS 0. Reading used - BS 0. A Wolf has no ranged weapon, so it makes no difference in play"}
+    size: {min: 1, max: 5, text: "Wolf Priest and 0-4 Fenrisian Wolves"}
+    equipment: [bolt-pistol, power-weapon, iron-wolf-amulet]
+    options:
+      - {id: armoury, kind: armoury, who: {named: Wolf Priest}, column: other}
+      - {id: fenrisian-wolves, kind: add_model, who: {models: 4}, profile: Fenrisian Wolf, points_per_model: 12}
+      - {id: bodyguard, kind: retinue, choices: [{unit: wolf-guard-bodyguard}]}
+    rules: [characters.types, sw.wolf-guard, sw.fenrisian-wolves, usr.true-grit, sw.atsknf, sw.acute-senses, sw.blood-feud, sw.counter-attack, sw.no-matter-the-odds]
+    notes:
+      - An independent character unless he has a Wolf Guard bodyguard.
+      - The Iron Wolf amulet gives a 4+ invulnerable save.
+      - Fang of Morkai and healing potions and balms are Wolf Priest-only Armoury items; neither is included in his cost.
+
+  - id: venerable-dreadnought
+    name: Venerable Dreadnought
+    slot: HQ
+    slot_options: [HQ, Elites]
+    limit: "0-1"
+    page: 7
+    unit_type: vehicle
+    vehicle: {points: 125, points_note: "Plus the compulsory arm weapon", front: 12, side: 12, rear: 10, WS: 5, BS: 5, S: "6 (10)", I: 4, A: 3, type: [walker], crew: One Space Wolf}
+    size: {min: 1, max: 1}
+    equipment: [dreadnought-close-combat-weapon, storm-bolter]
+    options:
+      - id: arm-weapon
+        kind: choose
+        required: true
+        choices: [{item: assault-cannon, points: 30}, {item: twin-linked-lascannon, points: 50}, {item: twin-linked-heavy-bolter, points: 30}, {item: multi-melta, points: 40}, {item: plasma-cannon, points: 40}, {item: twin-linked-autocannon, points: 35}]
+      - {id: heavy-flamer, kind: swap, gives_up: [storm-bolter], takes: [heavy-flamer], points: 10}
+      - {id: missile-arm, kind: swap, gives_up: [dreadnought-close-combat-weapon], takes: [missile-launcher], points: 10,
+         note: "The book says the close combat weapon is replaced; the storm bolter is built into that arm, and the parent Dreadnought loses both"}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [extra-armour, searchlight, smoke-launchers]}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw, sw.old-and-wise, sw.hard-to-kill, sw.dreadnought-leader, sw.acute-senses, sw.blood-feud]
+    unit_rules:
+      - id: sw.old-and-wise
+        title: Old & Wise
+        page: 7
+        summary: If the mission has a dice roll to decide who takes the first turn, an army that includes a Venerable Dreadnought may re-roll its dice.
+        see_also: [core.first-turn, core.re-rolls]
+      - id: sw.hard-to-kill
+        title: Hard To Kill
+        page: 7
+        summary: When the Venerable Dreadnought takes a glancing or penetrating hit, you may make the opponent re-roll the damage result. The second roll stands.
+        note: Same effect as the parent's sm.venerable.
+        see_also: [vehicles.damage-tables]
+      - id: sw.dreadnought-leader
+        title: Leader
+        page: 7
+        summary: The Venerable Dreadnought may be taken either as an HQ unit or as an Elites unit.
+        points:
+          - Taken as HQ it counts toward the army's fixed number of HQ units.
+        see_also: [sw.retinues]
+    notes:
+      - Minimum cost is 155 points - 125 plus the cheapest arm weapon at 30.
+      - The profile, the weapon prices and the option list are the 1998 Dreadnought's with +1 WS, +1 BS, +1 Attack and +50 points (codex-space-marines-3e p. 9, page image).
+      - The Space Wolves infantry rules (Counter-Attack, No Matter The Odds, And They Shall Know No Fear) have no effect on a vehicle.

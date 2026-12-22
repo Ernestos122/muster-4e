@@ -1,0 +1,60 @@
+# Steel Legion HQ (Codex Armageddon, p. 29). The book prints no HQ entries: these are the parent's HQ units
+# with the Chimera made compulsory. Profiles, costs and options are in ../imperial-guard-3e/units-hq.yaml.
+# The Commissar entry is used unchanged; he rides with the unit he is assigned to.
+units:
+  - id: command-platoon
+    name: "Command Platoon"
+    title: "Command Platoon (Codex Armageddon)"
+    slot: HQ
+    page: 29
+    inherits: command-platoon
+    replaces_parent: true
+    changes:
+      transport_changed:
+        - {unit: chimera, points: 70, required: true, note: "Optional in the parent entry; compulsory here"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "The Command HQ's optional Chimera becomes compulsory. Each heavy weapon squad in the platoon needs its own Chimera as well."
+      - "Nork Deddog and the first Commissar ride with the Command HQ; with five men, a Commissar and Nork (who the parent counts as an Ogryn) there is still room in the twelve places."
+
+  - id: anti-tank-squad
+    name: "Anti-tank Support Squad"
+    title: "Anti-tank Support Squad (Codex Armageddon)"
+    slot: HQ
+    page: 29
+    inherits: anti-tank-squad
+    replaces_parent: true
+    changes:
+      transport_added:
+        - {unit: chimera, points: 70, required: true, note: "Not offered in the parent entry; bought under the p. 29 rule at +70 points plus weapons and upgrades"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "Cheapest legal squad here: 95 (parent minimum) + 70 + 10 for the Chimera's compulsory turret weapon = 175 points."
+
+  - id: fire-support-squad
+    name: "Fire Support Squad"
+    title: "Fire Support Squad (Codex Armageddon)"
+    slot: HQ
+    page: 29
+    inherits: fire-support-squad
+    replaces_parent: true
+    changes:
+      transport_added:
+        - {unit: chimera, points: 70, required: true, note: "Not offered in the parent entry; bought under the p. 29 rule at +70 points plus weapons and upgrades"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "Cheapest legal squad here: 80 (parent minimum) + 70 + 10 for the Chimera's compulsory turret weapon = 160 points."
+
+  - id: mortar-squad
+    name: "Mortar Support Squad"
+    title: "Mortar Support Squad (Codex Armageddon)"
+    slot: HQ
+    page: 29
+    inherits: mortar-squad
+    replaces_parent: true
+    changes:
+      transport_added:
+        - {unit: chimera, points: 70, required: true, note: "Not offered in the parent entry; bought under the p. 29 rule at +70 points plus weapons and upgrades"}
+      rules_added: [sl.mechanised-infantry, sl.chimera-rules]
+    notes:
+      - "Mortars may be fired from the Chimera's top hatch, one model at a time, and not in a turn the vehicle moves (sl.top-hatch)."

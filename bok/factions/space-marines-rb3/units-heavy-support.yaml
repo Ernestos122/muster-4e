@@ -1,0 +1,114 @@
+# Space Marines Heavy Support (3rd edition rulebook list, printed pp. 177-179). Read from page images.
+units:
+  - id: devastator-squad
+    name: Devastator Squad
+    title: "Devastator Squad (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 177
+    unit_type: infantry
+    profiles:
+      - {name: Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+15", upgrade_cost: 15, upgrade_only: true, upgrade_of: Sergeant, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Space Marines"}
+    equipment: [bolter]
+    options:
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
+      - id: heavy-weapons
+        kind: swap
+        who: {models: 4}
+        gives_up: [bolter]
+        choices: [{item: heavy-bolter, points: 15}, {item: missile-launcher, points: 20}, {item: lascannon, points: 35}, {item: multi-melta, points: 35}, {item: plasma-cannon, points: 35}]
+      - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 15, unlocks: armoury, max_items: 1}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10}}
+      - {unit: razorback, points: 70, requires: {size_max: 6}}
+    rules: [usr.and-they-shall-know-no-fear, smr.heroes-weapon-list, smr.transports]
+    notes:
+      - No grenade options are printed for Devastators.
+
+  - id: whirlwind
+    name: Whirlwind
+    title: "Whirlwind (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 178
+    unit_type: vehicle
+    vehicle: {points: 75, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [whirlwind-multiple-missile-launcher]
+    options:
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: []
+
+  - id: predator-annihilator
+    name: Predator Annihilator
+    title: "Predator Annihilator (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 178
+    unit_type: vehicle
+    vehicle: {points: 120, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [twin-linked-lascannon]
+    options:
+      - {id: sponsons, kind: add, who: all, choices: [{item: heavy-bolter, count: 2, points: 10}, {item: lascannon, count: 2, points: 25}]}
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: []
+
+  - id: predator-destructor
+    name: Predator Destructor
+    title: "Predator Destructor (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 178
+    unit_type: vehicle
+    vehicle: {points: 100, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [autocannon]
+    options:
+      - {id: sponsons, kind: add, who: all, choices: [{item: heavy-bolter, count: 2, points: 10}, {item: lascannon, count: 2, points: 25}]}
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: []
+
+  - id: land-raider
+    name: Land Raider
+    title: "Land Raider (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 179
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Space Marines, transport: 10}
+    equipment: [twin-linked-lascannon, twin-linked-lascannon, twin-linked-heavy-bolter]
+    options:
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: []
+    notes:
+      - One twin-linked lascannon in each side sponson; twin-linked heavy bolters on the hull.
+      - Carries up to ten Space Marines or five Terminators.
+
+  - id: dreadnought
+    name: Dreadnought
+    title: "Dreadnought (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 179
+    unit_type: vehicle
+    vehicle: {points: 75, WS: 4, BS: 4, S: "6(10)", front: 12, side: 12, rear: 10, I: 4, A: 2, type: [walker], crew: One Space Marine}
+    equipment: [dreadnought-close-combat-weapon, storm-bolter]
+    options:
+      - id: right-arm
+        kind: choose
+        who: all
+        required: true
+        choices: [{item: assault-cannon, points: 30}, {item: twin-linked-lascannon, points: 50}, {item: twin-linked-heavy-bolter, points: 30}, {item: multi-melta, points: 40}, {item: plasma-cannon, points: 40}, {item: twin-linked-autocannon, points: 35}]
+      - {id: heavy-flamer, kind: swap, who: all, gives_up: [storm-bolter], takes: [heavy-flamer], points: 10}
+      - {id: missile-launcher-arm, kind: swap, who: all, gives_up: [dreadnought-close-combat-weapon], takes: [missile-launcher], points: 10, text: "Reduces the Dreadnought to its basic Strength of 6."}
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: []
+    notes:
+      - 75 points buys the body and the left arm; the right arm weapon is a compulsory extra purchase.
+      - Listed under Heavy Support in this list (Elites in the later codexes).
+
+  - id: vindicator
+    name: Vindicator
+    title: "Vindicator (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 179
+    unit_type: vehicle
+    vehicle: {points: 120, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines}
+    equipment: [demolisher-cannon, storm-bolter]
+    options:
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: []

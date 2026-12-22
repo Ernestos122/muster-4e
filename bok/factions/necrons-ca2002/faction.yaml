@@ -1,0 +1,111 @@
+# Necrons: the pre-codex army list printed in Chapter Approved 2002, printed pp. 18-23 (PDF pp. 20-25).
+# A stand-alone list of five units: Lord, Immortals, Warriors, Scarabs and Destroyers. Codex Necrons
+# (../necrons/) replaced it later the same year; ids follow that folder where the thing is the same.
+# Every number was read from the page images (the summary, wargear prices and both list pages at 180 dpi)
+# and the entries were checked against the summary on p. 19. Printed p. 21 is a story page with no rules.
+#
+# Extra fields used in this folder (not in the base schema):
+#   counts_for_phase_out       whether the unit's models are counted when working out Phase Out
+#   self_repair                whether, and how, the unit uses We'll Be Back
+faction:
+  id: necrons-ca2002
+  name: Necrons
+  kind: period
+  family: necrons
+  source_label: "Chapter Approved 2002"
+  source: {book: chapter-approved-2002, pdf_page_offset: 2}
+  strategy_rating: 3
+  strategy_rating_note: {unclear: true, note: "Not printed in this list. 3 is the Necron value in battle.strategy-ratings (printed later in Codex Necrons)."}
+  list_type: stand-alone
+  usage: "Printed in the Army Lists section of the annual with no wording about opponent's consent or allies. It has one HQ entry, one Elites, one Troops and two Fast Attack entries and no Heavy Support. The annual's letters pages (printed p. 126) carry players' comments on it."
+  pages: {background: 18, special_rules: 18, summary_and_weapons: 19, wargear: 20, story: 21, hq: 22, elites: 22, troops: 23, fast_attack: 23}
+
+force_organisation:
+  chart: standard
+  see_also: [battle.force-organisation]
+  notes:
+    - The list prints no chart of its own and no Heavy Support entries.
+
+differences_from:
+  list: necrons
+  note: "Not a reprint: the codex rewrote the list. Kept as its own list; these are the main differences for the five shared units."
+  items:
+    - "Units: only Lord, Immortals, Warriors, Scarabs and Destroyers. No Pariahs, Flayed Ones, Wraiths, Tomb Spyders, Heavy Destroyers, Monolith or C'tan."
+    - "Necron Lord, Immortal and Destroyer: same points and profile as the codex entries in the BOK (Destroyer Toughness printed 4(5) here, 5 there). The Lord has no warscythe option and six wargear items instead of eleven."
+    - "Warriors: same profile and 18 points; squads of 5-10 here, 10-20 in the codex."
+    - "Scarabs: single 6-point models (WS 4, 1 Wound, 4+ save) in squads of 5-10 with a self-destruct attack; the codex has 12-point swarm bases."
+    - "Nightmare Shroud 50 points here, 30 in the codex armoury. The other five shared items cost the same."
+    - "Heavy gauss cannon AP 3 here, AP 2 in the codex. It is a +10 point upgrade for one Destroyer per squadron, not a separate unit."
+    - "A repaired Destroyer comes back as a Necron Warrior."
+    - "We'll Be Back: no Resurrection Orb exists, so instant-death weapons and power weapons always stop the roll."
+    - "Phase Out: 25% or less of the army's models with Scarabs left out of the count; the codex counts models with the Necron rule."
+
+army_rules:
+  - id: ncc.necron
+    title: Necron
+    page: "22-23"
+    summary: Lords, Immortals, Warriors and Destroyers carry this rule. They use the list's Morale, Phase Out and We'll Be Back rules.
+  - id: ncc.morale
+    title: Morale
+    page: 18
+    summary: Necrons take Morale checks as the rulebook says. A Necron unit that is falling back regroups automatically if it is assaulted, or if an enemy unit advances after it having broken it in an assault; it regroups at the end of its fall back move in the same way as Space Marines.
+    points:
+      - Necrons caught in a crossfire are removed with no chance to self-repair.
+    see_also: [morale.morale-check, morale.fall-back, morale.regroup, usr.and-they-shall-know-no-fear]
+    edition_note: "Crossfire is a 3rd edition rule; under 4th edition use the core rules for units destroyed while falling back."
+  - id: ncc.phase-out
+    title: Phase Out
+    page: 18
+    summary: When the army is down to 25% or less of its starting number of models, counting destroyed and damaged models as lost, it vanishes and the enemy wins outright whatever the mission says.
+    points:
+      - "The book's example: an army of 50 models phases out at 12 or fewer."
+      - Scarabs are not counted in the army's total or in what remains, and they vanish with the army.
+  - id: ncc.well-be-back
+    title: We'll Be Back!
+    page: 18
+    summary: A Warrior, Immortal or character that would be removed as a casualty is laid on its side as damaged instead. Damaged models ignore coherency and cannot be attacked. At the start of each Necron turn roll a D6 for each one that may try to repair.
+    points:
+      - "A damaged Warrior or Immortal rolls only if a functional Necron of the same type is within 6 inches; otherwise it is removed. A Lord always rolls."
+      - "1-3: removed as a casualty. 4-6: stands up with 1 Wound (a Lord too, unless he has a Phylactery)."
+      - No roll for models killed by a weapon that causes instant death (Strength double their Toughness) or by a power weapon in close combat.
+      - "A repaired Warrior or Immortal at once moves to join the nearest unit of its type and into coherency if not within 2 inches, then acts with that unit; any move the unit already made is ignored."
+    see_also: [shooting.instant-death]
+  - id: ncc.gauss-weapons
+    title: Gauss weapons
+    page: 19
+    summary: Against living targets any to-wound roll of 6 wounds whatever the Toughness, with saves as normal. Against a vehicle an armour penetration roll of 6 always causes at least a glancing hit, even if the armour could not otherwise be beaten.
+    points:
+      - A roll that already beats the armour does not add a glancing hit to the penetrating hit.
+    see_also: [vehicles.armour-penetration]
+  - id: ncc.independent-character
+    title: Independent Character (Necron Lord)
+    page: 22
+    summary: The Necron Lord is an independent character under the rulebook's character rules.
+    see_also: [characters.types]
+  - id: ncc.scarabs
+    title: Scarabs
+    page: 23
+    summary: Scarabs move and fight as jetbikes but do not get the +1 Toughness. They cannot capture table quarters, hold objectives or count as surviving troops in a Meat Grinder battle.
+    see_also: [unit-types.jetbikes, battle.scoring-units]
+  - id: ncc.self-destruct
+    title: Self-Destruct (Scarabs)
+    page: 23
+    summary: In the Assault phase any Scarab may blow itself up instead of attacking. Each one is worked out as a close combat attack at Initiative 10 that automatically hits every model in base contact at Strength 3, AP 2; roll to wound and save as normal.
+    points:
+      - "Against vehicles the armour penetration is 3+2D6."
+      - Opponents in cover still strike first, since Scarabs have no frag grenades.
+      - The Scarab is destroyed with no save; its loss does not count toward Phase Out.
+    see_also: [assault.initiative, assault.cover]
+  - id: ncc.destroyers
+    title: Destroyers
+    page: 23
+    summary: Destroyers count as jetbikes under the rulebook. A damaged Destroyer that repairs itself is replaced by a single Necron Warrior with a gauss flayer.
+    see_also: [unit-types.jetbikes, ncc.well-be-back]
+
+judgement_calls:
+  - {page: "18, 23", unclear: true, note: "We'll Be Back names Warriors, Immortals and characters and gives the 6-inch test for Warriors and Immortals only; the Destroyer entry says Destroyers self-repair too. The Destroyer is read as needing another Destroyer within 6 inches, like the other squads."}
+  - {page: 23, unclear: true, note: "A repaired Destroyer becomes a Necron Warrior; the entry does not say which unit that Warrior joins. Read as the nearest Warrior unit, as for any repaired Warrior."}
+  - {page: 23, unclear: true, note: "Destroyer Toughness is printed 4(5): 4 with the jetbike's +1 shown in brackets."}
+  - {page: 23, unclear: true, note: "Scarabs have no 'Necron' rule line: they do not self-repair and are not counted for Phase Out. Whether they use the Necron Morale rule is not stated."}
+  - {page: "20, 22-23", unclear: true, note: "The Disruption Field is 5 points in the wargear list and +2 points per model as a squad option. Both are recorded."}
+  - {page: 20, unclear: true, note: "The wargear page does not say whether a Lord may take the same item twice; only the three 'one per army' items are limited."}

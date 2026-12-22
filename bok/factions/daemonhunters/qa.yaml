@@ -1,0 +1,208 @@
+# Chapter Approved - Codex: Daemonhunters Q&A (v1.0), 8 pages. Source text: text/qa-daemonhunters-v1/ (text layer).
+# Rulings summarised in plain words. Written under 3rd edition.
+# `superseded_by` marks rulings a 4th edition core rule clearly replaces;
+# `consistent_with` marks rulings the 4th edition core rules also reach.
+# `applies_to` is a unit, item, rule or power id from this faction, or a list of them.
+
+# --- Allies, inducted and allied units ---
+- applies_to: dh.as-allies
+  question: Can a force take Daemonhunters together with other allies such as Kroot Mercenaries or Deathwatch?
+  ruling: No. Daemonhunters only join a force as its sole allies. Other allies, including Assassins not chosen from Codex Daemonhunters, rule them out unless they are in a separate detachment.
+  note: Asked twice in the document; both answers agree. Independent characters from different allied lists therefore never mix.
+- applies_to: dh.inducted-and-allied
+  question: Can inducted Guard command squads or Veteran Sergeants (Guard or Marine) buy from the Daemonhunters Armoury?
+  ruling: No. They use only their own codex's armoury.
+- applies_to: dh.inducted-and-allied
+  question: Can Armoured Company tank squadrons, Armoured Fist platoons or Artillery Batteries be inducted?
+  ruling: No. Only the basic Imperial Guard codex list may be used.
+- applies_to: dh.inducted-and-allied
+  question: Can a Daemonhunters army without Grey Knights or allied Marines take Imperial Guard Priestly Delegations?
+  ruling: No. Only the units the codex lists.
+- applies_to: dh.inducted-and-allied
+  question: Can allied Space Marines be used in an army with Daemonhosts?
+  ruling: Yes.
+- applies_to: dh.inducted-and-allied
+  question: Can inducted Guard use improved comms to re-roll Reserve rolls for an Orbital Strike, teleporting squads and Terminators?
+  ruling: Yes.
+- applies_to: [dh.as-allies, inquisitorial-stormtroopers]
+  question: Can Inquisitorial Stormtroopers be taken as an allied unit with no Inquisitor or Grey Knight Hero?
+  ruling: Yes.
+- applies_to: dh.as-allies
+  question: Can a Space Wolves army include an Inquisitor Lord or Grey Knight Hero?
+  ruling: No. Space Wolves must take exactly one HQ per 750 points, all compulsory, and compulsory choices must come from the parent list.
+  note: Depends on the Space Wolves codex rule quoted in the question.
+- applies_to: [dh.as-allies, dh.gk-deep-strike]
+  question: If Grey Knights are attached to a Space Marine force, can that force still use Drop Pods, and do the Grey Knights deep strike with it?
+  ruling: The Grey Knights do not have the Drop Pod rule. A Marine army that wants to use it must leave out every unit without it.
+  note: Refers to the Drop Pod army rule of the Space Marine codex of the time.
+- applies_to: [holy-relic]
+  question: Do radius effects such as a holy relic also affect units taken from another list?
+  ruling: Yes; such effects generally cover all friendly models.
+
+# --- Transports and Land Raiders ---
+- applies_to: [grey-knights, dh.transports]
+  question: Can Grey Knight squads take transport options?
+  ruling: No, by design. They may ride in a Land Raider or Land Raider Crusader bought as a Heavy Support choice.
+- applies_to: [grey-knights, chimera]
+  question: Can Grey Knights in power armour be mounted in Chimeras?
+  ruling: No. A Chimera is bought as a transport for a specific unit and cannot carry others.
+  consistent_with: vehicles.transports
+- applies_to: [grey-knights-land-raider-crusader]
+  question: Can allied Grey Knights ride in a Black Templars Land Raider Crusader?
+  ruling: Yes, if the Crusader was bought as a Heavy Support choice and not as another unit's transport.
+  consistent_with: vehicles.transports
+- applies_to: [grey-knights-land-raider]
+  question: Can allied Imperial Guard ride in Grey Knight Land Raiders?
+  ruling: Yes in rules terms, though it is against the background.
+- applies_to: [grey-knights-land-raider, inquisitorial-stormtroopers]
+  question: In a pure Daemonhunters army, can Stormtroopers ride in Grey Knight Land Raiders?
+  ruling: Yes, if the Land Raider was bought as a Heavy Support choice.
+- applies_to: [grey-knights-land-raider-crusader]
+  question: A Crusader holds 15 Grey Knights; can it carry two or three squads at once?
+  ruling: No. One squad per vehicle, not counting independent characters.
+  consistent_with: vehicles.transports
+- applies_to: [grey-knights-land-raider-crusader]
+  question: Can an army have more than one Land Raider Crusader?
+  ruling: Yes, up to three, one per Heavy Support slot.
+- applies_to: [chimera]
+  question: Are the Chimera's side lasguns the passengers' weapons, so that hellguns or other weapons could be fired through them?
+  ruling: No. Those lasguns are part of the Chimera.
+
+# --- Grey Knights rules ---
+- applies_to: [dh.gk-true-grit]
+  question: Do Grey Knights have True Grit only when charged?
+  ruling: They always have it; it simply gives no extra benefit in a turn in which they charge.
+  consistent_with: usr.true-grit
+- applies_to: [dh.aegis, grey-knights-dreadnought]
+  question: What Leadership does a Grey Knights Dreadnought use for The Aegis?
+  ruling: 10.
+- applies_to: [dh.shrouding]
+  question: Does the Space Wolves' re-roll for spotting in Night Fight missions work against The Shrouding?
+  ruling: Yes.
+- applies_to: [dh.psychic-focus]
+  question: If a squad's Justicar or Brother-Captain is dead, is the squad still affected by attacks that hit psykers?
+  ruling: No. Without its focus the squad cannot be killed by such attacks.
+- applies_to: [dh.aegis]
+  question: What counts as a major or minor psychic power for Tyranids and Eldar?
+  ruling: Every power is major unless it comes from the Minor Psychic Powers table, which neither army can use.
+- applies_to: [terminator-armour, artificer-armour]
+  question: Are artificer and Terminator armour upgrades to power armour?
+  ruling: No. Either can be bought without first buying power armour.
+- applies_to: [terminator-armour, grey-knight-hero]
+  question: Does a Grey Knight character given artificer or power armour lose the extra Attack?
+  ruling: No. The Attack comes from his veteran status, not the suit.
+- applies_to: [nemesis-force-weapon]
+  question: Is a Nemesis force weapon one-handed or two-handed?
+  ruling: One-handed.
+- applies_to: [psycannon, grey-knight-terminators]
+  question: Can Terminators move and still fire a psycannon at 36"?
+  ruling: Yes. They move and fire heavy weapons, so it always uses the 36" profile.
+  note: The answer prices the model at 71 points, matching Terminator 46 + psycannon 25.
+- applies_to: [psycannon, grey-knights, grey-knight-hero]
+  question: May Justicars and Grey Knight Heroes take psycannons?
+  ruling: Yes.
+
+# --- Psychic powers ---
+- applies_to: [psycannon-bolts, scourging]
+  question: Do psycannon bolts and Scourging also ignore invulnerable "dodge" saves?
+  ruling: Yes. There are no sub-categories of invulnerable save.
+- applies_to: [psycannon, psycannon-bolts, scourging, incinerator]
+  question: Does a model whose only listed save is invulnerable get any save against attacks that ignore invulnerable saves?
+  ruling: No. A save listed as invulnerable cannot be used. A model with a separate armour save, such as a Terminator's 2+, still takes that.
+- applies_to: [consecrated-scrolls, sanctuary]
+  question: Can consecrated scrolls keep Sanctuary up while the Inquisitor uses another power such as Scourging?
+  ruling: No. Sanctuary is used at the start of the turn and ends as soon as he uses another power.
+- applies_to: [holocaust, grey-knight-hero, grey-knight-terminators]
+  question: Who uses Holocaust when a Hero leads a Terminator retinue that bought it?
+  ruling: Both the retinue and the Hero may buy it, so it can be used twice in a turn. Declare whose power it is before rolling; Perils of the Warp hits the Hero alone for his own power, or the whole squad when he channels theirs.
+- applies_to: [force-weapon]
+  question: Is the limit of one major power per turn per player turn or per game turn?
+  ruling: Per game turn. A force weapon cannot be triggered in the bearer's own Assault phase and again in the enemy's.
+- applies_to: [sanctuary]
+  question: Which wins, Sanctuary or a Collar of Khorne?
+  ruling: It only matters if the collar's bearer counts as a Daemon. If he is already inside the area when Sanctuary is used, Sanctuary is cancelled on 2+. Otherwise he cannot enter the area, so the collar cannot cancel it.
+- applies_to: armoury
+  question: Do psychic powers count toward an Inquisitor Lord's wargear points limit?
+  ruling: No.
+
+# --- Armoury ---
+- applies_to: [bolter, hellpistol]
+  question: The armoury has combi-bolters but no plain bolter. Is that a mistake?
+  ruling: Yes. The bolter and the hellpistol should both be available at 1 point each.
+  note: Erratum; recorded in armoury.yaml.
+- applies_to: [power-fist]
+  question: Should weapon costs be lower for Strength 3 Inquisitors, as in Codex Imperial Guard?
+  ruling: No. Costs are deliberately not split; a power fist is 25 points for everyone.
+- applies_to: [power-fist, thunder-hammer]
+  question: Why do the power fist and thunder hammer cost the same (25 points)?
+  ruling: Deliberate, to encourage hammers for Ordo Malleus characters.
+- applies_to: [inquisitorial-stormtroopers]
+  question: Can the Stormtrooper Veteran really take thunder hammers, lightning claws or artificer armour?
+  ruling: Yes.
+- applies_to: [inquisitorial-stormtroopers]
+  question: Is it intended that Stormtroopers have no Deep Strike or Infiltrate?
+  ruling: Yes. They get Rhino transports and better wargear for the Veteran instead.
+- applies_to: [heavy-flamer]
+  question: The summary lists the heavy flamer as Heavy 1. Is that an error?
+  ruling: Yes. It is Assault 1.
+
+# --- Henchmen and special characters ---
+- applies_to: [inquisitorial-retinue]
+  question: Is the limit three of each Warrior variant or three Warriors in all?
+  ruling: Three Warriors in all.
+- applies_to: [inquisitorial-retinue]
+  question: If several wounds are caused on an Inquisitor, how many can go to Acolytes?
+  ruling: One per Acolyte.
+- applies_to: [inquisitorial-retinue]
+  question: Does a Mystic give a free shot at every summoned Daemon Pack and deep striking unit arriving within 4D6"?
+  ruling: Yes, every time.
+- applies_to: [inquisitorial-retinue]
+  question: Can the Hierophant miniature's eviscerator be used in play?
+  ruling: No. Henchmen weapons are deliberately abstract.
+- applies_to: [coteaz, inquisitorial-retinue]
+  question: Does Coteaz get characteristic bonuses from Henchmen other than Familiars?
+  ruling: Yes.
+- applies_to: [coteaz, stern, inquisitor-lord, grey-knight-hero]
+  question: Do Coteaz and Stern count toward the 0-1 limits on Inquisitor Lords and Grey Knight Heroes?
+  ruling: No.
+- applies_to: [stern]
+  question: Does the 1,500-point minimum for Stern count allies?
+  ruling: No. Count only units that have an army list entry in Codex Daemonhunters.
+
+# --- Daemonhosts ---
+- applies_to: [daemonhosts]
+  question: Do Daemonhosts deep strike like other units or like Daemon Packs?
+  ruling: Like any other unit with Deep Strike.
+- applies_to: [daemonhosts]
+  question: Is a Daemonhost lost if its Deep Strike goes wrong?
+  ruling: Yes. Unlike summoned Daemon Packs, Daemonhosts can be lost.
+  superseded_by: battle.mission-special-rules
+  note: The question refers to the 3rd edition Deep Strike mishap roll. The principle stands (Daemonhosts get no protection), but how a deep striking model is lost now follows the 4th edition Deep Strike rule.
+- applies_to: [daemonhosts]
+  question: When a Daemonhost deep strikes, when is its power rolled and can it act?
+  ruling: Roll after it is placed. It may not move that turn unless it rolls Teleport, in which case it may also assault.
+- applies_to: [daemonhosts]
+  question: Must a Daemonhost use the power it rolls, even when that is unwelcome?
+  ruling: Yes.
+
+# --- Assassins ---
+- applies_to: [officio-assassinorum-operative]
+  question: Does Codex Daemonhunters replace Codex Assassins?
+  ruling: No, not while Codex Assassins remains available.
+
+# --- Orbital Strike ---
+- applies_to: [orbital-strike]
+  question: Is the opponent told the target terrain before deployment?
+  ruling: No.
+- applies_to: [orbital-strike]
+  question: How big may the chosen terrain piece be?
+  ruling: Any single terrain feature, whatever its size. Agree its edges before deployment on a fully modelled table.
+- applies_to: [orbital-strike]
+  question: Is the marker placed afresh each turn or does it scatter from where it last landed?
+  ruling: Place it anywhere in the terrain piece each turn and scatter from there. If the feature is smaller than the template, keep as much of the template on it as possible.
+
+# --- Adversaries ---
+- applies_to: [greater-daemon-of-chaos]
+  question: If a Tau Ethereal is possessed by a Greater Daemon, do Tau units still test for Price of Failure?
+  ruling: Yes.
+  note: The unit is in adversaries.yaml.

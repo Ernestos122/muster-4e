@@ -1,0 +1,121 @@
+# BOK rules reference: Morale (Warhammer 40,000 4th edition)
+# Morale checks, falling back and regrouping.
+
+chapter:
+  id: morale
+  title: Morale
+  source: {book: core-rulebook-4e, pages: "47-49"}
+
+rules:
+  - id: morale.morale-check
+    title: Morale checks
+    page: 47
+    summary: A Morale check is a Leadership test (2D6, equal to or under Leadership); a unit that fails falls back at once.
+    points:
+      - "Insane heroism: a roll of 2 always passes, whatever the modifiers."
+      - A unit can be made to take several Morale checks in one turn.
+      - '"Automatically passes Morale checks" and "automatically passes all Leadership tests" are different. The first still tests for Pinning and Last Man Standing.'
+    table:
+      columns: [trigger, when_tested, modifiers]
+      rows:
+        - ["25% or more casualties from shooting in one Shooting phase", "End of the Shooting phase", "-1 if below 50% of starting strength"]
+        - ["Losing a close combat", "Once the combat result is known", "-1 if below 50% of starting strength; plus the outnumbering modifier"]
+        - ["Tank Shock", "Once the vehicle has moved", "-1 if below 50% of starting strength"]
+    see_also: [core.leadership-test, morale.outnumbering, morale.fall-back, vehicles.tank-shock]
+
+  - id: morale.shooting-casualties
+    title: Morale check for shooting casualties
+    page: 47
+    summary: The 25% is counted against the unit's strength in models at the time, across a single Shooting phase.
+    points:
+      - Not taken by units already falling back, pinned, or locked in close combat.
+    see_also: [shooting.casualty-morale, weapons.pinning]
+
+  - id: morale.outnumbering
+    title: Outnumbering in close combat
+    page: 48
+    summary: A losing side that is outnumbered takes its Morale check at a penalty; only the largest penalty applies.
+    table:
+      columns: [losing_side_is, modifier]
+      rows:
+        - ["Outnumbered", -1]
+        - ["Outnumbered 2:1 or more", -2]
+        - ["Outnumbered 3:1 or more", -3]
+        - ["Outnumbered 4:1 or more", -4]
+    points:
+      - Count every model in the opposing units after casualties, not only the engaged ones.
+      - A vehicle with a Weapon Skill counts as 10 models if its front armour is 12 or more, 5 models if it is 11 or less.
+      - A monstrous creature counts as 10 models.
+      - Any other model with more than one Wound counts as models equal to the Wounds on its profile.
+
+  - id: morale.no-retreat
+    title: No Retreat!
+    page: 48
+    summary: A unit that cannot fall back from a lost combat (Fearless and similar) and is outnumbered 2:1 or more takes extra wounds instead.
+    table:
+      columns: [outnumbered_by, extra_wounds]
+      rows: [["2:1", 1], ["3:1", 2], ["4:1 or more", 3]]
+    points:
+      - Saves may be taken against these wounds as normal.
+      - A walker in this position instead suffers one glancing hit when outnumbered 2:1 or more.
+      - Only applies if the unit actually lost the combat.
+    see_also: [usr.fearless, vehicles.walkers]
+
+  - id: morale.fall-back
+    title: Fall back
+    page: 48
+    summary: A unit that fails a Morale check moves 2D6" straight toward its own table edge, and again in each of its Movement phases until it regroups or leaves the table.
+    points:
+      - It heads for the closest point of its own table edge, or of the edge it deployed on or entered from.
+      - Models stay inside the corridor defined by the unit's outermost models and must end in coherency if possible.
+      - Moving into, out of or through difficult terrain halves the distance rolled.
+      - A falling back unit may still shoot, counting as moving.
+      - A character may not join or leave a unit that is falling back.
+
+  - id: morale.assaulted-while-falling-back
+    title: Assaulted while falling back
+    page: 48
+    summary: A falling back unit that is assaulted must test to regroup at once, before chargers move, with no modifiers.
+    points:
+      - Even units not normally allowed to regroup may make this test.
+      - Pass, and it regroups and fights the combat normally. Fail, and it is destroyed.
+      - The same applies when an enemy consolidates into a falling back unit.
+    see_also: [morale.regroup, assault.consolidation]
+
+  - id: morale.trapped
+    title: Trapped
+    page: 48
+    summary: A unit that cannot make its full Fall Back move in any direction without doubling back is destroyed.
+    points:
+      - It may move around impassable terrain and models by the shortest route to its base line.
+      - Enemy models that fought the unit in close combat this turn do not count as blocking; friendly models do.
+
+  - id: morale.falling-back-pinned
+    title: Falling back and pinning
+    page: 49
+    summary: A falling back unit can still be pinned. While pinned it does not move and cannot regroup (unless charged); afterwards it resumes falling back.
+    see_also: [weapons.pinning]
+
+  - id: morale.last-man-standing
+    title: Last Man Standing
+    page: 49
+    summary: A unit reduced to a single model takes a Leadership test at the start of each of its turns and falls back if it fails.
+    points:
+      - Units that began the battle as a single model never take this test.
+      - Independent characters never take it.
+
+  - id: morale.regroup
+    title: Regrouping
+    page: 49
+    summary: At the start of its Movement phase a falling back unit may take a Leadership test to regroup, if it meets three conditions.
+    points:
+      - "Conditions: at least 50% of its original strength remains; no enemy within 6\"; the unit is in coherency."
+      - "+1 Leadership if no enemy unit is in line of sight."
+      - On a pass the unit does not move further that phase, except to consolidate. It may shoot (counting as moved) and assault that turn.
+      - On a fail, or if it may not test, it falls back another 2D6".
+      - A unit forced to regroup outside its own turn (by being assaulted) acts normally in its next turn.
+
+  - id: morale.leaving-the-table
+    title: Leaving the battle
+    page: 49
+    summary: As soon as one model of a falling back unit reaches the table edge, the whole unit is removed and cannot return.

@@ -1,0 +1,14 @@
+# Chaos Champions Wargear List (3rd edition rulebook list, printed p. 225). Read from the page image.
+page: 225
+rules:
+  who: "Chaos Lord and Chaos Sorcerer: up to two choices each. Aspiring Champions (including Berzerker, Plague and Biker champions): one choice."
+  grenades_extra: true      # frag and krak grenades do not count against the allowance
+wargear:
+  - {id: close-combat-weapon, name: Close combat weapon, points: 1}
+  - {id: power-fist, name: Power fist, points: 25, printed_name: "Power fist/chainfist"}
+  - {id: chainfist, name: Chainfist, points: 25, printed_name: "Power fist/chainfist", note: "Same line as the power fist; no separate rules in this list"}
+  - {id: power-weapon, name: Power weapon, points: 15}
+  - {id: plasma-pistol, name: Plasma pistol, points: 15}
+  - {id: bolter, name: Bolter, points: 2}
+  - {id: frag-and-krak-grenades, name: Frag and krak grenades, points: 3, extra_to_allowance: true}
+  - {id: terminator-armour, name: Terminator armour, points: 55, includes: [storm-bolter, power-fist], note: "2+ save; replaces all the model's other weapons"}

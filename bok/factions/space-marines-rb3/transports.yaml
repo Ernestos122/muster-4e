@@ -1,0 +1,34 @@
+# Space Marines transports (3rd edition rulebook list, printed p. 175). Read from the page image.
+units:
+  - id: rhino
+    name: Rhino
+    title: "Rhino (3rd ed. rulebook list)"
+    slot: Transport
+    page: 175
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines, transport: 10}
+    equipment: [storm-bolter]
+    options:
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: [smr.transports]
+    notes:
+      - Carries up to ten Space Marines; may not carry Terminators.
+
+  - id: razorback
+    name: Razorback
+    title: "Razorback (3rd ed. rulebook list)"
+    slot: Transport
+    page: 175
+    unit_type: vehicle
+    vehicle: {points: 70, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines, transport: 6}
+    equipment: [twin-linked-heavy-bolter]
+    options:
+      - id: turret-weapon
+        kind: swap
+        who: all
+        gives_up: [twin-linked-heavy-bolter]
+        choices: [{item: twin-linked-lascannon, points: 20}, {item: multi-melta, points: 5}, {items: [lascannon, twin-linked-plasma-guns], points: 15}]
+      - {id: smoke-launchers, kind: add, who: all, takes: [smoke-launchers], points: 3}
+    rules: [smr.transports]
+    notes:
+      - Carries up to six Space Marines; may not carry Terminators.

@@ -1,0 +1,166 @@
+# Witch Hunters: period army list, from Codex Witch Hunters (2003, written for 3rd edition).
+# All numbers read from page images. Rules text is summarised in plain words.
+faction:
+  id: witch-hunters
+  name: Witch Hunters
+  kind: period
+  source:
+    book: codex-witch-hunters
+    pdf_page_offset: 2            # PDF page = printed page + 2 (printed p. 14 is PDF page 16; printed p. 48 is PDF page 50)
+  strategy_rating: 3              # p. 24
+  files:
+    - units-hq.yaml
+    - units-elites.yaml
+    - units-troops.yaml
+    - units-fast-attack.yaml
+    - units-heavy-support.yaml
+    - transports.yaml
+    - units-special-characters.yaml   # Karamazov and Saint Celestine
+    - faith.yaml                  # Faith Points, Tests of Faith and the five Acts of Faith
+    - allies.yaml                 # inducted Guard, allied Marines, Witch Hunters as allies
+    - adversaries.yaml            # units and powers the OPPONENT may add when facing this army
+    - armoury.yaml
+    - wargear.yaml
+    - weapons.yaml
+    - psychic.yaml
+  not_extracted:
+    - "The Defend the Shrine mission (p. 38) and the narrative hooks (pp. 42-43); they are scenarios, not army list."
+    - "Background, battlegear illustrations (p. 19), collecting and painting pages (pp. 49 onward)."
+
+force_organisation:
+  page: 24
+  chart: standard                 # 1 HQ and 2 Troops compulsory; up to 2 HQ, 3 Elites, 6 Troops, 3 Fast Attack, 3 Heavy Support
+  see_also: [battle.force-organisation]
+  outside_the_chart:
+    - {unit: priests, note: "0-5 Priests are taken on top of the HQ allowance and use no slot."}
+    - {unit: inquisitorial-retinue, note: "Part of its Inquisitor's choice."}
+    - {unit: celestian-squad, when: "taken as a Heroine's retinue", note: "Part of the Heroine's HQ choice."}
+
+terminology:
+  page: 24
+  adepta_sororitas:               # units the words "Adepta Sororitas" cover in this book
+    units: [adepta-sororitas-heroine, celestian-squad, battle-sisters-squad, seraphim-squad, dominion-squad, retributor-squad]
+    models: [Canoness, Palatine, Celestian, Battle Sister, Seraphim, Dominion, Retributor, Sister Superior, Veteran Superior, Imagifer]
+    note: Sisters Repentia, Priests, Immolators, Exorcists and Penitent Engines are not on the printed list. Saint Celestine has the rule from her own entry (p. 47).
+  adepta_sororitas_vehicles:      # armoury footnote 5 and the Transports box use this term without defining it
+    title: Adepta Sororitas vehicles
+    unclear: true
+    note: "Reading used: the Immolator and Exorcist (their entries list the three Sororitas upgrades) and a Rhino bought for an Adepta Sororitas unit."
+    units: [immolator, exorcist, rhino]
+  psyker: Any unit or model that counts as a psyker in its own codex, or has any power or ability that needs a Psychic test, even one normally passed automatically (the book's example is a character with the Mark of Tzeentch).
+  faithful: A unit or character whose entry says it is Faithful. It adds Faith Points to the army and can use Acts of Faith. See faith.yaml.
+
+army_rules:
+  - id: wh.adepta-sororitas
+    title: Adepta Sororitas
+    page: "18, 24"
+    summary: Marks a unit as Sisters of Battle. Such units have the Shield of Faith and can attempt Acts of Faith while they are Faithful.
+    points:
+      - "Covers Heroines, Celestians, Battle Sister Squads, Seraphim, Dominions and Retributors."
+      - Several armoury items and the Immolator depend on it; allied Space Marines cannot be taken alongside any such unit.
+    see_also: [wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+
+  - id: wh.shield-of-faith
+    title: Shield of Faith
+    page: 18
+    summary: A psychic power aimed at an Adepta Sororitas unit or character, or catching one in its area, is cancelled on a D6 roll of 5+. Force weapons cannot kill them outright and work only as power weapons.
+    points:
+      - Roll once per power, even when it touches several Adepta Sororitas units.
+      - Minor psychic powers never affect them, including helpful ones from friendly psykers.
+    see_also: [characters.psychic-powers]
+
+  - id: wh.acts-of-faith
+    title: Acts of Faith
+    page: 18
+    summary: Faithful units spend Faith Points to attempt small miracles. Each attempt costs one point and needs a 2D6 Test of Faith against the unit's current size. The full rules and the five Acts are in faith.yaml.
+    points:
+      - They are not psychic powers. Nothing that works on or against psychic powers affects them, and the models using them are not psykers.
+    see_also: [wh.faithful, wh.faith.faith-points, wh.faith.who-can-use, wh.faith.tests-of-faith, wh.faith.independent-characters, wh.faith.martyrdom, wh.faith.hand-of-the-emperor, wh.faith.divine-guidance, wh.faith.the-passion, wh.faith.light-of-the-emperor, wh.faith.spirit-of-the-martyr]
+
+  - id: wh.faithful
+    title: Faithful
+    page: "18, 27-36"
+    summary: A Faithful character or unit adds Faith Points to the army's pool and may use Acts of Faith. An Adepta Sororitas unit that includes or is joined by a Faithful character is Faithful while she is with it.
+    points:
+      - "Canoness 2 points; Palatine 1; each Celestian squad 1; each Seraphim squad 1; each Veteran Superior of a Battle Sister, Dominion or Retributor squad 1; Saint Celestine 3."
+      - Celestians and Seraphim are always Faithful. Battle Sisters, Dominions and Retributors are Faithful only through a Veteran Superior or a Faithful character who joins them.
+      - The points are returned to the pool when the character or unit is destroyed (Martyrdom).
+    see_also: [wh.acts-of-faith, wh.faith.martyrdom]
+
+  - id: wh.holy-rage
+    title: Holy Rage
+    page: 24
+    summary: Affected models that are not already fighting in close combat must move their full Movement rate plus D6" toward the nearest enemy unit. They must always charge if they can and must always make a Sweeping Advance if they can.
+    points:
+      - The extra D6" ignores difficult terrain.
+      - "Applies to Penitent Engines always, to Arco-flagellants once their injectors are triggered, and to Sisters Repentia when their own roll says so."
+    see_also: [assault.sweeping-advance, movement.difficult-terrain]
+
+  - id: wh.sentries
+    title: Sentries
+    page: 24
+    summary: When a mission calls for sentries, use eight Inquisitorial Storm Troopers or six Sisters of Battle in power armour.
+
+  - id: wh.experience
+    title: Campaign experience
+    page: 24
+    summary: In a campaign, a Witch Hunters unit that kills a psyker from the enemy's HQ gains a 200-point Experience bonus.
+
+  - id: wh.requires-inquisitor
+    title: Needs an Inquisitor
+    page: "30, 32, 37"
+    summary: An Officio Assassinorum operative, Death-Cult Assassins and an Orbital Strike may only be taken if the army also contains an Inquisitor Lord or an Inquisitor.
+    points:
+      - No force may ever contain more than one Officio Assassinorum operative, whatever list it comes from.
+
+  - id: wh.requires-priest
+    title: Needs a Priest
+    page: "28, 37"
+    summary: Arco-flagellants and Penitent Engines may only be taken if the army also contains a Priest.
+
+  - id: wh.requires-sororitas
+    title: Needs Adepta Sororitas
+    page: 36
+    summary: Immolators may only be taken if the army contains Adepta Sororitas.
+
+  - id: wh.henchmen
+    title: Inquisitorial Henchmen
+    page: 15
+    summary: An Inquisitor or Inquisitor Lord and his Henchmen form one unit that uses a single Force Organisation slot (HQ for a Lord, Elites for an Inquisitor).
+    points:
+      - An Inquisitor may take up to 6 Henchmen. An Inquisitor Lord must take between 3 and 12.
+      - No more than three Henchmen of any one type.
+      - Characteristic bonuses a Henchman gives the Inquisitor stay in force after that Henchman is removed.
+      - Henchmen carry a laspistol and close combat weapon unless their entry says otherwise.
+      - Henchman models may be shown carrying the Inquisitor's wargear; it still counts as his and is not lost with the Henchman (p. 20).
+      - While his retinue lives the Inquisitor is part of it and not an independent character; if it is wiped out he becomes one again.
+      - Victory Points are counted for the unit as normal.
+    see_also: [characters.retinues]
+
+  - id: wh.transports
+    title: Transports
+    page: 33
+    summary: A transport is bought as an upgrade for one unit and may carry only that unit, plus independent characters who have joined it.
+    points:
+      - A Rhino or Chimera whose top hatch is used as a fire point counts as open-topped when shot at or assaulted if any passenger has an armour save worse than 3+.
+      - "Every transport may take dozer blade, extra armour, hunter-killer missile, pintle-mounted storm bolter, searchlight and smoke launchers. Adepta Sororitas vehicles may add blessed ammunition, holy icon and laud hailer."
+      - Dominions must buy a transport. Sisters Repentia and Arco-flagellants may never ride in a vehicle.
+    see_also: [vehicles.transports, vehicles.open-topped]
+
+  - id: wh.inducted-and-allied
+    title: Inducted Imperial Guard and allied Space Marines
+    page: "25-26"
+    summary: A Witch Hunters army may add units from Codex Imperial Guard or Codex Space Marines, never both. The list and its limits are in allies.yaml.
+    points:
+      - Allied Space Marines may not be used in an army that contains any Adepta Sororitas unit.
+      - Every compulsory Force Organisation choice must still come from the Witch Hunters list.
+
+  - id: wh.as-allies
+    title: Witch Hunters as allies
+    page: 25
+    summary: Space Marine, Imperial Guard and Daemonhunters armies may add a small Witch Hunters contingent. The limits are in allies.yaml.
+
+  - id: wh.adversaries
+    title: Adversaries of the Witch Hunter
+    page: "39-41"
+    summary: An opponent facing a Witch Hunters army may give a leader a random psychic power, or add a Rogue Psyker, an Apostate Cardinal, Mutants and Traitors. Those rules and profiles are in adversaries.yaml.

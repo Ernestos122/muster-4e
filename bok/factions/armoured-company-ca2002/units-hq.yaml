@@ -1,0 +1,39 @@
+# Armoured Company HQ (Chapter Approved 2002, printed p. 31). Read from the page image, checked against the summary on p. 30.
+# See faction.yaml for the extra fields (unit_type: vehicle-crew, option kind: vehicle).
+units:
+  - id: company-commander
+    name: Company Commander
+    slot: HQ
+    page: 31
+    unit_type: vehicle-crew
+    profiles:
+      - {name: Commander, printed_name_in_summary: Company Commander, points: 50, points_note: "Plus his vehicle from the inventory", WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 8, Sv: "5+"}
+    size: {min: 1, max: 1, text: "One vehicle"}
+    equipment: [laspistol]
+    options:
+      - {id: vehicle, kind: vehicle, required: true, choices: [{unit: leman-russ}, {unit: leman-russ-vanquisher}, {unit: leman-russ-exterminator}, {unit: leman-russ-conqueror, forge_world: true}, {unit: salamander-scout-vehicle, forge_world: true}]}
+      - {id: armoury, kind: armoury, who: all, officers_only_items: true, wargear_points_cap: 50}
+    free_vehicle_upgrades: [improved-comms]
+    rules: [ac.vehicle-inventory, ac.comm-link]
+    notes:
+      - His vehicle uses his BS 4 for its weapons.
+      - Armoury equipment is usable only if his vehicle has a crew escape mechanism and he escapes its destruction.
+      - His vehicle has improved comms free; one other vehicle in the Company may buy the upgrade.
+
+  - id: commissar-tank
+    name: Commissar Tank
+    slot: HQ
+    limit: "0-1"
+    page: 31
+    unit_type: vehicle-crew
+    profiles:
+      - {name: Commissar, points: 40, points_note: "Plus his vehicle from the inventory", WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 10, Sv: "5+"}
+    size: {min: 1, max: 1, text: "One vehicle"}
+    equipment: [laspistol, close-combat-weapon]
+    options:
+      - {id: vehicle, kind: vehicle, required: true, choices: [{unit: leman-russ}, {unit: leman-russ-exterminator}, {unit: leman-russ-vanquisher}, {unit: leman-russ-conqueror, forge_world: true}, {unit: salamander-scout-vehicle, forge_world: true}]}
+      - {id: armoury, kind: armoury, who: all, officers_only_items: true, wargear_points_cap: 50}
+    rules: [ac.vehicle-inventory, ac.no-retreat-no-surrender]
+    notes:
+      - His vehicle uses his BS 4 for its weapons.
+      - Armoury equipment is usable only if his vehicle has a crew escape mechanism and he escapes its destruction.

@@ -1,0 +1,31 @@
+# Chaos Space Marines transport (Codex Chaos Space Marines 1999, p. 14). Numbers read from page images.
+# A Rhino bought for a squad is not part of the squad and uses no Force Organisation choice.
+units:
+  - id: chaos-rhino
+    name: Chaos Rhino
+    title: "Chaos Rhino (Codex Chaos Space Marines 1999)"
+    slot: Transport
+    page: 14
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines, transport: 10}
+    vehicle_missing:
+      placeholder: true
+      provisional: true
+      fire_points: 1
+      access_points: "Two side hatches and a rear ramp (3)"
+      basis: "bok: chaos-space-marines transports.yaml (the 2002 codex's Chaos Rhino)"
+      needs: "Nothing to rescan: the 1999 codex does not print fire or access points. Confirm you are happy to use the 2002 values."
+    equipment: [storm-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, havoc-launcher, pintle-combi-bolter, searchlight, smoke-launchers]}
+      - {id: vehicle-gift, kind: armoury, list: vehicle_gifts, max: 1, allowed: [daemonic-possession, destroyer, nurgle-infestation, coruscating-warp-flame, warp-amp]}
+    rules: [csm3.transporting-troops]
+    notes:
+      - Carries up to ten Chaos Space Marines; never Terminators.
+      - Armed with a storm bolter in this printing.
+      - The entry's own option list says "pintle-mounted storm bolter"; the Armoury sells only a pintle-mounted combi-bolter, which is what is recorded.
+      - The entry lists the Havoc missile launcher although its description says Dreadnoughts only (see armoury.yaml).
+      - The entry lists upgrades only; the Armoury allows a Chaos gift on any vehicle, so gifts are offered here too.
+      - Daemonic Possession removes its transport capacity.
+      - Bought for +50 points by Veterans, Berzerkers, Plague Marines, Thousand Sons, Possessed, Chaos Space Marines, Havocs, Noise Marines and Enhanced Warriors.
+      - No upgrade may be taken twice.

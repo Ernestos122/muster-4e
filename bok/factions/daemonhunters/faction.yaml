@@ -1,0 +1,191 @@
+# Daemonhunters: period army list, from Codex Daemonhunters (2003, written for 3rd edition).
+# All numbers read from page images. Rules text is summarised in plain words.
+faction:
+  id: daemonhunters
+  name: Daemonhunters
+  kind: period
+  source:
+    book: codex-daemonhunters
+    pdf_page_offset: 0            # PDF page = printed page for printed pages 17-64
+    pdf_page_offset_early: 1      # PDF page = printed page + 1 for printed pages 1-15
+    missing_pages: [16]           # the scan has no printed page 16 (the Armoury price list); see armoury.yaml
+  strategy_rating: 3              # p. 20
+  status: armoury_incomplete      # every unit entry is complete; personal armoury prices are missing from the scan
+  files:
+    - units-hq.yaml
+    - units-elites.yaml
+    - units-troops.yaml
+    - units-fast-attack.yaml
+    - units-heavy-support.yaml
+    - transports.yaml
+    - units-special-characters.yaml   # Coteaz and Stern
+    - allies.yaml                 # inducted Guard, allied Marines, Daemonhunters as allies
+    - adversaries.yaml            # daemons the OPPONENT may add when facing this army
+    - armoury.yaml
+    - wargear.yaml
+    - weapons.yaml
+    - psychic.yaml
+    - qa.yaml
+  not_extracted:
+    - "Two narrative missions (pp. 54-55) and the campaign narrative hooks (pp. 52-53); they are scenarios, not army list."
+    - "Inquisitor Quixos (p. 58) is background only and has no rules."
+
+force_organisation:
+  page: 20
+  chart: standard                 # 1 HQ and 2 Troops compulsory; up to 2 HQ, 3 Elites, 6 Troops, 3 Fast Attack, 3 Heavy Support
+  see_also: [battle.force-organisation]
+
+terminology:
+  page: 20
+  grey_knights:                   # units and models the words "Grey Knights" cover in this book
+    units: [grey-knights, grey-knights-teleport-attack, grey-knights-purgation-squad, grey-knight-terminators, grey-knight-hero]
+    models: [Grey Knight, Grey Knight Justicar, Grey Knight Terminator, Brother-Captain, Grand Master]
+    note: Vehicles are not on the list. A Dreadnought only gains The Aegis by buying the Blessed upgrade.
+  daemons:                        # what this book's anti-daemon rules affect
+    - Daemonhosts
+    - Greater Daemons, Daemon Packs, Daemon Beasts and Nurglings
+    - "Daemonically possessed vehicles (Defilers, and vehicles with the Parasitic Possession, Living Vehicle or Mutated Hull upgrades)"
+    - Eldar Avatars
+    - Possessed Chaos Space Marines
+    - Chaos Lords with the Daemonic Stature gift and/or more than 50 points of daemonic gifts
+
+army_rules:
+  - id: dh.grey-knights
+    title: Grey Knights special rules
+    page: 8
+    summary: Every unit covered by the term "Grey Knights" has Fearless, True Grit (in power armour), The Aegis, The Shrouding, Rites of Exorcism and brings Daemonic Infestation on itself. Terminators, Heroes and Teleport Attack squads also have Deep Strike.
+    points:
+      - Two unit entries (Grey Knights and their Teleport Attack box, p. 29) point to "page 10" for these rules; the rules are on page 8.
+    see_also: [dh.gk-fearless, dh.gk-deep-strike, dh.gk-true-grit, dh.aegis, dh.shrouding, dh.rites-of-exorcism, dh.daemonic-infestation]
+
+  - id: dh.gk-fearless
+    title: Fearless
+    page: 8
+    summary: As the universal special rule. Grey Knights pass every Morale check, even ones that would normally fail automatically, and are never pinned.
+    points:
+      - The 4th edition core rule is the definitive version, so its No Retreat consequences apply.
+    see_also: [usr.fearless, morale.no-retreat]
+
+  - id: dh.gk-deep-strike
+    title: Deep Strike (teleport)
+    page: 8
+    summary: Grey Knight Terminators, a Grey Knight Hero and a Grey Knights Teleport Attack squad may start in reserve and arrive by Deep Strike, even in missions that use neither Reserves nor Deep Strike.
+    see_also: [battle.mission-special-rules]
+
+  - id: dh.gk-true-grit
+    title: True Grit
+    page: 8
+    summary: As the universal special rule, used with storm bolters. Only Grey Knights in power armour have it.
+    points:
+      - The storm bolter counts as an extra close combat weapon, so the model gets the bonus Attack unless it charged that Assault phase.
+    see_also: [usr.true-grit, assault.two-weapons]
+
+  - id: dh.aegis
+    title: The Aegis
+    page: 8
+    summary: When an enemy psyker targets a Grey Knight unit or character with a power that needs a Psychic test, the Grey Knights may contest it. They roll D6 plus the highest Leadership in the unit, the psyker rolls D6 plus his own Leadership, and the power fails if the psyker's total is lower.
+    points:
+      - Ties go to the psyker.
+      - Against any one enemy power you may use The Aegis or a psychic hood, never both.
+      - Enemy minor psychic powers never affect Grey Knights.
+      - A Grey Knights Dreadnought has this rule only if it buys the Blessed upgrade; it then counts as Leadership 10 (Q&A).
+
+  - id: dh.shrouding
+    title: The Shrouding
+    page: 8
+    summary: An enemy unit firing at Grey Knights must first spot them. It rolls 3D6 and multiplies by 3 for a spotting distance in inches; if the Grey Knights are further away the unit does not fire at all that turn.
+    points:
+      - Guess-range and ordnance weapons still fire, but scatter twice as far if the target is beyond the distance rolled.
+      - Night Fighting skills and searchlights do not help. A firing unit that includes a psyker may re-roll and must keep the second result.
+      - When the mission's own Night Fighting rules are in force, they replace this rule.
+
+  - id: dh.rites-of-exorcism
+    title: Rites of Exorcism
+    page: 8
+    summary: While any Grey Knights are on the table, Daemons take Instability tests at -1 Leadership. Daemons charging Grey Knights roll their assault distance as if moving through difficult ground.
+    see_also: [movement.difficult-terrain]
+
+  - id: dh.daemonic-infestation
+    title: Daemonic Infestation
+    page: 8
+    summary: A balancing drawback. In any mission against an army with Grey Knights, enemy Daemon Packs, Nurglings and Daemonic Beast Packs gain the Sustained Attack scenario rule. No other daemon type does.
+    points:
+      - Returning daemons walk on from the table edge as Sustained Attack describes; they are not summoned.
+      - Returning daemons cannot claim objectives or table quarters, and (per the summary, p. 64) do not count toward Victory Points.
+      - Sustained Attack is a 3rd edition scenario rule with no entry in the 4th edition core rules data; it needs a house ruling.
+
+  - id: dh.psychic-focus
+    title: Grey Knight squads as psykers
+    page: 20
+    summary: Each Grey Knight squad counts as a single psyker. Its leader (Justicar or Brother-Captain) is the focus, used to measure range and as the source of any power, and the squad counts as a psyker for anything that affects psykers.
+    points:
+      - If the leader is dead, attacks that only affect psykers cannot hurt the squad (Q&A).
+    see_also: [characters.psychic-powers]
+
+  - id: dh.sentries
+    title: Sentries
+    page: 20
+    summary: When a mission calls for sentries, use eight Inquisitorial Stormtroopers or five Grey Knights in power armour.
+
+  - id: dh.experience
+    title: Campaign experience
+    page: 20
+    summary: Experience is earned as normal in campaigns. A Daemonhunters unit that kills a Greater Daemon gains a 400-point Experience bonus.
+
+  - id: dh.requires-inquisitor
+    title: Needs an Inquisitor
+    page: "24-26"
+    summary: Daemonhosts, Death-Cult Assassins and an Officio Assassinorum operative may only be taken if the army also contains an Inquisitor Lord or an Inquisitor.
+
+  - id: dh.radical
+    title: Radical Inquisitor
+    page: 24
+    summary: An army that includes Daemonhosts may not include any Grey Knights.
+    points:
+      - An army led by Inquisitor Lord Coteaz may not include Daemonhosts (p. 57).
+
+  - id: dh.requires-grey-knight-hero
+    title: Needs a Grey Knight Hero
+    page: 32
+    summary: Grey Knights Land Raiders, Land Raider Crusaders and Dreadnoughts may only be taken if the army includes a Grey Knight Hero.
+
+  - id: dh.henchmen
+    title: Inquisitorial Henchmen
+    page: 13
+    summary: An Inquisitor or Inquisitor Lord and his Henchmen form one unit that uses a single Force Organisation slot (HQ for a Lord, Elites for an Inquisitor).
+    points:
+      - An Inquisitor may take up to 6 Henchmen. An Inquisitor Lord must take between 3 and 12.
+      - No more than three Henchmen of any one type. All Warrior variants together count as one type (Q&A).
+      - Characteristic bonuses a Henchman gives the Inquisitor stay in force after that Henchman is removed.
+      - Henchmen carry a laspistol and close combat weapon unless their entry says otherwise.
+      - While his retinue lives the Inquisitor is part of it and not an independent character; if it is wiped out he becomes one again.
+      - Victory Points are counted for the unit as normal.
+    see_also: [characters.retinues]
+
+  - id: dh.transports
+    title: Transports
+    page: 30
+    summary: A transport is bought as an upgrade for one unit and may carry only that unit, plus independent characters who have joined it.
+    points:
+      - A Rhino or Chimera whose top hatch is used as a fire point counts as open-topped if any passenger has an armour save worse than 3+.
+      - An Inquisitor in Terminator armour cannot ride in a Rhino and takes two places in a Chimera or Land Raider (p. 22).
+      - Grey Knight squads cannot buy transports. They may ride in a Land Raider or Crusader bought as a Heavy Support choice, one squad per vehicle (Q&A).
+    see_also: [vehicles.transports, vehicles.open-topped]
+
+  - id: dh.inducted-and-allied
+    title: Inducted Imperial Guard and allied Space Marines
+    page: "21, 30-31"
+    summary: A Daemonhunters army may add units from Codex Imperial Guard or Codex Space Marines, never both. The list and its limits are in allies.yaml.
+    points:
+      - Allied Space Marines may not be used in an army that contains Grey Knights.
+      - Every compulsory Force Organisation choice must still come from the Daemonhunters list.
+
+  - id: dh.as-allies
+    title: Daemonhunters as allies
+    page: 21
+    summary: Space Marine, Imperial Guard and Sisters of Battle armies may add a small Daemonhunters contingent. The limits are in allies.yaml.
+
+  - id: dh.adversaries
+    title: Adversaries of the Daemonhunter
+    page: "49-51"
+    summary: An opponent facing a Daemonhunters army may add a Greater Daemon and Daemon Packs to a non-Chaos army. Those rules and profiles are in adversaries.yaml.

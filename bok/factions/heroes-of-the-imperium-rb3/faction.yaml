@@ -1,0 +1,124 @@
+# Heroes of the Imperium: the allies list printed in the 3rd edition rulebook (1998), printed pp. 260-263.
+# Not an army of its own: five kinds of Imperial character that Space Marine, Imperial Guard and Sisters of
+# Battle armies may add. It is the forerunner of Codex Assassins and of the two Inquisition codexes.
+# Every number was read from the page images of the complete rulebook scan. In that scan the lists are
+# bound out of printed order: these pages are PDF pp. 246-249 (PDF page = printed page - 14).
+# PDF p. 250 is the divider page of the rulebook's own Appendix, not part of this list.
+faction:
+  id: heroes-of-the-imperium-rb3
+  name: Heroes of the Imperium
+  kind: period
+  family: inquisition
+  source_label: "3rd ed. rulebook list"
+  list_type: attachment            # extra field, as in factions/assassins: entries added to another army
+  source: {book: core-rulebook-3e-complete, pdf_page_offset: -14}
+  strategy_rating: null            # not an army; the host army's Strategy Rating is used (battle.strategy-ratings)
+  strategy_rating_note: Not applicable. These characters fight as part of a host army and use that army's rating.
+  pages: {introduction_weapons_list_and_summary: 260, special_weapons: 261, hq: "261-262", preacher: 262, elites: 263, appendix: null}
+
+# How the entries join another army (extra block; the army builder needs it to offer them to host lists).
+attachment:
+  page: 260
+  hosts:
+    - {name: Space Marines, faction: space-marines-rb3}
+    - {name: Imperial Guard, faction: imperial-guard-rb3}
+    - {name: Sisters of Battle, faction: sisters-of-battle-rb3}
+  entries:
+    - units: [inquisitor, missionary, confessor]
+      slot: HQ
+      uses_host_slot: true
+      hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+      limit_each: "0-1"
+      note: Each counts as one of the host army's HQ choices and may lead units of that army. Missionaries and Confessors may not join Space Marine units.
+    - units: [preacher]
+      slot: HQ
+      printed_slot: Special
+      uses_host_slot: false
+      hosts: [Imperial Guard, Sisters of Battle]
+      limit: one per squad in the army
+      note: A unit leader. He is part of the squad he is assigned to, may never leave it and uses no Force Organisation choice.
+    - units: [vindicare-assassin, callidus-assassin, eversor-assassin, culexus-assassin]
+      slot: Elites
+      uses_host_slot: true
+      hosts: [Space Marines, Imperial Guard, Sisters of Battle]
+      army_limit: 1
+      limit_group: imperial-assassin
+      note: Counts as one of the host army's Elites choices. Never more than one Assassin in an army, whatever the Temple.
+
+army_rules:
+  - id: hir.allies
+    title: Using the Heroes of the Imperium
+    page: 260
+    summary: This list does not make an army. Its characters are added to Space Marine, Imperial Guard and Sisters of Battle armies under the limits in the attachment block of faction.yaml.
+    points:
+      - Inquisitor, Missionary and Confessor each take up one of the host army's HQ choices.
+      - Missionaries and Confessors may not join Space Marine units.
+      - Preachers go only into Imperial Guard and Sisters of Battle armies, one per squad, and use no choice on the chart.
+      - An Assassin takes up one Elites choice; one Assassin per army at most.
+    see_also: [battle.force-organisation, characters.joining]
+  - id: hir.weapons-list
+    title: Heroes of the Imperium Weapons List
+    page: 260
+    summary: Characters allowed "choices from the Heroes of the Imperium Weapons List" buy them at the prices in armoury.yaml. Inquisitor, Missionary and Confessor may take up to two; a Preacher one.
+  - id: hir.combi-weapons
+    title: Combi-weapons
+    page: 261
+    summary: Two weapons joined into one. Each Shooting phase the character picks one of the two to fire, under that weapon's normal rules. Never both at once.
+  - id: hir.special-weapons
+    title: Special weapons (counts-as)
+    page: 261
+    summary: In this list the exotic weapons of Inquisitors and Assassins have no profiles of their own; each simply counts as a standard weapon.
+    points:
+      - "Psycannon: a boltgun that wounds Daemons on 2+ whatever their Toughness."
+      - "Exitus rifle and pistol: a sniper rifle with AP 2."
+      - "C'tan phase sword and neural shredder: a power sword and a flamer."
+      - "Animus speculum: a meltagun."
+      - "Executioner pistol and neuro gauntlet: a bolt pistol and a power weapon."
+  - id: hir.daemon-hunter
+    title: Daemon Hunter (Inquisitor)
+    page: 261
+    summary: For +15 points the Inquisitor becomes a psyker with the Destroy Daemon power. It works only while he is in base contact with a Daemon. If he passes a Psychic test at the start of his own Assault phase, he may re-roll every to-hit and to-wound die that fails against a Daemon.
+    see_also: [characters.psychic-powers, characters.perils]
+  - id: hir.inspirational
+    title: Inspirational (Confessor)
+    page: 262
+    summary: A squad led by a Confessor may re-roll any Morale check it fails.
+    see_also: [morale.morale-check, core.re-rolls]
+  - id: hir.free-choice
+    title: Free Choice (Preacher)
+    page: 262
+    summary: A Preacher is not an HQ choice. The army may include one for each of its squads; he is assigned to a squad, may never leave it, and no squad may have more than one.
+  - id: hir.infiltrators
+    title: Infiltrators (Assassins)
+    page: 263
+    summary: An Assassin may set up using the Infiltrators rule when the mission allows it. Otherwise the Assassin deploys normally with the rest of the army.
+    see_also: [usr.infiltrate]
+  - id: hir.fearless
+    title: Fearless (Assassins)
+    page: 263
+    summary: Assassins pass every Morale check automatically.
+    edition_note: The 4th edition universal special rule of the same name is the definitive version.
+    see_also: [usr.fearless]
+  - id: hir.individual
+    title: Individual (Assassins)
+    page: 263
+    summary: Assassins always fight alone. They may never join or lead a squad.
+    see_also: [characters.types]
+  - id: hir.dodge
+    title: Dodge (Assassins)
+    page: 263
+    summary: Every Assassin has a 4+ Invulnerable save; this is the 4+ printed in the profile.
+    see_also: [shooting.invulnerable-saves]
+  - id: hir.temple
+    title: Temple
+    page: 263
+    summary: Each Assassin belongs to one of four Temples (Vindicare, Callidus, Eversor, Culexus), chosen when the model is picked. The Temple fixes the weapons and the special ability and costs nothing extra in this list.
+
+judgement_calls:
+  - {page: 260, unclear: true, note: "'Missionaries and Confessors may not join Space Marine units': read as allowed in a Space Marine army as an HQ choice but unable to join its squads, since the first paragraph offers the whole list to Space Marine, Imperial Guard and Sisters of Battle armies."}
+  - {page: 262, unclear: true, note: "The Preacher is headed 'Special' rather than given a Force Organisation slot. Recorded as slot HQ with uses_slot false (he is printed in the HQ section and 'does not count as one of your HQ choices'); printed_slot keeps the heading."}
+  - {page: 263, unclear: true, note: "The four Temples add no points here: every Assassin is 50 points. One unit entry per Temple is used, as in factions/assassins, all sharing one 0-1 limit."}
+  - {page: 261, unclear: true, note: "The special weapons paragraph names the exitus pistol together with the rifle (one sniper-rifle profile with AP 2), but the Vindicare entry on p. 263 lists only the exitus rifle. The pistol is not given as equipment."}
+  - {page: 261, unclear: true, note: "Inquisitor rosarius costs +20 points; Missionary, Confessor and Preacher pay +10. Both as printed."}
+  - {page: 261, unclear: true, note: "The psycannon (+5) is listed as a special rule beside the Weapons List allowance; read as an extra purchase that does not count against the two choices."}
+  - {page: 263, unclear: true, note: "Eversor combat drugs: 'adds D6 Attacks when he makes an assault move, rather than just +1'; read as the charge bonus becoming +D6."}

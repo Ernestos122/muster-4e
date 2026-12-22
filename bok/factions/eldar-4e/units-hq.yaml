@@ -1,0 +1,153 @@
+# Eldar HQ (Codex Eldar 4th edition, army list pp. 60-61; unit pages 24-29). All numbers read from the
+# page images and checked against the p. 68 reference page. Named characters (Prince Yriel, Eldrad
+# Ulthran, the Phoenix Lords) are in units-special-characters.yaml.
+# Extra fields used here: `invulnerable` on a profile (the save given by wargear when the printed Sv is "-"),
+# `printed_name` (this book's heading where the shared `name` follows the older list).
+units:
+  - id: autarch
+    name: Autarch
+    slot: HQ
+    page: 60
+    rules_page: 29
+    unit_type: infantry
+    unit_type_note: "Jetbike if he takes an Eldar jetbike; jump infantry if he takes a warp jump generator or Swooping Hawk wings."
+    profiles:
+      - {name: Autarch, points: 70, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 6, A: 3, Ld: 10, Sv: "3+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [shuriken-pistol, plasma-grenades, haywire-grenades, forceshield]
+    options:
+      - id: movement
+        kind: add
+        who: all
+        text: "One of: Swooping Hawk wings, warp jump generator or Eldar jetbike"
+        choices: [{item: swooping-hawk-wings, points: 20}, {item: warp-jump-generator, points: 25}, {item: eldar-jetbike, points: 30}]
+      - id: helmet
+        kind: add
+        who: all
+        text: "One of: Banshee mask or mandiblasters"
+        choices: [{item: banshee-mask, points: 3}, {item: mandiblaster, points: 10}]
+      - id: single-handed-weapon
+        kind: add
+        who: all
+        list: autarch_single_handed_weapons
+        text: One single-handed weapon
+        choices: [{item: power-weapon, points: 10}, {item: scorpion-chainsword, points: 5}, {item: laser-lance, points: 20, requires: {option: movement, choice: eldar-jetbike}}]
+      - id: two-handed-weapon
+        kind: add
+        who: all
+        list: autarch_two_handed_weapons
+        text: One two-handed weapon
+        choices: [{item: avenger-shuriken-catapult, points: 2}, {item: death-spinner, points: 5}, {item: fusion-gun, points: 10}, {item: lasblaster, points: 1}, {item: reaper-launcher, points: 25}]
+    rules: [characters.types, eld4.fleet-of-foot, eld4.master-strategist]
+    notes:
+      - An independent character.
+      - The weapons are added to his shuriken pistol; the entry does not have him give anything up.
+      - On a jetbike he gains +1 Toughness and the bike's twin-linked shuriken catapults (p. 40); his save is already 3+.
+      - With wings he may Deep Strike where the mission allows it (p. 35); with a warp jump generator he may make the 2D6" second jump (p. 36).
+      - Exarch powers of a squad he has joined affect him as they do the Aspect Warriors (p. 21), except Shadowstrike (p. 33).
+      - The entry sets no limit on the number of Autarchs.
+
+  - id: farseer
+    name: Farseer
+    title: "Farseer (Codex Eldar 4th ed.)"
+    slot: HQ
+    page: 60
+    rules_page: 26
+    unit_type: infantry
+    unit_type_note: Jetbike if he takes an Eldar jetbike.
+    profiles:
+      - {name: Farseer, points: 55, WS: 5, BS: 5, S: 3, T: 3, W: 3, I: 5, A: 1, Ld: 10, Sv: "-", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [ghosthelm, shuriken-pistol, witch-blade, rune-armour]
+    options:
+      - {id: singing-spear, kind: swap, who: all, gives_up: [witch-blade], takes: [singing-spear], points: 3}
+      - {id: runes-of-warding, kind: add, who: all, takes: [runes-of-warding], points: 15}
+      - {id: runes-of-witnessing, kind: add, who: all, takes: [runes-of-witnessing], points: 10}
+      - {id: spirit-stones, kind: add, who: all, takes: [spirit-stones], points: 20}
+      - {id: jetbike, kind: add, who: all, takes: [eldar-jetbike], points: 30}
+      - id: psychic-powers
+        kind: psychic
+        list: farseer_psychic_powers
+        min: 1
+        max: 4
+        choices: [{power: doom, points: 25}, {power: eldritch-storm, points: 20}, {power: fortune, points: 30}, {power: guide, points: 20}, {power: mind-war, points: 20}]
+        text: "Must buy between 1 and 4 Farseer psychic powers."
+      - {id: warlocks, kind: retinue, choices: [{unit: warlock-bodyguard}], text: "For each Farseer the army may include one squad of 3-10 Warlocks; the squad and the Farseer are a single HQ choice."}
+    rules: [characters.types, characters.psychic-powers, eld4.fleet-of-foot]
+    notes:
+      - An independent character. The Warlock squad is a separate unit he may join; it shares his HQ choice.
+      - He uses one psychic power per turn, or two different ones with spirit stones.
+      - The cheapest legal Farseer is 75 points (55 plus one 20-point power).
+      - On a jetbike he gains +1 Toughness, a 3+ armour save and twin-linked shuriken catapults (p. 40); no jetbike profile is printed for him.
+      - The entry lists no dedicated transport for the Farseer himself.
+
+  - id: warlock-bodyguard
+    name: Warlock Bodyguard
+    title: "Warlock Bodyguard (Codex Eldar 4th ed.)"
+    printed_name: Warlocks
+    slot: HQ
+    slot_note: Bought with a Farseer (or Eldrad), one squad per Farseer; the squad and the Farseer count as one HQ choice.
+    page: 60
+    rules_page: 27
+    unit_type: infantry
+    unit_type_note: Jetbike if the squad rides Eldar jetbikes.
+    profiles:
+      - {name: Warlock, points: 25, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "-", invulnerable: "4+"}
+      - {name: Jetbike Warlock, points: 20, points_is_upgrade: true, upgrade_of: Warlock, WS: 4, BS: 4, S: 3, T: "3(4)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+", invulnerable: "4+", profile_source: "Printed only in the Guardian Jetbike Squadron entry (p. 64)."}
+    size: {min: 3, max: 10, per: farseer, text: "3 to 10 Warlocks"}
+    equipment: [rune-armour, shuriken-pistol, witch-blade]
+    options:
+      - id: warlock-power
+        kind: psychic
+        who: any
+        list: warlock_powers
+        min: 0
+        max: 1
+        choices: [{power: conceal, points: 15}, {power: destructor, points: 10}, {power: embolden, points: 5}, {power: enhance, points: 15}]
+        unclear: true
+        note: "The army list says each Warlock may buy one power; p. 27 says each must be given one. Encoded as optional (min 0), following the army list."
+      - {id: spiritseer, kind: upgrade, who: any, becomes: Spiritseer, points_per_model: 6, rule: eld4.spiritseers}
+      - {id: singing-spear, kind: swap, who: any, gives_up: [witch-blade], takes: [singing-spear], points_per_model: 3}
+      - {id: jetbikes, kind: upgrade, who: all, becomes: Jetbike Warlock, takes: [eldar-jetbike], points_per_model: 20, text: "Mount every Warlock in the unit on an Eldar jetbike"}
+    transport:
+      - {unit: wave-serpent, requires: {no_option: jetbikes}}
+    rules: [characters.psychic-powers, eld4.fleet-of-foot, eld4.spiritseers, eld4.attached-warlock]
+    notes:
+      - Warlock powers are always on and need no Psychic test (p. 28).
+      - A Spiritseer keeps the Warlock profile; the upgrade only adds the Spiritseers rule.
+      - Single Warlocks who accompany Guardians, Guardian jetbikes, Wraithguard or a Support Weapon Battery are bought in those entries for +25 points (+45 on a jetbike) and use the options above.
+      - The unit entries that include a Warlock print his save as 4+; this entry and the reference page print "-". Rune armour (4+ invulnerable) is his only save on foot.
+
+  - id: avatar
+    name: Avatar of the Bloody-Handed God
+    title: "Avatar of the Bloody-Handed God (Codex Eldar 4th ed.)"
+    printed_name: The Avatar of Khaine
+    slot: HQ
+    page: 61
+    rules_page: 24
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Avatar, points: 155, WS: 10, BS: 5, S: 6, T: 6, W: 4, I: 6, A: 4, Ld: 10, Sv: "3+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [wailing-doom]
+    options: []
+    rules: [unit-types.monstrous-creatures, usr.fearless, eld4.avatar-daemon, eld4.molten-body, eld4.inspiring]
+    unit_rules:
+      - id: eld4.avatar-daemon
+        title: Daemon
+        page: 24
+        summary: The Avatar counts as a Daemon for any weapon or ability that affects Daemons, and has a 4+ invulnerable save as well as its 3+ armour save.
+        see_also: [shooting.invulnerable-saves]
+      - id: eld4.molten-body
+        title: Molten Body
+        page: 24
+        summary: Melta weapons, flamers and heavy flamers cannot wound the Avatar.
+      - id: eld4.inspiring
+        title: Inspiring
+        page: 24
+        summary: Any Eldar unit with a model within 12" of the Avatar is Fearless.
+        see_also: [usr.fearless]
+    notes:
+      - This entry prints no 0-1 limit (the older codex had one).
+      - The entry does not call the Avatar an independent character.
+      - No Fleet of Foot. Neither transport can carry it (both carry infantry only).

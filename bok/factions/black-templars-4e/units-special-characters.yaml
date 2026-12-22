@@ -1,0 +1,100 @@
+# Black Templars special characters (Codex Black Templars 4th ed, pp. 44-47; p. 45 is a full-page picture).
+# Profiles and points read from page images at 250 dpi. Neither character appears in the p. 48 summary,
+# so their profiles could not be cross-checked there.
+#
+# Extra fields used here (not in the base schema):
+#   special_character: true   a named individual
+#   unique: true              one per army; implied by being a named individual, the book does not print a 0-1
+#   restrictions              machine-readable limits: army_points_min, armoury_access
+#   unique_equipment          links a unit to the unit rules that describe its named, one-off equipment
+#   retinue_changes           how the character's Command squad differs from the normal entry
+#   included_models           models that come with the character at no extra cost
+units:
+  - id: high-marshal-helbrecht
+    name: High Marshal Helbrecht
+    slot: HQ
+    page: 44
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Helbrecht, points: 175, WS: 5, BS: 5, S: 4, T: 4, W: 4, I: 5, A: 4, Ld: 10, Sv: "2+"}
+    size: {min: 1, max: 1}
+    equipment: [artificer-armour, sword-of-the-high-marshals, combi-meltagun, bionics, crusader-seals, terminator-honours, iron-halo, frag-grenades, krak-grenades]
+    equipment_note: The Terminator Honours bonus is already in the profile.
+    unique_equipment: [{rule: bt4.sword-of-the-high-marshals}]
+    options:
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
+    retinue_changes:
+      unit: command-squad
+      page: 44
+      add_models: {profile: Neophyte, profile_from: crusader-squad, max: 5, points_each: 10, equipment: [bolt-pistol, close-combat-weapon], note: "In addition to the normal maximum number of Initiates."}
+      options:
+        - {id: neophyte-standard-bearer, kind: upgrade, who: {models: 1}, applies_to: Neophyte, becomes: Standard Bearer, takes: [fighting-company-banner], points: 15, note: "Instead of an Initiate being the Standard Bearer."}
+      required: [{option: special-skill, choice: usr.furious-charge, points_per_model: 3, includes: Helbrecht}]
+      notes:
+        - The Neophytes may not be given Terminator Honours or crusader seals.
+        - If he takes a Command squad, he and every member must be given Furious Charge at +3 points per model.
+    notes:
+      - May be used in Black Templars armies of at least 1,500 points as an HQ choice. Nothing further may be bought for him from the Armoury.
+      - Whether his Iron Halo uses up the army's single Relics and Artefacts item (p. 26) is not stated.
+      - The retinue rule names 'a Black Templar Command squad chosen as normal from the unit entry'; the Terminator Command squad is not offered, and he does not wear Terminator armour.
+    rules: [characters.types, bt4.characters, bt4.rites-of-battle, bt4.sword-of-the-high-marshals, usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity]
+    unit_rules:
+      - id: bt4.sword-of-the-high-marshals
+        title: Sword of the High Marshals
+        page: 44
+        kind: unique_wargear
+        counts_as: [power-weapon, master-crafted-weapon]
+        summary: A master-crafted power sword. In the first round of any assault Helbrecht gains +D3 Attacks on top of any other bonuses.
+        see_also: [assault.special-attacks, assault.attacks]
+
+  - id: chaplain-grimaldus
+    name: Chaplain Grimaldus
+    epithet: Hero of Helsreach
+    slot: HQ
+    page: 47
+    page_note: Heading and background on p. 46, rules on p. 47.
+    special_character: true
+    unique: true
+    restrictions: {army_points_min: 1500, armoury_access: false}
+    unit_type: infantry
+    profiles:
+      - {name: Grimaldus, points: 195, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 9, Sv: "3+"}
+      - {name: Cenobyte Servitor, points: null, points_note: "Three are included in Grimaldus's cost", WS: 4, BS: 3, S: 3, T: 4, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+    size: {min: 4, max: 4, text: "Grimaldus and three Cenobyte Servitors"}
+    included_models: [{profile: Cenobyte Servitor, count: 3, item: cenobyte-servitor}]
+    equipment: [crozius-arcanum, rosarius, plasma-pistol, master-crafted-weapon, terminator-honours, crusader-seals]
+    equipment_note: The plasma pistol is master-crafted. The Terminator Honours bonus is already in the profile.
+    equipment_exceptions: [{who: Cenobyte Servitor, equipment: [close-combat-weapon]}]
+    options:
+      - {id: command-squad, kind: retinue, choices: [{unit: command-squad}], note: "A Reclusiam Command squad chosen as normal from the army list."}
+    notes:
+      - May be used in Black Templars armies of at least 1,500 points as an HQ choice. No equipment or wargear beyond that listed may be bought for him.
+      - No other Chaplain may join or be attached to his squad, and he may not join or be attached to another Chaplain's Reclusiam Command squad. He may join or be attached to a Marshal's or Castellan's Command squad as normal.
+      - "The rule says 'Reclusiam Command squad selected as normal'; whether that includes the Terminator Command squad is not stated. He does not wear Terminator armour, so only the power-armoured Command squad is offered here."
+      - With Cenobyte Servitors, he and any squad he is attached to may not choose Veteran Skills (p. 27).
+    rules: [characters.types, bt4.characters, bt4.litanies-of-hate, bt4.unmatched-zeal, bt4.grimaldus-zeal, bt4.only-in-death, bt4.cenobyte-retinue, usr.and-they-shall-know-no-fear, bt4.atsknf, bt4.righteous-zeal, bt4.kill-them-all, bt4.no-pity]
+    unit_rules:
+      - id: bt4.grimaldus-zeal
+        title: Unmatched Zeal (Grimaldus)
+        page: 47
+        summary: As the Chaplain's Unmatched Zeal, and in addition every Black Templars unit with a model within 6" of Grimaldus gains its benefits.
+        see_also: [bt4.unmatched-zeal]
+      - id: bt4.only-in-death
+        title: Only in Death does Duty End
+        page: 47
+        summary: When Grimaldus loses his last Wound, even to Instant Death, he is not removed. He takes a Leadership test and, if he passes, fights on with 1 Wound.
+        points:
+          - If he loses that Wound he is removed from the table.
+          - While fighting on, he takes a Leadership test at the beginning of each game turn for the rest of the battle; the first failure removes him from play.
+          - What happens if the first Leadership test is failed is not spelled out; he is taken to be removed as a normal casualty.
+        see_also: [core.leadership-test, shooting.instant-death]
+      - id: bt4.cenobyte-retinue
+        title: Cenobyte Retinue
+        page: 47
+        summary: Grimaldus leads three Cenobyte Servitors, which follow all the normal Cenobyte Servitor rules. While at least one of them is alive he counts as having a holy relic.
+        points:
+          - This does not stop the Standard Bearer of his Reclusiam Command squad from also carrying a holy relic.
+        see_also: [cenobyte-servitor, holy-relic]

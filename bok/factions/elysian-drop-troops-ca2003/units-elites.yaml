@@ -1,0 +1,35 @@
+# Elysian Drop Troops Elites (Chapter Approved 2003, p. 29). The Elysian Veteran Assault Team is a Codex
+# Catachans entry: see list_changes.borrowed_units in faction.yaml.
+units:
+  - id: elysian-drop-troop-veterans
+    name: Elysian Drop Troop Veterans
+    slot: Elites
+    limit: "0-1"
+    page: 29
+    inherits: hardened-veterans
+    replaces_parent: true
+    changes:
+      name: Elysian Drop Troop Veterans
+      transport_removed: [chimera]
+      rules_added: [edt.deep-strike, edt.on-time-on-target, edt.move-out]
+    notes:
+      - The Chimera is not stated as removed for this entry, but the list has no Chimera and every unit must Deep Strike.
+
+  - id: storm-troopers
+    name: Storm Troopers
+    title: "Storm Troopers (Chapter Approved 2003)"
+    slot: Elites
+    also_slots: [Troops, Fast Attack]
+    page: 29
+    inherits: storm-troopers
+    replaces_parent: true
+    changes:
+      profiles:
+        - {name: Storm Trooper, points: 9}
+        - {name: Veteran Sergeant, points: 19, unclear: true, note: "Not printed. 9 plus the parent's 10-point Sergeant premium; see parent_mismatches in faction.yaml."}
+      transport_removed: [chimera]
+      rules_removed: [usr.infiltrate, ig3.storm-trooper-deep-strike]
+      rules_added: [edt.storm-troopers, edt.deep-strike, edt.move-out]
+    notes:
+      - Listed under Elites, Troops and Fast Attack; each squad uses a slot of the section it is bought in.
+      - Must Deep Strike; no limit on the number of Storm Trooper units that do so.

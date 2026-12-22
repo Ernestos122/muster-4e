@@ -1,0 +1,30 @@
+# Blood Angels transports (Codex Blood Angels, p. 8). Numbers read from the page image.
+# Both follow every rule and option of the parent vehicle and add over-charged engines.
+# The parent drop-pod is not mentioned by the supplement (see faction.yaml, parent_units_not_in_supplement).
+units:
+  - id: rhino
+    name: Blood Angels Rhino
+    title: "Blood Angels Rhino (Codex Blood Angels)"
+    slot: Transport
+    page: 8
+    inherits: rhino
+    replaces_parent: true
+    changes:
+      name: Blood Angels Rhino
+      vehicle: {points: 65}         # parent 50; printed armour 11/11/10 and BS 4 match the parent
+      equipment_added: [over-charged-engine]
+      rules_added: [ba.over-charged-engines]
+    notes:
+      - The Death Company may take one for free.
+
+  - id: razorback
+    name: Blood Angels Razorback
+    slot: Transport
+    page: 8
+    inherits: razorback
+    replaces_parent: true
+    changes:
+      name: Blood Angels Razorback
+      vehicle: {points: 85}         # parent 70; printed armour 11/11/10 and BS 4 match the parent
+      equipment_added: [over-charged-engine]
+      rules_added: [ba.over-charged-engines]

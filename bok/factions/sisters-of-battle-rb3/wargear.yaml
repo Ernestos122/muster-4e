@@ -1,0 +1,11 @@
+# Items named in the unit entries of the 3rd edition rulebook Sisters of Battle list (printed pp. 255-259).
+# The list has no wargear section; each line records what the entry itself says.
+items:
+  - {id: frag-grenades, name: Frag grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: melta-bombs, name: Melta bombs, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: jump-pack, name: Jump pack, page: 258, summary: "See sbr.jump-packs.", see_also: [unit-types.jump-infantry]}
+  - {id: standard, name: Standard, page: 256, summary: "Carried by the bodyguard's standard bearer. See sbr.standard-bearer."}
+  - {id: smoke-launchers, name: Smoke launchers, page: 258, summary: "Vehicle upgrade, +3 points.", see_also: [vehicles.smoke-launchers]}
+  - {id: combi-flamer, name: "Combi-weapon: bolter-flamer", page: 255, summary: "See sbr.combi-weapons."}
+  - {id: combi-meltagun, name: "Combi-weapon: bolter-meltagun", page: 255, summary: "See sbr.combi-weapons."}

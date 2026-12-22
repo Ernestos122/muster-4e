@@ -1,0 +1,37 @@
+# Genestealer Cult psychic power (Genestealer Cult list, p. 5). The Magus and the Patriarch both have it at no extra cost.
+# cost is [points, null]; the second slot is unused and kept for format compatibility.
+page: 5
+rules:
+  - The Magus and the Patriarch are psykers and each has Hypnotic Gaze; nothing is bought.
+  - Hierarchs have no psychic power.
+  - Janos Armistadt (special character, part two) has Hypnotic Gaze and Test of Wills.
+powers:
+  - id: hypnotic-gaze
+    name: Hypnotic Gaze
+    user: [Magus, Patriarch]
+    cost: [0, null]
+    included: true
+    phase: assault (either player's)
+    summary: Used in any Assault phase after all models have moved and before any blows are struck, against one enemy model in base contact with the psyker. If the Psychic test is passed, that enemy needs 6s to hit in that round of combat; if the dice total is also higher than the enemy's Leadership, the enemy cannot attack at all.
+    points:
+      - The psyker attacks as normal whether or not the test is passed.
+      - It lasts one round of combat and must be tested again each round, in the enemy's Assault phase as well as the Cult's own.
+      - "Only living creatures are affected. Not affected: vehicles, Daemons, Necrons, Thousand Sons, Avatars, Wraithguard and the like, and Tyranid creatures of every kind."
+    note: "A passed Psychic test is a roll of the psyker's Leadership or less, so to silence an enemy completely the roll must also beat the enemy's Leadership: possible only against models whose Leadership is lower than the psyker's (Magus 9, Patriarch 10)."
+    see_also: [characters.psychic-powers, characters.perils, assault.to-hit]
+  - id: test-of-wills
+    name: Test of Wills
+    user: [Janos Armistadt]
+    cost: [0, null]
+    included: true
+    page: 11
+    source: "Citadel Journal 41 p. 11 (part two of the article)"
+    phase: assault (the Cult player's own, at its start)
+    summary: Used at the start of the Cult player's Assault phase against one enemy model within 6 inches and in line of sight. After a passed Psychic test, each player rolls 2D6 and adds his model's Leadership. If Armistadt's total is higher he controls the model for that phase - it immediately makes a normal assault move as he chooses and counts as part of the Cult army until the phase ends.
+    points:
+      - On a tie, or if the enemy's total is higher, nothing happens.
+      - "Only living creatures are affected. Not affected: vehicles, Daemons, Necrons, Thousand Sons, Avatars, Wraithguard and the like, and Tyranids of any type."
+      - The effect ends at the end of that Assault phase.
+    unclear: true
+    note: "Printed as 'a single enemy model with 6\"'; read as within 6 inches."
+    see_also: [characters.psychic-powers, characters.perils, assault.move-chargers]

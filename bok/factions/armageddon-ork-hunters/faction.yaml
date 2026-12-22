@@ -1,0 +1,134 @@
+# Armageddon Ork Hunters: variant Imperial Guard list from Chapter Approved 2003, "The Regiments on
+# Armageddon" (printed pp. 18-21; the list is the box on p. 21, PDF p. 23). Trial rules.
+# The list prints no unit entries of its own: it re-uses the Deathworld Veterans entries of Codex Catachans
+# (the parent folder ../catachans/) with one rule swapped and three weapon options added, plus a few
+# units taken straight from Codex Imperial Guard (../imperial-guard-3e/, the Catachans list's own parent).
+# Every number here was read from the page image at 150 dpi.
+#
+# Extra fields used in this folder (not in the base schema):
+#   usage                       consent / status as printed
+#   list_changes.borrowed_units units used from a list that is not this folder's direct parent (no entry in
+#                               the units files, because the validator follows one parent only)
+#   group_limits                a limit shared by several units
+#   replaces_parent             as in ../steel-legion/
+faction:
+  id: armageddon-ork-hunters
+  name: Armageddon Ork Hunters
+  kind: period
+  family: imperial-guard
+  source_label: "Chapter Approved 2003"
+  parent: catachans                    # the article bases the list on Codex Catachans; Codex Imperial Guard is also required
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: 1
+  strategy_rating_note: Not printed in the article. 1 is the Imperial Guard value in battle.strategy-ratings.
+  list_type: supplement
+  codex_required: ["Codex Imperial Guard", "Codex Catachans"]
+  status_as_printed: trial rules        # page header "TRIAL RULES"
+  usage:
+    page: 18
+    opponents_consent: {required: true, note: "The article calls the Armageddon regiment lists 'recommended optional' and experimental: the opponent must agree, and tournaments need the organiser's consent."}
+    own_army: true
+    as_allies: {allowed: "single squads", page: 33, note: "The conclusion suggests adding one squad from a regiment to an ordinary Imperial Guard army. No rule for doing so is given."}
+  page_map:
+    article_introduction: 18
+    background: "19-20"
+    army_list_box_and_rules: 21
+
+force_organisation:
+  chart: battle.force-organisation
+  page: 21
+  slot_contents:
+    HQ: "1 Ork Hunters Command HQ (Deathworld Veteran Command HQ entry); 0-5 Commissars (Codex Imperial Guard)."
+    Elites: "Ork Hunters Fire Sweep Team (Deathworld Veteran Assault Team entry); Ogryns (Codex Imperial Guard)."
+    Troops: "Ork Hunters Infantry Platoon (Deathworld Infantry Platoon entry)."
+    Fast Attack: "Ork Hunters Sentinel Squadron (Deathworld Sentinel Squadron entry); Ork Hunters Patrol (Deathworld Veterans Patrol entry)."
+    Heavy Support: "0-2 Mortar Heavy Weapons Squads; Booby Traps; 0-1 Armoured Support Vehicle (Chimera, Leman Russ Exterminator, Basilisk or Hellhound)."
+
+group_limits:
+  - {id: armoured-support-vehicle, slot: Heavy Support, limit: "0-1", units: [chimera, leman-russ-exterminator, basilisk, hellhound], from_list: imperial-guard-3e, page: 21, note: "One vehicle in the whole army, chosen from these four. A Chimera or Hellhound taken this way is a Heavy Support choice."}
+
+list_changes:
+  uses_parent_units: [booby-traps]
+  removes_parent_units: [catachan-devils, deathworld-snipers, straken, sly-marbo]
+  removed_note: Not named in the list box, so not available.
+  modified_parent_units:
+    [deathworld-command-hq, commissar, deathworld-assault-team, ogryns, deathworld-infantry-platoon, deathworld-infantry-squad,
+     deathworld-fire-support-squad, deathworld-sentinel-squadron, deathworld-patrol, deathworld-mortar-squad]
+  borrowed_units:
+    - {unit: chimera, from_list: imperial-guard-3e, slot: Heavy Support, group_limit: armoured-support-vehicle, changes: none}
+    - {unit: leman-russ-exterminator, from_list: imperial-guard-3e, slot: Heavy Support, group_limit: armoured-support-vehicle, changes: none}
+    - {unit: basilisk, from_list: imperial-guard-3e, slot: Heavy Support, group_limit: armoured-support-vehicle, changes: none}
+    - {unit: hellhound, from_list: imperial-guard-3e, slot: Heavy Support, group_limit: armoured-support-vehicle, changes: none, note: "Fast Attack in its own codex."}
+  notes:
+    - Apart from the changes listed, every entry is identical to Codex Catachans (p. 21).
+    - Wherever a Catachans entry lists Deathworld Veterans among its special rules, read Jungle Fighters (aoh.jungle-fighters) instead.
+    - The Catachans ambush and booby trap rules stay in force for the units that have them (the Patrol; Booby Traps are a listed Heavy Support choice).
+
+army_rules:
+  - id: aoh.using-the-list
+    title: Using an Ork Hunters army
+    page: 21
+    summary: The army is picked from the Codex Catachans entries named in the list box, renamed and adjusted, with Commissars, Ogryns and one support vehicle from Codex Imperial Guard. It is a trial list and needs the opponent's consent.
+    see_also: [battle.force-organisation]
+
+  - id: aoh.jungle-fighters
+    title: Jungle Fighters
+    page: 21
+    summary: Replaces the Deathworld Veterans rule on every entry that has it. Ork Hunters are skilled in jungle but not the equal of born deathworlders.
+    points:
+      - Roll 3D6 and take the highest to move through jungle terrain.
+      - When pursuing or falling back through difficult terrain roll 3D6 and halve the total.
+      - They are 'spooked' (Codex Catachans jungle rules) only on a triple 1, and set off booby traps only on a triple of any number.
+      - 4+ cover save in woods or jungle.
+      - May infiltrate only where the mission allows it, and only to set up in or move into woods or jungle. Sentinels may not.
+    edition_note: Written for 3rd edition difficult terrain and pursuit rolls. In 4th edition use the 3D6-pick-highest roll for movement.difficult-terrain and agree the rest with your opponent.
+    see_also: [movement.difficult-terrain, shooting.cover-saves, usr.infiltrate, cat.deathworld-veterans, cat.jungle.spooked, cat.booby-traps]
+
+  - id: aoh.ork-hunters
+    title: Ork Hunters
+    page: 21
+    summary: In any assault, Armageddon Ork Hunters always hit Orks on 3+.
+    see_also: [assault.to-hit]
+
+  - id: aoh.to-know-the-enemy
+    title: To know the enemy
+    page: 21
+    summary: Against Orks of any kind the Ork Hunters use the Orks' own Waaagh! rule. When a squad charges, roll 2D6 - if the score is equal to or less than the number of Ork Hunters in the squad, they double their Initiative for the rest of that Assault phase.
+    points:
+      - A higher roll means they charge and fight at their normal Initiative.
+      - The bonus lasts for that Assault phase only.
+      - It also applies to a sweeping advance into a new enemy; that test is made at the start of the Assault phase.
+    see_also: [assault.initiative, assault.sweeping-advance]
+
+  - id: aoh.sentinels
+    title: Sentinels
+    page: 21
+    summary: Ork Hunter Sentinels are the Deathworld Sentinel Squadron of Codex Catachans, unchanged, as a Fast Attack choice. They cannot use the Jungle Fighters infiltration.
+
+  - id: aoh.ork-weapons
+    title: Captured Ork weapons
+    page: 21
+    summary: Some units may buy choppas, shootas and sluggas. See armoury.yaml and wargear.yaml.
+    points:
+      - "Fire Sweep Team: any model may take a choppa for +2 points."
+      - "Patrol: any model may take a shoota for +1 point."
+      - "Characters: may buy a choppa (+2), slugga (+1) or shoota (+1) on top of the Codex Imperial Guard armoury."
+      - A model using a choppa counts as Initiative 2; a model using a shoota counts as Ballistic Skill 2.
+
+parent_mismatches:
+  - ref: "'Deathworld Veteran Patrol Squadron'"
+    parent: deathworld-patrol (Deathworld Veterans Patrol)
+    note: Name printed slightly differently in the list box; the same entry.
+  - ref: "'Ogryns (see Codex Imperial Guard)' under Elites"
+    parent: "catachans ogryns (Troops, 0-1, no Chimera)"
+    note: The list sends the reader to Codex Imperial Guard, where Ogryns are Elites with no limit. Reading used - the Codex Imperial Guard entry, Elites. With no Chimera in the list except the single support vehicle, the transport option is in practice unavailable.
+  - ref: "'Deathworld Veteran Fire Sweep team' / 'Deathworld Veterans Patrol in an Armageddon Ork Hunters army'"
+    parent: deathworld-assault-team, deathworld-patrol
+    note: The wargear text uses the Catachans rule name for the renamed units.
+  - ref: "Infiltrate 'as described on page 134 of the Warhammer 40,000 rulebook'"
+    parent: 3rd edition rulebook
+    note: Use usr.infiltrate.
+
+unclear_values:
+  - {page: 21, what: "Whether Commissars keep the Catachans 'Oops, Sorry Sir' rule", reading: "They do", note: "The list says to see Codex Imperial Guard, exactly as Codex Catachans does; the Elysian list in the same article switches the rule off expressly and this one does not."}
+  - {page: 21, what: "Which models count as 'Armageddon Ork Hunters' for the two Ork-fighting rules", reading: "Every infantry unit taken from the Catachans entries; not Ogryns, Commissars or vehicles", note: "The article does not define the term."}

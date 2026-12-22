@@ -1,0 +1,38 @@
+# Space Marines transport vehicles (Codex Space Marines 3rd ed, p. 11). Numbers read from page images.
+# Bought with a squad whose entry allows it; neither vehicle is part of the squad or uses a Force
+# Organisation choice (sm3.transporting-troops). Fire points and access points are not printed.
+_all_upgrades: &all_upgrades [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]
+units:
+  - id: rhino
+    name: Rhino
+    title: "Rhino (Codex Space Marines 3rd ed.)"
+    slot: Transport
+    page: 11
+    unit_type: vehicle
+    vehicle: {points: 50, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines, transport: 10}
+    equipment: [storm-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    rules: [sm3.transporting-troops]
+    notes:
+      - Carries up to 10 Space Marines; may not carry Terminators.
+      - This book prints no repair rule, fire points or access points for the Rhino.
+
+  - id: razorback
+    name: Razorback
+    title: "Razorback (Codex Space Marines 3rd ed.)"
+    slot: Transport
+    page: 11
+    unit_type: vehicle
+    vehicle: {points: 70, front: 11, side: 11, rear: 10, BS: 4, type: [tank], crew: Space Marines, transport: 6}
+    equipment: [twin-linked-heavy-bolter]
+    options:
+      - id: turret
+        kind: swap
+        gives_up: [twin-linked-heavy-bolter]
+        choices: [{item: twin-linked-lascannon, points: 20}, {item: multi-melta, points: 5}, {items: [lascannon, twin-linked-plasma-gun], points: 15}]
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: *all_upgrades}
+    rules: [sm3.transporting-troops]
+    notes:
+      - Carries up to 6 Space Marines; may not carry Terminators.
+      - The third turret option is printed as "lascannon and twin-linked plasma guns".

@@ -1,0 +1,48 @@
+# Genestealer Cult missions (part two of the article, Citadel Journal 41, printed pp. 8-9; PDF pp. 10-11).
+# Both are variations on 3rd edition rulebook missions and lean on its Rearguard (p. 153) and Strongpoint Attack
+# (p. 151) missions, which are not part of the 4th edition core rules in this BOK. Numbers read from the page images.
+scenarios:
+  - id: gc.mission.buying-time
+    name: Buying Time
+    kind: mission
+    page: 8
+    source: "Citadel Journal 41 p. 8"
+    based_on: "Rearguard mission, 3rd edition rulebook p. 153"
+    roles: {defender: Genestealer Cult}
+    when: Both players have agreed to a Breakthrough-type scenario. If the Cult player is the Defender and the mission roll is Rearguard, he may play this instead.
+    summary: The Cult's most fanatical followers hold a hasty defence line while its leaders escape. All Rearguard rules apply, with the Cult always defending and the changes below.
+    setup:
+      - "No Magus stays behind. A Magus in the force is treated as a Hierarch with the same abilities and equipment, or better, he and his bodyguard are swapped for a Hierarch and bodyguard of equal value."
+      - "Every Brood Brother unit counts as being within 12 inches of its Magus for the rule Our Father Watches Us."
+      - "The Cult may not use Hidden Set-up. It places obstacles instead: 1+D3 tank traps inside the Defender's deployment area, and 3+D3 razorwire strips anywhere on the table."
+      - The Cult deploys first. The Attacker splits his force as in Rearguard but may not Deep Strike.
+      - The Attacker's first wave moves on (no shooting, no assaults); then the Cult takes the first turn.
+    objectives:
+      - Victory Points decide the winner.
+      - "+200 points for each enemy unit above half strength, or undamaged vehicle, that leaves the table by the Cult's long table edge. A vehicle carrying a unit, or a vehicle squadron, scores 200 at most. Characters and single-model units do not count."
+      - "+100 points for each damaged enemy vehicle that leaves by the Cult's table edge."
+      - If the whole Cult force is wiped out the enemy wins automatically.
+    game_length: Random number of turns.
+    campaign: "If the Cult is wiped out, enemy units still at full strength inside the Cult's deployment zone gain +50 experience."
+    see_also: [battle.missions, battle.victory-points, gc.our-father-watches-us]
+  - id: gc.mission.armoury-raid
+    name: Armoury Raid
+    kind: mission
+    page: 9
+    source: "Citadel Journal 41 p. 9"
+    based_on: "Strongpoint Attack mission, 3rd edition rulebook p. 151"
+    roles: {attacker: Genestealer Cult}
+    when: Both players have agreed to a Raid-type scenario. If the Cult player is the Attacker and the mission roll is Strongpoint Attack, he may play this instead.
+    summary: The Cult breaks into a guarded depot to steal or destroy weapons and ammunition. All Strongpoint Attack rules apply, with the Cult always attacking; the bunkers stand for ammunition stores.
+    setup:
+      - As Strongpoint Attack.
+      - "Reserves: the Defender's arrive from his own table edge, the Attacker's from any of the other edges."
+    objectives:
+      - "A destroyed bunker is worth only +100 points to the Cult. Each bunker left standing is still worth +200 to the enemy."
+      - "A destroyed bunker leaves wreckage. A Cult unit searches it by spending one turn with at least one model on foot in the wreckage, neither shooting nor locked in an assault that turn."
+      - "+50 points for each Cult unit that has searched a destroyed bunker and is at half strength or more when the game ends."
+      - "+100 points instead if that unit has left the table through the Cult's own deployment zone before the end, at half strength or more. A unit scores one bonus or the other, never both."
+      - "Genestealer broods, Cult bikers and vehicles cannot search. A unit carried by a vehicle can, if it spends one turn disembarked at the wreckage."
+    game_length: Four turns after the alarm is raised.
+    campaign: "Cult units that leave the table with captured material gain +50 experience."
+    see_also: [battle.missions, battle.victory-points]

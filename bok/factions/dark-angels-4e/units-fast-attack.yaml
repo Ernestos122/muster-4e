@@ -1,0 +1,113 @@
+# Dark Angels Fast Attack (Codex Dark Angels 4th edition, army list pp. 84-85; unit pages 25-27).
+# All numbers read from the page images and checked against the summary on p. 88.
+# Extra fields: squad_points / extra_models (squads priced as a whole), `attached_models` and
+# `vehicle_profiles` on the Ravenwing Attack Squadron (an Attack Bike and a Land Speeder bought with the
+# squadron that then fight as separate one-model units), `squadron` on the Support Squadron.
+units:
+  - id: assault-squad
+    name: Assault Squad
+    title: "Assault Squad (Codex Dark Angels 4th ed.)"
+    slot: Fast Attack
+    page: 84
+    rules_page: 25
+    unit_type: jump-infantry
+    unit_type_note: Infantry if the squad removes its jump packs.
+    squad_points: 125
+    profiles:
+      - {name: Veteran Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Space Marine, points: null, included: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, allowed: [5, 10], text: "1 Veteran Sergeant and 4 Space Marines, or 1 Veteran Sergeant and 9 Space Marines"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Space Marine, min: 4, max: 9}
+    extra_models: {profile: Space Marine, count: 5, points: 110, all_or_nothing: true}
+    equipment: [power-armour, jump-pack, bolt-pistol, frag-grenades, krak-grenades, chainsword]
+    options:
+      - {id: plasma-pistols, kind: swap, who: {models: 2}, applies_to: Space Marine, gives_up: [bolt-pistol], takes: [plasma-pistol], points_per_model: 15}
+      - {id: sergeant-pistol, kind: swap, who: {named: Veteran Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: sergeant-weapon, kind: swap, who: {named: Veteran Sergeant}, gives_up: [chainsword], choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}]}
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Veteran Sergeant}, takes: [melta-bombs], points: 5}
+      - {id: sergeant-combat-shield, kind: add, who: {named: Veteran Sergeant}, takes: [combat-shield], points: 10}
+      - {id: remove-jump-packs, kind: swap, who: all, gives_up: [jump-pack], points: 0, unlocks: transport, text: "The whole squad removes its jump packs and counts as Infantry; it may then have a Drop Pod or a Rhino at no extra cost."}
+    rules: [da4.atsknf, da4.combat-squads, da4.deep-strike, unit-types.jump-infantry]
+    transport:
+      - {unit: drop-pod, points: 0, requires: {option: remove-jump-packs}}
+      - {unit: rhino, points: 0, requires: {option: remove-jump-packs}, note: "The Rhino is free; its own options are paid for at the prices on p. 87."}
+    notes:
+      - The five extra Space Marines are bought as a block for +110 points; the squad is five or ten strong.
+      - With jump packs the squad may Deep Strike only when the mission allows Deep Strike (p. 54).
+      - The squad has no flamer or other special weapon option; its only upgrades are plasma pistols and the Sergeant's gear.
+      - The Sergeant's combat shield costs +10 here; a Company Veteran pays +5 for one.
+      - A Razorback is not offered to this squad.
+
+  - id: ravenwing-attack-squadron
+    name: Ravenwing Attack Squadron
+    slot: Fast Attack
+    slot_note: "Also a Troops choice if Sammael is in the army (da4.master-of-the-ravenwing)."
+    page: 85
+    rules_page: 27
+    unit_type: bike
+    unit_type_note: "Bikes and Attack Bikes are Bikes; the Land Speeder is a Vehicle."
+    squad_points: 120
+    profiles:
+      - {name: Ravenwing Sergeant, points: null, included: true, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 4, A: 2, Ld: 9, Sv: "3+", not_on_summary: true}
+      - {name: Ravenwing Biker, printed_name: Ravenwing Bikers, points: null, included: true, WS: 4, BS: 4, S: 4, T: "4(5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Attack Bike, points: 50, WS: 4, BS: 4, S: 4, T: "4(5)", W: 2, I: 4, A: 2, Ld: 8, Sv: "3+"}
+    vehicle_profiles:
+      - {name: Land Speeder, points: 100, front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer], equipment: [heavy-bolter, assault-cannon]}
+    size: {min: 3, max: 6, allowed: [3, 6], text: "1 Ravenwing Sergeant and 2 Ravenwing Bikers, or 1 Ravenwing Sergeant and 5 Ravenwing Bikers; plus up to one Attack Bike and up to one Land Speeder"}
+    composition:
+      - {profile: Ravenwing Sergeant, min: 1, max: 1}
+      - {profile: Ravenwing Biker, min: 2, max: 5}
+      - {profile: Attack Bike, min: 0, max: 1}
+      - {vehicle_profile: Land Speeder, min: 0, max: 1, requires: "six bikes"}
+    extra_models: {profile: Ravenwing Biker, count: 3, points: 100, all_or_nothing: true}
+    equipment: [power-armour, frag-grenades, krak-grenades, space-marine-bike, twin-linked-bolters, teleport-homer]
+    equipment_note: "Each biker also has a bolt pistol or a chainsword (free choice per model)."
+    equipment_exceptions:
+      - {model: Attack Bike, equipment: [power-armour, bolt-pistol, frag-grenades, krak-grenades, teleport-homer, twin-linked-bolters]}
+    options:
+      - {id: pistol-or-chainsword, kind: add, who: any, required: true, choices: [{item: bolt-pistol, points: 0}, {item: chainsword, points: 0}]}
+      - {id: sergeant-pistol, kind: swap, who: {named: Ravenwing Sergeant}, gives_up: [bolt-pistol], takes: [plasma-pistol], points: 15}
+      - {id: sergeant-melta-bombs, kind: add, who: {named: Ravenwing Sergeant}, takes: [melta-bombs], points: 5}
+      - {id: sergeant-weapon, kind: add, who: {named: Ravenwing Sergeant}, choices: [{item: power-weapon, points: 15}, {item: power-fist, points: 25}], note: "Printed as 'may take', not as a replacement."}
+      - {id: special-weapons, kind: add, who: {models: 2}, applies_to: Ravenwing Biker, choices: [{item: flamer, points: 5}, {item: meltagun, points: 10}, {item: plasma-gun, points: 15}], note: "Printed as 'may take'; nothing is given up."}
+      - {id: attack-bike, kind: add, who: {models: 1}, adds_profile: Attack Bike, points: 50, choices: [{item: heavy-bolter, points: 0}, {item: multi-melta, points: 0}], text: "One Attack Bike with heavy bolter or multi-melta for +50 points."}
+      - {id: land-speeder, kind: add, who: {models: 1}, adds_vehicle_profile: Land Speeder, points: 100, requires: {size_min: 6}, text: "If the squadron has six bikes it may include a Land Speeder with heavy bolter and assault cannon for +100 points."}
+      - {id: standard-bearer, kind: upgrade, who: {models: 1}, becomes: Standard Bearer, takes: [ravenwing-company-banner], points: 25, requires: {army_includes: sammael}, army_limit: "one Ravenwing Attack Squadron in the army", page: 79, note: "A model riding a bike."}
+      - {id: apothecary, kind: upgrade, who: {models: 1}, applies_to: Ravenwing Biker, becomes: Apothecary, takes: [narthecium-reductor], points: 15, requires: {army_includes: sammael}, army_limit: "the same single Ravenwing Attack Squadron", page: 79}
+    attached_models:
+      - {profile: Attack Bike, deploys_with: squadron, then: "independent scoring unit of one model", victory_points: 50}
+      - {vehicle_profile: Land Speeder, deploys_with: squadron, then: "independent scoring unit of one model", victory_points: 100}
+    rules: [usr.fearless, da4.ravenwing-scouts, usr.scouts, da4.combat-squads, da4.ravenwing-combat-squads, unit-types.bikes]
+    rules_scope: "Fearless, Scouts and Combat Squads are printed for the bikes and the Attack Bike only, not the Land Speeder."
+    notes:
+      - The three extra bikers are bought as a block for +100 points; the squadron has three or six bikes.
+      - The cheapest full squadron (six bikes, Attack Bike, Land Speeder) is 120 + 100 + 50 + 100 = 370 points.
+      - Six bikes may split into two Combat squads of three. The Attack Bike and Land Speeder always operate alone after deployment.
+      - Every Ravenwing bike and Attack Bike carries a teleport homer.
+      - The Attack Bike needs no minimum squadron size; the Land Speeder needs six bikes.
+      - This Land Speeder has no listed options. The Deep Strike rule is not given to it.
+      - "The sample army on the inside back cover prices six bikes with a power weapon at 235 points, which matches."
+
+  - id: ravenwing-support-squadron
+    name: Ravenwing Support Squadron
+    slot: Fast Attack
+    page: 85
+    rules_page: 27
+    unit_type: vehicle
+    unit_type_note: Vehicle squadron.
+    vehicle: {points: 65, points_note: "Per Land Speeder", front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer]}
+    squadron: true
+    size: {min: 1, max: 5, text: "1-5 Ravenwing Land Speeders"}
+    extra_models: {max: 4, points_per_model: 65}
+    equipment: [heavy-bolter]
+    options:
+      - {id: multi-melta, kind: swap, who: any, gives_up: [heavy-bolter], takes: [multi-melta], points_per_model: 0}
+      - {id: typhoon, kind: add, who: {models: 1}, takes: [typhoon-missile-launcher], points: 10}
+      - {id: second-weapon, kind: add, who: {models: 1}, choices: [{item: heavy-flamer, points: 10}, {item: assault-cannon, points: 35}], excludes_on_same_model: typhoon, text: "One Land Speeder that has not taken the Typhoon may add a heavy flamer or an assault cannon."}
+    rules: [vehicles.squadrons, vehicles.skimmers]
+    notes:
+      - At most one Typhoon and at most one heavy flamer or assault cannon in the whole squadron, on different Land Speeders.
+      - No special rules are printed for this unit (no Fearless, Scouts or Deep Strike) and it has no teleport homers.
+      - Land Speeders are Fast Attack vehicles, so they do not count towards the number of Techmarines the army may take.

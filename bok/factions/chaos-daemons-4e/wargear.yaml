@@ -1,0 +1,276 @@
+# Daemonic Gifts, Daemonic Steeds and Marks of Chaos (Codex Chaos Daemons, 2008, pp. 73-76).
+# Plain-words summaries; `page` is the printed page. Daemons have no wargear: gifts take its place and are NOT
+# psychic powers (p. 73). Prices are in armoury.yaml (they differ from unit to unit); ranged profiles in weapons.yaml.
+# `gift_of` follows the book's headings: chaos (any god), khorne, tzeentch, slaanesh, nurgle.
+# `edition_note` marks a gift that leans on a term the 4th edition core rules do not have.
+items:
+  # ---- Gifts of Chaos (p. 73) ----
+  - id: boon-of-mutation
+    name: Boon of Mutation
+    gift_of: chaos
+    page: 73
+    kind: ranged
+    summary: A ranged attack against one enemy model, needing no line of sight and usable even when the Daemon or its target is locked in combat. Roll to hit; if it hits and the target proves to be within 6", the target takes a Toughness test and is removed as a casualty if it fails.
+    points:
+      - No wound is caused, so no save of any kind may be taken.
+      - A model with no Toughness value (a vehicle) cannot be affected.
+      - If the Daemon player has a Chaos Spawn model he may put it in the victim's place, moved to 1" from any model it would touch. It is a normal unit under his control, not a Daemon, and may do nothing in the turn it appears. It is worth 40 Victory Points if killed.
+      - "Chaos Spawn profile and rules: see `chaos-spawn` in units-summoned.yaml."
+    edition_note: "A 'Toughness test' is a characteristic test: roll a D6, pass on a roll equal to or under Toughness, with a 6 always failing. The 4th edition core rules in the BOK have no entry for characteristic tests other than Leadership, so the test is recorded as printed."
+    see_also: [battle.victory-points]
+  - id: breath-of-chaos
+    name: Breath of Chaos
+    gift_of: chaos
+    page: 73
+    kind: ranged
+    summary: A template weapon with no Strength. Every model wholly or partly under the template takes a wound on a D6 roll of 4+, with no armour or cover save allowed.
+    points:
+      - A vehicle touched by the template takes a glancing hit on a D6 roll of 4+.
+      - Invulnerable saves are not ruled out.
+    see_also: [weapons.template, vehicles.damage-tables]
+  - id: chaos-icon
+    name: Chaos Icon
+    gift_of: chaos
+    page: 73
+    summary: A friendly unit that Deep Strikes within 6" of the icon does not roll for scatter.
+    points:
+      - The icon must have been on the table since the start of that turn; one that arrived from reserve in the same turn does not count.
+    see_also: [cd4.daemonic-assault, core.scatter]
+  - id: iron-hide
+    name: Iron Hide
+    gift_of: chaos
+    page: 73
+    summary: The model has a 3+ armour save, in addition to the invulnerable save on its profile.
+    see_also: [shooting.saves, shooting.one-save]
+  - id: daemonic-flight
+    name: Daemonic Flight
+    gift_of: chaos
+    page: 73
+    summary: The model moves as jump infantry.
+    see_also: [unit-types.jump-infantry]
+  - id: daemonic-gaze
+    name: Daemonic Gaze
+    gift_of: chaos
+    page: 73
+    kind: ranged
+    summary: "A ranged weapon: 24\", Strength 5, AP 3, Assault 3."
+  - id: unholy-might
+    name: Unholy Might
+    gift_of: chaos
+    page: 73
+    summary: +1 Strength on the model's profile.
+  - id: instrument-of-chaos
+    name: Instrument of Chaos
+    gift_of: chaos
+    page: 73
+    summary: If a close combat involving the bearer ends in a draw, the bearer's side counts as having won it by one wound. If both sides have an Instrument the result stays a draw.
+    see_also: [assault.results]
+
+  # ---- Gifts of Khorne (p. 74) ----
+  - id: blessing-of-the-blood-god
+    name: Blessing of the Blood God
+    gift_of: khorne
+    page: 74
+    summary: A 2+ invulnerable save against wounds caused by psychic powers or by force weapons.
+    see_also: [shooting.invulnerable-saves, characters.psychic-powers]
+  - id: death-strike
+    name: Death Strike
+    gift_of: khorne
+    page: 74
+    kind: ranged
+    summary: "A whip, flaming skull or similar ranged weapon: 12\", Strength 7, AP 2, Assault 1."
+  - id: fury-of-khorne
+    name: Fury of Khorne
+    gift_of: khorne
+    page: 74
+    summary: The model's close combat attacks are Rending.
+    see_also: [weapons.rending]
+  - id: hellblade
+    name: Hellblade
+    gift_of: khorne
+    page: 74
+    summary: A power weapon, as in the rulebook.
+    see_also: [assault.special-attacks]
+
+  # ---- Gifts of Tzeentch (p. 74) ----
+  - id: bolt-of-tzeentch
+    name: Bolt of Tzeentch
+    gift_of: tzeentch
+    page: 74
+    kind: ranged
+    summary: "A ranged weapon: 24\", Strength 8, AP 1, Assault 1."
+  - id: master-of-sorcery
+    name: Master of Sorcery
+    gift_of: tzeentch
+    page: 74
+    summary: The model may fire one more ranged weapon than normal in each of its Shooting phases, but still never the same one twice.
+  - id: soul-devourer
+    name: Soul Devourer
+    gift_of: tzeentch
+    page: 74
+    summary: The Daemon counts as armed with a power weapon. A model that suffers unsaved wounds from its close combat attacks must at once take a Leadership test for each such wound, on its own Leadership; if it fails any of them it suffers Instant Death.
+    see_also: [assault.special-attacks, core.leadership-test, shooting.instant-death]
+  - id: warpfire
+    name: Warpfire
+    gift_of: tzeentch
+    page: 74
+    kind: ranged
+    summary: "A ranged weapon: 18\", Strength 4, AP 4, Assault 3."
+  - id: we-are-legion
+    name: We are Legion
+    gift_of: tzeentch
+    page: 74
+    summary: In the Shooting phase the Daemon may fire each of its ranged weapons at a different target, declaring all the targets before rolling to hit. It may then assault any one of the enemies it fired at.
+    points:
+      - An independent character with this gift who has joined a unit may pick targets different from the unit's.
+      - The character's shooting does not affect which enemy the unit may assault in the Assault phase that follows.
+    see_also: [shooting.choose-target, assault.declare-charges]
+
+  # ---- Gifts of Slaanesh (p. 75) ----
+  - id: aura-of-acquiescence
+    name: Aura of Acquiescence
+    gift_of: slaanesh
+    page: 75
+    summary: The model counts as having both assault grenades and defensive grenades, but gets no Strength bonus from them against vehicles in close combat.
+    edition_note: "'Assault grenades' and 'defensive grenades' are 5th edition categories. In 4th edition terms assault grenades act as frag grenades (charging into cover, the model fights at Initiative 10) and defensive grenades as photon grenades (models charging the bearer gain no bonus Attack for charging). Recorded as printed."
+    see_also: [assault.grenades, assault.cover]
+  - id: pavane-of-slaanesh
+    name: Pavane of Slaanesh
+    gift_of: slaanesh
+    page: 75
+    kind: ranged
+    summary: A ranged attack with an 18" range that does no damage. Roll to hit as normal; if the target unit is hit, the firer at once moves that unit up to D6".
+    points:
+      - The move follows the normal movement rules except that difficult terrain does not slow it. Dangerous Terrain tests are still taken.
+      - The victims may not be moved off the table, out of a close combat, into impassable terrain or to within 1" of enemy models.
+      - A unit can be moved this way only once per turn; further hits do nothing.
+      - Vehicles are immune, except walkers, which are moved like anything else.
+    see_also: [movement.dangerous-terrain, movement.difficult-terrain]
+  - id: rending-claws
+    name: Rending Claws
+    gift_of: slaanesh
+    page: 75
+    summary: A pair of rending close combat weapons. The extra Attack for the second weapon is already counted in the Daemon's profile.
+    see_also: [weapons.rending, assault.two-weapons]
+  - id: soporific-musk
+    name: Soporific Musk
+    gift_of: slaanesh
+    page: 75
+    summary: The Daemon has the Hit & Run special rule.
+    see_also: [usr.hit-and-run]
+  - id: transfixing-gaze
+    name: Transfixing Gaze
+    gift_of: slaanesh
+    page: 75
+    summary: The Daemon's player may make one model in base contact with the Daemon lose one Attack in close combat.
+    see_also: [assault.attacks]
+
+  # ---- Gifts of Nurgle (p. 75) ----
+  - id: aura-of-decay
+    name: Aura of Decay
+    gift_of: nurgle
+    page: 75
+    kind: ranged
+    summary: Counts as a ranged weapon, and may be used even while the Daemon or its targets are locked in combat. When used, every enemy model within 6" takes one automatic Strength 2 hit with no AP value; roll to wound as normal.
+  - id: cloud-of-flies
+    name: Cloud of Flies
+    gift_of: nurgle
+    page: 75
+    summary: The model counts as having both assault grenades and defensive grenades, but gets no Strength bonus from them against vehicles in close combat. The same effect as Aura of Acquiescence.
+    edition_note: "'Assault grenades' and 'defensive grenades' are 5th edition categories; see the note on aura-of-acquiescence for the nearest 4th edition reading (frag and photon grenades). Recorded as printed."
+    see_also: [assault.grenades, assault.cover]
+  - id: noxious-touch
+    name: Noxious Touch
+    gift_of: nurgle
+    page: 75
+    summary: The Daemon's close combat attacks are poisoned and wound on 2+, whatever the target's Toughness.
+    see_also: [assault.special-attacks]
+  - id: plaguesword
+    name: Plaguesword
+    gift_of: nurgle
+    page: 75
+    summary: A poisoned close combat weapon that wounds every opponent on 4+.
+    points:
+      - While Epidemius's Tally of Pestilence stands at 5 or more, all Plagueswords wound on 3+ (p. 52).
+    see_also: [assault.special-attacks]
+
+  # ---- Daemonic Steeds (p. 76): Heralds only. Printed profiles are on each Herald (`mounted_profiles`). ----
+  - id: juggernaut-of-khorne
+    name: Juggernaut of Khorne
+    kind: steed
+    gift_of: khorne
+    page: 76
+    summary: The rider gains +1 Strength, +1 Toughness, +1 Wound, +1 Attack and the Iron Hide gift (3+ armour save).
+    stat_mod: {S: 1, T: 1, W: 1, A: 1}
+    grants: [iron-hide]
+    points:
+      - Bloodcrushers are Bloodletters riding Juggernauts; their profile already includes the mount (p. 40).
+  - id: chariot-of-khorne
+    name: Chariot of Khorne
+    kind: steed
+    gift_of: khorne
+    page: 76
+    summary: The rider gains +1 Strength, +1 Toughness, +2 Wounds, +1 Attack and the Iron Hide gift, and loses the Independent Character rule.
+    stat_mod: {S: 1, T: 1, W: 2, A: 1}
+    grants: [iron-hide]
+    removes_rules: [independent-character]
+    points:
+      - Unlike the other two chariots no change of unit type and no Furious Charge swap is printed (a Herald of Khorne has Furious Charge already).
+  - id: mount-of-slaanesh
+    name: Mount of Slaanesh
+    kind: steed
+    gift_of: slaanesh
+    page: 76
+    summary: The Herald gains +1 Attack and becomes Cavalry instead of Infantry.
+    stat_mod: {A: 1}
+    unit_type: beasts-cavalry
+  - id: chariot-of-slaanesh
+    name: Chariot of Slaanesh
+    kind: steed
+    gift_of: slaanesh
+    page: 76
+    summary: The Herald gains +2 Attacks, +1 Toughness, +3 Wounds and a 4+ armour save, becomes Cavalry instead of Infantry, and swaps the Independent Character rule for Furious Charge.
+    stat_mod: {A: 2, T: 1, W: 3}
+    armour: "4+"
+    unit_type: beasts-cavalry
+    removes_rules: [independent-character]
+    adds_rules: [usr.furious-charge]
+  - id: disc-of-tzeentch
+    name: Disc of Tzeentch
+    kind: steed
+    gift_of: tzeentch
+    page: 76
+    summary: The Herald gains +1 Attack and becomes Jump Infantry instead of Infantry.
+    stat_mod: {A: 1}
+    unit_type: jump-infantry
+  - id: chariot-of-tzeentch
+    name: Chariot of Tzeentch
+    kind: steed
+    gift_of: tzeentch
+    page: 76
+    summary: The Herald gains +2 Attacks, +1 Toughness and +3 Wounds, becomes a Jetbike instead of Infantry, and swaps the Independent Character rule for Furious Charge.
+    stat_mod: {A: 2, T: 1, W: 3}
+    unit_type: jetbike
+    removes_rules: [independent-character]
+    adds_rules: [usr.furious-charge]
+  - id: palanquin-of-nurgle
+    name: Palanquin of Nurgle
+    kind: steed
+    gift_of: nurgle
+    page: 76
+    summary: The Herald gains +1 Attack and +1 Wound. Unit type is unchanged.
+    stat_mod: {A: 1, W: 1}
+
+  # ---- Marks of Chaos (p. 76): Daemon Prince only. Rule text in faction.yaml (cd4.marks-of-chaos). ----
+  - {id: mark-of-khorne, name: Mark of Khorne, kind: mark, page: 76, summary: "The Daemon Prince has 5 Attacks instead of 4.", stat_set: {A: 5}, see_also: [cd4.marks-of-chaos]}
+  - {id: mark-of-slaanesh, name: Mark of Slaanesh, kind: mark, page: 76, summary: "The Daemon Prince has Initiative 6 instead of 5.", stat_set: {I: 6}, see_also: [cd4.marks-of-chaos]}
+  - {id: mark-of-nurgle, name: Mark of Nurgle, kind: mark, page: 76, summary: "The Daemon Prince has Toughness 6 instead of 5.", stat_set: {T: 6}, see_also: [cd4.marks-of-chaos]}
+  - {id: mark-of-tzeentch, name: Mark of Tzeentch, kind: mark, page: 76, summary: "The Daemon Prince has a 4+ invulnerable save instead of 5+.", stat_set: {Sv: "4+"}, see_also: [cd4.marks-of-chaos]}
+
+  # ---- Soul Grinder (pp. 45, 87) ----
+  - {id: mawcannon, name: Mawcannon, page: 45, summary: "The Soul Grinder's mouth weapon. Every Soul Grinder can fire the Vomit profile; Tongue and Phlegm are bought as upgrades. With upgrades the player declares which profile is used before firing. One 'weapon destroyed' result destroys every profile. Profiles in weapons.yaml.", see_also: [vehicles.damage-results]}
+  - {id: harvester, name: Harvester, page: 45, summary: "Rapid-firing gun built into one of the Soul Grinder's close combat weapons: 24\", Strength 4, AP 5, Assault 6."}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 87, summary: "The Soul Grinder has two; the extra Attack is already in its profile. The codex gives no rules and relies on the rulebook's.", see_also: [vehicles.dreadnought-ccw]}
+
+  # ---- Ku'gath (p. 48) ----
+  - {id: necrotic-missiles, name: Necrotic Missiles, page: 48, summary: "Ku'gath's thrown Nurglings: a poisoned ranged weapon that wounds on 4+. 24\", AP 2, Ordnance 1, Large Blast; no Strength value.", see_also: [weapons.ordnance, weapons.large-blast]}

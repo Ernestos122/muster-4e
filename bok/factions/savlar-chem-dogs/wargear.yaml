@@ -1,0 +1,16 @@
+# Savlar Chem-Dogs wargear (Chapter Approved 2003, p. 26). Plain-words summary.
+items:
+  - id: archeotech
+    name: Archeotech
+    page: 26
+    summary: An ancient device of unknown purpose. One per army, 10 points. Before the game the model carrying it rolls a D6 on the table below to learn what it does.
+    table:
+      roll: D6
+      results:
+        - {roll: 1, effect: "Makes pleasant sounds; no use in battle."}
+        - {roll: 2, effect: "Cutting beam: against immobilised vehicles and bunkers the model attacks as if armed with a chainfist."}
+        - {roll: 3, effect: "Stunning noise: the owner and any squad he is with count as armed with frag grenades."}
+        - {roll: 4, effect: "Holograms: the owner has a 5+ invulnerable save, which does not work against template or blast weapons, and counts as four models when working out which side outnumbers the other in close combat."}
+        - {roll: 5, effect: "Counts as a power sword."}
+        - {roll: 6, effect: "Counts as a master-crafted plasma pistol."}
+    see_also: [shooting.invulnerable-saves, morale.outnumbering, assault.special-attacks, assault.grenades]

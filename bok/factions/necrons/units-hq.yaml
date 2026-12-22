@@ -1,0 +1,95 @@
+# Necrons HQ (Codex Necrons p. 16; C'tan special characters pp. 27-30). All numbers read from page images.
+# The two C'tan share one 0-1 allowance (limit_group: ctan) and each uses an HQ choice.
+# Profiles carry an extra `invulnerable` field where the summary page (p. 22) stars the Save as invulnerable.
+units:
+  - id: necron-lord
+    name: Necron Lord
+    title: "Necron Lord (Codex Necrons)"
+    slot: HQ
+    page: 16
+    unit_type: infantry
+    independent_character: true
+    profiles:
+      - {name: Necron Lord, points: 100, WS: 4, BS: 4, S: 5, T: 5, W: 3, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: [staff-of-light]
+    options:
+      - {id: warscythe, kind: swap, who: all, gives_up: [staff-of-light], takes: [warscythe], points: 10}
+      - {id: armoury, kind: armoury, who: all, list: wargear, points_cap: 100}
+    rules: [nec.necron, nec.well-be-back, characters.types]
+    notes:
+      - The Warscythe replaces the Staff of Light completely, including its shooting attack (Q&A), and its 10 points are outside the 100-point wargear cap.
+      - With a Destroyer Body the Lord moves as a jetbike (unit_type becomes jetbike) and has Toughness 6.
+      - Self-repairs under the Necron Lord exceptions of We'll Be Back - no same-type model needed, stands up with 1 Wound.
+
+  - id: nightbringer
+    name: The Nightbringer
+    slot: HQ
+    limit: "0-1"
+    limit_group: ctan             # one C'tan per army in total
+    special_character: true
+    independent_character: true
+    page: 29
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Nightbringer, points: 360, WS: 6, BS: 4, S: 10, T: 8, W: 5, I: 4, A: 5, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: [lightning-arc]
+    options: []
+    rules: [nec.ctan, nec.ctan-monstrous-creature, nec.ctan-immune-to-natural-law, nec.ctan-necrodermis, nec.ctan-drain-life, nec.ctan-manifestation, nec.ctan-above-all-others, usr.fearless, characters.types, nec.lightning-arc, nec.gaze-of-death, nec.etheric-tempest]
+    notes:
+      - Its scythe is decorative and has no effect on its profile or attacks.
+      - Does not have the Necron rule - no We'll Be Back, and not counted for Phase Out.
+    unit_rules:
+      - id: nec.lightning-arc
+        title: Lightning Arc
+        summary: A shooting attack made in the Shooting phase; see lightning-arc in weapons.yaml.
+      - id: nec.gaze-of-death
+        title: Gaze of Death
+        summary: Instead of attacking normally in close combat, the Nightbringer may centre the Ordnance template on itself. Enemy models wholly under it are hit automatically and those partly under it on 4+; each hit is Strength 4 with no armour save.
+      - id: nec.etheric-tempest
+        title: Etheric Tempest
+        summary: At the start of the enemy Assault phase, after moves but before blows, the Nightbringer may hurl back every enemy unit with a model within 6", unless the unit is made up entirely of models with unmodified Strength 4 or more. Vehicles are not affected.
+        points:
+          - Each affected unit moves 2D6" directly away as if falling back - the nearest model first, the rest keeping coherency with it.
+          - It can push a unit out of a close combat. Necrons whose opponents are all swept away consolidate.
+          - The Q&A confirms it affects every qualifying unit in range, not just one.
+
+  - id: deceiver
+    name: The Deceiver
+    slot: HQ
+    limit: "0-1"
+    limit_group: ctan
+    special_character: true
+    independent_character: true
+    page: 30
+    unit_type: monstrous-creature
+    profiles:
+      - {name: Deceiver, points: 300, WS: 5, BS: 3, S: 9, T: 8, W: 5, I: 5, A: 4, Ld: 10, Sv: "4+", invulnerable: "4+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options: []
+    rules: [nec.ctan, nec.ctan-monstrous-creature, nec.ctan-immune-to-natural-law, nec.ctan-necrodermis, nec.ctan-drain-life, nec.ctan-manifestation, nec.ctan-above-all-others, usr.fearless, characters.types, nec.deceive, nec.grand-illusion, nec.dread, nec.misdirect]
+    notes:
+      - Carries no weapons.
+      - Does not have the Necron rule - no We'll Be Back, and not counted for Phase Out.
+    unit_rules:
+      - id: nec.deceive
+        title: Deceive
+        summary: In the Shooting phase the Deceiver picks one enemy unit within 24" and in line of sight that is not in close combat. The Necron player chooses whether it takes a Morale check (as for 25% casualties) or a Pinning test.
+        points:
+          - The test must be taken even by units that would normally pass it automatically. Vehicles are not affected.
+      - id: nec.grand-illusion
+        title: Grand Illusion
+        summary: After the enemy has deployed and all infiltrators, scouts and the like have moved, but before the first move, the Necron player may redeploy units one at a time.
+        points:
+          - Nominate a unit and roll a D6. On 1-3 it may be redeployed within the mission's deployment rules, and the process ends.
+          - On 4-6 it may be redeployed in the same way and another unit may then be nominated. The whole army could end up redeployed.
+      - id: nec.dread
+        title: Dread
+        summary: In the Necron Assault phase, if not in close combat and instead of making an assault move, the Deceiver picks one enemy unit with a model within 24". It takes a Leadership test and, if it fails, its models hit only on a 6 in the Assault phase that follows.
+        points:
+          - No effect on vehicles, Fearless models or models with no Leadership value.
+      - id: nec.misdirect
+        title: Misdirect
+        summary: When in close combat during the enemy Assault phase, the Deceiver may leave the fight before blows are struck by making a fall back move in any direction. The enemy may only consolidate.

@@ -1,0 +1,2894 @@
+generated_by: scripts/versions.py
+families:
+  chaos-space-marines:
+  - unit: Abaddon the Despoiler
+    versions:
+    - list: chaos-space-marines
+      id: abaddon-the-despoiler
+      title: Abaddon the Despoiler (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: abaddon-the-despoiler
+      title: Abaddon the Despoiler (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-4e
+      id: abaddon-the-despoiler
+      title: Abaddon the Despoiler (Codex Chaos Space Marines 4th ed.)
+  - unit: Ahriman of the Thousand Sons
+    versions:
+    - list: chaos-space-marines
+      id: ahriman
+      title: Ahriman of the Thousand Sons (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: ahriman
+      title: Ahriman of the Thousand Sons (Codex Chaos Space Marines 1999)
+  - unit: Bloodletters
+    versions:
+    - list: chaos-space-marines
+      id: bloodletters
+      title: Bloodletters (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: bloodletters
+      title: Bloodletters (Codex Chaos Space Marines 1999)
+    - list: lost-and-the-damned
+      id: bloodletters
+      title: Bloodletters (Codex Eye of Terror)
+  - unit: Chaos Defiler
+    versions:
+    - list: chaos-space-marines
+      id: chaos-defiler
+      title: Chaos Defiler (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-4e
+      id: chaos-defiler
+      title: Chaos Defiler (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Dreadnought
+    versions:
+    - list: chaos-space-marines
+      id: chaos-dreadnought
+      title: Chaos Dreadnought (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-dreadnought
+      title: Chaos Dreadnought (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-dreadnought
+      title: Chaos Dreadnought (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-dreadnought
+      title: Chaos Dreadnought (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Havocs
+    versions:
+    - list: chaos-space-marines
+      id: chaos-havocs
+      title: Chaos Havocs (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-havocs
+      title: Chaos Havocs (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-havocs
+      title: Chaos Havocs (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-havocs
+      title: Chaos Havocs (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Land Raider
+    versions:
+    - list: chaos-space-marines
+      id: chaos-land-raider
+      title: Chaos Land Raider (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-land-raider
+      title: Chaos Land Raider (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-land-raider
+      title: Chaos Land Raider (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-land-raider
+      title: Chaos Land Raider (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Lord
+    versions:
+    - list: chaos-space-marines
+      id: chaos-lord
+      title: Chaos Lord (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-lord
+      title: Chaos Lord (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-lord
+      title: Chaos Lord (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-lord
+      title: Chaos Lord (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Predator
+    versions:
+    - list: chaos-space-marines
+      id: chaos-predator
+      title: Chaos Predator (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-predator
+      title: Chaos Predator (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-predator
+      title: Chaos Predator (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-predator
+      title: Chaos Predator (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Raptors
+    versions:
+    - list: chaos-space-marines
+      id: chaos-raptors
+      title: Chaos Raptors (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-raptors
+      title: Chaos Raptors (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-4e
+      id: chaos-raptors
+      title: Chaos Raptors (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Rhino
+    versions:
+    - list: chaos-space-marines
+      id: chaos-rhino
+      title: Chaos Rhino (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-rhino
+      title: Chaos Rhino (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-rhino
+      title: Chaos Rhino (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-rhino
+      title: Chaos Rhino (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Sorcerer
+    versions:
+    - list: chaos-space-marines-3e
+      id: chaos-sorcerer
+      title: Chaos Sorcerer (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-sorcerer
+      title: Chaos Sorcerer (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-sorcerer
+      title: Chaos Sorcerer (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Space Marine Bikers
+    versions:
+    - list: chaos-space-marines
+      id: chaos-bikers
+      title: Chaos Space Marine Bikers (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-bikers
+      title: Chaos Space Marine Bikers (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-bikers
+      title: Chaos Space Marine Bikers (3rd ed. rulebook list)
+  - unit: Chaos Space Marine Veterans
+    versions:
+    - list: chaos-space-marines-3e
+      id: chaos-veterans
+      title: Chaos Space Marine Veterans (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-veterans
+      title: Chaos Space Marine Veterans (3rd ed. rulebook list)
+  - unit: Chaos Space Marines
+    versions:
+    - list: chaos-space-marines
+      id: chaos-space-marines
+      title: Chaos Space Marines (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: chaos-space-marines
+      title: Chaos Space Marines (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-space-marines
+      title: Chaos Space Marines (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-space-marines
+      title: Chaos Space Marines (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Spawn
+    versions:
+    - list: lost-and-the-damned
+      id: chaos-spawn
+      title: Chaos Spawn (Codex Eye of Terror)
+    - list: chaos-space-marines-4e
+      id: chaos-spawn
+      title: Chaos Spawn (Codex Chaos Space Marines 4th ed.)
+  - unit: Chaos Terminators
+    versions:
+    - list: chaos-space-marines-3e
+      id: chaos-terminators
+      title: Chaos Terminators (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: chaos-terminators
+      title: Chaos Terminators (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: chaos-terminators
+      title: Chaos Terminators (Codex Chaos Space Marines 4th ed.)
+  - unit: Daemon Prince
+    versions:
+    - list: chaos-space-marines-3e
+      id: daemon-prince
+      title: Daemon Prince (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: daemon-prince
+      title: Daemon Prince (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: daemon-prince
+      title: Daemon Prince (Codex Chaos Space Marines 4th ed.)
+  - unit: Daemonettes
+    versions:
+    - list: chaos-space-marines
+      id: daemonettes
+      title: Daemonettes (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: daemonettes
+      title: Daemonettes (Codex Chaos Space Marines 1999)
+    - list: lost-and-the-damned
+      id: daemonettes
+      title: Daemonettes (Codex Eye of Terror)
+  - unit: Fabius Bile
+    versions:
+    - list: chaos-space-marines
+      id: fabius-bile
+      title: Fabius Bile (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: fabius-bile
+      title: Fabius Bile (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-4e
+      id: fabius-bile
+      title: Fabius Bile (Codex Chaos Space Marines 4th ed.)
+  - unit: Flesh Hounds of Khorne
+    versions:
+    - list: chaos-space-marines
+      id: flesh-hounds
+      title: Flesh Hounds of Khorne (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: flesh-hounds
+      title: Flesh Hounds of Khorne (Codex Chaos Space Marines 1999)
+  - unit: Greater Daemon
+    versions:
+    - list: chaos-space-marines
+      id: greater-daemon
+      title: Greater Daemon (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: greater-daemon
+      title: Greater Daemon (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: greater-daemon
+      title: Greater Daemon (3rd ed. rulebook list)
+  - unit: Horrors
+    versions:
+    - list: chaos-space-marines
+      id: horrors
+      title: Horrors (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: horrors
+      title: Horrors (Codex Chaos Space Marines 1999)
+    - list: lost-and-the-damned
+      id: horrors
+      title: Horrors (Codex Eye of Terror)
+  - unit: Kharn the Betrayer
+    versions:
+    - list: chaos-space-marines
+      id: kharn-the-betrayer
+      title: Kharn the Betrayer (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: kharn-the-betrayer
+      title: Kharn the Betrayer (Codex Chaos Space Marines 1999)
+  - unit: Khorne Berzerkers
+    versions:
+    - list: chaos-space-marines-3e
+      id: khorne-berzerkers
+      title: Khorne Berzerkers (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: khorne-berzerkers
+      title: Khorne Berzerkers (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: khorne-berzerkers
+      title: Khorne Berzerkers (Codex Chaos Space Marines 4th ed.)
+  - unit: Lucius the Eternal
+    versions:
+    - list: chaos-space-marines
+      id: lucius-the-eternal
+      title: Lucius the Eternal (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-4e
+      id: lucius-the-eternal
+      title: Lucius the Eternal (Codex Chaos Space Marines 4th ed.)
+  - unit: Noise Marines
+    versions:
+    - list: chaos-space-marines-3e
+      id: noise-marines
+      title: Noise Marines (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: noise-marines
+      title: Noise Marines (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: noise-marines
+      title: Noise Marines (Codex Chaos Space Marines 4th ed.)
+  - unit: Nurglings
+    versions:
+    - list: chaos-space-marines
+      id: nurglings
+      title: Nurglings (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: nurglings
+      title: Nurglings (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: nurglings
+      title: Nurglings (3rd ed. rulebook list)
+  - unit: Obliterator Cult
+    versions:
+    - list: chaos-space-marines
+      id: obliterator-cult
+      title: Obliterator Cult (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: obliterator-cult
+      title: Obliterator Cult (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-4e
+      id: obliterator-cult
+      title: Obliterator Cult (Codex Chaos Space Marines 4th ed.)
+  - unit: Plague Marines
+    versions:
+    - list: chaos-space-marines-3e
+      id: plague-marines
+      title: Plague Marines (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: plague-marines
+      title: Plague Marines (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: plague-marines
+      title: Plague Marines (Codex Chaos Space Marines 4th ed.)
+  - unit: Plaguebearers
+    versions:
+    - list: chaos-space-marines
+      id: plaguebearers
+      title: Plaguebearers (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: plaguebearers
+      title: Plaguebearers (Codex Chaos Space Marines 1999)
+    - list: lost-and-the-damned
+      id: plaguebearers
+      title: Plaguebearers (Codex Eye of Terror)
+  - unit: Possessed Chaos Space Marines
+    versions:
+    - list: chaos-space-marines
+      id: possessed
+      title: Possessed Chaos Space Marines (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-3e
+      id: possessed
+      title: Possessed Chaos Space Marines (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-4e
+      id: possessed
+      title: Possessed Chaos Space Marines (Codex Chaos Space Marines 4th ed.)
+  - unit: Thousand Sons
+    versions:
+    - list: chaos-space-marines-3e
+      id: thousand-sons
+      title: Thousand Sons (Codex Chaos Space Marines 1999)
+    - list: chaos-space-marines-rb3
+      id: thousand-sons
+      title: Thousand Sons (3rd ed. rulebook list)
+    - list: chaos-space-marines-4e
+      id: thousand-sons
+      title: Thousand Sons (Codex Chaos Space Marines 4th ed.)
+  - unit: Typhus
+    versions:
+    - list: chaos-space-marines
+      id: typhus
+      title: Typhus (Codex Chaos Space Marines 2002)
+    - list: chaos-space-marines-4e
+      id: typhus
+      title: Typhus (Codex Chaos Space Marines 4th ed.)
+  dark-eldar:
+  - unit: Asdrubael Vect
+    versions:
+    - list: dark-eldar
+      id: asdrubael-vect
+      title: Asdrubael Vect (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: asdrubael-vect
+      title: Asdrubael Vect (Codex Dark Eldar 2nd printing)
+  - unit: Dark Eldar Lord
+    versions:
+    - list: dark-eldar
+      id: dark-eldar-lord
+      title: Dark Eldar Lord (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: dark-eldar-lord
+      title: Dark Eldar Lord (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: dark-eldar-lord
+      title: Dark Eldar Lord (Codex Dark Eldar 2nd printing)
+  - unit: Dark Eldar Retinue
+    versions:
+    - list: dark-eldar
+      id: dark-eldar-retinue
+      title: Dark Eldar Retinue (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: dark-eldar-retinue
+      title: Dark Eldar Retinue (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: dark-eldar-retinue
+      title: Dark Eldar Retinue (Codex Dark Eldar 2nd printing)
+  - unit: Dark Eldar Scourges
+    versions:
+    - list: dark-eldar
+      id: scourges
+      title: Dark Eldar Scourges (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: scourges
+      title: Dark Eldar Scourges (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: scourges
+      title: Dark Eldar Scourges (Codex Dark Eldar 2nd printing)
+  - unit: Decapitator
+    versions:
+    - list: dark-eldar
+      id: decapitator
+      title: Decapitator (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: decapitator
+      title: Decapitator (Codex Dark Eldar 2nd printing)
+  - unit: Drazhar
+    versions:
+    - list: dark-eldar
+      id: drazhar
+      title: Drazhar (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: drazhar
+      title: Drazhar (Codex Dark Eldar 2nd printing)
+  - unit: Grotesques
+    versions:
+    - list: dark-eldar
+      id: grotesques
+      title: Grotesques (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: grotesques
+      title: Grotesques (Codex Dark Eldar 2nd printing)
+  - unit: Haemonculus
+    versions:
+    - list: dark-eldar
+      id: haemonculus
+      title: Haemonculus (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: haemonculus
+      title: Haemonculus (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: haemonculus
+      title: Haemonculus (Codex Dark Eldar 2nd printing)
+  - unit: Hellions
+    versions:
+    - list: dark-eldar
+      id: hellions
+      title: Hellions (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: hellions
+      title: Hellions (Codex Dark Eldar 2nd printing)
+  - unit: Kruellagh the Vile
+    versions:
+    - list: dark-eldar
+      id: kruellagh-the-vile
+      title: Kruellagh the Vile (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: kruellagh-the-vile
+      title: Kruellagh the Vile (Codex Dark Eldar 2nd printing)
+  - unit: Lelith Hesperax
+    versions:
+    - list: dark-eldar
+      id: lelith-hesperax
+      title: Lelith Hesperax (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: lelith-hesperax
+      title: Lelith Hesperax (Codex Dark Eldar 2nd printing)
+  - unit: Mandrakes
+    versions:
+    - list: dark-eldar
+      id: mandrakes
+      title: Mandrakes (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: mandrakes
+      title: Mandrakes (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: mandrakes
+      title: Mandrakes (Codex Dark Eldar 2nd printing)
+  - unit: Raider
+    versions:
+    - list: dark-eldar
+      id: raider
+      title: Raider (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: raider
+      title: Raider (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: raider
+      title: Raider (Codex Dark Eldar 2nd printing)
+  - unit: Raider Squad
+    versions:
+    - list: dark-eldar
+      id: raider-squad
+      title: Raider Squad (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: raider-squad
+      title: Raider Squad (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: raider-squad
+      title: Raider Squad (Codex Dark Eldar 2nd printing)
+  - unit: Ravager
+    versions:
+    - list: dark-eldar
+      id: ravager
+      title: Ravager (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: ravager
+      title: Ravager (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: ravager
+      title: Ravager (Codex Dark Eldar 2nd printing)
+  - unit: Reaver Jetbike Squad
+    versions:
+    - list: dark-eldar
+      id: reaver-jetbike-squad
+      title: Reaver Jetbike Squad (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: reaver-jetbike-squad
+      title: Reaver Jetbike Squad (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: reaver-jetbike-squad
+      title: Reaver Jetbike Squad (Codex Dark Eldar 2nd printing)
+  - unit: Talos
+    versions:
+    - list: dark-eldar
+      id: talos
+      title: Talos (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: talos
+      title: Talos (Codex Dark Eldar 2nd printing)
+  - unit: Uber Grotesques
+    versions:
+    - list: dark-eldar
+      id: uber-grotesques
+      title: Uber Grotesques (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: uber-grotesques
+      title: Uber Grotesques (Codex Dark Eldar 2nd printing)
+  - unit: Urien Rakarth
+    versions:
+    - list: dark-eldar
+      id: urien-rakarth
+      title: Urien Rakarth (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: urien-rakarth
+      title: Urien Rakarth (Codex Dark Eldar 2nd printing)
+  - unit: Warp Beast Pack
+    versions:
+    - list: dark-eldar
+      id: warp-beast-pack
+      title: Warp Beast Pack (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: warp-beast-pack
+      title: Warp Beast Pack (Codex Dark Eldar 2nd printing)
+  - unit: Warrior Squad
+    versions:
+    - list: dark-eldar
+      id: warrior-squad
+      title: Warrior Squad (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: warrior-squad
+      title: Warrior Squad (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: warrior-squad
+      title: Warrior Squad (Codex Dark Eldar 2nd printing)
+  - unit: Wyches
+    versions:
+    - list: dark-eldar
+      id: wyches
+      title: Wyches (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-rb3
+      id: wyches
+      title: Wyches (3rd ed. rulebook list)
+    - list: dark-eldar-2e
+      id: wyches
+      title: Wyches (Codex Dark Eldar 2nd printing)
+  eldar:
+  - unit: Avatar of the Bloody-Handed God
+    versions:
+    - list: eldar
+      id: avatar
+      title: Avatar of the Bloody-Handed God (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: avatar
+      title: Avatar of the Bloody-Handed God (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: avatar
+      title: Avatar of the Bloody-Handed God (3rd ed. rulebook list)
+  - unit: Black Guardian Defender Squad
+    versions:
+    - list: craftworld-eldar
+      id: black-guardian-defender-squad
+      title: Black Guardian Defender Squad (Codex Craftworld Eldar)
+    - list: ulthwe-strike-force
+      id: black-guardian-defender-squad
+      title: Black Guardian Defender Squad (Codex Eye of Terror)
+  - unit: Black Guardian Storm Squad
+    versions:
+    - list: craftworld-eldar
+      id: black-guardian-storm-squad
+      title: Black Guardian Storm Squad (Codex Craftworld Eldar)
+    - list: ulthwe-strike-force
+      id: black-guardian-storm-squad
+      title: Black Guardian Storm Squad (Codex Eye of Terror)
+  - unit: Dark Reapers
+    versions:
+    - list: eldar
+      id: dark-reapers
+      title: Dark Reapers (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: dark-reapers
+      title: Dark Reapers (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: dark-reapers
+      title: Dark Reapers (3rd ed. rulebook list)
+    - list: ulthwe-strike-force
+      id: dark-reapers
+      title: Dark Reapers (Codex Eye of Terror)
+  - unit: Dire Avengers
+    versions:
+    - list: eldar
+      id: dire-avengers
+      title: Dire Avengers (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: dire-avengers
+      title: Dire Avengers (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: dire-avengers
+      title: Dire Avengers (3rd ed. rulebook list)
+    - list: ulthwe-strike-force
+      id: dire-avengers
+      title: Dire Avengers (Codex Eye of Terror)
+  - unit: Falcon
+    versions:
+    - list: eldar
+      id: falcon
+      title: Falcon (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: falcon
+      title: Falcon (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: falcon
+      title: Falcon (3rd ed. rulebook list)
+  - unit: Farseer
+    versions:
+    - list: eldar
+      id: farseer
+      title: Farseer (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: farseer
+      title: Farseer (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: farseer
+      title: Farseer (3rd ed. rulebook list)
+  - unit: Fire Dragons
+    versions:
+    - list: eldar
+      id: fire-dragons
+      title: Fire Dragons (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: fire-dragons
+      title: Fire Dragons (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: fire-dragons
+      title: Fire Dragons (3rd ed. rulebook list)
+    - list: ulthwe-strike-force
+      id: fire-dragons
+      title: Fire Dragons (Codex Eye of Terror)
+  - unit: Fire Prism
+    versions:
+    - list: eldar
+      id: fire-prism
+      title: Fire Prism (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: fire-prism
+      title: Fire Prism (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: fire-prism
+      title: Fire Prism (3rd ed. rulebook list)
+  - unit: Guardian Defender Squad
+    versions:
+    - list: eldar
+      id: guardian-defender-squad
+      title: Guardian Defender Squad (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: guardian-defender-squad
+      title: Guardian Defender Squad (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: guardian-defender-squad
+      title: Guardian Defender Squad (3rd ed. rulebook list)
+  - unit: Guardian Jetbike Squadron
+    versions:
+    - list: eldar
+      id: guardian-jetbike-squadron
+      title: Guardian Jetbike Squadron (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: guardian-jetbike-squadron
+      title: Guardian Jetbike Squadron (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: guardian-jetbike-squadron
+      title: Guardian Jetbike Squadron (3rd ed. rulebook list)
+  - unit: Guardian Storm Squad
+    versions:
+    - list: eldar
+      id: guardian-storm-squad
+      title: Guardian Storm Squad (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: guardian-storm-squad
+      title: Guardian Storm Squad (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: guardian-storm-squad
+      title: Guardian Storm Squad (3rd ed. rulebook list)
+  - unit: Harlequin Troupe
+    versions:
+    - list: eldar-4e
+      id: harlequin-troupe
+      title: Harlequin Troupe (Codex Eldar 4th ed.)
+    - list: harlequins
+      id: harlequin-troupe
+      title: Harlequin Troupe (Harlequins list)
+  - unit: Howling Banshees
+    versions:
+    - list: eldar
+      id: howling-banshees
+      title: Howling Banshees (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: howling-banshees
+      title: Howling Banshees (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: howling-banshees
+      title: Howling Banshees (3rd ed. rulebook list)
+    - list: ulthwe-strike-force
+      id: howling-banshees
+      title: Howling Banshees (Codex Eye of Terror)
+  - unit: Rangers
+    versions:
+    - list: eldar
+      id: rangers
+      title: Rangers (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: rangers
+      title: Rangers (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: rangers
+      title: Rangers (3rd ed. rulebook list)
+    - list: ulthwe-strike-force
+      id: rangers
+      title: Rangers (Codex Eye of Terror)
+  - unit: Seer Council
+    versions:
+    - list: craftworld-eldar
+      id: seer-council
+      title: Seer Council (Codex Craftworld Eldar)
+    - list: ulthwe-strike-force
+      id: seer-council
+      title: Seer Council (Codex Eye of Terror)
+  - unit: Shining Spears
+    versions:
+    - list: eldar
+      id: shining-spears
+      title: Shining Spears (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: shining-spears
+      title: Shining Spears (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: shining-spears
+      title: Shining Spears (3rd ed. rulebook list)
+  - unit: Striking Scorpions
+    versions:
+    - list: eldar
+      id: striking-scorpions
+      title: Striking Scorpions (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: striking-scorpions
+      title: Striking Scorpions (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: striking-scorpions
+      title: Striking Scorpions (3rd ed. rulebook list)
+    - list: ulthwe-strike-force
+      id: striking-scorpions
+      title: Striking Scorpions (Codex Eye of Terror)
+  - unit: Support Weapon Battery
+    versions:
+    - list: eldar
+      id: support-weapon-battery
+      title: Support Weapon Battery (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: support-weapon-battery
+      title: Support Weapon Battery (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: support-weapon-battery
+      title: Support Weapon Battery (3rd ed. rulebook list)
+  - unit: Swooping Hawks
+    versions:
+    - list: eldar
+      id: swooping-hawks
+      title: Swooping Hawks (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: swooping-hawks
+      title: Swooping Hawks (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: swooping-hawks
+      title: Swooping Hawks (3rd ed. rulebook list)
+    - list: ulthwe-strike-force
+      id: swooping-hawks
+      title: Swooping Hawks (Codex Eye of Terror)
+  - unit: Vyper Squadron
+    versions:
+    - list: eldar
+      id: vyper-squadron
+      title: Vyper Squadron (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: vyper-squadron
+      title: Vyper Squadron (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: vyper-squadron
+      title: Vyper Squadron (3rd ed. rulebook list)
+  - unit: War Walker Squadron
+    versions:
+    - list: eldar
+      id: war-walker-squadron
+      title: War Walker Squadron (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: war-walker-squadron
+      title: War Walker Squadron (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: war-walker-squadron
+      title: War Walker Squadron (3rd ed. rulebook list)
+  - unit: Warlock Bodyguard
+    versions:
+    - list: eldar
+      id: warlock-bodyguard
+      title: Warlock Bodyguard (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: warlock-bodyguard
+      title: Warlock Bodyguard (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: warlock-bodyguard
+      title: Warlock Bodyguard (3rd ed. rulebook list)
+  - unit: Warp Spiders
+    versions:
+    - list: eldar
+      id: warp-spiders
+      title: Warp Spiders (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: warp-spiders
+      title: Warp Spiders (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: warp-spiders
+      title: Warp Spiders (3rd ed. rulebook list)
+  - unit: Wave Serpent
+    versions:
+    - list: eldar
+      id: wave-serpent
+      title: Wave Serpent (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: wave-serpent
+      title: Wave Serpent (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: wave-serpent
+      title: Wave Serpent (3rd ed. rulebook list)
+  - unit: Wraithguard
+    versions:
+    - list: eldar
+      id: wraithguard
+      title: Wraithguard (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: wraithguard
+      title: Wraithguard (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: wraithguard
+      title: Wraithguard (3rd ed. rulebook list)
+  - unit: Wraithlord
+    versions:
+    - list: eldar
+      id: wraithlord
+      title: Wraithlord (Codex Eldar 3rd ed.)
+    - list: eldar-4e
+      id: wraithlord
+      title: Wraithlord (Codex Eldar 4th ed.)
+    - list: eldar-rb3
+      id: wraithlord
+      title: Wraithlord (3rd ed. rulebook list)
+  imperial-guard:
+  - unit: Anti-tank Support Squad
+    versions:
+    - list: imperial-guard
+      id: anti-tank-squad
+      title: Anti-tank Support Squad (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: anti-tank-squad
+      title: Anti-tank Support Squad (Codex Imperial Guard 1999)
+    - list: steel-legion
+      id: anti-tank-squad
+      title: Anti-tank Support Squad (Codex Armageddon)
+  - unit: Armoured Fist Squad
+    versions:
+    - list: imperial-guard
+      id: armoured-fist-squad
+      title: Armoured Fist Squad (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: armoured-fist-squad
+      title: Armoured Fist Squad (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: armoured-fist-squad
+      title: Armoured Fist Squad (3rd ed. rulebook list)
+    - list: armoured-company-ca2002
+      id: armoured-fist-squad
+      title: Armoured Fist Squad (Chapter Approved 2002)
+    - list: savlar-chem-dogs
+      id: armoured-fist-squad
+      title: Armoured Fist Squad (Chapter Approved 2003)
+    - list: cityfight-guard-ca2003
+      id: armoured-fist-squad
+      title: Armoured Fist Squad (Chapter Approved 2003)
+    - list: armoured-company-ca2004
+      id: armoured-fist-squad
+      title: Armoured Fist Squad (Chapter Approved 2004)
+  - unit: Basilisk
+    versions:
+    - list: imperial-guard
+      id: basilisk
+      title: Basilisk (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: basilisk
+      title: Basilisk (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: basilisk
+      title: Basilisk (3rd ed. rulebook list)
+    - list: cityfight-guard-ca2003
+      id: basilisk
+      title: Basilisk (Chapter Approved 2003)
+    - list: armoured-company-ca2004
+      id: basilisk
+      title: Basilisk (Chapter Approved 2004)
+  - unit: Chimera
+    versions:
+    - list: imperial-guard
+      id: chimera
+      title: Chimera (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: chimera
+      title: Chimera (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: chimera
+      title: Chimera (3rd ed. rulebook list)
+    - list: steel-legion
+      id: chimera
+      title: Chimera (Codex Armageddon)
+    - list: armoured-company-ca2004
+      id: chimera
+      title: Chimera (Chapter Approved 2004)
+  - unit: Colonel Schaeffer's Last Chancers
+    versions:
+    - list: imperial-guard
+      id: last-chancers
+      title: Colonel Schaeffer's Last Chancers (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: last-chancers
+      title: Colonel Schaeffer's Last Chancers (Codex Imperial Guard 1999)
+    - list: steel-legion
+      id: last-chancers
+      title: Colonel Schaeffer's Last Chancers (Codex Armageddon)
+  - unit: Command Platoon
+    versions:
+    - list: imperial-guard
+      id: command-platoon
+      title: Command Platoon (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: command-platoon
+      title: Command Platoon (Codex Imperial Guard 1999)
+    - list: steel-legion
+      id: command-platoon
+      title: Command Platoon (Codex Armageddon)
+    - list: cadian-shock-troops
+      id: command-platoon
+      title: Command Platoon (Codex Eye of Terror)
+  - unit: Commissar
+    versions:
+    - list: imperial-guard
+      id: commissar
+      title: Commissar (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: commissar
+      title: Commissar (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: commissar
+      title: Commissar (3rd ed. rulebook list)
+    - list: catachans
+      id: commissar
+      title: Commissar (Codex Catachans)
+    - list: armageddon-ork-hunters
+      id: commissar
+      title: Commissar (Chapter Approved 2003)
+    - list: death-korps-of-krieg-ca2003
+      id: commissar
+      title: Commissar (Chapter Approved 2003)
+    - list: savlar-chem-dogs
+      id: commissar
+      title: Commissar (Chapter Approved 2003)
+    - list: elysian-drop-troops-ca2003
+      id: commissar
+      title: Commissar (Chapter Approved 2003)
+    - list: cityfight-guard-ca2003
+      id: commissar
+      title: Commissar (Chapter Approved 2003)
+  - unit: Commissar Yarrick
+    versions:
+    - list: imperial-guard
+      id: yarrick
+      title: Commissar Yarrick (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: yarrick
+      title: Commissar Yarrick (Codex Imperial Guard 1999)
+  - unit: Destroyer Tank Hunter
+    versions:
+    - list: armoured-company-ca2002
+      id: destroyer-tank-hunter
+      title: Destroyer Tank Hunter (Chapter Approved 2002)
+    - list: armoured-company-ca2004
+      id: destroyer-tank-hunter
+      title: Destroyer Tank Hunter (Chapter Approved 2004)
+  - unit: Fire Support Heavy Weapons Squad
+    versions:
+    - list: catachans
+      id: deathworld-fire-support-squad
+      title: Fire Support Heavy Weapons Squad (Codex Catachans)
+    - list: armageddon-ork-hunters
+      id: ork-hunters-fire-support-squad
+      title: Fire Support Heavy Weapons Squad (Chapter Approved 2003)
+  - unit: Fire Support Squad
+    versions:
+    - list: imperial-guard
+      id: fire-support-squad
+      title: Fire Support Squad (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: fire-support-squad
+      title: Fire Support Squad (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: fire-support-squad
+      title: Fire Support Squad (3rd ed. rulebook list)
+    - list: steel-legion
+      id: fire-support-squad
+      title: Fire Support Squad (Codex Armageddon)
+  - unit: Griffon
+    versions:
+    - list: imperial-guard-3e
+      id: griffon
+      title: Griffon (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: griffon
+      title: Griffon (3rd ed. rulebook list)
+    - list: cityfight-guard-ca2003
+      id: griffon
+      title: Griffon (Chapter Approved 2003)
+    - list: armoured-company-ca2004
+      id: griffon
+      title: Griffon (Chapter Approved 2004)
+  - unit: Hardened Veterans
+    versions:
+    - list: imperial-guard
+      id: hardened-veterans
+      title: Hardened Veterans (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: hardened-veterans
+      title: Hardened Veterans (Codex Imperial Guard 1999)
+    - list: steel-legion
+      id: hardened-veterans
+      title: Hardened Veterans (Codex Armageddon)
+  - unit: Hellhound
+    versions:
+    - list: imperial-guard
+      id: hellhound
+      title: Hellhound (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: hellhound
+      title: Hellhound (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: hellhound
+      title: Hellhound (3rd ed. rulebook list)
+    - list: armoured-company-ca2004
+      id: hellhound
+      title: Hellhound (Chapter Approved 2004)
+  - unit: Infantry Platoon
+    versions:
+    - list: imperial-guard
+      id: infantry-platoon
+      title: Infantry Platoon (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: infantry-platoon
+      title: Infantry Platoon (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: infantry-platoon
+      title: Infantry Platoon (3rd ed. rulebook list)
+    - list: steel-legion
+      id: infantry-platoon
+      title: Infantry Platoon (Codex Armageddon)
+    - list: cadian-shock-troops
+      id: infantry-platoon
+      title: Infantry Platoon (Codex Eye of Terror)
+  - unit: Infantry Squad
+    versions:
+    - list: imperial-guard
+      id: infantry-squad
+      title: Infantry Squad (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: infantry-squad
+      title: Infantry Squad (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: infantry-squad
+      title: Infantry Squad (3rd ed. rulebook list)
+    - list: steel-legion
+      id: infantry-squad
+      title: Infantry Squad (Codex Armageddon)
+    - list: savlar-chem-dogs
+      id: infantry-squad
+      title: Infantry Squad (Chapter Approved 2003)
+    - list: elysian-drop-troops-ca2003
+      id: infantry-squad
+      title: Infantry Squad (Chapter Approved 2003)
+  - unit: Leman Russ Battle Tank
+    versions:
+    - list: imperial-guard
+      id: leman-russ
+      title: Leman Russ Battle Tank (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: leman-russ
+      title: Leman Russ Battle Tank (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: leman-russ
+      title: Leman Russ Battle Tank (3rd ed. rulebook list)
+    - list: cityfight-guard-ca2003
+      id: leman-russ
+      title: Leman Russ Battle Tank (Chapter Approved 2003)
+    - list: armoured-company-ca2004
+      id: leman-russ
+      title: Leman Russ Battle Tank (Chapter Approved 2004)
+  - unit: Leman Russ Conqueror
+    versions:
+    - list: armoured-company-ca2002
+      id: leman-russ-conqueror
+      title: Leman Russ Conqueror (Chapter Approved 2002)
+    - list: armoured-company-ca2004
+      id: leman-russ-conqueror
+      title: Leman Russ Conqueror (Chapter Approved 2004)
+  - unit: Leman Russ Demolisher
+    versions:
+    - list: imperial-guard
+      id: leman-russ-demolisher
+      title: Leman Russ Demolisher (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: leman-russ-demolisher
+      title: Leman Russ Demolisher (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: leman-russ-demolisher
+      title: Leman Russ Demolisher (3rd ed. rulebook list)
+    - list: armoured-company-ca2002
+      id: leman-russ-demolisher
+      title: Leman Russ Demolisher (Chapter Approved 2002)
+    - list: cityfight-guard-ca2003
+      id: leman-russ-demolisher
+      title: Leman Russ Demolisher (Chapter Approved 2003)
+    - list: armoured-company-ca2004
+      id: leman-russ-demolisher
+      title: Leman Russ Demolisher (Chapter Approved 2004)
+  - unit: Leman Russ Exterminator
+    versions:
+    - list: imperial-guard-3e
+      id: leman-russ-exterminator
+      title: Leman Russ Exterminator (Codex Imperial Guard 1999)
+    - list: cityfight-guard-ca2003
+      id: leman-russ-exterminator
+      title: Leman Russ Exterminator (Chapter Approved 2003)
+    - list: armoured-company-ca2004
+      id: leman-russ-exterminator
+      title: Leman Russ Exterminator (Chapter Approved 2004)
+  - unit: Leman Russ Vanquisher
+    versions:
+    - list: imperial-guard-3e
+      id: leman-russ-vanquisher
+      title: Leman Russ Vanquisher (Codex Imperial Guard 1999)
+    - list: armoured-company-ca2002
+      id: leman-russ-vanquisher
+      title: Leman Russ Vanquisher (Chapter Approved 2002)
+    - list: armoured-company-ca2004
+      id: leman-russ-vanquisher
+      title: Leman Russ Vanquisher (Chapter Approved 2004)
+  - unit: Mortar Heavy Weapons Squad
+    versions:
+    - list: catachans
+      id: deathworld-mortar-squad
+      title: Mortar Heavy Weapons Squad (Codex Catachans)
+    - list: armageddon-ork-hunters
+      id: ork-hunters-mortar-squad
+      title: Mortar Heavy Weapons Squad (Chapter Approved 2003)
+  - unit: Mortar Support Squad
+    versions:
+    - list: imperial-guard
+      id: mortar-squad
+      title: Mortar Support Squad (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: mortar-squad
+      title: Mortar Support Squad (Codex Imperial Guard 1999)
+    - list: steel-legion
+      id: mortar-squad
+      title: Mortar Support Squad (Codex Armageddon)
+  - unit: Ogryns
+    versions:
+    - list: imperial-guard
+      id: ogryns
+      title: Ogryns (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: ogryns
+      title: Ogryns (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: ogryns
+      title: Ogryns (3rd ed. rulebook list)
+    - list: steel-legion
+      id: ogryns
+      title: Ogryns (Codex Armageddon)
+    - list: catachans
+      id: ogryns
+      title: Ogryns (Codex Catachans)
+    - list: armageddon-ork-hunters
+      id: ogryns
+      title: Ogryns (Chapter Approved 2003)
+    - list: savlar-chem-dogs
+      id: ogryns
+      title: Ogryns (Chapter Approved 2003)
+  - unit: Ratling Squad
+    versions:
+    - list: imperial-guard
+      id: ratlings
+      title: Ratling Squad (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: ratlings
+      title: Ratling Squad (Codex Imperial Guard 1999)
+    - list: steel-legion
+      id: ratlings
+      title: Ratling Squad (Codex Armageddon)
+  - unit: Rough Rider Squadron
+    versions:
+    - list: imperial-guard
+      id: rough-rider-squadron
+      title: Rough Rider Squadron (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: rough-rider-squadron
+      title: Rough Rider Squadron (Codex Imperial Guard 1999)
+  - unit: Salamander Scout Vehicle
+    versions:
+    - list: armoured-company-ca2002
+      id: salamander-scout-vehicle
+      title: Salamander Scout Vehicle (Chapter Approved 2002)
+    - list: armoured-company-ca2004
+      id: salamander-scout-vehicle
+      title: Salamander Scout Vehicle (Chapter Approved 2004)
+  - unit: Sanctioned Psyker
+    versions:
+    - list: imperial-guard
+      id: sanctioned-psyker
+      title: Sanctioned Psyker (Codex Imperial Guard 2003)
+    - list: cadian-shock-troops
+      id: sanctioned-psyker
+      title: Sanctioned Psyker (Codex Eye of Terror)
+  - unit: Sentinel Squadron
+    versions:
+    - list: imperial-guard
+      id: sentinel-squadron
+      title: Sentinel Squadron (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: sentinel-squadron
+      title: Sentinel Squadron (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: sentinel-squadron
+      title: Sentinel Squadron (3rd ed. rulebook list)
+    - list: steel-legion
+      id: sentinel-squadron
+      title: Sentinel Squadron (Codex Armageddon)
+    - list: cadian-shock-troops
+      id: sentinel-squadron
+      title: Sentinel Squadron (Codex Eye of Terror)
+    - list: armoured-company-ca2004
+      id: sentinel-squadron
+      title: Sentinel Squadron (Chapter Approved 2004)
+  - unit: Storm Troopers
+    versions:
+    - list: imperial-guard
+      id: storm-troopers
+      title: Storm Troopers (Codex Imperial Guard 2003)
+    - list: imperial-guard-3e
+      id: storm-troopers
+      title: Storm Troopers (Codex Imperial Guard 1999)
+    - list: imperial-guard-rb3
+      id: storm-troopers
+      title: Storm Troopers (3rd ed. rulebook list)
+    - list: steel-legion
+      id: storm-troopers
+      title: Storm Troopers (Codex Armageddon)
+    - list: armoured-company-ca2002
+      id: storm-troopers
+      title: Storm Troopers (Chapter Approved 2002)
+    - list: elysian-drop-troops-ca2003
+      id: storm-troopers
+      title: Storm Troopers (Chapter Approved 2003)
+    - list: armoured-company-ca2004
+      id: storm-troopers
+      title: Storm Troopers (Chapter Approved 2004)
+  - unit: Tank Ace
+    versions:
+    - list: armoured-company-ca2002
+      id: tank-ace
+      title: Tank Ace (Chapter Approved 2002)
+    - list: armoured-company-ca2004
+      id: tank-ace
+      title: Tank Ace (Chapter Approved 2004)
+  inquisition:
+  - unit: Adepta Sororitas Heroine
+    versions:
+    - list: witch-hunters
+      id: adepta-sororitas-heroine
+      title: Adepta Sororitas Heroine (Codex Witch Hunters)
+    - list: sisters-of-battle-rb3
+      id: adepta-sororitas-heroine
+      title: Adepta Sororitas Heroine (3rd ed. rulebook list (Sisters of Battle))
+  - unit: Battle Sisters Squad
+    versions:
+    - list: witch-hunters
+      id: battle-sisters-squad
+      title: Battle Sisters Squad (Codex Witch Hunters)
+    - list: sisters-of-battle-rb3
+      id: battle-sisters-squad
+      title: Battle Sisters Squad (3rd ed. rulebook list (Sisters of Battle))
+    - list: sisters-of-battle-ca2002
+      id: mounted-battle-sisters-squad
+      title: Battle Sisters Squad (Chapter Approved 2002)
+    - list: sisters-of-battle-ca2002
+      id: battle-sisters-squad
+      title: Battle Sisters Squad (Chapter Approved 2002)
+  - unit: Callidus Assassin
+    versions:
+    - list: assassins
+      id: callidus-assassin
+      title: Callidus Assassin (Codex Assassins)
+    - list: heroes-of-the-imperium-rb3
+      id: callidus-assassin
+      title: Callidus Assassin (3rd ed. rulebook list (Heroes of the Imperium))
+  - unit: Celestian Bodyguard
+    versions:
+    - list: sisters-of-battle-rb3
+      id: celestian-bodyguard
+      title: Celestian Bodyguard (3rd ed. rulebook list (Sisters of Battle))
+    - list: sisters-of-battle-ca2002
+      id: celestian-bodyguard
+      title: Celestian Bodyguard (Chapter Approved 2002)
+  - unit: Celestian Squad
+    versions:
+    - list: witch-hunters
+      id: celestian-squad
+      title: Celestian Squad (Codex Witch Hunters)
+    - list: sisters-of-battle-rb3
+      id: celestian-squad
+      title: Celestian Squad (3rd ed. rulebook list (Sisters of Battle))
+    - list: sisters-of-battle-ca2002
+      id: celestian-squad
+      title: Celestian Squad (Chapter Approved 2002)
+  - unit: Chimera
+    versions:
+    - list: daemonhunters
+      id: chimera
+      title: Chimera (Codex Daemonhunters)
+    - list: witch-hunters
+      id: chimera
+      title: Chimera (Codex Witch Hunters)
+  - unit: Culexus Assassin
+    versions:
+    - list: assassins
+      id: culexus-assassin
+      title: Culexus Assassin (Codex Assassins)
+    - list: heroes-of-the-imperium-rb3
+      id: culexus-assassin
+      title: Culexus Assassin (3rd ed. rulebook list (Heroes of the Imperium))
+  - unit: Death-Cult Assassins
+    versions:
+    - list: daemonhunters
+      id: death-cult-assassins
+      title: Death-Cult Assassins (Codex Daemonhunters)
+    - list: witch-hunters
+      id: death-cult-assassins
+      title: Death-Cult Assassins (Codex Witch Hunters)
+  - unit: Dominion Squad
+    versions:
+    - list: witch-hunters
+      id: dominion-squad
+      title: Dominion Squad (Codex Witch Hunters)
+    - list: sisters-of-battle-ca2002
+      id: dominion-squad
+      title: Dominion Squad (Chapter Approved 2002)
+  - unit: Eversor Assassin
+    versions:
+    - list: assassins
+      id: eversor-assassin
+      title: Eversor Assassin (Codex Assassins)
+    - list: heroes-of-the-imperium-rb3
+      id: eversor-assassin
+      title: Eversor Assassin (3rd ed. rulebook list (Heroes of the Imperium))
+  - unit: Exorcist
+    versions:
+    - list: witch-hunters
+      id: exorcist
+      title: Exorcist (Codex Witch Hunters)
+    - list: sisters-of-battle-ca2002
+      id: exorcist
+      title: Exorcist (Chapter Approved 2002)
+  - unit: Immolator
+    versions:
+    - list: witch-hunters
+      id: immolator
+      title: Immolator (Codex Witch Hunters)
+    - list: sisters-of-battle-rb3
+      id: immolator
+      title: Immolator (3rd ed. rulebook list (Sisters of Battle))
+    - list: sisters-of-battle-ca2002
+      id: immolator
+      title: Immolator (Chapter Approved 2002)
+  - unit: Inquisitor's Retinue (Henchmen)
+    versions:
+    - list: daemonhunters
+      id: inquisitorial-retinue
+      title: Inquisitor's Retinue (Henchmen) (Codex Daemonhunters)
+    - list: witch-hunters
+      id: inquisitorial-retinue
+      title: Inquisitor's Retinue (Henchmen) (Codex Witch Hunters)
+  - unit: Land Raider (transport)
+    versions:
+    - list: daemonhunters
+      id: land-raider
+      title: Land Raider (transport) (Codex Daemonhunters)
+    - list: witch-hunters
+      id: land-raider
+      title: Land Raider (transport) (Codex Witch Hunters)
+  - unit: Officio Assassinorum Operative
+    versions:
+    - list: daemonhunters
+      id: officio-assassinorum-operative
+      title: Officio Assassinorum Operative (Codex Daemonhunters)
+    - list: witch-hunters
+      id: officio-assassinorum-operative
+      title: Officio Assassinorum Operative (Codex Witch Hunters)
+  - unit: Orbital Strike
+    versions:
+    - list: daemonhunters
+      id: orbital-strike
+      title: Orbital Strike (Codex Daemonhunters)
+    - list: witch-hunters
+      id: orbital-strike
+      title: Orbital Strike (Codex Witch Hunters)
+  - unit: Retributor Squad
+    versions:
+    - list: witch-hunters
+      id: retributor-squad
+      title: Retributor Squad (Codex Witch Hunters)
+    - list: sisters-of-battle-rb3
+      id: retributor-squad
+      title: Retributor Squad (3rd ed. rulebook list (Sisters of Battle))
+    - list: sisters-of-battle-ca2002
+      id: retributor-squad
+      title: Retributor Squad (Chapter Approved 2002)
+  - unit: Rhino
+    versions:
+    - list: daemonhunters
+      id: rhino
+      title: Rhino (Codex Daemonhunters)
+    - list: witch-hunters
+      id: rhino
+      title: Rhino (Codex Witch Hunters)
+    - list: sisters-of-battle-rb3
+      id: rhino
+      title: Rhino (3rd ed. rulebook list (Sisters of Battle))
+    - list: sisters-of-battle-ca2002
+      id: rhino
+      title: Rhino (Chapter Approved 2002)
+  - unit: Seraphim Squad
+    versions:
+    - list: witch-hunters
+      id: seraphim-squad
+      title: Seraphim Squad (Codex Witch Hunters)
+    - list: sisters-of-battle-rb3
+      id: seraphim-squad
+      title: Seraphim Squad (3rd ed. rulebook list (Sisters of Battle))
+    - list: sisters-of-battle-ca2002
+      id: seraphim-squad
+      title: Seraphim Squad (Chapter Approved 2002)
+  - unit: Vindicare Assassin
+    versions:
+    - list: assassins
+      id: vindicare-assassin
+      title: Vindicare Assassin (Codex Assassins)
+    - list: heroes-of-the-imperium-rb3
+      id: vindicare-assassin
+      title: Vindicare Assassin (3rd ed. rulebook list (Heroes of the Imperium))
+  necrons:
+  - unit: Necron Lord
+    versions:
+    - list: necrons
+      id: necron-lord
+      title: Necron Lord (Codex Necrons)
+    - list: necrons-ca2002
+      id: necron-lord
+      title: Necron Lord (Chapter Approved 2002)
+  orks:
+  - unit: '''Ard Boyz'
+    versions:
+    - list: orks
+      id: ard-boyz
+      title: '''Ard Boyz (Codex Orks 3rd ed.)'
+    - list: orks-rb3
+      id: ard-boyz
+      title: '''Ard Boyz (3rd ed. rulebook list)'
+    - list: speed-freeks
+      id: ard-boyz
+      title: '''Ard Boyz (Codex Armageddon)'
+  - unit: Battlewagon
+    versions:
+    - list: orks
+      id: battlewagon
+      title: Battlewagon (Codex Orks 3rd ed.)
+    - list: speed-freeks
+      id: battlewagon
+      title: Battlewagon (Codex Armageddon)
+    - list: orks-4e
+      id: battlewagon
+      title: Battlewagon (Codex Orks 4th ed.)
+  - unit: Big Gunz Battery
+    versions:
+    - list: orks
+      id: big-gunz-battery
+      title: Big Gunz Battery (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: big-gunz-battery
+      title: Big Gunz Battery (3rd ed. rulebook list)
+  - unit: Big Mek
+    versions:
+    - list: orks
+      id: big-mek
+      title: Big Mek (Codex Orks 3rd ed.)
+    - list: speed-freeks
+      id: big-mek
+      title: Big Mek (Codex Armageddon)
+    - list: orks-4e
+      id: big-mek
+      title: Big Mek (Codex Orks 4th ed.)
+  - unit: Big Mek's Bodyguard
+    versions:
+    - list: orks
+      id: big-mek-bodyguard
+      title: Big Mek's Bodyguard (Codex Orks 3rd ed.)
+    - list: speed-freeks
+      id: big-mek-bodyguard
+      title: Big Mek's Bodyguard (Codex Armageddon)
+  - unit: Boarboyz
+    versions:
+    - list: orks-rb3
+      id: boarboyz
+      title: Boarboyz (3rd ed. rulebook list)
+    - list: feral-orks
+      id: boarboyz
+      title: Boarboyz (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: boarboyz
+      title: Boarboyz (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: boarboyz
+      title: Boarboyz (Chapter Approved 2004)
+  - unit: Brutes
+    versions:
+    - list: feral-orks
+      id: brutes
+      title: Brutes (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: brutes
+      title: Brutes (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: brutes
+      title: Brutes (Chapter Approved 2004)
+  - unit: Burna Boyz
+    versions:
+    - list: orks
+      id: burna-boyz
+      title: Burna Boyz (Codex Orks 3rd ed.)
+    - list: speed-freeks
+      id: burna-boyz
+      title: Burna Boyz (Codex Armageddon)
+    - list: orks-4e
+      id: burna-boyz
+      title: Burna Boyz (Codex Orks 4th ed.)
+  - unit: Flash Gitz
+    versions:
+    - list: orks
+      id: flash-gitz
+      title: Flash Gitz (Codex Orks 3rd ed.)
+    - list: orks-4e
+      id: flash-gitz
+      title: Flash Gitz (Codex Orks 4th ed.)
+  - unit: Gretchin Mobz
+    versions:
+    - list: orks
+      id: gretchin-mob
+      title: Gretchin Mobz (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: gretchin-mob
+      title: Gretchin Mobz (3rd ed. rulebook list)
+    - list: feral-orks
+      id: gretchin-mob
+      title: Gretchin Mobz (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: gretchin-mob
+      title: Gretchin Mobz (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: gretchin-mob
+      title: Gretchin Mobz (Chapter Approved 2004)
+  - unit: Herda
+    versions:
+    - list: feral-orks
+      id: herda
+      title: Herda (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: herda
+      title: Herda (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: herda
+      title: Herda (Chapter Approved 2004)
+  - unit: Huntas
+    versions:
+    - list: feral-orks
+      id: huntas
+      title: Huntas (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: huntas
+      title: Huntas (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: huntas
+      title: Huntas (Chapter Approved 2004)
+  - unit: Junkas
+    versions:
+    - list: feral-orks
+      id: junkas
+      title: Junkas (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: junkas
+      title: Junkas (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: junkas
+      title: Junkas (Chapter Approved 2004)
+  - unit: Junkatrukk
+    versions:
+    - list: feral-orks
+      id: junkatrukk
+      title: Junkatrukk (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: junkatrukk
+      title: Junkatrukk (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: junkatrukk
+      title: Junkatrukk (Chapter Approved 2004)
+  - unit: Kommandos
+    versions:
+    - list: orks
+      id: kommandos
+      title: Kommandos (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: kommandos
+      title: Kommandos (3rd ed. rulebook list)
+    - list: orks-4e
+      id: kommandos
+      title: Kommandos (Codex Orks 4th ed.)
+  - unit: Lobba Battery
+    versions:
+    - list: feral-orks
+      id: lobba-battery
+      title: Lobba Battery (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: lobba-battery
+      title: Lobba Battery (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: lobba-battery
+      title: Lobba Battery (Chapter Approved 2004)
+  - unit: Lootas
+    versions:
+    - list: orks
+      id: lootas
+      title: Lootas (Codex Orks 3rd ed.)
+    - list: orks-4e
+      id: lootas
+      title: Lootas (Codex Orks 4th ed.)
+  - unit: Looted Vehicle
+    versions:
+    - list: orks
+      id: looted-vehicle
+      title: Looted Vehicle (Codex Orks 3rd ed.)
+    - list: speed-freeks
+      id: looted-vehicle
+      title: Looted Vehicle (Codex Armageddon)
+  - unit: Madboyz
+    versions:
+    - list: feral-orks
+      id: madboyz
+      title: Madboyz (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: madboyz
+      title: Madboyz (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: madboyz
+      title: Madboyz (Chapter Approved 2004)
+  - unit: Ork Dreadnought
+    versions:
+    - list: orks
+      id: ork-dreadnought
+      title: Ork Dreadnought (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: ork-dreadnought
+      title: Ork Dreadnought (3rd ed. rulebook list)
+  - unit: Shoota Boyz
+    versions:
+    - list: orks
+      id: shoota-boyz
+      title: Shoota Boyz (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: shoota-boyz
+      title: Shoota Boyz (3rd ed. rulebook list)
+  - unit: Skarboyz
+    versions:
+    - list: orks
+      id: skarboyz
+      title: Skarboyz (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: skarboyz
+      title: Skarboyz (3rd ed. rulebook list)
+    - list: speed-freeks
+      id: skarboyz
+      title: Skarboyz (Codex Armageddon)
+  - unit: Slugga Boyz
+    versions:
+    - list: orks
+      id: slugga-boyz
+      title: Slugga Boyz (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: slugga-boyz
+      title: Slugga Boyz (3rd ed. rulebook list)
+  - unit: Squiggoth
+    versions:
+    - list: feral-orks
+      id: squiggoth
+      title: Squiggoth (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: squiggoth
+      title: Squiggoth (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: squiggoth
+      title: Squiggoth (Chapter Approved 2004)
+  - unit: Stikk Bommas
+    versions:
+    - list: orks
+      id: stikk-bommas
+      title: Stikk Bommas (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: stikk-bommas
+      title: Stikk Bommas (3rd ed. rulebook list)
+    - list: feral-orks
+      id: stikk-bommas
+      title: Stikk Bommas (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: stikk-bommas
+      title: Stikk Bommas (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: stikk-bommas
+      title: Stikk Bommas (Chapter Approved 2004)
+  - unit: Stormboyz
+    versions:
+    - list: orks
+      id: stormboyz
+      title: Stormboyz (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: stormboyz
+      title: Stormboyz (3rd ed. rulebook list)
+    - list: speed-freeks
+      id: stormboyz
+      title: Stormboyz (Codex Armageddon)
+    - list: orks-4e
+      id: stormboyz
+      title: Stormboyz (Codex Orks 4th ed.)
+  - unit: Tankbustas
+    versions:
+    - list: orks
+      id: tankbustas
+      title: Tankbustas (Codex Orks 3rd ed.)
+    - list: speed-freeks
+      id: tankbustas
+      title: Tankbustas (Codex Armageddon)
+    - list: orks-4e
+      id: tankbustas
+      title: Tankbustas (Codex Orks 4th ed.)
+  - unit: Trappas
+    versions:
+    - list: feral-orks
+      id: trappas
+      title: Trappas (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: trappas
+      title: Trappas (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: trappas
+      title: Trappas (Chapter Approved 2004)
+  - unit: Trukk Boyz
+    versions:
+    - list: orks
+      id: trukk-boyz
+      title: Trukk Boyz (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: trukk-boyz
+      title: Trukk Boyz (3rd ed. rulebook list)
+    - list: speed-freeks
+      id: trukk-boyz
+      title: Trukk Boyz (Codex Armageddon)
+  - unit: Warbike Squadron
+    versions:
+    - list: orks
+      id: warbike-squadron
+      title: Warbike Squadron (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: warbike-squadron
+      title: Warbike Squadron (3rd ed. rulebook list)
+    - list: speed-freeks
+      id: warbike-squadron
+      title: Warbike Squadron (Codex Armageddon)
+  - unit: Warboss
+    versions:
+    - list: orks
+      id: warboss
+      title: Warboss (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: warboss
+      title: Warboss (3rd ed. rulebook list)
+    - list: speed-freeks
+      id: warboss
+      title: Warboss (Codex Armageddon)
+    - list: feral-orks
+      id: warboss
+      title: Warboss (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: warboss
+      title: Warboss (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: warboss
+      title: Warboss (Chapter Approved 2004)
+    - list: orks-4e
+      id: warboss
+      title: Warboss (Codex Orks 4th ed.)
+  - unit: Warboss's Bodyguard
+    versions:
+    - list: orks
+      id: warboss-bodyguard
+      title: Warboss's Bodyguard (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: warboss-bodyguard
+      title: Warboss's Bodyguard (3rd ed. rulebook list)
+    - list: speed-freeks
+      id: warboss-bodyguard
+      title: Warboss's Bodyguard (Codex Armageddon)
+    - list: feral-orks
+      id: warboss-bodyguard
+      title: Warboss's Bodyguard (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: warboss-bodyguard
+      title: Warboss's Bodyguard (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: warboss-bodyguard
+      title: Warboss's Bodyguard (Chapter Approved 2004)
+  - unit: Warbuggies/Wartraks
+    versions:
+    - list: orks
+      id: warbuggies-wartraks
+      title: Warbuggies/Wartraks (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: warbuggies-wartraks
+      title: Warbuggies/Wartraks (3rd ed. rulebook list)
+    - list: speed-freeks
+      id: warbuggies-wartraks
+      title: Warbuggies/Wartraks (Codex Armageddon)
+  - unit: Wartrukk
+    versions:
+    - list: orks
+      id: wartrukk
+      title: Wartrukk (Codex Orks 3rd ed.)
+    - list: orks-rb3
+      id: wartrukk
+      title: Wartrukk (3rd ed. rulebook list)
+    - list: speed-freeks
+      id: wartrukk
+      title: Wartrukk (Codex Armageddon)
+  - unit: Weirdboy
+    versions:
+    - list: orks-rb3
+      id: weirdboy
+      title: Weirdboy (3rd ed. rulebook list)
+    - list: orks-4e
+      id: weirdboy
+      title: Weirdboy (Codex Orks 4th ed.)
+  - unit: Wildboyz
+    versions:
+    - list: feral-orks
+      id: wildboyz
+      title: Wildboyz (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: wildboyz
+      title: Wildboyz (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: wildboyz
+      title: Wildboyz (Chapter Approved 2004)
+  - unit: Wyrdboy
+    versions:
+    - list: feral-orks
+      id: wyrdboy
+      title: Wyrdboy (Chapter Approved Feral Orks list)
+    - list: feral-orks-ca2003
+      id: wyrdboy
+      title: Wyrdboy (Chapter Approved 2003)
+    - list: feral-orks-ca2004
+      id: wyrdboy
+      title: Wyrdboy (Chapter Approved 2004)
+  space-marines:
+  - unit: Assault Squad
+    versions:
+    - list: space-marines
+      id: assault-squad
+      title: Assault Squad (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: assault-squad
+      title: Assault Squad (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: assault-squad
+      title: Assault Squad (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: assault-squad
+      title: Assault Squad (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: assault-squad
+      title: Assault Squad (Codex Dark Angels 4th ed.)
+    - list: blood-angels-4e
+      id: assault-squad
+      title: Assault Squad (Codex Blood Angels 2007)
+  - unit: Attack Bike Squadron
+    versions:
+    - list: space-marines
+      id: attack-bike-squadron
+      title: Attack Bike Squadron (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: attack-bike-squadron
+      title: Attack Bike Squadron (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: attack-bike-squadron
+      title: Attack Bike Squadron (3rd ed. rulebook list)
+    - list: black-templars-4e
+      id: attack-bike-squadron
+      title: Attack Bike Squadron (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: attack-bike-squadron
+      title: Attack Bike Squadron (Codex Blood Angels 2007)
+  - unit: Bike Squadron
+    versions:
+    - list: space-marines
+      id: bike-squadron
+      title: Bike Squadron (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: bike-squadron
+      title: Bike Squadron (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: bike-squadron
+      title: Bike Squadron (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: bike-squadron
+      title: Bike Squadron (Chapter Approved 2004)
+    - list: blood-angels-4e
+      id: bike-squadron
+      title: Bike Squadron (Codex Blood Angels 2007)
+  - unit: Black Templars Assault Squad
+    versions:
+    - list: black-templars
+      id: black-templars-assault-squad
+      title: Black Templars Assault Squad (Codex Armageddon)
+    - list: black-templars-4e
+      id: assault-squad
+      title: Black Templars Assault Squad (Codex Black Templars 4th ed.)
+  - unit: Black Templars Bike Squadron
+    versions:
+    - list: black-templars
+      id: black-templars-bike-squadron
+      title: Black Templars Bike Squadron (Codex Armageddon)
+    - list: black-templars-4e
+      id: bike-squadron
+      title: Black Templars Bike Squadron (Codex Black Templars 4th ed.)
+  - unit: Blood Angels Rhino
+    versions:
+    - list: blood-angels
+      id: rhino
+      title: Blood Angels Rhino (Codex Blood Angels)
+    - list: blood-angels-4e
+      id: rhino
+      title: Blood Angels Rhino (Codex Blood Angels 2007)
+  - unit: Brother Corbulo
+    versions:
+    - list: blood-angels
+      id: corbulo
+      title: Brother Corbulo (Codex Blood Angels)
+    - list: blood-angels-4e
+      id: corbulo
+      title: Brother Corbulo (Codex Blood Angels 2007)
+  - unit: Chaplain
+    versions:
+    - list: cursed-founding
+      id: chaplain
+      title: Chaplain (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: chaplain
+      title: Chaplain (Codex Dark Angels 4th ed.)
+    - list: blood-angels-4e
+      id: chaplain
+      title: Chaplain (Codex Blood Angels 2007)
+  - unit: Chaplain Xavier
+    versions:
+    - list: space-marines-3e
+      id: chaplain-xavier
+      title: Chaplain Xavier (Codex Space Marines 3rd ed.)
+    - list: salamanders
+      id: chaplain-xavier
+      title: Chaplain Xavier (Codex Armageddon)
+  - unit: Chapter Chaplain
+    versions:
+    - list: space-marines
+      id: chaplain
+      title: Chapter Chaplain (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: chaplain
+      title: Chapter Chaplain (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: chaplain
+      title: Chapter Chaplain (3rd ed. rulebook list)
+    - list: black-templars
+      id: chaplain
+      title: Chapter Chaplain (Codex Armageddon)
+    - list: salamanders
+      id: chaplain
+      title: Chapter Chaplain (Codex Armageddon)
+  - unit: Chapter Librarian
+    versions:
+    - list: space-marines
+      id: librarian
+      title: Chapter Librarian (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: librarian
+      title: Chapter Librarian (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: librarian
+      title: Chapter Librarian (3rd ed. rulebook list)
+    - list: salamanders
+      id: librarian
+      title: Chapter Librarian (Codex Armageddon)
+  - unit: Command Squad
+    versions:
+    - list: space-marines
+      id: command-squad
+      title: Command Squad (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: command-squad
+      title: Command Squad (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: command-squad
+      title: Command Squad (3rd ed. rulebook list)
+    - list: black-templars
+      id: command-squad
+      title: Command Squad (Codex Armageddon)
+    - list: cursed-founding
+      id: command-squad
+      title: Command Squad (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: command-squad
+      title: Command Squad (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: command-squad
+      title: Command Squad (Codex Black Templars 4th ed.)
+  - unit: Commander
+    versions:
+    - list: space-marines
+      id: commander
+      title: Commander (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: commander
+      title: Commander (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: commander
+      title: Commander (3rd ed. rulebook list)
+    - list: black-templars-4e
+      id: commander
+      title: Commander (Codex Black Templars 4th ed.)
+  - unit: Dark Angels Command Squad
+    versions:
+    - list: dark-angels
+      id: command-squad
+      title: Dark Angels Command Squad (Codex Dark Angels)
+    - list: dark-angels-update
+      id: command-squad
+      title: Dark Angels Command Squad (Chapter Approved update)
+  - unit: Dark Angels Hero
+    versions:
+    - list: dark-angels
+      id: dark-angels-hero
+      title: Dark Angels Hero (Codex Dark Angels)
+    - list: dark-angels-update
+      id: dark-angels-hero
+      title: Dark Angels Hero (Chapter Approved update)
+  - unit: Dark Angels Librarian
+    versions:
+    - list: dark-angels
+      id: dark-angels-librarian
+      title: Dark Angels Librarian (Codex Dark Angels)
+    - list: dark-angels-update
+      id: dark-angels-librarian
+      title: Dark Angels Librarian (Chapter Approved update)
+  - unit: Dark Angels Tactical Squad
+    versions:
+    - list: dark-angels
+      id: tactical-squad
+      title: Dark Angels Tactical Squad (Codex Dark Angels)
+    - list: dark-angels-update
+      id: tactical-squad
+      title: Dark Angels Tactical Squad (Chapter Approved update)
+  - unit: Death Company
+    versions:
+    - list: blood-angels
+      id: death-company
+      title: Death Company (Codex Blood Angels)
+    - list: blood-angels-4e
+      id: death-company
+      title: Death Company (Codex Blood Angels 2007)
+  - unit: Deathwing Terminator Squad
+    versions:
+    - list: dark-angels
+      id: deathwing-terminator-squad
+      title: Deathwing Terminator Squad (Codex Dark Angels)
+    - list: dark-angels-update
+      id: deathwing-terminator-squad
+      title: Deathwing Terminator Squad (Chapter Approved update)
+    - list: dark-angels-4e
+      id: deathwing-terminator-squad
+      title: Deathwing Terminator Squad (Codex Dark Angels 4th ed.)
+  - unit: Devastator Squad
+    versions:
+    - list: space-marines
+      id: devastator-squad
+      title: Devastator Squad (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: devastator-squad
+      title: Devastator Squad (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: devastator-squad
+      title: Devastator Squad (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: devastator-squad
+      title: Devastator Squad (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: devastator-squad
+      title: Devastator Squad (Codex Dark Angels 4th ed.)
+    - list: blood-angels-4e
+      id: devastator-squad
+      title: Devastator Squad (Codex Blood Angels 2007)
+  - unit: Dreadnought
+    versions:
+    - list: space-marines
+      id: dreadnought
+      title: Dreadnought (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: dreadnought
+      title: Dreadnought (Codex Space Marines 3rd ed.)
+    - list: space-wolves
+      id: dreadnought
+      title: Dreadnought (Codex Space Wolves)
+    - list: space-marines-rb3
+      id: dreadnought
+      title: Dreadnought (3rd ed. rulebook list)
+    - list: blood-angels
+      id: dreadnought
+      title: Dreadnought (Codex Blood Angels)
+    - list: cursed-founding
+      id: dreadnought
+      title: Dreadnought (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: dreadnought
+      title: Dreadnought (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: dreadnought
+      title: Dreadnought (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: dreadnought
+      title: Dreadnought (Codex Blood Angels 2007)
+  - unit: Drop Pod
+    versions:
+    - list: space-marines
+      id: drop-pod
+      title: Drop Pod (Codex Space Marines 4th ed.)
+    - list: dark-angels-4e
+      id: drop-pod
+      title: Drop Pod (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: drop-pod
+      title: Drop Pod (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: drop-pod
+      title: Drop Pod (Codex Blood Angels 2007)
+  - unit: Emperor's Champion
+    versions:
+    - list: space-marines-3e
+      id: emperors-champion
+      title: Emperor's Champion (Codex Space Marines 3rd ed.)
+    - list: black-templars
+      id: emperors-champion
+      title: Emperor's Champion (Codex Armageddon)
+  - unit: Ezekiel
+    versions:
+    - list: dark-angels
+      id: ezekiel
+      title: Ezekiel (Codex Dark Angels)
+    - list: dark-angels-4e
+      id: ezekiel
+      title: Ezekiel (Codex Dark Angels 4th ed.)
+  - unit: '''Furioso'' Dreadnought'
+    versions:
+    - list: blood-angels
+      id: furioso-dreadnought
+      title: '''Furioso'' Dreadnought (Codex Blood Angels)'
+    - list: blood-angels-4e
+      id: furioso-dreadnought
+      title: Furioso Dreadnought (Codex Blood Angels 2007)
+  - unit: Interrogator-Chaplain
+    versions:
+    - list: dark-angels
+      id: interrogator-chaplain
+      title: Interrogator-Chaplain (Codex Dark Angels)
+    - list: dark-angels-update
+      id: interrogator-chaplain
+      title: Interrogator-Chaplain (Chapter Approved update)
+    - list: dark-angels-4e
+      id: interrogator-chaplain
+      title: Interrogator-Chaplain (Codex Dark Angels 4th ed.)
+  - unit: Land Raider
+    versions:
+    - list: space-marines
+      id: land-raider
+      title: Land Raider (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: land-raider
+      title: Land Raider (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: land-raider
+      title: Land Raider (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: land-raider
+      title: Land Raider (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: land-raider
+      title: Land Raider (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: land-raider
+      title: Land Raider (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: land-raider
+      title: Land Raider (Codex Blood Angels 2007)
+  - unit: Land Raider Crusader
+    versions:
+    - list: space-marines
+      id: land-raider-crusader
+      title: Land Raider Crusader (Codex Space Marines 4th ed.)
+    - list: black-templars
+      id: land-raider-crusader
+      title: Land Raider Crusader (Codex Armageddon)
+    - list: salamanders
+      id: land-raider-crusader
+      title: Land Raider Crusader (Codex Armageddon)
+    - list: dark-angels-4e
+      id: land-raider-crusader
+      title: Land Raider Crusader (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: land-raider-crusader
+      title: Land Raider Crusader (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: land-raider-crusader
+      title: Land Raider Crusader (Codex Blood Angels 2007)
+  - unit: Land Speeder Squadron
+    versions:
+    - list: space-marines
+      id: land-speeder-squadron
+      title: Land Speeder Squadron (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: land-speeder-squadron
+      title: Land Speeder Squadron (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: land-speeder-squadron
+      title: Land Speeder Squadron (3rd ed. rulebook list)
+    - list: salamanders
+      id: land-speeder-squadron
+      title: Land Speeder Squadron (Codex Armageddon)
+    - list: black-templars-4e
+      id: land-speeder-squadron
+      title: Land Speeder Squadron (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: land-speeder-squadron
+      title: Land Speeder Squadron (Codex Blood Angels 2007)
+  - unit: Land Speeder Tornado
+    versions:
+    - list: space-marines-3e
+      id: land-speeder-tornado
+      title: Land Speeder Tornado (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: land-speeder-tornado
+      title: Land Speeder Tornado (3rd ed. rulebook list)
+    - list: salamanders
+      id: land-speeder-tornado
+      title: Land Speeder Tornado (Codex Armageddon)
+  - unit: Land Speeder Typhoon
+    versions:
+    - list: space-marines-3e
+      id: land-speeder-typhoon
+      title: Land Speeder Typhoon (Codex Space Marines 3rd ed.)
+    - list: salamanders
+      id: land-speeder-typhoon
+      title: Land Speeder Typhoon (Codex Armageddon)
+  - unit: Librarian
+    versions:
+    - list: cursed-founding
+      id: librarian
+      title: Librarian (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: librarian
+      title: Librarian (Codex Dark Angels 4th ed.)
+    - list: blood-angels-4e
+      id: librarian
+      title: Librarian (Codex Blood Angels 2007)
+  - unit: Marneus Calgar
+    versions:
+    - list: space-marines
+      id: marneus-calgar
+      title: Marneus Calgar (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: marneus-calgar
+      title: Marneus Calgar (Codex Space Marines 3rd ed.)
+  - unit: Predator
+    versions:
+    - list: dark-angels-4e
+      id: predator
+      title: Predator (Codex Dark Angels 4th ed.)
+    - list: blood-angels-4e
+      id: predator
+      title: Predator (Codex Blood Angels 2007)
+  - unit: Predator Annihilator
+    versions:
+    - list: space-marines
+      id: predator-annihilator
+      title: Predator Annihilator (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: predator-annihilator
+      title: Predator Annihilator (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: predator-annihilator
+      title: Predator Annihilator (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: predator-annihilator
+      title: Predator Annihilator (Chapter Approved 2004)
+    - list: black-templars-4e
+      id: predator-annihilator
+      title: Predator Annihilator (Codex Black Templars 4th ed.)
+  - unit: Predator Destructor
+    versions:
+    - list: space-marines
+      id: predator-destructor
+      title: Predator Destructor (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: predator-destructor
+      title: Predator Destructor (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: predator-destructor
+      title: Predator Destructor (3rd ed. rulebook list)
+    - list: salamanders
+      id: predator-destructor
+      title: Predator Destructor (Codex Armageddon)
+    - list: cursed-founding
+      id: predator-destructor
+      title: Predator Destructor (Chapter Approved 2004)
+    - list: black-templars-4e
+      id: predator-destructor
+      title: Predator Destructor (Codex Black Templars 4th ed.)
+  - unit: Ravenwing Attack Bike Squadron
+    versions:
+    - list: dark-angels
+      id: ravenwing-attack-bike-squadron
+      title: Ravenwing Attack Bike Squadron (Codex Dark Angels)
+    - list: dark-angels-update
+      id: ravenwing-attack-bike-squadron
+      title: Ravenwing Attack Bike Squadron (Chapter Approved update)
+  - unit: Ravenwing Bike Squadron
+    versions:
+    - list: dark-angels
+      id: ravenwing-bike-squadron
+      title: Ravenwing Bike Squadron (Codex Dark Angels)
+    - list: dark-angels-update
+      id: ravenwing-bike-squadron
+      title: Ravenwing Bike Squadron (Chapter Approved update)
+  - unit: Ravenwing Land Speeder Squadron
+    versions:
+    - list: dark-angels
+      id: ravenwing-land-speeder-squadron
+      title: Ravenwing Land Speeder Squadron (Codex Dark Angels)
+    - list: dark-angels-update
+      id: ravenwing-land-speeder-squadron
+      title: Ravenwing Land Speeder Squadron (Chapter Approved update)
+  - unit: Razorback
+    versions:
+    - list: space-marines
+      id: razorback
+      title: Razorback (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: razorback
+      title: Razorback (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: razorback
+      title: Razorback (3rd ed. rulebook list)
+    - list: dark-angels-4e
+      id: razorback
+      title: Razorback (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: razorback
+      title: Razorback (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: razorback
+      title: Razorback (Codex Blood Angels 2007)
+  - unit: Rhino
+    versions:
+    - list: space-marines
+      id: rhino
+      title: Rhino (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: rhino
+      title: Rhino (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: rhino
+      title: Rhino (3rd ed. rulebook list)
+    - list: dark-angels-4e
+      id: rhino
+      title: Rhino (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: rhino
+      title: Rhino (Codex Black Templars 4th ed.)
+  - unit: Rune Priest
+    versions:
+    - list: space-wolves
+      id: rune-priest
+      title: Rune Priest (Codex Space Wolves)
+    - list: thirteenth-company
+      id: rune-priest
+      title: Rune Priest (Codex Eye of Terror)
+  - unit: Scout Bike Squadron
+    versions:
+    - list: space-marines
+      id: scout-bike-squadron
+      title: Scout Bike Squadron (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: scout-bike-squadron
+      title: Scout Bike Squadron (Codex Space Marines 3rd ed.)
+    - list: salamanders
+      id: scout-bike-squadron
+      title: Scout Bike Squadron (Codex Armageddon)
+  - unit: Scout Squad
+    versions:
+    - list: space-marines
+      id: scout-squad
+      title: Scout Squad (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: scout-squad
+      title: Scout Squad (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: scout-squad
+      title: Scout Squad (3rd ed. rulebook list)
+    - list: dark-angels-4e
+      id: scout-squad
+      title: Scout Squad (Codex Dark Angels 4th ed.)
+    - list: blood-angels-4e
+      id: scout-squad
+      title: Scout Squad (Codex Blood Angels 2007)
+  - unit: Tactical Squad
+    versions:
+    - list: space-marines
+      id: tactical-squad
+      title: Tactical Squad (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: tactical-squad
+      title: Tactical Squad (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: tactical-squad
+      title: Tactical Squad (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: tactical-squad
+      title: Tactical Squad (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: tactical-squad
+      title: Tactical Squad (Codex Dark Angels 4th ed.)
+    - list: blood-angels-4e
+      id: tactical-squad
+      title: Tactical Squad (Codex Blood Angels 2007)
+  - unit: Techmarine
+    versions:
+    - list: space-marines
+      id: techmarine
+      title: Techmarine (Codex Space Marines 4th ed.)
+    - list: dark-angels-4e
+      id: techmarine
+      title: Techmarine (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: techmarine
+      title: Techmarine (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: techmarine
+      title: Techmarine (Codex Blood Angels 2007)
+  - unit: Terminator Assault Squad
+    versions:
+    - list: space-marines
+      id: terminator-assault-squad
+      title: Terminator Assault Squad (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: terminator-assault-squad
+      title: Terminator Assault Squad (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: terminator-assault-squad
+      title: Terminator Assault Squad (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: terminator-assault-squad
+      title: Terminator Assault Squad (Chapter Approved 2004)
+  - unit: Terminator Squad
+    versions:
+    - list: space-marines
+      id: terminator-squad
+      title: Terminator Squad (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: terminator-squad
+      title: Terminator Squad (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: terminator-squad
+      title: Terminator Squad (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: terminator-squad
+      title: Terminator Squad (Chapter Approved 2004)
+    - list: blood-angels-4e
+      id: terminator-squad
+      title: Terminator Squad (Codex Blood Angels 2007)
+  - unit: Tigurius
+    versions:
+    - list: space-marines
+      id: chief-librarian-tigurius
+      title: Tigurius (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: chief-librarian-tigurius
+      title: Tigurius (Codex Space Marines 3rd ed.)
+  - unit: Veteran Squad
+    versions:
+    - list: space-marines
+      id: veteran-squad
+      title: Veteran Squad (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: veteran-squad
+      title: Veteran Squad (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: veteran-squad
+      title: Veteran Squad (3rd ed. rulebook list)
+    - list: black-templars
+      id: veteran-squad
+      title: Veteran Squad (Codex Armageddon)
+  - unit: Vindicator
+    versions:
+    - list: space-marines
+      id: vindicator
+      title: Vindicator (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: vindicator
+      title: Vindicator (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: vindicator
+      title: Vindicator (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: vindicator
+      title: Vindicator (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: vindicator
+      title: Vindicator (Codex Dark Angels 4th ed.)
+    - list: black-templars-4e
+      id: vindicator
+      title: Vindicator (Codex Black Templars 4th ed.)
+    - list: blood-angels-4e
+      id: vindicator
+      title: Vindicator (Codex Blood Angels 2007)
+  - unit: Whirlwind
+    versions:
+    - list: space-marines
+      id: whirlwind
+      title: Whirlwind (Codex Space Marines 4th ed.)
+    - list: space-marines-3e
+      id: whirlwind
+      title: Whirlwind (Codex Space Marines 3rd ed.)
+    - list: space-marines-rb3
+      id: whirlwind
+      title: Whirlwind (3rd ed. rulebook list)
+    - list: cursed-founding
+      id: whirlwind
+      title: Whirlwind (Chapter Approved 2004)
+    - list: dark-angels-4e
+      id: whirlwind
+      title: Whirlwind (Codex Dark Angels 4th ed.)
+    - list: blood-angels-4e
+      id: whirlwind
+      title: Whirlwind (Codex Blood Angels 2007)
+  - unit: Wolf Lord
+    versions:
+    - list: space-wolves
+      id: wolf-lord
+      title: Wolf Lord (Codex Space Wolves)
+    - list: thirteenth-company
+      id: wolf-lord
+      title: Wolf Lord (Codex Eye of Terror)
+  - unit: Wolf Priest
+    versions:
+    - list: space-wolves
+      id: wolf-priest
+      title: Wolf Priest (Codex Space Wolves)
+    - list: thirteenth-company
+      id: wolf-priest
+      title: Wolf Priest (Codex Eye of Terror)
+  tau:
+  - unit: Headhunter Kindred
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: headhunter-kindred
+      title: Headhunter Kindred (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: headhunter-kindred
+      title: Headhunter Kindred (Chapter Approved 2004)
+  - unit: Hunter Kindred
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: hunter-kindred
+      title: Hunter Kindred (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: hunter-kindred
+      title: Hunter Kindred (Chapter Approved 2004)
+  - unit: Kroot Carnivore Kindred
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: kroot-carnivore-kindred
+      title: Kroot Carnivore Kindred (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: kroot-carnivore-kindred
+      title: Kroot Carnivore Kindred (Chapter Approved 2004)
+  - unit: Kroot Hound Pack
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: kroot-hound-pack
+      title: Kroot Hound Pack (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: kroot-hound-pack
+      title: Kroot Hound Pack (Chapter Approved 2004)
+  - unit: Krootox Herd
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: krootox-herd
+      title: Krootox Herd (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: krootox-herd
+      title: Krootox Herd (Chapter Approved 2004)
+  - unit: Master Shaper
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: master-shaper
+      title: Master Shaper (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: master-shaper
+      title: Master Shaper (Chapter Approved 2004)
+  - unit: Shaper Council
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: shaper-council
+      title: Shaper Council (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: shaper-council
+      title: Shaper Council (Chapter Approved 2004)
+  - unit: Stalker Kindred
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: stalker-kindred
+      title: Stalker Kindred (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: stalker-kindred
+      title: Stalker Kindred (Chapter Approved 2004)
+  - unit: Tracker Kindred
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: tracker-kindred
+      title: Tracker Kindred (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: tracker-kindred
+      title: Tracker Kindred (Chapter Approved 2004)
+  - unit: Vulture Kindred
+    versions:
+    - list: kroot-mercenaries-ca2003
+      id: vulture-kindred
+      title: Vulture Kindred (Chapter Approved 2003)
+    - list: kroot-mercenaries-ca2004
+      id: vulture-kindred
+      title: Vulture Kindred (Chapter Approved 2004)
+  tyranids:
+  - unit: Biovores
+    versions:
+    - list: tyranids
+      id: biovores
+      title: Biovores (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: biovores
+      title: Biovores (3rd ed. rulebook list)
+    - list: tyranids-4e
+      id: biovores
+      title: Biovores (Codex Tyranids 4th ed.)
+  - unit: Carnifex
+    versions:
+    - list: tyranids
+      id: carnifex
+      title: Carnifex (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: carnifex
+      title: Carnifex (3rd ed. rulebook list)
+    - list: tyranid-seeding-swarm-ca2003
+      id: carnifex
+      title: Carnifex (Chapter Approved 2003)
+    - list: tyranids-4e
+      id: carnifex
+      title: Carnifex (Codex Tyranids 4th ed.)
+  - unit: Gargoyle Brood
+    versions:
+    - list: tyranids
+      id: gargoyle-brood
+      title: Gargoyle Brood (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: gargoyle-brood
+      title: Gargoyle Brood (3rd ed. rulebook list)
+    - list: tyranids-4e
+      id: gargoyle-brood
+      title: Gargoyle Brood (Codex Tyranids 4th ed.)
+  - unit: Genestealer Brood
+    versions:
+    - list: tyranids
+      id: genestealer-brood
+      title: Genestealer Brood (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: genestealer-brood
+      title: Genestealer Brood (3rd ed. rulebook list)
+    - list: tyranid-seeding-swarm-ca2003
+      id: genestealer-brood
+      title: Genestealer Brood (Chapter Approved 2003)
+    - list: tyranids-4e
+      id: genestealer-brood
+      title: Genestealer Brood (Codex Tyranids 4th ed.)
+  - unit: Genestealer Patriarch
+    versions:
+    - list: genestealer-cult
+      id: genestealer-patriarch
+      title: Genestealer Patriarch (Citadel Journal 40)
+    - list: genestealer-invasion-force
+      id: genestealer-patriarch
+      title: Genestealer Patriarch (Citadel Journal 41)
+  - unit: Hive Tyrant
+    versions:
+    - list: tyranids
+      id: hive-tyrant
+      title: Hive Tyrant (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: hive-tyrant
+      title: Hive Tyrant (3rd ed. rulebook list)
+    - list: tyranid-seeding-swarm-ca2003
+      id: hive-tyrant
+      title: Hive Tyrant (Chapter Approved 2003)
+    - list: tyranids-4e
+      id: hive-tyrant
+      title: Hive Tyrant (Codex Tyranids 4th ed.)
+  - unit: Hormagaunt Brood
+    versions:
+    - list: tyranids
+      id: hormagaunt-brood
+      title: Hormagaunt Brood (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: hormagaunt-brood
+      title: Hormagaunt Brood (3rd ed. rulebook list)
+    - list: tyranid-seeding-swarm-ca2003
+      id: hormagaunt-brood
+      title: Hormagaunt Brood (Chapter Approved 2003)
+    - list: tyranids-4e
+      id: hormagaunt-brood
+      title: Hormagaunt Brood (Codex Tyranids 4th ed.)
+  - unit: Lictors
+    versions:
+    - list: tyranids
+      id: lictors
+      title: Lictors (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: lictors
+      title: Lictors (3rd ed. rulebook list)
+    - list: tyranid-seeding-swarm-ca2003
+      id: lictors
+      title: Lictors (Chapter Approved 2003)
+    - list: tyranids-4e
+      id: lictors
+      title: Lictors (Codex Tyranids 4th ed.)
+  - unit: Ravener Brood
+    versions:
+    - list: tyranids
+      id: ravener-brood
+      title: Ravener Brood (Codex Tyranids 3rd ed.)
+    - list: tyranid-seeding-swarm-ca2003
+      id: ravener-brood
+      title: Ravener Brood (Chapter Approved 2003)
+    - list: tyranids-4e
+      id: ravener-brood
+      title: Ravener Brood (Codex Tyranids 4th ed.)
+  - unit: Ripper Swarm
+    versions:
+    - list: tyranids
+      id: ripper-swarm
+      title: Ripper Swarm (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: ripper-swarm
+      title: Ripper Swarm (3rd ed. rulebook list)
+    - list: tyranids-4e
+      id: ripper-swarm
+      title: Ripper Swarm (Codex Tyranids 4th ed.)
+  - unit: Termagant Brood
+    versions:
+    - list: tyranids
+      id: termagant-brood
+      title: Termagant Brood (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: termagant-brood
+      title: Termagant Brood (3rd ed. rulebook list)
+    - list: tyranid-seeding-swarm-ca2003
+      id: termagant-brood
+      title: Termagant Brood (Chapter Approved 2003)
+  - unit: Tyrant Guard Brood
+    versions:
+    - list: tyranids
+      id: tyrant-guard
+      title: Tyrant Guard Brood (Codex Tyranids 3rd ed.)
+    - list: tyranid-seeding-swarm-ca2003
+      id: tyrant-guard
+      title: Tyrant Guard Brood (Chapter Approved 2003)
+  - unit: Warrior Brood
+    versions:
+    - list: tyranids
+      id: warrior-brood
+      title: Warrior Brood (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: warrior-brood
+      title: Warrior Brood (3rd ed. rulebook list)
+  - unit: Zoanthropes
+    versions:
+    - list: tyranids
+      id: zoanthropes
+      title: Zoanthropes (Codex Tyranids 3rd ed.)
+    - list: tyranids-rb3
+      id: zoanthropes
+      title: Zoanthropes (3rd ed. rulebook list)
+    - list: tyranid-seeding-swarm-ca2003
+      id: zoanthropes
+      title: Zoanthropes (Chapter Approved 2003)
+    - list: tyranids-4e
+      id: zoanthropes
+      title: Zoanthropes (Codex Tyranids 4th ed.)

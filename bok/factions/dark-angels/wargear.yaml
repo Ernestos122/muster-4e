@@ -1,0 +1,64 @@
+# Dark Angels wargear rules (Codex Dark Angels, p. 17). Plain-words summaries.
+# Items not listed here work as in the parent wargear list.
+items:
+  - id: blades-of-reason
+    name: Blades of Reason
+    page: 17
+    summary: If the bearer is alive at the end of the battle, roll a D6 for every enemy model killed; each 6 is a prisoner worth +D6 Victory Points.
+    points:
+      - Only matters in missions that use Victory Points.
+      - No effect against Necrons or Tyranids.
+    see_also: [battle.victory-points]
+  - id: book-of-salvation
+    name: Book of Salvation
+    page: 17
+    summary: A holy relic - once per battle the bearer reveals it and Space Marines within 2D6" gain +1 Attack for the turn. If the bearer dies the Dark Angels must recover the book or lose the game.
+    points:
+      - A slain bearer is left lying on the table. The first Dark Angel to reach the body picks the book up and does nothing else that turn.
+      - If any Dark Angels are within 6" of the book, one of them must move to pick it up.
+      - Until it is recovered every Dark Angel is stubborn, ignores Intractable and has +1 Weapon Skill.
+      - If it has not been recovered when the battle ends, the Dark Angels lose.
+    see_also: [da.stubborn, da.intractable]
+    note: The book points to the 1998 parent's Holy relic rules; the reveal effect is the one restated under Cup of Retribution.
+  - id: cup-of-retribution
+    name: Cup of Retribution
+    page: 17
+    summary: A holy relic. Once per battle, in either player's turn, the bearer reveals it and all Space Marines within 2D6" gain +1 Attack for the rest of that turn.
+    points:
+      - The bearer may not move in the turn he reveals it.
+  - id: lion-helm
+    name: Lion Helm
+    page: 17
+    summary: Carried by a Helmet Bearer, a separate model. Every model within 3" of the Helmet Bearer, friend or foe, has a 4+ invulnerable save against shooting, taken instead of any other save.
+    points:
+      - After each move by the character, place the Helmet Bearer within 2" of where he ends, however he moved.
+      - The Helmet Bearer cannot be harmed in any way and cannot attack.
+      - It leaves the table with the character and returns if he does.
+      - The save does not extend to vehicles (Q&A).
+    see_also: [shooting.invulnerable-saves]
+  - id: standard-of-devastation
+    name: Standard of Devastation
+    page: 17
+    summary: A Sacred standard. Once per battle, in the enemy Assault phase after charges are declared and before they move, one Dark Angels unit with a model within 6" of the bearer shoots as if it were its own Shooting phase.
+    points:
+      - The unit counts as having moved when it fires.
+  - id: standard-of-fortitude
+    name: Standard of Fortitude
+    page: 17
+    summary: A Sacred standard. Once per battle, in your Movement phase, one Dark Angels unit with a model within 6" of the bearer may move and still fire its rapid fire weapons that turn as if it had stayed still.
+    see_also: [weapons.rapid-fire]
+  - id: standard-of-retribution
+    name: Standard of Retribution
+    page: 17
+    summary: A Sacred standard. Once per battle, in an Assault phase, one Dark Angels unit with a model within 6" of the bearer may re-roll its failed rolls to hit.
+  - id: sword-of-secrets
+    name: Sword of Secrets
+    page: 17
+    summary: A power weapon whose wielder strikes at Strength 6 in close combat.
+    see_also: [assault.special-attacks]
+notes:
+  - "'A Sacred standard' means the parent item sacred-standard: +1 to the combat result in any assault within 6\"."
+unit_equipment:        # fitted to one unit; rules are in that unit's entry
+  - {id: raven-sword, name: The Raven Sword, page: 19, summary: "See the Master of the Ravenwing entry.", rule: da.raven-sword}
+  - {id: shield-of-night, name: Shield of Night, page: 19, summary: "See the Master of the Ravenwing entry.", rule: da.shield-of-night}
+  - {id: all-seeing-eye, name: All-Seeing Eye, page: 19, summary: "See the Master of the Ravenwing entry.", rule: da.all-seeing-eye}

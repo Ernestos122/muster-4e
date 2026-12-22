@@ -1,0 +1,162 @@
+# Index of Chapter Approved 2003 ("Warhammer 40,000 Annual 2003": the second compilation of White Dwarf
+# Chapter Approved articles, written for 3rd edition and published in the run-up to 4th). One entry per
+# article. Built from the contents page (PDF p. 5, printed p. 3), the OCR text and the page images.
+# The army lists and everything in additions.yaml were read from page images rendered at 150 dpi, the
+# scan's native resolution; index-only pages (previews, Q&A, tactics, hobby) were classified from the OCR
+# text and small page views.
+# `status_label` is the banner printed on the article's first page where there is one ("Trial Rules").
+source:
+  book: chapter-approved-2003
+  pdf: Warhammer_40k_-_Codex_-_Chapter_Approved_2003.pdf
+  pdf_pages: 132
+  pdf_page_offset: 2            # PDF page = printed page + 2 (checked on printed pp. 3, 5, 18, 37, 47, 61, 75, 89, 99)
+  scan_is_complete: true
+  scan_resolution_dpi: 150
+  unreadable_pages: []
+  partly_unreadable:
+    - {pdf_page: 63, printed_page: 61, what: "The points cost of one roll on a minor psychic power table (in the gutter shadow)", recorded_as: "placeholder in additions.yaml minor-psyker-powers"}
+    - {pdf_page: 37, printed_page: 35, what: "First characters of several lines in the gutter (Kroot auxiliary allowances, the fourth army that may not hire Kroot)", recorded_as: "unclear_values in factions/kroot-mercenaries-ca2003/faction.yaml"}
+    - {pdf_page: 39, printed_page: 37, what: "The character before MASTER SHAPER in the entry heading", recorded_as: "limit_unclear on the unit"}
+    - {pdf_page: 40, printed_page: 38, what: "Stalker Kindred frag grenade price digit, cut off at the page edge", recorded_as: "unclear on the option"}
+  sections_as_printed: [Army Lists, Miscellaneous Rules, Scenarios, Questions & Answers, Codex Updates, Hobby Information]
+
+articles:
+  - {title: Cover, pdf_pages: "1", printed_pages: null, kind: hobby, armies: [], status: "not-extracted -> no rules"}
+  - {title: Inside cover photograph, pdf_pages: "2", printed_pages: null, kind: hobby, armies: [], status: "not-extracted -> no rules"}
+  - {title: Introduction (Andy Chambers) and credits, pdf_pages: "3-4", printed_pages: "1-2", kind: essay, armies: [], status: "not-extracted -> editorial"}
+  - {title: Contents, pdf_pages: "5", printed_pages: "3", kind: essay, armies: [], status: "not-extracted -> contents page, used for this index"}
+
+  # ARMY LISTS
+  - title: Feral Orks
+    author: "Space McQuirk, Andy Chambers and Pete Haines"
+    pdf_pages: "6-12"
+    printed_pages: "4-10"
+    kind: army-list
+    armies: [orks]
+    status: "extracted -> factions/feral-orks-ca2003/"
+    note: "A reprint of the list already held in factions/feral-orks/ (separate scan). Compared page by page: identical except five points values (Wyrdboy heading 50 not 60; Nob prices for Trappas, Stikk Bommas, Huntas and Junkas) and the missing 'optional' notice, so a folder was created with `differences_from`."
+  - title: "Gaunt's Ghosts in Warhammer 40,000"
+    author: Phil Kelly
+    pdf_pages: "13-19"
+    printed_pages: "11-17"
+    kind: variant-list
+    armies: [imperial-guard]
+    status: "extracted -> factions/tanith-first-and-only/ (four entries; the five characters of Gaunt's Command HQ are in units-special-characters.yaml)"
+    note: "Further characters (Bragg, Rawne) are mentioned as web-only; no rules printed."
+  - title: The Regiments on Armageddon
+    author: Andy Chambers and Phil Kelly
+    pdf_pages: "20-35"
+    printed_pages: "18-33"
+    kind: variant-list
+    armies: [imperial-guard]
+    status_label: Trial Rules
+    status: "extracted -> five folders, listed in `parts`"
+    note: "The introduction (p. 18) makes all five lists 'recommended optional': opponent's consent, and the organiser's consent in tournaments."
+    parts:
+      - {title: Armageddon Ork Hunters, pdf_pages: "21-23", printed_pages: "19-21", status: "extracted -> factions/armageddon-ork-hunters/ (parent catachans; list box and rules on p. 21)"}
+      - {title: Death Korps of Krieg, pdf_pages: "24-26", printed_pages: "22-24", status: "extracted -> factions/death-korps-of-krieg-ca2003/ (a list box and rules are printed on p. 24; no profiles)"}
+      - {title: Savlar Chem-Dogs, pdf_pages: "27-29", printed_pages: "25-27", status: "extracted -> factions/savlar-chem-dogs/ (list box, rules and Archeotech on p. 26; p. 27 is modelling)"}
+      - {title: Elysian Drop Troops, pdf_pages: "30-32", printed_pages: "28-30", status: "extracted -> factions/elysian-drop-troops-ca2003/ (list box p. 29; Special Weapons Team and Air Strike p. 30)"}
+      - {title: Cityfighting Imperial Guard Armies, pdf_pages: "33-35", printed_pages: "31-33", status: "extracted -> factions/cityfight-guard-ca2003/ (needs Codex Battlezone Cityfight, which is not in the BOK)"}
+  - title: Kroot Mercenaries
+    author: Andy Hoare
+    pdf_pages: "36-43"
+    printed_pages: "34-41"
+    kind: army-list
+    armies: [tau, kroot]
+    status: "extracted -> factions/kroot-mercenaries-ca2003/ (11 entries, armoury, totems, signature adaptations; usable as an army or as hired auxiliaries)"
+    note: "Printed p. 41 is modelling and a short story."
+  - title: Tyranid Seeding Swarms
+    author: Pete Haines
+    pdf_pages: "44-49"
+    printed_pages: "42-47"
+    kind: variant-list
+    armies: [tyranids]
+    status: "extracted -> factions/tyranid-seeding-swarm-ca2003/ (composition chart, Ferocity, Without Number, sample army)"
+
+  # MISCELLANEOUS RULES
+  - title: Fourth Edition Preview - Assault Rules (Trial Assault rules)
+    author: Andy Chambers and Pete Haines
+    pdf_pages: "50-61"
+    printed_pages: "48-59"
+    kind: trial-rules
+    armies: []
+    status: "not-extracted -> trial assault rules, superseded by the 4th edition rulebook's Assault phase (rules/ assault.*)"
+  - title: "It's All in the Mind (Minor Psyker Powers)"
+    author: Andy Chambers
+    pdf_pages: "62-65"
+    printed_pages: "60-63"
+    kind: trial-rules
+    armies: [space-marines, chaos-space-marines, daemonhunters, orks, kroot]
+    status_label: Trial Rules
+    status: "extracted -> additions.yaml (minor-psyker-powers: five tables of six results). The cost per roll is unreadable in the scan and carries a placeholder."
+  - title: Transport Vehicles (Rhino, Razorback, Falcon, Wave Serpent, Chimera, Immolator, Land Raider)
+    author: Pete Haines
+    pdf_pages: "66-75"
+    printed_pages: "64-73"
+    kind: trial-rules
+    armies: [imperial-guard, space-marines, eldar, sisters-of-battle]
+    status: "not-extracted -> vehicle pattern article (access points, fire points and embarkation clarifications per vehicle); superseded by the 4th edition vehicle rules (vehicles.embarking, vehicles.passengers-firing). Index only by assignment."
+    note: "Holds per-vehicle access point and fire point data that some period lists lack; worth a later look if those gaps matter."
+  - title: Using Deathwatch Kill Teams in Warhammer 40,000
+    author: Andy Chambers and Pete Haines
+    pdf_pages: "76-77"
+    printed_pages: "74-75"
+    kind: units
+    armies: [space-marines, imperial-guard, sisters-of-battle]
+    status: "extracted -> factions/deathwatch-ca2003/ (one HQ unit, the Deathwatch Veteran upgrade and five special ammunition profiles)"
+  - title: "The Emperor's Champion"
+    pdf_pages: "78"
+    printed_pages: "76"
+    kind: characters
+    armies: [space-marines, black-templars]
+    status: "extracted -> additions.yaml (emperors-champion-ca2003)"
+
+  # SCENARIOS
+  - title: Cityfight Sub-plots
+    pdf_pages: "79-81"
+    printed_pages: "77-79"
+    kind: missions
+    armies: []
+    status_label: Trial Rules
+    status: "extracted -> additions.yaml (cityfight-sub-plots: Random Events, Secret Ploys, Legacies of War). Depends on Codex Battlezone Cityfight, not in the BOK."
+
+  # QUESTIONS & ANSWERS
+  - {title: Questions & Answers (general rules), pdf_pages: "82-83", printed_pages: "80-81", kind: qa, armies: [], status: "not-extracted -> Q&A, index only by assignment"}
+  - {title: "Codex: Tyranids Q&A", pdf_pages: "84-85", printed_pages: "82-83", kind: qa, armies: [tyranids], status: "not-extracted -> Q&A, index only (the BOK has tyranids/qa.yaml from the stand-alone Q&A file)"}
+  - {title: "Codex: Space Wolves Q&A", pdf_pages: "86-87", printed_pages: "84-85", kind: qa, armies: [space-wolves], status: "not-extracted -> Q&A, index only"}
+  - {title: "Codex: Tau Q&A", pdf_pages: "88", printed_pages: "86", kind: qa, armies: [tau], status: "not-extracted -> Q&A, index only"}
+  - {title: "And They Shall Know No Fear... (rule clarification)", pdf_pages: "89", printed_pages: "87", kind: qa, armies: [space-marines], status: "not-extracted -> clarification, index only; its outcome is the corrected rule text recorded in additions.yaml (sm-codex-corrections, codex p. 5)"}
+
+  # CODEX UPDATES
+  - {title: Codex Space Marines Corrections, pdf_pages: "90-91", printed_pages: "88-89", kind: codex-update, armies: [space-marines, salamanders], status: "extracted -> additions.yaml (sm-codex-corrections: 14 strips, including Chaplain Xavier at 200 points and the Emperor's Champion)"}
+  - {title: Codex Armageddon Corrections, pdf_pages: "92-93", printed_pages: "90-91", kind: codex-update, armies: [black-templars, salamanders, speed-freeks, imperial-guard], status: "extracted -> additions.yaml (armageddon-black-templars-corrections, armageddon-salamanders-corrections, armageddon-speed-freeks-corrections, armageddon-sentinels-correction)"}
+  - {title: "Codex: Orks Corrections", pdf_pages: "94-95", printed_pages: "92-93", kind: codex-update, armies: [orks], status: "extracted -> additions.yaml (orks-codex-corrections: 20 strips)"}
+  - {title: "Codex: Blood Angels Corrections and Codex: Catachans Corrections", pdf_pages: "96", printed_pages: "94", kind: codex-update, armies: [blood-angels, imperial-guard], status: "extracted -> additions.yaml (blood-angels-codex-corrections, catachans-codex-corrections)"}
+  - {title: "Codex: Eldar Corrections and Codex: Craftworld Eldar Corrections", pdf_pages: "97", printed_pages: "95", kind: codex-update, armies: [eldar], status: "extracted -> additions.yaml (eldar-codex-corrections, craftworld-eldar-codex-corrections)"}
+  - {title: "Codex: Dark Eldar Update (with Arcane Wargear and Vehicle Upgrades)", author: Phil Kelly and Andy Hoare, pdf_pages: "98-101", printed_pages: "96-99", kind: codex-update, armies: [dark-eldar], status: "extracted -> additions.yaml (dark-eldar-codex-update: unit changes, Wych Lord, 7 arcane items, 8 vehicle upgrades)"}
+  - {title: "Codex: Dark Angels update (Dark Angels and the Ravenwing)", pdf_pages: "102-103", printed_pages: "100-101", kind: codex-update, armies: [dark-angels], status: "not-extracted -> codex-update, handled centrally"}
+
+  # HOBBY INFORMATION
+  - {title: "Tactica: Cityfight", author: Pete Haines, pdf_pages: "104-111", printed_pages: "102-109", kind: essay, armies: [], status: "not-extracted -> tactics article"}
+  - {title: "'Eavy Metal Showcase", pdf_pages: "112-113", printed_pages: "110-111", kind: hobby, armies: [space-marines], status: "not-extracted -> painting"}
+  - {title: "The Colours of War: Tau and Kroot colour schemes", pdf_pages: "114-117", printed_pages: "112-115", kind: hobby, armies: [tau], status: "not-extracted -> painting"}
+  - {title: Painting Chaos Space Marines, pdf_pages: "118-119", printed_pages: "116-117", kind: hobby, armies: [chaos-space-marines], status: "not-extracted -> painting"}
+  - {title: Codex advertisements, pdf_pages: "120-121", printed_pages: "118-119", kind: hobby, armies: [], status: "not-extracted -> advertising"}
+  - {title: The Gaming Club Network (club contacts), pdf_pages: "122-124", printed_pages: "120-122", kind: hobby, armies: [], status: "not-extracted -> club lists"}
+  - {title: Grand Tournament winners, pdf_pages: "125", printed_pages: "123", kind: hobby, armies: [], status: "not-extracted -> tournament results"}
+  - {title: Outriders and Techpriests (roll of names), pdf_pages: "126-127", printed_pages: "124-125", kind: hobby, armies: [], status: "not-extracted -> list of names"}
+  - {title: Letters, pdf_pages: "128-129", printed_pages: "126-127", kind: essay, armies: [], status: "not-extracted -> letters"}
+  - {title: White Dwarf and other advertisements; back cover, pdf_pages: "130-132", printed_pages: null, kind: hobby, armies: [], status: "not-extracted -> advertising"}
+
+lists_created:
+  - {folder: kroot-mercenaries-ca2003, family: tau, parent: null, units: 11}
+  - {folder: armageddon-ork-hunters, family: imperial-guard, parent: catachans, units: 10}
+  - {folder: death-korps-of-krieg-ca2003, family: imperial-guard, parent: imperial-guard-3e, units: 2}
+  - {folder: savlar-chem-dogs, family: imperial-guard, parent: imperial-guard-3e, units: 7}
+  - {folder: elysian-drop-troops-ca2003, family: imperial-guard, parent: imperial-guard-3e, units: 8, note: "plus three Codex Catachans entries under list_changes.borrowed_units"}
+  - {folder: cityfight-guard-ca2003, family: imperial-guard, parent: imperial-guard-3e, units: 11}
+  - {folder: tanith-first-and-only, family: imperial-guard, parent: imperial-guard-3e, units: 5}
+  - {folder: tyranid-seeding-swarm-ca2003, family: tyranids, parent: tyranids, units: 9}
+  - {folder: deathwatch-ca2003, family: space-marines, parent: space-marines-3e, units: 1}
+  - {folder: feral-orks-ca2003, family: orks, parent: orks, units: 16, differences_from: feral-orks}

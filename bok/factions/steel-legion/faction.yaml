@@ -1,0 +1,213 @@
+# Armageddon Steel Legion: period army list from Codex Armageddon (2000), pp. 28-29. A supplement list:
+# the Steel Legion Mechanised Infantry Company is picked from Codex Imperial Guard (1999), which is the
+# parent folder ../imperial-guard-3e/, with the restrictions and Chimera rules printed here.
+# The book prints NO unit entries, profiles or points tables for this list on the pages that survive -
+# only rules text and a handful of costs (Chimera +70; Sentinel weapons +5 / +10 / +20). Those were read
+# from the page images (112 dpi; p. 28 re-read at 190 dpi).
+#
+# The first scan runs p. 28, p. 29, then p. 32. Printed pp. 30 (Planetary Defence force, Hive Gang Militia)
+# and 31 (Gaming Ideas) were read on 2026-12-22 from the complete scan (codex-armageddon-complete,
+# PDF pp. 32-33). The list has no open placeholders.
+#
+# Extra fields used in this folder (not in the base schema):
+#   company_types             the four kinds of Armageddon Guard force named on p. 28 and the list each uses
+#   regiment_types            tithed / planetary defence, a second choice laid over the company type
+#   army_requirements         a rule every unit must satisfy (vehicle, or mounted in a Chimera)
+#   replaces_parent           on an `inherits` entry: true = takes the place of the parent unit
+#   edition_note              where a 3rd edition mechanic meets the 4th edition core rules (the core rules win)
+faction:
+  id: steel-legion
+  name: Armageddon Steel Legion
+  list_name: Steel Legion Mechanised Infantry Company
+  kind: period
+  family: imperial-guard
+  source_label: "Codex Armageddon"
+  parent: imperial-guard-3e
+  source: {book: codex-armageddon, pdf_page_offset: 0}   # PDF page = printed page for pp. 1-29; PDF p. 30 is printed p. 32
+  strategy_rating: 1
+  strategy_rating_note: Not printed in this book. 1 is the Imperial Guard value in battle.strategy-ratings.
+  list_type: supplement         # "simply picked from the standard Imperial Guard list in Codex: Imperial Guard" (p. 29)
+  codex_required: "Codex: Imperial Guard (p. 9 table)"
+  usage: "May be used for Armageddon campaign battles and for ordinary games alike (p. 9). No opponent's consent is asked for."
+  qa: qa.yaml
+  page_map:
+    using_the_new_lists: 9
+    armageddon_companies_and_sentinels: 28
+    tithed_and_planetary_defence: 28
+    mechanised_infantry_and_chimera_rules: 29
+    planetary_defence_and_hive_gang_militia: 30     # from the complete scan (codex-armageddon-complete, PDF p. 32)
+    gaming_ideas: 31                                # from the complete scan (PDF p. 33); no rules, see sl.using-the-lists
+    painting_guide: 13          # no rules
+  pages_from_second_scan:
+    - {pages: [30, 31], scan: codex-armageddon-complete, pdf_pages: [32, 33], added: "2026-12-22", note: "The first scan jumps from printed p. 29 to p. 32. The complete scan (36 PDF pages, PDF page = printed page + 2) supplies both."}
+
+# The four kinds of Guard force raised on Armageddon and the list each one uses (table on p. 28).
+company_types:
+  - {id: infantry-company, name: Armageddon Infantry Company, list: imperial-guard-3e, page: 28, note: "Codex Imperial Guard as written. Deathworld Veterans units may be added using the rules in Codex Catachans (list id catachans)."}
+  - {id: steel-legion-mechanised-infantry, name: Steel Legion Mechanised Infantry, list: steel-legion, page: 28, note: "This folder."}
+  - {id: jungle-veterans, name: Armageddon Prime Jungle Veterans, list: catachans, page: 28, note: "The Deathworld Veterans list in Codex Catachans, unchanged."}
+  - {id: armageddon-sentinels, name: Armageddon Sentinels, page: 28, note: "Not a list - a weapon option for Sentinels in any of the above. See sl.armageddon-sentinels."}
+
+regiment_types:
+  - id: tithed
+    name: Tithed regiment
+    page: 28
+    summary: A regiment raised to fight off-world. It uses its list with no changes beyond those of its company type, and may include troops and vehicles not found on Armageddon, such as Ratlings and Ogryns. Tithed regiments may also be used for games set on Armageddon.
+  - id: planetary-defence
+    name: Planetary Defence regiment
+    page: "28, 30"
+    summary: A regiment raised to fight only on Armageddon. It gives up some specialised units, must protect the crews of its open vehicles, and may field Hive Gang Militia.
+    may_not_use: [ogryns, ratlings, rough-rider-squadron, deathworld-sentinel-squadron, leman-russ-vanquisher, leman-russ-exterminator]
+    must_take: {upgrade: armoured-crew-compartment, on: [sentinel-squadron, basilisk, griffon]}
+    may_use: [hive-gang-militia]
+    rule: sl.planetary-defence
+
+list_changes:
+  uses_parent_units: all
+  removes_parent_units: []
+  modified_parent_units:          # have an `inherits` entry in this folder
+    [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, infantry-platoon, infantry-squad,
+     hardened-veterans, storm-troopers, ogryns, ratlings, last-chancers, sentinel-squadron, chimera]
+  parent_units_unchanged:
+    [commissar, armoured-fist-squad, hellhound, rough-rider-squadron, leman-russ, leman-russ-vanquisher,
+     leman-russ-exterminator, leman-russ-demolisher, basilisk, griffon, macharius, yarrick, nork-deddog]
+  new_units: [hive-gang-militia]  # Planetary Defence forces only; cannot join a Mechanised Infantry Company (p. 30)
+  not_allowed:
+    - {list: catachans, what: Deathworld Veterans units, page: 29}
+  notes:
+    - Unless this list says otherwise, every rule, option and limit of the parent list applies (p. 9).
+    - Every unit must be a vehicle unit or be mounted in a Chimera. Rough Riders are the one exception.
+    - Commissars and Nork Deddog are attached to squads and ride with them. Macharius and Yarrick are independent characters and must travel in another unit's Chimera (Q&A).
+
+army_requirements:
+  - id: mechanised
+    rule: sl.mechanised-infantry
+    page: 29
+    text: Every unit is either a vehicle unit or has a Chimera transport.
+    chimera: {unit: chimera, points: 70, plus: weapons and any upgrades}
+    exempt: [rough-rider-squadron]
+    vehicle_units: [chimera, hellhound, sentinel-squadron, leman-russ, leman-russ-vanquisher, leman-russ-exterminator, leman-russ-demolisher, basilisk, griffon]
+    must_buy_chimera: [command-platoon, anti-tank-squad, fire-support-squad, mortar-squad, infantry-platoon, infantry-squad, armoured-fist-squad, hardened-veterans, storm-troopers, ogryns, ratlings, last-chancers]
+    ride_with_another_unit: [commissar, nork-deddog, macharius, yarrick]
+
+army_rules:
+  - id: sl.mechanised-infantry
+    title: Steel Legion Mechanised Infantry Company
+    page: 29
+    summary: The army is chosen from Codex Imperial Guard as usual, but every unit must be a vehicle unit or ride in its own Chimera.
+    points:
+      - A unit whose entry has no Chimera option - heavy weapon squads, for example - must still buy one, at +70 points plus the cost of its weapons and any upgrades.
+      - Rough Riders cannot have a Chimera but may still be taken.
+      - Deathworld Veterans units from Codex Catachans may not be used.
+      - "Q&A: characters who can join units (the Heroes of the Imperium list, for example) must ride with a unit. Assassins cannot join units, so they are exempt."
+    see_also: [battle.force-organisation, vehicles.transports]
+
+  - id: sl.armageddon-companies
+    title: Armageddon Imperial Guard companies
+    page: 28
+    summary: Armageddon raises four kinds of Guard force. Each uses a different list, and each can be fielded as a tithed regiment or a Planetary Defence regiment.
+    points:
+      - Infantry Companies use Codex Imperial Guard and may add Deathworld Veterans units from Codex Catachans.
+      - Steel Legion Mechanised Infantry use this list.
+      - Armageddon Prime Jungle Veterans use the Deathworld Veterans list in Codex Catachans.
+      - A tithed regiment uses its list unchanged. A Planetary Defence regiment follows sl.planetary-defence.
+
+  - id: sl.planetary-defence
+    title: Armageddon Planetary Defence force
+    page: 30
+    summary: A Guard army built as part of the Armageddon Planetary Defence force gives up six unit types, must armour the crews of three vehicle types, and is the only army that may include Hive Gang Militia.
+    points:
+      - "May not use: Ogryns, Ratling Snipers, Rough Riders, Deathworld Sentinel Squadrons, Leman Russ Vanquishers, Leman Russ Exterminators."
+      - Sentinels, Basilisks and Griffons must be given the armoured crew compartment upgrade.
+      - Hive Gang Militia may be included, and only in this kind of force.
+    see_also: [battle.force-organisation]
+
+  - id: sl.hive-gang-militia
+    title: Hive Gang Militia
+    page: 30
+    summary: Local gangers pressed into service. A Troops unit of one Gang Leader and 5-20 Gangers with mixed basic weapons and no armour save.
+    points:
+      - The Gang Leader may use the Imperial Guard Armoury, including items normally reserved for Officers.
+      - The unit can never have a Chimera, so it cannot be part of a Mechanised Infantry Company.
+      - Its heavy stubber is a heavy bolter with Strength 4 and AP 6.
+
+  - id: sl.using-the-lists
+    title: Using the Armageddon lists (Gaming Ideas)
+    page: 31
+    summary: The four lists in the book may be used in any game, like any other codex list - not only in games set on Armageddon, and without needing the opponent's permission.
+    points:
+      - The Mechanised Infantry list is not tied to Armageddon and may be used with models of other regiments (the page names Cadian and Mordian as examples).
+      - The page holds no scenario or other rules.
+
+  - id: sl.armageddon-sentinels
+    title: Armageddon Sentinels
+    page: 28
+    summary: A Sentinel in any Armageddon force may carry a lascannon (+20 points) as an alternative to the heavy flamer (+5) or multi-laser (+10).
+    points:
+      - "Q&A: 'any Armageddon force' means in effect any Imperial Guard army, not only Steel Legion and not only during the campaign."
+    see_also: [sentinel-squadron]
+
+  - id: sl.chimera-rules
+    title: Chimera special rules
+    page: 29
+    summary: Four rules for Chimeras - hull lasguns, top hatch, access ramp and amphibious. They always apply in a Mechanised Infantry Company and take precedence over the rulebook.
+    points:
+      - They may also be used for Chimeras in an ordinary Imperial Guard army, provided both players know of them before the game starts.
+      - "Q&A: in such an army they are not optional, but the opponent must be told beforehand."
+      - They replace the 3rd edition rulebook's rules for troops firing from vehicles.
+    edition_note: In 4th edition terms these rules give the Chimera's fire points (six hull lasguns and one top hatch) and its access point (the rear ramp). They are stricter than the core rule in one way and looser in another; where they conflict with vehicles.passengers-firing, the core rule wins.
+    see_also: [sl.chimera-lasguns, sl.top-hatch, sl.access-ramp, sl.amphibious, vehicles.passengers-firing, vehicles.embarking]
+
+  - id: sl.chimera-lasguns
+    title: Chimera Lasguns
+    page: 29
+    summary: Up to six passengers may fire from a Chimera, instead of the usual half of those on board, but they may fire only the vehicle's lasguns.
+    points:
+      - "Q&A: these count as ordinary infantry lasguns, not vehicle-mounted weapons, so the normal rapid fire rules for the firers apply."
+    see_also: [vehicles.passengers-firing, weapons.rapid-fire]
+
+  - id: sl.top-hatch
+    title: Top Hatch
+    page: 29
+    summary: One more passenger may fire from the hatch, with any weapon, in addition to those using the hull lasguns. Doing so makes the Chimera count as open-topped for the rest of that turn and all of the opponent's next turn.
+    points:
+      - The weapon may be a heavy weapon needing two crew, even a mortar.
+      - The hatch gunner must shoot at the same target unit as the models firing lasguns.
+      - A heavy weapon cannot be fired from the hatch in a turn in which the Chimera moves.
+    see_also: [vehicles.passengers-firing, vehicles.open-topped, weapons.heavy]
+
+  - id: sl.access-ramp
+    title: Access Ramp
+    page: 29
+    summary: Troops get in and out only by the ramp at the back of the hull. Models must be within 2" of the ramp to embark, and are placed within 2" of it when they disembark.
+    see_also: [vehicles.embarking]
+
+  - id: sl.amphibious
+    title: Amphibious
+    page: 29
+    summary: A Chimera treats rivers, streams, lakes, sea and other water features as clear terrain when it moves.
+    see_also: [vehicles.terrain]
+
+# What this book adds to the parent list in the BOK.
+fills_for_parent:
+  - parent_item: "imperial-guard-3e transports.yaml, chimera.missing_data (fire points and access points)"
+    page: 29
+    found: "Fire points - six hull lasguns usable by up to six passengers, plus one model from the top hatch. Access point - the ramp at the rear of the hull."
+    note: The 1999 codex prints neither. These rules were written for it and match the provisional values the parent copied from the 2003 codex.
+
+verified_against_parent:
+  - {page: 29, quote: "Chimera at +70 pts plus upgrades", parent: "chimera 70 (transports.yaml)", result: match}
+  - {page: 28, quote: "Sentinel heavy flamer +5, multi-laser +10", parent: "sentinel-squadron weapon option", result: match}
+
+parent_mismatches:
+  - ref: "'Deathworld Veterans units from Codex: Catachans'"
+    parent: none in imperial-guard-3e; the Catachans list is the folder ../catachans/
+    note: A reference to a third book. Infantry Companies may add those units; Mechanised Infantry Companies may not.
+  - ref: Storm Troopers and Ratlings in a Mechanised Infantry Company
+    parent: storm-troopers (Infiltrate, Deep Strike only without a Chimera), ratlings (Infiltrate, no transport option)
+    title: Infiltrators that must ride in a Chimera
+    unclear: true
+    note: The parent lets Storm Troopers infiltrate or Deep Strike only when they have no Chimera, and here they must have one. Reading used - in this list Storm Troopers cannot infiltrate or Deep Strike (the Q&A question on Assassins assumes the same). Ratlings must buy a Chimera too; the book does not say whether they may still infiltrate on foot.
+  - ref: "'Troops Firing From Vehicles' on page 82 of the Warhammer 40,000 rulebook"
+    parent: 3rd edition rulebook
+    note: A 3rd edition page reference. The 4th edition equivalent is vehicles.passengers-firing.

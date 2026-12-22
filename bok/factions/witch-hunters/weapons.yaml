@@ -1,0 +1,77 @@
+# Witch Hunters ranged weapons (Codex Witch Hunters reference page, p. 48). Read from the page image at 220 dpi.
+# Profiles are recorded AS PRINTED in this 2003 book. Where the 4th edition core rules word a weapon
+# type differently (melta, template, sniper), the linked core rule is the definitive version.
+page: 48
+ranged:
+  - {id: autocannon, name: Autocannon, range: 48, S: 7, AP: 4, type: Heavy 2}
+  - {id: bolt-pistol, name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}
+  - {id: bolter, name: Bolter, range: 24, S: 4, AP: 5, type: Rapid Fire}
+  - {id: stake-crossbow, name: Stake crossbow (combi-weapon half), range: 24, S: 3, AP: 5, type: Assault 2, special: "A psyker hit is wounded on 2+ with no armour save; invulnerable saves still apply.", note: "The reference line says 'no save'; the wargear entry (p. 21) allows invulnerable saves. The entry is used."}
+  - {id: exorcist-launcher, name: Exorcist missile, range: 48, S: 8, AP: 1, type: Heavy D6, rule: wh.exorcist-launcher}
+  - {id: flamer, name: Flamer, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template]}
+  - {id: firearms, name: Firearms (Mutants), range: 24, S: 4, AP: 6, type: Rapid Fire, traits: [weapons.gets-hot], note: "Adversaries only (p. 41). Strength 4 and Gets Hot are as printed."}
+  - {id: grenade-launcher, name: Grenade launcher, modes: [{name: Frag, range: 24, S: 3, AP: 6, type: Assault 1, traits: [weapons.blast]}, {name: Krak, range: 24, S: 6, AP: 4, type: Assault 1}]}
+  - {id: heavy-bolter, name: Heavy bolter, range: 36, S: 5, AP: 4, type: Heavy 3}
+  - {id: heavy-flamer, name: Heavy flamer, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template]}
+  - {id: heavy-stubber, name: Heavy stubber, range: 36, S: 4, AP: 6, type: Heavy 3}
+  - {id: hellgun, name: Hellgun, range: 24, S: 3, AP: 5, type: Rapid Fire}
+  - {id: hellpistol, name: Hellpistol, range: 12, S: 3, AP: 5, type: Pistol}
+  - {id: hunter-killer-missile, name: Hunter-killer missile, range: Unlimited, S: 8, AP: 3, type: Heavy 1}
+  - {id: inferno-pistol, name: Inferno pistol, range: 6, S: 8, AP: 2, type: Pistol, special: "An extra D6 armour penetration against vehicles within 3\".", note: "AP 2 is as printed, on both p. 21 and p. 48."}
+  - {id: lascannon, name: Lascannon, range: 48, S: 9, AP: 2, type: Heavy 1}
+  - {id: laspistol, name: Laspistol, range: 12, S: 3, AP: "-", type: Pistol}
+  - {id: meltagun, name: Meltagun, range: 12, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta]}
+  - {id: missile-launcher, name: Missile launcher, modes: [{name: Frag, range: 48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast]}, {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1}]}
+  - {id: mortar, name: Mortar, range: G48, S: 4, AP: 6, type: Heavy 1, traits: [weapons.blast, weapons.barrage]}
+  - {id: multi-melta, name: Multi-melta, range: 24, S: 8, AP: 1, type: Heavy 1, traits: [weapons.melta]}
+  - {id: plasma-cannon, name: Plasma cannon, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot]}
+  - {id: plasma-gun, name: Plasma gun, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot]}
+  - {id: plasma-pistol, name: Plasma pistol, range: 12, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot]}
+  - {id: shotgun, name: Shotgun, range: 12, S: 3, AP: "-", type: Assault 2}
+  - {id: sniper-rifle, name: Sniper rifle, range: 36, S: X, AP: 6, type: Heavy 1, traits: [weapons.sniper], special: "Hits on 2+, wounds on 4+."}
+  - {id: storm-bolter, name: Storm bolter, range: 24, S: 4, AP: 5, type: Assault 2}
+  # used by units in this book but absent from its reference page
+  - {id: multi-laser, name: Multi-laser, range: 36, S: 6, AP: 6, type: Heavy 3, source: "3rd edition rulebook weapons table, p. 59", note: "Not printed in this codex"}
+  - {id: lasgun, name: Lasgun, range: 24, S: 3, AP: "-", type: Rapid Fire, source: "3rd edition rulebook weapons table, p. 59", note: "Not printed in this codex"}
+  - {id: autogun, name: Autogun, range: 24, S: 3, AP: "-", type: Rapid Fire, source: "3rd edition rulebook weapons table, p. 59"}
+  - {id: autopistol, name: Autopistol, range: 12, S: 3, AP: "-", type: Pistol, source: "3rd edition rulebook weapons table, p. 59"}
+
+paired_weapons:          # Seraphim and Immolator; from the unit entries, pp. 35-36
+  - {id: twin-bolt-pistols, name: Two bolt pistols, page: 35, range: 12, S: 4, AP: 5, type: Pistol, traits: [weapons.twin-linked], special: "Count as an extra close combat weapon in an assault."}
+  - {id: twin-hand-flamers, name: Twin hand flamers, page: 35, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template], special: "The pair fires as one flamer and counts as two close combat weapons in an assault.", note: "The entry says 'same effect as a flamer'; the profile is the flamer's."}
+  - {id: twin-inferno-pistols, name: Twin inferno pistols, page: 35, range: 6, S: 8, AP: 2, type: Pistol, traits: [weapons.twin-linked], special: "An extra D6 armour penetration against vehicles within 3\". Count as an extra close combat weapon in an assault."}
+  - {id: twin-heavy-flamers, name: Twin heavy flamers, page: 36, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], special: "Re-roll failed rolls to wound and failed armour penetration rolls. May fire after moving 12\".", rule: wh.twin-heavy-flamers}
+  - {id: penitent-engine-flamers, name: Penitent Engine flamers, page: 37, range: Template, S: 5, AP: 4, type: Assault 1, traits: [weapons.template], special: "Two flamers firing as one heavy flamer; drops to a flamer after the first Weapon Destroyed result and is lost after the second.", rule: wh.penitent-weapon-damage}
+
+assassin_weapons:        # read from the unit entries, pp. 30-32; not on the reference page
+  - {id: exitus-rifle, name: Exitus rifle, page: 32, range: 36, S: X, AP: 2, type: Heavy 1, traits: [weapons.sniper], special: "Hits on 2+, wounds on 4+. Special rounds are in wargear.yaml.", note: "The entry gives range, to-hit, to-wound and AP and calls it a sniper rifle; the type is taken from this book's sniper rifle."}
+  - {id: exitus-pistol, name: Exitus pistol, page: 32, range: 12, S: 5, AP: 2, type: Pistol}
+  - {id: animus-speculum, name: Animus speculum, page: 30, range: 12, S: 5, AP: 1, type: Assault 2, special: "+1 shot for each psyker within 12\" of the Culexus."}
+  - {id: neural-shredder, name: Neural shredder, page: 31, range: Template, S: X, AP: 1, type: Assault 1, traits: [weapons.template], special: "Wounds using Strength 8 against Leadership."}
+  - {id: executioner-pistol, name: Executioner pistol, page: 31, modes: [{name: Bolt pistol, range: 12, S: 4, AP: 5, type: Pistol}, {name: Needle pistol, range: 12, S: X, AP: 6, type: Pistol, special: "Always wounds on 4+. Armour Penetration D6 against vehicles."}]}
+
+orbital:                 # p. 37 and reference p. 48; see the Orbital Strike entry in units-heavy-support.yaml
+  - {id: lance-strike, name: Lance strike, range: null, S: 10, AP: 1, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance-barrage]}
+  - {id: melta-torpedo, name: Melta torpedo, range: null, S: 8, AP: 3, type: Ordnance 1, traits: [weapons.large-blast, weapons.ordnance-barrage], special: "2D6 armour penetration."}
+  - {id: psyk-out-warhead, name: Psyk-out warhead, range: null, S: 9, AP: 1, type: Ordnance 1, special: "Blast radius 2D6\" from the impact point. Affects psykers only, using Strength 9 against Leadership; see the unit entry.", note: "Not an Ordnance barrage for Pinning."}
+
+twin_linked_variants: [twin-linked-lascannon, twin-linked-heavy-bolter, twin-linked-multi-melta]   # base profile plus weapons.twin-linked
+
+close_combat:            # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: close-combat-weapon, core: "Close combat weapon"}
+  - {id: power-weapon, core: "Power weapon"}
+  - {id: power-fist, core: "Power fist or claw"}
+  - {id: eviscerator, core: "Power fist or claw", note: "Two-handed, 2D6 armour penetration; see wargear.yaml"}
+  - {id: force-weapon, core: "Force weapon"}
+  - {id: blessed-weapon, core: "Power weapon", note: "Master-crafted, +2 Strength; see wargear.yaml"}
+  - {id: power-stake, core: "Power weapon", note: "Wounds psykers on 2+; see wargear.yaml"}
+  - {id: neural-whip, core: "Power weapon", note: "+1 Initiative; see wargear.yaml"}
+  - {id: brazier-of-holy-fire, core: "Close combat weapon", note: "One flamer shot per battle; see wargear.yaml"}
+  - {id: mancatcher, core: null, note: "Two-handed; see wargear.yaml"}
+  - {id: sarissa, core: null, note: "Bolter attachment; see wargear.yaml"}
+  - {id: arco-flails, core: "Power weapon", note: "No bonus Attack for a second weapon"}
+  - {id: sword-of-justice, core: "Power weapon", note: "Master-crafted (Karamazov)"}
+  - {id: ardent-blade, core: "Power weapon", note: "A blessed weapon (Celestine); see wargear.yaml"}
+  - {id: ctan-phase-sword, core: null, note: "No saves of any kind; see wargear.yaml"}
+  - {id: neuro-gauntlet, core: null, note: "See wargear.yaml"}
+  - {id: dreadnought-close-combat-weapon, core: vehicles.dreadnought-ccw}

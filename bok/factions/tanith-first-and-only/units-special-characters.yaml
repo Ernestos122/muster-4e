@@ -1,0 +1,117 @@
+# Tanith First-and-Only special characters (Chapter Approved 2003, pp. 14-17): Gaunt's Command HQ.
+# The five characters are bought together as one unit for 231 points (90 + 44 + 18 + 42 + 37) and use only
+# the equipment printed. All numbers read from the page images and checked against the summary on p. 15.
+# Extra fields: members (the named models), fixed_points, included (price is part of the unit's fixed price).
+units:
+  - id: gaunts-command-hq
+    name: "Commissar Gaunt's Command HQ"
+    slot: HQ
+    limit: "0-1"
+    special_character: true
+    page: 14
+    unit_type: infantry
+    fixed_points: 231
+    profiles:
+      - {name: Gaunt, points: 90, included: true, WS: 5, BS: 4, S: "3(4)", T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "5+", note: "Strength 4 with the Sword of Heironymo"}
+      - {name: Corbec, points: 44, included: true, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 9, Sv: "5+"}
+      - {name: Dorden, points: 18, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Milo, points: 42, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "5+"}
+      - {name: Larkin, points: 37, included: true, WS: 3, BS: 5, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: "5+"}
+    size: {min: 5, max: 5, text: "Gaunt, Corbec, Dorden, Milo and Larkin; 231 points"}
+    equipment: [camo-cloak, frag-grenades, tanith-knife]
+    equipment_note: Common to all five; each character's full kit is under `members`.
+    members:
+      - id: gaunt
+        name: Colonel-Commissar Ibram Gaunt
+        epithet: Colonel-Commissar
+        profile: Gaunt
+        page: 14
+        equipment: [sword-of-heironymo, bolt-pistol, camo-cloak, frag-grenades, krak-grenades, tanith-knife]
+        rules: [tan.colonel-commissar, tan.gaunt-leadership, tan.front-liner]
+      - id: corbec
+        name: Colonel Colm Corbec
+        epithet: Colonel
+        profile: Corbec
+        page: 15
+        equipment: [lasgun, tanith-knife, camo-cloak, frag-grenades, melta-bombs, trademark-item]
+        equipment_note: The trademark item is his cigars.
+        rules: [tan.natural-born-leader]
+      - id: dorden
+        name: Chief Medical Officer Dorden
+        epithet: Chief Medical Officer
+        profile: Dorden
+        page: 15
+        equipment: [laspistol, close-combat-weapon, camo-cloak, frag-grenades, medi-pack, tanith-knife]
+        rules: [tan.expert-medic, tan.oath]
+      - id: milo
+        name: Brin Milo
+        profile: Milo
+        page: 16
+        equipment: [lasgun, camo-cloak, tanith-pipes, frag-grenades, tanith-knife]
+        rules: [tan.tanith-pipes, tan.precognition]
+      - id: larkin
+        name: "Master Sniper 'Mad' Larkin"
+        epithet: Master Sniper
+        profile: Larkin
+        page: 17
+        equipment: [lasgun, camo-cloak, customised-long-las, frag-grenades, tanith-knife]
+        rules: [tan.marksman, tan.customised-long-las]
+    options: []
+    rules: [characters.types, ig3.special-characters, tan.command-hq, tan.battle-honours, tan.camo-cloak, tan.absolute-direction, tan.infiltrate,
+            tan.colonel-commissar, tan.gaunt-leadership, tan.front-liner, tan.natural-born-leader, tan.expert-medic, tan.oath, tan.tanith-pipes,
+            tan.precognition, tan.marksman, tan.customised-long-las]
+    notes:
+      - Counts as an HQ choice and as a Command Platoon, but no Heavy Weapons squads may be attached to it.
+      - Must be taken before any other Tanith entry may be used (tan.using-the-list).
+      - No extra equipment of any kind may be bought.
+      - Victory points are scored for the unit at half strength and when destroyed, never per model.
+    unit_rules:
+      - id: tan.colonel-commissar
+        title: Colonel-Commissar
+        page: 14
+        summary: Gaunt does not use the Commissar rules - he is not assigned to an Officer or Sergeant and never executes members of a squad he joins. He must always be accompanied by his Command HQ.
+        see_also: [ig3.commissars, ig3.advisors]
+      - id: tan.gaunt-leadership
+        title: Leadership (Gaunt)
+        page: 14
+        summary: Any Imperial Guard squad within 12" of Gaunt's Command HQ may use Gaunt's Leadership for all Morale and Pinning tests.
+        see_also: [ig3.officer-leadership, morale.morale-check]
+      - id: tan.front-liner
+        title: Front Liner
+        page: 14
+        summary: If an assault is being fought within 12" of Gaunt at the start of the Imperial Guard player's turn and he is not in combat, he must move toward the nearest combat in the Movement phase and assault the enemy in it if he possibly can. When Gaunt charges, every Imperial Guard model in that combat gains +1 Attack for that round only.
+        points:
+          - The bonus covers Gaunt himself, his Command HQ and models making supporting attacks.
+        edition_note: Supporting attacks are a 3rd edition trial-assault term; in 4th edition every model that fights in the combat gets the bonus.
+        see_also: [assault.declare-charges, assault.attacks]
+      - id: tan.natural-born-leader
+        title: Natural Born Leader
+        page: 15
+        summary: If Gaunt is removed as a casualty, Corbec takes over. The unit's Leadership-based tests, and those of any unit that would have used Gaunt's Leadership (within 12"), then use Corbec's Leadership.
+      - id: tan.expert-medic
+        title: Expert Medic
+        page: 15
+        summary: Dorden uses the normal medi-pack rules, but his unit ignores both the first and the second failed armour save it rolls each turn. He cannot do this while in base contact with an enemy model.
+      - id: tan.oath
+        title: Oath
+        page: 15
+        summary: Dorden may not fire his laspistol in the Shooting phase, though he may use it as a weapon in the Assault phase.
+      - id: tan.tanith-pipes
+        title: Tanith Pipes
+        page: 16
+        summary: Milo's pipes have the effect of a Regimental Standard and cannot be captured. If Milo dies, all Tanith troops - Gaunt included - suffer -1 Leadership for the rest of the game.
+      - id: tan.precognition
+        title: Precognition
+        page: 16
+        summary: Milo has a 4+ invulnerable save, and so does Gaunt while he is within 2" of Milo.
+        see_also: [shooting.invulnerable-saves]
+      - id: tan.marksman
+        title: Marksman
+        page: 17
+        summary: When Larkin shoots, the Tanith player picks which enemy model is the target and so which model is removed if it dies. Larkin may target any model in range and line of sight whatever the usual targeting restrictions (an independent character near another unit, for example), and may move and still fire his weapon.
+        see_also: [shooting.choose-target, characters.shooting, shooting.moving-and-shooting]
+      - id: tan.customised-long-las
+        title: Customised long-las
+        page: 17
+        summary: Larkin's rifle always hits on 2+ and wounds on 4+ whatever the target's Toughness, re-rolling failed rolls to wound. It has a 36" range and AP 6, but on a to-hit roll of 5 or more it ignores all cover and armour saves.
+        see_also: [weapons.sniper]

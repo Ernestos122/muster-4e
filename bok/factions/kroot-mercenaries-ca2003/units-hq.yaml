@@ -1,0 +1,60 @@
+# Kroot Mercenaries HQ (Chapter Approved 2003, p. 37). All numbers read from the page image at 150 dpi.
+units:
+  - id: master-shaper
+    name: Master Shaper
+    title: "Master Shaper (Chapter Approved 2003)"
+    slot: HQ
+    limit: "1"
+    limit_unclear: true
+    limit_note: "The character before the name in the heading is in the page gutter and all but lost; read as 1. As auxiliaries the host army may take 0-1 HQ choices from this list."
+    page: 37
+    unit_type: infantry
+    independent_character: true
+    profiles:
+      - {name: Master Shaper, points: 38, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "5+"}
+      - {name: Kroot Hound, points: 6, WS: 4, BS: 0, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 8, Sv: "6+"}
+    size: {min: 1, max: 3, text: "Master Shaper and 0-2 Kroot Hounds"}
+    composition:
+      - {profile: Master Shaper, min: 1, max: 1}
+      - {profile: Kroot Hound, min: 0, max: 2}
+    equipment: [kroot-rifle]
+    equipment_by_profile: {Master Shaper: [kroot-rifle], Kroot Hound: [teeth]}
+    options:
+      - {id: armoury, kind: armoury, who: {named: Master Shaper}, lists: [single_handed_weapons, two_handed_weapons, wargear, totems], wargear_points_cap: 80, text: "may replace his rifle with, or add, items from the Armoury"}
+      - {id: kroot-hounds, kind: add, who: {models: 2}, adds_profile: Kroot Hound, points_per_model: 6}
+      - {id: nymune-organ, kind: skill, who: {named: Master Shaper}, rule: km.hyperactive-nymune-organ, points: 5}
+      - {id: wings, kind: skill, who: {named: Master Shaper}, rule: km.wings, points: 15, excludes: {option: [kroot-hounds, nymune-organ]}}
+      - {id: minor-psychic-powers, kind: add, who: {named: Master Shaper}, rule: km.minor-psyker-abilities, points: null, note: "Both players must agree. Cost per power is in the Minor Psyker Powers rules and comes out of the 80-point wargear allowance."}
+    rules: [characters.types, km.eaters-of-the-dead, km.fieldcraft, km.infiltrate, km.hounds-and-krootox, km.release-the-hounds]
+    notes:
+      - Wings are available only if he has no Kroot Hounds and no hyperactive nymune organ.
+      - The entry does not say whether his Hounds gain the nymune organ for free as the Shaper Council's do.
+      - In an all-Kroot army he pays for the army's signature adaptation like any Kroot (+5 for Ork Hybrid).
+
+  - id: shaper-council
+    name: Shaper Council
+    title: "Shaper Council (Chapter Approved 2003)"
+    slot: HQ
+    limit: "0-1"
+    page: 37
+    unit_type: infantry
+    profiles:
+      - {name: Shaper, points: 30, WS: 4, BS: 3, S: 4, T: 3, W: 3, I: 3, A: 3, Ld: 9, Sv: "5+"}
+      - {name: Kroot Hound, points: 6, WS: 4, BS: 0, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 8, Sv: "6+"}
+    size: {min: 3, max: 15, text: "3-5 Shapers, each with 0-2 Kroot Hounds"}
+    composition:
+      - {profile: Shaper, min: 3, max: 5}
+      - {profile: Kroot Hound, min: 0, max: 10, ratio: {per: Shaper, max: 2}}
+    equipment: [kroot-rifle]
+    equipment_by_profile: {Shaper: [kroot-rifle], Kroot Hound: [teeth]}
+    options:
+      - {id: armoury, kind: armoury, who: any, lists: [single_handed_weapons, two_handed_weapons, wargear, totems], wargear_points_cap: 40, text: "members may replace their rifles with, or add, items from the Armoury; asterisked items are open to them"}
+      - {id: kroot-hounds, kind: add, who: any, adds_profile: Kroot Hound, per_model_max: 2, points_per_model: 6, text: "two Kroot Hounds may be taken for each Shaper"}
+      - {id: nymune-organ, kind: skill, who: all, rule: km.hyperactive-nymune-organ, points_per_model: 4, note: "Per Council member; the Kroot Hounds get it free."}
+      - {id: wings, kind: skill, who: all, rule: km.wings, points_per_model: 10, excludes: {option: [kroot-hounds, nymune-organ]}}
+    rules: [km.eaters-of-the-dead, km.fieldcraft, km.infiltrate, km.hounds-and-krootox, km.release-the-hounds]
+    notes:
+      - All Council members must have the same adaptations.
+      - Wings are available only if the Council has no Kroot Hounds and no hyperactive nymune organ.
+      - The 40-point wargear cap is per Shaper (armoury.yaml).
+      - The entry prints no limit on the price of Hounds other than the profile line (6 points each).

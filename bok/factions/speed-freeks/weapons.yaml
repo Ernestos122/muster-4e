@@ -1,0 +1,7 @@
+# Speed Freeks weapons (Codex Armageddon). The book prints no weapon profiles and has no summary page.
+# Every weapon uses the parent profile in ../orks/weapons.yaml - the Guntrukk entry says so for the big gunz.
+ranged: []
+close_combat: []
+notes:
+  - "Guntrukk big gunz: zzap gun, kannon and lobba, profiles in Codex Orks."
+  - Twin-linked big shootas on Nobz warbikes, Outriders and Deth Koptas follow the parent's warbike rules, including the 18" Short Ranged limit.

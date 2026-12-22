@@ -1,0 +1,41 @@
+# Codex Orks (2008) has NO armoury: every choice is priced inside a unit's own army list entry
+# (pp. 96-103). This file only gathers the prices that repeat from entry to entry so the builder
+# has one place to look them up. All costs read from the army list page images.
+page: null
+rules:
+  armoury: none                    # no model has general armoury access
+  wargear_points_cap: null
+  must_be_modelled: true           # p. 94
+
+# Prices that are the same wherever the item is offered.
+common_prices:
+  - {id: big-choppa, points: 5, replaces: choppa}
+  - {id: power-claw, points: 25, replaces: choppa, note: "+15 for a Tankbusta Nob, who gives up his rokkit launcha instead (p. 99)."}
+  - {id: eavy-armour, points: 5}
+  - {id: bosspole, points: 5}
+  - {id: cybork-body, points: [10, 5], note: "+10 for a Warboss or Big Mek; +5 per model for a Painboy's unit or in Mad Dok Grotsnik's army."}
+  - {id: ammo-runt, points: 3, note: "+5 each for Flash Gitz (p. 103)."}
+  - {id: attack-squig, points: 15}
+  - {id: warbike, points: 40, note: "+40 for a Warboss or Big Mek; +25 per model for a whole Nobz mob (p. 98)."}
+  - {id: mega-armour, points: 40}
+  - {id: grot-oiler, points: 5}
+  - {id: grot-orderly, points: 5}
+  - {id: kombi-shoota-rokkit, points: 5}
+  - {id: kombi-shoota-skorcha, points: 5}
+  - {id: twin-linked-shoota, points: 5}
+  - {id: frag-stikkbombz, points: 1, note: "Per model, whole mob (Boyz and Nobz)."}
+  - {name: Nob upgrade, points: 10, note: "One model in Boyz, Tankbustas, Kommandos, Stormboyz and Warbikers."}
+  - {name: Painboy upgrade, points: 30, note: "One model in Nobz or Flash Gitz."}
+
+# Vehicle upgrades (rules on p. 93). Costs per vehicle type as printed in each entry.
+vehicle_upgrades:
+  - {id: red-paint-job, points: 5, units: [trukk, warbuggies, battlewagon, looted-wagon]}
+  - {id: grot-riggers, points: 5, units: [trukk, warbuggies, battlewagon, looted-wagon, deff-dread, killa-kans]}
+  - {id: armour-plates, points: 10, units: [trukk, warbuggies, battlewagon, looted-wagon, deff-dread, killa-kans]}
+  - {id: stikkbomb-chucka, points: 5, units: [trukk, battlewagon, looted-wagon]}
+  - {id: boarding-plank, points: 5, units: [trukk, battlewagon, looted-wagon]}
+  - {id: wrecker-ball, points: 10, units: [trukk, battlewagon, looted-wagon]}
+  - {id: reinforced-ram, points: 5, units: [trukk, battlewagon, looted-wagon]}
+  - {id: grabbin-klaw, points: 5, units: [battlewagon, looted-wagon]}
+  - {id: ard-case, points: {battlewagon: 15, looted-wagon: 10}, units: [battlewagon, looted-wagon]}
+  - {id: deff-rolla, points: 20, units: [battlewagon]}

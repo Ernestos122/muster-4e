@@ -1,0 +1,67 @@
+# Black Templars Fast Attack (Codex Armageddon, p. 23). All numbers read from page images (re-read at 190 dpi).
+# Parent units used unchanged (named in the list box, p. 22): attack-bike-squadron, land-speeder-squadron,
+# land-speeder-tornado, land-speeder-typhoon.
+units:
+  - id: black-templars-assault-squad
+    name: Black Templars Assault Squad
+    title: "Black Templars Assault Squad (Codex Armageddon)"
+    slot: Fast Attack
+    page: 23
+    replaces_parent_unit: assault-squad
+    unit_type: jump-infantry
+    profiles:
+      - {name: Initiate, points: 25, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+    size: {min: 5, max: 10, text: "5-10 Initiates"}
+    equipment: [bolt-pistol, close-combat-weapon, frag-grenades, jump-pack]
+    options:
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4}
+      - id: assault-weapon
+        kind: swap
+        who: {models: 2}
+        choices:
+          - {item: plasma-pistol, points: 5, gives_up: [bolt-pistol]}
+          - {item: power-weapon, points: 10, gives_up: [close-combat-weapon]}
+          - {item: power-fist, points: 15, gives_up: [close-combat-weapon]}
+        note: Printed as "either ... or", so each of the two models takes one of the three.
+      - {id: storm-shield, kind: swap, who: any, gives_up: [bolt-pistol], takes: [storm-shield], points_per_model: 3}
+      - {id: purity-seals, kind: add, who: any, takes: [purity-seals], points_per_model: 2, page: 21}
+    rules: [unit-types.jump-infantry, bt.deep-strike, bt.righteous-zeal, bt.vows, bt.purity-seals, sm3.drop-pods]
+    notes:
+      - Initiates only - the book says tradition bars Neophytes from Assault squads.
+      - No Sergeant or Veteran Sergeant.
+      - The storm shield at +3 points is far below the Armoury price of 10. The book does not say whether a model that swapped its pistol for a plasma pistol may then swap that for a shield; read as no, since the shield replaces the bolt pistol.
+      - The parent's option to drop the jump packs for 15 points a model is not printed here.
+      - A Righteous Zeal move for this squad is 3D6", as for any jump pack unit.
+
+  - id: black-templars-bike-squadron
+    name: Black Templars Bike Squadron
+    title: "Black Templars Bike Squadron (Codex Armageddon)"
+    slot: Fast Attack
+    page: 23
+    replaces_parent_unit: bike-squadron
+    unit_type: bike
+    profiles:
+      - {name: Initiate Biker, points: 35, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 4, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Neophyte Biker, points: 25, WS: 3, BS: 3, S: 4, T: "4 (5)", W: 1, I: 4, A: 1, Ld: 7, Sv: "4+"}
+    size: {min: 3, max: 8, text: "3-5 Initiates, plus up to 3 Neophytes, all on Space Marine bikes"}
+    composition:
+      - {profile: Initiate Biker, min: 3, max: 5}
+      - {profile: Neophyte Biker, min: 0, max: 3}
+    equipment: [twin-linked-bolters, bolt-pistol]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        applies_to: Initiate Biker
+        gives_up: [bolt-pistol]
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}, {item: power-weapon, points: 10}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2, unclear: true, note: "Printed as 'krak grenades at an additional cost of +2 pts' with no 'per model'. Read as +2 per model, like the frag grenades in the same sentence and every other squad."}
+      - {id: purity-seals, kind: add, who: any, applies_to: Initiate Biker, takes: [purity-seals], points_per_model: 2, page: 21}
+    rules: [unit-types.bikes, bt.righteous-zeal, bt.mixed-armour, bt.vows, bt.purity-seals]
+    notes:
+      - Twin-linked bolters are on the bike; each rider carries a bolt pistol.
+      - No Sergeant, no Veteran Sergeant and no Attack Bike option are printed for this squadron. Attack Bikes are fielded as the parent's separate squadron.
+      - Neophyte Bikers cannot be given purity seals.
+      - Bikes cannot land by drop pod (parent Q&A).

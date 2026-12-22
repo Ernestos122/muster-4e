@@ -1,0 +1,11 @@
+# Dark Angels weapons (Codex Dark Angels). The book prints no ranged weapon profiles and has no summary page:
+# every gun uses the parent profile in factions/space-marines/weapons.yaml.
+close_combat:          # effects are the core rules entries in rules/assault-phase.yaml (assault.special-attacks)
+  - {id: sword-of-secrets, core: "Power weapon", page: 17, note: "Wielder strikes at Strength 6"}
+  - {id: raven-sword, page: 19, rule: da.raven-sword, note: "A pass-by attack made from the Master of the Ravenwing's Land Speeder; not used in an assault"}
+name_map:              # names the book uses for parent items
+  power sword: power-weapon
+  force sword: force-weapon
+  chainsword: close-combat-weapon
+  combi-weapon incorporating a bolter and plasma gun: combi-plasma-gun
+  pintle-mounted multi-melta: multi-melta

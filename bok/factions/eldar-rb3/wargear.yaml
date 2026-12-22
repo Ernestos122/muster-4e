@@ -1,0 +1,35 @@
+# Items named in the unit entries of the 3rd edition rulebook Eldar list (printed pp. 195-207).
+# The list has no wargear section; each line records what the entry itself says.
+# Ids follow the Codex Eldar list where the item is the same thing.
+items:
+  - {id: rune-armour, name: Rune armour, page: 195, summary: "4+ Invulnerable save for Farseers and Warlocks.", rule: elr.rune-armour, see_also: [shooting.invulnerable-saves]}
+  - {id: witch-blade, name: Witch blade, printed_name: Witchblade, page: 195, summary: "Force weapon carried by every Farseer and Warlock. See elr.witchblades.", rule: elr.witchblades}
+  - {id: wailing-doom, name: The Wailing Doom, page: 197, summary: "The Avatar's weapon. Its attacks allow no armour saves."}
+  - {id: banshee-mask, name: Banshee mask, page: 199, summary: "The wearer strikes first in the first round of any combat. See elr.banshee-masks.", rule: elr.banshee-masks}
+  - {id: silent-death, name: The Silent Death, page: 197, summary: "Thrown weapon of a Phoenix Lord with the Howling Banshee option. Profile in weapons.yaml."}
+  - {id: mandiblaster, name: Mandiblasters, page: 199, summary: "+1 Strength in close combat, already shown in the Scorpion profile as 3(4). This list gives them no separate attack."}
+  - {id: chainsword, name: Chainsword, page: 199, summary: "A close combat weapon."}
+  - {id: sword, name: Sword, page: 201, summary: "A close combat weapon."}
+  - {id: power-weapon, name: Power weapon, page: 196, summary: "No armour save against its wounds."}
+  - {id: power-sword, name: Power sword, page: 200, summary: "A power weapon."}
+  - {id: power-fist, name: Power fist, page: 196, summary: "Doubles Strength (maximum 10), no armour save, strikes last."}
+  - {id: warp-jump-generator, name: Warp jump generator, page: 198, summary: "The wearer moves as if equipped with a jump pack.", rule: elr.warp-generator, see_also: [unit-types.jump-infantry]}
+  - {id: swooping-hawk-wings, name: Swooping Hawk wings, printed_name: Hawk wings, page: 204, summary: "Count as a jump pack. For a Phoenix Lord they also allow Deep Strike (p. 197).", rule: elr.hawk-wings, see_also: [unit-types.jump-infantry]}
+  - {id: fusion-gun, name: Fusion gun, page: 199, summary: "Described as a meltagun with Strength 6. Profile in weapons.yaml.", see_also: [weapons.melta]}
+  - {id: wraithcannon, name: Wraithcannon, page: 200, summary: "Counts as a meltagun.", see_also: [weapons.melta]}
+  - {id: ranger-long-rifle, name: Ranger long rifle, printed_name: Eldar long rifle, page: 202, summary: "Counts as a sniper rifle.", see_also: [weapons.sniper]}
+  - {id: pulse-laser, name: Pulse laser, page: 204, summary: "The Falcon's turret gun. Counts as a twin-linked lascannon.", see_also: [weapons.twin-linked]}
+  - {id: prism-cannon, name: Prism cannon, page: 205, summary: "The Fire Prism's main gun. Profile in weapons.yaml."}
+  - {id: d-cannon, name: D-cannon (distort cannon), printed_name: D-cannon, page: 206, summary: "The only support weapon in this list; also a Wraithlord option. Guess-range blast weapon, profile in weapons.yaml.", see_also: [weapons.barrage]}
+  - {id: laser-lance, name: Laser lance, page: 203, summary: "+2 Strength, already shown in the Shining Spear profile as 3(5). No shooting attack is given."}
+  - {id: eldar-jetbike, name: Eldar jetbike, page: 203, summary: "Jetbike armed with twin-linked shuriken catapults. Gives the rider Toughness 3(4) and a 3+ save.", see_also: [unit-types.jetbikes]}
+  - {id: twin-linked-shuriken-catapults, name: Twin-linked shuriken catapults, summary: "Mounted on jetbikes and vehicles.", see_also: [weapons.twin-linked]}
+  - {id: twin-linked-shuriken-cannons, name: Twin-linked shuriken cannons, printed_name: Twin-linked shuriken cannon, page: 202, summary: "The Wave Serpent's main weapon.", see_also: [weapons.twin-linked]}
+  - {id: dreadnought-close-combat-weapon, name: Dreadnought close combat weapon, page: 205, summary: "The Wraithlord has two; the extra Attack is already in its profile. Each fist also holds a flamer or a shuriken catapult.", see_also: [vehicles.dreadnought-ccw]}
+  - {id: heavy-weapon-platform, name: Heavy weapon platform (anti-grav platform), printed_name: Heavy weapons platform, page: 201, summary: "See elr.heavy-weapon-platform.", rule: elr.heavy-weapon-platform}
+  - {id: support-weapon, name: Support weapon platform, page: 206, summary: "See elr.support-weapon-platform.", rule: elr.support-weapon-platform}
+  - {id: frag-grenades, name: Frag grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: krak-grenades, name: Krak grenades, summary: "Core rules grenades.", see_also: [assault.grenades]}
+  - {id: melta-bombs, name: Melta bombs, summary: "Core rules grenades.", see_also: [assault.grenades]}
+psychic:
+  - {id: runesight, name: Runesight, page: 198, user: Farseer, summary: "The Farseer may attempt it at the start of every Eldar turn. One unit within 6 inches re-rolls either its missed shooting to-hit rolls or its failed armour saves, chosen when the power is used. No dice is re-rolled more than once. It lasts until the start of the next Eldar turn.", see_also: [characters.psychic-powers, core.re-rolls]}

@@ -1,0 +1,44 @@
+# Elysian Drop Troops Heavy Support (Chapter Approved 2003, p. 30). Both entries are new and printed in full.
+# All numbers read from the page image at 150 dpi; the profile was re-read on a 2.5x crop.
+units:
+  - id: elysian-special-weapons-team
+    name: Elysian Special Weapons Team
+    slot: Heavy Support
+    page: 30
+    unit_type: infantry
+    profiles:
+      - {name: Trooper, points: 9, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+"}
+      - {name: Veteran Sergeant, printed_name: Vet. Sergeant, points: 22, WS: 3, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 8, Sv: "4+", note: "W 2 and I 4 are as printed."}
+    size: {min: 6, max: 10, text: "One Veteran Sergeant and 5-9 Elysian Special Weapons troopers"}
+    composition:
+      - {profile: Veteran Sergeant, min: 1, max: 1}
+      - {profile: Trooper, min: 5, max: 9}
+    equipment: [hellgun]
+    options:
+      - {id: shotgun, kind: swap, who: any, gives_up: [hellgun], takes: [shotgun], points_per_model: 1}
+      - {id: sergeant-pistol-and-ccw, kind: swap, who: {named: Veteran Sergeant}, gives_up: [hellgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 3}
+        gives_up: []
+        gives_up_note: Not stated in the article.
+        choices: [{item: flamer, points: 5}, {item: plasma-gun, points: 10}, {item: meltagun, points: 10}, {item: grenade-launcher, points: 10}]
+      - {id: sergeant-armoury, kind: armoury, who: {named: Veteran Sergeant}, note: "The Codex Imperial Guard armoury."}
+    rules: [edt.special-weapons-deep-strike, edt.deep-strike, edt.move-out]
+    notes:
+      - The 4+ save is printed in the profile; no carapace armour is listed as equipment.
+      - No transport option.
+
+  - id: air-strike
+    name: Air Strike
+    slot: Heavy Support
+    limit: "0-1"
+    page: 30
+    unit_type: infantry
+    not_a_unit: true                    # a Force Organisation choice with no models; the profile line exists only for the validator
+    profiles:
+      - {name: Air Strike, points: 30, WS: "-", BS: "-", S: "-", T: "-", W: "-", I: "-", A: "-", Ld: "-", Sv: "-"}
+    size: {min: 1, max: 1, text: "One air strike"}
+    rules: [edt.air-strike]
+    notes:
+      - 30 points. A preliminary bombardment against the whole enemy army; see edt.air-strike.

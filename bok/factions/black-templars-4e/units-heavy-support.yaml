@@ -1,0 +1,76 @@
+# Black Templars Heavy Support (Codex Black Templars 4th ed, pp. 41-42). All numbers read from page images
+# and armour values checked against the p. 48 summary. The list has no Devastator squad and no Whirlwind.
+units:
+  - id: vindicator
+    name: Vindicator
+    title: "Vindicator (Codex Black Templars 4th ed.)"
+    slot: Heavy Support
+    page: 41
+    unit_type: vehicle
+    vehicle: {points: 125, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Two Initiates}
+    equipment: [demolisher-cannon, storm-bolter]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, power-of-the-machine-spirit, searchlight, smoke-launchers]}
+
+  - id: predator-annihilator
+    name: Predator Annihilator
+    title: "Predator Annihilator (Codex Black Templars 4th ed.)"
+    slot: Heavy Support
+    page: 41
+    unit_type: vehicle
+    vehicle: {points: 120, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Two Initiates}
+    equipment: [twin-linked-lascannon]
+    options:
+      - {id: sponsons, kind: add, choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [lascannon, lascannon], points: 25}], note: "Two side sponsons; the price is for the pair."}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, power-of-the-machine-spirit, searchlight, smoke-launchers]}
+
+  - id: predator-destructor
+    name: Predator Destructor
+    title: "Predator Destructor (Codex Black Templars 4th ed.)"
+    slot: Heavy Support
+    page: 41
+    unit_type: vehicle
+    vehicle: {points: 100, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Two Initiates}
+    equipment: [autocannon]
+    options:
+      - {id: sponsons, kind: add, choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [lascannon, lascannon], points: 25}], note: "Two side sponsons; the price is for the pair."}
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, power-of-the-machine-spirit, searchlight, smoke-launchers]}
+
+  - id: land-raider
+    name: Land Raider
+    title: "Land Raider (Codex Black Templars 4th ed.)"
+    slot: Heavy Support
+    page: 42
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Three Initiates, transport: 10, transport_note: "10 Space Marines in power armour or 5 Terminators", fire_points: 0, access_points: "Front assault ramp and two side hatches"}
+    equipment: [twin-linked-heavy-bolter, twin-linked-lascannon, twin-linked-lascannon, power-of-the-machine-spirit]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]}
+    notes:
+      - Power of the Machine Spirit is included in the points value.
+      - No unit entry offers the plain Land Raider as a dedicated transport; only the Land Raider Crusader is offered.
+
+  - id: land-raider-crusader
+    name: Land Raider Crusader
+    title: "Land Raider Crusader (Codex Black Templars 4th ed.)"
+    slot: Heavy Support
+    page: 42
+    unit_type: vehicle
+    vehicle: {points: 265, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Three Initiates, transport: 15, transport_note: "15 Space Marines in power armour or 8 Terminators", fire_points: 0, access_points: "Front assault ramp and two side hatches"}
+    equipment: [twin-linked-assault-cannon, multi-melta, hurricane-bolters, hurricane-bolters, frag-assault-launchers, power-of-the-machine-spirit, extra-armour]
+    options:
+      - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [blessed-hull, dozer-blade, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]}
+    notes:
+      - The multi-melta is pintle-mounted. Power of the Machine Spirit and extra armour are included in the points value.
+      - "May also be bought as a transport by a Command squad, Crusader squad (15 models or fewer), Terminator Command squad, Sword Brethren Terminator squad or Terminator Assault squad (8 or fewer) or a Techmarine. It then takes no Force Organisation choice but counts as an ordinary vehicle for objectives and Victory Points (p. 38)."
+    rules: [bt4.transport-vehicles, bt4.frag-assault-launchers, bt4.hurricane-bolters]
+    unit_rules:
+      - id: bt4.frag-assault-launchers
+        title: Frag assault launchers
+        page: 42
+        summary: A unit that charges into close combat in the same turn it disembarks from the Crusader counts as having frag grenades.
+        see_also: [assault.grenades]
+      - id: bt4.hurricane-bolters
+        title: Hurricane bolters
+        page: 42
+        summary: Each hurricane bolter is three twin-linked bolters.

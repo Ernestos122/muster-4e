@@ -1,0 +1,135 @@
+# Imperial Guard Troops (Codex Imperial Guard 3rd ed., 1999, pp. 16-17). All numbers read from page images.
+# See units-hq.yaml for the extra fields used (platoon, sub_unit_of, squad_points, upgrade_cost, points_basis,
+# limit_per, applies_to, who.forms) and for the note on what a model gives up for a special or heavy weapon.
+_guardsman: &guardsman {name: Guardsman, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+_vet_sergeant: &vet_sergeant {name: Veteran Sergeant, points: "+10", upgrade_cost: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+_special: &special
+  id: special-weapon
+  kind: swap
+  who: {models: 1}
+  applies_to: Guardsman
+  gives_up: [lasgun]
+  choices: [{item: flamer, points: 3}, {item: meltagun, points: 8}, {item: plasma-gun, points: 8}, {item: grenade-launcher, points: 8}]
+  excludes: {option: heavy-weapon-crew}
+_heavy_crew: &heavy_crew
+  id: heavy-weapon-crew
+  kind: add
+  who: {models: 2, forms: heavy-weapon-crew}
+  applies_to: Guardsman
+  choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: lascannon, points: 20}, {item: autocannon, points: 15}, {item: mortar, points: 15}]
+_sergeant_weapon: &sergeant_weapon {id: sergeant-weapon, kind: swap, who: {named: Sergeant}, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+_frag_squad: &frag_squad {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points: 10, points_basis: squad}
+_comm: &comm {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 5}
+_vet_upgrade: &vet_upgrade {id: veteran-sergeant, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 50}
+
+units:
+  - id: infantry-platoon
+    name: Infantry Platoon
+    title: "Infantry Platoon (Codex Imperial Guard 1999)"
+    slot: Troops
+    slot_note: "One Troops choice made of this Command Section plus 2-5 Infantry squads."
+    page: 16
+    unit_type: infantry
+    # The fields below describe the platoon's Command Section: 35 points for the Lieutenant and four Guardsmen.
+    profiles:
+      - {name: Lieutenant, points: 35, points_note: "Whole Command Section", WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 2, Ld: 8, Sv: "5+"}
+      - *vet_sergeant
+      - *guardsman
+    size: {min: 5, max: 5, text: "Command Section: Lieutenant and four Guardsmen. His price includes the four Guardsmen"}
+    composition:
+      - {profile: Lieutenant, min: 1, max: 1, role: Officer}
+      - {profile: Guardsman, min: 4, max: 4, note: "One may become a Veteran Sergeant"}
+    equipment: [lasgun]
+    equipment_note: "Every model has either a lasgun, or a laspistol and close combat weapon."
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [lasgun], takes: [laspistol, close-combat-weapon], points: 0}
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        applies_to: Guardsman
+        gives_up: []
+        gives_up_note: The model's lasgun, or laspistol and close combat weapon (not stated in the book).
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 8}, {item: plasma-gun, points: 8}, {item: grenade-launcher, points: 8}]
+        excludes: {option: [heavy-weapon-crew, veteran-sergeant]}
+      - id: heavy-weapon-crew
+        kind: add
+        who: {models: 2, forms: heavy-weapon-crew}
+        applies_to: Guardsman
+        choices: [{item: heavy-bolter, points: 10}, {item: missile-launcher, points: 15}, {item: lascannon, points: 20}, {item: autocannon, points: 15}, {item: mortar, points: 15}]
+        excludes: {option: [special-weapon, veteran-sergeant]}
+      - {id: comm-link, kind: add, who: {models: 1}, takes: [comm-link], points: 10}
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points: 5, points_basis: squad}
+      - {id: veteran-sergeant, kind: upgrade, who: {models: 1}, applies_to: Guardsman, becomes: Veteran Sergeant, points: 10, unlocks: armoury, wargear_points_cap: 50}
+      - {id: officer-armoury, kind: armoury, who: {named: Lieutenant}, officers_only_items: true, wargear_points_cap: 50}
+    transport:
+      - {unit: chimera, points: 70, note: "Carries the Command Section only"}
+    rules: [characters.types, ig3.infantry-platoons, ig3.officer-leadership, ig3.heavy-weapon-teams, ig3.upgrades-go-to-troopers]
+    platoon:
+      counts_as: One Troops choice
+      command_squad: this entry
+      sub_units:
+        - {unit: infantry-squad, min: 2, max: 5}
+    notes:
+      - "Smallest platoon: 35 + 2 x 60 = 155 points for 25 models."
+      - Each Infantry Platoon in the army allows one Armoured Fist squad.
+      - "The special weapon limit is printed as 'up to two models'; it is encoded for Guardsmen (ig3.upgrades-go-to-troopers)."
+      - After the Command HQ, Commissars are assigned to Lieutenants (ig3.advisors).
+
+  - id: infantry-squad
+    name: Infantry Squad
+    title: "Infantry Squad (Codex Imperial Guard 1999)"
+    slot: Troops
+    sub_unit_of: [infantry-platoon]
+    slot_note: Bought only as part of an Infantry Platoon (2-5 squads); never a choice by itself.
+    page: 17
+    unit_type: infantry
+    squad_points: 60
+    profiles:
+      - *guardsman
+      - {name: Sergeant, points: 0, included: true, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - *vet_sergeant
+    size: {min: 10, max: 10, text: "Sergeant and nine Guardsmen. 60 points, or 70 led by a Veteran Sergeant, plus weapons and upgrades"}
+    composition:
+      - {profile: Sergeant, min: 1, max: 1}
+      - {profile: Guardsman, min: 9, max: 9}
+    equipment: [lasgun]
+    options:
+      - *sergeant_weapon
+      - *special
+      - *heavy_crew
+      - *frag_squad
+      - *comm
+      - *vet_upgrade
+    rules: [ig3.heavy-weapon-teams, ig3.infantry-platoons, ig3.upgrades-go-to-troopers]
+    notes:
+      - No transport option.
+      - Only a Veteran Sergeant may use the Armoury; an ordinary Sergeant may not.
+
+  - id: armoured-fist-squad
+    name: Armoured Fist Squad
+    title: "Armoured Fist Squad (Codex Imperial Guard 1999)"
+    slot: Troops
+    limit_per: {unit: infantry-platoon, max: 1, text: "Up to one Armoured Fist squad for each Infantry Platoon in the army"}
+    slot_note: Each Armoured Fist squad is a separate Troops choice.
+    page: 17
+    unit_type: infantry
+    profiles:
+      - {name: Guardsman, points: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, Sv: "5+"}
+      - *vet_sergeant
+    size: {min: 10, max: 10, text: "Sergeant and nine Guardsmen at 6 points each (the Sergeant uses the Guardsman profile), plus the compulsory Chimera"}
+    composition:
+      - {profile: Guardsman, min: 10, max: 10, note: "One of them is the Sergeant (ig3.call.sergeant-price)"}
+    equipment: [lasgun]
+    options:
+      - *sergeant_weapon
+      - *special
+      - *heavy_crew
+      - *frag_squad
+      - *comm
+      - *vet_upgrade
+    transport:
+      - {unit: chimera, points: 70, required: true}
+    rules: [ig3.heavy-weapon-teams, ig3.upgrades-go-to-troopers]
+    notes:
+      - "The squad must be mounted in a Chimera, so its real minimum price is 60 + 70 + 10 for the compulsory turret weapon = 140 points."
+      - Same options and prices as an Infantry squad.

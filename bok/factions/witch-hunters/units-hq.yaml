@@ -1,0 +1,191 @@
+# Witch Hunters HQ (Codex Witch Hunters, pp. 15-16, 26-27). All numbers read from page images
+# and cross-checked against the reference page (p. 48).
+# Extra fields: faith_points (on a profile) and `faith` (on a unit) feed the army's Faith Point pool;
+# `uses_slot: false` and `attach_to` describe Priests, who are added to other units.
+units:
+  - id: inquisitor-lord
+    name: Ordo Hereticus Inquisitor Lord
+    slot: HQ
+    limit: "0-1"
+    page: 26
+    unit_type: infantry
+    profiles:
+      - {name: Inquisitor Lord, points: 45, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "3+"}
+    size: {min: 1, max: 1}
+    equipment: []
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: retinue, kind: retinue, required: true, choices: [{unit: inquisitorial-retinue, size: {min: 3, max: 12}}]}
+      - {id: psychic-powers, kind: psychic, text: "May buy one power from the Ordo Hereticus list, plus one more for each Familiar in his retinue."}
+    rules: [characters.types, characters.retinues, characters.psychic-powers, wh.henchmen, wh.iron-will]
+    notes:
+      - The Lord must be accompanied by a retinue of 3-12 Henchmen. Lord and retinue are one unit and one HQ choice.
+      - He only acts as an independent character once his retinue has been destroyed.
+      - The profile shows a 3+ save although the entry lists no equipment.
+      - Whether Inquisitor Lord Karamazov uses up this 0-1 limit is not stated.
+    unit_rules:
+      - id: wh.iron-will
+        title: Iron Will
+        page: 26
+        summary: The Inquisitor Lord, and any unit he has joined, may choose to pass or to fail any Morale check or Pinning test, even one that would normally fail automatically.
+
+  - id: adepta-sororitas-heroine
+    name: Adepta Sororitas Heroine
+    title: "Adepta Sororitas Heroine (Codex Witch Hunters)"
+    slot: HQ
+    page: 27
+    unit_type: infantry
+    profile_choice: rank            # pick exactly one profile
+    profiles:
+      - {name: Canoness, points: 45, WS: 4, BS: 5, S: 3, T: 3, W: 3, I: 4, A: 3, Ld: 10, Sv: "3+", faith_points: 2}
+      - {name: Palatine, points: 35, WS: 4, BS: 5, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 9, Sv: "3+", faith_points: 1}
+    size: {min: 1, max: 1}
+    equipment: []
+    faith: {faithful: true, faith_points_by_profile: {Canoness: 2, Palatine: 1}}
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: retinue, kind: retinue, choices: [{unit: celestian-squad, variant: retinue}]}
+    rules: [characters.types, characters.retinues, wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+    notes:
+      - An independent character unless she has a retinue; if the retinue is destroyed she becomes one again.
+      - Her retinue is a Celestian Squad from the Elites section, bought as normal but counting as part of her HQ choice.
+      - One Celestian in the retinue may be named Banner Bearer and buy a banner from the Armoury (see celestian-squad).
+      - The profile shows a 3+ save although the entry lists no equipment.
+      - No psychic powers.
+
+  - id: priests
+    name: Priest
+    slot: HQ
+    uses_slot: false                # taken on top of the normal HQ allowance
+    limit: "0-5"
+    page: 27
+    unit_type: infantry
+    profiles:
+      - {name: Priest, points: 40, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 8, Sv: "-"}
+    size: {min: 1, max: 1, text: "Each Priest is bought singly and attached to another unit"}
+    equipment: []
+    attach_to:
+      one_per_unit: true
+      units: [celestian-squad, battle-sisters-squad, inquisitorial-storm-troopers, dominion-squad, sisters-repentia]
+      inducted: ["Imperial Guard Infantry squads", "Imperial Guard Armoured Fist squads"]
+    options:
+      - id: weapon
+        kind: add
+        required: true
+        choices: [{item: laspistol, points: 0}, {item: close-combat-weapon, points: 0}]
+        unclear: true
+        note: "The entry prints 'Laspistol or close combat weapon'. Read literally here: one or the other."
+      - {id: armoury, kind: armoury, who: all}
+      - {id: plasma-gun, kind: add, takes: [plasma-gun], points: 15, army_limit: 1}
+    rules: [wh.fanatical, wh.righteous-fury]
+    notes:
+      - Priests do not count as HQ choices; up to five may be taken in addition to the usual HQ units.
+      - A Priest must always be attached to another unit, one Priest per unit, and is never an independent character.
+      - Only one Priest in the army may take the plasma gun.
+      - With an Adepta Sororitas unit he counts toward its size for Tests of Faith and shares its Acts of Faith, and does not stop the unit using them (p. 18).
+      - With Sisters Repentia he is subject to Holy Rage along with them and may not fire a weapon in the Shooting phase (p. 29).
+      - The profile has no armour save.
+      - Arco-flagellants and Penitent Engines can only be taken if the army has a Priest.
+    unit_rules:
+      - id: wh.fanatical
+        title: Fanatical
+        page: 27
+        summary: In a turn in which it charges, a unit that includes a Priest may re-roll any of its failed rolls to hit.
+      - id: wh.righteous-fury
+        title: Righteous Fury
+        page: 27
+        summary: A unit that includes a Priest must charge in the Assault phase if any enemy is within reach. It always counts as having moved, so it cannot fire heavy weapons.
+
+  - id: inquisitorial-retinue
+    name: Inquisitor's Retinue (Henchmen)
+    title: "Inquisitor's Retinue (Henchmen) (Codex Witch Hunters)"
+    slot: HQ
+    slot_note: Taken with an Inquisitor Lord (HQ) or an Inquisitor (Elites); counts as part of that character's Force Organisation choice.
+    page: "15-16, 26"
+    unit_type: infantry
+    profiles:                      # one profile per Henchman type; the price is per model
+      - {name: Acolyte, points: 8, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 16}
+      - {name: Sage, points: 10, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 16}
+      - {name: Warrior, points: 10, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+", page: 16}
+      - {name: Crusader, points: 10, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "4+", Inv: "4+", page: 16, variant_of: Warrior, note: "A Warrior variant: 10 points plus the compulsory +10 weapon change, 20 in all."}
+      - {name: Familiar, points: 6, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 16}
+      - {name: Penitent, points: 7, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 16}
+      - {name: Chirurgeon, points: 12, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: "6+", page: 16}
+    size: {min: 0, max: 12, text: "3-12 Henchmen for an Inquisitor Lord, 0-6 for an Inquisitor"}
+    composition:                   # extra structure: a mixed unit built from typed models
+      max_per_type: 3
+      size_by_leader:
+        inquisitor-lord: {min: 3, max: 12}
+        inquisitor: {min: 0, max: 6}
+      types:
+        - profile: Acolyte
+          models: [Interrogator, Explicator, Notary]
+          equipment: [laspistol, close-combat-weapon]
+          effect: When the Inquisitor suffers a wound, it may be passed to an Acolyte before any save is rolled.
+          points: ["No more than one wound per Acolyte in any one phase.", "Each Acolyte may take up to 15 points of equipment from the Armoury."]
+        - profile: Sage
+          models: [Autosavant, Lexmechanic, Calculus Logi, Sister Dialogous]
+          equipment: [laspistol, close-combat-weapon]
+          leader_bonus: {BS: 1}
+          effect: With a Sage the Inquisitor has +1 Ballistic Skill.
+          points: ["With more than one Sage, the Inquisitor or one member of the retinue may re-roll one failed roll to hit in the Shooting phase, keeping the second result."]
+        - profile: Warrior
+          profiles: [Warrior, Crusader]
+          models: [Veteran Guardsman, Combat Servitor, Gun Servitor, Crusader]
+          equipment: [hellgun, targeter, frag-grenades, krak-grenades]
+          leader_bonus: {WS: 1}
+          effect: With any Warriors in the retinue the Inquisitor has +1 Weapon Skill. Every Warrior has BS 4 and a 4+ armour save, except the Crusader, who has WS 4 and BS 3.
+          points: ["Veteran Guardsman, Combat Servitor, Gun Servitor and Crusader are all the Warrior type, so the limit of three covers them together."]
+        - profile: Familiar
+          models: [Cherubim, Servo-skull, Psyber-eagle]
+          equipment: [close-combat-weapon]
+          leader_bonus: {I: 1}
+          effect: With one or more Familiars the Inquisitor has +1 Initiative. Each Familiar lets him buy one more psychic power, though he still uses only one per turn.
+          points: ["If the Inquisitor is removed, his Familiars are removed too.", "Losing a Familiar does not take away the powers bought."]
+        - profile: Penitent
+          models: [Bound Psyker, Penitent Witch, Pariah]
+          equipment: [close-combat-weapon]
+          effect: The Inquisitor and his retinue get a 4+ save against the effect of every psychic power aimed at them or catching them in its area; if passed, the power does nothing to them.
+          points: ["With more than one Penitent the save is 2+.", "Against one power an Inquisitor with a psychic hood uses either the hood or the Penitents, not both."]
+        - profile: Chirurgeon
+          models: [Torturer, Excoriator, Sister Hospitaller]
+          equipment: [laspistol, close-combat-weapon]
+          effect: The Inquisitor ignores the first wound he takes each turn, unless it came from a shooting attack that causes Instant Death or a close combat attack that allows no armour save.
+          points: ["With more than one Chirurgeon he ignores the first wound each turn whatever caused it."]
+    equipment: []                  # varies by type; see composition
+    options:
+      - id: veteran-weapon
+        kind: swap
+        who: {profile: Warrior, variant: Veteran Guardsman, each: true}
+        gives_up: [hellgun]
+        choices:
+          - {items: [hellpistol, close-combat-weapon], points: 0}
+          - {item: shotgun, points: 0}
+          - {item: flamer, points: 5}
+          - {item: plasma-gun, points: 10}
+          - {item: meltagun, points: 10}
+          - {item: grenade-launcher, points: 10}
+      - {id: combat-servitor, kind: swap, who: {profile: Warrior, variant: Combat Servitor, each: true}, required: true, gives_up: [hellgun], takes: [power-fist, close-combat-weapon], points: 15}
+      - id: gun-servitor-weapon
+        kind: swap
+        who: {profile: Warrior, variant: Gun Servitor, each: true}
+        required: true
+        gives_up: [hellgun]
+        choices:
+          - {item: multi-melta, points: 25}
+          - {item: heavy-bolter, points: 15}
+          - {item: plasma-cannon, points: 35, limit_per_unit: 1}
+      - {id: crusader, kind: swap, who: {profile: Crusader, each: true}, required: true, gives_up: [hellgun, targeter], takes: [power-weapon, suppression-shield], points: 10}
+      - {id: acolyte-equipment, kind: armoury, who: {profile: Acolyte, each: true}, points_cap: 15}
+    transport:
+      - {unit: rhino, points: 50, requires: {size_max: 10, counting: the Inquisitor}}
+      - {unit: land-raider, points: 250, requires: {size_max: 10, counting: the Inquisitor}}
+      - {unit: chimera, points: 70, requires: {size_max: 12, counting: the Inquisitor}}
+    rules: [wh.henchmen, wh.transports, characters.retinues]
+    notes:
+      - A Warrior costs 10 points before the weapon change its variant must or may make; a Combat Servitor is therefore 25, a Gun Servitor 25, 35 or 45, and a Crusader 20.
+      - At most one Gun Servitor in a retinue may carry the plasma cannon.
+      - The Crusader's power sword is a power weapon; his suppression shield counts as a second close combat weapon and gives the 4+ invulnerable save.
+      - The mancatcher in the Armoury is for Acolytes only.
+      - This book has no Hierophant or Mystic Henchmen; it adds the Penitent, the Chirurgeon and the Crusader to the types in Codex Daemonhunters.
+      - The reference page (p. 48) prints three Henchman lines - Henchman, Warrior Henchman and Crusader - which match the profiles above.

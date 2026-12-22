@@ -1,0 +1,291 @@
+# Feral Orks (2004 printing): period army list from Chapter Approved 2004 ("The Fourth Book of the
+# Astronomican"), printed pp. 10-16, by Space McQuirk, Andy Chambers and Pete Haines. A supplement to
+# Codex Orks: it cites that book's p. 7 (Grots and squigs) and pp. 34-37 (wargear), which match the
+# parent list in ../orks/.
+# HOW THIS FOLDER WAS MADE: the article was compared, page image against page image at 160 dpi, with the
+# printing in Chapter Approved 2003 (pp. 4-10), and every profile table re-read at 200-240 dpi. The two
+# printings differ in three places (see differences_from). Everything else is the same as the list the
+# BOK already holds in ../feral-orks/ (an earlier printing of the same article), so that folder's
+# encoding was reused and corrected to what this book prints; the corrections are listed under
+# differences_from.against_bok_feral_orks.
+# The article has no summary page. Rules are summarised in plain words.
+# `page` is the printed page; PDF page = printed page + 2.
+#
+# Extra fields used in this faction (beyond schema v1). Unit files also use the parent's extra fields
+# (composition, upgrade_cost, groups, required, not_for; see ../orks/units-hq.yaml):
+#   text_prints            a cost in an entry's text where it differs from the cost in its profile table
+#   mount_rules            (Warboss's Bodyguard) who in the retinue may or must be mounted
+#   size_bands             (squiggoth) the profile is fixed by the length of the model
+#   count_by_profile / max_by_profile / riders   (squiggoth) compulsory big guns and optional shoota Orks by size
+#   booby_traps            (weapons.yaml, and the trappas `set-traps` option) trap profiles and prices
+#   edition_note           where a 3rd edition mechanic meets the 4th edition core rules
+faction:
+  id: feral-orks-ca2004
+  name: Feral Orks
+  list_name: Feral Orks (2004 printing)
+  family: orks
+  source_label: "Chapter Approved 2004"
+  kind: period
+  parent: orks
+  source: {book: chapter-approved-2004, pdf_page_offset: 2}
+  strategy_rating: 1
+  strategy_rating_basis: "Not printed in the article. The parent's value (battle.strategy-ratings: Orks 1)."
+  status: extracted            # needs central check
+  qa: null                     # the Ork Q&A (qa-ork-v1) has no ruling that names Feral Orks; see parent_qa below
+  parent_qa: "../orks/qa.yaml - its rulings on shared rules and wargear (Mob Rule, Power of the Waaagh!, Grots and squigs, vehicle upgrades) apply here too. Its three Weirdboy rulings concern a different Chapter Approved Weirdboy with a Stomp power, not the Feral Wyrdboy."
+  rules_status: chapter-approved     # the article carries the book's UPDATED RULES tab; it is not marked as trial rules
+  usage:
+    - An army list of its own, chosen from this article with the standard Force Organisation chart; Codex Orks is needed for the shared rules, wargear and two units.
+    - "This printing carries no statement about opponent's consent or competitive play. Under the book's introduction, material not marked as trial rules is official Chapter Approved."
+  page_map:
+    background: 10
+    special_rules_and_armoury: 11
+    wargear_and_hq: 12
+    hq_elites_booby_traps: 13
+    elites_troops: 14
+    fast_attack: 15
+    heavy_support: 16
+  files:
+    - units-hq.yaml              # Warboss, Warboss's Bodyguard (Nobz, Pigdoks), Wyrdboy
+    - units-elites.yaml          # Brutes, Trappas, Stikk Bommas
+    - units-troops.yaml          # Huntas, Wildboyz, Gretchin Mobs (parent), Madboyz
+    - units-fast-attack.yaml     # Boarboyz, Herda, Junkas
+    - units-heavy-support.yaml   # Squiggoth, Lobba Battery (parent Big Gunz Battery, limited)
+    - transports.yaml            # Junkatrukk
+    - armoury.yaml               # the Feral Ork Armoury; replaces the parent Armoury
+    - wargear.yaml               # the items the article describes; the rest are the parent's
+    - weapons.yaml               # Gork'll Get 'Em and the Trappas' booby traps; other profiles are the parent's
+    - psychic.yaml               # Wyrdboy powers
+  uses_parent_files: [wargear.yaml, weapons.yaml, qa.yaml]
+  not_extracted:
+    - "Background (p. 10 and the sidebars beside each unit); no rules."
+
+force_organisation:
+  chart: battle.force-organisation
+  slot_contents:
+    HQ: "Warboss (with an optional Bodyguard that uses no slot), Wyrdboy (0-1)."
+    Elites: "Brutes (0-2), Trappas, Stikk Bommas (0-1)."
+    Troops: "Huntas, Wildboyz, Gretchin Mobs (Codex Orks entry), Madboyz."
+    Fast Attack: "Boarboyz, Herda, Junkas (always in a Junkatrukk)."
+    Heavy Support: "Squiggoth, Lobba Battery."
+
+list_changes:
+  uses_parent_units: [gretchin-mob, big-gunz-battery]
+  removes_parent_units:
+    [warboss, warboss-bodyguard, big-mek, big-mek-bodyguard, painboss, painboss-bodyguard, stormboyz, kommandos, ard-boyz,
+     skarboyz, flash-gitz, slugga-boyz, shoota-boyz, stikk-bommas, burna-boyz, tankbustas, trukk-boyz, warbuggies-wartraks,
+     warbike-squadron, lootas, ork-dreadnought, killer-kan, battlewagon, looted-vehicle, wartrukk,
+     ghazghkull, nazdreg, zagstruk, grotsnik, snikrot, wazzdakka]
+  replaced_parent_units: [warboss, warboss-bodyguard, stikk-bommas]   # same names, printed in full here with different contents
+  modified_parent_units: [gretchin-mob, big-gunz-battery]             # `inherits` entries
+  new_units: [wyrdboy, brutes, trappas, huntas, wildboyz, madboyz, boarboyz, herda, junkas, junkatrukk, squiggoth]
+  parent_armoury: replaced       # every purchase is from the Feral Ork Armoury (armoury.yaml)
+  parent_special_characters: not_used
+  notes:
+    - The list is self-contained apart from Gretchin Mobs and the Lobba Battery, which are the parent entries.
+    - Army special rules and the rules for shared wargear are the parent's.
+    - "The parent's special characters are not mentioned. Reading used - a Feral Ork army does not take them."
+
+army_rules:
+  - id: fo.ork-special-rules
+    title: Feral Orks use the Ork special rules
+    page: 11
+    summary: Feral Orks follow the army special rules of Codex Orks. The article names mixed armour within a unit, choppas, the Ork Mob rule, Grot mobs used as cover and the Power of the Waaagh!.
+    points:
+      - The Madboyz entry says other Orks never mob up with them, so Mobbing Up is in use as well.
+      - For Mixed Armour the 4th edition core rule is the one to use.
+    uses_parent_rules: [ork.mixed-armour, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh, ork.gretchin-mobs, ork.living-shield, ork.characters, ork.grots-and-squigs]
+    see_also: [usr.mixed-armour, ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh, ork.gretchin-mobs]
+
+  - id: fo.wyrdboyz
+    title: Wyrdboyz
+    page: 11
+    summary: A Wyrdboy is a psyker who may use one of his two powers each turn. He is spared the usual Perils of the Warp but risks an 'Eadbang instead, and when he is on his own he must test to stay in the fight.
+    points:
+      - Although he is an independent character, a Wyrdboy with no unit around him is treated as a one-model unit and takes a Last Man Standing test at the start of each turn.
+      - "'Eadbang: he is never attacked by Daemons from the Warp. If he rolls a 2 or a 12 when using a power he takes one hit of Strength D6 instead."
+      - A Wyrdboy stikk lets him re-roll the Strength of an 'Eadbang.
+      - The powers are in psychic.yaml.
+    edition_note: "'Attack by Daemons from the Warp' is read as Perils of the Warp (characters.perils, a Strength 6 hit with no save in 4th edition); the 'Eadbang replaces it. The article does not say whether saves may be taken against an 'Eadbang. The 4th edition core rules exempt independent characters from Last Man Standing, so this rule is an exception to morale.last-man-standing."
+    see_also: [characters.psychic-powers, characters.perils, morale.last-man-standing, characters.types]
+
+  - id: fo.pigdoks
+    title: Pigdoks
+    page: 11
+    summary: Feral Orks have no Meks or Mad Doks. Their Pigdoks tend the tribe's beasts, and before the game each one may try to dope a unit with stimulants.
+    points:
+      - "Each Pigdok may try once, on one unit of Boarboyz, Squiggoths, Herdas or Madboyz."
+      - "Roll a D6: it works on a 6. Each Grot Styboy assisting the Pigdok adds +1 to the roll."
+      - A doped unit has +1 Strength for the whole game. A unit may only be doped once.
+      - A Pigdok in the army also unlocks Cyboars for Boarboyz and the stikkbomb chucka for Junkatrukks; one in the Warboss's retinue lets that unit be mounted at all (p. 12).
+    see_also: [fo.ork-special-rules]
+
+  - id: fo.characters
+    title: Characters and the Feral Ork Armoury
+    page: 11
+    summary: A character upgraded from a mob keeps that mob's basic weapons and wargear and may add items from the Feral Ork Armoury within the usual limits on the number of weapons.
+    points:
+      - Up to two single-handed weapons, or one single-handed and one two-handed.
+      - Up to 40 points of wargear per character, or 60 for a Warboss.
+      - No item twice on one model, except Grots and squigs, of which a character may have three in total.
+      - Everything bought must be shown on the model.
+      - The rules for items the article does not describe are in Codex Orks (parent wargear.yaml).
+    see_also: [ork.characters, ork.grots-and-squigs]
+
+  - id: fo.booby-traps
+    title: Booby traps (Trappas)
+    page: 13
+    summary: In a game played with the Jungle Fighting rules of Codex Catachans, each Trappas unit lets the army buy and lay up to three booby traps.
+    points:
+      - Traps are placed and set off by the booby trap rules on p. 21 of Codex Catachans (catachans list, cat.booby-traps).
+      - Every booby trap ignores cover saves.
+      - A unit that loses one or more models to a booby trap must take a Pinning test.
+      - "Bang Trap: affects only the model that set it off."
+      - "Fire Bomb: small Blast marker centred on the model that set it off. Models wholly under it are hit automatically, models partly under it on a 4+."
+      - "Punji Pit: resolved like the Fire Bomb. Afterwards a suitable terrain piece may be left on the table as difficult terrain for the rest of the game."
+      - Prices and profiles are in weapons.yaml (booby_traps).
+    depends_on: {faction: catachans, rules: [cat.booby-traps, cat.jungle.terrain]}
+    edition_note: Partial hits on a 4+ are the 3rd edition blast rule; 4th edition counts every model the marker touches (weapons.blast). See the edition note on cat.booby-traps for how traps are triggered.
+    see_also: [weapons.blast, weapons.pinning, movement.difficult-terrain]
+
+differences_from:
+  list: feral-orks-ca2003
+  list_note: "The printing in Chapter Approved 2003, pp. 4-10 (PDF pp. 6-12). In every place where the two annuals differ, the 2003 printing agrees with the list the BOK already holds in ../feral-orks/."
+  compared: "Chapter Approved 2003 pp. 4-10 against this printing pp. 10-16, page image by page image at 160 dpi; Squiggoth tables of both at 240 dpi."
+  identical: "Background page; special rules, Wyrdboy powers and Pigdok doping; the whole Armoury and Junka upgrade list; the wargear descriptions; Warboss, Nob, Pigdok and Wyrdboy entries; Brutes, Trappas and the booby trap table; Stikk Bommas, Huntas, Wildboyz, Gretchin Mobs and Madboyz entries; Boarboyz, Herda, Junkas and the Junkatrukk; the Lobba Battery line. All profile lines and prices on those pages match, including the four Nob costs where table and text disagree."
+  items:
+    - what: "Warboss's Bodyguard - mounting paragraph (p. 12)"
+      here: "With a Pigdok in the retinue any model, the Warboss included, may be mounted; with no Pigdok none may. A Warboss on a Super Cyboar obliges every member of the retinue to ride a Cyboar."
+      there: "A mounted Warboss obliges his Bodyguard to ride Boars or Cyboars; on a Super Cyboar every Nob must have a Cyboar; Cyboars need at least one Pigdok in the Bodyguard."
+    - what: "Madboyz Disturbed Behaviour table (p. 14)"
+      here: "Results are labelled 1, 2-3, 4-5, 6"
+      there: "Results are labelled 1, 2-3, 3-4, 6 (a misprint)"
+    - what: "Squiggoth - profiles (p. 16)"
+      here: "Four sizes. Small (less than 6\") 40 pts: WS 2, BS 3, S 6, T 5, W 3, I 1, A 3, Ld 7, Sv 5+. Medium (6\" to 9\") 50: S 7, T 5, W 4, A 3, Sv 5+. Large (9\" to 12\") 65: S 8, T 6, W 5, A 4, Sv 4+. Massive (over 12\") 90: S 9, T 7, W 6, A 4, Sv 4+. All BS 3."
+      there: "Three sizes. Standard (up to 6\") 40 pts: WS 2, BS 2, S 6, T 5, W 3, I 1, A 3, Ld 7, Sv 6+. Big (over 6\" up to 9\") 50: S 7, T 6, W 4, A 3, Sv 5+. Massive (over 9\") 60: S 7, T 7, W 5, A 4, Sv 4+. All BS 2."
+    - what: "Squiggoth - weapons (p. 16)"
+      here: "Compulsory big guns: one on a small or medium, two on a large, three on a massive. Twin-linked rokkit launcha or big shoota +20, lobba +30, kannon +30. Plus up to twice its Wounds in shoota Orks at +5 each, who cannot disembark."
+      there: "Optional turreted howdah on any size with one weapon: twin-linked rokkit launcha +20, twin-linked big shoota +30 or lobba +30."
+    - what: "Squiggoth - special rules (p. 16)"
+      here: "Firing Platform (all weapons fire even if it moves). No Crew rule, no Transport rule."
+      there: "Crew (up to 3, Hunta profiles) and Transport (big carries 10 Orks, massive 20, as an open-topped vehicle; passengers wounded on 4+ if it dies). No Firing Platform rule."
+    - what: "Squiggoth - background paragraph (p. 16)"
+      here: "Rewritten: beasts of burden carrying big gunz"
+      there: "Mobile platforms carrying the tribe into battle"
+  against_bok_feral_orks:
+    note: "Further points where this folder differs from ../feral-orks/ although the 2003 and 2004 annuals agree with each other. They come from that folder's own source or reading, not from a change between the annuals."
+    items:
+      - {what: Wyrdboy heading, here: "'0-1 Wyrdboy ... 50 points', agreeing with the table", bok_feral_orks: "Heading recorded as 60 points against 50 in the table"}
+      - {what: Stikk Bommas Nob, here: "+13 (table); text +11", bok_feral_orks: "+11"}
+      - {what: Junkas Nob, here: "+12 (table); text +11", bok_feral_orks: "+11"}
+      - {what: Huntas Nob, here: "+11 (table); text 12", bok_feral_orks: "+11, with the text recorded as 11"}
+      - {what: Trappas Nob, here: "+10 (table); text +8", bok_feral_orks: "+10, no text figure recorded"}
+
+# Places where the article is silent, ambiguous or inconsistent. The reading used in the data is given in `note`.
+judgement_calls:
+  - id: fo.call.nob-costs
+    title: Nob upgrade costs - table and text disagree in four entries
+    page: "13-15"
+    unclear: true
+    note: "Trappas: table +10, text +8. Stikk Bommas: table +13, text +11. Huntas: table +11, text 12. Junkas: table +12, text +11. Brutes (+11), Wildboyz (+12, table only) and Boarboyz (+22) agree. Reading used - the profile table in every case; the text figure is kept under text_prints."
+  - id: fo.call.retinue-mounts
+    title: Mounting the Warboss's retinue
+    page: 12
+    unclear: true
+    note: "'If a Warboss's retinue contains a Pigdok then all models (including the Warboss) may be mounted. If there is no Pigdok then no model may be mounted.' Read as applying to a Warboss with a Bodyguard; a lone Warboss is not covered by the sentence and is taken to buy mounts from the Armoury as its entries allow. 'All members of the retinue must be mounted on cyboars' is read as including the Pigdoks."
+  - id: fo.call.nob-attacks
+    title: Nob Attacks differ between mobs
+    page: "13-15"
+    unclear: true
+    note: "The Nob line is printed with 3 Attacks for Brutes, Trappas, Wildboyz, Boarboyz and Junkas and with 2 Attacks for Stikk Bommas and Huntas. Recorded as printed in each entry."
+  - id: fo.call.warboss-limit
+    title: Is a Warboss compulsory?
+    page: 12
+    unclear: true
+    note: "The Warboss entry has no number in front of it. The parent requires exactly one Warboss per army. Reading used - the same, since the article says Feral Orks follow Codex Orks unless it says otherwise."
+  - id: fo.call.choppa-slugga-prices
+    title: Choppa 1 point, slugga 2 points
+    page: 11
+    unclear: true
+    note: "The parent Armoury has these the other way round (choppa 2, slugga 1). Recorded as printed here."
+  - id: fo.call.squiggoth-riders
+    title: Orks riding a Squiggoth
+    page: 16
+    unclear: true
+    placeholder: true
+    needs: "A profile and casualty rules for the shoota Orks a Squiggoth carries"
+    note: "'All Squiggoths may carry up to twice as many Orks with shootas as they have wounds at +5 points each. These Orks may not disembark - they are all treated in the same way as vehicle crew.' No profile is given and nothing says how they are hit. Reading used - they are not separate targets; they add their shootas to the beast's shooting and are lost with it."
+  - id: fo.call.squiggoth-big-shoota
+    title: Is the Squiggoth's big shoota twin-linked?
+    page: 16
+    unclear: true
+    note: "'A big gun can be a twin-linked rokkit launcha or big shoota at +20 points.' Reading used - twin-linked applies to both weapons, as in the earlier printing."
+  - id: fo.call.squiggoth-bands
+    title: Squiggoth size bands meet at 9 inches
+    page: 16
+    unclear: true
+    note: "Medium is '6\" to 9\"' and Large '9\" to 12\"'. Reading used - a model of exactly 9\" is Medium and one of exactly 12\" is Large (the upper figure belongs to the smaller band)."
+  - id: fo.call.herda-slaver
+    title: Is the Herda a Slaver for Armoury purposes?
+    page: "11, 15"
+    unclear: true
+    note: "Grabba stick and squighound are for Slavers only. The Herda leads a pack of squighounds and 'may be given any equipment from the Feral Ork Armory'. Reading used - he is not a Slaver; only the Slavers of Gretchin Mobs and Lobba Batteries are."
+  - id: fo.call.weapon-upgrades-and-characters
+    title: Who may carry upgraded weapons
+    page: "13-15"
+    unclear: true
+    note: "'Up to two models' may take a big shoota, rokkit launcha or burna. The parent rule that these go to ordinary mob members, never the character, is assumed (not_for: character)."
+  - id: fo.call.wildboyz-weapons
+    title: Wildboyz weapons
+    page: 14
+    unclear: true
+    note: "'Choppas and a hand weapon such as a club or dagger.' Encoded as a choppa plus a close combat weapon."
+  - id: fo.call.flash-furs-price
+    title: Trappas flash furs
+    page: 13
+    unclear: true
+    note: "'You may give your entire unit of Trappas flash furs at a cost of +2 pts each.' Read as 2 points per model, the Armoury price."
+  - id: fo.call.cyboar-eavy-armour
+    title: Cyboar armour save
+    page: "11-12"
+    unclear: true
+    note: "A Cyboar rider 'counts as being in 'eavy armour' (4+ save) and the Armoury bars buying 'eavy armour for a model on a Cyboar. The Super Cyboar gives a 3+ save. Both are recorded as fixed saves that replace the rider's own."
+
+# References that do not line up with the parent list in the BOK (Codex Orks).
+parent_mismatches:
+  - ref: "Feral Ork Armoury prices"
+    parent: armoury.yaml
+    note: "Several shared items cost differently here - choppa 1 (parent 2), slugga 2 (1), power claw 30 and Warboss only (25, any character), burna 12 and unrestricted (10, Mekboy only), 'uge choppa 5 (10), ammo runt 5 (4), attack squig 5 (6), big horns/iron gob 5 (6). The Feral prices are used; the parent Armoury is not available."
+  - ref: "Wargear cap of 60 points for a Warboss"
+    parent: "wargear_points_cap_by_role Warboss 80"
+    note: "The Feral value is used."
+  - ref: "Armor plates 5 points (flat)"
+    parent: "armour-plates 5, or 10 for a vehicle worth more than 50 points"
+    note: "The article prints one price. A Junkatrukk starts at 30 points, so the question only arises with several upgrades."
+  - ref: "Bolt-on big shoota 10 points, for 'any Feral Ork vehicle'"
+    parent: "bolt-on-big-shoota, Wartrukks only"
+    note: "The Junkatrukk is the only Feral Ork vehicle, so it takes the Wartrukk's place."
+  - ref: "Stikkbomb chucka 3 points as a vehicle upgrade"
+    parent: vehicle-stikkbomb-chucka
+    note: "Same item and price; here it needs a Pigdok in the army."
+  - ref: "Upgraded weapons: big shoota +12, rokkit launcha +10, burna +8"
+    parent: "special-weapon option: big shoota 8, rokkit launcha 5, burna 6; up to three models"
+    note: "Dearer here, and at most two models per mob (one for Junkas)."
+  - ref: "Squighounds profile with a 6+ save (Herda entry)"
+    parent: "wargear squighound profile, no save"
+    note: "Otherwise identical (WS 3, BS 0, S 3, T 3, W 1, I 2, A 1, Ld 2). Recorded as printed here."
+  - ref: "Stikk Bommas: 0-1, 5-20 models, WS 3 BS 3 A 1, an Elites choice"
+    parent: "stikk-bommas: 0-2, 10-30 models, WS 4 BS 2 A 2, a Troops choice"
+    note: "A different unit under the same name; printed in full here."
+  - ref: "Warboss's Bodyguard: Nobz and up to two Pigdoks"
+    parent: "warboss-bodyguard: Nobz plus up to two Mekboyz and two Mad Doks; optional wartrukk"
+    note: "No Mekboyz, Mad Doks or transport here. Warboss and Nob profiles and prices are the same as the parent's."
+  - ref: "Lobba Battery 'as Big Gunz Battery in Codex Orks'"
+    parent: big-gunz-battery
+    note: "Matches; restricted to lobbas, with no Mek."
+  - ref: "Cavalry, 'page 93 of the Warhammer 40,000 rulebook'; Codex Orks p. 7 and pp. 34-37"
+    parent: "unit-types.beasts-cavalry (4th edition p. 57); orks armoury p. 7, wargear pp. 34-37"
+    note: "The rulebook reference is to the 3rd edition; the Codex Orks references match the parent."
+  - ref: "Mobbing Up"
+    parent: ork.mobbing-up
+    note: "Not in the article's list of shared rules but implied by the Madboyz entry."

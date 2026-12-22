@@ -1,0 +1,26 @@
+# Salamanders Elites (Codex Armageddon, p. 26). Numbers read from the page image at 190 dpi.
+# Parent units used: veteran-squad (Initiative -1 for Sturdy, see profile_modifiers) and dreadnought (unchanged;
+# Dreadnoughts are exempt from Sturdy and may take reinforced ceramite).
+units:
+  - id: salamanders-terminator-squad
+    name: Salamanders Terminator Squad
+    slot: Elites
+    page: 26
+    replaces_parent_unit: [terminator-squad, terminator-assault-squad]
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 37, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 3, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 10, text: "Salamanders Terminator Sergeant and 4-9 Salamanders Terminators"}
+    equipment: [terminator-armour]
+    options:
+      - {id: weapons, kind: choose, who: any, required: true, points: 0, choices: [{items: [storm-bolter, power-fist]}, {items: [thunder-hammer, storm-shield]}]}
+      - {id: sergeant-power-weapon, kind: swap, who: {named: Sergeant}, gives_up: [power-fist], takes: [power-weapon], points: 0}
+      - {id: heavy-flamer, kind: swap, who: {models: 2}, gives_up: [storm-bolter], takes: [heavy-flamer], points_per_model: 10}
+      - {id: sergeant-armoury, kind: armoury, who: {named: Sergeant}}
+    rules: [usr.and-they-shall-know-no-fear, sal.deep-strike, sal.sturdy, sal.self-reliant, sal.never-give-up, sm3.squad-weapons, sm3.drop-pods]
+    notes:
+      - The Sergeant uses the Terminator profile and price.
+      - The 2+ save and the +1 Attack for Terminator Honours are already in the profile.
+      - Each model has either a storm bolter and power fist, or a thunder hammer and storm shield, so one squad can mix the two.
+      - "The only heavy weapon is the heavy flamer: no assault cannon, Cyclone launcher, chainfist or lightning claws are printed."
+      - No transport option is printed.

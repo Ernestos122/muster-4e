@@ -1,0 +1,36 @@
+# Dark Angels Elites (Codex Dark Angels, p. 7). All numbers read from the page image.
+# The Dreadnought is the parent entry, unchanged apart from Intractable (list_changes in faction.yaml).
+units:
+  - id: deathwing-terminator-squad
+    name: Deathwing Terminator Squad
+    title: "Deathwing Terminator Squad (Codex Dark Angels)"
+    slot: Elites
+    replaces: [terminator-squad, terminator-assault-squad]
+    page: 7
+    unit_type: infantry
+    profiles:
+      - {name: Terminator, points: 52, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "2+"}
+    size: {min: 5, max: 10, text: "Deathwing Terminator Sergeant and 4-9 Deathwing Terminators"}
+    equipment: [storm-bolter, power-fist, terminator-armour]
+    equipment_exceptions: [{who: Sergeant, equipment: [storm-bolter, power-weapon, terminator-armour]}]
+    options:
+      - {id: chainfist, kind: swap, who: any, gives_up: [power-fist], takes: [chainfist], points_per_model: 5}
+      - id: assault-weapons
+        kind: swap
+        who: any
+        gives_up: [power-fist, storm-bolter]
+        choices: [{item: lightning-claws-pair, points: 0}, {items: [thunder-hammer, storm-shield], points: 0}]
+      - id: heavy-weapon
+        kind: swap
+        who: {models: 2}
+        choices: [{item: assault-cannon, points: 20, gives_up: [storm-bolter]}, {item: heavy-flamer, points: 10, gives_up: [storm-bolter]}, {item: cyclone-missile-launcher, points: 20, gives_up: [power-fist]}]
+      - {id: sergeant-armoury, kind: armoury, who: {named: Sergeant}}
+    transport:
+      - {unit: land-raider, requires: {size_max: 5}, note: "Printed in the Deathwing army rules (p. 4): 250 points, and the squad may then not Deep Strike. In a Deathwing army it uses no Heavy Support choice"}
+    rules: [usr.and-they-shall-know-no-fear, sm.teleport, da.stubborn, da.intractable]
+    notes:
+      - The 2+ save and the extra Attack for Terminator armour are already in the profile.
+      - The weapon swaps name the power fist, which the Sergeant does not carry; his power sword is changed only through the armoury.
+      - Deep Strike is the Terminator armour rule; sm.teleport is the parent's 4th edition version of it.
+      - In a Deathwing army the squad may fill an Elites, Troops, Fast Attack or Heavy Support choice.
+      - As a Command squad for the Master of the Deathwing it has 4-9 models.

@@ -1,0 +1,17 @@
+# Speed Freeks vehicle upgrades (Codex Armageddon, p. 10). Read from the page image.
+# Everything else - the character Armoury and the ordinary vehicle upgrades - is bought from the parent list
+# in ../orks/armoury.yaml; the Q&A confirms Speed Freeks may use both sets of vehicle upgrades.
+page: 10
+extends: orks
+vehicle_upgrades:
+  - {id: grot-riggers, name: Grot riggers, points: 2, compulsory: true, note: "Every vehicle in a Kult of Speed must take them. Same item and price as Codex Orks p. 37."}
+  - {id: krusher, name: Krusher, points: 10, only: Battlewagon}
+  - {id: armoured-top, name: Armoured top, points: 8}
+  - {id: force-field, name: Force field, points: 5}
+vehicle_upgrade_rules:
+  inherits_parent_rules: [no_duplicate_upgrades, not_for, looted_vehicles]
+  compulsory: [grot-riggers]
+notes:
+  - Warbikes and Deth Koptas are not vehicles and take no vehicle upgrades.
+  - The book does not limit the armoured top or force field to particular vehicles.
+  - A Deth Kopta Mek pays +5 points on top of the listed price for each Armoury item he takes (p. 12).

@@ -1,0 +1,6 @@
+# Eldar (3rd edition rulebook list, printed pp. 195-207). The list has no armoury and no character weapon list:
+# every model's weapons are fixed in its entry, and the few choices are options of that entry.
+page: null
+rules:
+  who: "No model has armoury access in this list."
+weapons: []

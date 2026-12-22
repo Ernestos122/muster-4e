@@ -1,0 +1,245 @@
+# Chaos Space Marines special characters (Codex Chaos Space Marines 4th ed., army list pp. 90-91;
+# character pages 46-57). All profiles and points read from the page images and checked against the
+# p. 104 Summary. Each is a fixed entry with no options and takes one HQ choice.
+#
+# Extra fields used here (not in the base schema):
+#   special_character: true / unique: true   one per army (csm4.individual-characters, p. 91)
+#   invulnerable                              on a profile: the invulnerable save from a rule or wargear
+#   psychic_powers                            powers the character always has (ids in psychic.yaml)
+#   printed_profile_note                      how the book prints a value with a bonus in brackets
+units:
+  - id: abaddon-the-despoiler
+    name: Abaddon the Despoiler
+    title: "Abaddon the Despoiler (Codex Chaos Space Marines 4th ed.)"
+    epithet: Warmaster of Chaos
+    slot: HQ
+    page: 90
+    rules_page: 46
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Abaddon, points: 275, WS: 7, BS: 5, S: 4, T: 4, W: 4, I: 6, A: 4, Ld: 10, Sv: "2+", invulnerable: "4+", S_modified: 8, T_modified: 5, A_note: "+D6 from his Daemon Weapon"}
+    printed_profile_note: "Printed S 4(8), T 4(5), A 4*. The brackets are his Daemon Weapon's doubled Strength and the Mark of Nurgle's Toughness; I 6 and A 4 already include the Marks of Slaanesh and Khorne."
+    size: {min: 1, max: 1}
+    equipment: [terminator-armour, twin-linked-bolter, personal-icon, drachnyen, talon-of-horus]
+    options: []
+    rules: [characters.types, usr.fearless, csm4.mark-of-chaos-ascendant, csm4.drachnyen-and-talon, csm4.daemon-weapons, csm4.individual-characters]
+    unit_rules:
+      - id: csm4.mark-of-chaos-ascendant
+        title: Mark of Chaos Ascendant
+        page: 46
+        summary: Abaddon bears all four Marks at once. The Tzeentch part raises his Terminator armour's invulnerable save to 4+; the other bonuses are already in his profile. He is also immune to Instant Death.
+        see_also: [csm4.marks-of-chaos, shooting.instant-death]
+      - id: csm4.drachnyen-and-talon
+        title: Daemon Sword Drach'nyen and Talon of Horus
+        page: 46
+        kind: unique_wargear
+        summary: Together they count as one Daemon Weapon that doubles his Strength (to 8) instead of adding +1, and he may re-roll every failed roll to wound in close combat.
+        points:
+          - "As a Daemon Weapon it is a two-handed power weapon and adds D6 Attacks each round; on a 1 he does not attack and takes a wound with no armour save (p. 93)."
+        see_also: [csm4.daemon-weapons]
+    notes:
+      - An independent character in Terminator armour (Deep Strike allowed, no Sweeping Advance, p. 86).
+
+  - id: fabius-bile
+    name: Fabius Bile
+    title: "Fabius Bile (Codex Chaos Space Marines 4th ed.)"
+    slot: HQ
+    page: 90
+    rules_page: 53
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Fabius Bile, points: 160, WS: 5, BS: 4, S: 5, T: 4, W: 3, I: 4, A: 5, Ld: 10, Sv: "3+"}
+    printed_profile_note: "S 5 and A 5 include the Chirurgeon's +1 Strength and two extra Attacks. The army list names the profile 'Fabius'."
+    size: {min: 1, max: 1}
+    equipment: [power-armour, rod-of-torment, xyclos-needler, bolt-pistol, frag-grenades, krak-grenades, chirurgeon]
+    options: []
+    rules: [characters.types, usr.fearless, usr.feel-no-pain, csm4.enhanced-warriors, csm4.individual-characters]
+    unit_rules:
+      - id: csm4.enhanced-warriors
+        title: Enhanced Warriors
+        page: 53
+        summary: If Fabius Bile is in the army, any number of Chaos Space Marine squads may be enhanced for +3 points per model. After both sides deploy and before the first turn, roll a D6 for each enhanced squad.
+        table:
+          columns: [d6, result, effect]
+          rows:
+            - ["1", "Berserk Rage!", "Roll an armour save for every model in the squad and remove each one that fails. Survivors are Fearless and have +1 Strength for the rest of the game."]
+            - ["2-5", "Stable Mutation", "The squad is Fearless and has +1 Strength for the whole game."]
+            - ["6", "Created a Monster", "The squad is Fearless and has +2 Strength for the whole game, but at the end of each of its owner's turns one member (owner's choice) is removed as a casualty."]
+        applies_to: [chaos-space-marines]
+        unclear: true
+        note: "The book says 'Chaos Space Marine squads' without listing entries. Read here as the Troops entry named Chaos Space Marines; whether Chosen, Havocs and other squads count is not stated."
+        see_also: [usr.fearless]
+    notes:
+      - An independent character. He has no invulnerable save.
+      - "He is not listed with a Mark of Chaos."
+
+  - id: huron-blackheart
+    name: Huron Blackheart
+    epithet: Master of the Red Corsairs
+    slot: HQ
+    page: 90
+    rules_page: 57
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Huron, points: 170, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", invulnerable: "5+"}
+    size: {min: 1, max: 1}
+    equipment: [power-armour, power-weapon, frag-grenades, krak-grenades, personal-icon, tyrants-claw]
+    options: []
+    psychic_powers: [warptime]
+    rules: [characters.types, usr.fearless, characters.psychic-powers, csm4.hamadrya, csm4.psykers, csm4.individual-characters]
+    unit_rules:
+      - id: csm4.hamadrya
+        title: The Hamadrya
+        page: 57
+        summary: Huron's pet is treated as a Familiar, except that what it does is make him a psyker with the Warptime power.
+        see_also: [characters.psychic-powers]
+    notes:
+      - An independent character.
+      - "The Tyrant's Claw is a power fist with a built-in heavy flamer (p. 57)."
+
+  - id: typhus
+    name: Typhus
+    title: "Typhus (Codex Chaos Space Marines 4th ed.)"
+    epithet: Host of the Destroyer Hive
+    slot: HQ
+    page: 90
+    rules_page: 55
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Typhus, points: 225, WS: 5, BS: 5, S: 4, T: 4, W: 4, I: 5, A: 3, Ld: 10, Sv: "2+", invulnerable: "5+", T_modified: 5}
+    printed_profile_note: "Printed T 4(5): the Mark of Nurgle is included. The 5+ invulnerable save is the Terminator armour's (p. 86); his own entry does not print one."
+    size: {min: 1, max: 1}
+    equipment: [terminator-armour, personal-icon, manreaper]
+    options: []
+    psychic_powers: [wind-of-chaos, nurgles-rot]
+    rules: [characters.types, usr.fearless, usr.feel-no-pain, characters.psychic-powers, csm4.mark-of-nurgle, csm4.herald-of-nurgle, csm4.manreaper, csm4.destroyer-hive, csm4.daemon-weapons, csm4.individual-characters]
+    unit_rules:
+      - id: csm4.herald-of-nurgle
+        title: Herald of Nurgle
+        page: 55
+        summary: Typhus is a psyker with Wind of Chaos and Nurgle's Rot. He passes his Psychic tests for these two powers automatically, so he never suffers Perils of the Warp from them.
+        see_also: [characters.psychic-powers, characters.perils]
+      - id: csm4.manreaper
+        title: Manreaper
+        page: 55
+        kind: unique_wargear
+        summary: Both a Daemon Weapon and a force weapon. It works as a normal Daemon Weapon, and a model it wounds but does not kill can be slain by a successful Psychic test, as for a force weapon.
+        points:
+          - He may take that test even in a turn in which he has used one of his psychic powers.
+          - "As Typhus has the Mark of Nurgle, 'a normal Daemon Weapon' is read as the Plaguebringer (Poisoned, wounds on 4+); the book does not spell this out."
+        unclear: true
+        note: "Whether the Manreaper has the unmarked +1 Strength ability or the Nurgle Plaguebringer ability is not stated on p. 55."
+        see_also: [csm4.daemon-weapons, assault.special-attacks]
+      - id: csm4.destroyer-hive
+        title: Destroyer Hive
+        page: 55
+        summary: Typhus counts as using frag grenades and blight grenades.
+        see_also: [assault.grenades]
+    notes:
+      - An independent character in Terminator armour (Deep Strike allowed, no Sweeping Advance, p. 86).
+
+  - id: kharn-the-betrayer
+    name: Khârn the Betrayer
+    slot: HQ
+    page: 91
+    rules_page: 48
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Khârn, points: 165, WS: 7, BS: 5, S: 5, T: 4, W: 3, I: 5, A: 5, Ld: 10, Sv: "3+", invulnerable: "5+"}
+    printed_profile_note: "The Mark of Khorne's +1 Attack is included in A 5."
+    size: {min: 1, max: 1}
+    equipment: [power-armour, plasma-pistol, frag-grenades, krak-grenades, gorechild, personal-icon]
+    options: []
+    rules: [characters.types, usr.fearless, usr.furious-charge, csm4.mark-of-khorne, csm4.gorechild, csm4.the-betrayer, csm4.blessing-of-the-blood-god, csm4.individual-characters]
+    unit_rules:
+      - id: csm4.gorechild
+        title: Gorechild
+        page: 48
+        kind: unique_wargear
+        summary: Khârn's close combat attacks always hit on 2+. Gorechild is a power weapon, and against vehicles he adds an extra D6 to armour penetration.
+        see_also: [assault.special-attacks, vehicles.assault]
+      - id: csm4.the-betrayer
+        title: The Betrayer
+        page: 48
+        summary: Each of Khârn's close combat to-hit rolls of 1 hits his own side. Those hits are resolved, with his weapon and profile, on a random friendly unit in the same combat; if there is none they simply miss.
+      - id: csm4.blessing-of-the-blood-god
+        title: Blessing of the Blood God
+        page: 48
+        summary: Khârn is immune to the effects of psychic powers, and force weapons count as ordinary power weapons against him.
+        see_also: [characters.psychic-powers]
+    notes:
+      - An independent character.
+
+  - id: ahriman
+    name: Ahriman
+    epithet: Exile of the Thousand Sons
+    slot: HQ
+    page: 91
+    rules_page: 51
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Ahriman, points: 250, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", invulnerable: "4+"}
+    printed_profile_note: "The 4+ invulnerable save includes the Mark of Tzeentch."
+    size: {min: 1, max: 1}
+    equipment: [power-armour, inferno-bolt-pistol, frag-grenades, krak-grenades, personal-icon, black-staff-of-ahriman]
+    options: []
+    psychic_powers: [doombolt, warptime, wind-of-chaos, gift-of-chaos, bolt-of-change]
+    rules: [characters.types, usr.fearless, characters.psychic-powers, csm4.mark-of-tzeentch, csm4.master-of-sorcery, csm4.black-staff-of-ahriman, csm4.inferno-bolts, csm4.individual-characters]
+    unit_rules:
+      - id: csm4.master-of-sorcery
+        title: Master of Sorcery
+        page: 51
+        summary: Ahriman has five psychic powers - Doombolt, Warptime, Wind of Chaos, Gift of Chaos and Bolt of Change.
+      - id: csm4.black-staff-of-ahriman
+        title: The Black Staff of Ahriman
+        page: 51
+        kind: unique_wargear
+        summary: A force weapon that lets Ahriman take up to three Psychic tests in a turn (one of them may be for the staff's force-weapon kill). He may use several powers that count as firing a weapon in one Shooting phase, but all must target the same unit.
+        see_also: [assault.special-attacks, characters.psychic-powers]
+    notes:
+      - An independent character.
+      - "His bolt pistol fires Inferno Bolts: AP 3 instead of 5 (rule text with the Thousand Sons entry)."
+
+  - id: lucius-the-eternal
+    name: Lucius the Eternal
+    title: "Lucius the Eternal (Codex Chaos Space Marines 4th ed.)"
+    slot: HQ
+    page: 91
+    rules_page: 54
+    special_character: true
+    unique: true
+    unit_type: infantry
+    profiles:
+      - {name: Lucius, points: 160, WS: 7, BS: 5, S: 4, T: 4, W: 3, I: 6, A: 3, Ld: 10, Sv: "3+", invulnerable: "5+"}
+    printed_profile_note: "The Mark of Slaanesh's +1 Initiative is included in I 6."
+    size: {min: 1, max: 1}
+    equipment: [frag-grenades, krak-grenades, power-weapon, personal-icon, lash-of-torment, doom-siren, armour-of-shrieking-souls]
+    options: []
+    rules: [characters.types, usr.fearless, csm4.mark-of-slaanesh, csm4.armour-of-shrieking-souls, csm4.lash-of-torment, csm4.individual-characters]
+    unit_rules:
+      - id: csm4.armour-of-shrieking-souls
+        title: Armour of Shrieking Souls
+        page: 54
+        kind: unique_wargear
+        summary: Each time Lucius passes a power armour save or invulnerable save in close combat, the unit that caused the wound at once takes a Strength 4 hit that ignores armour saves.
+      - id: csm4.lash-of-torment
+        title: Lash of Torment
+        page: 54
+        kind: unique_wargear
+        summary: Counts as a close combat weapon, and every model in base contact with Lucius has its Attacks reduced by 1, to a minimum of 1.
+        see_also: [assault.two-weapons]
+    notes:
+      - An independent character.
+      - "Printed with a 'Power Sword' (a power weapon). His wargear list has no power armour line; the Armour of Shrieking Souls is his power armour (3+ save)."

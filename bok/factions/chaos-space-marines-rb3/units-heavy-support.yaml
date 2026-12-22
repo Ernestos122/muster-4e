@@ -1,0 +1,115 @@
+# Chaos Space Marines Heavy Support (3rd edition rulebook list, printed pp. 234-235). Read from page images, checked against the summary on p. 226.
+units:
+  - id: noise-marines
+    name: Noise Marines
+    title: "Noise Marines (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 234
+    unit_type: infantry
+    god: slaanesh
+    profiles:
+      - {name: Noise Marine, points: 20, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [sonic-blaster]
+    options:
+      - id: sonic-weapons
+        kind: swap
+        who: {models: 3}
+        choices: [{item: blastmaster, points: 20}, {item: doom-siren, points: 5}]
+      - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury, max_items: 1}
+    transport:
+      - {unit: chaos-rhino, points: 50}
+    rules: [csr.noise-marine-weapons, csr.champions-wargear-list, csr.transports]
+    notes:
+      - "Up to three models in total may take a blastmaster (+20 each) or a doom siren (+5); the book does not say whether the sonic blaster is given up."
+      - The sonic blaster counts as a storm bolter, the blastmaster as a plasma cannon and the doom siren as a heavy flamer.
+
+  - id: chaos-havocs
+    name: Chaos Havocs
+    title: "Chaos Havocs (3rd ed. rulebook list)"
+    printed_name: "Chaos Space Marine 'Havocs'"
+    slot: Heavy Support
+    page: 234
+    unit_type: infantry
+    profiles:
+      - {name: Chaos Space Marine, points: 15, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 9, Sv: "3+"}
+      - {name: Aspiring Champion, points: "+15", upgrade_cost: 15, upgrade_only: true, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: "3+"}
+    size: {min: 5, max: 10}
+    equipment: [bolter]
+    options:
+      - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0, unclear: true, note: 'Printed "Bolter or bolt pistol and close combat weapon". Reading used: a bolter, or a bolt pistol with a close combat weapon.'}
+      - id: heavy-weapons
+        kind: swap
+        who: {models: 3}
+        choices: [{item: missile-launcher, points: 20}, {item: autocannon, points: 20}, {item: heavy-bolter, points: 15}, {item: lascannon, points: 35}]
+      - {id: aspiring-champion, kind: upgrade, who: {models: 1}, becomes: Aspiring Champion, points: 15, unlocks: armoury, max_items: 1}
+    transport:
+      - {unit: chaos-rhino, points: 50}
+    rules: [csr.champions-wargear-list, csr.transports]
+    notes:
+      - No grenade options are printed for Havocs.
+      - The book does not say which weapon a heavy weapon replaces.
+
+  - id: chaos-dreadnought
+    name: Chaos Dreadnought
+    title: "Chaos Dreadnought (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 235
+    unit_type: vehicle
+    vehicle: {points: 75, WS: 4, BS: 4, S: "6(10)", front: 12, side: 12, rear: 10, I: 4, A: 3, type: [walker], crew: One Chaos Space Marine}
+    equipment: [dreadnought-close-combat-weapon, storm-bolter]
+    options:
+      - id: second-arm
+        kind: choose
+        who: all
+        required: true
+        choices: [{item: twin-linked-autocannon, points: 35}, {item: twin-linked-lascannon, points: 50}, {item: twin-linked-heavy-bolter, points: 30}, {item: multi-melta, points: 40}, {item: plasma-cannon, points: 40}]
+      - {id: heavy-flamer, kind: swap, who: all, gives_up: [storm-bolter], takes: [heavy-flamer], points: 10}
+      - {id: missile-launcher-arm, kind: swap, who: all, gives_up: [dreadnought-close-combat-weapon], takes: [missile-launcher], points: 10, text: "Reduces the Dreadnought to its basic Strength of 6."}
+    rules: [vehicles.walkers, vehicles.dreadnought-ccw]
+    notes:
+      - 75 points buys the body, the close combat arm and the storm bolter; the other arm's weapon is a compulsory extra purchase.
+      - No smoke launchers and no special rules are printed for the Chaos Dreadnought in this list.
+
+  - id: chaos-predator
+    name: Chaos Predator
+    title: "Chaos Predator (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 235
+    unit_type: vehicle
+    vehicle: {points: 85, front: 13, side: 11, rear: 10, BS: 4, type: [tank], crew: Chaos Space Marines}
+    equipment: []
+    options:
+      - id: turret-weapon
+        kind: choose
+        who: all
+        required: true
+        choices: [{item: twin-linked-lascannon, points: 35}, {item: autocannon, points: 15}]
+      - id: sponsons
+        kind: add
+        who: all
+        choices: [{item: heavy-bolter, count: 2, points: 10}, {item: lascannon, count: 2, points: 25}]
+        unclear: true
+        note: "Printed 'two side sponsons, each armed with one of the following weapons: heavy bolter +10 points; lascannon +25 points'. Read as the price for the pair."
+    rules: []
+    notes:
+      - 85 points buys the hull only; the turret weapon is a compulsory extra purchase (120 with twin-linked lascannon, 100 with autocannon).
+      - No smoke launchers option is printed.
+
+  - id: chaos-land-raider
+    name: Chaos Land Raider
+    title: "Chaos Land Raider (3rd ed. rulebook list)"
+    slot: Heavy Support
+    page: 235
+    unit_type: vehicle
+    vehicle: {points: 250, front: 14, side: 14, rear: 14, BS: 4, type: [tank], crew: Chaos Space Marines, transport: 10}
+    equipment: [twin-linked-lascannon, twin-linked-lascannon, twin-linked-heavy-bolter]
+    options: []
+    rules: [vehicles.transports]
+    notes:
+      - Armed with two twin-linked lascannon and a twin-linked heavy bolter.
+      - Carries up to ten Chaos Space Marines or five Chaos Space Marine Terminators.
+      - No options are printed.

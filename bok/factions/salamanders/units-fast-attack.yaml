@@ -1,0 +1,109 @@
+# Salamanders Fast Attack (Codex Armageddon, pp. 26-27). Numbers read from the page image at 190 dpi.
+# Every Fast Attack entry is 0-1, and the three Land Speeder entries share a single choice between them.
+units:
+  - id: salamanders-assault-squad
+    name: Salamanders Assault Squad
+    slot: Fast Attack
+    limit: "0-1"
+    page: 27
+    replaces_parent_unit: assault-squad
+    unit_type: jump-infantry
+    profiles:
+      - {name: Salamander, points: 25, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+15", upgrade_cost: 15, upgrade_only: true, upgrade_of: Sergeant, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 3, A: 2, Ld: 9, Sv: "3+"}
+    size: {min: 5, max: 10, text: "Sergeant and 4-9 Salamanders Space Marines"}
+    equipment: [bolt-pistol, close-combat-weapon, frag-grenades, jump-pack]
+    options:
+      - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
+      - {id: melta-bombs, kind: add, who: all, takes: [melta-bombs], points_per_model: 4}
+      - {id: flamer, kind: swap, who: {models: 1}, gives_up: [bolt-pistol, close-combat-weapon], takes: [flamer], points: 12}
+      - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 15, unlocks: armoury}
+    rules: [usr.and-they-shall-know-no-fear, unit-types.jump-infantry, sal.deep-strike, sal.sturdy, sal.self-reliant, sal.never-give-up, sm3.veteran-sergeants, sm3.squad-weapons, sm3.drop-pods]
+    notes:
+      - One model may carry a flamer (+12 points) in place of both his pistol and close combat weapon.
+      - No plasma pistols, and no option to drop the jump packs, are printed.
+
+  - id: salamanders-bike-squadron
+    name: Salamanders Bike Squadron
+    slot: Fast Attack
+    limit: "0-1"
+    page: 27
+    replaces_parent_unit: [bike-squadron, attack-bike-squadron]
+    unit_type: bike
+    profiles:
+      - {name: Salamander Biker, points: 40, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Veteran Sergeant, points: "+15", upgrade_cost: 15, upgrade_only: true, upgrade_of: Sergeant, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 3, A: 2, Ld: 9, Sv: "3+"}
+      - {name: Attack Bike, points: 55, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 3, A: 2, Ld: 8, Sv: "2+"}
+    size: {min: 3, max: 5, text: "Salamanders Sergeant and 2-4 Salamanders Space Marines on bikes, plus an optional Attack Bike"}
+    equipment: [twin-linked-bolters, bolt-pistol]
+    options:
+      - id: special-weapon
+        kind: add
+        who: {models: 2}
+        choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
+      - {id: sergeant-ccw, kind: add, who: {named: Sergeant}, takes: [close-combat-weapon], points: 1}
+      - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 15, unlocks: armoury}
+      - {id: attack-bike, kind: add_model, who: {models: 1}, profile: Attack Bike, points: 55, equipment: [multi-melta]}
+    rules: [usr.and-they-shall-know-no-fear, unit-types.bikes, sal.sturdy, sal.self-reliant, sal.never-give-up, sm3.veteran-sergeants, sm3.squad-weapons]
+    notes:
+      - The Sergeant uses the Salamander Biker profile and price until upgraded.
+      - The Attack Bike comes with a multi-melta for its 55 points; no heavy bolter version is printed. It is printed with 1 Wound and a 2+ save, like the parent's Attack Bike.
+      - The special weapons are printed as "may be armed with"; the book does not say they replace the bolt pistol.
+      - This is the army's only source of an Attack Bike; the parent's Attack Bike squadron is not in the list.
+      - Bikes cannot land by drop pod (parent Q&A).
+
+  - id: scout-bike-squadron
+    name: Scout Bike Squadron
+    title: "Scout Bike Squadron (Codex Armageddon)"
+    slot: Fast Attack
+    limit: "0-1"
+    page: 26
+    inherits: scout-bike-squadron
+    replaces_parent: true
+    changes:
+      limit: "0-1"
+      profile_changes:
+        - {name: Scout Biker, I: 3, derived: true, basis: "parent Initiative 4 less 1 for sal.sturdy; not printed"}
+        - {name: Scout Sergeant, I: 3, derived: true, basis: "parent Initiative 4 less 1 for sal.sturdy; not printed"}
+        - {name: Veteran Scout Sergeant, I: 3, derived: true, basis: "parent Initiative 4 less 1 for sal.sturdy; not printed"}
+      rules_added: [sal.sturdy, sal.self-reliant, sal.never-give-up]
+
+  - id: land-speeder-squadron
+    name: Land Speeder Squadron
+    title: "Land Speeder Squadron (Codex Armageddon)"
+    slot: Fast Attack
+    limit: "0-1"
+    slot_group: land-speeders
+    page: 26
+    inherits: land-speeder-squadron
+    replaces_parent: true
+    changes: {limit: "0-1", slot_group: land-speeders}
+    notes:
+      - Only one of the three Land Speeder entries may be taken in the army.
+      - Land Speeders cannot have reinforced ceramite.
+
+  - id: land-speeder-tornado
+    name: Land Speeder Tornado
+    title: "Land Speeder Tornado (Codex Armageddon)"
+    slot: Fast Attack
+    limit: "0-1"
+    slot_group: land-speeders
+    page: 26
+    inherits: land-speeder-tornado
+    replaces_parent: true
+    changes: {limit: "0-1", slot_group: land-speeders}
+    notes:
+      - Only one of the three Land Speeder entries may be taken in the army.
+
+  - id: land-speeder-typhoon
+    name: Land Speeder Typhoon
+    title: "Land Speeder Typhoon (Codex Armageddon)"
+    slot: Fast Attack
+    limit: "0-1"
+    slot_group: land-speeders
+    page: 26
+    inherits: land-speeder-typhoon
+    replaces_parent: true
+    changes: {limit: "0-1", slot_group: land-speeders}
+    notes:
+      - Only one of the three Land Speeder entries may be taken in the army.

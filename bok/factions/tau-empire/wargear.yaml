@@ -1,0 +1,156 @@
+# Tau wargear rules (Codex Tau Empire, printed pp. 25-31). Plain-words summaries.
+# Weapon profiles are in weapons.yaml. `kind` groups the items the way the Armoury does.
+# Hard-wired items use the rules of the system they copy (`same_as`).
+items:
+  # ------------------------------------------------------------ battlesuits (p. 27)
+  - {id: xv8-crisis-battlesuit, name: XV8 Crisis battlesuit, page: 27, kind: battlesuit, rule: tau.xv8-crisis-battlesuit, summary: "3+ save suit with a jet pack. Gives Acute Senses and Deep Strike, and lets the wearer fire Rapid Fire weapons as if stationary.", see_also: [unit-types.jet-packs, usr.night-vision]}
+  - {id: stealth-armour, name: Stealth armour, page: 27, kind: battlesuit, rule: tau.stealth-armour, summary: "Smaller jet pack suit with a built-in stealth field generator. Gives Acute Senses and Deep Strike.", see_also: [unit-types.jet-packs, usr.night-vision]}
+  - {id: xv88-broadside-battlesuit, name: XV88 Broadside battlesuit, page: 27, kind: battlesuit, rule: tau.xv88-broadside-battlesuit, summary: "2+ save suit without a jet pack. Gives Acute Senses and lets the wearer fire Rapid Fire weapons as if stationary.", see_also: [usr.night-vision]}
+  - {id: xv22-battlesuit, name: XV22 battlesuit, page: 47, kind: battlesuit, rule: tau.xv22-battlesuit, summary: "Commander Shadowsun's experimental suit: Acute Senses, a stealth field generator and a built-in shield generator (4+ invulnerable save)."}
+
+  # ------------------------------------------------------------ battlesuit weapon systems
+  - {id: airbursting-fragmentation-projector, name: Airbursting fragmentation projector, page: 25, kind: weapon-system, special_issue: true, summary: "Guess-range large blast weapon that allows no cover saves. It may be fired on the move without penalty and never benefits from markerlight counters.", see_also: [weapons.barrage, weapons.large-blast]}
+  - id: cyclic-ion-blaster
+    name: Cyclic ion blaster
+    page: 26
+    kind: weapon-system
+    special_issue: true
+    summary: "Five-shot assault weapon. A to-wound roll of 6 counts as AP 1, whatever the target's Toughness."
+    unclear: true
+    note: "The book does not say whether a 6 also wounds a target the weapon's Strength 3 could not normally hurt. Reading used: a 6 always wounds and is resolved at AP 1."
+
+  # ------------------------------------------------------------ battlesuit support systems
+  - {id: advanced-stabilisation-system, name: Advanced stabilisation system, page: 25, kind: support-system, summary: "In its Movement phase the suit may choose to be Slow and Purposeful for the rest of the turn; if it does, it gives up its Assault phase jet pack move.", points: ["If one model in a team has it, every model in the team must have it, and they all use it or none do.", "The unit may still take drones."], see_also: [usr.slow-and-purposeful]}
+  - {id: blacksun-filter, name: Blacksun filter, page: 26, kind: support-system, summary: "Doubles the distance rolled for how far the model can see under Night Fighting. Only models that have the filter get the benefit, so a lone equipped model may be the only one in its team able to fire.", see_also: [battle.mission-special-rules]}
+  - {id: command-and-control-node, name: Command and control node, page: 26, kind: support-system, special_issue: true, summary: "Friendly units with a model within 12\" of the bearer may use the bearer's Leadership for Target Priority tests.", see_also: [shooting.choose-target]}
+  - {id: drone-controller, name: Drone controller, page: 26, kind: support-system, summary: "The model must take one or two drones (Gun, Marker or Shield, in any mix) from the Wargear list.", see_also: [tau.drones]}
+  - {id: multi-tracker, name: Multi-tracker, page: 26, kind: support-system, summary: "The model may fire two battlesuit weapon systems in the same turn."}
+  - {id: positional-relay, name: Positional relay, page: 27, kind: support-system, special_issue: true, summary: "From the second turn on, if the bearer is on the table at the start of the turn, the Tau player may bring on a single unit from Reserve on a D6 roll of 2+. If the relay is used, no other Reserve units arrive that turn."}
+  - {id: shield-generator, name: Shield generator, page: 27, kind: support-system, summary: "4+ invulnerable save.", see_also: [shooting.invulnerable-saves]}
+  - {id: target-lock, name: Target lock, page: 28, kind: support-system, summary: "The model may shoot at a different enemy unit from the rest of its unit.", points: ["All of the unit's targets are declared before any to-hit rolls.", "The unit takes one Target Priority test: on a pass every shot goes where it was declared, on a fail the whole unit fires at the nearest target."], see_also: [shooting.choose-target]}
+  - {id: targeting-array, name: Targeting array, page: 28, kind: support-system, summary: "+1 Ballistic Skill, to a maximum of BS 5."}
+  - {id: vectored-retro-thrusters, name: Vectored retro-thrusters, page: 28, kind: support-system, special_issue: true, summary: "The model has Hit & Run. Only for independent characters and one-model teams (Monats), and only if they have no drones.", see_also: [usr.hit-and-run]}
+
+  # ------------------------------------------------------------ battlesuit wargear
+  - {id: bonding-knife, name: Bonding knife, page: 26, kind: wargear, summary: "While the bearer is alive, his team may regroup even when it is below half strength.", see_also: [morale.regroup]}
+  - {id: ejection-system, name: Ejection system, page: 26, kind: wargear, special_issue: true, summary: "If the wearer loses his last Wound to shooting that does not cause Instant Death, replace the suit with a pilot model on foot.", points: ["The pilot uses the wearer's profile with -2 Strength, -1 Toughness, 1 Wound and no armour save, and carries only a pulse pistol.", "Only for independent characters and one-model teams (Monats), and only if they have no drones."], see_also: [shooting.instant-death]}
+  - id: failsafe-detonator
+    name: Failsafe detonator
+    page: 26
+    kind: wargear
+    special_issue: true
+    summary: "When the bearer's team loses an assault and has to fall back, he may stay behind and blow up his suit."
+    points:
+      - The rest of the team falls back as normal and the enemy may not make a sweeping advance.
+      - After the team has moved and before pile-in moves, centre the large blast marker on the bearer. Roll for partially covered models as usual.
+      - Every model hit takes a Strength 8 hit with no AP. The bearer is removed as a casualty.
+      - The enemy may not consolidate, and takes no 25% casualties Morale check for these losses.
+    see_also: [morale.fall-back, assault.sweeping-advance, weapons.large-blast]
+  - {id: iridium-armour, name: Iridium armour plates, page: 26, kind: wargear, special_issue: true, summary: "Armour save becomes 2+, but the suit's extra Assault phase move is D6\" instead of 6\".", see_also: [unit-types.jet-packs]}
+  - {id: stimulant-injector, name: Stimulant injector, page: 27, kind: wargear, special_issue: true, summary: "The model has Feel No Pain.", see_also: [usr.feel-no-pain]}
+  - {id: hard-wired-blacksun-filter, name: Hard-wired blacksun filter, page: 25, kind: wargear, hard_wired: true, same_as: blacksun-filter, summary: "A blacksun filter worn by the model; uses no hard point."}
+  - {id: hard-wired-drone-controller, name: Hard-wired drone controller, page: 25, kind: wargear, hard_wired: true, same_as: drone-controller, summary: "A drone controller worn by the model; uses no hard point."}
+  - {id: hard-wired-multi-tracker, name: Hard-wired multi-tracker, page: 25, kind: wargear, hard_wired: true, same_as: multi-tracker, summary: "A multi-tracker worn by the model; uses no hard point."}
+  - {id: hard-wired-target-lock, name: Hard-wired target lock, page: 25, kind: wargear, hard_wired: true, same_as: target-lock, summary: "A target lock worn by the model; uses no hard point."}
+
+  # ------------------------------------------------------------ other suit and infantry equipment
+  - id: stealth-field-generator
+    name: Stealth field generator
+    page: 27
+    kind: equipment
+    summary: "An enemy that wants to shoot at a unit made up entirely of stealth-field models must first roll 2D6x3 for how far it can see, as if it were night."
+    points:
+      - If the unit is beyond that distance the firer does not shoot at all; it cannot switch targets.
+      - The firer may instead ignore the stealth-field unit. Shooting at the next closest enemy then needs no Target Priority test.
+      - The models count as being in cover when they are assaulted.
+      - No further effect while Night Fighting is already in force.
+      - Barrage weapons aimed at a stealth-field model roll one extra D6 of scatter.
+      - Drones controlled by a stealth-field model are covered by the field at no cost.
+    see_also: [battle.mission-special-rules, shooting.choose-target, assault.cover, weapons.barrage]
+  - {id: smart-missile-system, name: Smart missile system, page: 27, kind: equipment, summary: "Needs no line of sight and no Target Priority test, and ignores Night Fighting. The target may claim cover it is standing in, or cover it is touching that lies between it and the firer.", see_also: [shooting.line-of-sight, shooting.choose-target, shooting.cover-saves]}
+  - {id: emp-grenades, name: EMP grenades, page: 28, kind: wargear, summary: "Used against vehicles in an assault, hitting in the same way as other grenades. For each hit roll a D6: 4-5 is a glancing hit, 6 is a penetrating hit.", see_also: [vehicles.grenades, vehicles.damage-tables]}
+  - {id: honour-blade, name: Honour blade, page: 28, kind: wargear, summary: "Two-handed close combat weapon giving +2 Strength. The bearer cannot claim the bonus for an additional weapon.", see_also: [assault.two-weapons]}
+  - {id: symbols-of-office, name: Symbols of office, page: 33, kind: equipment, summary: "The Ethereal's standard equipment; counts as a pair of close combat weapons (+1 Attack).", see_also: [assault.two-weapons]}
+  - {id: photon-grenades, name: Photon grenades, page: 29, kind: wargear, summary: "Models charging a unit that carries photon grenades get no bonus Attack for charging. Other special attacks they gain from charging still apply.", see_also: [assault.attacks, assault.grenades]}
+  - {id: networked-markerlight, name: Networked markerlight, page: 29, kind: equipment, summary: "A markerlight that is fired before the rest of its own unit, so that unit may spend the counters it scores. Otherwise follows the markerlight rules.", see_also: [tau.markerlight]}
+  - {id: markerlight, name: Markerlight, page: 29, kind: equipment, rule: tau.markerlight, summary: "Fired as a Heavy 1 weapon; each hit places a counter that other Tau units spend for bonuses when shooting at the target."}
+  - {id: kroot-rifle, name: Kroot rifle, page: 29, kind: equipment, summary: "Rapid Fire rifle with fighting blades: a model armed with one counts as having an additional close combat weapon.", see_also: [assault.two-weapons]}
+  - {id: pulse-carbine, name: Pulse carbine, page: 29, kind: equipment, summary: "Shorter-ranged pulse weapon. A unit that suffers at least one wound from pulse carbine fire takes a Pinning test.", see_also: [weapons.pinning]}
+  - {id: ferocious-fangs, name: Ferocious fangs, page: 37, kind: equipment, summary: "A Kroot Hound's only weapon; the book gives it no special rule."}
+  - {id: command-link-drone, name: Command-link drone, page: 47, kind: equipment, rule: tau.command-link-drone, summary: "Commander Shadowsun's drone. Tau units within 18\" of her may use her Leadership for Morale, Pinning and Target Priority tests."}
+  - {id: advanced-target-lock, name: Advanced target lock, page: 46, kind: equipment, summary: "Commander Shadowsun's target lock: she may fire at two enemy units with no Target Priority test."}
+
+  # ------------------------------------------------------------ vehicle systems (pp. 30-31)
+  - {id: vehicle-blacksun-filter, name: Blacksun filter (vehicle), page: 30, kind: vehicle-upgrade, summary: "The vehicle doubles the distance rolled for how far it can see under Night Fighting.", see_also: [battle.mission-special-rules]}
+  - {id: decoy-launchers, name: Decoy launchers, page: 30, kind: vehicle-upgrade, summary: "When an Immobilised result is rolled on the Glancing Hit table, the Tau player may make the opponent re-roll it. The second result stands even if it is worse.", see_also: [vehicles.damage-tables]}
+  - {id: disruption-pod, name: Disruption pod, page: 30, kind: vehicle-upgrade, summary: "Weapons fired at the vehicle from more than 12\" away treat it as an obscured target.", see_also: [vehicles.obscured]}
+  - {id: flechette-discharger, name: Flechette discharger, page: 30, kind: vehicle-upgrade, summary: "Each model attacking the vehicle in close combat is wounded on a D6 roll of 4+ before it makes its attacks. Saves are allowed.", see_also: [vehicles.assault]}
+  - id: vehicle-gun-drones
+    name: Gun Drones (vehicle)
+    page: 30
+    kind: vehicle-weapon
+    summary: "A pair of Gun Drones carried in recesses on the hull. While attached they fire as part of the vehicle with their own Ballistic Skill, on top of the weapons the vehicle could normally fire."
+    points:
+      - If the vehicle is damaged they are treated as passengers.
+      - In any Tau Movement phase they may detach in the same way infantry disembark, and from then on act as a Gun Drone squadron.
+      - Both drones detach together. Once off they cannot return, and they are never a scoring unit.
+    see_also: [tau.drones, vehicles.passenger-damage, vehicles.embarking, battle.scoring-units]
+  - {id: landing-gear, name: Landing gear, page: 30, kind: vehicle-equipment, summary: "In a turn in which the vehicle does not move it may choose to stop counting as a skimmer until it next moves. Not available on the first turn of the game.", see_also: [vehicles.skimmers]}
+  - {id: vehicle-multi-tracker, name: Multi-tracker (vehicle), page: 30, kind: vehicle-upgrade, summary: "The vehicle fires its weapons as if it were a fast vehicle.", see_also: [vehicles.shooting]}
+  - id: seeker-missile
+    name: Seeker missile
+    page: "30-31"
+    kind: vehicle-upgrade
+    summary: "A one-shot missile that the carrying vehicle cannot fire itself. It is launched when a markerlight counter is spent on it and is resolved at Ballistic Skill 5."
+    points:
+      - Up to two per vehicle. One or both may be launched in a turn, each paid for by a different markerlight hit and each at a different target if wished.
+      - Unlimited range and no line of sight needed from the vehicle. The armour facing hit is found by drawing a straight line from the carrying vehicle to the target.
+      - May be launched however far the vehicle moved, whatever else it fired, and even when the crew is stunned.
+    see_also: [tau.markerlight, vehicles.shooting-at-vehicles]
+  - {id: sensor-spines, name: Sensor spines, page: 31, kind: vehicle-upgrade, summary: "Instead of moving normally the vehicle may fly nap-of-the-earth: it counts as moving through terrain, not over it, so it can claim to be obscured like a ground vehicle in the same spot, and it ignores the effects of dangerous terrain.", see_also: [vehicles.obscured, vehicles.terrain, movement.dangerous-terrain]}
+  - {id: vehicle-targeting-array, name: Targeting array (vehicle), page: 31, kind: vehicle-upgrade, summary: "+1 to the vehicle's Ballistic Skill."}
+  - {id: vehicle-target-lock, name: Target lock (vehicle), page: 31, kind: vehicle-upgrade, summary: "Each of the vehicle's weapons may fire at a different enemy unit, subject to line of sight.", see_also: [vehicles.shooting]}
+  - {id: marker-beacon, name: Marker beacon, page: 38, kind: vehicle-equipment, rule: tau.marker-beacon, summary: "Fitted to a Pathfinder team's Devilfish. Tau units arriving by Deep Strike at a point the Devilfish can see may re-roll the Scatter dice."}
+
+  # ------------------------------------------------------------ drones (p. 31)
+  # Ld "n/a": the drone uses its unit's Leadership. T and Sv "X" on the Shield Drone: copied from the model it accompanies.
+  - id: gun-drone
+    name: Gun Drone
+    page: 31
+    kind: drone
+    profile: {WS: 2, BS: 2, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: "n/a", Sv: "4+"}
+    equipment: [twin-linked-pulse-carbine]
+    unit_type: "As owner; jump infantry (jet pack) when acting independently"
+    summary: "Drone armed with a twin-linked pulse carbine."
+    points:
+      - "Leadership 7 is used only when Gun Drones act as an independent squadron (summary, p. 48)."
+    see_also: [tau.drones]
+  - id: shield-drone
+    name: Shield Drone
+    page: 31
+    kind: drone
+    profile: {WS: 2, BS: 2, S: 3, T: X, W: 1, I: 4, A: 1, Ld: "n/a", Sv: X, Inv: "4+"}
+    equipment: []
+    unit_type: As owner
+    summary: "Unarmed drone with a 4+ invulnerable save. Its Toughness and armour save always equal those of the model it accompanies."
+    see_also: [tau.drones, shooting.invulnerable-saves]
+  - id: marker-drone
+    name: Marker Drone
+    page: 31
+    kind: drone
+    profile: {WS: 2, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: "n/a", Sv: "4+", printed: {BS: "2(3)"}}
+    equipment: [networked-markerlight, targeting-array]
+    unit_type: As owner
+    summary: "Drone carrying a networked markerlight. Its targeting array is already included in the BS of 3."
+    see_also: [tau.drones, tau.markerlight]
+  - id: sniper-drone
+    name: Sniper Drone
+    page: 31
+    kind: drone
+    profile: {WS: 2, BS: 3, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: "n/a", Sv: "4+", printed: {BS: "2(3)"}}
+    equipment: [rail-rifle, target-lock, stealth-field-generator, targeting-array]
+    unit_type: As owner
+    summary: "Drone armed with a rail rifle, fielded only in Sniper Drone teams. Its targeting array is already included in the BS of 3."
+    unclear: true
+    note: "The Armoury (p. 31) prints Ld n/a; the Sniper Drone team entry (p. 40) and the summary (p. 48) print Ld 7. Reading used: Ld 7 in the team entry, since that is the only place the drone is fielded."
+    see_also: [tau.drones]

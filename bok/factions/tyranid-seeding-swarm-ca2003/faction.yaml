@@ -1,0 +1,167 @@
+# Tyranid Seeding Swarm: variant Tyranid list from Chapter Approved 2003, "Tyranid Seeding Swarms" by
+# Pete Haines (printed pp. 42-47, PDF pp. 44-49). The army is picked from Codex Tyranids (2001), parent
+# folder ../tyranids/, with a restricted composition chart, compulsory Deep Strike and two upgrades that
+# move a Troops brood into another Force Organisation slot (Ferocious, Without Number).
+# No profiles or prices are printed. Read from the page images at 150 dpi.
+#
+# Extra fields used in this folder (not in the base schema):
+#   scenario_selection      how the mission is chosen and who attacks
+#   brood_upgrades          the two free upgrades for Troops broods and the slot each one costs
+#   uses_slot_of            on an `inherits` entry: the Force Organisation slot the brood takes when upgraded
+#   sample_army             the 1,495-point example list printed on p. 47 (as printed; not re-costed)
+faction:
+  id: tyranid-seeding-swarm-ca2003
+  name: Tyranid Seeding Swarm
+  kind: period
+  family: tyranids
+  source_label: "Chapter Approved 2003"
+  parent: tyranids
+  source: {book: chapter-approved-2003, pdf_page_offset: 2}    # PDF page = printed page + 2
+  strategy_rating: 4
+  strategy_rating_note: "Printed on p. 43. The player rolls four dice and takes the highest when the scenario category is determined."
+  list_type: supplement
+  codex_required: ["Codex Tyranids"]
+  usage:
+    page: 42
+    own_army: true
+    opponents_consent: {required: false, note: "None is asked for. The article is not marked as trial rules."}
+  page_map:
+    introduction: 42
+    choosing_a_scenario: "43-44"
+    composition: 44
+    ferocity: "44-45"
+    without_number: 45
+    tactics_and_sample_army: "45-47"
+
+scenario_selection:
+  page: "43-44"
+  points:
+    - With Strategy Rating 4 the seeding swarm player rolls four dice and keeps the highest.
+    - If the seeding swarm player gets to choose the scenario, the Tyranids are automatically the attackers and the scenario category is Battle.
+    - All three Battle scenarios use Deep Strike, and every model in the swarm MUST arrive by Deep Strike.
+    - "Two exceptions: broods with the Infiltrate ability deploy conventionally as the mission allows, and Lictors may use Secret Deployment."
+    - "In other scenario categories only Tyranids that can Deep Strike by their own profile (Gargoyles, for example) may use a Deep Strike option; the other broods set up as the mission says."
+  edition_note: Refers to the 3rd edition rulebook's scenario categories (p. 129) and Deep Strike rule (p. 132). The 4th edition rulebook picks missions differently (battle.missions); use Strategy Rating 4 where the mission asks for it and agree the rest.
+  see_also: [battle.strategy-ratings, battle.missions, battle.mission-special-rules]
+
+force_organisation:
+  chart: battle.force-organisation
+  page: 44
+  slot_contents:
+    HQ: "0-1 Hive Tyrant. Tyrant Guard may accompany the Hive Tyrant but cannot be an HQ choice themselves."
+    HQ or Elites: "Tyranid Warriors."
+    Elites: "Tyranid Warriors; Lictors (no more than one Lictor per brood)."
+    Troops: "Hormagaunts; Termagants; Genestealers."
+    Fast Attack: "Gargoyles; 0-1 Raveners. Ferocious Troops broods."
+    Heavy Support: "0-1 Zoanthropes (no more than one Zoanthrope per brood); 0-2 Carnifex. Without Number Troops broods."
+
+brood_upgrades:
+  - id: ferocious
+    name: Ferocious
+    rule: tss.ferocity
+    page: "44-45"
+    who: any normal Troops choice (Hormagaunts, Termagants, Genestealers)
+    points: 0
+    uses_slot_of: Fast Attack
+    excludes: [without-number]
+    effect: {S: "+1", I: "+1"}
+  - id: without-number
+    name: Without Number
+    rule: tss.without-number
+    page: 45
+    who: any normal Troops choice (Hormagaunts, Termagants, Genestealers)
+    points: 0
+    uses_slot_of: Heavy Support
+    excludes: [ferocious]
+
+list_changes:
+  uses_parent_units: [hive-tyrant, tyrant-guard, warrior-brood, lictors, hormagaunt-brood, termagant-brood, genestealer-brood, gargoyle-brood, ravener-brood, zoanthropes, carnifex]
+  removes_parent_units: [biovores, ripper-swarm, old-one-eye, the-red-terror]
+  removed_note: The four exclusions are stated on p. 44.
+  modified_parent_units: [hive-tyrant, tyrant-guard, lictors, hormagaunt-brood, termagant-brood, genestealer-brood, ravener-brood, zoanthropes, carnifex]
+  custom_hive_fleets:
+    page: 44
+    points:
+      - A personalised hive fleet (../tyranids/mutations.yaml) may still be fielded as a seeding swarm.
+      - A new genus of Hive Tyrant or Carnifex is limited as on the chart - 0-1 Hive Tyrant, 0-2 Carnifexes.
+      - Ripper Swarms can never be used.
+      - New genera of Tyranid Warrior or Gaunt go in whichever slot Codex Tyranids gives them (its Hive Fleet List Force Organisation, p. 38).
+  notes:
+    - Everything not changed here is as printed in Codex Tyranids.
+    - No upgrade or rule in the article carries a points cost.
+
+army_rules:
+  - id: tss.seeding-swarm
+    title: Seeding swarm
+    page: "42-44"
+    summary: A Tyranid army of the first wave. It has Strategy Rating 4, attacks in Battle scenarios, lands entirely by Deep Strike (mycetic spores) and uses a narrower list than Codex Tyranids.
+    see_also: [battle.strategy-ratings, tss.deep-strike]
+
+  - id: tss.deep-strike
+    title: Mycetic spores (compulsory Deep Strike)
+    page: "43-44"
+    summary: In a Battle scenario every model must arrive by Deep Strike. Broods with Infiltrate deploy conventionally as the mission allows, and Lictors may use Secret Deployment.
+    points:
+      - In other scenario categories only creatures that can normally Deep Strike may do so; the rest set up as the mission specifies.
+    see_also: [tyr.deep-strike, battle.mission-special-rules, usr.infiltrate, core.scatter]
+
+  - id: tss.ferocity
+    title: Ferocity
+    page: "44-45"
+    summary: Any normal Troops brood may be made Ferocious at no cost. It then takes up a Fast Attack choice, not a Troops choice. The brood has +1 Strength and +1 Initiative but burns itself out.
+    points:
+      - It must assault if any target is in range, and must make a sweeping advance in place of consolidating whenever it has the choice.
+      - "Landing: a Ferocious brood is not destroyed for Deep Striking within 1\" of the enemy. Enemy models under, or partly under, the large template used to place the brood may be attacked in close combat in that turn's Assault phase, the Tyranids counting as charging."
+      - "Burn-out: at the end of the Assault phase of every Tyranid turn, each member of the brood takes a Strength 2 hit with no armour save, whether or not it fought. This starts only once the brood is on the table."
+      - A brood that does not arrive by spore deploys normally but follows all the other Ferocity rules.
+      - A brood cannot be both Ferocious and Without Number.
+    edition_note: The landing rule uses the 3rd edition Deep Strike template. In 4th edition, treat enemy models within the area the brood is placed in as the ones that may be assaulted.
+    see_also: [assault.declare-charges, assault.sweeping-advance, assault.consolidation, battle.force-organisation]
+
+  - id: tss.without-number
+    title: Without Number
+    page: 45
+    summary: Any normal Troops brood may be made Without Number at no cost. It then takes up a Heavy Support choice, not a Troops choice. The brood is the first of an endless series of identical broods.
+    points:
+      - Such broods are always subject to the Sustained Attack mission rule.
+      - When the brood is destroyed - or is falling back and the Tyranid player chooses to remove it - an identical brood enters play in the next Tyranid turn.
+      - The replacement arrives by mycetic spore, so it Deep Strikes even where the scenario does not allow Deep Strike. Where the scenario has Sustained Attack anyway, these broods still return by Deep Strike and not from the table edge.
+      - A replacement lost while Deep Striking is itself replaced in the following turn.
+      - A brood cannot be both Ferocious and Without Number.
+    edition_note: Sustained Attack is on p. 137 of the 3rd edition rulebook; see battle.mission-special-rules.
+    see_also: [battle.mission-special-rules, battle.force-organisation, morale.fall-back]
+
+sample_army:
+  page: 47
+  name: "Hive Fleet Cantharidae: Seeding Swarm"
+  total_printed: 1495
+  note: Printed as an example by the author, using the standard Codex Tyranids list with no biomorphed genera. Copied as printed; the lines add up to 1,495.
+  entries:
+    - {slot: HQ, unit: hive-tyrant, text: "Hive Tyrant with scything talons and venom cannon; Warp Blast, Warp Field and Psychic Scream", points: 158}
+    - {slot: Elites, unit: warrior-brood, text: "3 Tyranid Warriors - two with devourer and rending claws, one with venom cannon and rending claws", points: 120}
+    - {slot: Elites, unit: warrior-brood, text: "3 Tyranid Warriors - two with scything talons and rending claws, one with venom cannon and rending claws", points: 111}
+    - {slot: Elites, unit: warrior-brood, text: "3 Tyranid Warriors - two with scything talons and rending claws, one with venom cannon and rending claws", points: 111}
+    - {slot: Troops, unit: hormagaunt-brood, text: "9 Hormagaunts with Hive Node mutant", points: 100}
+    - {slot: Troops, unit: hormagaunt-brood, text: "9 Hormagaunts with Hive Node mutant", points: 100}
+    - {slot: Troops, unit: hormagaunt-brood, text: "9 Hormagaunts with Hive Node mutant", points: 100}
+    - {slot: Fast Attack, unit: genestealer-brood, text: "6 Genestealers, Ferocity", points: 96}
+    - {slot: Fast Attack, unit: genestealer-brood, text: "6 Genestealers, Ferocity", points: 96}
+    - {slot: Fast Attack, unit: gargoyle-brood, text: "9 Gargoyles", points: 90}
+    - {slot: Heavy Support, unit: hormagaunt-brood, text: "16 Hormagaunts with Hive Node mutant, Without Number", points: 170}
+    - {slot: Heavy Support, unit: hormagaunt-brood, text: "10 Hormagaunts with Hive Node mutant, Without Number", points: 110}
+    - {slot: Heavy Support, unit: carnifex, text: "Carnifex with venom cannon and scything talons", points: 133}
+
+parent_mismatches:
+  - ref: "Strategy Rating 4"
+    parent: "tyranids strategy_rating: 1"
+    note: The seeding swarm's own rating; it replaces the parent's.
+  - ref: "'Tyrant Guard ... cannot be an HQ choice themselves'"
+    parent: "tyrant-guard slot_note (a second brood may be taken as the army's second HQ choice)"
+    note: The parent's second-HQ option is removed.
+  - ref: "'Lictors (no more than one Lictor per brood)' and '0-1 Zoanthropes (no more than one Zoanthrope per brood)'"
+    parent: lictors, zoanthropes
+    note: Compare the parent brood sizes; here each such choice is a single creature.
+
+unclear_values:
+  - {page: 44, what: "Whether a Ferocious or Without Number brood may also be a mutant genus", reading: "Yes", note: "'Any normal Troops choice' is read as any Troops brood of the list; the sample army gives Without Number broods a Hive Node mutant."}
+  - {page: 44, what: "Limit on Lictor choices", reading: "The parent's limit, each choice being one Lictor", note: "The chart gives no number before 'Lictors'."}
