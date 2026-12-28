@@ -233,6 +233,7 @@ additions:
 
   # ---------------------------------------------------------------- Codex Armageddon corrections
   - id: armageddon-black-templars-corrections
+    applied: "2026-12-28, into factions/black-templars: the list box's Command Squad exception to 'no Veteran Sergeants' applied (the parent's Veteran Sergeant, sergeant-honours and squad-honours restored on the Command Squad); the units in the box, Mixed Armour (shooting only) and the Crusader (Heavy Support only) already matched and now cite the correction."
     kind: codex-update
     name: Codex Armageddon Corrections - Black Templars
     for_list: black-templars
@@ -252,6 +253,7 @@ additions:
       - {codex_page: 24, what: Land Raider Crusader transport, change: "A Crusader may only be taken as a Heavy Support choice, never as a transport option. It carries up to 15 Space Marines or 8 Terminators, but still only one squad plus independent characters."}
 
   - id: armageddon-salamanders-corrections
+    applied: "2026-12-28, into factions/salamanders: Bike Squadron biker 35 (was 40), Attack Bike 50 (was 55), the Sergeant's close combat weapon a free swap for his bolt pistol; Tactical Squad heavy weapon flamer +6 (was +10, which the Q&A had called deliberate). The 'Options' strip is the Tactical Squad's first options line on Codex Armageddon p. 27, word for word apart from the flamer price."
     kind: codex-update
     name: Codex Armageddon Corrections - Salamanders
     for_list: salamanders
@@ -274,6 +276,7 @@ additions:
         note: "The strip does not name the squad; it is keyed to Codex Armageddon p. 27, the Salamanders list. Compare the Salamanders Tactical squad in salamanders/units-troops.yaml before applying."
 
   - id: armageddon-speed-freeks-corrections
+    applied: "2026-12-28, factions/speed-freeks: the Heavy Support 0-1 limits and the four vehicle upgrades already matched; notes now cite the correction."
     kind: codex-update
     name: Codex Armageddon Corrections - Speed Freeks
     for_list: speed-freeks
@@ -291,6 +294,7 @@ additions:
         see_also: [vehicles.tank-shock, vehicles.open-topped]
 
   - id: armageddon-sentinels-correction
+    applied: "2026-12-28, into factions/imperial-guard-3e: Sentinel lascannon +20 added (lists built on it inherit it); steel-legion already matched and now cites the correction."
     kind: codex-update
     name: Codex Armageddon Corrections - Armageddon Sentinels
     for_list: imperial-guard-3e
@@ -301,6 +305,7 @@ additions:
 
   # ---------------------------------------------------------------- Codex Orks corrections
   - id: orks-codex-corrections
+    applied: "2026-12-28, into factions/orks: Slaver Initiative 2, warbuggy kustom mega blasta, Psycho Bikers title, Psycho Blastas as a close combat attack, battery Morale counts krew only, Looted Weapons blast markers, burna 2D6 only in close combat, mega armour in assaults/advances/fall backs, KFF not against shooting within 6\", bolt-on big shoota for Battlewagons, zzap gun hits a unit (strip cut short, marked unclear). 0-1 Warboss, Flash Gitz kustom job, Grots and squigs removal, choppa armour save, Blasta combination, Battlewagon and looted-vehicle wording already held through the Q&A and now cite the correction. The 'Options' (p. 11) strip is Flash Gitz and the 'Weapons' (p. 13) strip is Warbuggies/Wartraks, settled from the codex scan. The KFF strip's 'Page 6' key is a misprint for p. 35."
     kind: codex-update
     name: "Codex: Orks Corrections"
     for_list: orks
@@ -339,6 +344,7 @@ additions:
 
   # ---------------------------------------------------------------- Codex Blood Angels corrections
   - id: blood-angels-codex-corrections
+    applied: "2026-12-28, into factions/blood-angels: all six strips already matched through the Q&A v1.0 errata (Hero Ld 10, Honour Guard Rhino 65 / Razorback 85, Veteran Assault Squad's ordinary Sergeant, Baal sponsons +10 per pair, over-charged engine straight ahead, Chaplains' single Death Company squad); no value changed, the correction is cited on each entry. The codex scan's page numbers match the strips."
     kind: codex-update
     name: "Codex: Blood Angels Corrections"
     for_list: blood-angels
@@ -360,6 +366,7 @@ additions:
 
   # ---------------------------------------------------------------- Codex Catachans corrections
   - id: catachans-codex-corrections
+    applied: "2026-12-28, into factions/catachans straken: Unique Bionics and Gung Ho are the codex text reprinted unchanged; the lifted 0-1 limit on Catachan Devils already held through the Q&A and is now cited to the correction."
     kind: codex-update
     name: "Codex: Catachans Corrections"
     for_list: catachans
@@ -371,6 +378,7 @@ additions:
 
   # ---------------------------------------------------------------- Codex Eldar corrections
   - id: eldar-codex-corrections
+    applied: "2026-12-28, into factions/eldar: Guardian Defender platform crew outside squad size, Wraithlord heavy weapon compulsory, Support Weapon Battery row renamed 'Support Weapon'; Jetbike Warlock at 36, platform and Wraithlord prices, Star Engines, Vectored Engines and Enhance already matched (pp. 36-37 come from the owner's photographs of a printing that already carries the corrected text). The strips' 'Page 6' captions are wrong; the 2004 captions were used."
     kind: codex-update
     name: "Codex: Eldar Corrections"
     for_list: eldar
@@ -401,6 +409,7 @@ additions:
       - {what: "Enhance (Warlock power)", codex_page_printed: 6, change: "Every model in the Warlock's squad, himself included, has +1 Weapon Skill and +1 Initiative. Several Enhance powers do not add up."}
 
   - id: craftworld-eldar-codex-corrections
+    applied: "2026-12-28, into factions/craftworld-eldar: the Spiritseer Character rule (must join a Wraithguard squad, one Spiritseer or Warlock per unit) and the Eldrad sidebar (must join the Seer Council). Only the Character paragraph differs from the codex; Warlock Powers, Rune Armour and Ghostvoice are reprinted unchanged."
     kind: codex-update
     name: "Codex: Craftworld Eldar Corrections"
     for_list: craftworld-eldar
@@ -418,6 +427,7 @@ additions:
 
   # ---------------------------------------------------------------- Codex Dark Eldar update
   - id: dark-eldar-codex-update
+    applied: "2026-12-28, into factions/dark-eldar: one Archon or Archite, Retinue plasma grenades, Wyches (12 points, Dodge, the Wych weapons upgrade replacing the p. 9 weapons), Mandrakes' cover bonus, Reavers 25, Hellions 18 with break-off and Deep Strike, hellglaive and skyboard, the new Wych Lord and Wych Retinue, Wych Cult (recorded as army_variants and notes; the builder does not apply it), seven arcane wargear items and the Raider and Ravager upgrades. Lelith already matched (her entry comes from the second printing); the arcane asterisk is not applied (unexplained). Read from the image where this file differs: Animus Vitae's bonus needs captures by the character himself, and Deep Strike belongs to riders of Hellion skyboards, characters included."
     kind: codex-update
     name: "Codex: Dark Eldar Update"
     author: Phil Kelly and Andy Hoare

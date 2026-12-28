@@ -9,10 +9,11 @@ A period army list for play under the 4th edition rules. Source: codex-necrons. 
 - Does not have it: C'tan, Pariahs, Scarab Swarms, Tomb Spyders, Monolith.
 
 **We'll Be Back!** (p. 13). A Necron that drops to 0 Wounds, or would be removed as a casualty for any other reason, is laid on its side where it fell. At the start of each Necron turn it rolls a D6 and on 4+ stands back up with 1 Wound.
-- Downed models ignore coherency and cannot be attacked or affected in any way.
+- Downed models are ignored completely for all normal game purposes - unit coherency, measuring ranges, working out whether other models can self-repair and so on; they are debris only. Chapter Approved 2004 correction (p. 112). The codex as printed says they ignore the coherency rules and cannot be attacked in any way.
 - On a roll of 1-3 the model is removed as a normal casualty.
 - No roll is allowed if the model was destroyed by a close combat weapon that permits no armour save, or by a weapon whose Strength is double its Toughness. A Resurrection Orb lifts both restrictions.
 - The downed model needs another model of the same type within 6" (it need not be from the same unit) to make the roll.
+- Necrons destroyed by a failed Death or Glory attack may not be repaired by any means. Chapter Approved 2004 correction (p. 112); not in the codex as printed.
 - A repaired model is placed at once in coherency with the nearest unit of its own type and belongs to that unit for the rest of the game.
 - If that unit is locked in close combat, the model may be placed in the fight against any of the unit's current opponents, but it may not contact a fresh enemy unit and does not count as charging.
 - When several attacks land at the same time, resolve the ones that prevent self-repair first.
@@ -169,7 +170,7 @@ Options:
 **Deep Strike.** Flayed Ones may be held in reserve and arrive by Deep Strike, even in missions that do not normally allow Deep Strike or Reserves.
 
 **Terrifying Visage.** A unit in close combat with Flayed Ones takes a Leadership test at the start of each round of combat. If it fails, it hits the Flayed Ones only on a 6 that round, whatever its Weapon Skill.
-- Q&A: Fearless units are not affected. The answer is loosely worded (it opens with No, then says Fearless should work with Terrifying Visage); it is read here as an exception to the normal position that Fearless does not help with Leadership tests.
+- Units that normally need not take Morale tests, or automatically pass them (Fearless units, for example), are unaffected. Chapter Approved 2004 correction (p. 112), which settles the loosely worded Q&A answer; the codex as printed has no exception.
 
 ## Troops
 
@@ -259,9 +260,9 @@ Options:
 
 **Hover.** Tomb Spyders move and assault exactly like models on foot, even though they float above the ground.
 
-**Artificer.** Each Necron turn a Tomb Spyder that is not in close combat may create one Scarab Swarm base, placed in contact with it at the start of the Assault phase. Roll a D6 - on a 1 the Spyder loses a Wound.
+**Artificer.** Each Necron turn, at the start of the Assault phase, a Tomb Spyder that is not in close combat may create a single Scarab Swarm base, placed in contact with it. Roll a D6 - on a 1 the Spyder loses a Wound.
 - Swarms made this way form a unit with the Spyder that made them and must stay in coherency with it for the rest of the game.
-- Q&A: one swarm per Spyder per turn, and the enemy scores no Victory Points for destroying them.
+- Swarms made this way are worth no Victory Points and are removed if their Tomb Spyder is destroyed. Chapter Approved 2004 correction (p. 112), which also writes the Q&A rulings (one swarm per turn, no Victory Points) into the rule. The codex as printed has neither line and does not remove the swarms.
 
 - Tomb Spyders do not have the Necron rule - no We'll Be Back, and not counted for Phase Out.
 - A Spyder within 12" extends the range at which downed Necrons may self-repair (see We'll Be Back).
@@ -289,6 +290,7 @@ Equipment: gauss flux arc, power matrix.
 
 **Living Metal.** Nothing improves armour penetration against a Monolith. Weapons that treat Armour Value as lower than it is (bright lances, blasters) use the full value, and weapons or attackers that roll extra penetration dice (chainfists, monstrous creatures, melta) do not get them.
 - Ordnance still rolls 2D6 and keeps the highest.
+- In practice any weapon attacking the Monolith rolls for armour penetration with its unaugmented Strength and a single D6, no matter what. Chapter Approved 2004 correction (p. 113); not in the codex as printed.
 - Q&A: doubled or bonus penetration of any kind is ignored as well; the Vindicare turbo-penetrator round still works.
 
 **Ponderous.** A skimmer that moves at most 6" a turn and may stay completely still. It does not drift when shaken or stunned, and when immobilised it settles to the ground and fights on without crashing.
@@ -298,11 +300,12 @@ Equipment: gauss flux arc, power matrix.
 **Gauss Flux Arc Projectors.** The flux arcs fire D6 shots at every enemy unit that has a model within 12" of the Monolith. Each 'weapon destroyed' result on the Monolith lowers the shots at each target by 1.
 
 **Power Matrix.** The matrix cannot be knocked out by a 'weapon destroyed' result and works even if the Monolith moved or is shaken or stunned. Each Necron turn it is used in one of two ways - as a particle whip in the Shooting phase, or as the portal in the Movement phase.
-- Portal: one whole unit of Warriors, Immortals, Flayed Ones, Destroyers, Heavy Destroyers or Wraiths, plus any Necron Lord who has joined it, phases out (even from close combat) and re-enters through the portal as if disembarking from a stationary transport, even if the Monolith moved.
+- Portal: brings units held in reserve into play, or lets a whole Necron unit phase out and re-enter play by emerging from the portal as if disembarking from an access point on a transport vehicle. Chapter Approved 2004 correction (p. 113). The codex as printed has a stationary transport vehicle, even if the Monolith moved.
 - If a Warrior unit is eligible to arrive from reserve it must come through the portal that turn, even if the player would rather fire the whip. Only one Warrior unit per Monolith per turn; the Necron player picks which.
-- With no eligible reserves, a unit of the listed types that is at least partly within 18" of the Monolith may be brought through.
+- With no eligible reserves, one unit of Warriors, Immortals, Flayed Ones, Destroyers, Heavy Destroyers or Wraiths, plus any Necron Lord who has joined it, that is at least partly within 18" of the Monolith may phase out and be brought through, even if it is in close combat.
 - Models of that unit that failed their We'll Be Back roll at the start of the turn (but were eligible to roll) re-roll once as they emerge. Leave them on their sides until the end of the Movement phase if the portal is to be used.
-- Q&A: emerging is the unit's move. A unit that already moved deploys within 2" of the portal only; one that has not moved deploys within 2" and may then move normally.
+- A unit phasing out to re-emerge from the portal may not move before it phases out. Chapter Approved 2004 correction (p. 113); not in the codex as printed.
+- Q&A (answered for the codex's stationary-transport wording): emerging is the unit's move. A unit that already moved deploys within 2" of the portal only; one that has not moved deploys within 2" and may then move normally. The correction leaves only the second case, and whether the unit may move on now depends on the disembarking rules (see edition_note).
 - Counts as a teleport move for Chain Teleportation.
 
 - The printed Transport entry is 'Special' - the Monolith carries nothing; units pass through its portal instead.

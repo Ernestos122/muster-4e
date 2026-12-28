@@ -175,19 +175,19 @@ verified_against_parent:
   - {page: 25, quote: "master-crafted weapons 'rather than +15'; independent characters pay +20 for artificer armour 'as normal'", parent: "master-crafted-weapon 15, artificer-armour 20", result: match}
   - {page: 27, quote: "Tactical Salamander 15, Veteran Sergeant +15; heavy bolter +5, missile launcher +10; flamer +6, meltagun +10, plasma gun +6; frag +1, krak +2; Rhino +50, Razorback +70", parent: "tactical-squad, rhino, razorback", result: match}
   - {page: 27, quote: "Assault Salamander 25, Veteran Sergeant +15; krak +2, melta bombs +4", parent: assault-squad, result: match}
-  - {page: 27, quote: "bike squadron flamer +3, meltagun +10, plasma gun +6; Sergeant's close combat weapon +1; Veteran Sergeant +15", parent: bike-squadron, result: match}
+  - {page: 27, quote: "bike squadron as reprinted by Chapter Approved 2003 (p. 91): biker 35, Attack Bike 50; flamer +3, meltagun +10, plasma gun +6; Sergeant exchanges bolt pistol for close combat weapon free; Veteran Sergeant +15", parent: "bike-squadron as corrected (Chapter Approved 2003 p. 89)", result: "match except the flamer (+3 here, +6 in the parent); the codex as printed quoted the uncorrected parent exactly"}
   - {page: 26, quote: "Terminator heavy flamer +10", parent: terminator-squad, result: match}
 
 parent_mismatches:
   - ref: Salamanders Terminator at 37 points
     parent: terminator-squad and terminator-assault-squad (42 points, Initiative 4)
     note: A deliberate change, not a misquote - the Salamander is Initiative 3 and 5 points cheaper, and loses the assault cannon, Cyclone launcher, chainfist and lightning claw options.
-  - ref: Salamander Biker at 40 points and Attack Bike at 55 points
+  - ref: Salamanders Attack Bike at 50 points with a multi-melta
     parent: bike-squadron (biker 35; Attack Bike 50 with heavy bolter, multi-melta +15)
-    note: The Salamanders pay 5 points more per bike despite the lower Initiative. Their Attack Bike is 55 with a multi-melta, against 65 for the same thing in the parent.
-  - ref: "Tactical squad: 'flamer at +10 pts' in the heavy weapon list, and no lascannon"
+    note: "Chapter Approved 2003 correction (p. 91, reprinted 2004): biker 35 and Attack Bike 50, so the biker now costs the same as the parent's despite the lower Initiative, and the Attack Bike is 50 with a multi-melta against 65 for the same thing in the parent. The codex as printed has the biker at 40 and the Attack Bike at 55."
+  - ref: "Tactical squad: a flamer in the heavy weapon list, and no lascannon"
     parent: tactical-squad heavy-weapon (heavy bolter 5, missile launcher 10, lascannon 15)
-    note: Confirmed by the Q&A as intended - the heavy weapon slot may be spent on a second flamer at 10 points. Multi-melta at +15 is added; the lascannon is dropped.
+    note: "The Q&A confirms the flamer is intended - the heavy weapon slot may be spent on a second flamer. Chapter Approved 2003 correction (p. 91, reprinted 2004): that flamer costs +6; the codex as printed has +10, which the Q&A had explained as the price of a second flamer. Multi-melta at +15 is added; the lascannon is dropped."
   - ref: Land Raider Crusader
     parent: none
     note: Not in the 3rd edition Codex Space Marines. The entry is the one printed in this book's Black Templars list (p. 24), limited to 0-1 here.

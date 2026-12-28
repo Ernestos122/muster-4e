@@ -13,7 +13,7 @@ units:
       profiles:                     # replace the parent's Captain and Master
         - {name: Leader, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 9, Sv: "3+"}
         - {name: Commander, points: 45, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 9, Sv: "3+"}
-        - {name: Force Commander, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", printed: {Ld: 9}, errata: "Q&A v1.0: the printed Ld 9 is a mistake; a Force Commander is Ld 10"}
+        - {name: Force Commander, points: 60, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: "3+", printed: {Ld: 9}, errata: "Q&A v1.0: the printed Ld 9 is a mistake; a Force Commander is Ld 10. Chapter Approved 2003 correction (p. 94, reprinted 2004) reprints the profile table with Ld 10"}
       options_removed: [command-squad]
       options_added:
         - {id: honour-guard, kind: retinue, choices: [{unit: honour-guard}]}
@@ -157,8 +157,8 @@ units:
       - {id: squad-honours, kind: add, who: all, except: Veteran Sergeant, takes: [terminator-honours], points_per_model: 10, requires: {option: veteran-sergeant, leader_has: terminator-honours}}
       - {id: jump-packs, kind: add, who: all, takes: [jump-pack], points_per_model: 10, requires: {without: transport, leader_has: jump-pack}, effect: "Unit type becomes jump-infantry; may Deep Strike"}
     transport:
-      - {unit: rhino, points: 65, printed: {points: 50}, errata: "Q&A v1.0: should be the Blood Angels Rhino cost of 65; it has the over-charged engine"}
-      - {unit: razorback, points: 85, printed: {points: 70}, errata: "Q&A v1.0: should be the Blood Angels Razorback cost of 85; it has the over-charged engine"}
+      - {unit: rhino, points: 65, printed: {points: 50}, errata: "Q&A v1.0: should be the Blood Angels Rhino cost of 65; it has the over-charged engine. Chapter Approved 2003 correction (p. 94, reprinted 2004) prints +65"}
+      - {unit: razorback, points: 85, printed: {points: 70}, errata: "Q&A v1.0: should be the Blood Angels Razorback cost of 85; it has the over-charged engine. Chapter Approved 2003 correction (p. 94, reprinted 2004) prints +85"}
       - {unit: land-raider, points: 250}
     rules: [usr.and-they-shall-know-no-fear, ba.honour-guard, ba.veteran-sergeants]
     notes:
@@ -198,6 +198,7 @@ units:
       - {id: rhino, kind: transport, who: all, points: 0, choices: [{unit: rhino}], excludes: {option: jump-packs}}
     rules: [ba.death-company, ba.red-thirst, usr.fearless, ba.ignore-injury]
     notes:
+      - "Chapter Approved 2003 correction (p. 94, reprinted 2004): if the army has one or more Chaplains, they, their accompanying Death Company models and any other Death Company models form a single squad (the Q&A ruled the same). The codex as printed says only that any additional Death Company join the Chaplain's squad. Squad, weapons and options are reprinted unchanged."
       - "Fearless as printed is wider than the 4th edition rule: the unit passes every Leadership test it has to take, not only Morale checks, and ignores anything that would make it fall back automatically. A character who joins shares this, but still takes Psychic tests (Q&A). The 4th edition rule is the definitive one."
       - Choose jump packs or the Rhino before each game, after generating the unit. Only one Rhino is ever given; models that do not fit in it are lost (Q&A).
       - The free Rhino is a Blood Angels Rhino with over-charged engines.

@@ -89,14 +89,14 @@
 - applies_to: nec.terrifying-visage
   question: Are Fearless troops affected by Terrifying Visage?
   ruling: Read as no - Fearless units are not affected.
-  note: "The printed answer is ambiguous: it begins 'No', says this should have been stated because Fearless normally helps only with Morale checks, and ends that 'it should definitely work with Terrifying Visage'. Flagged for the owner to confirm."
-  unclear: true
+  note: "The printed answer is ambiguous: it begins 'No', says this should have been stated because Fearless normally helps only with Morale checks, and ends that 'it should definitely work with Terrifying Visage'. Settled by the Chapter Approved 2004 correction (p. 112): units that need not take, or automatically pass, Morale tests are unaffected."
 
 # --- Monolith ---
 - applies_to: nec.power-matrix
   question: Can a unit move, go through the portal, and then move again?
   ruling: No. Emerging counts as the unit's move. A unit that already moved deploys within 2" of the portal; one that has not moved deploys within 2" and may then move normally.
   consistent_with: vehicles.embarking
+  note: "The Chapter Approved 2004 correction (p. 113) bars a unit from moving before it phases out and drops the codex's 'stationary transport' wording, so only the second case remains and it follows the normal disembarking rule (see nec.power-matrix)."
 - applies_to: nec.gauss-flux-arc-projectors
   question: Can the flux arcs fire into close combat or at units out of line of sight?
   ruling: No. They only engage targets the Monolith could normally shoot.
@@ -119,6 +119,7 @@
 - applies_to: nec.living-metal
   question: Do Ork tankbusta bombs (which double the dice) or super stikkbombz get their bonus against Living Metal?
   ruling: No. Extra dice and doubled scores are treated alike - no bonus penetration of any kind, including multiple Talos attacks and Tank Hunter skills. The Vindicare turbo-penetrator round does work, as it is not bonus penetration as such.
+  note: "The Chapter Approved 2004 correction (p. 113) adds that every weapon rolls a single D6 'no matter what', which does not fit the turbo-penetrator exception; see the note on nec.living-metal."
 
 # --- C'tan ---
 - applies_to: nec.etheric-tempest

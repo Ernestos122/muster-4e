@@ -1,4 +1,5 @@
 # Dark Eldar HQ (Codex Dark Eldar, 1998 first printing, p. 7). All numbers read from page images and checked against the p. 13 summary.
+# The Wych Lord and Wych Retinue come from the Chapter Approved 2003 update (p. 97, reprinted 2004), read from the page image.
 #
 # Extra fields used in the Dark Eldar unit files (beyond schema v1):
 #   points_is_upgrade / upgrade_of  - a squad character replaces one ordinary model; `points` is the printed "+N".
@@ -8,6 +9,7 @@
 #   gives_up_inferred     - the book says "may be armed with"; the swap for the splinter rifle is assumed.
 #   gives_up_not_stated   - the book says "may be armed with" and what is given up is not obvious; nothing is removed.
 #   unlocks: armoury      - the upgraded character gains Armoury access.
+#   army_variant          - the unit is only available in that army variant (faction.yaml, army_variants).
 units:
   - id: dark-eldar-lord
     name: Dark Eldar Lord
@@ -15,22 +17,25 @@ units:
     epithet: "Dark Eldar Lord (Codex Dark Eldar 3rd ed.)"
     slot: HQ
     page: 7
+    army_variant: de.variant.kabal
     unit_type: infantry
     profiles:
-      - {name: Archon, points: 60, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 7, A: 3, Ld: 9, Sv: "5+"}
+      - {name: Archon, points: 60, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 7, A: 3, Ld: 9, Sv: "5+", army_limit: 1}
       - {name: Dracon, points: 35, WS: 5, BS: 5, S: 3, T: 3, W: 2, I: 6, A: 2, Ld: 9, Sv: "5+"}
     size: {min: 1, max: 1}
     equipment: []                  # the entry lists no starting weapons; everything is bought from the Armoury
     options:
       - {id: armoury, kind: armoury, who: all}
       - {id: retinue, kind: retinue, choices: [{unit: dark-eldar-retinue}]}
-    rules: [characters.types, de.fleet-of-foot, de.lord-and-retinue]
+    rules: [characters.types, de.fleet-of-foot, de.lord-and-retinue, de.one-archon]
     unit_rules:
       - id: de.lord-and-retinue
         title: Lord and Retinue
         summary: A Lord on his own is an independent character. With a Retinue of Warriors and/or Incubi he is not - he and the Retinue are a single unit for the whole battle, and the Retinue uses no HQ slot of its own.
         see_also: [characters.retinues]
     notes:
+      - "One Archon at most in the army, and none if the army has a Wych Archite; Dracons are limited only by the HQ slots. Chapter Approved 2003 correction (p. 96, reprinted 2004); the codex as printed sets no limit."
+      - Not available to an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97).
       - The Raider (+55 points) is bought through the Retinue entry and needs the Lord and Retinue together to number ten models or fewer. A lone Lord has no transport option in this printing.
       - Per the Q&A a Lord may ride a Hellion skyboard, but he and his Retinue must all be aboard the Raider or all off it.
 
@@ -40,6 +45,7 @@ units:
     epithet: "Haemonculus (Codex Dark Eldar 3rd ed.)"
     slot: HQ
     page: 7
+    army_variant: de.variant.kabal
     unit_type: infantry
     profiles:
       - {name: Haemonculus, points: 25, WS: 4, BS: 4, S: 3, T: 4, W: 2, I: 4, A: 2, Ld: 8, Sv: "5+"}
@@ -52,6 +58,7 @@ units:
     notes:
       - One HQ choice buys one, two or three Haemonculi. Each is a separate independent character.
       - "The entry restricts them to 'Haemonculi only' weapons: destructor (15), scissorhand (5), stinger (5)."
+      - Not available to an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97).
 
   - id: dark-eldar-retinue
     name: Dark Eldar Retinue
@@ -60,6 +67,7 @@ units:
     slot: HQ
     slot_note: Bought with a Dark Eldar Lord; forms one unit with him and does not use an HQ slot.
     page: 7
+    army_variant: de.variant.kabal
     led_by: [dark-eldar-lord]
     unit_type: infantry
     profiles:
@@ -89,6 +97,7 @@ units:
         gives_up: []
         gives_up_not_stated: true
         choices: [{item: shredder, points: 10}, {item: blaster, points: 6}]
+      - {id: plasma-grenades, kind: add, who: all, takes: [plasma-grenades], points_per_model: 2}
       - {id: incubi-master, kind: upgrade, who: {models: 1, profile: Incubi}, becomes: Incubi Master, points: 18, requires: {profile_count_min: {Incubi: 5}}, unlocks: armoury, armoury_lists: [wargear]}
     transport:
       - {unit: raider, points: 55, requires: {size_max: 10, counting: "the Lord and his Retinue"}}
@@ -96,6 +105,80 @@ units:
     notes:
       - The Incubi Master upgrade needs five or more Incubi in the Retinue. He keeps the tormentor helm and punisher and may add wargear from the Armoury.
       - "Incubi pay 6 points for a blaster here; every other squad pays 5 or 10. Printed that way on p. 7."
+      - "Chapter Approved 2003 correction (p. 96, reprinted 2004): the Retinue may be given plasma grenades at +2 points per model, all or none. The codex as printed has no grenade option."
+      - A Wych Lord may not take this Retinue (Chapter Approved 2003 p. 97).
       - Incubi have a 3+ save and may not use Fleet of Foot, so only an all-Warrior Retinue can run freely.
       - This printing has no separate Incubi squad; Incubi appear only in the Retinue.
       - Drazhar (special character) may take the place of one Incubi.
+
+  # ------------------------------------------------------------------ Chapter Approved 2003 update (p. 97, reprinted 2004 p. 117); not in the codex as printed
+  - id: dark-eldar-wych-lord
+    name: Dark Eldar Wych Lord
+    title: "Dark Eldar Wych Lord (Codex Dark Eldar 1st printing)"
+    slot: HQ
+    page: 97
+    source: "Chapter Approved 2003 correction (p. 97, reprinted 2004 p. 117); not in the codex as printed. Profiles read from the page image."
+    army_variant: de.variant.wych-cult
+    unit_type: infantry
+    profiles:
+      - {name: Wych Archite, points: 70, WS: 6, BS: 6, S: 3, T: 3, W: 3, I: 8, A: 3, Ld: 9, Sv: "6+", army_limit: 1}
+      - {name: Wych Dracite, points: 45, WS: 5, BS: 5, S: 3, T: 3, W: 2, I: 7, A: 2, Ld: 9, Sv: "6+"}
+    size: {min: 1, max: 1}
+    equipment: [wych-weapons]      # always has Wych weapons, on top of anything bought
+    options:
+      - {id: armoury, kind: armoury, who: all}
+      - {id: retinue, kind: retinue, choices: [{unit: wych-retinue}]}
+    rules: [characters.types, de.fleet-of-foot, de.wych-weapons, de.dodge, de.wych-lord-and-retinue, de.wych-cult, de.one-archon]
+    unit_rules:
+      - id: de.wych-lord-and-retinue
+        title: Wych Lord and Wych Retinue
+        page: 97
+        summary: A Wych Lord on his own is an independent character. He may instead be accompanied by a Retinue of 5 to 10 Wyches, picked from the Wyches entry with that entry's options for characters, special weapons and transports, and Wych weapons. He may never take the Dark Eldar Retinue of Warriors and Incubi (p. 7).
+        see_also: [characters.retinues]
+    notes:
+      - "New HQ entry from the Chapter Approved 2003 update (p. 97, reprinted 2004); a Wych Lord may take the place of the Dark Eldar Lord as an HQ choice. Not in the codex as printed."
+      - "Dodge: 4+ invulnerable save in close combat, lost while riding a Reaver jetbike or Hellion skyboard. Against shooting the save is the 6+ armour save."
+      - Taking a Wych Lord makes the army a Wych Cult army (de.wych-cult).
+      - One Wych Archite at most in the army, and none if the army has an Archon; Wych Dracites are limited only by the HQ slots.
+      - The entry gives the Wych Lord no combat drugs of his own; a dispenser may be bought from the Armoury (25 points).
+
+  - id: wych-retinue
+    name: Wych Retinue
+    title: "Wych Retinue (Codex Dark Eldar 1st printing)"
+    slot: HQ
+    slot_note: Bought with a Wych Lord; forms one unit with him.
+    slot_free: true
+    slot_call:
+      unclear: true
+      note: "The Wych Retinue paragraph does not repeat the Dark Eldar Lord's sentence that a Retinue uses no slot. Reading used: it works like the Lord's Retinue and uses no slot (as in dark-eldar-2e)."
+    page: 97
+    source: "Chapter Approved 2003 correction (p. 97, reprinted 2004 p. 117); not in the codex as printed. The Wyches themselves are the p. 9 entry as updated."
+    army_variant: de.variant.wych-cult
+    led_by: [dark-eldar-wych-lord]
+    unit_type: infantry
+    profiles:
+      - {name: Wych, points: 12, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Wych Succubus, points: 8, points_is_upgrade: true, upgrade_of: Wych, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 8, Sv: "6+"}
+    size: {min: 5, max: 10, text: "5-10 Wyches"}
+    equipment: [splinter-pistol, close-combat-weapon]
+    options:
+      - id: special-weapon
+        kind: swap
+        who: {models: 2}
+        not_for: character
+        gives_up: []
+        gives_up_not_stated: true
+        choices: [{item: shredder, points: 10}, {item: blaster, points: 5}]
+      - {id: wych-weapons, kind: add, who: all, takes: [wych-weapons], points_per_model: 1}
+      - {id: succubus, kind: upgrade, who: {models: 1}, becomes: Wych Succubus, points: 8, unlocks: armoury}
+    options_call:
+      unclear: true
+      note: "The update gives the Retinue the Wych entry's options 'with regards to characters, special weapons and transports' and Wych weapons. It does not mention the Wyches' plasma and haywire grenades, so they are not offered here; dark-eldar-2e offers them."
+    transport:
+      - {unit: raider, points: 55, requires: {size_max: 10, counting: "the Wych Lord and the Retinue"}}
+    rules: [de.fleet-of-foot, de.combat-drugs, de.dodge, de.wych-weapons, de.wych-lord-and-retinue, de.squad-upgrades]
+    notes:
+      - "New with the Wych Lord (Chapter Approved 2003 p. 97, reprinted 2004): 5-10 Wyches chosen from the Wyches entry (p. 9, as updated), with its character, special weapon and transport options, and Wych weapons. Recorded as its own unit so the builder can attach it to a Wych Lord."
+      - "The Wyches entry allows a Raider for a squad of ten or fewer. A Raider carries ten, so the Lord and Retinue together must number ten or fewer to ride one; the update does not spell that out."
+      - Rolls for combat drugs and has the Dodge save like any Wych squad, as Wyches taken from the Wyches entry.
+      - "Lelith Hesperax's own Retinue (p. 39, second printing) is described separately: up to 10 Wyches with all the Wych squad's options, and the player picks their combat drug result. It is not this entry."

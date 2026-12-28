@@ -18,8 +18,8 @@ units:
         kind: swap
         who: {models: 1}
         gives_up: [bolter]
-        choices: [{item: flamer, points: 10}, {item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: multi-melta, points: 15}]
-        note: "The flamer at 10 points is as printed and is not a misprint for a heavy flamer (Q&A): the heavy weapon slot may be spent on a second flamer."
+        choices: [{item: flamer, points: 6}, {item: heavy-bolter, points: 5}, {item: missile-launcher, points: 10}, {item: multi-melta, points: 15}]
+        note: "The flamer is an ordinary flamer, not a misprint for a heavy flamer (Q&A): the heavy weapon slot may be spent on a second flamer. Chapter Approved prices it at +6 (see notes)."
       - id: special-weapon
         kind: swap
         who: {models: 1}
@@ -33,8 +33,9 @@ units:
       - {unit: razorback, points: 70, requires: {size_max: 6}}
     rules: [usr.and-they-shall-know-no-fear, sal.sturdy, sal.self-reliant, sal.never-give-up, sm3.veteran-sergeants, sm3.squad-weapons, sm3.transporting-troops, sm3.drop-pods]
     notes:
+      - "Chapter Approved 2003 correction (p. 91, reprinted 2004): one model may exchange his bolter for a flamer +6, heavy bolter +5, missile launcher +10 or multi-melta +15. The codex as printed has the flamer in this list at +10. The correction strip is headed only 'Options' and keyed 'add to page 27'; its wording is this squad's first Options line word for word, and this is the only entry on p. 27 whose models carry bolters."
       - The Sergeant uses the Salamander profile and price until upgraded.
-      - Two different models carry the two weapon upgrades, so a squad may field two flamers (10 + 6 points).
+      - Two different models carry the two weapon upgrades, so a squad may field two flamers (6 + 6 points).
       - No lascannon is available; the multi-melta takes its place.
       - A Razorback needs a squad of 6 or fewer; the Rhino limit of 10 is the vehicle's capacity. Upgrades for both are in the parent list.
       - A Veteran Sergeant may buy artificer armour for 15 points (sal.artificers).

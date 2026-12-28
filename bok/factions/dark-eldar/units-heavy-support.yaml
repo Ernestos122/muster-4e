@@ -1,5 +1,6 @@
 # Dark Eldar Heavy Support (Codex Dark Eldar, 1998 first printing, p. 12). All numbers read from page images and checked against the p. 13 summary.
-# See units-hq.yaml for the extra fields used (points_is_upgrade, not_for, gives_up_inferred, unlocks).
+# See units-hq.yaml for the extra fields used (points_is_upgrade, not_for, gives_up_inferred, unlocks, army_variant).
+# The Ravager's vehicle upgrades come from the Chapter Approved 2003 update (p. 99, reprinted 2004).
 units:
   - id: scourges
     name: Dark Eldar Scourges
@@ -49,9 +50,19 @@ units:
     equipment: [dark-lance, dark-lance, dark-lance]
     options:
       - {id: disintegrator, kind: swap, who: {weapons: 3}, gives_up: [dark-lance], takes: [disintegrator], points_per_weapon: 5, text: "Any of the three dark lances may become a disintegrator at +5 points each."}
+      - id: vehicle-upgrades
+        kind: armoury
+        list: vehicle_upgrades
+        take: any                  # any number of different upgrades
+        choices:
+          - {item: horrorfex, points: 5}
+          - {item: night-shield, points: 20}
+          - {item: screaming-jets, points: 10}
+          - {item: scythes, points: 10}
     rules: [vehicles.types, vehicles.skimmers, vehicles.open-topped]
     notes:
-      - No transport capacity is listed. This printing lists no vehicle upgrades.
+      - "Chapter Approved 2003 correction (p. 99, reprinted 2004): vehicle upgrades at the Ravager price - horrorfex +5, night shield +20, screaming jets +10, scythes +10. A Ravager may not take scaling nets, slave snares, torture amp or trophy racks. The codex as printed has no vehicle upgrades."
+      - No transport capacity is listed.
       - May not use Fleet of Foot.
 
   - id: talos
@@ -59,6 +70,7 @@ units:
     title: "Talos (Codex Dark Eldar 1st printing)"
     slot: Heavy Support
     page: 12
+    army_variant: de.variant.kabal
     unit_type: infantry
     unit_type_call:
       unclear: true
@@ -91,3 +103,4 @@ units:
       - "The codex's Fearless (never falls back, cannot be pinned, passes every Morale check) matches the universal special rule."
       - May not use Fleet of Foot.
       - Per the Q&A, enemies do not need 6s to hit it in close combat for being a skimmer.
+      - Not available to an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97).

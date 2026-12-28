@@ -42,6 +42,7 @@ units:
 
   - id: dark-eldar-wych-lord
     name: Dark Eldar Wych Lord
+    title: "Dark Eldar Wych Lord (Codex Dark Eldar 2nd printing)"
     slot: HQ
     page: 6
     army_variant: de.variant.wych-cult
@@ -141,6 +142,7 @@ units:
 
   - id: wych-retinue
     name: Wych Retinue
+    title: "Wych Retinue (Codex Dark Eldar 2nd printing)"
     slot: HQ
     slot_note: Bought with a Wych Lord (or Lelith Hesperax); forms one unit with the Lord.
     slot_free: true

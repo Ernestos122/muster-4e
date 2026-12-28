@@ -25,10 +25,10 @@ units:
         summary: Tomb Spyders move and assault exactly like models on foot, even though they float above the ground.
       - id: nec.artificer
         title: Artificer
-        summary: Each Necron turn a Tomb Spyder that is not in close combat may create one Scarab Swarm base, placed in contact with it at the start of the Assault phase. Roll a D6 - on a 1 the Spyder loses a Wound.
+        summary: Each Necron turn, at the start of the Assault phase, a Tomb Spyder that is not in close combat may create a single Scarab Swarm base, placed in contact with it. Roll a D6 - on a 1 the Spyder loses a Wound.
         points:
           - Swarms made this way form a unit with the Spyder that made them and must stay in coherency with it for the rest of the game.
-          - "Q&A: one swarm per Spyder per turn, and the enemy scores no Victory Points for destroying them."
+          - "Swarms made this way are worth no Victory Points and are removed if their Tomb Spyder is destroyed. Chapter Approved 2004 correction (p. 112), which also writes the Q&A rulings (one swarm per turn, no Victory Points) into the rule. The codex as printed has neither line and does not remove the swarms."
         see_also: [nec.scarab-swarms]
         creates: scarab-swarms
 
@@ -65,7 +65,10 @@ units:
         summary: Nothing improves armour penetration against a Monolith. Weapons that treat Armour Value as lower than it is (bright lances, blasters) use the full value, and weapons or attackers that roll extra penetration dice (chainfists, monstrous creatures, melta) do not get them.
         points:
           - Ordnance still rolls 2D6 and keeps the highest.
+          - "In practice any weapon attacking the Monolith rolls for armour penetration with its unaugmented Strength and a single D6, no matter what. Chapter Approved 2004 correction (p. 113); not in the codex as printed."
           - "Q&A: doubled or bonus penetration of any kind is ignored as well; the Vindicare turbo-penetrator round still works."
+        unclear: true
+        note: "The correction's 'a single D6, no matter what' (p. 113) does not fit the Q&A's exception for the Vindicare turbo-penetrator round (3D6 against vehicles), and the annual does not say which is later. Reading used: print wins, so the turbo-penetrator also rolls a single D6. Ordnance keeps its 2D6-pick-the-highest, which the same box states just before."
         see_also: [vehicles.armour-penetration, weapons.melta, weapons.lance]
       - id: nec.ponderous
         title: Ponderous
@@ -83,10 +86,12 @@ units:
         title: Power Matrix
         summary: The matrix cannot be knocked out by a 'weapon destroyed' result and works even if the Monolith moved or is shaken or stunned. Each Necron turn it is used in one of two ways - as a particle whip in the Shooting phase, or as the portal in the Movement phase.
         points:
-          - "Portal: one whole unit of Warriors, Immortals, Flayed Ones, Destroyers, Heavy Destroyers or Wraiths, plus any Necron Lord who has joined it, phases out (even from close combat) and re-enters through the portal as if disembarking from a stationary transport, even if the Monolith moved."
+          - "Portal: brings units held in reserve into play, or lets a whole Necron unit phase out and re-enter play by emerging from the portal as if disembarking from an access point on a transport vehicle. Chapter Approved 2004 correction (p. 113). The codex as printed has a stationary transport vehicle, even if the Monolith moved."
           - "If a Warrior unit is eligible to arrive from reserve it must come through the portal that turn, even if the player would rather fire the whip. Only one Warrior unit per Monolith per turn; the Necron player picks which."
-          - "With no eligible reserves, a unit of the listed types that is at least partly within 18\" of the Monolith may be brought through."
+          - "With no eligible reserves, one unit of Warriors, Immortals, Flayed Ones, Destroyers, Heavy Destroyers or Wraiths, plus any Necron Lord who has joined it, that is at least partly within 18\" of the Monolith may phase out and be brought through, even if it is in close combat."
           - "Models of that unit that failed their We'll Be Back roll at the start of the turn (but were eligible to roll) re-roll once as they emerge. Leave them on their sides until the end of the Movement phase if the portal is to be used."
-          - "Q&A: emerging is the unit's move. A unit that already moved deploys within 2\" of the portal only; one that has not moved deploys within 2\" and may then move normally."
+          - "A unit phasing out to re-emerge from the portal may not move before it phases out. Chapter Approved 2004 correction (p. 113); not in the codex as printed."
+          - "Q&A (answered for the codex's stationary-transport wording): emerging is the unit's move. A unit that already moved deploys within 2\" of the portal only; one that has not moved deploys within 2\" and may then move normally. The correction leaves only the second case, and whether the unit may move on now depends on the disembarking rules (see edition_note)."
           - Counts as a teleport move for Chain Teleportation.
+        edition_note: "The correction relies on the ordinary disembarking rules, which under 4th edition are vehicles.embarking. A unit that emerges after the Monolith has moved deploys only within 2\" of the portal, may not assault that turn, and the Monolith moves no further; a unit that emerges before the Monolith moves may move normally, and the Monolith may then move. The Monolith never moves more than 6\", so the 12\" limit on disembarking does not arise."
         see_also: [vehicles.embarking, nec.warriors-reserves, nec.well-be-back, nec.chain-teleportation]

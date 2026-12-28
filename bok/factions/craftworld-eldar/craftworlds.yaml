@@ -35,7 +35,7 @@ craftworlds:
     name: Craftworld Iyanden
     list_name: Iyanden Ghost Warriors
     page: 5
-    summary: Wraithguard and Wraithlords form the core of the army as Troops, the living Eldar are pushed out to other slots, and Warlocks can become Spiritseers who steady the Wraithguard from a distance.
+    summary: Wraithguard and Wraithlords form the core of the army as Troops, the living Eldar are pushed out to other slots, and Warlocks can become Spiritseers who lead Wraithguard squads and steady those nearby.
     force_organisation: {chart: mission, see_also: [battle.force-organisation]}
     effects:
       - {units: [wraithguard, wraithlord], moves_to_slot: Troops}
@@ -200,5 +200,5 @@ craftworlds:
     notes:
       - Aspect Warrior squads are taken here to be the eight Aspect units of the parent list. Guardian Jetbike Squadrons and Support Weapon Batteries do not count as Guardian squads for the cap; the book names Defenders and Storm squads only.
       - Black Guardian squads count as Guardian squads for the cap.
-      - "The book does not say how Eldrad Ulthran (parent characters.yaml: Ulthwe armies of 2,000 points or more, with a Warlock bodyguard) fits beside or inside the Seer Council. Left open."
+      - "Eldrad Ulthran (parent characters.yaml: Ulthwe armies of 2,000 points or more) counts as an additional HQ choice as normal, but must join the Seer Council and stay with it for the whole game. Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111), added to the sidebar of p. 23; the codex as printed does not say how he fits beside the Seer Council."
       - "Parent Q&A: when a mission targets the HQ leader, the Seer Council's leader is its Farseers, and all of them must be killed."

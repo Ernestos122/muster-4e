@@ -5,13 +5,13 @@ Last updated: 2026-12-28.
 
 Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated from `plan.yaml`.
 
-**Overall: 42 of 93 units done.** Next up: **A7** Cross-check every period list against outside data (books stay the main source).
+**Overall: 43 of 93 units done.** Next up: **A7** Cross-check every period list against outside data (books stay the main source).
 
 | Phase | What | Done |
 |---|---|---|
 | A | Foundations | 7 / 8 |
 | B | Army-list schema and Space Marines pilot | 6 / 6 |
-| C | Period army lists (one book per unit) | 28 / 43 |
+| C | Period army lists (one book per unit) | 29 / 43 |
 | D | Conversion guide (modern datasheet to 4th edition) | 0 / 8 |
 | E | Converted armies (units with no period entry) | 0 / 20 |
 | F | Readable books | 0 / 2 |
@@ -41,7 +41,7 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - [x] **B5** Codex Space Marines (4th ed): chapter traits and special characters (PDF 44-54)
 - [x] **B6** Faction validator and readable faction page generator
 
-## Phase C: Period army lists (one book per unit) (28/43)
+## Phase C: Period army lists (one book per unit) (29/43)
 
 - [x] **C01** Codex Blood Angels
 - [x] **C02** Codex Dark Angels
@@ -68,9 +68,7 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - [x] **C20** Codex Tau Empire (4th ed)
   - Note: Book added 2026-12-22. The Q&A was written for the older Tau codex; check each ruling still applies
 - [x] **C21** Chapter Approved 2002, 2003 and 2004: army lists, variant lists and an index of every article
-- [~] **C35** Apply the Chapter Approved codex corrections to the lists they correct (Space Marines, Armageddon lists, Orks, Blood Angels, Catachans, Eldar, Craftworld Eldar, Necrons, Dark Eldar)
-  - Next: Done: space-marines-3e (lists that inherit from it pick the fixes up). Next, in this order: Armageddon lists (black-templars, salamanders, speed-freeks, steel-legion and imperial-guard-3e), orks, blood-angels, catachans, eldar, craftworld-eldar, necrons (CA 2004 pp. 112-113 only), dark-eldar (CA 2003 pp. 96-99, 2004 pp. 116-119). Re-read each change from the page image, note the correction on the entry with the old value, mark the entry applied in additions.yaml.
-  - Note: Two known disagreements with current data: Chaplain Xavier 200 points (BOK 165); Salamanders Biker and Attack Bike 35 / 50 (BOK 40 / 55). Each correction to be read from the page image before it is applied
+- [x] **C35** Apply the Chapter Approved codex corrections to the lists they correct (Space Marines, Armageddon lists, Orks, Blood Angels, Catachans, Eldar, Craftworld Eldar, Necrons, Dark Eldar)
 - [x] **C36** 4th edition codexes uploaded 2026-12-22: Orks, Tyranids, Chaos Space Marines, Chaos Daemons, Dark Angels, Black Templars, Blood Angels (2007 PDF)
 - [~] **C37** Codex Tyranids 4th edition
 - [~] **C38** Codex Black Templars (2005)
@@ -215,3 +213,4 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - 2026-12-22: Resumed. Seven 4th edition codexes extracted (192 units) by subagents, validated and spot-checked: orks-4e, tyranids-4e, chaos-space-marines-4e, chaos-daemons-4e, dark-angels-4e, black-templars-4e, blood-angels-4e.
 - 2026-12-22: Preview site built (builder, datasheets, rules, library) for Codex Space Marines 4th ed. Owner feedback recorded as G2a: the rules section needs a learn-to-play path and a followable game sequence.
 - 2026-12-28: C35 started. Codex Space Marines corrections (Chapter Approved 2003 pp. 88-89, reprinted 2004 pp. 104-105) re-read from the page images and applied to space-marines-3e: Chaplain Xavier 200 points with the Salamanders Mantle, Emperor's Champion open to any Space Marine army and slotless, flamer +6 in the Command Squad and Bike Squadron, Terminator armour 5+ invulnerable save. Salamanders keeps its own mantle item.
+- 2026-12-28: C35 done. The Chapter Approved codex corrections were applied to the other ten lists by six subagents and reviewed centrally: Codex Armageddon (Salamanders bikes 35/50 and Tactical flamer +6, Black Templars Command Squad Veteran Sergeant, Sentinel lascannon +20), Orks (Slaver I 2, kustom mega blasta, burna, mega armour, kustom force field and others), Blood Angels and Catachans (already matched through the Q&A; citations only), Eldar and Craftworld Eldar (platform crew, compulsory Wraithlord weapon, Spiritseer), Necrons (We'll Be Back, Monolith portal and others, CA 2004 only) and the Dark Eldar update (Wych Lord and Wych Retinue, Wyches 12, Hellions 18, Reavers 25, arcane wargear, vehicle upgrades). build_data.py now warns when a profile to replace is missing; that caught the Ulthwe Support Weapon Battery after the Eldar profile rename.

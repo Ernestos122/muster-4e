@@ -2,8 +2,9 @@
 # Written under 3rd edition. `superseded_by` marks rulings the 4th edition core rules replace;
 # `consistent_with` marks rulings the 4th edition core rules also reach.
 # Source: qa-dark-eldar-v2 (4 pages, text layer). All 20 questions are recorded, in the order printed.
-# The Q&A was written against a later printing of the codex than the 1998 first printing in the BOK:
-# rulings marked `not_in_this_printing: true` are about items this army list does not contain.
+# The Q&A was written against a later printing of the codex than the 1998 first printing in the BOK.
+# The later Wych weapons, the Vexantrope, xenospasm, slave snares and torture amp it mentions came to this list
+# with the Chapter Approved 2003 update (pp. 96-99), which is applied, so those rulings now apply here too.
 
 # --- Combat drugs ---
 - applies_to: de.combat-drugs
@@ -70,13 +71,11 @@
 - applies_to: raider
   question: Can a Raider with slave snares attack more than one unit by passing over several, and can it attack a lone character?
   ruling: Yes to both.
-  not_in_this_printing: true
-  note: Slave snares are a vehicle upgrade from a later printing; the first printing has no vehicle upgrades.
+  note: Slave snares are a vehicle upgrade added by the Chapter Approved 2003 update (p. 99); the codex as printed has no vehicle upgrades.
 - applies_to: raider
   question: Can a Raider with torture amp and slave snares Tank Shock a unit and also make its snare attack on that unit in the same turn?
   ruling: No. A skimmer drops to ground level to Tank Shock, while the snares are used by flying over.
-  not_in_this_printing: true
-  note: Torture amp and slave snares are not in the first printing. See vehicles.tank-shock for Tank Shock itself.
+  note: Torture amp and slave snares were added by the Chapter Approved 2003 update (p. 99). See vehicles.tank-shock for Tank Shock itself.
 
 # --- Webway portal ---
 - applies_to: webway-portal
@@ -84,26 +83,22 @@
   ruling: Treat the edge of the portal marker as a piece of the player's own table edge. Reserves move on from it, measuring from its edge.
   note: They may not come within 1" of an enemy, so a portal ringed by the enemy cannot be used. A unit may not arrive in part and may not charge through the portal.
 
-# --- Items from later printings and Chapter Approved ---
+# --- Items added by the Chapter Approved update ---
 - applies_to: wyches
   question: Wych weapons halve enemy Weapon Skill. What about enemies who always hit on a fixed number, such as Black Templars on 3+?
   ruling: Troops who hit on a fixed roll whatever the Weapon Skills are unaffected.
-  not_in_this_printing: true
-  note: The first printing's Wych weapons (p. 9) do not halve Weapon Skill; this ruling is about the later version.
+  note: About the Wych weapons of the Chapter Approved 2003 update (p. 96); the codex as printed (p. 9) has Wych weapons that do not halve Weapon Skill.
 - applies_to: wyches
   question: An enemy unit fights a Wych squad and a Warrior squad at once. Do all its models halve their Weapon Skill?
   ruling: No, only the models actually attacking the Wych squad.
-  not_in_this_printing: true
-  note: As above, about the later Wych weapons rule.
-- applies_to: null
+  note: As above, about the updated Wych weapons rule.
+- applies_to: vexantrope
   refers_to: Vexanthrope
   question: Do Wraithlords count as unliving models for the Vexanthrope?
   ruling: Yes.
-  not_in_this_printing: true
-  note: The Vexanthrope is not in this codex.
-- applies_to: null
+  note: The Vexantrope is arcane wargear from the Chapter Approved 2003 update (p. 98). The update's list of models it cannot affect does not name unliving models.
+- applies_to: xenospasm
   refers_to: Xenospasm grenades
   question: Are xenospasm grenade effects cumulative?
   ruling: Yes, but only when several grenades are fired by the same unit.
-  not_in_this_printing: true
-  note: Xenospasm grenades are not in this codex.
+  note: The xenospasm is arcane wargear from the Chapter Approved 2003 update (p. 98).

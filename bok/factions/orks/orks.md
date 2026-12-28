@@ -45,7 +45,8 @@ A period army list for play under the 4th edition rules. Source: codex-orks. Str
 **Grots and squigs as wargear** (p. 7). Ammo runts, Grot oilers, Grot orderlies, attack squigs and squighounds are bought as wargear but are separate models that join the character's mob.
 - They must stay within 2" coherency of the unit. A character may have at most three Grots and/or squigs in total; these are the only items he may take more than once.
 - The Gretchin Mobs morale rules do not apply to them.
-- They are removed if their character dies, count as members of the unit for casualties, and a character with them is still an independent character (Q&A).
+- They are removed if their character becomes a casualty. Chapter Approved 2003 correction (p. 92, reprinted 2004), which adds this sentence to the box; the codex as printed leaves it to the Q&A.
+- They count as members of the unit for casualties, and a character with them is still an independent character (Q&A).
 - A unit moves at the speed of its slowest member, so they slow down bikers and Stormboyz (Q&A).
 
 ## HQ
@@ -226,7 +227,8 @@ Options:
 - Up to 4 models: one of: big shoota +8; rokkit launcha +5; burna +6
 - Up to 1 model: becomes Nob (+11 pts)
 
-- The whole mob takes the same single kustom job, and every model pays for it, including those that then swap their shoota for another weapon (Q&A).
+- The whole mob takes the same kustom job for its shootas. Chapter Approved 2003 correction (p. 92, reprinted 2004), which puts the Q&A ruling into the entry; the codex as printed says 'one kustom job'. Prices and the four upgraded weapons are unchanged.
+- Every model pays for the kustom job, including those that then swap their shoota for another weapon (Q&A).
 
 ## Troops
 
@@ -317,7 +319,7 @@ Options:
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Gretchin | 3 | 2 | 2 | 2 | 2 | 1 | 2 | 1 | 5 | - |
-| Slaver | 9 | 4 | 2 | 3 | 4 | 1 | 3 | 2 | 7 | 6+ |
+| Slaver | 9 | 4 | 2 | 3 | 4 | 1 | 2 | 2 | 7 | 6+ |
 
 Squad: One Slaver and 10-30 Gretchin.
 
@@ -334,7 +336,7 @@ Options:
 **Mine Clearance.** A Grot mob that moves into a minefield loses 3D6 Grots and the minefield marker is removed. If the mob has too few Grots, it is wiped out and the minefield stays.
 
 - The Slaver is listed with no weapons of his own; anything he carries comes from the Armoury.
-- The Slaver's Initiative is printed as 3 here, but the Slaver/Mek line of the Big Gunz Battery (p. 14) has Initiative 2. Both are recorded as printed.
+- Chapter Approved 2003 correction (p. 92, reprinted 2004): the Slaver has Initiative 2, the same as the Slaver/Mek line of the Big Gunz Battery (p. 14). The codex as printed has Initiative 3 here. The rest of the reprinted profile box matches the codex.
 - The Mob Rule, Mobbing Up and the Power of the Waaagh! do not apply to Gretchin.
 
 ## Fast Attack
@@ -366,10 +368,11 @@ Transport: wartrukk.
 Squad: Squadron of 1-3 Warbuggies/Wartraks.
 
 Options:
-- Any model: one of: twin linked big shoota +16; twin linked rokkit launcha +10; mega blasta +20; skorcha +8
+- Any model: one of: twin linked big shoota +16; twin linked rokkit launcha +10; kustom mega blasta +20; skorcha +8
 - vehicle upgrades: armour plates, big grabber, boarding plank, grot riggers, red paint job, reinforced ram, searchlight, spikes n blades, vehicle stikkbomb chucka, turbo boosta, wrecker ball
 
 - Each vehicle is armed with one weapon from the list, so the lowest cost of a buggy is 38 points.
+- Chapter Approved 2003 correction (p. 93, reprinted 2004): the +20 point gun is a kustom mega blasta (profile p. 35). The codex as printed has 'a mega blasta'. The other three weapons and all prices are unchanged.
 
 ### Warbike Squadron (Codex Orks 3rd ed.) (p. 14)
 
@@ -391,9 +394,11 @@ Options:
 **Hard to Hit.** Warbikes have a 5+ save as if in cover. An Ork unit that the enemy shoots at through the warbikes counts as in cover too. No effect in close combat.
 - The save applies to any fire that passes the warbikes, including guess-range and ordnance shots (Q&A).
 
-**Speed Freeks.** Ork bikers are completely immune to morale and pinning.
+**Psycho Bikers.** Ork bikers are completely immune to morale and pinning.
+- Chapter Approved 2003 correction (p. 92, reprinted 2004) heads the rule 'Psycho Bikers'. The codex as printed heads it 'Speed Freeks'; the text is unchanged.
 
-**Psycho Blastas.** In the first round of a combat they charged into, warbikes strike first with a shooting attack instead of fighting normally.
+**Psycho Blastas.** In the first round of a combat they charged into, warbikes strike first with a special close combat attack that works like a shooting attack, instead of fighting normally.
+- Chapter Approved 2003 correction (p. 92, reprinted 2004): a special close combat attack that works like a shooting attack. The codex as printed calls it a shooting attack.
 - Each bike rolls three D6 hitting on 5+, with a re-roll to hit; hits are resolved at Strength 5, AP 5.
 - Once these shots are resolved the enemy fights back.
 
@@ -421,6 +426,7 @@ Options:
 - Up to 1 model: mek (+9 pts)
 
 **Hits on the Battery.** Hits on a battery are randomised with a D6: 1-4 hits the krew, 5-6 hits a big gun. Gunz count as vehicles with armour 10 and are destroyed by any glancing or penetrating hit.
+- For Morale checks count the krew only, not krew and gunz. Chapter Approved 2003 correction (p. 93, reprinted 2004); the codex as printed does not say.
 - The 4th edition Artillery rules say the same thing and cover moving, firing and close combat as well.
 
 - Every gun in a battery is the same type. All three types cost the same.
@@ -443,7 +449,7 @@ Options:
 - Up to 1 model: becomes Nob (+11 pts)
 
 **Looted Weapons.** A to-hit roll of 1 with a looted weapon scores a hit on the Lootas' own unit instead of the target, and the opponent rolls to wound.
-- A template weapon scores a single hit this way; the template is not placed.
+- A blast marker weapon scores a single hit this way; the marker is not placed. Chapter Approved 2003 correction (p. 93, reprinted 2004). The codex as printed says template weapons.
 - The Ork player allocates the wounds, and not necessarily to the model that fired.
 
 - The book points at the army lists printed in the 3rd edition rulebook. Those lists are now in the BOK and the prices in borrowed_options were read from them; the example Codex Orks quotes matches the rulebook's Infantry squad exactly (the rulebook also offers a grenade launcher at +12).
@@ -506,7 +512,7 @@ Options:
 - vehicle upgrades: armour plates, big grabber, boarding plank, grot riggers, red paint job, reinforced ram, searchlight, spikes n blades, vehicle stikkbomb chucka, turbo boosta, wrecker ball
 
 - The Battlewagon is a Heavy Support choice in its own right, not a dedicated transport.
-- Bolt-on big shootas are fired by the mob on board and follow the wartrukk bolt-on rules (Q&A).
+- Bolt-on big shootas are fired by the mob on board and follow the bolt-on big shoota rules (p. 37). The Q&A ruled this; the Chapter Approved 2003 correction (p. 92, reprinted 2004) adds the page reference here and names Battlewagons in the p. 37 rule.
 - A big gun on a Battlewagon is fired by the vehicle's own crew, and a zzap gun that rolls 11 or 12 simply fails to fire (Q&A).
 
 ### Looted Vehicle (Codex Orks 3rd ed.) (0-1) (p. 16)
@@ -526,7 +532,8 @@ Options:
 - Cost, armour and weapons are those of the vehicle's entry in its own army list; only its Ballistic Skill changes, to 2.
 - However many vehicles are taken, they use a single Heavy Support choice.
 - A vehicle's worth includes its upgrades, so an upgraded Rhino over 50 points must be taken alone (Q&A).
-- Only Ork vehicle upgrades may be fitted. Options listed in the parent entry, such as a Basilisk's indirect fire, are allowed (Q&A).
+- Only Ork vehicle upgrades may be fitted. Chapter Approved 2003 correction (p. 93, reprinted 2004): 'may only use Ork vehicle upgrades', as the Q&A ruled; the codex as printed says 'may use'.
+- Options listed in the parent entry, such as a Basilisk's indirect fire, are allowed (Q&A).
 - Looted transports carry Orks, but one mob may not be split across several vehicles (Q&A).
 - The book points at the vehicle lists of the 3rd edition rulebook; under 4th edition the matching codex entries stand in.
 - The model must be converted or painted as an Ork vehicle.
@@ -589,7 +596,7 @@ Options:
 - **Bionik arm** (p. 34): In close combat the wearer makes one extra automatic Strength 4 hit at Initiative 6 if he is in base contact with an enemy. It also counts as an additional close combat weapon.
 - **Bionik bonce** (p. 34): Improves the wearer's armour save by 1. Not usable with mega armour.
 - **Bosspole** (p. 34): An Ork mob trying to mob up with the mob that carries it may re-roll a failed Leadership test.
-- **Burna** (p. 34): Either fired in the Shooting phase as a template weapon or used in close combat as a power weapon, never both in the same turn. Rolls 2D6 for armour penetration against vehicles.
+- **Burna** (p. 34): Either fired in the Shooting phase as a template weapon or used in close combat as a power weapon, never both in the same turn. In close combat it rolls 2D6 for armour penetration against vehicles.
 - **Choppa** (p. 34): In close combat the best armour save an enemy may take against it is 4+. Invulnerable saves are not affected (Q&A).
 - **Cybork body** (p. 35): 5+ invulnerable save.
 - **Dok's tools** (p. 35): At the end of each enemy Shooting phase the Mad Dok may treat one wounded Ork in his own mob, even one just reduced to zero Wounds. Roll a D6.
@@ -600,12 +607,12 @@ Options:
 - **Kannon** (p. 35): A big gun that fires either a frag round or a shell, chosen before rolling to hit.
 - **Kombi-weapons** (p. 35): A shoota joined to a rokkit launcha or skorcha. Each Shooting phase fire one or the other, never both; the second weapon may be fired only once per battle.
 - **Kustom mega-blasta** (p. 35): A blast weapon that overheats on a to-hit roll of 1: the Ork carrying it takes a wound (armour save allowed), or the vehicle carrying it takes a glancing hit.
-- **Kustom force field** (p. 35): Every model within 6" of the bearer has a 5+ cover save, and vehicles within 6" count as hull down. No effect in close combat.
+- **Kustom force field** (p. 35): Every model within 6" of the bearer has a 5+ cover save, and vehicles within 6" count as hull down. No effect in close combat or against shooting from within 6" of the bearer.
 - **Kustom job: More Dakka** (p. 35): A shoota or slugga becomes Assault 2 instead of rapid fire or pistol. A slugga still counts as a close combat weapon. May be combined with Shootier.
 - **Kustom job: Shootier** (p. 35): A shoota or slugga is Strength 5 instead of 4.
 - **Kustom job: Blasta** (p. 35): A shoota or slugga is AP 3 at up to 12" and AP 2 at up to 6", but gets hot: a to-hit roll of 1 wounds the firer, with armour saves as normal.
 - **Lobba** (p. 35): A big gun that fires as a barrage weapon. If the scatter roll is a HIT together with a 6, the shot hits but one Gretchin krew is killed.
-- **Mega armour** (p. 35): 2+ armour save, with a built-in shoota and power claw. The wearer always moves as if in difficult terrain, with no further penalty for real difficult terrain.
+- **Mega armour** (p. 35): 2+ armour save, with a built-in shoota and power claw. The wearer always moves as if in difficult terrain, including assault, advance and fall back moves, with no further penalty for real difficult terrain.
 - **Mega boosta** (p. 36): An Ork in mega armour may re-roll the dice for how far he moves. In a mixed unit only models with boostas use the re-roll; the others keep the first result.
 - **Mekboy's tools** (p. 36): A Mekboy may try to repair a vehicle with an Immobilised or Weapon Destroyed result, or a destroyed big gun. He must reach it in his Movement phase and may not shoot or fight in close combat that turn. Roll a D6 at the end of the turn.
 - **Skorcha** (p. 36): A vehicle-mounted flamethrower. The skorcha half of a kombi-weapon carries fuel for one shot.
@@ -616,7 +623,7 @@ Options:
 - **'Uge choppa** (p. 36): A two-handed weapon that always strikes last in close combat, adds +2 Strength and limits the enemy's armour save to 4+ at best. No other close combat weapon may be used with it.
 - **'Urty syringe** (p. 36): Always wounds on 4+ whatever the target's Toughness. No effect on vehicles, Tyranids, Daemons, Eldar Wraithguard or the Eldar Avatar.
 - **Waaagh! banner** (p. 36): Any mob with at least one model within 12" of the banner may re-roll its Power of the Waaagh! test when it charges. One per army, carried by the Warboss or his bodyguard.
-- **Zzap gun** (p. 36): A big gun that automatically hits a target in range and line of sight. Roll 2D6 for the Strength of the hit, to a maximum of 10; on 11 or 12 it overheats, there is no hit and one Gretchin krew is killed.
+- **Zzap gun** (p. 36): A big gun that automatically hits any single unit in range and line of sight. Roll 2D6 for the Strength of the hit, to a maximum of 10; on 11 or 12 it overheats, there is no hit and one Gretchin krew is killed.
 - **Banna Wavva**: A Grot who may carry a bosspole or the Waaagh! banner. He cannot be picked as a casualty from enemy shooting, though blasts and templates affect him, and he is armed with a grot blasta.
 
 ### Vehicle upgrades
@@ -626,7 +633,7 @@ Options:
 - **Wrecker ball** (p. 37): See Ramming attacks below.
 - **Reinforced ram** (p. 37): See Ramming attacks below.
 - **Boarding plank** (p. 37): See Ramming attacks below.
-- **Bolt-on big shoota** (p. 37): Wartrukks only. One passenger may fire it, provided the wartrukk moves no more than 12" that turn.
+- **Bolt-on big shoota** (p. 37): Wartrukks and Battlewagons only. One of the Boyz on board may fire it, provided the vehicle moves no more than 12" that turn. Chapter Approved 2003 correction (p. 93, reprinted 2004); the codex as printed says wartrukks only. A Battlewagon takes up to five through its own entry (p. 16).
 - **Grot riggers** (p. 37): At the start of each Ork turn an immobilised vehicle rolls a D6 and may move again on 4+.
 - **Searchlight** (p. 37): Under Night Fighting, one enemy unit the vehicle has spotted may be fired at by any other Ork unit in range with a line of fire. A vehicle that used its searchlight can be fired on freely by enemy units in their next turn.
 - **Spikes 'n blades** (p. 37): Not for wartrukks. Each enemy infantry model that attacks the vehicle in close combat and misses takes a Strength 3 hit.

@@ -44,10 +44,11 @@ Options:
 - Whole squad: Up to two weapons from this list
 - Whole squad: One Warlock power at the parent armoury cost: Conceal 20, Destructor 15, Embolden 10, Enhance 15.
 
-**Independent Character (Spiritseer).** Unlike a Warlock, a Spiritseer is a full independent character. He need not be assigned to a squad and may act alone or join units under the normal character rules.
+**Character (Spiritseer).** A Spiritseer is a character, but he must be assigned to a Wraithguard squad, taking the place of the Warlock option in that squad's entry. No unit may have more than one Spiritseer or Warlock.
 
 **Ghostvoice.** A Wraithguard unit with at least one model within 6" of a Spiritseer does not roll for Wraithsight, exactly as if a Warlock were leading it.
 
+- Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111): a character who must join a Wraithguard squad in place of its Warlock, with no more than one Spiritseer or Warlock in a unit. The codex as printed makes him an independent character. The correction repeats the Warlock Powers, Rune Armour and Ghostvoice paragraphs unchanged.
 - Cost: 11 (parent Warlock) + 8 = 19 points before weapons and power.
 - The profile is a Warlock's with Leadership 10 instead of 8.
 - The weapon list and prices are the same as the parent armoury's weapon list.
@@ -173,6 +174,7 @@ Transport: wave serpent (squad of 10 or fewer).
 
 - As printed, the 90 points are less than the same five models at the per-model prices in the same table (2 x 40 + 3 x 11 = 113). 90 appears in both the heading and the Squad line, so it is recorded as printed.
 - The Farseers are part of the unit, not independent characters.
+- Eldrad Ulthran, if taken, counts as an additional HQ choice as normal, but must join the Seer Council and stay with it for the whole game. Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111), added to the sidebar of p. 23; the codex as printed is silent on this.
 - Parent Q&A: a Warlock may take runes of witnessing (to help with powers such as Augment).
 - Parent Q&A: for missions that target the HQ leader, the Farseers are the leader and all of them must be killed.
 - The parent's limit of five Warlocks per Farseer is not repeated here; this entry allows any number.

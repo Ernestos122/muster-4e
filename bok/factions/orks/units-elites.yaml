@@ -107,4 +107,5 @@ units:
       - {id: nob, kind: upgrade, who: {models: 1}, becomes: Nob, points: 11, unlocks: armoury, groups: ["Warboss & Nobz"]}
     rules: [ork.mob-rule, ork.mobbing-up, ork.power-of-the-waaagh]
     notes:
-      - The whole mob takes the same single kustom job, and every model pays for it, including those that then swap their shoota for another weapon (Q&A).
+      - "The whole mob takes the same kustom job for its shootas. Chapter Approved 2003 correction (p. 92, reprinted 2004), which puts the Q&A ruling into the entry; the codex as printed says 'one kustom job'. Prices and the four upgraded weapons are unchanged."
+      - Every model pays for the kustom job, including those that then swap their shoota for another weapon (Q&A).

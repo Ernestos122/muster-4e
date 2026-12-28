@@ -15,13 +15,17 @@ rules and play them.
 ## Where things stand
 
 - `bok/plan.yaml` is the plan; `python3 tools/plan_status.py` prints progress and
-  the next step, `python3 tools/plan_set.py <ID> done` marks one. 42 of 93 done.
+  the next step, `python3 tools/plan_set.py <ID> done` marks one. 43 of 93 done.
 - `bok/missing.yaml` lists gaps, placeholders and judgement calls.
 - Done: core rules (280 summaries), 68 army lists, Combat Patrol, Kill-team,
-  missions, campaigns, the learn-to-play guide, the app.
+  missions, campaigns, the learn-to-play guide, the app, and the Chapter Approved
+  codex corrections (C35).
 - Not started: the conversion guide (plan steps D2-D7) and converted armies (E).
 - Extraction still open: Imperial Armour, Index Astartes, Cityfight, White Dwarf
-  articles, and applying Chapter Approved corrections (plan step C35).
+  articles.
+- A correction applied to a list is noted on the entry with the value the codex
+  printed; `applied:` in `bok/reference/chapter-approved-*/additions.yaml` says
+  where each one went.
 
 ## Rules that must hold
 

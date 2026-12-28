@@ -8,7 +8,7 @@ A period army list for play under the 4th edition rules. Source: codex-armageddo
 - One Emperor's Champion must be included. He takes no Force Organisation choice.
 - A Marshal or a Chaplain fills the compulsory HQ choice as usual.
 - Command squad members may swap their bolters for a bolt pistol and close combat weapon.
-- No unit has a Veteran Sergeant.
+- No unit except the Command Squad has a Veteran Sergeant. Chapter Approved 2003 correction (p. 90, reprinted 2004); the codex as printed allows no Veteran Sergeant at all.
 
 **Righteous Zeal** (p. 21). Black Templars never fall back. A unit that would have to fall back instead makes a move of the same distance towards the nearest enemy unit.
 - Distance: what the fall back move would have been - normally 2D6", halved through difficult terrain, 3D6" for jump pack units and the like.
@@ -25,7 +25,7 @@ A period army list for play under the 4th edition rules. Source: codex-armageddo
 - More Initiates than Neophytes - save on 3+ and remove Initiates first.
 - More Neophytes than Initiates - save on 4+ and remove Neophytes first.
 - Equal numbers - use the Initiates' 3+.
-- Q&A: this applies to shooting only, as with Orks and Space Wolves.
+- It applies to shooting only. Chapter Approved 2003 correction (p. 91, reprinted 2004), which writes the Q&A ruling (as with Orks and Space Wolves) into the rule; the codex as printed does not say 'for shooting'.
 
 **Vows** (p. 21). Before each battle the army swears one of four vows. It is chosen once the mission is known and before either side deploys, and it lasts the whole battle.
 - A vow does not affect Black Templars vehicles unless its text says so.
@@ -84,7 +84,7 @@ Options:
 ### Command Squad (Codex Armageddon) (p. 22)
 
 - The list box footnote lets the squad change bolters for a bolt pistol and close combat weapon. Read as a free choice for each model.
-- No Veteran Sergeant, so the Sergeant has no Armoury access and the squad-wide Terminator Honours cannot be bought (see parent_mismatches in faction.yaml).
+- Chapter Approved 2003 correction (p. 90, reprinted 2004): the Command Squad is the one Black Templars unit that may have a Veteran Sergeant, so the parent's Veteran Sergeant upgrade (+12) and squad-wide Terminator Honours are kept. The codex as printed says no Black Templars unit has a Veteran Sergeant.
 - The Emperor's Champion may never have a Command squad.
 - Special weapons, Apothecary, Techmarine, Standard Bearer and transports are as the parent entry.
 
@@ -217,7 +217,7 @@ Options:
 
 - It may carry only one squad at a time, plus independent characters - not, for example, a ten-man and a five-man squad together.
 - Extra armour is not in its upgrade list because it is already fitted.
-- No Black Templars squad entry offers the Crusader as a transport upgrade; it is bought as a Heavy Support choice and squads embark on it in play.
+- It may only be taken as a Heavy Support choice, never as a transport option; squads embark on it in play. Chapter Approved 2003 correction (p. 91, reprinted 2004); the codex as printed does not say so, though no squad entry offers it as a transport.
 - The entry prints no access points, no machine spirit rule and no statement about assaulting after disembarking beyond the frag launchers.
 - Other Space Marine Chapters may take at most one Crusader per army (bt.crusader-other-chapters).
 

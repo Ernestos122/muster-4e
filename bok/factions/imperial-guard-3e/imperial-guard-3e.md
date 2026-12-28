@@ -444,9 +444,10 @@ Crew: One Imperial Guardsman.
 Squad: 1-3 Sentinels.
 
 Options:
-- Any model: one of: multi laser +10; heavy flamer +5. Each Sentinel must take one
+- Any model: one of: multi laser +10; heavy flamer +5; lascannon +20. Each Sentinel must take one
 - vehicle upgrades: armoured crew compartment, camo netting, extra armour, hunter killer missile, improved comms, rough terrain modification, searchlight, smoke launchers
 
+- Chapter Approved 2003 correction to Codex Armageddon (p. 91, reprinted 2004): Sentinels in any Imperial Guard force may be armed with a heavy flamer +5, multi-laser +10 or lascannon +20. This codex as printed has only the multi-laser and the heavy flamer; Codex Armageddon (p. 28) as printed gives the lascannon to Sentinels 'in any Armageddon force'.
 - Scouts as the core rule: Sentinels deploy at the start even where the mission would hold them back, and after both sides deploy they make a free normal move before the first turn.
 - The codex adds that Sentinels deployed this way do not count against a scenario's limit on the number of units deployed.
 

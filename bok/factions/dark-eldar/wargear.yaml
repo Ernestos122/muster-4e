@@ -1,6 +1,8 @@
 # Dark Eldar wargear rules (Codex Dark Eldar, 1998 first printing, pp. 14-15). Plain-words summaries.
 # Where an item is also in the core rules, the codex entry takes precedence (de.wargear-precedence).
 # Wych weapons are described in the Wyches entry (p. 9) and are listed at the end of this file.
+# The Chapter Approved 2003 update (pp. 96-99, reprinted 2004) changes the hellglaive, the Hellion skyboard and the
+# Wych weapons, and adds the arcane_wargear and vehicle_upgrades sections; each entry says what the codex printed.
 items:
   - {id: agoniser, name: Agoniser, page: 14, summary: "Close combat weapon that needs no roll to wound. Each hit causes a wound on a D6 roll of 4+ whatever the Strength and Toughness, and armour saves are not allowed (invulnerable saves are). A vehicle that is hit takes a glancing hit on a D6 roll of 6, whatever its Armour Value.", see_also: [assault.to-wound, shooting.invulnerable-saves, vehicles.damage-tables]}
   - {id: blaster, name: Blaster, page: 14, summary: "Short-ranged version of the dark lance: any Armour Value above 12 counts as 12. Profile in weapons.yaml.", see_also: [weapons.lance]}
@@ -48,8 +50,24 @@ items:
     points:
       - Against a Dreadnought they only work if it is already immobilised.
     see_also: [vehicles.grenades, vehicles.assault]
-  - {id: hellglaive, name: Hellglaive, page: 14, summary: "The Hellions' weapon: it shoots as a splinter rifle or fights as a close combat weapon, but not both in the same turn. When the bearer charges, it adds +1 Strength in the first round of that combat. It needs two hands, so it never combines with another weapon. A character who buys one must also buy a Hellion skyboard.", see_also: [assault.special-attacks, assault.two-weapons]}
-  - {id: hellion-skyboard, name: Hellion skyboard, page: 14, summary: "Treated as a jump pack: the rider moves 12\" in the Movement phase, ignoring difficult and impassable terrain. The rider's armour save improves by 1.", see_also: [unit-types.jump-infantry]}
+  - id: hellglaive
+    name: Hellglaive
+    page: 14
+    summary: "The Hellions' weapon: it shoots as a splinter rifle and fights as a close combat weapon. When the bearer charges, it adds +1 Strength in the first round of that combat, even if he fired it as a splinter rifle that turn. It needs two hands, so it never combines with another weapon. A character who buys one must also buy a Hellion skyboard."
+    points:
+      - "Chapter Approved 2003 correction (p. 97, reprinted 2004): the +1 Strength on the charge applies even if the hellglaive was fired as a splinter rifle that turn. The codex as printed lets it shoot or fight, not both in the same turn."
+    see_also: [assault.special-attacks, assault.two-weapons]
+  - id: hellion-skyboard
+    name: Hellion skyboard
+    page: 14
+    summary: "Treated as a jump pack: the rider moves 12\" in the Movement phase, ignoring difficult and impassable terrain. The rider's armour save improves by 1."
+    points:
+      - The rider has a 5+ invulnerable 'jink' save against shooting if he moved in his previous turn. A rider counts as having moved in the turn he arrives by Deep Strike.
+      - The rider may arrive by Deep Strike where the scenario being played allows it.
+      - Like a Reaver jetbike rider, a skyboard rider may not carry a webway portal.
+      - A Wych Lord on a skyboard loses the Dodge save.
+      - "Chapter Approved 2003 correction (p. 97, reprinted 2004). The codex as printed has only the jump pack move and the +1 armour save."
+    see_also: [unit-types.jump-infantry, shooting.invulnerable-saves, battle.mission-special-rules]
   - {id: hell-mask, name: Hell mask, page: 14, summary: "Every enemy fighting the wearer in close combat takes a Leadership test in each round of combat. Those that fail need 6s to hit the wearer that round.", see_also: [core.leadership-test, assault.to-hit]}
   - {id: plasma-grenades, name: Plasma grenades, page: 14, summary: "Cover gives the enemy no advantage in an assault; everyone strikes in Initiative order.", see_also: [assault.grenades]}
   - {id: poisoned-blades, name: Poisoned blades, page: 14, summary: "Hits in close combat wound on 2+ whatever the victim's Toughness. This cannot be combined with the benefit of anything else in close combat - not a power weapon's armour-ignoring attacks, not plasma grenades, not the +1 Attack for a second weapon.", see_also: [assault.special-attacks, assault.two-weapons]}
@@ -96,10 +114,137 @@ items:
       - Per the Q&A, treat the marker's edge as a piece of table edge - units move on from it, may not come within 1" of the enemy, may not arrive in part and may not charge through it; if the enemy surrounds the marker nothing can arrive.
     see_also: [battle.mission-special-rules]
 
-wych_weapons:          # p. 9; one ordinary Wych may carry each combination at no cost, and a Wych Succubus may choose one
-  - {id: shardnet-and-impaler, name: Shardnet and impaler, page: 9, summary: "Enemies suffer -1 to hit the bearer in close combat. The bearer always strikes first in the first round of a combat, even against enemies in cover. Counts as two close combat weapons (+1 Attack).", see_also: [assault.to-hit, assault.initiative, assault.two-weapons]}
-  - {id: hydraknives, name: Hydraknives, page: 9, summary: "The bearer always strikes last, but doubles her Attacks after all other modifiers. Counts as two close combat weapons (+1 Attack).", see_also: [assault.attacks, assault.two-weapons]}
-  - {id: razorsnare-and-falchion, name: Razorsnare and falchion, page: 9, summary: "The falchion is a close combat weapon and the razorsnare counts as the second (+1 Attack). The snare lets the bearer drag an enemy model within 2\" into base contact. Enemies fighting her lose the +1 Attack they would get for two close combat weapons.", see_also: [assault.two-weapons, assault.who-fights]}
+wych_weapons:          # Chapter Approved 2003 p. 96 (reprinted 2004): one upgrade for the whole squad at +1 point per model; a Wych Lord always has them
+  - id: wych-weapons
+    name: Wych weapons
+    page: 96
+    summary: "A single category that stands for all the Wyches' gladiatorial weapons. Enemies fighting the bearers count as having no additional close combat weapon, and enemies below Strength 6 halve their Weapon Skill (rounding up) for attacks against them. Full rule: de.wych-weapons in faction.yaml."
+    points:
+      - "Chapter Approved 2003 correction (p. 96, reprinted 2004): the effects on codex p. 9 are no longer used. The codex as printed has three free combinations, each for one ordinary Wych (or the Succubus): shardnet and impaler (-1 to be hit in close combat, strikes first in the first round), hydraknives (strikes last, doubles her Attacks) and razorsnare and falchion (drags an enemy within 2\" into contact; enemies fighting her lose the Attack for a second weapon). Each counted as two close combat weapons."
+    see_also: [de.wych-weapons, assault.two-weapons, assault.to-hit]
+
+arcane_wargear:        # Chapter Approved 2003 p. 98 (reprinted 2004); only one of each may be included in the army; not in the codex as printed
+  - id: animus-vitae
+    name: Animus Vitae
+    page: 98
+    summary: Models captured by a unit that includes the bearer are worth five victory points each instead of one.
+    points:
+      - Once the character with the Animus has captured one or more models he has +1 Weapon Skill and +1 Strength for the rest of the game.
+    see_also: [de.capturing-prisoners, battle.victory-points]
+  - id: archangel-of-pain
+    name: Archangel of Pain
+    page: 98
+    summary: Used once per battle, in the Shooting phase, in place of firing a weapon. Place the flamer template touching the bearer's base; every unit with a model even partly under it takes an immediate Pinning test with -2 to its Leadership.
+    points:
+      - A unit that has a model in close combat is immune.
+    see_also: [weapons.template, weapons.pinning, core.leadership-test]
+  - id: goblet-of-spite
+    name: Goblet of Spite
+    page: 98
+    summary: Succubi only. The Succubus, every model in her unit and every unit with a model in base contact with her or her unit always hit on 3+ in close combat, whatever else applies.
+    points:
+      - It works both ways - the enemy in contact also hits on 3+.
+    see_also: [assault.to-hit]
+  - id: mask-of-the-damned
+    name: Mask of the Damned
+    page: 98
+    summary: An enemy unit that wants to assault the wearer, or the unit the wearer is part of, first takes an unmodified Leadership test. If it fails it may not assault that turn.
+    points:
+      - The update prints an asterisk after its name and does not explain it (see arcane_star_call in armoury.yaml).
+    see_also: [core.leadership-test, assault.declare-charges]
+  - id: nightmare-doll
+    name: Nightmare Doll
+    page: 98
+    summary: The Dark Eldar player may make the opponent re-roll the dice that decide who chooses the table edge or quarter.
+    points:
+      - If the re-roll is used, the bearer takes a Strength 3 hit at the start of the first Dark Eldar turn, with no save of any kind.
+    see_also: [battle.deployment, core.re-rolls]
+  - id: vexantrope
+    name: Vexantrope
+    page: 98
+    summary: A model that wants to attack the wearer in any round of close combat must first pass a Leadership test. If it fails it must direct its attack at a different model within 2", as for a supporting attack.
+    points:
+      - No effect on Daemons, vehicles, Talos, Tyranids or walkers.
+      - The update prints an asterisk after its name and does not explain it (see arcane_star_call in armoury.yaml).
+      - "Per the Q&A (which spells it Vexanthrope), Wraithlords count as unliving models; the update's list of exceptions does not name unliving models."
+    see_also: [core.leadership-test, assault.who-fights]
+  - id: xenospasm
+    name: Xenospasm
+    page: 98
+    summary: A terrorfex variant that also wounds. Every non-Dark Eldar unit with models under its Blast marker takes a Pinning test at -1 for each model hit. Profile in weapons.yaml.
+    points:
+      - Per the Q&A, the effects of several grenades add up only when they are fired by the same unit.
+    see_also: [weapons.blast, weapons.pinning, terrorfex]
+
+vehicle_upgrades:      # Chapter Approved 2003 p. 99 (reprinted 2004); prices in armoury.yaml and the Raider and Ravager entries; not in the codex as printed
+  - id: horrorfex
+    name: Horrorfex
+    page: 99
+    for: [raider, ravager]
+    summary: A larger terrorfex fitted to the vehicle. It may be fired in the Dark Eldar Shooting phase in place of one of the vehicle's other weapons, and works exactly as a terrorfex (p. 15) except that its range is 18".
+    see_also: [terrorfex, weapons.pinning]
+  - id: night-shield
+    name: Night Shield
+    page: 99
+    for: [raider, ravager]
+    summary: Enemy units that fire at the vehicle add 6" to the distance. If that puts it out of range the shots miss automatically; the extra distance also counts when working out Rapid Fire range.
+    points:
+      - No effect on template, ordnance or barrage weapons.
+      - It does count when checking whether the vehicle can be seen in a Night Fight.
+    see_also: [shooting.range, weapons.rapid-fire]
+  - id: scaling-nets
+    name: Scaling Nets
+    page: 99
+    for: [raider]
+    summary: A unit may embark on or disembark from the Raider at any point of the Raider's move, not only at the start or the end.
+    points:
+      - Not allowed in a turn in which the Raider moves more than 12" in total.
+      - The unit may not move before embarking this way, nor carry on moving after disembarking this way.
+      - Enemies attacking the Raider in close combat hit it on 4+, instead of the 6 usually needed against skimmers.
+      - A Raider with scaling nets cannot have scythes or slave snares.
+    see_also: [vehicles.embarking, vehicles.assault]
+  - id: screaming-jets
+    name: Screaming Jets
+    page: 99
+    for: [raider, ravager]
+    summary: The vehicle may Deep Strike in scenarios that normally allow Deep Strike.
+    points:
+      - On the turn it arrives it counts as having moved more than 6", and troops aboard may not disembark that turn.
+    see_also: [battle.mission-special-rules]
+  - id: scythes
+    name: Scythes
+    page: 99
+    for: [raider, ravager]
+    summary: Any enemy model that rolls a 1 to hit when attacking the vehicle in an assault takes a Strength 5 hit; normal armour saves apply.
+    points:
+      - A Raider with scaling nets cannot have scythes.
+    see_also: [vehicles.assault]
+  - id: slave-snares
+    name: Slave Snares
+    page: 99
+    for: [raider]
+    summary: If the Raider passes over an enemy unit in the Movement phase and moves no more than 12" in total that turn, the unit takes D6 Strength 4 hits; normal armour saves apply.
+    points:
+      - Models removed this way count as prisoners for victory points.
+      - No effect on vehicles.
+      - Casualties caused in the Movement phase are added to those of the next Shooting phase when checking for 25% casualties.
+      - A Raider with scaling nets cannot have slave snares.
+      - Per the Q&A, one Raider may snare every unit it passes over, including a lone character, and may not Tank Shock and snare the same unit in one turn.
+    see_also: [de.capturing-prisoners, shooting.casualty-morale]
+  - id: torture-amp
+    name: Torture Amp
+    page: 99
+    for: [raider]
+    summary: The vehicle may Tank Shock even though it is not a tank.
+    see_also: [vehicles.tank-shock]
+  - id: vehicle-trophy-racks
+    name: Trophy Racks
+    page: 99
+    for: [raider]
+    summary: Any enemy unit with a model within 6" of the Raider has -1 Leadership.
+    points:
+      - The penalty is never more than -1, however many Raiders with trophy racks are within 6".
+    see_also: [core.leadership-test]
 
 unit_equipment:        # items the codex names in unit entries or the Armoury without a wargear description
   - {id: close-combat-weapon, name: Close combat weapon, page: 6, summary: "As the rulebook.", see_also: [assault.special-attacks]}
@@ -114,4 +259,3 @@ unit_equipment:        # items the codex names in unit entries or the Armoury wi
   - {id: decapitator-blade, name: Decapitator (weapon), page: 41, summary: "Decapitator's weapon; see de.decapitator-blade in units-special-characters.yaml."}
   - {id: dais-of-destruction, name: Dais of Destruction, page: 36, summary: "Asdrubael Vect's modified Ravager; see de.dais-of-destruction in units-special-characters.yaml.", from_other_printing: true}
   - {id: soul-flayer, name: Soul Flayer, page: 38, summary: "Kruellagh's weapon; see de.soul-flayer in units-special-characters.yaml.", from_other_printing: true}
-  - {id: wych-weapons, name: Wych weapons (Lelith), page: 39, summary: "Lelith's collection of Wych weapons; see de.lelith-wych-weapons in units-special-characters.yaml.", from_other_printing: true}

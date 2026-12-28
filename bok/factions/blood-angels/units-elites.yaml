@@ -23,7 +23,7 @@ units:
       - {id: squad-honours, kind: add, who: all, except: Veteran Sergeant, takes: [terminator-honours], points_per_model: 10, requires: {option: veteran-sergeant}}
     rules: [usr.and-they-shall-know-no-fear, unit-types.jump-infantry, ba.veteran-sergeants]
     notes:
-      - The squad text says it has a Veteran Sergeant, but the Q&A rules that it comes with an ordinary Sergeant who must pay the +12 to become a Veteran Sergeant and gain wargear.
+      - "Chapter Approved 2003 correction (p. 94, reprinted 2004): the squad is one Sergeant and four to nine Veteran Space Marines, so the Sergeant must pay the +12 to become a Veteran Sergeant and gain wargear (the Q&A ruled the same). The codex as printed has one Veteran Sergeant."
       - The ordinary Sergeant has no printed profile of his own; he uses the Veteran Space Marine line.
       - The jump packs are included in the cost and let the squad Deep Strike where the mission allows it.
       - No transport or drop pod option is printed.

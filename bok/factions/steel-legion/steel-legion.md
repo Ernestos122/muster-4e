@@ -30,8 +30,8 @@ A period army list for play under the 4th edition rules. Source: codex-armageddo
 - The Mechanised Infantry list is not tied to Armageddon and may be used with models of other regiments (the page names Cadian and Mordian as examples).
 - The page holds no scenario or other rules.
 
-**Armageddon Sentinels** (p. 28). A Sentinel in any Armageddon force may carry a lascannon (+20 points) as an alternative to the heavy flamer (+5) or multi-laser (+10).
-- Q&A: 'any Armageddon force' means in effect any Imperial Guard army, not only Steel Legion and not only during the campaign.
+**Armageddon Sentinels** (p. 28). A Sentinel in any Imperial Guard force may carry a lascannon (+20 points) as an alternative to the heavy flamer (+5) or multi-laser (+10).
+- 'Any Imperial Guard force' is the Chapter Approved 2003 correction (p. 91, reprinted 2004), which writes the Q&A ruling into the rule: not only Steel Legion and not only during the campaign. The codex as printed says 'any Armageddon force'.
 
 **Chimera special rules** (p. 29). Four rules for Chimeras - hull lasguns, top hatch, access ramp and amphibious. They always apply in a Mechanised Infantry Company and take precedence over the rulebook.
 - They may also be used for Chimeras in an ordinary Imperial Guard army, provided both players know of them before the game starts.
@@ -124,8 +124,8 @@ Options:
 
 ### Sentinel Squadron (Codex Armageddon) (p. 28)
 
-- The heavy flamer and multi-laser prices are the parent's; the lascannon at +20 is new.
-- The option belongs to Sentinels "in any Armageddon force", which the Q&A reads as any Imperial Guard army. It is therefore also open to a plain Codex Imperial Guard army, including the Sentinel squadron attached to a Command Platoon.
+- The heavy flamer and multi-laser prices are the parent's; the lascannon at +20 is this book's.
+- Chapter Approved 2003 correction (p. 91, reprinted 2004): Sentinels in any Imperial Guard force may take the heavy flamer +5, multi-laser +10 or lascannon +20. The codex as printed says 'any Armageddon force', which the Q&A already read as any Imperial Guard army. The parent entry (imperial-guard-3e) now carries the same three choices, including the Sentinel squadron attached to a Command Platoon.
 - A Sentinel squadron is a vehicle unit and needs no Chimera.
 
 ## Transport

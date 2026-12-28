@@ -50,12 +50,9 @@ units:
       options_added:
         - {id: pistol-and-ccw, kind: swap, who: any, gives_up: [bolter], takes: [bolt-pistol, close-combat-weapon], points: 0}
         - {id: purity-seals, kind: add, who: any, takes: [purity-seals], points_per_model: 2}
-      options_removed: [sergeant-honours, squad-honours]
-      profiles_removed: [Veteran Sergeant]
       rules_added: [bt.righteous-zeal, bt.purity-seals, bt.vows]
-      rules_removed: [sm3.veteran-sergeants]
     notes:
       - The list box footnote lets the squad change bolters for a bolt pistol and close combat weapon. Read as a free choice for each model.
-      - No Veteran Sergeant, so the Sergeant has no Armoury access and the squad-wide Terminator Honours cannot be bought (see parent_mismatches in faction.yaml).
+      - "Chapter Approved 2003 correction (p. 90, reprinted 2004): the Command Squad is the one Black Templars unit that may have a Veteran Sergeant, so the parent's Veteran Sergeant upgrade (+12) and squad-wide Terminator Honours are kept. The codex as printed says no Black Templars unit has a Veteran Sergeant."
       - The Emperor's Champion may never have a Command squad.
       - Special weapons, Apothecary, Techmarine, Standard Bearer and transports are as the parent entry.

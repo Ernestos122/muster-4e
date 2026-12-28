@@ -81,7 +81,7 @@ Options:
 - The Raider (+55 points) is bought through the Retinue entry and needs the Lord and Retinue together to number ten models or fewer. A lone Lord has no transport option.
 - Per the Q&A a Lord may ride a Hellion skyboard, but he and his Retinue must all be aboard the Raider or all off it.
 
-### Dark Eldar Wych Lord (p. 6)
+### Dark Eldar Wych Lord (Codex Dark Eldar 2nd printing) (p. 6)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -145,7 +145,7 @@ Transport: raider (squad of 10 or fewer).
 - A Wych Lord may not take this Retinue (p. 6).
 - Drazhar (special character) may take the place of one Incubi.
 
-### Wych Retinue (p. 6, 9)
+### Wych Retinue (Codex Dark Eldar 2nd printing) (p. 6, 9)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|

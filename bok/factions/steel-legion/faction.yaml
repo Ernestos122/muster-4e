@@ -142,9 +142,9 @@ army_rules:
   - id: sl.armageddon-sentinels
     title: Armageddon Sentinels
     page: 28
-    summary: A Sentinel in any Armageddon force may carry a lascannon (+20 points) as an alternative to the heavy flamer (+5) or multi-laser (+10).
+    summary: A Sentinel in any Imperial Guard force may carry a lascannon (+20 points) as an alternative to the heavy flamer (+5) or multi-laser (+10).
     points:
-      - "Q&A: 'any Armageddon force' means in effect any Imperial Guard army, not only Steel Legion and not only during the campaign."
+      - "'Any Imperial Guard force' is the Chapter Approved 2003 correction (p. 91, reprinted 2004), which writes the Q&A ruling into the rule: not only Steel Legion and not only during the campaign. The codex as printed says 'any Armageddon force'."
     see_also: [sentinel-squadron]
 
   - id: sl.chimera-rules

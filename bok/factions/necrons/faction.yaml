@@ -28,17 +28,18 @@ army_rules:
     page: 13
     summary: A Necron that drops to 0 Wounds, or would be removed as a casualty for any other reason, is laid on its side where it fell. At the start of each Necron turn it rolls a D6 and on 4+ stands back up with 1 Wound.
     points:
-      - Downed models ignore coherency and cannot be attacked or affected in any way.
+      - "Downed models are ignored completely for all normal game purposes - unit coherency, measuring ranges, working out whether other models can self-repair and so on; they are debris only. Chapter Approved 2004 correction (p. 112). The codex as printed says they ignore the coherency rules and cannot be attacked in any way."
       - On a roll of 1-3 the model is removed as a normal casualty.
       - No roll is allowed if the model was destroyed by a close combat weapon that permits no armour save, or by a weapon whose Strength is double its Toughness. A Resurrection Orb lifts both restrictions.
       - The downed model needs another model of the same type within 6" (it need not be from the same unit) to make the roll.
+      - "Necrons destroyed by a failed Death or Glory attack may not be repaired by any means. Chapter Approved 2004 correction (p. 112); not in the codex as printed."
       - A repaired model is placed at once in coherency with the nearest unit of its own type and belongs to that unit for the rest of the game.
       - If that unit is locked in close combat, the model may be placed in the fight against any of the unit's current opponents, but it may not contact a fresh enemy unit and does not count as charging.
       - When several attacks land at the same time, resolve the ones that prevent self-repair first.
       - "Necron Lord: needs no other model within 6\" and stands up with 1 Wound, not 3. If his last Wound went to a no-save close combat weapon or a double-Toughness weapon he only rolls if he, or another Lord within 6\", has a Resurrection Orb."
       - "Tomb Spyders: a model with no same-type model within 6\" may still roll if a Tomb Spyder is within 12\" and another model of its type is somewhere on the table. If it recovers it joins that model's unit immediately."
       - "Victory Points: compare only a unit's starting strength with its final strength. Models gained from or lost to other units by self-repair are not tracked separately."
-    see_also: [nec.necron, shooting.instant-death, assault.special-attacks, battle.victory-points]
+    see_also: [nec.necron, shooting.instant-death, assault.special-attacks, battle.victory-points, vehicles.death-or-glory]
 
   - id: nec.phase-out
     title: Phase Out

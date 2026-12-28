@@ -414,6 +414,14 @@ families:
     - list: dark-eldar-2e
       id: scourges
       title: Dark Eldar Scourges (Codex Dark Eldar 2nd printing)
+  - unit: Dark Eldar Wych Lord
+    versions:
+    - list: dark-eldar
+      id: dark-eldar-wych-lord
+      title: Dark Eldar Wych Lord (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: dark-eldar-wych-lord
+      title: Dark Eldar Wych Lord (Codex Dark Eldar 2nd printing)
   - unit: Decapitator
     versions:
     - list: dark-eldar
@@ -571,6 +579,14 @@ families:
     - list: dark-eldar-2e
       id: warrior-squad
       title: Warrior Squad (Codex Dark Eldar 2nd printing)
+  - unit: Wych Retinue
+    versions:
+    - list: dark-eldar
+      id: wych-retinue
+      title: Wych Retinue (Codex Dark Eldar 1st printing)
+    - list: dark-eldar-2e
+      id: wych-retinue
+      title: Wych Retinue (Codex Dark Eldar 2nd printing)
   - unit: Wyches
     versions:
     - list: dark-eldar

@@ -105,7 +105,7 @@ units:
     unit_type: infantry
     profiles:
       - {name: Gretchin, points: 3, WS: 2, BS: 2, S: 2, T: 2, W: 1, I: 2, A: 1, Ld: 5, Sv: "-"}
-      - {name: Slaver, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 3, A: 2, Ld: 7, Sv: "6+"}
+      - {name: Slaver, points: 9, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 2, A: 2, Ld: 7, Sv: "6+"}
     size: {min: 11, max: 31, text: "One Slaver and 10-30 Gretchin"}
     composition:
       - {profile: Slaver, min: 1, max: 1}
@@ -117,7 +117,7 @@ units:
     rules: [ork.gretchin-mobs, ork.living-shield, ork.better-footing, ork.mine-clearance]
     notes:
       - The Slaver is listed with no weapons of his own; anything he carries comes from the Armoury.
-      - The Slaver's Initiative is printed as 3 here, but the Slaver/Mek line of the Big Gunz Battery (p. 14) has Initiative 2. Both are recorded as printed.
+      - "Chapter Approved 2003 correction (p. 92, reprinted 2004): the Slaver has Initiative 2, the same as the Slaver/Mek line of the Big Gunz Battery (p. 14). The codex as printed has Initiative 3 here. The rest of the reprinted profile box matches the codex."
       - The Mob Rule, Mobbing Up and the Power of the Waaagh! do not apply to Gretchin.
     unit_rules:
       - id: ork.living-shield

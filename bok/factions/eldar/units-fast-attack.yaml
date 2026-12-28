@@ -20,6 +20,7 @@ units:
       - The twin-linked shuriken catapults are on the bike; the rider carries the shuriken pistol.
       - Jetbikes may not use Fleet of Foot. Eldar jetbikes may always move 6" in the Assault phase (see eldar-jetbike in wargear.yaml).
       - This entry prints the Jetbike Warlock at 41 points; the Q&A rules that 36 (11 + 25 for the jetbike) is correct.
+      - "Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111) reprints the profile table with the Jetbike Warlock at 36 points; the other values are unchanged. The codex as printed has 41."
       - The Warlock's weapons and power are bought from the armoury as in the Warlock Bodyguard entry.
 
   - id: shining-spears

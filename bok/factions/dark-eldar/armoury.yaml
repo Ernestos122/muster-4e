@@ -1,17 +1,27 @@
 # Dark Eldar Armoury (Codex Dark Eldar, 1998 first printing, p. 6). All costs read from the page image.
-# This printing has no vehicle upgrade list and no two-cost (2+ Wounds / 1 Wound) prices.
+# As printed there is no vehicle upgrade list and there are no two-cost (2+ Wounds / 1 Wound) prices.
+# The Chapter Approved 2003 update (pp. 98-99, reprinted 2004) adds the Arcane Wargear and Vehicle Upgrades lists
+# below, re-read from the page images. Vehicle upgrades have two prices, Raider and Ravager, written as
+# points_by_vehicle (null = printed "unavailable"), as in dark-eldar-2e.
 page: 6
 rules:
-  who: [Archon, Dracon, Haemonculus, Incubi Master, Sybarite, Wych Succubus, Reaver Succubus, Hellion Succubus]
+  who: [Archon, Dracon, Wych Archite, Wych Dracite, Haemonculus, Incubi Master, Sybarite, Wych Succubus, Reaver Succubus, Hellion Succubus]
   max_weapons: 2                   # two single-handed, or one single-handed and one two-handed
   max_two_handed: 1
   wargear_points_cap: 100          # per character; weapons are outside the cap
   no_duplicate_items: true         # no model may have the same wargear item twice
   must_be_modelled: true
+  arcane_wargear_army_limit: 1     # only one of each arcane item in the army (Chapter Approved 2003 p. 98)
+  arcane_star_call:
+    unclear: true
+    note: "The update prints an asterisk after Vexantrope and Mask of the Damned and does not explain it; this printing's Armoury has no asterisk rule. In the second printing an asterisk marks a mask, and a character may have only one mask. Not applied here."
   restrictions:
     - {who: Haemonculus, text: "May take wargear freely, but from the weapon lists only the three 'Haemonculi only' weapons (p. 7)."}
     - {who: Incubi Master, text: "Keeps his tormentor helm and punisher; the entry gives him access to additional wargear (p. 7)."}
-    - {item: reaver-jetbike, text: "A character on a Reaver jetbike may carry single-handed weapons only and use one at a time; no webway portal or Crucible of Malediction (p. 15)."}
+    - {who: [Wych Archite, Wych Dracite], text: "Always has Wych weapons on top of whatever is bought (Chapter Approved 2003 p. 97)."}
+    - {item: goblet-of-spite, text: "Succubi only (Wych, Reaver or Hellion Succubus)."}
+    - {item: reaver-jetbike, text: "A character on a Reaver jetbike may carry single-handed weapons only and use one at a time; no webway portal or Crucible of Malediction (p. 15). A Wych Lord on one loses the Dodge save."}
+    - {item: hellion-skyboard, text: "A rider may not carry a webway portal, and a Wych Lord on one loses the Dodge save (Chapter Approved 2003 p. 97)."}
     - {item: hellglaive, text: "A character with a hellglaive must also buy a Hellion skyboard (p. 14)."}
 
 single_handed_weapons:
@@ -45,4 +55,21 @@ wargear:
   - {id: trophy-rack, name: Trophy rack, points: 5}
   - {id: webway-portal, name: Webway portal, points: 50}
 
-vehicle_upgrades: []               # none in this printing; the Raider and Ravager only have the disintegrator swap
+arcane_wargear:                    # Chapter Approved 2003 p. 98 (reprinted 2004); one of each per army; not in the codex as printed
+  - {id: animus-vitae, name: Animus Vitae, points: 15, army_limit: 1}
+  - {id: archangel-of-pain, name: Archangel of Pain, points: 5, army_limit: 1}
+  - {id: goblet-of-spite, name: Goblet of Spite, points: 5, army_limit: 1, only: Succubus}
+  - {id: mask-of-the-damned, name: Mask of the Damned, points: 15, army_limit: 1, starred: true}
+  - {id: nightmare-doll, name: Nightmare Doll, points: 20, army_limit: 1}
+  - {id: vexantrope, name: Vexantrope, points: 10, army_limit: 1, starred: true}
+  - {id: xenospasm, name: Xenospasm, points: 20, army_limit: 1}
+
+vehicle_upgrades:                  # Chapter Approved 2003 p. 99 (reprinted 2004); the codex as printed has none (the Raider and Ravager only had the disintegrator swap)
+  - {id: horrorfex, name: Horrorfex, points_by_vehicle: {raider: 5, ravager: 5}}
+  - {id: night-shield, name: Night Shield, points_by_vehicle: {raider: 15, ravager: 20}}
+  - {id: scaling-nets, name: Scaling Nets, points_by_vehicle: {raider: 5, ravager: null}, excludes: [scythes, slave-snares]}
+  - {id: screaming-jets, name: Screaming Jets, points_by_vehicle: {raider: 15, ravager: 10}}
+  - {id: scythes, name: Scythes, points_by_vehicle: {raider: 10, ravager: 10}, excludes: [scaling-nets]}
+  - {id: slave-snares, name: Slave Snares, points_by_vehicle: {raider: 15, ravager: null}, excludes: [scaling-nets]}
+  - {id: torture-amp, name: Torture Amp, points_by_vehicle: {raider: 10, ravager: null}}
+  - {id: vehicle-trophy-racks, name: Trophy Racks, points_by_vehicle: {raider: 10, ravager: null}, note: "Not the character's trophy rack (5 points)."}

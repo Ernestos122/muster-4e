@@ -28,10 +28,10 @@ A period army list for play under the 4th edition rules. Source: codex-armageddo
 **Scenarios** (p. 10). A Kult of Speed has no special restrictions or bonuses in any mission; it plays every scenario as written.
 
 **Speed Freek vehicle upgrades** (p. 10). Three new vehicle upgrades - krusher, armoured top and force field - and a rule that every vehicle in the army must carry Grot riggers.
-- Q&A: Speed Freeks may also use the ordinary vehicle upgrades in Codex Orks.
+- Speed Freeks may also use any of the vehicle upgrades in Codex Orks. Chapter Approved 2003 correction (p. 91, reprinted 2004), which writes the Q&A ruling into the box; the codex as printed does not say so.
 
 **Warbikes (new units)** (p. 11, 12). Nobz warbikes, Outrider warbikes and Deth Koptas follow every special rule of the warbikes in Codex Orks.
-- That is the parent's Short Ranged, Hard to Hit, Speed Freeks and Psycho Blastas rules.
+- That is the parent's Short Ranged, Hard to Hit, Psycho Bikers and Psycho Blastas rules. (Chapter Approved 2003 renames the parent's 'Speed Freeks' rule 'Psycho Bikers'.)
 - Q&A: the psycho blasta attack is optional, like a power fist. A biker or Deth Kopta may fight normally instead, for example against a vehicle.
 
 ## HQ

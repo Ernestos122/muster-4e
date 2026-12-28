@@ -86,7 +86,7 @@ Equipment: bolter.
 
 Options:
 - Sergeant: replace bolter with bolt pistol, close combat weapon (free)
-- Up to 1 model: one of: flamer +10; heavy bolter +5; missile launcher +10; multi melta +15. The flamer at 10 points is as printed and is not a misprint for a heavy flamer (Q&A): the heavy weapon slot may be spent on a second flamer.
+- Up to 1 model: one of: flamer +6; heavy bolter +5; missile launcher +10; multi melta +15. The flamer is an ordinary flamer, not a misprint for a heavy flamer (Q&A): the heavy weapon slot may be spent on a second flamer. Chapter Approved prices it at +6 (see notes).
 - Up to 1 model: one of: flamer +6; meltagun +10; plasma gun +6
 - Whole squad: add frag grenades (+1 pts per model)
 - Whole squad: add krak grenades (+2 pts per model)
@@ -94,8 +94,9 @@ Options:
 
 Transport: rhino (squad of 10 or fewer); razorback (squad of 6 or fewer).
 
+- Chapter Approved 2003 correction (p. 91, reprinted 2004): one model may exchange his bolter for a flamer +6, heavy bolter +5, missile launcher +10 or multi-melta +15. The codex as printed has the flamer in this list at +10. The correction strip is headed only 'Options' and keyed 'add to page 27'; its wording is this squad's first Options line word for word, and this is the only entry on p. 27 whose models carry bolters.
 - The Sergeant uses the Salamander profile and price until upgraded.
-- Two different models carry the two weapon upgrades, so a squad may field two flamers (10 + 6 points).
+- Two different models carry the two weapon upgrades, so a squad may field two flamers (6 + 6 points).
 - No lascannon is available; the multi-melta takes its place.
 - A Razorback needs a squad of 6 or fewer; the Rhino limit of 10 is the vehicle's capacity. Upgrades for both are in the parent list.
 - A Veteran Sergeant may buy artificer armour for 15 points (sal.artificers).
@@ -126,9 +127,9 @@ Options:
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Salamander Biker | 40 | 4 | 4 | 4 | 4 (5) | 1 | 3 | 1 | 8 | 3+ |
+| Salamander Biker | 35 | 4 | 4 | 4 | 4 (5) | 1 | 3 | 1 | 8 | 3+ |
 | Veteran Sergeant | +15 | 4 | 4 | 4 | 4 (5) | 1 | 3 | 2 | 9 | 3+ |
-| Attack Bike | 55 | 4 | 4 | 4 | 4 (5) | 1 | 3 | 2 | 8 | 2+ |
+| Attack Bike | 50 | 4 | 4 | 4 | 4 (5) | 1 | 3 | 2 | 8 | 2+ |
 
 Squad: Salamanders Sergeant and 2-4 Salamanders Space Marines on bikes, plus an optional Attack Bike.
 
@@ -136,12 +137,13 @@ Equipment: twin linked bolters, bolt pistol.
 
 Options:
 - Up to 2 models: one of: flamer +3; meltagun +10; plasma gun +6
-- Sergeant: add close combat weapon (+1 pts)
+- Sergeant: replace bolt pistol with close combat weapon (free)
 - Sergeant: becomes Veteran Sergeant with terminator honours (+15 pts)
-- Up to 1 model: attack bike (+55 pts)
+- Up to 1 model: attack bike (+50 pts)
 
+- Chapter Approved 2003 correction (p. 91, reprinted 2004), which reprints the entry: Salamander Biker 35 points, Attack Bike with multi-melta +50, and the Sergeant may exchange his bolt pistol for a close combat weapon for free. The codex as printed has the Biker at 40, the Attack Bike at 55 and adds the close combat weapon for +1. The reprint keeps the flamer at +3 (the parent's bike squadron is corrected to +6).
 - The Sergeant uses the Salamander Biker profile and price until upgraded.
-- The Attack Bike comes with a multi-melta for its 55 points; no heavy bolter version is printed. It is printed with 1 Wound and a 2+ save, like the parent's Attack Bike.
+- The Attack Bike comes with a multi-melta for its 50 points; no heavy bolter version is printed. It is printed with 1 Wound and a 2+ save, like the parent's Attack Bike.
 - The special weapons are printed as "may be armed with"; the book does not say they replace the bolt pistol.
 - This is the army's only source of an Attack Bike; the parent's Attack Bike squadron is not in the list.
 - Bikes cannot land by drop pod (parent Q&A).
@@ -189,6 +191,7 @@ Options:
 
 - The Salamanders list box says "0-1 Land Raider Crusader (see Black Templars list)". This is that entry (p. 24) repeated so the folder stands by itself; the p. 24 text also limits every Chapter other than the Black Templars to one.
 - It may carry only one squad at a time, plus independent characters.
+- Chapter Approved 2003 correction to the p. 24 entry (p. 91, reprinted 2004): a Crusader may only be taken as a Heavy Support choice, never as a transport option. No Salamanders entry offers it as one.
 - Reinforced ceramite costs it +25 points, reading the Crusader as a Land Raider (see army_options in faction.yaml).
 
 ## Armoury

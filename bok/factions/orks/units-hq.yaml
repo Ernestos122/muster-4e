@@ -17,7 +17,7 @@ units:
     title: "Warboss (Codex Orks 3rd ed.)"
     slot: HQ
     limit: "1"
-    limit_note: The army must include a Warboss (p. 8). The Q&A adds that one detachment may not have more than one.
+    limit_note: "The army must include a Warboss (p. 8), and may not have more than one. Chapter Approved 2003 correction (p. 92, reprinted 2004): the entry is headed '0-1 Warboss', which puts the Q&A ruling into the list. The codex as printed heads it 'Warboss' with no upper limit."
     page: 8
     unit_type: infantry
     profiles:

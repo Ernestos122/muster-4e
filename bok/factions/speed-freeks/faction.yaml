@@ -70,7 +70,7 @@ list_changes:
     - Unless this list says otherwise, every rule, option and limit of the parent list applies (p. 9).
     - A Warboss or a Big Mek must lead the army; either or both may have a bodyguard.
     - There are no foot-slogging mobs, Gretchin, Dreadnoughts, Killer Kans or Big Gunz batteries. Big gunz appear only on Guntrukks and the Battlewagon.
-    - Battlewagon and Looted Vehicle keep their parent limit of 0-1 as Heavy Support choices. Battlewagons bought as transports are extra (Q&A).
+    - Battlewagon and Looted Vehicle keep their parent limit of 0-1 as Heavy Support choices; the Chapter Approved 2003 correction (p. 91, reprinted 2004) prints the 0-1 in the list box, which the codex as printed leaves out. Battlewagons bought as transports are extra (Q&A).
 
 army_requirements:
   - id: mounted
@@ -145,7 +145,7 @@ army_rules:
     page: 10
     summary: Three new vehicle upgrades - krusher, armoured top and force field - and a rule that every vehicle in the army must carry Grot riggers.
     points:
-      - "Q&A: Speed Freeks may also use the ordinary vehicle upgrades in Codex Orks."
+      - "Speed Freeks may also use any of the vehicle upgrades in Codex Orks. Chapter Approved 2003 correction (p. 91, reprinted 2004), which writes the Q&A ruling into the box; the codex as printed does not say so."
     see_also: [grot-riggers, krusher, armoured-top, force-field]
 
   - id: sf.warbikes
@@ -153,7 +153,7 @@ army_rules:
     page: "11, 12"
     summary: Nobz warbikes, Outrider warbikes and Deth Koptas follow every special rule of the warbikes in Codex Orks.
     points:
-      - That is the parent's Short Ranged, Hard to Hit, Speed Freeks and Psycho Blastas rules.
+      - That is the parent's Short Ranged, Hard to Hit, Psycho Bikers and Psycho Blastas rules. (Chapter Approved 2003 renames the parent's 'Speed Freeks' rule 'Psycho Bikers'.)
       - "Q&A: the psycho blasta attack is optional, like a power fist. A biker or Deth Kopta may fight normally instead, for example against a vehicle."
     see_also: [ork.short-ranged, ork.hard-to-hit, ork.speed-freeks, ork.psycho-blastas, unit-types.bikes]
 

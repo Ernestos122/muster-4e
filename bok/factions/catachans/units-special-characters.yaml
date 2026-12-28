@@ -43,7 +43,7 @@ units:
         page: 22
         summary: An army that includes Straken may take Catachan Devils squads as Troops choices in place of Elites choices. It is one or the other for the whole army, never both.
         points:
-          - The 0-1 limit on Catachan Devils no longer applies; he may have any number of squads (Q&A).
+          - "Either way the Devils no longer count as a 0-1 choice, so he may have any number of squads. Chapter Approved 2003 correction (p. 94, reprinted 2004), which writes the Q&A ruling into the rule; the codex as printed does not lift the 0-1 limit. Unique Bionics and Gung Ho are reprinted there unchanged."
         affects: {unit: catachan-devils, slot: [Elites, Troops], limit: none}
         see_also: [battle.force-organisation]
     notes:

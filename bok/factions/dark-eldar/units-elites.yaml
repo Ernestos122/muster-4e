@@ -1,11 +1,14 @@
 # Dark Eldar Elites (Codex Dark Eldar, 1998 first printing, pp. 8-9). All numbers read from page images and checked against the p. 13 summary.
-# See units-hq.yaml for the extra fields used (points_is_upgrade, composition, not_for, gives_up_not_stated, unlocks).
+# See units-hq.yaml for the extra fields used (points_is_upgrade, composition, not_for, gives_up_not_stated, unlocks, army_variant).
+# The Chapter Approved 2003 update (p. 96, reprinted 2004) changes Mandrakes and Wyches; each entry says what the codex printed.
+# In a Wych Cult army (de.wych-cult) Wyches are Troops and Grotesques may not be used; `slot` below is the Kabal army's slot.
 units:
   - id: grotesques
     name: Grotesques
     title: "Grotesques (Codex Dark Eldar 1st printing)"
     slot: Elites
     page: 8
+    army_variant: de.variant.kabal
     unit_type: infantry
     profiles:
       - {name: Grotesque, points: 15, WS: 4, BS: 0, S: 4, T: 3, W: 2, I: 3, A: 2, Ld: 5, Sv: "-", save_note: "Printed as 'none' in the entry and 'n/a' in the summary"}
@@ -34,6 +37,7 @@ units:
     notes:
       - May not use Fleet of Foot.
       - A Raider (+55 points) is only available when an independent character, bought as a separate HQ choice, accompanies the squad; he must be with them for them to embark or disembark.
+      - Not available to an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97).
 
   - id: mandrakes
     name: Mandrakes
@@ -52,6 +56,8 @@ units:
       - id: de.shadow-skinned
         title: Shadow-skinned
         summary: Mandrakes always count as being in cover, even in the open, which gives them a 5+ save against most attacks. In an assault they count as in cover too, so they strike first unless the attackers have frag grenades. Against attacks that ignore cover they use their ordinary 5+ armour save.
+        points:
+          - When they really are in cover they add +2 to that cover's normal save, so 3+ in woods, rubble and the like; in the open it stays 5+ (Chapter Approved 2003 correction, p. 96).
         see_also: [shooting.cover-saves, assault.cover, assault.grenades]
       - id: de.hidden-deployment
         title: Hidden Deployment
@@ -63,6 +69,7 @@ units:
           - To reveal, pick one marker, remove the other two and place the rest of the squad within 4" of the one chosen. From then on the squad follows the normal rules and cannot hide again.
         see_also: [battle.deployment]
     notes:
+      - "Chapter Approved 2003 correction (p. 96, reprinted 2004): +2 to their cover save when actually in cover (3+ in woods, rubble and the like), 5+ in the open as before. The codex as printed has no bonus for being in real cover."
       - No character upgrade, no options and no Raider.
 
   - id: wyches
@@ -70,10 +77,11 @@ units:
     title: "Wyches (Codex Dark Eldar 1st printing)"
     epithet: "Wyches (Codex Dark Eldar 3rd ed.)"
     slot: Elites
+    slot_by_variant: {de.variant.kabal: Elites, de.variant.wych-cult: Troops}
     page: 9
     unit_type: infantry
     profiles:
-      - {name: Wych, points: 10, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 1, Ld: 8, Sv: "6+"}
+      - {name: Wych, points: 12, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 1, Ld: 8, Sv: "6+"}
       - {name: Wych Succubus, points: 8, points_is_upgrade: true, upgrade_of: Wych, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 6, A: 2, Ld: 8, Sv: "6+"}
     size: {min: 5, max: 20, text: "5-20 Wyches"}
     equipment: [splinter-pistol, close-combat-weapon]
@@ -87,23 +95,18 @@ units:
         choices: [{item: shredder, points: 10}, {item: blaster, points: 5}]
       - {id: plasma-grenades, kind: add, who: all, takes: [plasma-grenades], points_per_model: 2}
       - {id: haywire-grenades, kind: add, who: all, takes: [haywire-grenades], points_per_model: 4}
-      - {id: shardnet-and-impaler, kind: swap, who: {models: 1}, not_for: character, gives_up: [], gives_up_not_stated: true, takes: [shardnet-and-impaler], points: 0}
-      - {id: hydraknives, kind: swap, who: {models: 1}, not_for: character, gives_up: [], gives_up_not_stated: true, takes: [hydraknives], points: 0}
-      - {id: razorsnare-and-falchion, kind: swap, who: {models: 1}, not_for: character, gives_up: [], gives_up_not_stated: true, takes: [razorsnare-and-falchion], points: 0}
+      - {id: wych-weapons, kind: add, who: all, takes: [wych-weapons], points_per_model: 1}
       - {id: succubus, kind: upgrade, who: {models: 1}, becomes: Wych Succubus, points: 8, unlocks: armoury}
-      - id: succubus-weapons
-        kind: swap
-        who: {named: Wych Succubus}
-        requires: {option: succubus}
-        gives_up: [splinter-pistol, close-combat-weapon]
-        choices: [{item: shardnet-and-impaler, points: 0}, {item: hydraknives, points: 0}, {item: razorsnare-and-falchion, points: 0}]
     transport:
       - {unit: raider, points: 55, requires: {size_max: 10}}
-    rules: [de.fleet-of-foot, de.combat-drugs]
+    rules: [de.fleet-of-foot, de.combat-drugs, de.dodge, de.wych-weapons]
     notes:
-      - "Three different ordinary Wyches may each carry one of the three Wych weapon combinations, one model per combination, at no cost. Rules for the combinations are in wargear.yaml (wych_weapons)."
-      - The Succubus carries either a splinter pistol and close combat weapon or one of the three combinations; the book does not say whether hers counts against the one-per-squad allowance. Recorded as separate.
-      - Having any Wych squad in the army unlocks one Warp Beast pack.
+      - "Chapter Approved 2003 correction (p. 96, reprinted 2004): 12 points per Wych (the Succubus stays +8), a 4+ invulnerable save while fighting in an assault (6+ against shooting), and Wych weapons for the whole squad at +1 point per model. The codex as printed has 10 points per Wych, no invulnerable save, and three free Wych weapon combinations (shardnet and impaler, hydraknives, razorsnare and falchion), each for one ordinary Wych, which the Succubus could also take in place of her pistol and close combat weapon."
+      - Models with Wych weapons still count as carrying a splinter pistol and close combat weapon, or their shredder or blaster (de.wych-weapons).
+      - The Succubus has a splinter pistol and close combat weapon and may add equipment from the Armoury.
+      - "Plasma grenades stay +2 points per model here: the update does not change them (the second printing charges +1)."
+      - Having any Wych squad in the army unlocks one Warp Beast pack; a Wych Lord's army gets one pack per Wych squad.
+      - Troops in an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97); the builder still lists them as Elites. A Wych Lord's Retinue is 5-10 of these Wyches; see wych-retinue in units-hq.yaml.
 
   - id: warp-beast-pack
     name: Warp Beast Pack
@@ -112,6 +115,7 @@ units:
     slot_note: Does not use up an Elites choice. Available only if the army includes at least one squad of Wyches.
     slot_free: true
     limit: "0-1"
+    limit_by_variant: {de.variant.kabal: "0-1", de.variant.wych-cult: "one per Wych squad in the army"}
     requires: {army_has: wyches}
     page: 9
     unit_type: beasts-cavalry
@@ -144,3 +148,4 @@ units:
     notes:
       - The Beastmaster is priced as a model (15 points), not as an upgrade; a pack costs 15 plus 12 per Warp Beast.
       - The Beastmaster is not offered Armoury access.
+      - "Wych Cult: an army led by a Wych Lord may include as many packs as it has Wych squads, none using a Force Organisation slot (Chapter Approved 2003 correction, p. 97, reprinted 2004). The builder still applies 0-1."

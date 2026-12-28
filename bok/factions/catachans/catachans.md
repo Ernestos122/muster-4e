@@ -146,7 +146,7 @@ Equipment: plasma pistol, shotgun, bionics.
 **Gung Ho (Straken).** Straken, the unit he is with, and any friendly unit with a model within 6" of him may re-roll failed Morale checks and Pinning tests. They may also always try to regroup.
 
 **Catachan Devil Force.** An army that includes Straken may take Catachan Devils squads as Troops choices in place of Elites choices. It is one or the other for the whole army, never both.
-- The 0-1 limit on Catachan Devils no longer applies; he may have any number of squads (Q&A).
+- Either way the Devils no longer count as a 0-1 choice, so he may have any number of squads. Chapter Approved 2003 correction (p. 94, reprinted 2004), which writes the Q&A ruling into the rule; the codex as printed does not lift the 0-1 limit. Unique Bionics and Gung Ho are reprinted there unchanged.
 
 - He takes the place of the Colonel or Captain and leads the Command HQ; he is not an extra HQ choice (cat.call.straken-command-hq-price).
 - Catachan armies only. He cannot lead Deathworld Veterans from another world.

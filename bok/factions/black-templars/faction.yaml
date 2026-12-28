@@ -59,12 +59,12 @@ list_changes:
     [terminator-squad, terminator-assault-squad, dreadnought, attack-bike-squadron, land-speeder-squadron,
      land-speeder-tornado, land-speeder-typhoon, predator-annihilator, predator-destructor, vindicator,
      land-raider, whirlwind]
-  no_veteran_sergeants: true      # footnote to the list box, p. 22
+  no_veteran_sergeants: {except: [command-squad]}   # list box, p. 22, as corrected by Chapter Approved 2003 (p. 90)
   notes:
     - Unless this list says otherwise, every rule, option and limit of the parent list applies (p. 9).
     - An entry printed here that replaces a parent entry or option must be used in its place (p. 9).
     - There are no Librarians, Scouts or Devastators in the list. Neophytes, fielded inside Initiate squads, take the place of Scouts.
-    - No Black Templars unit has a Veteran Sergeant, so the parent option `sergeant-honours` is not available to any unit.
+    - "No Black Templars unit except the Command Squad has a Veteran Sergeant, so the parent option `sergeant-honours` is available to the Command Squad only. Chapter Approved 2003 correction (p. 90, reprinted 2004); the codex as printed allows no Veteran Sergeant at all."
     - Rhinos and Razorbacks are bought as in the parent list; the Black Templars squad entry quotes the same +50 and +70.
 
 army_choices:
@@ -97,7 +97,7 @@ army_rules:
       - One Emperor's Champion must be included. He takes no Force Organisation choice.
       - A Marshal or a Chaplain fills the compulsory HQ choice as usual.
       - Command squad members may swap their bolters for a bolt pistol and close combat weapon.
-      - No unit has a Veteran Sergeant.
+      - "No unit except the Command Squad has a Veteran Sergeant. Chapter Approved 2003 correction (p. 90, reprinted 2004); the codex as printed allows no Veteran Sergeant at all."
     see_also: [battle.force-organisation]
 
   - id: bt.righteous-zeal
@@ -130,7 +130,7 @@ army_rules:
       - More Initiates than Neophytes - save on 3+ and remove Initiates first.
       - More Neophytes than Initiates - save on 4+ and remove Neophytes first.
       - Equal numbers - use the Initiates' 3+.
-      - "Q&A: this applies to shooting only, as with Orks and Space Wolves."
+      - "It applies to shooting only. Chapter Approved 2003 correction (p. 91, reprinted 2004), which writes the Q&A ruling (as with Orks and Space Wolves) into the rule; the codex as printed does not say 'for shooting'."
     edition_note: The 4th edition rulebook has its own Mixed Armour rule, which is the definitive one. It also starts with the majority type, but on a tie it uses the worse armour, where this book uses the better.
     superseded_by: usr.mixed-armour
     see_also: [usr.mixed-armour, shooting.remove-casualties]
@@ -204,7 +204,7 @@ verified_against_parent:
   - {page: 23, quote: "Initiate 15; heavy bolter +5, missile launcher +10, lascannon +15; flamer +6, meltagun +10, plasma gun +6; frag +1, krak +2", parent: tactical-squad, result: match}
   - {page: 23, quote: "Rhino +50, Razorback +70", parent: "rhino, razorback", result: match}
   - {page: 23, quote: "Assault Initiate 25; krak +2, melta bombs +4; plasma pistol +5", parent: assault-squad, result: match}
-  - {page: 23, quote: "Initiate Biker 35; flamer +3, meltagun +10, plasma gun +6", parent: bike-squadron, result: match}
+  - {page: 23, quote: "Initiate Biker 35; flamer +3, meltagun +10, plasma gun +6", parent: bike-squadron, result: "match with the parent as printed; the parent's flamer is corrected to +6 (Chapter Approved 2003 p. 89), and no correction touches this entry, so it stays +3"}
   - {page: 24, quote: "dozer blade +5, hunter-killer +15, pintle storm bolter +10, searchlight +1, smoke launchers +3", parent: armoury.yaml vehicle_upgrades, result: match}
 
 parent_mismatches:
@@ -214,11 +214,11 @@ parent_mismatches:
   - ref: "Purity seals at +2 points per model, free for characters"
     parent: purity-seals (Armoury, 5 points, characters only)
     note: The Black Templars price and availability replace the parent's.
-  - ref: "'Black Templars units don't have Veteran Sergeants'"
-    parent: option sergeant-honours on command-squad and veteran-squad, and squad-honours, which depends on it
+  - ref: "'With the exception of the Command Squad, Black Templars units don't have Veteran Sergeants'"
+    parent: option sergeant-honours on veteran-squad, and squad-honours, which depends on it
     title: Squad-wide Terminator Honours without a Veteran Sergeant
     unclear: true
-    note: The parent lets a Command or Veteran squad buy Terminator Honours for every model only if its Sergeant is a Veteran Sergeant. Reading used - with no Veteran Sergeants the squad-wide honours cannot be bought either. Terminator Sergeants are not Veteran Sergeants and keep their Armoury access.
+    note: The parent lets a Veteran squad buy Terminator Honours for every model only if its Sergeant is a Veteran Sergeant. Reading used - with no Veteran Sergeant the squad-wide honours cannot be bought either. Terminator Sergeants are not Veteran Sergeants and keep their Armoury access. The Command Squad keeps both options; Chapter Approved 2003 (p. 90, reprinted 2004) adds its exception to the footnote, which in the codex as printed covers every unit.
   - ref: Emperor's Champion as a special character needing the opponent's consent
     parent: emperors-champion (restrictions.opponent_consent)
     note: In this list he is compulsory and needs no consent, even when special characters are otherwise not in use.

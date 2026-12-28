@@ -103,6 +103,7 @@ army_rules:
     points:
       - They must stay within 2" coherency of the unit. A character may have at most three Grots and/or squigs in total; these are the only items he may take more than once.
       - The Gretchin Mobs morale rules do not apply to them.
-      - They are removed if their character dies, count as members of the unit for casualties, and a character with them is still an independent character (Q&A).
+      - "They are removed if their character becomes a casualty. Chapter Approved 2003 correction (p. 92, reprinted 2004), which adds this sentence to the box; the codex as printed leaves it to the Q&A."
+      - They count as members of the unit for casualties, and a character with them is still an independent character (Q&A).
       - A unit moves at the speed of its slowest member, so they slow down bikers and Stormboyz (Q&A).
     see_also: [movement.coherency]

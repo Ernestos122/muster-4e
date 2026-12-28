@@ -108,7 +108,9 @@ def inherit(u, base, log):
     for r in ch.get('profiles_replace') or []:
         if not isinstance(r,dict): continue
         r=dict(r); old=r.pop('replaces',None); i=next((i for i,p in enumerate(ps) if p.get('name') in (old,r.get('name'))),None)
-        if i is None: ps.append(r)
+        if i is None:
+            if old: log.append(f"{u['id']}: profile {old} to replace is not in the parent entry")
+            ps.append(r)
         else: ps[i]=r
     ps[:]=[p for p in ps if p.get('name') not in (ch.get('profiles_removed') or [])]
     for c in ch.get('profile_changes') or []:

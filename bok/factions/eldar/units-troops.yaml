@@ -112,6 +112,7 @@ units:
         title: Heavy weapon platform
         summary: One anti-grav platform with a heavy weapon may join the squad; its price includes two Guardian crew. One crewman fires the platform, and it may move and still fire its heavy weapon; the other crewman shoots his own weapon.
         points:
+          - The two crew do not count towards the squad's minimum or maximum size (Chapter Approved 2003 correction, p. 95, reprinted 2004 p. 111).
           - With one crewman dead the platform works as normal. With both dead it is useless.
           - The platform itself cannot be hit.
           - Per the Q&A, line of sight is needed from both a crewman and the weapon, and range is measured from the weapon.
@@ -119,5 +120,5 @@ units:
     notes:
       - A squad with a platform may not use Fleet of Foot and may not ride in a Wave Serpent or Falcon.
       - Only a squad of 10 models or fewer may take the Wave Serpent (+110 points).
-      - The codex does not say whether the two crew count toward the 5-20 squad size; Chapter Approved 2004 (PDF p. 113) reprints this entry with a correction on that point.
+      - "Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111): the platform's two crew do not count towards the 5-20 squad size; the platform prices are unchanged. The codex as printed does not say whether they count."
       - The Warlock's weapons and power are bought from the armoury as in the Warlock Bodyguard entry.

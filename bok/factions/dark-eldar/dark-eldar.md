@@ -22,6 +22,29 @@ A period army list for play under the 4th edition rules. Source: codex-dark-elda
 
 **Squad weapon upgrades** (p. 5). Where a squad may give some models upgraded weapons (shredders, blasters, heavy weapons), only ordinary squad members may take them, never the squad's character.
 
+**One Archon or one Archite** (p. 96). An army may never hold more than one Archon, or one Wych Archite. Dracons and Wych Dracites are limited only by the HQ choices the mission allows.
+- A special character who counts as the army's Archon (Asdrubael Vect, Kruellagh) or Archite (Lelith) uses up this allowance.
+- Chapter Approved 2003 correction (p. 96, reprinted 2004). The codex as printed sets no limit on Archons.
+
+**Wych Cult** (p. 97). An army led by a Wych Lord is a Wych Cult army and changes the list.
+- Wych squads are Troops choices instead of Elites.
+- Warrior squads and Raider squads are Elites choices instead of Troops.
+- Haemonculi, Grotesques, Talos and Dark Eldar Lords may not be used.
+- It may take as many Warp Beast packs as it has Wych squads; they use no Force Organisation slot.
+- Chapter Approved 2003 correction (p. 97, reprinted 2004); not in the codex as printed. The builder does not apply the slot changes yet (see army_variants).
+
+**Dodge** (p. 96-97). Wyches and Wych Lords have a 4+ invulnerable save while fighting in an assault. Against shooting they only have their 6+ armour save.
+- Only Wych squad members and Wych Lords have it. A Wych Lord riding a Reaver jetbike or a Hellion skyboard does not.
+- Chapter Approved 2003 correction (pp. 96-97, reprinted 2004); not in the codex as printed.
+
+**Wych Weapons** (p. 96). One rule now covers every Wych gladiatorial weapon. A squad that pays for Wych weapons is treated as having them spread through the squad; which models actually show them does not matter, as long as a few do.
+- No model fighting the Wyches in close combat counts the bonus attack for an additional close combat weapon.
+- Enemies whose unmodified Strength is below 6 halve their Weapon Skill, rounding up, for attacks made against the Wyches. Enemies of Strength 6 or more are not affected.
+- Models with Wych weapons still count as carrying a splinter pistol and close combat weapon for their own attacks, or the shredder or blaster they took.
+- A Wych Lord always has Wych weapons, at no cost (p. 97).
+- Per the Q&A, enemies who hit on a fixed roll whatever the Weapon Skills are not affected, and only the models actually attacking the Wyches are halved.
+- Chapter Approved 2003 correction (p. 96, reprinted 2004): the effects on codex p. 9 are no longer used. The codex as printed has three free combinations with their own rules (see wargear.yaml, wych_weapons).
+
 **Combat Drugs (squads)** (p. 9, 11). Wyches, Reaver jetbike squads and Hellions roll a D6 for each squad at the start of the battle; the result applies to that squad for the whole game.
 - Roll separately for every squad.
 - A squad's Succubus who carries her own combat drug dispenser (Armoury, 25 points) uses only the dispenser's effects; the squad result does not apply to her.
@@ -48,6 +71,8 @@ Options:
 
 **Lord and Retinue.** A Lord on his own is an independent character. With a Retinue of Warriors and/or Incubi he is not - he and the Retinue are a single unit for the whole battle, and the Retinue uses no HQ slot of its own.
 
+- One Archon at most in the army, and none if the army has a Wych Archite; Dracons are limited only by the HQ slots. Chapter Approved 2003 correction (p. 96, reprinted 2004); the codex as printed sets no limit.
+- Not available to an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97).
 - The Raider (+55 points) is bought through the Retinue entry and needs the Lord and Retinue together to number ten models or fewer. A lone Lord has no transport option in this printing.
 - Per the Q&A a Lord may ride a Hellion skyboard, but he and his Retinue must all be aboard the Raider or all off it.
 
@@ -64,6 +89,7 @@ Options:
 
 - One HQ choice buys one, two or three Haemonculi. Each is a separate independent character.
 - The entry restricts them to 'Haemonculi only' weapons: destructor (15), scissorhand (5), stinger (5).
+- Not available to an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97).
 
 ### Dark Eldar Retinue (Codex Dark Eldar 1st printing) (p. 7)
 
@@ -80,15 +106,64 @@ Squad: 5-10 Dark Eldar, any mix of Warriors and Incubi.
 Options:
 - Up to 2 models: one of: splinter cannon +10; dark lance +15
 - Up to 2 models: one of: shredder +10; blaster +6
+- Whole squad: add plasma grenades (+2 pts per model)
 - Up to 1 model: becomes Incubi Master (+18 pts). requires profile count min {'Incubi': 5}
 
 Transport: raider (squad of 10 or fewer).
 
 - The Incubi Master upgrade needs five or more Incubi in the Retinue. He keeps the tormentor helm and punisher and may add wargear from the Armoury.
 - Incubi pay 6 points for a blaster here; every other squad pays 5 or 10. Printed that way on p. 7.
+- Chapter Approved 2003 correction (p. 96, reprinted 2004): the Retinue may be given plasma grenades at +2 points per model, all or none. The codex as printed has no grenade option.
+- A Wych Lord may not take this Retinue (Chapter Approved 2003 p. 97).
 - Incubi have a 3+ save and may not use Fleet of Foot, so only an all-Warrior Retinue can run freely.
 - This printing has no separate Incubi squad; Incubi appear only in the Retinue.
 - Drazhar (special character) may take the place of one Incubi.
+
+### Dark Eldar Wych Lord (Codex Dark Eldar 1st printing) (p. 97)
+
+| | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Wych Archite | 70 | 6 | 6 | 3 | 3 | 3 | 8 | 3 | 9 | 6+ |
+| Wych Dracite | 45 | 5 | 5 | 3 | 3 | 2 | 7 | 2 | 9 | 6+ |
+
+Equipment: wych weapons.
+
+Options:
+- Whole squad: may take items from the Armoury
+- may lead a wych retinue
+
+**Wych Lord and Wych Retinue.** A Wych Lord on his own is an independent character. He may instead be accompanied by a Retinue of 5 to 10 Wyches, picked from the Wyches entry with that entry's options for characters, special weapons and transports, and Wych weapons. He may never take the Dark Eldar Retinue of Warriors and Incubi (p. 7).
+
+- New HQ entry from the Chapter Approved 2003 update (p. 97, reprinted 2004); a Wych Lord may take the place of the Dark Eldar Lord as an HQ choice. Not in the codex as printed.
+- Dodge: 4+ invulnerable save in close combat, lost while riding a Reaver jetbike or Hellion skyboard. Against shooting the save is the 6+ armour save.
+- Taking a Wych Lord makes the army a Wych Cult army (de.wych-cult).
+- One Wych Archite at most in the army, and none if the army has an Archon; Wych Dracites are limited only by the HQ slots.
+- The entry gives the Wych Lord no combat drugs of his own; a dispenser may be bought from the Armoury (25 points).
+
+### Wych Retinue (Codex Dark Eldar 1st printing) (p. 97)
+
+| | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Wych | 12 | 4 | 4 | 3 | 3 | 1 | 6 | 1 | 8 | 6+ |
+| Wych Succubus | 8 | 4 | 4 | 3 | 3 | 1 | 6 | 2 | 8 | 6+ |
+
+Bought with a Wych Lord; forms one unit with him.
+
+Squad: 5-10 Wyches.
+
+Equipment: splinter pistol, close combat weapon.
+
+Options:
+- Up to 2 models: one of: shredder +10; blaster +5
+- Whole squad: add wych weapons (+1 pts per model)
+- Up to 1 model: becomes Wych Succubus (+8 pts)
+
+Transport: raider (squad of 10 or fewer).
+
+- New with the Wych Lord (Chapter Approved 2003 p. 97, reprinted 2004): 5-10 Wyches chosen from the Wyches entry (p. 9, as updated), with its character, special weapon and transport options, and Wych weapons. Recorded as its own unit so the builder can attach it to a Wych Lord.
+- The Wyches entry allows a Raider for a squad of ten or fewer. A Raider carries ten, so the Lord and Retinue together must number ten or fewer to ride one; the update does not spell that out.
+- Rolls for combat drugs and has the Dodge save like any Wych squad, as Wyches taken from the Wyches entry.
+- Lelith Hesperax's own Retinue (p. 39, second printing) is described separately: up to 10 Wyches with all the Wych squad's options, and the player picks their combat drug result. It is not this entry.
 
 ### Drazhar (Codex Dark Eldar 1st printing) (p. 40)
 
@@ -215,6 +290,7 @@ Equipment: agoniser, splinter pistol, shadow field, wych weapons.
 - No Archons, Archites, Haemonculi, Grotesques or Talos.
 - A normal Dark Eldar army can only field her as an ally, using the rules for a joint force (her and a small Wych contingent).
 
+- Chapter Approved 2003 correction (p. 97, reprinted 2004): 90 points, armed with an agoniser, a splinter pistol and Wych weapons. The update says the codex as printed had her at 110 points; that page is missing from the 1998 scan, and this entry, taken from the second printing, already has the corrected points and weapons. The update does not mention her shadow field, which the second printing keeps.
 - Only for a Wych army of 1,500 points or more. She is the army's Archite and takes one HQ choice.
 - Used exactly as described; no extra equipment.
 - Independent character unless accompanied by a Retinue.
@@ -241,6 +317,7 @@ Transport: raider.
 
 - May not use Fleet of Foot.
 - A Raider (+55 points) is only available when an independent character, bought as a separate HQ choice, accompanies the squad; he must be with them for them to embark or disembark.
+- Not available to an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97).
 
 ### Mandrakes (Codex Dark Eldar 1st printing) (p. 8)
 
@@ -253,6 +330,7 @@ Squad: 5-10 Mandrakes.
 Equipment: splinter pistol, close combat weapon.
 
 **Shadow-skinned.** Mandrakes always count as being in cover, even in the open, which gives them a 5+ save against most attacks. In an assault they count as in cover too, so they strike first unless the attackers have frag grenades. Against attacks that ignore cover they use their ordinary 5+ armour save.
+- When they really are in cover they add +2 to that cover's normal save, so 3+ in woods, rubble and the like; in the open it stays 5+ (Chapter Approved 2003 correction, p. 96).
 
 **Hidden Deployment.** Mandrakes always start on the table, even when the mission would put them in reserve. Instead of the squad, place three Mandrake models (whatever the squad's size) separately, anywhere the mission's deployment rules allow; one of them marks where the squad really is, and the player need not decide which until it is revealed.
 - Until revealed, the enemy cannot shoot, assault or otherwise attack the markers, and the markers do not affect the enemy - no crossfire, no blocking line of sight.
@@ -260,13 +338,14 @@ Equipment: splinter pistol, close combat weapon.
 - The squad may be revealed at the start of any phase of the Dark Eldar player's own turn, and must be revealed by the end of the third turn.
 - To reveal, pick one marker, remove the other two and place the rest of the squad within 4" of the one chosen. From then on the squad follows the normal rules and cannot hide again.
 
+- Chapter Approved 2003 correction (p. 96, reprinted 2004): +2 to their cover save when actually in cover (3+ in woods, rubble and the like), 5+ in the open as before. The codex as printed has no bonus for being in real cover.
 - No character upgrade, no options and no Raider.
 
 ### Wyches (Codex Dark Eldar 1st printing) (p. 9)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Wych | 10 | 4 | 4 | 3 | 3 | 1 | 6 | 1 | 8 | 6+ |
+| Wych | 12 | 4 | 4 | 3 | 3 | 1 | 6 | 1 | 8 | 6+ |
 | Wych Succubus | 8 | 4 | 4 | 3 | 3 | 1 | 6 | 2 | 8 | 6+ |
 
 Squad: 5-20 Wyches.
@@ -277,17 +356,17 @@ Options:
 - Up to 2 models: one of: shredder +10; blaster +5
 - Whole squad: add plasma grenades (+2 pts per model)
 - Whole squad: add haywire grenades (+4 pts per model)
-- Up to 1 model: add shardnet and impaler (free)
-- Up to 1 model: add hydraknives (free)
-- Up to 1 model: add razorsnare and falchion (free)
+- Whole squad: add wych weapons (+1 pts per model)
 - Up to 1 model: becomes Wych Succubus (+8 pts)
-- Wych Succubus: one of: shardnet and impaler; hydraknives; razorsnare and falchion. requires option succubus
 
 Transport: raider (squad of 10 or fewer).
 
-- Three different ordinary Wyches may each carry one of the three Wych weapon combinations, one model per combination, at no cost. Rules for the combinations are in wargear.yaml (wych_weapons).
-- The Succubus carries either a splinter pistol and close combat weapon or one of the three combinations; the book does not say whether hers counts against the one-per-squad allowance. Recorded as separate.
-- Having any Wych squad in the army unlocks one Warp Beast pack.
+- Chapter Approved 2003 correction (p. 96, reprinted 2004): 12 points per Wych (the Succubus stays +8), a 4+ invulnerable save while fighting in an assault (6+ against shooting), and Wych weapons for the whole squad at +1 point per model. The codex as printed has 10 points per Wych, no invulnerable save, and three free Wych weapon combinations (shardnet and impaler, hydraknives, razorsnare and falchion), each for one ordinary Wych, which the Succubus could also take in place of her pistol and close combat weapon.
+- Models with Wych weapons still count as carrying a splinter pistol and close combat weapon, or their shredder or blaster (de.wych-weapons).
+- The Succubus has a splinter pistol and close combat weapon and may add equipment from the Armoury.
+- Plasma grenades stay +2 points per model here: the update does not change them (the second printing charges +1).
+- Having any Wych squad in the army unlocks one Warp Beast pack; a Wych Lord's army gets one pack per Wych squad.
+- Troops in an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97); the builder still lists them as Elites. A Wych Lord's Retinue is 5-10 of these Wyches; see wych-retinue in units-hq.yaml.
 
 ### Warp Beast Pack (Codex Dark Eldar 1st printing) (0-1) (p. 9)
 
@@ -308,6 +387,7 @@ Squad: A Beastmaster and 3-5 Warp Beasts.
 
 - The Beastmaster is priced as a model (15 points), not as an upgrade; a pack costs 15 plus 12 per Warp Beast.
 - The Beastmaster is not offered Armoury access.
+- Wych Cult: an army led by a Wych Lord may include as many packs as it has Wych squads, none using a Force Organisation slot (Chapter Approved 2003 correction, p. 97, reprinted 2004). The builder still applies 0-1.
 
 ## Troops
 
@@ -330,6 +410,7 @@ Options:
 
 - The two special weapons and the two heavy weapons are separate allowances, so a squad may have up to four upgraded models.
 - This squad has no Raider option; Warriors who want one are bought as a Raider Squad.
+- Elites in an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97). The builder still lists it as Troops.
 
 ### Raider Squad (Codex Dark Eldar 1st printing) (p. 10)
 
@@ -351,6 +432,7 @@ Options:
 Transport: raider.
 
 - The Raider is compulsory - the squad must be bought with one at +55 points.
+- Elites in an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97). The builder still lists it as Troops.
 
 ## Fast Attack
 
@@ -358,7 +440,7 @@ Transport: raider.
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Reaver | 30 | 4 | 4 | 4 | 4 | 1 | 6 | 1 | 8 | 4+ |
+| Reaver | 25 | 4 | 4 | 4 | 4 | 1 | 6 | 1 | 8 | 4+ |
 | Reaver Succubus | 16 | 4 | 4 | 4 | 4 | 1 | 6 | 2 | 8 | 4+ |
 
 Squad: 3-10 Reaver jetbikes.
@@ -369,6 +451,7 @@ Options:
 - Up to 2 models: one of: shredder +15; blaster +10
 - Up to 1 model: becomes Reaver Succubus (+16 pts)
 
+- Chapter Approved 2003 correction (p. 96, reprinted 2004): 25 points per Reaver jetbike. The codex as printed has 30.
 - The profile is printed with Strength 4 and Toughness 4, which already includes the jetbike. The Q&A confirms the jetbike gives +1 Toughness and should also be read as giving +1 Strength.
 - Reaver jetbike rules, including the turbo-booster, are in wargear.yaml.
 - May not use Fleet of Foot.
@@ -379,7 +462,7 @@ Options:
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Hellion | 16 | 4 | 4 | 3 | 3 | 1 | 6 | 1 | 8 | 5+ |
+| Hellion | 18 | 4 | 4 | 3 | 3 | 1 | 6 | 1 | 8 | 5+ |
 | Hellion Succubus | 16 | 4 | 4 | 3 | 3 | 1 | 6 | 2 | 8 | 5+ |
 
 Squad: 3-10 Hellions.
@@ -390,9 +473,19 @@ Options:
 - Up to 1 model: one of: shredder +15; blaster +10
 - Up to 1 model: becomes Hellion Succubus (+16 pts)
 
+**Deep Strike.** Riders of Hellion skyboards may arrive by Deep Strike when the scenario being played allows it. When it does not, they set up with the rest of the army.
+- Chapter Approved 2003 correction (p. 97, reprinted 2004); not in the codex as printed.
+
+**Breaking off combat.** At the end of a round of close combat in which neither the Hellions nor at least some of their opponents have to fall back, the Hellions may choose to break off. They fall back 3D6" in any direction and regroup automatically at the end of that move, even with enemies within 6" or below half strength. The enemy models they were fighting may only consolidate.
+- The Crazed! combat drug result stops them breaking off; they must stay and fight.
+- Chapter Approved 2003 correction (p. 97, reprinted 2004); not in the codex as printed. The second printing calls it Hit & Run; the update does not name it.
+- The 4th edition universal rule Hit & Run (usr.hit-and-run) is the definitive one: 3D6" in a straight line in any direction, never into contact with an enemy, automatic, and the enemy may consolidate.
+
+- Chapter Approved 2003 correction (p. 97, reprinted 2004): 18 points per Hellion (the Succubus stays +16), Deep Strike, breaking off combat, and the skyboard's 5+ invulnerable jink save. The codex as printed has 16 points per Hellion and none of these rules.
 - The Weapons line lists only the hellglaive; the skyboard comes from the squad's special rules, which point to the wargear section.
 - Skyboard and hellglaive rules are in wargear.yaml. May not use Fleet of Foot.
 - Combat drugs: roll on the Reavers and Hellions table (result 1 is Crazed).
+- The skyboard also gives a 5+ invulnerable save against shooting if the model moved in its previous turn, and the hellglaive keeps its +1 Strength on the charge even if it was fired that turn (wargear.yaml).
 
 ## Heavy Support
 
@@ -431,8 +524,10 @@ Equipment: dark lance, dark lance, dark lance.
 
 Options:
 - weapons 3: Any of the three dark lances may become a disintegrator at +5 points each.
+- may take items from the Armoury
 
-- No transport capacity is listed. This printing lists no vehicle upgrades.
+- Chapter Approved 2003 correction (p. 99, reprinted 2004): vehicle upgrades at the Ravager price - horrorfex +5, night shield +20, screaming jets +10, scythes +10. A Ravager may not take scaling nets, slave snares, torture amp or trophy racks. The codex as printed has no vehicle upgrades.
+- No transport capacity is listed.
 - May not use Fleet of Foot.
 
 ### Talos (Codex Dark Eldar 1st printing) (p. 12)
@@ -455,6 +550,7 @@ Equipment: talos sting, talos claws.
 - The codex's Fearless (never falls back, cannot be pinned, passes every Morale check) matches the universal special rule.
 - May not use Fleet of Foot.
 - Per the Q&A, enemies do not need 6s to hit it in close combat for being a skimmer.
+- Not available to an army led by a Wych Lord (Wych Cult, Chapter Approved 2003 p. 97).
 
 ## Transport
 
@@ -470,8 +566,10 @@ Equipment: dark lance.
 
 Options:
 - replace dark lance with disintegrator (+5 pts)
+- may take items from the Armoury
 
-- This printing lists no vehicle upgrades for the Raider.
+- Chapter Approved 2003 correction (p. 99, reprinted 2004): a Raider may take any of the eight vehicle upgrades at the Raider price; scaling nets cannot be combined with scythes or slave snares. The codex as printed has no vehicle upgrades.
+- The upgrade costs are added to the +55 points the squad pays for the Raider.
 - May not use Fleet of Foot.
 - Per the Q&A a squad may move in the Raider, disembark, run with Fleet of Foot in the Shooting phase and still assault.
 
@@ -482,6 +580,10 @@ Options:
 **Two handed weapons:** Hellglaive 5; Punisher 20; Splinter rifle 2.
 
 **Wargear:** Crucible of Malediction 20; Combat drugs 25; Gruesome talisman 2; Haywire grenades 4; Hell mask 5; Hellion skyboard 15; Reaver jetbike 35; Plasma grenades 2; Shadow field 25; Soul seeker ammunition 10; Terrorfex 15; Tormentor helm 5; Trophy rack 5; Webway portal 50.
+
+**Arcane wargear:** Animus Vitae 15; Archangel of Pain 5; Goblet of Spite 5; Mask of the Damned 15; Nightmare Doll 20; Vexantrope 10; Xenospasm 20.
+
+**Vehicle upgrades:** Horrorfex ?; Night Shield ?; Scaling Nets ?; Screaming Jets ?; Scythes ?; Slave Snares ?; Torture Amp ?; Trophy Racks ?.
 
 ## Weapons
 
@@ -498,6 +600,8 @@ Options:
 | Destructor | Template | 4 | D6 | Assault 1, Template |
 | Stinger | 12" | n/a | 6 | Assault 1 |
 | Terrorfex | 12" | n/a | n/a | Assault 1, Blast |
+| Xenospasm | 12" | 3 | 3 | Assault 1, Blast, Pinning |
+| Horrorfex | 18" | n/a | n/a | Assault 1, Blast |
 | Talos sting | 24" | 4 | 5 | Assault 6 |
 
 ## Wargear
@@ -511,7 +615,7 @@ Options:
 - **Disintegrator** (p. 14): Fires in one of two modes, declared before shooting: a single maximal blast or a sustained burst of three shots. Profiles in weapons.yaml.
 - **Gruesome talismans** (p. 14): The wearer counts as two models when working out which side outnumbers the other in close combat. It works against every enemy, Daemons included.
 - **Haywire grenades** (p. 14): Usable only in an assault against vehicles. The model makes a single attack with no bonus attacks of any kind; if it hits, roll a D6 for the effect.
-- **Hellglaive** (p. 14): The Hellions' weapon: it shoots as a splinter rifle or fights as a close combat weapon, but not both in the same turn. When the bearer charges, it adds +1 Strength in the first round of that combat. It needs two hands, so it never combines with another weapon. A character who buys one must also buy a Hellion skyboard.
+- **Hellglaive** (p. 14): The Hellions' weapon: it shoots as a splinter rifle and fights as a close combat weapon. When the bearer charges, it adds +1 Strength in the first round of that combat, even if he fired it as a splinter rifle that turn. It needs two hands, so it never combines with another weapon. A character who buys one must also buy a Hellion skyboard.
 - **Hellion skyboard** (p. 14): Treated as a jump pack: the rider moves 12" in the Movement phase, ignoring difficult and impassable terrain. The rider's armour save improves by 1.
 - **Hell mask** (p. 14): Every enemy fighting the wearer in close combat takes a Leadership test in each round of combat. Those that fail need 6s to hit the wearer that round.
 - **Plasma grenades** (p. 14): Cover gives the enemy no advantage in an assault; everyone strikes in Initiative order.
@@ -529,9 +633,28 @@ Options:
 
 ### Wych weapons
 
-- **Shardnet and impaler** (p. 9): Enemies suffer -1 to hit the bearer in close combat. The bearer always strikes first in the first round of a combat, even against enemies in cover. Counts as two close combat weapons (+1 Attack).
-- **Hydraknives** (p. 9): The bearer always strikes last, but doubles her Attacks after all other modifiers. Counts as two close combat weapons (+1 Attack).
-- **Razorsnare and falchion** (p. 9): The falchion is a close combat weapon and the razorsnare counts as the second (+1 Attack). The snare lets the bearer drag an enemy model within 2" into base contact. Enemies fighting her lose the +1 Attack they would get for two close combat weapons.
+- **Wych weapons** (p. 96): A single category that stands for all the Wyches' gladiatorial weapons. Enemies fighting the bearers count as having no additional close combat weapon, and enemies below Strength 6 halve their Weapon Skill (rounding up) for attacks against them. Full rule: de.wych-weapons in faction.yaml.
+
+### Arcane wargear
+
+- **Animus Vitae** (p. 98): Models captured by a unit that includes the bearer are worth five victory points each instead of one.
+- **Archangel of Pain** (p. 98): Used once per battle, in the Shooting phase, in place of firing a weapon. Place the flamer template touching the bearer's base; every unit with a model even partly under it takes an immediate Pinning test with -2 to its Leadership.
+- **Goblet of Spite** (p. 98): Succubi only. The Succubus, every model in her unit and every unit with a model in base contact with her or her unit always hit on 3+ in close combat, whatever else applies.
+- **Mask of the Damned** (p. 98): An enemy unit that wants to assault the wearer, or the unit the wearer is part of, first takes an unmodified Leadership test. If it fails it may not assault that turn.
+- **Nightmare Doll** (p. 98): The Dark Eldar player may make the opponent re-roll the dice that decide who chooses the table edge or quarter.
+- **Vexantrope** (p. 98): A model that wants to attack the wearer in any round of close combat must first pass a Leadership test. If it fails it must direct its attack at a different model within 2", as for a supporting attack.
+- **Xenospasm** (p. 98): A terrorfex variant that also wounds. Every non-Dark Eldar unit with models under its Blast marker takes a Pinning test at -1 for each model hit. Profile in weapons.yaml.
+
+### Vehicle upgrades
+
+- **Horrorfex** (p. 99): A larger terrorfex fitted to the vehicle. It may be fired in the Dark Eldar Shooting phase in place of one of the vehicle's other weapons, and works exactly as a terrorfex (p. 15) except that its range is 18".
+- **Night Shield** (p. 99): Enemy units that fire at the vehicle add 6" to the distance. If that puts it out of range the shots miss automatically; the extra distance also counts when working out Rapid Fire range.
+- **Scaling Nets** (p. 99): A unit may embark on or disembark from the Raider at any point of the Raider's move, not only at the start or the end.
+- **Screaming Jets** (p. 99): The vehicle may Deep Strike in scenarios that normally allow Deep Strike.
+- **Scythes** (p. 99): Any enemy model that rolls a 1 to hit when attacking the vehicle in an assault takes a Strength 5 hit; normal armour saves apply.
+- **Slave Snares** (p. 99): If the Raider passes over an enemy unit in the Movement phase and moves no more than 12" in total that turn, the unit takes D6 Strength 4 hits; normal armour saves apply.
+- **Torture Amp** (p. 99): The vehicle may Tank Shock even though it is not a tank.
+- **Trophy Racks** (p. 99): Any enemy unit with a model within 6" of the Raider has -1 Leadership.
 
 ### Unit equipment
 
@@ -547,5 +670,4 @@ Options:
 - **Decapitator (weapon)** (p. 41): Decapitator's weapon; see de.decapitator-blade in units-special-characters.yaml.
 - **Dais of Destruction** (p. 36): Asdrubael Vect's modified Ravager; see de.dais-of-destruction in units-special-characters.yaml.
 - **Soul Flayer** (p. 38): Kruellagh's weapon; see de.soul-flayer in units-special-characters.yaml.
-- **Wych weapons (Lelith)** (p. 39): Lelith's collection of Wych weapons; see de.lelith-wych-weapons in units-special-characters.yaml.
 

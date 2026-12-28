@@ -292,13 +292,14 @@ Options:
 Transport: wave serpent (squad of 10 or fewer).
 
 **Heavy weapon platform.** One anti-grav platform with a heavy weapon may join the squad; its price includes two Guardian crew. One crewman fires the platform, and it may move and still fire its heavy weapon; the other crewman shoots his own weapon.
+- The two crew do not count towards the squad's minimum or maximum size (Chapter Approved 2003 correction, p. 95, reprinted 2004 p. 111).
 - With one crewman dead the platform works as normal. With both dead it is useless.
 - The platform itself cannot be hit.
 - Per the Q&A, line of sight is needed from both a crewman and the weapon, and range is measured from the weapon.
 
 - A squad with a platform may not use Fleet of Foot and may not ride in a Wave Serpent or Falcon.
 - Only a squad of 10 models or fewer may take the Wave Serpent (+110 points).
-- The codex does not say whether the two crew count toward the 5-20 squad size; Chapter Approved 2004 (PDF p. 113) reprints this entry with a correction on that point.
+- Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111): the platform's two crew do not count towards the 5-20 squad size; the platform prices are unchanged. The codex as printed does not say whether they count.
 - The Warlock's weapons and power are bought from the armoury as in the Warlock Bodyguard entry.
 
 ## Fast Attack
@@ -321,6 +322,7 @@ Options:
 - The twin-linked shuriken catapults are on the bike; the rider carries the shuriken pistol.
 - Jetbikes may not use Fleet of Foot. Eldar jetbikes may always move 6" in the Assault phase (see eldar-jetbike in wargear.yaml).
 - This entry prints the Jetbike Warlock at 41 points; the Q&A rules that 36 (11 + 25 for the jetbike) is correct.
+- Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111) reprints the profile table with the Jetbike Warlock at 36 points; the other values are unchanged. The codex as printed has 41.
 - The Warlock's weapons and power are bought from the armoury as in the Warlock Bodyguard entry.
 
 ### Shining Spears (Codex Eldar 3rd ed.) (p. 13)
@@ -435,7 +437,7 @@ Options:
 **Implacable Advance.** The Wraithlord fires up to two weapons in a turn in which it moved and all of its weapons if it stood still, and it can fire heavy weapons on the move.
 
 - The bracketed Strength 10 and 3 Attacks already include the two Dreadnought close combat weapons.
-- The heavy weapon is optional in the codex ("may be armed with one"); Chapter Approved 2004 (PDF p. 113) reprints this option with a correction.
+- Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111): the Wraithlord must be armed with one of the heavy weapons, at the same prices. The codex as printed makes it optional ('may be armed with one').
 - Per the Q&A it strikes at its own Initiative, gets cover saves only from cover at least half its height, and cannot be attacked with krak grenades or melta bombs.
 - Too heavily armoured (3+) to use Fleet of Foot. May not ride in a Wave Serpent or Falcon.
 
@@ -461,7 +463,7 @@ Options:
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Guardian | 20+ | 3 | 3 | 3 | 3 | 1 | 4 | 1 | 8 | 5+ |
+| Support Weapon | 20+ | 3 | 3 | 3 | 3 | 1 | 4 | 1 | 8 | 5+ |
 
 Squad: 1-3 support weapons, each crewed by two Guardians.
 
@@ -479,6 +481,7 @@ Options:
 
 - Every weapon in a battery must be the same type.
 - Cost per weapon: 20 points for the platform and its two crew, plus the weapon (Q&A) - D-cannon 50, Vibro-cannon 60, Shadow Weaver 45.
+- Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111): the profile row is 'Support Weapon', 20 points per model, so the 20 points are per support weapon as the Q&A rules; the characteristics are unchanged. The codex as printed labels the row 'Guardian'.
 - A unit with a support weapon may not use Fleet of Foot. No Wave Serpent option.
 - The Vibro-cannon's special rules are on the missing p. 36 (unclear).
 

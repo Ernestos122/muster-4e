@@ -1,7 +1,11 @@
 # Dark Eldar: period army list, from Codex Dark Eldar (3rd edition era, 1998 first printing).
 # Numbers read from page images and checked against the p. 13 summary.
-# This printing has no Incubi Elites entry, no vehicle upgrade list and the early Wych weapons;
-# the Q&A (qa.yaml) was written against a later printing and mentions items this book does not have.
+# As printed this book has no Incubi Elites entry, no vehicle upgrade list and the early Wych weapons;
+# the Q&A (qa.yaml) was written against a later printing.
+# The official 'Codex: Dark Eldar Update' (Phil Kelly and Andy Hoare, Chapter Approved 2003 pp. 96-99, reprinted
+# in Chapter Approved 2004 pp. 116-119) is applied (plan step C35): one Archon or Archite, the Wych Lord and Wych
+# Cult, the Wyches' Dodge save and Wych weapons, new Wych, Reaver and Hellion points, Hellion rules, arcane wargear
+# and vehicle upgrades. Each changed entry says what the codex printed. Re-read from the 2003 page images.
 faction:
   id: dark-eldar
   name: Dark Eldar
@@ -23,6 +27,34 @@ missing_source:
     special_characters: [asdrubael-vect, kruellagh-the-vile, lelith-hesperax]
   contents_list: {asdrubael-vect: 36, kruellagh-the-vile: 38, lelith-hesperax: 39}
   marker: "The three entries in units-special-characters.yaml carry placeholder: true and null values."
+
+# The two ways to build an army once the Chapter Approved update is applied; the HQ choices decide which.
+# Same ids and structure as dark-eldar-2e. The builder does not read this block, army_variant, slot_by_variant
+# or limit_by_variant yet, so the same changes are also written as notes on the units concerned.
+army_variants:
+  - id: de.variant.kabal
+    name: Kabal army
+    page: 7
+    when: "The army is led by Dark Eldar Lords (Archon or Dracons)."
+    summary: The list as printed. Wyches are Elites; Warrior and Raider squads are Troops. No Wych Lords.
+    excludes_units: [dark-eldar-wych-lord, wych-retinue, lelith-hesperax]
+  - id: de.variant.wych-cult
+    name: Wych Cult army
+    page: 97
+    source: "Chapter Approved 2003 correction (p. 97, reprinted 2004); not in the codex as printed."
+    when: "The army is led by a Wych Lord (Wych Archite or Wych Dracites), or by Lelith Hesperax."
+    summary: Wyches become the core of the army and the Kabal's leaders and creations are left out.
+    slot_changes:
+      - {unit: wyches, slot: Troops}
+      - {unit: warrior-squad, slot: Elites}
+      - {unit: raider-squad, slot: Elites}
+    excludes_units: [dark-eldar-lord, dark-eldar-retinue, haemonculus, grotesques, talos, asdrubael-vect, kruellagh-the-vile, urien-rakarth, uber-grotesques, drazhar]
+    excludes_call:
+      unclear: true
+      note: "The update bars Haemonculi, Grotesques, Talos and Dark Eldar Lords, and says the p. 7 Retinue is not available to a Wych Lord. The special characters are a reading, not printed: Vect and Kruellagh count as the army's Archon (a Dark Eldar Lord), Drazhar joins a Lord's Retinue, Urien Rakarth is a master Haemonculus and his Uber Grotesques follow the Grotesque rules."
+    limit_changes:
+      - {unit: warp-beast-pack, limit: "one pack per Wych squad in the army, using no Force Organisation slot"}
+    see_also: [de.wych-cult]
 
 army_rules:
   - id: de.fleet-of-foot
@@ -64,6 +96,52 @@ army_rules:
     title: Squad weapon upgrades
     page: 5
     summary: Where a squad may give some models upgraded weapons (shredders, blasters, heavy weapons), only ordinary squad members may take them, never the squad's character.
+
+  - id: de.one-archon
+    title: One Archon or one Archite
+    page: 96
+    summary: An army may never hold more than one Archon, or one Wych Archite. Dracons and Wych Dracites are limited only by the HQ choices the mission allows.
+    army_limit: {profiles: [Archon, Wych Archite], max: 1}
+    points:
+      - A special character who counts as the army's Archon (Asdrubael Vect, Kruellagh) or Archite (Lelith) uses up this allowance.
+      - "Chapter Approved 2003 correction (p. 96, reprinted 2004). The codex as printed sets no limit on Archons."
+    see_also: [battle.force-organisation]
+
+  - id: de.wych-cult
+    title: Wych Cult
+    page: 97
+    summary: An army led by a Wych Lord is a Wych Cult army and changes the list.
+    points:
+      - Wych squads are Troops choices instead of Elites.
+      - Warrior squads and Raider squads are Elites choices instead of Troops.
+      - Haemonculi, Grotesques, Talos and Dark Eldar Lords may not be used.
+      - It may take as many Warp Beast packs as it has Wych squads; they use no Force Organisation slot.
+      - "Chapter Approved 2003 correction (p. 97, reprinted 2004); not in the codex as printed. The builder does not apply the slot changes yet (see army_variants)."
+    see_also: [battle.force-organisation]
+
+  - id: de.dodge
+    title: Dodge
+    page: "96-97"
+    summary: Wyches and Wych Lords have a 4+ invulnerable save while fighting in an assault. Against shooting they only have their 6+ armour save.
+    applies_to: [wyches, wych-retinue, dark-eldar-wych-lord]
+    points:
+      - Only Wych squad members and Wych Lords have it. A Wych Lord riding a Reaver jetbike or a Hellion skyboard does not.
+      - "Chapter Approved 2003 correction (pp. 96-97, reprinted 2004); not in the codex as printed."
+    see_also: [shooting.invulnerable-saves, assault.saves]
+
+  - id: de.wych-weapons
+    title: Wych Weapons
+    page: 96
+    summary: One rule now covers every Wych gladiatorial weapon. A squad that pays for Wych weapons is treated as having them spread through the squad; which models actually show them does not matter, as long as a few do.
+    applies_to: [wyches, wych-retinue, dark-eldar-wych-lord, lelith-hesperax]
+    points:
+      - No model fighting the Wyches in close combat counts the bonus attack for an additional close combat weapon.
+      - Enemies whose unmodified Strength is below 6 halve their Weapon Skill, rounding up, for attacks made against the Wyches. Enemies of Strength 6 or more are not affected.
+      - Models with Wych weapons still count as carrying a splinter pistol and close combat weapon for their own attacks, or the shredder or blaster they took.
+      - A Wych Lord always has Wych weapons, at no cost (p. 97).
+      - Per the Q&A, enemies who hit on a fixed roll whatever the Weapon Skills are not affected, and only the models actually attacking the Wyches are halved.
+      - "Chapter Approved 2003 correction (p. 96, reprinted 2004): the effects on codex p. 9 are no longer used. The codex as printed has three free combinations with their own rules (see wargear.yaml, wych_weapons)."
+    see_also: [assault.two-weapons, assault.to-hit]
 
   - id: de.combat-drugs
     title: Combat Drugs (squads)

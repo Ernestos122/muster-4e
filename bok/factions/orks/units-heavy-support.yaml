@@ -35,6 +35,7 @@ units:
         title: Hits on the Battery
         summary: "Hits on a battery are randomised with a D6: 1-4 hits the krew, 5-6 hits a big gun. Gunz count as vehicles with armour 10 and are destroyed by any glancing or penetrating hit."
         points:
+          - "For Morale checks count the krew only, not krew and gunz. Chapter Approved 2003 correction (p. 93, reprinted 2004); the codex as printed does not say."
           - The 4th edition Artillery rules say the same thing and cover moving, firing and close combat as well.
         see_also: [unit-types.artillery]
 
@@ -77,7 +78,7 @@ units:
         title: Looted Weapons
         summary: A to-hit roll of 1 with a looted weapon scores a hit on the Lootas' own unit instead of the target, and the opponent rolls to wound.
         points:
-          - A template weapon scores a single hit this way; the template is not placed.
+          - "A blast marker weapon scores a single hit this way; the marker is not placed. Chapter Approved 2003 correction (p. 93, reprinted 2004). The codex as printed says template weapons."
           - The Ork player allocates the wounds, and not necessarily to the model that fired.
 
   - id: ork-dreadnought
@@ -134,7 +135,7 @@ units:
     rules: [vehicles.transports, vehicles.open-topped]
     notes:
       - The Battlewagon is a Heavy Support choice in its own right, not a dedicated transport.
-      - Bolt-on big shootas are fired by the mob on board and follow the wartrukk bolt-on rules (Q&A).
+      - "Bolt-on big shootas are fired by the mob on board and follow the bolt-on big shoota rules (p. 37). The Q&A ruled this; the Chapter Approved 2003 correction (p. 92, reprinted 2004) adds the page reference here and names Battlewagons in the p. 37 rule."
       - A big gun on a Battlewagon is fired by the vehicle's own crew, and a zzap gun that rolls 11 or 12 simply fails to fire (Q&A).
 
   - id: looted-vehicle
@@ -172,7 +173,8 @@ units:
       - Cost, armour and weapons are those of the vehicle's entry in its own army list; only its Ballistic Skill changes, to 2.
       - However many vehicles are taken, they use a single Heavy Support choice.
       - A vehicle's worth includes its upgrades, so an upgraded Rhino over 50 points must be taken alone (Q&A).
-      - Only Ork vehicle upgrades may be fitted. Options listed in the parent entry, such as a Basilisk's indirect fire, are allowed (Q&A).
+      - "Only Ork vehicle upgrades may be fitted. Chapter Approved 2003 correction (p. 93, reprinted 2004): 'may only use Ork vehicle upgrades', as the Q&A ruled; the codex as printed says 'may use'."
+      - Options listed in the parent entry, such as a Basilisk's indirect fire, are allowed (Q&A).
       - Looted transports carry Orks, but one mob may not be split across several vehicles (Q&A).
       - The book points at the vehicle lists of the 3rd edition rulebook; under 4th edition the matching codex entries stand in.
       - The model must be converted or painted as an Ork vehicle.

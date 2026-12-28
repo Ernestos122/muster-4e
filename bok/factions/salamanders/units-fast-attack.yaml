@@ -31,9 +31,9 @@ units:
     replaces_parent_unit: [bike-squadron, attack-bike-squadron]
     unit_type: bike
     profiles:
-      - {name: Salamander Biker, points: 40, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
+      - {name: Salamander Biker, points: 35, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 3, A: 1, Ld: 8, Sv: "3+"}
       - {name: Veteran Sergeant, points: "+15", upgrade_cost: 15, upgrade_only: true, upgrade_of: Sergeant, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 3, A: 2, Ld: 9, Sv: "3+"}
-      - {name: Attack Bike, points: 55, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 3, A: 2, Ld: 8, Sv: "2+"}
+      - {name: Attack Bike, points: 50, WS: 4, BS: 4, S: 4, T: "4 (5)", W: 1, I: 3, A: 2, Ld: 8, Sv: "2+"}
     size: {min: 3, max: 5, text: "Salamanders Sergeant and 2-4 Salamanders Space Marines on bikes, plus an optional Attack Bike"}
     equipment: [twin-linked-bolters, bolt-pistol]
     options:
@@ -41,13 +41,14 @@ units:
         kind: add
         who: {models: 2}
         choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
-      - {id: sergeant-ccw, kind: add, who: {named: Sergeant}, takes: [close-combat-weapon], points: 1}
+      - {id: sergeant-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolt-pistol], takes: [close-combat-weapon], points: 0}
       - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 15, unlocks: armoury}
-      - {id: attack-bike, kind: add_model, who: {models: 1}, profile: Attack Bike, points: 55, equipment: [multi-melta]}
+      - {id: attack-bike, kind: add_model, who: {models: 1}, profile: Attack Bike, points: 50, equipment: [multi-melta]}
     rules: [usr.and-they-shall-know-no-fear, unit-types.bikes, sal.sturdy, sal.self-reliant, sal.never-give-up, sm3.veteran-sergeants, sm3.squad-weapons]
     notes:
+      - "Chapter Approved 2003 correction (p. 91, reprinted 2004), which reprints the entry: Salamander Biker 35 points, Attack Bike with multi-melta +50, and the Sergeant may exchange his bolt pistol for a close combat weapon for free. The codex as printed has the Biker at 40, the Attack Bike at 55 and adds the close combat weapon for +1. The reprint keeps the flamer at +3 (the parent's bike squadron is corrected to +6)."
       - The Sergeant uses the Salamander Biker profile and price until upgraded.
-      - The Attack Bike comes with a multi-melta for its 55 points; no heavy bolter version is printed. It is printed with 1 Wound and a 2+ save, like the parent's Attack Bike.
+      - The Attack Bike comes with a multi-melta for its 50 points; no heavy bolter version is printed. It is printed with 1 Wound and a 2+ save, like the parent's Attack Bike.
       - The special weapons are printed as "may be armed with"; the book does not say they replace the bolt pistol.
       - This is the army's only source of an Attack Bike; the parent's Attack Bike squadron is not in the list.
       - Bikes cannot land by drop pod (parent Q&A).

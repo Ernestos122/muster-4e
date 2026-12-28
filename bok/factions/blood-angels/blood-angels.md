@@ -39,7 +39,7 @@ A period army list for play under the 4th edition rules. Source: codex-blood-ang
 - A named character with an Honour Guard is not an independent character while accompanied by it.
 
 **Over-charged engines** (p. 17). Every Blood Angels Rhino and Razorback has these. At the end of its move the vehicle may try for extra speed by taking a Difficult Terrain test; if it passes it moves up to a further 6".
-- The extra move is straight ahead (Q&A).
+- The extra move is straight ahead. Chapter Approved 2003 correction (p. 94, reprinted 2004), which writes the Q&A ruling into the rule; the codex as printed says only 'forward'.
 - Passengers may still disembark from a Rhino or Razorback that has travelled more than 12" this way.
 - A vehicle that uses the engines may not shoot that turn.
 - A dozer blade's re-roll may be used on the test if the vehicle is otherwise eligible; the Q&A suggests agreeing a house rule against it.
@@ -149,6 +149,7 @@ Options:
 - No roll against weapons that cause Instant Death.
 - No roll against close combat weapons that allow no armour save, such as power weapons, power fists and Dreadnought close combat weapons.
 
+- Chapter Approved 2003 correction (p. 94, reprinted 2004): if the army has one or more Chaplains, they, their accompanying Death Company models and any other Death Company models form a single squad (the Q&A ruled the same). The codex as printed says only that any additional Death Company join the Chaplain's squad. Squad, weapons and options are reprinted unchanged.
 - Fearless as printed is wider than the 4th edition rule: the unit passes every Leadership test it has to take, not only Morale checks, and ignores anything that would make it fall back automatically. A character who joins shares this, but still takes Psychic tests (Q&A). The 4th edition rule is the definitive one.
 - Choose jump packs or the Rhino before each game, after generating the unit. Only one Rhino is ever given; models that do not fit in it are lost (Q&A).
 - The free Rhino is a Blood Angels Rhino with over-charged engines.
@@ -278,7 +279,7 @@ Options:
 - Sergeant: becomes Veteran Sergeant with terminator honours (+12 pts)
 - Whole squad: add terminator honours (+10 pts per model). requires option veteran-sergeant
 
-- The squad text says it has a Veteran Sergeant, but the Q&A rules that it comes with an ordinary Sergeant who must pay the +12 to become a Veteran Sergeant and gain wargear.
+- Chapter Approved 2003 correction (p. 94, reprinted 2004): the squad is one Sergeant and four to nine Veteran Space Marines, so the Sergeant must pay the +12 to become a Veteran Sergeant and gain wargear (the Q&A ruled the same). The codex as printed has one Veteran Sergeant.
 - The ordinary Sergeant has no printed profile of his own; he uses the Veteran Space Marine line.
 - The jump packs are included in the cost and let the squad Deep Strike where the mission allows it.
 - No transport or drop pod option is printed.

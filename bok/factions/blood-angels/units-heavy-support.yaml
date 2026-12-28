@@ -14,7 +14,7 @@ units:
         kind: add
         choices: [{items: [heavy-bolter, heavy-bolter], points: 10}, {items: [heavy-flamer, heavy-flamer], points: 10}]
         printed: "+10 pts each"
-        errata: "Q&A v1.0: the +10 buys the pair of sponsons, not each one"
+        errata: "Q&A v1.0: the +10 buys the pair of sponsons, not each one. Chapter Approved 2003 correction (p. 94, reprinted 2004) prints +10 pts per pair"
       - {id: vehicle-upgrades, kind: armoury, list: vehicle_upgrades, allowed: [dozer-blade, extra-armour, hunter-killer-missile, pintle-storm-bolter, searchlight, smoke-launchers]}
     notes:
       - The assault cannon is turret-mounted. Both sponsons carry the same weapon.

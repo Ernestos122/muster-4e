@@ -5,7 +5,7 @@ units:
     name: Catachan Devils Squad
     slot: Elites
     limit: "0-1"
-    limit_note: "With Straken in the army the squads may be taken as Troops instead, and the Q&A lifts the 0-1 limit (cat.catachan-devil-force)."
+    limit_note: "With Straken in the army the squads may be taken as Troops instead, and the Q&A and the Chapter Approved 2003 correction (p. 94) lift the 0-1 limit (cat.catachan-devil-force)."
     page: 4
     unit_type: infantry
     profiles:

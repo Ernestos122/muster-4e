@@ -32,6 +32,7 @@ units:
     profiles:
       - {name: Spiritseer, points: 8, points_is_upgrade: true, upgrade_of: Warlock, upgrade_of_unit: warlock-bodyguard, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 10, Sv: "4+"}
     size: {min: 1, max: 1}
+    requires: {attached_to: wraithguard}
     equipment: [rune-armour]
     options:
       - id: weapons
@@ -44,16 +45,18 @@ units:
     rules: [characters.types, characters.psychic-powers, eld.fleet-of-foot, cwe.spiritseer-character, cwe.ghostvoice]
     unit_rules:
       - id: cwe.spiritseer-character
-        title: Independent Character (Spiritseer)
+        title: Character (Spiritseer)
         page: 5
-        summary: Unlike a Warlock, a Spiritseer is a full independent character. He need not be assigned to a squad and may act alone or join units under the normal character rules.
-        see_also: [characters.types, characters.joining, eld.warlocks]
+        summary: A Spiritseer is a character, but he must be assigned to a Wraithguard squad, taking the place of the Warlock option in that squad's entry. No unit may have more than one Spiritseer or Warlock.
+        source: "Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111). The codex as printed makes him a full independent character who need not join a squad."
+        see_also: [characters.types, eld.warlocks]
       - id: cwe.ghostvoice
         title: Ghostvoice
         page: 5
         summary: A Wraithguard unit with at least one model within 6" of a Spiritseer does not roll for Wraithsight, exactly as if a Warlock were leading it.
         see_also: [eld.wraithsight]
     notes:
+      - "Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111): a character who must join a Wraithguard squad in place of its Warlock, with no more than one Spiritseer or Warlock in a unit. The codex as printed makes him an independent character. The correction repeats the Warlock Powers, Rune Armour and Ghostvoice paragraphs unchanged."
       - "Cost: 11 (parent Warlock) + 8 = 19 points before weapons and power."
       - The profile is a Warlock's with Leadership 10 instead of 8.
       - The weapon list and prices are the same as the parent armoury's weapon list.
@@ -254,6 +257,7 @@ units:
     notes:
       - "As printed, the 90 points are less than the same five models at the per-model prices in the same table (2 x 40 + 3 x 11 = 113). 90 appears in both the heading and the Squad line, so it is recorded as printed."
       - The Farseers are part of the unit, not independent characters.
+      - "Eldrad Ulthran, if taken, counts as an additional HQ choice as normal, but must join the Seer Council and stay with it for the whole game. Chapter Approved 2003 correction (p. 95, reprinted 2004 p. 111), added to the sidebar of p. 23; the codex as printed is silent on this."
       - "Parent Q&A: a Warlock may take runes of witnessing (to help with powers such as Augment)."
       - "Parent Q&A: for missions that target the HQ leader, the Farseers are the leader and all of them must be killed."
       - The parent's limit of five Warlocks per Farseer is not repeated here; this entry allows any number.

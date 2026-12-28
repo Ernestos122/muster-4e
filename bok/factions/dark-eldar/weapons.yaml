@@ -1,6 +1,7 @@
 # Dark Eldar ranged weapons (Codex Dark Eldar summary, p. 13, checked against the wargear entries on pp. 14-15).
 # All profiles read from the page images. The summary stars the weapons with extra rules; those rules are in wargear.yaml.
 # (The summary's footnote points at the rulebook's wargear section; the rules are in this codex's own wargear section.)
+# The xenospasm and horrorfex come from the Chapter Approved 2003 update (pp. 98-99, reprinted 2004), read from the page image.
 page: 13
 ranged:
   - {id: splinter-pistol, name: Splinter pistol, range: 12, S: 3, AP: 5, type: Pistol}
@@ -20,10 +21,12 @@ ranged:
   - {id: destructor, name: Destructor, range: Template, S: 4, AP: D6, type: Assault 1, traits: [weapons.template], special: true, wargear_page: 14, rule: "Roll a D6 for each model hit: the result is the AP of that hit."}
   - {id: stinger, name: Stinger, range: 12, S: "n/a", AP: 6, type: Assault 1, special: true, wargear_page: 15, rule: "Always wounds on 2+; a slain victim explodes as a blast. Strength 1 against vehicles."}
   - {id: terrorfex, name: Terrorfex, range: 12, S: "n/a", AP: "n/a", type: Assault 1, traits: [weapons.blast], special: true, wargear_page: 15, rule: "No wounds: a unit that is hit takes a modified Leadership test or is pinned."}
+  - {id: xenospasm, name: Xenospasm, range: 12, S: 3, AP: 3, type: Assault 1, traits: [weapons.blast, weapons.pinning], special: true, wargear_page: 98, rule: "Arcane wargear. Any non-Dark Eldar unit with models under the marker takes a Pinning test at -1 per model hit.", note: "Chapter Approved 2003 p. 98; not in the codex as printed."}
+  - {id: horrorfex, name: Horrorfex, range: 18, S: "n/a", AP: "n/a", type: Assault 1, traits: [weapons.blast], special: true, wargear_page: 99, rule: "Vehicle upgrade. A terrorfex with 18\" range, fired in place of one of the vehicle's other weapons.", note: "Chapter Approved 2003 p. 99; the entry gives only the range and says it otherwise works as a terrorfex."}
   - {id: talos-sting, name: Talos sting, range: 24, S: 4, AP: 5, type: Assault 6, page: 12, rule: de.wildfire, note: "Not in the p. 13 summary; profile from the Talos entry."}
 ordnance: []
 built_in:              # items that shoot with another weapon's profile
-  - {id: hellglaive, fires_as: splinter-rifle, wargear_page: 14, note: "Shoots or fights in a turn, never both."}
+  - {id: hellglaive, fires_as: splinter-rifle, wargear_page: 14, note: "Keeps its +1 Strength on the charge even if fired that turn (Chapter Approved 2003 p. 97); the codex as printed says shoot or fight, never both."}
   - {id: tormentor-helm, fires_as: splinter-pistol, wargear_page: 15}
 close_combat:          # "core" names a row of the rulebook table assault.special-attacks; codex effects are in wargear.yaml
   - {id: close-combat-weapon, core: "Close combat weapon"}
@@ -33,9 +36,7 @@ close_combat:          # "core" names a row of the rulebook table assault.specia
   - {id: scissorhand, core: "Poisoned", note: "Wounds on 2+ and +1 Attack; Haemonculi only; see wargear.yaml"}
   - {id: punisher, core: "Power weapon", note: "+1 Strength, two-handed; see wargear.yaml"}
   - {id: hellglaive, core: "Close combat weapon", note: "+1 Strength in the first round after charging, two-handed; see wargear.yaml"}
-  - {id: shardnet-and-impaler, core: null, note: "Wych weapon; see wargear.yaml"}
-  - {id: hydraknives, core: null, note: "Wych weapon; see wargear.yaml"}
-  - {id: razorsnare-and-falchion, core: null, note: "Wych weapon; see wargear.yaml"}
+  - {id: wych-weapons, core: null, note: "Enemies lose their additional close combat weapon and, below Strength 6, halve their WS; rule de.wych-weapons in faction.yaml. Replaces the three p. 9 combinations (Chapter Approved 2003 p. 96)"}
   - {id: talos-claws, core: null, note: "D6 Attacks, no armour saves; rule de.talos-claws in units-heavy-support.yaml"}
   - {id: disemboweller-blades, core: "Power weapon", note: "Drazhar only; two wound rolls per hit; rule de.disemboweller-blades"}
   - {id: decapitator-blade, core: "Power weapon", note: "Decapitator only; to-hit rolls of 6 strike at double Strength; rule de.decapitator-blade"}

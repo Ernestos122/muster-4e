@@ -18,5 +18,5 @@ wargear: []                        # none added
 vehicle_upgrades: []               # none added; the Crusader's built-in equipment is in wargear.yaml
 
 notes:
-  - Veteran Sergeants do not exist in this army, so the only models with Armoury access are the Marshal, the Chaplain, Terminator Sergeants and the Command squad's Apothecary, Techmarine and Standard Bearer.
+  - "The only Veteran Sergeant in this army is the Command squad's (Chapter Approved 2003 correction, p. 90), so the only models with Armoury access are the Marshal, the Chaplain, Terminator Sergeants and the Command squad's Veteran Sergeant, Apothecary, Techmarine and Standard Bearer."
   - The Emperor's Champion cannot buy anything.

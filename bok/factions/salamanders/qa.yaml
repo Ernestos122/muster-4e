@@ -4,7 +4,7 @@
 - applies_to: salamanders-tactical-squad
   question: Is the flamer in the Tactical squad's first weapon list a mistake for a heavy flamer?
   ruling: No. It is an ordinary flamer. The squad may give up its heavy weapon slot for a second flamer at 10 points, the higher price reflecting how much better two flamers are than one.
-  note: Encoded as printed in units-troops.yaml (option heavy-weapon).
+  note: "The flamer stays in units-troops.yaml (option heavy-weapon), but at +6: Chapter Approved 2003 (p. 91, reprinted 2004) corrects the price, which overrides the 10 points given here."
 - applies_to: [iron-halo, chaplain-xavier]
   question: If a special character carries an item limited to one per army, does that use up the army's allowance?
   ruling: Yes. The ruling was given for the Black Templars' Emperor's Champion and his Iron Halo - his is the army's only one.
