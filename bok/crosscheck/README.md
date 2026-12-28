@@ -17,5 +17,19 @@ Armour and homebrew entries, which are ignored). One page per entry, and the
 fetch service allows roughly one page at a time, so a full list takes a while.
 
 Status per unit: match | differs-book-confirmed | differs-book-wrong | not-in-source | todo
-Result so far (2026-12-22): 30 entries compared, 27 match, 3 differ, and in all
-three the scan confirms the BOK value (the outside data was wrong).
+Result of the first pass (2026-12-22, New Recruit, by hand): 30 entries compared,
+27 match, 3 differ, and in all three the scan confirms the BOK value.
+
+Second pass (2026-12-28): the BattleScribe 3rd edition data files
+(github.com/ksnyder1986/Warhammer-40k-3rd-Edition), compared by
+`tools/crosscheck_bs.py` against 40 lists. `battlescribe-3e.yaml` holds which
+catalogue goes with which list, the counts, and how each difference was settled.
+692 profiles compared, 87 differ: every one re-read in the scan favours the BOK
+value or is not a real difference (an upgrade cost against a model total, a
+later printing, a reused profile). Two cannot be settled without a scan this
+laptop lacks (`crosscheck-no-scan` in `missing.yaml`). 166 profiles could not be
+paired by name and are not compared. The 4th edition codexes, Tau Empire (2005)
+and the rulebook lists have no outside data here.
+
+Rerun after changing a list: `python3 tools/crosscheck_bs.py <clone>`. It exits 1
+when a difference has no entry under `resolved`; settle it from the scan first.

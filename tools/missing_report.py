@@ -40,7 +40,7 @@ L+=['## At a glance','','| | Count |','|---|---|',
     f"| Questions for you to decide | {len(reg.get('decisions',[]))} (covering {len(kinds['decision'])} entries) |",
     f"| Entries that only need a book already in the library | {len(kinds['in_library'])+len(reg['not_yet_extracted'])} |",
     f"| Judgement calls to confirm | {len(calls)} |",
-    f"| Lists cross-checked against outside data | {len(xc)} started of {nlists} |",'']
+    f"| Lists cross-checked against outside data | {len({d['list'] for d in xc if 'list' in d}|{k for d in xc for k in d.get('results',{})})} of {nlists} |",'']
 L+=['## What only you can supply','']
 L+=[f"{i}. **Rescan or photograph {p['book']} {p['pages']}**: {p['what']}. {p['effect']}." for i,p in enumerate(open_pages,1)]
 n=len(open_pages)
@@ -52,9 +52,14 @@ L+=['']
 L+=['## Decisions for you','','| Question | Value in use until you say otherwise |','|---|---|']+[f"| {d['question']} | {d['in_use']} |" for d in reg.get('decisions',[])]+['']
 L+=['## Resolved in this update','','| What | How |','|---|---|']+[f"| {r['what']} | {r['how']} |" for r in reg.get('resolved',[])]+['']
 L+=['## Cross-check against outside data','','The books are the main source; a difference is settled by re-reading the scan. Details in `crosscheck/`.','','| List | Compared | Match | Differ | Settled for the book | Still to compare |','|---|---|---|---|---|---|']
+covered=set()
 for d in xc:
-    s=d['summary']; L.append(f"| {d['list']} | {s['compared']} | {s['match']} | {s['differ']} | {s['book_confirmed']} | {s['todo']} |")
-L+=[f"| {nlists-len(xc)} other lists | 0 | | | | all |",'']
+    if 'results' in d:   # crosscheck_bs.py: one row per list; 'still to compare' is profiles it could not pair by name
+        for lid,s in d['results'].items():
+            covered.add(lid); L.append(f"| {lid} (BattleScribe) | {s['compared']} | {s['compared']-s['differ']} | {s['differ']} | {s['settled']} | {s['not_matched']} profiles |")
+        continue
+    covered.add(d['list']); s=d['summary']; L.append(f"| {d['list']} | {s['compared']} | {s['match']} | {s['differ']} | {s['book_confirmed']} | {s['todo']} |")
+L+=[f"| {nlists-len(covered)} other lists | 0 | | | | all |",'']
 L+=['## To recheck','','| What | Effect | Plan step |','|---|---|---|']+[f"| {p['what']} | {p['effect']} | {p['plan_unit']} |" for p in reg.get('to_recheck',[])]+['']
 L+=['## In the library but not yet extracted','','| Where | What | Plan step |','|---|---|---|']+[f"| {p['where']} | {p['what']} | {p['plan_unit']} |" for p in reg['not_yet_extracted']]+[f"| {p['in_library']} | {p['label']} ({p['fac']}) | {p['plan'] or ''} |" for p in kinds['in_library']]+['']
 L+=['## Outside sources searched','','| Source | What it has | Covers | How to use it | Status |','|---|---|---|---|---|']+[f"| {p['where']} | {p['what']} | {p['covers']} | {p['use']} | {p['status']} |" for p in reg.get('outside_sources',[])]+['']

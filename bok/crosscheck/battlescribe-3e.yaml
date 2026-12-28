@@ -1,0 +1,197 @@
+# Second look at the period lists against the community BattleScribe data for 3rd edition.
+# Run: python3 tools/crosscheck_bs.py <clone>. The books are the source: every difference below was settled by
+# re-reading the page image, and in every case so far the printed value is the one BOK already had.
+source: 'BattleScribe data "Warhammer 40k 3rd Edition", github.com/ksnyder1986/Warhammer-40k-3rd-Edition, commit cc1eaa2 (2026-11-10)'
+checked: 2026-12-28
+not_compared:
+  tau-empire: "BOK has Codex Tau Empire (2005); the data has only Tau (2001), a different book."
+  4th edition codexes: "No 4th edition data was found (searched GitHub 2026-12-28): space-marines, eldar-4e, orks-4e, tyranids-4e, chaos-space-marines-4e, chaos-daemons-4e, dark-angels-4e, black-templars-4e, blood-angels-4e."
+  rulebook lists: "The 3rd edition rulebook lists (*-rb3) have no catalogue of their own."
+  others: "dark-angels-update, eldar-rb3, craftworld-eldar, dark-eldar (1st printing), genestealer-invasion-force, feral-orks and feral-orks-ca2003, kroot-mercenaries-ca2003, deathwatch-ca2003, necrons-ca2002: no matching catalogue."
+lists:   # BOK list: catalogue file
+  space-marines-3e: Space Marines (1999).cat
+  space-wolves: Space Wolves (2000).cat
+  blood-angels: Blood Angels (1998).cat
+  dark-angels: Dark Angels (1999).cat
+  eldar: Eldar (2000).cat
+  daemonhunters: Daemon Hunters (2003).cat
+  witch-hunters: Witch Hunters (2003).cat
+  assassins: Codex Assassins (1999).cat
+  imperial-guard: Imperial Guard (2003).cat
+  imperial-guard-3e: Imperial Guard (1999).cat
+  chaos-space-marines: Chaos Space Marines (2002).cat
+  chaos-space-marines-3e: Chaos Space Marines (1999).cat
+  orks: Orks (1999).cat
+  tyranids: Tyranids (2001).cat
+  necrons: Necrons (2002).cat
+  dark-eldar-2e: Dark Eldar (2001).cat
+  black-templars: Black Templars (2000).cat
+  salamanders: Salamanders (2000).cat
+  steel-legion: Steel Legion Mechanised Infantry (2000).cat
+  speed-freeks: Speed Freeks (Armageddon 2000).cat
+  thirteenth-company: Space Wolves 13th Company (2003).cat
+  cadian-shock-troops: Cadian Shock Troops (2003).cat
+  lost-and-the-damned: Lost and the Damned (Eye of Terror 2003).cat
+  ulthwe-strike-force: Ulthwe Strike Force (Eye of Terror 2003).cat
+  catachans: Catachan (2000).cat
+  feral-orks-ca2004: Feral Orks (Chapter Approved 2004).cat
+  harlequins: Harlequins (2000).cat
+  genestealer-cult: Genestealer Cults (Citadel Journal 40).cat
+  sisters-of-battle-ca2002: Sisters of Battle (Chapter Approved 2001).cat
+  armoured-company-ca2002: Armoured Company (2001).cat
+  armoured-company-ca2004: Imperial Guard Armoured Company (2004).cat
+  kroot-mercenaries-ca2004: Kroot Mercenaries (Chapter Approved 2004).cat
+  armageddon-ork-hunters: Armageddon Ork Hunters (2003).cat
+  death-korps-of-krieg-ca2003: Death Korps of Krieg (2003).cat
+  savlar-chem-dogs: Salvar Chem-Dogs (2003).cat
+  elysian-drop-troops-ca2003: Elysian Drop Troops (2003).cat
+  cityfight-guard-ca2003: Cityfighting Imperial Guard (2003).cat
+  tanith-first-and-only: Tanith First and Only (2003).cat
+  tyranid-seeding-swarm-ca2003: Tyranid Seeding Swarm (Chapter Approved 2003).cat
+  cursed-founding: Cursed Foundings (Chapter Approved 2004).cat
+results:   # counts from tools/crosscheck_bs.py on 2026-12-28; 'settled' counts every difference with an entry under resolved, and two of those entries say a scan is still needed
+  space-marines-3e: {units: 31, found: 31, compared: 40, differ: 0, settled: 0, not_matched: 4}
+  space-wolves: {units: 18, found: 15, compared: 21, differ: 5, settled: 5, not_matched: 0}
+  blood-angels: {units: 20, found: 14, compared: 15, differ: 1, settled: 1, not_matched: 2}
+  dark-angels: {units: 20, found: 10, compared: 11, differ: 6, settled: 6, not_matched: 1}
+  eldar: {units: 23, found: 23, compared: 23, differ: 0, settled: 0, not_matched: 12}
+  daemonhunters: {units: 21, found: 16, compared: 20, differ: 1, settled: 1, not_matched: 4}
+  witch-hunters: {units: 24, found: 20, compared: 20, differ: 1, settled: 1, not_matched: 12}
+  assassins: {units: 4, found: 0, compared: 0, differ: 0, settled: 0, not_matched: 0}
+  imperial-guard: {units: 30, found: 27, compared: 37, differ: 5, settled: 5, not_matched: 9}
+  imperial-guard-3e: {units: 26, found: 23, compared: 33, differ: 3, settled: 3, not_matched: 3}
+  chaos-space-marines: {units: 30, found: 27, compared: 33, differ: 0, settled: 0, not_matched: 8}
+  chaos-space-marines-3e: {units: 40, found: 33, compared: 38, differ: 4, settled: 4, not_matched: 5}
+  orks: {units: 27, found: 23, compared: 10, differ: 0, settled: 0, not_matched: 29}
+  tyranids: {units: 15, found: 14, compared: 15, differ: 0, settled: 0, not_matched: 0}
+  necrons: {units: 13, found: 13, compared: 12, differ: 0, settled: 0, not_matched: 1}
+  dark-eldar-2e: {units: 24, found: 20, compared: 28, differ: 7, settled: 7, not_matched: 0}
+  black-templars: {units: 9, found: 8, compared: 10, differ: 0, settled: 0, not_matched: 1}
+  salamanders: {units: 13, found: 13, compared: 14, differ: 10, settled: 10, not_matched: 5}
+  steel-legion: {units: 14, found: 10, compared: 18, differ: 2, settled: 2, not_matched: 3}
+  speed-freeks: {units: 20, found: 18, compared: 9, differ: 2, settled: 2, not_matched: 19}
+  thirteenth-company: {units: 9, found: 8, compared: 9, differ: 2, settled: 2, not_matched: 4}
+  cadian-shock-troops: {units: 9, found: 8, compared: 13, differ: 2, settled: 2, not_matched: 3}
+  lost-and-the-damned: {units: 13, found: 13, compared: 15, differ: 1, settled: 1, not_matched: 2}
+  ulthwe-strike-force: {units: 15, found: 15, compared: 17, differ: 0, settled: 0, not_matched: 9}
+  catachans: {units: 14, found: 13, compared: 20, differ: 2, settled: 2, not_matched: 1}
+  feral-orks-ca2004: {units: 16, found: 15, compared: 21, differ: 3, settled: 3, not_matched: 8}
+  harlequins: {units: 7, found: 6, compared: 7, differ: 1, settled: 1, not_matched: 0}
+  genestealer-cult: {units: 21, found: 19, compared: 27, differ: 1, settled: 1, not_matched: 2}
+  sisters-of-battle-ca2002: {units: 14, found: 14, compared: 22, differ: 1, settled: 1, not_matched: 3}
+  armoured-company-ca2002: {units: 23, found: 21, compared: 22, differ: 5, settled: 5, not_matched: 5}
+  armoured-company-ca2004: {units: 20, found: 16, compared: 15, differ: 1, settled: 1, not_matched: 4}
+  kroot-mercenaries-ca2004: {units: 10, found: 9, compared: 20, differ: 14, settled: 14, not_matched: 1}
+  armageddon-ork-hunters: {units: 10, found: 3, compared: 3, differ: 1, settled: 1, not_matched: 0}
+  death-korps-of-krieg-ca2003: {units: 2, found: 2, compared: 3, differ: 0, settled: 0, not_matched: 0}
+  savlar-chem-dogs: {units: 7, found: 5, compared: 9, differ: 0, settled: 0, not_matched: 0}
+  elysian-drop-troops-ca2003: {units: 8, found: 6, compared: 9, differ: 3, settled: 3, not_matched: 3}
+  cityfight-guard-ca2003: {units: 11, found: 11, compared: 16, differ: 2, settled: 2, not_matched: 1}
+  tanith-first-and-only: {units: 5, found: 3, compared: 6, differ: 1, settled: 1, not_matched: 1}
+  tyranid-seeding-swarm-ca2003: {units: 9, found: 8, compared: 8, differ: 0, settled: 0, not_matched: 0}
+  cursed-founding: {units: 18, found: 17, compared: 23, differ: 0, settled: 0, not_matched: 1}
+resolved:   # list: {unit: how it was settled}. Pages are printed page numbers.
+  space-wolves:
+    long-fangs: "Scan p. 12 prints Ld 9 for Long Fang and Pack Leader; the outside file reuses the Grey Hunter line (2026-12-22)."
+    leman-russ-exterminator: "Scan p. 12 prints BS 4, crew Space Wolves (2026-12-22)."
+    dreadnought: "The book prints no Dreadnought ('see Codex Space Marines'); BOK uses the parent entry by decision, see the unit notes."
+    ulrik-the-slayer: "Not settled: Fenrisian Wolf 10 against 12 outside. Codex Space Wolves (3rd) has no local scan; BOK keeps the extracted 10."
+  blood-angels:
+    dreadnought: "The book refers to Codex Space Marines; BOK uses the parent entry by decision, see the unit notes."
+  dark-angels:
+    asmodai: "Scan p. 20 prints A 4, Sv 3+."
+    dark-angels-librarian: "The outside file uses the Chapter Approved update price (80), which BOK keeps as the list dark-angels-update; the codex prints 85."
+    deathwing-terminator-squad: "Update price (47) outside; the codex prints 52; the update is the list dark-angels-update."
+    ravenwing-bike-squadron: "Scan p. 8 prints Biker 45 (the update's 40 is in dark-angels-update) and Attack Bike +75."
+    ravenwing-attack-bike-squadron: "Scan p. 8 prints the Attack Bike at +75."
+  daemonhunters:
+    inquisitorial-stormtroopers: "Scan p. 29 prints the Veteran with A 2."
+  witch-hunters:
+    inquisitorial-storm-troopers: "Scan p. 34 prints the Veteran with A 2."
+  imperial-guard:
+    command-platoon: "Scan p. 38 prints the Command squad Veteran at +6, BS 3, A 2; the outside file uses the Hardened Veteran line (BS 4, A 1)."
+    infantry-platoon: "Same Command squad Veteran as p. 38 (BS 3, A 2); the outside file uses the Hardened Veteran line."
+    heavy-weapons-platoon: "Same Command squad Veteran as p. 38 (BS 3, A 2); the outside file uses the Hardened Veteran line."
+    hardened-veterans: "Outside cost is for a Veteran heavy weapon team with its weapon; not comparable."
+    techpriest-enginseers: "Outside cost is for a Gun Servitor with a multi-melta; not comparable."
+  imperial-guard-3e:
+    hardened-veterans: "Scan p. 14 prints the Veteran Sergeant at BS 4."
+    storm-troopers: "Scan p. 15 prints the Veteran Sergeant at BS 4, Sv 4+."
+    hellhound: "Scan p. 18 prints side armour 10; 12 is the later value."
+  steel-legion:
+    hardened-veterans: "The printed Codex Imperial Guard 1999 line (p. 14, BS 4)."
+    storm-troopers: "The printed Codex Imperial Guard 1999 line (p. 15, BS 4, Sv 4+)."
+  chaos-space-marines-3e:
+    daemon-prince: "Scan p. 8 prints 85 points and BS 0."
+    horrors: "Scan p. 13 prints Daemon S 4; only Khorne packs add +1 Strength."
+    thousand-sons: "Scan p. 12 prints 23 points."
+    possessed: "Scan p. 12 prints 30 points."
+  salamanders:
+    librarian: "Army rule: Initiative one lower than Codex Space Marines (pp. 26-27 print I 3 throughout); this profile is not printed and BOK derives it."
+    chaplain: "Initiative one lower than Codex Space Marines by the army rule; derived, not printed."
+    chaplain-xavier: "Initiative one lower than Codex Space Marines by the army rule; derived, not printed."
+    salamanders-terminator-squad: "Scan p. 26 prints I 3."
+    salamanders-tactical-squad: "Scan p. 27 prints I 3."
+    salamanders-assault-squad: "Scan p. 27 prints I 3."
+    salamanders-bike-squadron: "Scan p. 27 prints I 3."
+    scout-bike-squadron: "Initiative one lower than Codex Space Marines by the army rule; derived, not printed."
+  speed-freeks:
+    warbike-outriders: "Scan p. 11 prints the Outrider Nob at S 4, I 3."
+    warboss: "BOK uses the Codex Orks Warboss at 60, as the outside Orks file does; the outside Speed Freeks entry adds more."
+  thirteenth-company:
+    storm-claws-pack: "Scan p. 35 prints the Wolf Guard with A 3."
+    grey-slayers-pack: "Scan p. 36 prints the Wolf Guard with A 3."
+  cadian-shock-troops:
+    kasrkin-storm-troopers: "The outside Kasrkin is the Troops entry kasrkin-squad (p. 39: 10 and 16 points, BS 4, Sv 4+), which BOK matches; this Elites entry is the Storm Trooper entry, as p. 37 directs."
+  lost-and-the-damned:
+    chaos-hounds: "Scan p. 45 prints Ld 8."
+  feral-orks-ca2004:
+    stikk-bommas: "Scan p. 14 prints the Nob with A 2."
+    huntas: "Scan p. 14 prints the Nob with A 2."
+    madboyz: "The outside cost is the Pigdok's total (7 + 10); BOK prints the +10 upgrade."
+  harlequins:
+    shadowseer: "Scan p. 7 prints 70 points."
+  genestealer-cult:
+    manos-the-mad: "Not settled: Sv 5+ against 2+ outside. Manos is in Citadel Journal 41, which has no local scan."
+  dark-eldar-2e:
+    wych-retinue: "Upgrade cost (+8) against the outside model total; not a difference."
+    wyches: "Upgrade cost (+8) against the outside model total; not a difference."
+    warrior-squad: "Upgrade cost (+6) against the outside model total; not a difference."
+    raider-squad: "Upgrade cost (+6) against the outside model total; not a difference."
+    reaver-jetbike-squad: "Upgrade cost (+16) against the outside model total; not a difference."
+    hellions: "Upgrade cost (+16) against the outside model total; not a difference."
+    scourges: "Upgrade cost (+6) against the outside model total; not a difference."
+  sisters-of-battle-ca2002:
+    dominion-squad: "Scan p. 11 prints the Veteran Sister Superior at I 4."
+  armoured-company-ca2002:
+    storm-troopers: "The printed Codex Imperial Guard 1999 line (p. 15, BS 4, Sv 4+)."
+    armoured-fist-platoon: "Scan p. 33 prints the Lieutenant with A 1."
+    hellhound: "Scan p. 37 prints side armour 10."
+    leman-russ-conqueror: "Scan p. 39 prints rear armour 11 (the 2004 printing has 10, kept in armoured-company-ca2004)."
+    leman-russ-demolisher: "Scan p. 39 prints 140 points."
+  armoured-company-ca2004:
+    leman-russ-demolisher: "Scan p. 31 prints 140 points."
+  kroot-mercenaries-ca2004:
+    master-shaper: "Scan p. 35 prints the Kroot Hound at Ld 8, Sv 6+."
+    shaper-council: "Scan p. 35 prints the Shaper at Ld 9, Sv 5+ and the Kroot Hound at Ld 8, Sv 6+."
+    headhunter-kindred: "Scan p. 35 prints Kroot and Shaper at Ld 8, Kroot Sv 6+."
+    stalker-kindred: "Same Kroot, Shaper and Kroot Hound lines as p. 35 (Ld 8, Sv 6+); the outside file uses the Tau Empire values."
+    vulture-kindred: "Same Kroot and Shaper lines as p. 35 (Ld 8, Sv 6+); the outside file uses the Tau Empire values."
+    kroot-hound-pack: "Same Kroot, Shaper and Kroot Hound lines as p. 35 (Ld 8, Sv 6+); the outside file uses the Tau Empire values."
+    tracker-kindred: "Same Shaper line as p. 35 (Ld 8)."
+    hunter-kindred: "Same Kroot and Shaper lines as p. 35 (Ld 8, Sv 6+)."
+    krootox-herd: "Same Kroot and Shaper lines as p. 35 (Ld 8, Sv 6+); the Krootox line was not re-read."
+  elysian-drop-troops-ca2003:
+    elysian-special-weapons-team: "Scan p. 30 prints the Veteran Sergeant at 22 points, BS 4, W 2, I 4, Sv 4+."
+    elysian-drop-troop-veterans: "The Hardened Veterans entry, as p. 29 directs (Codex Imperial Guard 1999 p. 14, BS 4)."
+    storm-troopers: "Already unclear in BOK: p. 29 prices Storm Troopers at 9 and says nothing of the Sergeant; BOK reads 19."
+  cityfight-guard-ca2003:
+    guerrillas: "Identical to the Hardened Veterans entry, as p. 32 says (Codex Imperial Guard 1999 p. 14, BS 4)."
+    ganger-militia: "Scan p. 32 prints the Gang Leader at WS 4, BS 3."
+  tanith-first-and-only:
+    tanith-infantry-squad: "BOK prices the whole squad (80 with a Veteran Sergeant); the outside 10 is the upgrade."
+  catachans:
+    deathworld-command-hq: "The outside cost is a Medic with his kit; not comparable."
+    deathworld-mortar-squad: "The outside cost is a whole mortar team; not comparable."
+  armageddon-ork-hunters:
+    ork-hunters-mortar-squad: "The outside cost is a whole mortar team; not comparable."

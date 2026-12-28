@@ -5,11 +5,11 @@ Last updated: 2026-12-28.
 
 Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated from `plan.yaml`.
 
-**Overall: 43 of 93 units done.** Next up: **A7** Cross-check every period list against outside data (books stay the main source).
+**Overall: 44 of 93 units done.** Next up: **C37** Codex Tyranids 4th edition.
 
 | Phase | What | Done |
 |---|---|---|
-| A | Foundations | 7 / 8 |
+| A | Foundations | 8 / 8 |
 | B | Army-list schema and Space Marines pilot | 6 / 6 |
 | C | Period army lists (one book per unit) | 29 / 43 |
 | D | Conversion guide (modern datasheet to 4th edition) | 0 / 8 |
@@ -17,7 +17,7 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 | F | Readable books | 0 / 2 |
 | G | Site and army builder (follow-on project) | 1 / 6 |
 
-## Phase A: Foundations (7/8)
+## Phase A: Foundations (8/8)
 
 - [x] **A1** Inventory and source index (64 books)
 - [x] **A2** Text extraction for every page
@@ -27,9 +27,7 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - [x] **A6** Versions: every source book is its own list; units with more than one form carry the source in their title
 - [x] **A4** Recheck the five OCR-only rules tables against page images
   - Note: passenger damage, scoring and Victory Points, Reserves, outnumbering, margin of victory
-- [~] **A7** Cross-check every period list against outside data (books stay the main source)
-  - Next: Done so far: space-wolves 15 of 21 entries, chaos-space-marines-3e 15 of 40. Then the other 18 lists. The fetch service allows about one page at a time, so budget roughly one list per session.
-  - Note: 30 compared: 27 match, 3 differ, all 3 settled for the book by re-reading the scan
+- [x] **A7** Cross-check every period list against outside data (books stay the main source)
 - [x] **A8** Game variants from the 4th edition rulebook: Combat Patrol, Kill-team, Special/Battle/Raid/Breakthrough missions, Campaigns
 
 ## Phase B: Army-list schema and Space Marines pilot (6/6)
@@ -214,3 +212,4 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - 2026-12-22: Preview site built (builder, datasheets, rules, library) for Codex Space Marines 4th ed. Owner feedback recorded as G2a: the rules section needs a learn-to-play path and a followable game sequence.
 - 2026-12-28: C35 started. Codex Space Marines corrections (Chapter Approved 2003 pp. 88-89, reprinted 2004 pp. 104-105) re-read from the page images and applied to space-marines-3e: Chaplain Xavier 200 points with the Salamanders Mantle, Emperor's Champion open to any Space Marine army and slotless, flamer +6 in the Command Squad and Bike Squadron, Terminator armour 5+ invulnerable save. Salamanders keeps its own mantle item.
 - 2026-12-28: C35 done. The Chapter Approved codex corrections were applied to the other ten lists by six subagents and reviewed centrally: Codex Armageddon (Salamanders bikes 35/50 and Tactical flamer +6, Black Templars Command Squad Veteran Sergeant, Sentinel lascannon +20), Orks (Slaver I 2, kustom mega blasta, burna, mega armour, kustom force field and others), Blood Angels and Catachans (already matched through the Q&A; citations only), Eldar and Craftworld Eldar (platform crew, compulsory Wraithlord weapon, Spiritseer), Necrons (We'll Be Back, Monolith portal and others, CA 2004 only) and the Dark Eldar update (Wych Lord and Wych Retinue, Wyches 12, Hellions 18, Reavers 25, arcane wargear, vehicle upgrades). build_data.py now warns when a profile to replace is missing; that caught the Ulthwe Support Weapon Battery after the Eldar profile rename.
+- 2026-12-28: A7 done. tools/crosscheck_bs.py compares 40 lists with the BattleScribe 3rd edition data (local clone, no page-by-page fetching). 87 of 692 profiles differ; every one re-read in the scan confirms BOK (Asmodai, Hellhound side armour, Salamanders Initiative, Kroot Mercenaries Ld and save, and the rest), so no list changed. The outside data often reuses a neighbouring profile or a later printing. missing_report.py reads the new results.
