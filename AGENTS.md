@@ -1,0 +1,75 @@
+# Working notes for coding agents
+
+Read this before changing anything. It carries the decisions and conventions that
+are not obvious from the code. `README.md` covers what the project is and how to
+run it; `bok/README.md` covers the data model.
+
+## What this is
+
+A body of knowledge (BOK) for Warhammer 40,000 4th edition, extracted from scans of
+3rd and 4th edition books, and a static app built on it. The end goal is to adapt
+units and armies from newer editions (the current one is the 11th) to 4th edition
+rules and play them.
+
+## Where things stand
+
+- `bok/plan.yaml` is the plan; `python3 tools/plan_status.py` prints progress and
+  the next step, `python3 tools/plan_set.py <ID> done` marks one. 42 of 93 done.
+- `bok/missing.yaml` lists gaps, placeholders and judgement calls.
+- Done: core rules (280 summaries), 68 army lists, Combat Patrol, Kill-team,
+  missions, campaigns, the learn-to-play guide, the app.
+- Not started: the conversion guide (plan steps D2-D7) and converted armies (E).
+- Extraction still open: Imperial Armour, Index Astartes, Cityfight, White Dwarf
+  articles, and applying Chapter Approved corrections (plan step C35).
+
+## Rules that must hold
+
+- **The YAML under `bok/` is the source.** `data/` and the `.md` pages in `bok/`
+  are generated. Never edit them by hand; run `sh tools/build.sh`.
+- **Print wins.** The books are the source for 3rd and 4th edition. Data from
+  anywhere else never overrides a printed value. Wahapedia is used only for 11th
+  edition datasheets.
+- **Never invent a number.** Missing data gets `placeholder: true` and a `needs:`
+  line, and an entry in `bok/missing.yaml`. A guess is `provisional: true` with a
+  `basis:`. An editorial choice is `decision: true`. Unclear print is
+  `unclear: true` with a `note`.
+- **Every source book is its own list.** A unit that exists in several books is
+  kept once per book; `tools/versions.py` writes the source-labelled `title`. Do
+  not write `title` by hand.
+- **Units with a period entry keep their printed profile.** Only units that never
+  had one are converted.
+- **Conversions are lenient.** Points are ranges, not exact values. A converted or
+  custom unit has at most 4-5 special rules. See `bok/conversion/unit-skeleton.md`.
+- **Stratagems:** no stratagem mechanic and no command points. A stratagem tied to
+  one unit may become that unit's ability (at most one per unit, once per game or
+  a paid upgrade, inside the special rules cap). A detachment may carry one the
+  same way. Generic stratagems are dropped.
+- **Checks must pass before a commit:** `python3 tools/check_rules.py` (no
+  duplicate ids, no dangling links) and `python3 tools/check_factions.py` (`OK`).
+
+## The app
+
+- `index.html` and `app.js`, plain JavaScript, no framework, no bundler, no
+  dependencies. Keep it that way: it has to open from a folder and host as it is.
+- Data loads through script tags that call `MUSTER_DATA(name, value)`, not
+  `fetch`, because browsers refuse to fetch local files.
+- State lives in local storage under `muster-preview-v1`. A roster entry is built
+  from model groups (`e.m = [{n, p, o, g}]`); options are either whole-unit or
+  per-model (`modelLevel` in `app.js` decides).
+- Lists with a `parent` are laid over the parent codex by `tools/build_data.py`
+  (`inherit`). Change keys it does not apply end up in the unit's `not_applied`.
+- Known gaps are listed in the README's Status section.
+
+## Not in this repository
+
+- The source scans, their OCR text and the collated PDFs. They are copyrighted and
+  stay out (`.gitignore` blocks `*.pdf` and `text/`). More extraction needs the
+  owner's scans on the local machine.
+- `tools/extraction/` holds the scripts and briefs used for extraction so far, as
+  reference. Their paths point at the original workspace and need adjusting.
+
+## Extraction method, if more books are added
+
+OCR is only for finding pages. Every number is read from the rendered page image,
+never from OCR text. After extracting a list, compare at least one page against
+the scan and note which pages were checked.
