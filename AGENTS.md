@@ -2,7 +2,8 @@
 
 Read this before changing anything. It carries the decisions and conventions that
 are not obvious from the code. `README.md` covers what the project is and how to
-run it; `bok/README.md` covers the data model.
+run it; `bok/README.md` covers the data model. `SESSION-LOG.md` is the history
+of the owner's requests behind these decisions.
 
 ## What this is
 

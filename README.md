@@ -41,6 +41,7 @@ bok/                 the body of knowledge: YAML is the source, the .md pages ar
   missing.yaml       what is missing or provisional (MISSING.md is the readable copy)
 tools/               validators and generators
 AGENTS.md            decisions and conventions for coding agents (CLAUDE.md points to it)
+SESSION-LOG.md       history of the chat that built the project, behind the decisions in AGENTS.md
 ```
 
 `bok/README.md` describes the data model.
