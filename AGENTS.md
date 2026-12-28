@@ -21,8 +21,8 @@ rules and play them.
   missions, campaigns, the learn-to-play guide, the app, and the Chapter Approved
   codex corrections (C35).
 - Conversion tables fitted on units in both editions (D1-D6, `bok/conversion/`, `tools/modern_fit.py`).
-  Not started: the conversion guide with worked examples (D7) and converted armies (E);
-  converted Primaris units wait on the owner decision `primaris-toughness`.
+  Not started: the conversion guide with worked examples (D7) and converted armies (E).
+  Primaris convert to T4 W1, Gravis to T4 W2 (owner decision, 2026-12-28).
 - Extraction still open: Imperial Armour, Index Astartes, Cityfight, White Dwarf
   articles.
 - A correction applied to a list is noted on the entry with the value the codex

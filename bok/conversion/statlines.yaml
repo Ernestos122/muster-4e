@@ -58,7 +58,7 @@ Ld:                      # 11th Ld is a roll target; the pairs scatter, so the a
   trooper:   {"5+": 9, "6+": 9, "7+": 8, "8+": 7}                       # 6+ -> 9 x17; 7+ -> 7/8 x13 each, 10 x16 (elites)
   character: {"5+": 10, "6+": 10, "7+": 9, "8+": 8}                     # 6+ -> 10 x43
 I: "No 11th edition value. Take the army default below; characters +1, heroes +2"
-primaris: "Owner decision primaris-toughness is open (missing.yaml). The table alone gives Intercessor-class models T4 W1 and Gravis-class T4 W1-2. Do not convert Primaris units until it is answered"
+primaris: "Owner decision 2026-12-28: Intercessor-class models T4 W1 (Tactical body; the difference is in the weapons and 2-3 points); Gravis-class models (Heavy Intercessors, Aggressors, Eradicators) T4 W2. Phobos and other Primaris lines follow the Intercessor row unless they are Gravis"
 heroes: "Named characters: +1 WS over the table, Ld 10, and may keep a 3+ invulnerable save if the datasheet has one"
 
 army_defaults:           # trooper I and Ld of the army's basic period profile; the chassis table has exact profiles
