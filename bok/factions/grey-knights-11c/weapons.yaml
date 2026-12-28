@@ -1,0 +1,13 @@
+# Grey Knights (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+# Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.
+ranged:
+- {id: flamestorm-cannon, name: Flamestorm cannon, converted: true, range: Template, S: 4, AP: 4, type: Assault 1, traits: [weapons.template],
+  family: family flamer, from_11th: '12 AD6+3 S6 AP-2 D2 [ignores cover, torrent]'}
+- {id: forge-bolter, name: Forge bolter, converted: true, range: 24, S: 4, AP: 4, type: Assault 3, family: family storm bolter, from_11th: 24
+    A3 S5 AP-1 D2}
+- {id: fragstorm-grenade-launcher, name: Fragstorm grenade launcher, converted: true, range: 18, S: 4, AP: 5, type: Assault 1, traits: [weapons.blast],
+  from_11th: '18 AD6 S4 AP0 D1 [blast]'}
+- {id: grav-pistol, name: Grav-pistol, converted: true, range: 12, S: 4, AP: 5, type: Pistol, from_11th: '12 A1 S4 AP-1 D2 [anti-vehicle 2+, pistol]'}
+- {id: heavy-incinerator, name: Heavy incinerator, converted: true, range: 18, S: 6, AP: 4, type: Assault 1, from_11th: '18 A2D6 S6 AP-1 D1 [ignores
+    cover, torrent]'}

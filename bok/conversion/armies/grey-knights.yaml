@@ -1,0 +1,61 @@
+# Conversion choices for the Grey Knights (11th edition datasheets with no period entry; plan step E03).
+# tools/convert_modern.py reads this file and the tables in bok/conversion/ to draft factions/grey-knights-11c/.
+list: grey-knights-11c
+name: "Grey Knights (converted from 11th edition)"
+family: inquisition             # period prices come from the Daemonhunters and Witch Hunters armouries
+parent: daemonhunters           # Codex Daemonhunters: every period unit stays available
+army_defaults: space-marines    # I 4, Ld 8, as the period Grey Knight
+points_army: space-marines
+faction: GK
+skip_roles: [Aircraft, Titanic, Fortifications]
+sources: ["Grey Knights"]       # current datasheets only; Warhammer Legends (Draigo, Servitors) are left out, as in E01
+army_rules: [dh.grey-knights]   # every Grey Knight unit in the period codex has this bundle (p. 8)
+stat_floor: {WS: 5}             # every period Grey Knight is WS 5 (Codex Daemonhunters p. 29); the table gives 4 for 11th WS 3+
+melee:                          # Nemesis weapons are the period Nemesis force weapon; the hammer is the period daemonhammer
+  - [greathammer, daemonhammer]
+  - [malleus, daemonhammer]
+  - [crozius, power-weapon]                # the period Chaplain's crozius arcanum
+  - [nemesis, nemesis-force-weapon]
+  - [dreadfist, dreadnought-close-combat-weapon]
+  - [dreadnought combat weapon, dreadnought-close-combat-weapon]
+
+skip_units:
+  Stormraven Gunship: "an aircraft (its 11th role is Transport, so skip_roles misses it)"
+  Razorback: "period entry in Codex Space Marines; Codex Daemonhunters gives Grey Knights no Razorback"
+
+period_matches:
+  Brother-captain: grey-knight-hero          # the Brother-Captain profile
+  Grand Master: grey-knight-hero             # the Grand Master profile
+  Strike Squad: grey-knights
+  Purgation Squad: grey-knights-purgation-squad
+  Brotherhood Terminator Squad: grey-knight-terminators
+  Land Raider Crusader: grey-knights-land-raider-crusader
+  Venerable Dreadnought: grey-knights-dreadnought   # the period Grey Knights Dreadnought is already an ancient hero
+
+# Saves: 11th gives every Grey Knight Sv 2+ and Terminators 4++; the period anchors (Grey Knights 3+,
+# Terminators, Brother-Captain, Grand Master and Stern 2+ with 5++) set power armour to 3+ and 4++ to 5++.
+units:
+  Purifier Squad: {rules: [dh.psychic-focus], stats: {Sv: "3+"}}
+  Interceptor Squad: {rules: [dh.psychic-focus], stats: {Sv: "3+"}, kept: Personal Teleporters (as jump infantry)}
+  Paladin Squad:
+    rules: [dh.psychic-focus]
+    add_equipment: [terminator-armour]
+    stats: {A: 2, Ld: 10, invulnerable: "5+"}   # as the period Grey Knight Terminator (+1 Attack, Ld 10)
+    options_done: [narthecium, "Ancient"]
+    calls: ["Apothecary's narthecium and Ancient's banner have no period item: dropped"]
+  Brotherhood Champion: {stats: {Sv: "3+", invulnerable: "5+"}}
+  Brotherhood Chaplain:
+    add_equipment: [terminator-armour]
+    stats: {invulnerable: "5+"}
+    unit_rules:
+      - {id: conv.litanies-of-hate, title: Litanies of Hate, summary: "In a player turn in which he charges, the Chaplain and the unit he has joined may re-roll failed rolls to hit in close combat (as the period Space Marine Chaplain)."}
+    kept: Litanies of Sanctity (as the period Chaplain's Litanies of Hate)
+  Brotherhood Librarian: {add_equipment: [terminator-armour, psychic-hood], stats: {invulnerable: "5+"}, kept: Sanctic Hood (the period psychic hood)}
+  Brotherhood Techmarine:
+    stats: {Sv: "3+"}
+    unit_rules:
+      - {id: conv.blessing-of-the-omnissiah, title: Blessing of the Omnissiah, summary: "A Techmarine who starts the Movement phase in contact with a damaged Grey Knights vehicle (and not inside it) may try to repair it; on a D6 roll of 6 one Weapon Destroyed or Immobilised result is repaired (as the period Space Marine Techmarine)."}
+    kept: Blessing of the Omnissiah
+  Castellan Crowe: {stats: {invulnerable: "5+"}}
+  Grand Master Voldus: {stats: {S: 4, invulnerable: "5+"}}   # S came from his hammer; the daemonhammer item gives the bonus
+  Land Raider Redeemer: {add_equipment: [frag-assault-launchers], rules: [vehicles.embarking], kept: Assault Ramp (as the period Land Raider Crusader)}

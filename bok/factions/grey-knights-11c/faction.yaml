@@ -1,0 +1,19 @@
+# Grey Knights (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+faction:
+  id: grey-knights-11c
+  name: Grey Knights (converted from 11th edition)
+  kind: converted
+  family: inquisition
+  source_label: Converted from 11th edition
+  parent: daemonhunters
+  source: {book: wahapedia-11e}
+  status: draft
+list_changes: {uses_parent_units: all}
+army_rules: []
+not_converted: [Brother-captain (uses period entry grey-knight-hero), Brotherhood Terminator Squad (uses period entry grey-knight-terminators),
+  Grand Master (uses period entry grey-knight-hero), Land Raider (same name in a period list), Land Raider Crusader (uses period entry grey-knights-land-raider-crusader),
+  Purgation Squad (uses period entry grey-knights-purgation-squad), Razorback (period entry in Codex Space Marines; Codex Daemonhunters gives
+    Grey Knights no Razorback), Rhino (same name in a period list), 'Stormhawk Interceptor (Aircraft: out of scope)', 'Stormraven Gunship (an
+    aircraft (its 11th role is Transport, so skip_roles misses it))', 'Stormtalon Gunship (Aircraft: out of scope)', Strike Squad (uses period
+    entry grey-knights), Venerable Dreadnought (uses period entry grey-knights-dreadnought)]

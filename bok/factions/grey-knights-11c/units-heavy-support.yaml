@@ -1,0 +1,42 @@
+# Grey Knights (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: land-raider-redeemer
+  name: Land Raider Redeemer
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 260, points_range: [220, 300], front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 14}
+  size: {min: 1, max: 1, text: 1 Land Raider Redeemer}
+  equipment: [assault-cannon, frag-assault-launchers]
+  options:
+  - id: option-1
+    kind: add
+    who: all
+    choices:
+    - {item: hunter-killer-missile, points: 10}
+    points_basis: per_model
+  - id: option-2
+    kind: add
+    who: all
+    choices:
+    - {item: multi-melta, points: 25}
+    points_basis: per_model
+  - id: option-3
+    kind: add
+    who: all
+    choices:
+    - {item: storm-bolter, points: 5}
+    points_basis: per_model
+  rules: [vehicles.embarking]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Land Raider Redeemer, edition: 11, source: Grey Knights, role: Transport}
+    method: assembled
+    class: trooper
+    weapon_matches: {Flamestorm cannon: flamestorm-cannon (converted), Hunter-killer missile: hunter-killer-missile, Multi-melta: multi-melta,
+      Storm bolter: storm-bolter, Twin assault cannon: assault-cannon, Armoured tracks: close-combat-weapon}
+    rules_kept: [vehicles.embarking]
+    rules_dropped: []
+    points_11th: {per_model: 260.0, ratio: 0.73}
+    kept: Assault Ramp (as the period Land Raider Crusader)
+    calls: ['item ''flamestorm cannons'' has no period item: not encoded', 'hull: T12 W16 -> 14/14/14 (Land Raider, Monolith)']

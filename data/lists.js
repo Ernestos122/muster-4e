@@ -73,6 +73,7 @@ MUSTER_DATA("lists",
 {"id": "dark-angels-11c", "name": "Dark Angels (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 7, "in_builder": 91, "parent": "dark-angels-4e", "loadable": true},
 {"id": "space-wolves-11c", "name": "Space Wolves (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 6, "in_builder": 90, "parent": "space-wolves", "loadable": true},
 {"id": "black-templars-11c", "name": "Black Templars (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 0, "in_builder": 82, "parent": "black-templars-4e", "loadable": true},
-{"id": "deathwatch-11c", "name": "Deathwatch (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 8, "in_builder": 67, "parent": "deathwatch-ca2003", "loadable": true}
+{"id": "deathwatch-11c", "name": "Deathwatch (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 8, "in_builder": 67, "parent": "deathwatch-ca2003", "loadable": true},
+{"id": "grey-knights-11c", "name": "Grey Knights (converted from 11th edition)", "family": "inquisition", "source": "Converted from 11th ed.", "units": 12, "in_builder": 33, "parent": "daemonhunters", "loadable": true}
 ]
 );

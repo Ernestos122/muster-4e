@@ -1,0 +1,204 @@
+# Grey Knights (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: brotherhood-champion
+  name: Brotherhood Champion
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Brotherhood Champion, points: 110, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 5+, points_range: [94,
+      127]}
+  size: {min: 1, max: 1, text: 1 Brotherhood Champion}
+  equipment: [storm-bolter, nemesis-force-weapon]
+  rules: [dh.grey-knights, characters.types, characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Brotherhood Champion, edition: 11, source: Grey Knights, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Storm bolter: storm-bolter, Nemesis force weapon: nemesis-force-weapon}
+    rules_kept: [Deep Strike, dh.grey-knights, characters.types, characters.psychic-powers]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Clarion of Haste (Psychic), Inspiring Exemplar]
+    points_11th: {per_model: 75.0, ratio: 1.47}
+    calls: ['psyker: one or two powers from the parent codex''s psychic list']
+- id: brotherhood-chaplain
+  name: Brotherhood Chaplain
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Brotherhood Chaplain, points: 88, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 5+, points_range: [75,
+      101]}
+  size: {min: 1, max: 1, text: 1 Brotherhood Chaplain}
+  equipment: [storm-bolter, power-weapon, terminator-armour]
+  rules: [dh.grey-knights, characters.types, characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  - {id: conv.litanies-of-hate, title: Litanies of Hate, summary: 'In a player turn in which he charges, the Chaplain and the unit he has joined
+      may re-roll failed rolls to hit in close combat (as the period Space Marine Chaplain).'}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Brotherhood Chaplain, edition: 11, source: Grey Knights, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Storm bolter: storm-bolter, Crozius arcanum: power-weapon}
+    rules_kept: [Deep Strike, Litanies of Hate, dh.grey-knights, characters.types, characters.psychic-powers]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Zealous Path]
+    points_11th: {per_model: 60.0, ratio: 1.47}
+    kept: Litanies of Sanctity (as the period Chaplain's Litanies of Hate)
+    calls: ['psyker: one or two powers from the parent codex''s psychic list']
+- id: brotherhood-librarian
+  name: Brotherhood Librarian
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Brotherhood Librarian, points: 115, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 5+, points_range: [98,
+      132]}
+  size: {min: 1, max: 1, text: 1 Brotherhood Librarian}
+  equipment: [nemesis-force-weapon, terminator-armour, psychic-hood]
+  options:
+  - id: option-1
+    kind: add
+    who: all
+    choices:
+    - {item: combi-weapon, points: 5}
+    - {item: storm-bolter, points: 5}
+    points_basis: per_model
+  rules: [dh.grey-knights, characters.types, characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Brotherhood Librarian, edition: 11, source: Grey Knights, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Combi-weapon: combi-weapon, Storm bolter: storm-bolter, Nemesis force weapon: nemesis-force-weapon}
+    rules_kept: [Deep Strike, dh.grey-knights, characters.types, characters.psychic-powers]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Haloed in Soulfire (Psychic)]
+    points_11th: {per_model: 85.0, ratio: 1.47}
+    kept: Sanctic Hood (the period psychic hood)
+    calls: ['psychic attack Vortex of Doom: use a power from the army''s psychic list', 'item ''Vortex of Doom.'' has no period item: not encoded',
+      'psyker: one or two powers from the parent codex''s psychic list', 'default 125 outside the class range [45, 115]: moved to its edge (points.yaml
+        class_limits)']
+- id: brotherhood-techmarine
+  name: Brotherhood Techmarine
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Brotherhood Techmarine, points: 110, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, points_range: [94, 127]}
+  size: {min: 1, max: 1, text: 1 Brotherhood Techmarine}
+  equipment: [forge-bolter, grav-pistol, power-weapon]
+  rules: [dh.grey-knights, characters.types, characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  - {id: conv.blessing-of-the-omnissiah, title: Blessing of the Omnissiah, summary: A Techmarine who starts the Movement phase in contact with
+      a damaged Grey Knights vehicle (and not inside it) may try to repair it; on a D6 roll of 6 one Weapon Destroyed or Immobilised result is
+      repaired (as the period Space Marine Techmarine).}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Brotherhood Techmarine, edition: 11, source: Grey Knights, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Forge bolter: forge-bolter (converted), Grav-pistol: grav-pistol (converted), Omnissian power axe: power-weapon, Servo-arm: power-weapon}
+    rules_kept: [Deep Strike, Blessing of the Omnissiah, dh.grey-knights, characters.types, characters.psychic-powers]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Techmarine, Guardians of the Machine]
+    points_11th: {per_model: 75.0, ratio: 1.47}
+    kept: Blessing of the Omnissiah
+    calls: ['psyker: one or two powers from the parent codex''s psychic list']
+- id: castellan-crowe
+  name: Castellan Crowe
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Castellan Crowe, points: 154, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 5+, points_range: [131, 178]}
+  size: {min: 1, max: 1, text: 1 Castellan Crowe – EPIC HERO}
+  equipment: [storm-bolter, power-weapon]
+  rules: [dh.grey-knights, characters.types, characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Castellan Crowe, edition: 11, source: Grey Knights, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Storm bolter: storm-bolter, Black Blade of Antwyr: power-weapon}
+    rules_kept: [Deep Strike, dh.grey-knights, characters.types, characters.psychic-powers]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Strategic Commander (army rule; the period army rules apply), Champion
+        of the Order of Purifiers (Psychic), Foresight (Psychic)]
+    points_11th: {per_model: 105.0, ratio: 1.47}
+    calls: ['psychic attack Purifying Flame: use a power from the army''s psychic list', 'item ''Purifying Flame'' has no period item: not encoded',
+      'psyker: one or two powers from the parent codex''s psychic list']
+- id: grand-master-in-nemesis-dreadknight
+  name: Grand Master In Nemesis Dreadknight
+  slot: HQ
+  unit_type: vehicle
+  vehicle: {points: 155, points_range: [130, 175], front: 12, side: 12, rear: 10, BS: 4, type: [walker], WS: 5, S: 10, I: 4, A: 4}
+  size: {min: 1, max: 1, text: 1 Grand Master in Nemesis Dreadknight}
+  equipment: [dreadnought-close-combat-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [dreadnought-close-combat-weapon]
+    choices:
+    - {item: daemonhammer, points: 0}
+    - {item: nemesis-force-weapon, points: 0}
+    points_basis: per_model
+  - id: option-2
+    kind: add
+    who: all
+    choices:
+    - {item: heavy-incinerator, points: 10}
+    points_basis: per_model
+  - id: option-3
+    kind: add
+    who: all
+    choices:
+    - {item: fragstorm-grenade-launcher, points: 5}
+    points_basis: per_model
+  rules: [characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Grand Master In Nemesis Dreadknight, edition: 11, source: Grey Knights, role: Vehicle Character}
+    method: assembled
+    class: character
+    weapon_matches: {Fragstorm grenade launcher: fragstorm-grenade-launcher (converted), Heavy incinerator: heavy-incinerator (converted), Dreadfists: dreadnought-close-combat-weapon,
+      Nemesis daemon greathammer: daemonhammer, Nemesis flail: nemesis-force-weapon, Nemesis greatsword – strike: nemesis-force-weapon, Nemesis greatsword – sweep: nemesis-force-weapon,
+      Nemesis mace: nemesis-force-weapon}
+    rules_kept: [Deep Strike, characters.psychic-powers]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Strategic Commander (army rule; the period army rules apply), Surge
+        of Wrath (Psychic), 'Tactical Leader (Once per battle round, per army)']
+    points_11th: {per_model: 210.0, ratio: 0.73}
+    calls: ['psychic attack Gatling psilencer, Heavy psycannon, Sublimator: use a power from the army''s psychic list', 'psyker: one or two powers
+        from the parent codex''s psychic list', 'hull: T9 W13 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)']
+- id: grand-master-voldus
+  name: Grand Master Voldus
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Grand Master Voldus, points: 176, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 5+, points_range: [150,
+      203]}
+  size: {min: 1, max: 1, text: 1 Grand Master Voldus – EPIC HERO}
+  equipment: [storm-bolter, daemonhammer]
+  rules: [dh.grey-knights, characters.types, characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Grand Master Voldus, edition: 11, source: Grey Knights, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Storm bolter: storm-bolter, Malleus Argyrum: daemonhammer}
+    rules_kept: [Deep Strike, dh.grey-knights, characters.types, characters.psychic-powers]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Strategic Commander (army rule; the period army rules apply), Sanctuary
+        (Psychic), Hammer Aflame (Psychic)]
+    points_11th: {per_model: 120.0, ratio: 1.47}
+    calls: ['psychic attack Searing Purity: use a power from the army''s psychic list', 'item ''Searing Purity'' has no period item: not encoded',
+      'psyker: one or two powers from the parent codex''s psychic list']

@@ -1,0 +1,33 @@
+# Grey Knights (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: interceptor-squad
+  name: Interceptor Squad
+  slot: Fast Attack
+  unit_type: jump-infantry
+  profiles:
+  - {name: Interceptor Squad, points: 27, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [23, 31]}
+  size: {min: 5, max: 10, text: 1 Interceptor Justicar; 4-9 Interceptors}
+  equipment: [storm-bolter, nemesis-force-weapon]
+  options:
+  - id: option-1
+    kind: add
+    who: {per_models: 5, models: 1}
+    choices:
+    - {items: [incinerator, close-combat-weapon], points: 15}
+    - {items: [psycannon, close-combat-weapon], points: 25}
+  rules: [dh.grey-knights, characters.psychic-powers, dh.psychic-focus]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Interceptor Squad, edition: 11, source: Grey Knights, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Incinerator: incinerator, Storm bolter: storm-bolter, Close combat weapon: close-combat-weapon, Nemesis force weapon: nemesis-force-weapon}
+    rules_kept: [Deep Strike, dh.grey-knights, characters.psychic-powers, dh.psychic-focus]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply)]
+    points_11th: {per_model: 27.0, ratio: 1.0}
+    kept: Personal Teleporters (as jump infantry)
+    calls: ['psychic attack Psilencer, Psycannon: use a power from the army''s psychic list', 'psyker: one or two powers from the parent codex''s
+        psychic list']

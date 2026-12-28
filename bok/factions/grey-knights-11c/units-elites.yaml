@@ -1,0 +1,99 @@
+# Grey Knights (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: nemesis-dreadknight
+  name: Nemesis Dreadknight
+  slot: Elites
+  unit_type: vehicle
+  vehicle: {points: 140, points_range: [120, 165], front: 12, side: 12, rear: 10, BS: 4, type: [walker], WS: 5, S: 10, I: 4, A: 4}
+  size: {min: 1, max: 1, text: 1 Nemesis Dreadknight}
+  equipment: [dreadnought-close-combat-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [dreadnought-close-combat-weapon]
+    choices:
+    - {item: daemonhammer, points: 0}
+    points_basis: per_model
+  - id: option-2
+    kind: add
+    who: all
+    choices:
+    - {item: heavy-incinerator, points: 10}
+    points_basis: per_model
+  rules: [characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Nemesis Dreadknight, edition: 11, source: Grey Knights, role: Walker}
+    method: assembled
+    class: trooper
+    weapon_matches: {Heavy incinerator: heavy-incinerator (converted), Dreadfists: dreadnought-close-combat-weapon, Nemesis daemon greathammer: daemonhammer,
+      Nemesis greatsword – strike: nemesis-force-weapon, Nemesis greatsword – sweep: nemesis-force-weapon}
+    rules_kept: [Deep Strike, characters.psychic-powers]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Indomitable Spirit (Psychic)]
+    points_11th: {per_model: 195.0, ratio: 0.73}
+    calls: ['psychic attack Gatling psilencer, Heavy psycannon: use a power from the army''s psychic list', 'psyker: one or two powers from the
+        parent codex''s psychic list', 'hull: T9 W13 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)']
+- id: paladin-squad
+  name: Paladin Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Paladin Squad, points: 46, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 10, Sv: 2+, invulnerable: 5+, points_range: [39, 53]}
+  size: {min: 5, max: 10, text: 1 Paragon; 4-9 Paladins}
+  equipment: [storm-bolter, nemesis-force-weapon, terminator-armour]
+  options:
+  - id: option-1
+    kind: swap
+    who: {per_models: 5, models: 2}
+    gives_up: [storm-bolter]
+    choices:
+    - {item: incinerator, points: 10}
+    - {item: psycannon, points: 20}
+  rules: [dh.grey-knights, characters.psychic-powers, dh.psychic-focus]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Paladin Squad, edition: 11, source: Grey Knights, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Incinerator: incinerator, Storm bolter: storm-bolter, Nemesis force weapon: nemesis-force-weapon}
+    rules_kept: [Deep Strike, dh.grey-knights, characters.psychic-powers, dh.psychic-focus]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Attuned Onslaught (Psychic), Ancient’s Banner, Apothecary's Narthecium]
+    points_11th: {per_model: 46.2, ratio: 1.0}
+    calls: ['psychic attack Psilencer, Psycannon: use a power from the army''s psychic list', 'psyker: one or two powers from the parent codex''s
+        psychic list', 'Apothecary''s narthecium and Ancient''s banner have no period item: dropped']
+- id: purifier-squad
+  name: Purifier Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Purifier Squad, points: 29, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [25, 33]}
+  size: {min: 5, max: 10, text: 1 Knight of the Flame; 4-9 Purifiers}
+  equipment: [storm-bolter, nemesis-force-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: {per_models: 5, models: 2}
+    gives_up: [storm-bolter, nemesis-force-weapon]
+    choices:
+    - {items: [incinerator, close-combat-weapon], points: 10}
+    - {items: [psycannon, close-combat-weapon], points: 20}
+  rules: [dh.grey-knights, characters.psychic-powers, dh.psychic-focus]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Purifier Squad, edition: 11, source: Grey Knights, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Incinerator: incinerator, Storm bolter: storm-bolter, Close combat weapon: close-combat-weapon, Nemesis force weapon: nemesis-force-weapon}
+    rules_kept: [Deep Strike, dh.grey-knights, characters.psychic-powers, dh.psychic-focus]
+    rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Sanctity of Purpose]
+    points_11th: {per_model: 29.0, ratio: 1.0}
+    calls: ['psychic attack Psilencer, Psycannon, Purifying Flame: use a power from the army''s psychic list', 'item ''Purifying Flame'' has no
+        period item: not encoded', 'psyker: one or two powers from the parent codex''s psychic list']

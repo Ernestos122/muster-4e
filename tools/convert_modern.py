@@ -8,6 +8,11 @@ bok/conversion/ and the army file, and writes bok/factions/<list>/. Datasheets w
 (same name, or listed under period_matches) are not converted. The output is a draft: once reviewed it
 is the source like any other list, so the script refuses to overwrite an existing folder without
 --force. Judgement calls belong in the army file, so a redraft keeps them.
+
+Army file keys: list, name, family, parent, also_uses, army_defaults, points_army, faction, sources,
+skip_roles, skip_units, period_matches; army_rules (added to every non-vehicle unit), stat_floor (minimum
+stats), melee ([name part, item] pairs tried before the core ones); units: per datasheet slot, unit_type,
+rules, unit_rules, add_equipment, stats, options, options_done, kept, notes, calls.
 """
 import collections, glob, html, json, os, re, statistics, sys
 import yaml
@@ -91,7 +96,8 @@ def encode_option(t, item_of, price, n):
         i = item_of(x)
         if i: return [i]
         parts = [p for p in re.split(r",| and ", x) if p.strip()]
-        return [i for i in (item_of(p) for p in parts) if i] if len(parts) > 1 else []
+        found = [i for i in (item_of(p) for p in parts) if i]
+        return found if len(parts) > 1 and len(found) == len(parts) else []   # a choice is encoded whole or not at all
     gives = items(old) if old else []
     choices = []
     for c in new.split(";"):
@@ -197,9 +203,9 @@ def convert_weapon(rows, P):
     return w
 
 
-def melee_id(g):
+def melee_id(g, extra=()):
     n = g["name"].lower()
-    for k, i in MELEE_CORE:
+    for k, i in list(extra) + MELEE_CORE:   # the army file's melee: pairs first
         if k in n: return i
     if "psychic" in g["description"].lower(): return "force-weapon"
     ap = num(g["AP"].replace("-", "")) or 0
@@ -253,7 +259,7 @@ def main(army_file, force):
             if pid: ids[base.lower()] = pid; weapon_matches[base] = pid; continue
             w = convert_weapon(rows, P); new_weapons.setdefault(w["id"], w); ids[base.lower()] = w["id"]; weapon_matches[base] = w["id"] + " (converted)"
         for g in mel:
-            mid = melee_id(g); ids[g["name"].split(" - ")[0].strip().lower()] = mid; weapon_matches[g["name"]] = mid
+            mid = melee_id(g, A.get("melee", [])); ids[g["name"].split(" - ")[0].strip().lower()] = mid; weapon_matches[g["name"]] = mid
         def find(n):
             n = re.sub(r"^\d+\s+", "", n.strip()).strip(" .")
             return ids.get(n.lower()) or P.weapon.get(norm(n, True)) or P.item.get(norm(n, True))
@@ -282,6 +288,7 @@ def main(army_file, force):
         # rules
         rules, unit_rules = [], []
         if "adeptus astartes" in kws and "vehicle" not in kws: rules.append("usr.and-they-shall-know-no-fear")
+        if "vehicle" not in kws: rules += A.get("army_rules", [])   # the period army's own bundle (Grey Knights: dh.grey-knights)
         for a in tabs["Datasheets_abilities"][did]:
             an = abil.get(a["ability_id"]) or a["name"]; par = a["parameter"]
             if a["type"] == "Core":
@@ -293,7 +300,7 @@ def main(army_file, force):
                 elif an not in DROPPED_CORE: dropped.append(f"{an} {par}".strip())
             elif a["type"] == "Faction": dropped.append(f"{an} (army rule; the period army rules apply)")
             elif a["type"] in ("Datasheet", "Wargear"): dropped.append(an or text(a["description"])[:60])
-        if "psyker" in kws: rules.append("characters.psychic-powers"); calls.append("psyker: one or two powers from the Codex Space Marines psychic list")
+        if "psyker" in kws: rules.append("characters.psychic-powers"); calls.append("psyker: one or two powers from the parent codex's psychic list")
         rules += o.get("rules", []); unit_rules += o.get("unit_rules", [])
         kept = {x.get("from") for x in o.get("unit_rules", []) if x.get("from")}
         dropped = [d for d in dropped if d not in kept and d.split(" (")[0] not in o.get("kept", "")]
@@ -365,7 +372,9 @@ def main(army_file, force):
                      "A": role_val(SL["A"], a11, role), "Ld": Ld, "Sv": sv}
                 if ut == "bike": p["T"] = f'{p["T"]} ({p["T"] + 1})'      # period lists print the bike's +1 T
                 if inv: p["invulnerable"] = look(SL["Inv"], inv + "+") if inv.endswith("+") else look(SL["Inv"], inv + "++")
+                for k, v in (A.get("stat_floor") or {}).items(): p[k] = max(p[k], v)   # the period army's baseline (Grey Knights WS 5)
                 if "epic hero" in kws: p["WS"] = min(p["WS"] + 1, 7); p["Ld"] = 10
+                p.update(o.get("stats", {}))                          # the army file's per-unit stat calls win
                 p["points"], p["points_range"] = price(per11)
                 profs.append(p)
             u["profiles"] = profs
@@ -373,6 +382,7 @@ def main(army_file, force):
         u["equipment"] = list(dict.fromkeys(equipment + o.get("add_equipment", [])))
         options, uncoded = [], []
         for x in tabs["Datasheets_options"][did]:
+            if text(x["description"]).startswith("*"): continue        # a footnote to the line above
             op = encode_option(x["description"], find, lambda i: item_price(i, P, new_weapons), f"option-{len(options) + 1}")
             if op: options.append(op)
             elif not any(k in x["description"] for k in o.get("options_done", [])): uncoded.append(option_short(x["description"]))
