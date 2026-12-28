@@ -5,6 +5,13 @@ Source decision (2026-12-22): unit datasheets and points are read from Wahapedia
 Detachments, stratagems and enhancements come from the official Faction Packs on
 Warhammer Community (free PDFs), which do not contain the full datasheets.
 
+Since 2026-12-28 the whole 11th edition data export (20 tables, every datasheet,
+points, ability and stratagem) is downloaded at once with `python3 tools/modern_fit.py
+fetch` into `cache/wahapedia-11e/`, which is not committed. `modern_fit.py match` pairs
+each datasheet with period units of the same name, and `fit` prints the crosstabs the
+tables in `bok/conversion/` were chosen from. The files below are the first hand-made
+anchors and are kept as worked examples.
+
 What is stored here: numbers (statlines, weapon profiles, points, unit sizes),
 option structure, and a one-line note per ability in our own words. Rule text is
 not copied; the conversion only needs what a rule does, to pick the 4th edition

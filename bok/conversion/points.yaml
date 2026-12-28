@@ -1,0 +1,24 @@
+# Plan step D6: points calibration. 4th edition points per model divided by 11th edition
+# points per model, on 206 units present in both (the 11th edition data, Wahapedia export
+# 2026-12-28, and a period list under the same name). 11th edition points are a snapshot
+# and only a relative guide; the class ranges in unit-skeleton.md are the check.
+#
+# Method:
+#   1. ratio = the army and role below if it has five or more pairs, else the all-army role.
+#   2. default per model = 11th points per model (smallest unit size) x ratio, rounded.
+#   3. range = default x 0.85 to x 1.15, rounded (vehicles to the nearest 5).
+#   4. Check against the chassis class range in unit-skeleton.md. If the default falls
+#      outside it, use the nearest edge of the class range and record that in `calls`.
+
+ratio:                 # tools/modern_fit.py fit prints these
+  all:          {trooper: 1.14, character: 1.14, monster: 1.14, vehicle: 0.75}   # n = 71, 79, 54; quartiles 0.84-1.47, 0.87-1.52, 0.56-0.94; monsters (2 pairs) use the character value
+  space-marines:       {trooper: 1.00, character: 1.47, vehicle: 0.73}   # n = 5, 19, 14
+  chaos-space-marines: {trooper: 0.98, character: 1.26}                  # n = 6, 5
+  chaos-daemons:       {trooper: 1.25, character: 0.81}                  # n = 8, 12
+  orks:                {trooper: 0.89, character: 0.91, vehicle: 0.53}   # n = 8, 10, 5
+  tyranids:            {trooper: 1.20}                                   # n = 11
+  imperial-guard:      {vehicle: 0.94}                                   # n = 8
+  eldar:               {character: 0.93, vehicle: 0.78}                  # n = 6, 5
+  inquisition:         {trooper: 1.28, character: 1.10}                  # Sisters n = 6, Imperial Agents n = 5
+spread: "The quartiles are about 25% either side of the median, so the 15% range is narrower than the data; that is deliberate (lenient but bounded) and the class check catches outliers."
+options: "Option prices come from the same item in the army's period lists (median of its printed prices). An item with no period price uses the loadout table in unit-skeleton.md."

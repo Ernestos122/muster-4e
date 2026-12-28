@@ -49,7 +49,7 @@ lists:   # BOK list: catalogue file
   tanith-first-and-only: Tanith First and Only (2003).cat
   tyranid-seeding-swarm-ca2003: Tyranid Seeding Swarm (Chapter Approved 2003).cat
   cursed-founding: Cursed Foundings (Chapter Approved 2004).cat
-results:   # counts from tools/crosscheck_bs.py on 2026-12-28; 'settled' counts every difference with an entry under resolved, and two of those entries say a scan is still needed
+results:   # counts from tools/crosscheck_bs.py on 2026-12-28; 'settled' counts every difference with an entry under resolved, and one of those entries (Ulrik) says a scan is still needed
   space-marines-3e: {units: 31, found: 31, compared: 40, differ: 0, settled: 0, not_matched: 4}
   space-wolves: {units: 18, found: 15, compared: 21, differ: 5, settled: 5, not_matched: 0}
   blood-angels: {units: 20, found: 14, compared: 15, differ: 1, settled: 1, not_matched: 2}
@@ -152,7 +152,7 @@ resolved:   # list: {unit: how it was settled}. Pages are printed page numbers.
   harlequins:
     shadowseer: "Scan p. 7 prints 70 points."
   genestealer-cult:
-    manos-the-mad: "Not settled: Sv 5+ against 2+ outside. Manos is in Citadel Journal 41, which has no local scan."
+    manos-the-mad: "BOK right: Sv 5+ in the profile table, Citadel Journal 41 p. 13 (scan re-read 2026-12-28; the scan is local after all)."
   dark-eldar-2e:
     wych-retinue: "Upgrade cost (+8) against the outside model total; not a difference."
     wyches: "Upgrade cost (+8) against the outside model total; not a difference."

@@ -1,0 +1,76 @@
+# Plan step D2: 11th edition model statline -> 4th edition profile.
+# Fitted on 177 model pairs: units present both in the 11th edition data (Wahapedia
+# export, 2026-12-28) and in a period list under the same name (the 4th edition codex
+# preferred). The comments give the pair counts the value was chosen from.
+# Pick from the tables; never compute. A unit with a period entry keeps its printed
+# profile (tools/modern_match.py and period-matches.yaml decide which units those are).
+#
+# Roles: character (keyword Character), monster (keyword Monster), trooper (the rest).
+# WS and BS come from the model's best melee / ranged weapon skill.
+# S comes from the model's basic melee weapon (the one with the least AP).
+
+WS:                      # best melee skill
+  "2+": {trooper: 5, character: 5, monster: 5}   # 5 x34, 6 x17, 4 x6 (named heroes go to 6: see `heroes`)
+  "3+": 4                # 4 x61, 5 x7
+  "4+": 3                # 3 x13, 4 x7
+  "5+": 2                # 2 x4, 3 x3
+  "6+": 1
+BS:                      # best ranged skill
+  "2+": {trooper: 4, character: 5, monster: 4}   # character 5 x27, 4 x12; trooper 4 x2
+  "3+": 4                # 4 x34, 3 x5, 5 x6
+  "4+": 3                # 3 x6, 2 x4, 4 x5
+  "5+": 2                # 2 x16
+  "6+": 1
+S:                       # basic melee weapon
+  "2": 2
+  "3": 3                 # 3 x24
+  "4": 4                 # 4 x17
+  "5": 4                 # 4 x37, 3 x12, 5 x11
+  "6": 4                 # 4 x18, 5 x6 (character and trooper alike: power armour plus)
+  "7": 5                 # 5 x3, 4 x3, 6 x3
+  "8": 5                 # monsters and dreadnought-class: see `monster`
+  "9+": 6
+T:
+  "1": 1
+  "2": 2
+  "3": 3                 # 3 x38
+  "4": 4                 # 4 x21, 3 x3
+  "5": 4                 # 4 x47, 5 x8
+  "6": 4                 # 4 x22, 5 x2
+  "7": 5
+  "8": 5                 # 5 x3, 6 x1
+  "9": 5
+  "10": 6                # 6 x3, 5 x2
+  "11": 6
+  "12": 6
+  "13+": 7
+W:
+  trooper:   {"1": 1, "2": 1, "3": 1, "4": 3, "5": 2, "6": 2, "7+": 2}   # 2 -> 1 x15; 3 -> 1 x17, 2 x9 (2 for bikes and beasts); 4 -> 3 x8
+  character: {"1-3": 2, "4": 2, "5": 3, "6": 3, "7-9": 3, "10+": 4}     # 4 -> 2 x13, 3 x8; 5 -> 3 x13; 6 -> 3 x8, 2 x6
+  monster:   {"6-9": 3, "10-14": 4, "15-19": 5, "20+": 6}
+Sv: "same number; 7+ or none becomes '-'"                # 3+ -> 3+ x15, 2+ -> 2+ x25
+Inv: {"4++": "4+", "5++": "5+", "6++": "6+", "3++": "3+ (named characters only; otherwise 4+)"}
+A:
+  trooper:   {"1-2": 1, "3-4": 2, "5-6": 2, "7+": 3}                    # noisy: 11th A follows the weapon
+  character: {"1-3": 2, "4-5": 3, "6": 3, "7-9": 4, "10+": 4}           # 4 -> 3 x8; 5 -> 3 x11; 6 -> 3 x9, 4 x8
+  monster:   {"1-5": 2, "6-8": 3, "9+": 4}
+Ld:                      # 11th Ld is a roll target; the pairs scatter, so the army's own value wins (see `army_defaults`)
+  trooper:   {"5+": 9, "6+": 9, "7+": 8, "8+": 7}                       # 6+ -> 9 x17; 7+ -> 7/8 x13 each, 10 x16 (elites)
+  character: {"5+": 10, "6+": 10, "7+": 9, "8+": 8}                     # 6+ -> 10 x43
+I: "No 11th edition value. Take the army default below; characters +1, heroes +2"
+primaris: "Owner decision primaris-toughness is open (missing.yaml). The table alone gives Intercessor-class models T4 W1 and Gravis-class T4 W1-2. Do not convert Primaris units until it is answered"
+heroes: "Named characters: +1 WS over the table, Ld 10, and may keep a 3+ invulnerable save if the datasheet has one"
+
+army_defaults:           # trooper I and Ld of the army's basic period profile; the chassis table has exact profiles
+  space-marines:       {I: 4, Ld: 8, note: "Tactical Marine; veterans and characters use the period chassis"}
+  chaos-space-marines: {I: 4, Ld: 9}
+  imperial-guard:      {I: 3, Ld: 7}
+  inquisition:         {I: 3, Ld: 8, note: "Battle Sister, Stormtrooper"}
+  eldar:               {I: 4, Ld: 8, note: "Guardian; Aspect Warriors I 5 Ld 9"}
+  dark-eldar:          {I: 5, Ld: 8}
+  orks:                {I: 2, Ld: 7}
+  tyranids:            {I: 4, Ld: 5, note: "Termagant; synapse creatures Ld 10"}
+  necrons:             {I: 2, Ld: 10}
+  tau:                 {I: 2, Ld: 7}
+  chaos-daemons:       {I: 4, Ld: 10}
+  none:                {I: 3, Ld: 8, note: "Armies with no period list (Custodes, Mechanicus, Knights, Votann): pick the nearest chassis class in unit-skeleton.md"}

@@ -26,7 +26,7 @@ Second pass (2026-12-28): the BattleScribe 3rd edition data files
 catalogue goes with which list, the counts, and how each difference was settled.
 692 profiles compared, 87 differ: every one re-read in the scan favours the BOK
 value or is not a real difference (an upgrade cost against a model total, a
-later printing, a reused profile). Two cannot be settled without a scan this
+later printing, a reused profile). One (Ulrik's Fenrisian Wolf) cannot be settled without a scan this
 laptop lacks (`crosscheck-no-scan` in `missing.yaml`). 166 profiles could not be
 paired by name and are not compared. The 4th edition codexes, Tau Empire (2005)
 and the rulebook lists have no outside data here.

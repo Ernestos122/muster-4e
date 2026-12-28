@@ -5,14 +5,14 @@ Last updated: 2026-12-28.
 
 Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated from `plan.yaml`.
 
-**Overall: 44 of 93 units done.** Next up: **C37** Codex Tyranids 4th edition.
+**Overall: 50 of 93 units done.** Next up: **C37** Codex Tyranids 4th edition.
 
 | Phase | What | Done |
 |---|---|---|
 | A | Foundations | 8 / 8 |
 | B | Army-list schema and Space Marines pilot | 6 / 6 |
 | C | Period army lists (one book per unit) | 29 / 43 |
-| D | Conversion guide (modern datasheet to 4th edition) | 0 / 8 |
+| D | Conversion guide (modern datasheet to 4th edition) | 6 / 8 |
 | E | Converted armies (units with no period entry) | 0 / 20 |
 | F | Readable books | 0 / 2 |
 | G | Site and army builder (follow-on project) | 1 / 6 |
@@ -97,18 +97,17 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
   - Note: Kult of Speed Warboss (WD270 p. 89) already extracted. The Dark Angels amendments need the UK edition of WD266
 - [ ] **C26** Final Q&A pass: every ruling attached or marked not applicable
 
-## Phase D: Conversion guide (modern datasheet to 4th edition) (0/8)
+## Phase D: Conversion guide (modern datasheet to 4th edition) (6/8)
 
 - [~] **D0** Unit skeleton: chassis, shells, rule vocabulary, conversion record
   - Next: Draft v0.2: range-based guidelines. Add each army's chassis and shells as its period list lands; confirm the modern-ability table in D1
-- [~] **D1** Collect modern sources: 11th edition core profile format and Space Marines Faction Pack
-  - Next: 4 Space Marine anchors stored (Tactical Squad, Terminator Squad, Rhino, Intercessor Squad). Still needed as anchors: Scout Squad, Assault/Jump unit, Bike unit, Dreadnought, Predator, Land Raider, Land Speeder, Captain, Librarian; then the 11th edition core rules summary (profile format, weapon keywords)
-  - Note: Source decided 2026-12-22: Wahapedia 11th edition pages for datasheets and points; official Faction Packs for detachments and stratagems
-- [ ] **D2** Statline mapping (WS, BS, I, A from weapon profiles; T, W, Sv, Ld)
-- [ ] **D3** Weapon mapping (AP, Damage, keywords to weapon types and special rules)
-- [ ] **D4** Vehicle mapping (Toughness and Wounds to Armour Values and types)
-- [ ] **D5** Abilities, army rules and detachments to 4th edition idioms (stratagems only as abilities, one per unit at most)
-- [ ] **D6** Points calibration against anchor units
+- [x] **D1** Collect modern sources: 11th edition core profile format and Space Marines Faction Pack
+  - Note: Source decided 2026-12-22: Wahapedia 11th edition. 2026-12-28: its full data export (20 tables, 1,487 datasheets) replaces page-by-page fetching; tools/modern_fit.py fetch downloads it to cache/ (not in the repository)
+- [x] **D2** Statline mapping (WS, BS, I, A from weapon profiles; T, W, Sv, Ld)
+- [x] **D3** Weapon mapping (AP, Damage, keywords to weapon types and special rules)
+- [x] **D4** Vehicle mapping (Toughness and Wounds to Armour Values and types)
+- [x] **D5** Abilities, army rules and detachments to 4th edition idioms (stratagems only as abilities, one per unit at most)
+- [x] **D6** Points calibration against anchor units
 - [ ] **D7** Conversion guide v1 with worked examples
 
 ## Phase E: Converted armies (units with no period entry) (0/20)
@@ -213,3 +212,4 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - 2026-12-28: C35 started. Codex Space Marines corrections (Chapter Approved 2003 pp. 88-89, reprinted 2004 pp. 104-105) re-read from the page images and applied to space-marines-3e: Chaplain Xavier 200 points with the Salamanders Mantle, Emperor's Champion open to any Space Marine army and slotless, flamer +6 in the Command Squad and Bike Squadron, Terminator armour 5+ invulnerable save. Salamanders keeps its own mantle item.
 - 2026-12-28: C35 done. The Chapter Approved codex corrections were applied to the other ten lists by six subagents and reviewed centrally: Codex Armageddon (Salamanders bikes 35/50 and Tactical flamer +6, Black Templars Command Squad Veteran Sergeant, Sentinel lascannon +20), Orks (Slaver I 2, kustom mega blasta, burna, mega armour, kustom force field and others), Blood Angels and Catachans (already matched through the Q&A; citations only), Eldar and Craftworld Eldar (platform crew, compulsory Wraithlord weapon, Spiritseer), Necrons (We'll Be Back, Monolith portal and others, CA 2004 only) and the Dark Eldar update (Wych Lord and Wych Retinue, Wyches 12, Hellions 18, Reavers 25, arcane wargear, vehicle upgrades). build_data.py now warns when a profile to replace is missing; that caught the Ulthwe Support Weapon Battery after the Eldar profile rename.
 - 2026-12-28: A7 done. tools/crosscheck_bs.py compares 40 lists with the BattleScribe 3rd edition data (local clone, no page-by-page fetching). 87 of 692 profiles differ; every one re-read in the scan confirms BOK (Asmodai, Hellhound side armour, Salamanders Initiative, Kroot Mercenaries Ld and save, and the rest), so no list changed. The outside data often reuses a neighbouring profile or a later printing. missing_report.py reads the new results.
+- 2026-12-28: D1-D6 done. The full Wahapedia 11th edition data export (1,487 datasheets) is fetched by tools/modern_fit.py instead of page by page. Matched by name against the 68 lists: 213 current datasheets have a period entry and keep it, 757 have none, 120 are near matches to sort by hand. Statline, weapon, vehicle and points tables fitted on the units in both editions (177 model pairs, 171 weapons, 58 vehicles, 206 points pairs); the abilities table covers every core ability. Next: a converter that drafts units from these tables, piloted on Space Marines (E01).

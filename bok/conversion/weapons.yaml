@@ -1,0 +1,53 @@
+# Plan step D3: 11th edition weapon profile -> 4th edition weapon.
+# Fitted on 171 ranged weapons that exist under the same name in the 11th edition data
+# (Wahapedia export, 2026-12-28) and in a period weapons table. Counts in comments.
+#
+# Order of preference (unit-skeleton.md, Loadout):
+#   1. Same name in the army's period weapons table: use that profile.
+#   2. Same family (bolt, plasma, melta, flame, las, missile, shuriken, splinter, shoota,
+#      pulse, gauss, rending claws...): use the family's period profile under the new name,
+#      with at most one step of change from the tables below.
+#   3. Otherwise build it from these tables and mark it `converted: true`.
+
+range: "Keep the 11th edition range. 9 or 12 with Torrent becomes Template. 18 stays 18."   # 24 -> 24 x31, 36 -> 36 x20, 12 Torrent -> Template x14
+S:
+  "1-3": same
+  "4": 4                 # 4 x23
+  "5": 5                 # 5 x16, 4 x12
+  "6": 6                 # 6 x10, 5 x10
+  "7": 7
+  "8": 8                 # 8 x4, 6 x3, 7 x2
+  "9": 8                 # 8 x10, 7 x4
+  "10": 8                # 8 x6
+  "12": 9                # 8 x5, 9 x2
+  "14+": 10
+AP:
+  "0":  {S1-3: 6, S4+: 5}          # 5 x24, 6 x13, '-' x8
+  "-1": {S1-4: 5, S5+: 4}          # 5 x17, 4 x14
+  "-2": {D1: 4, D2+: 3}            # 4 x10, 2 x7, 3 x5
+  "-3": 2                          # 2 x10
+  "-4": 1                          # 1 x8, 2 x4
+  "-5": 1
+type:
+  rule: "Keyword first: Rapid Fire -> Rapid Fire; Pistol or Close-quarters -> Pistol; Heavy -> Heavy; Assault -> Assault; Torrent -> Template; Blast with D6 or more shots -> Blast (Large Blast for 2D6 or more, or D6+ damage). A weapon with no keyword is Heavy on a vehicle or at range 36 or more, Assault otherwise."
+  shots: {"1": 1, "2": 2, "3": 3, "4": 3, "5": 3, "6": 4, "8+": 4, "D3": 1, "D6": "Blast", "2D6": "Large Blast"}   # A4 -> Assault 2/3, A6 -> Heavy 4
+damage: "No 4th edition stat. Damage 3+ on an anti-tank profile is already priced in S and AP; Damage D6+ with S 9+ may add Ordnance on a vehicle-mounted gun."
+keywords:                        # 11th edition weapon keyword -> 4th edition weapon trait
+  Melta: weapons.melta
+  Twin-linked: weapons.twin-linked
+  Hazardous: weapons.gets-hot
+  Indirect Fire: "Barrage (G range); Ordnance Barrage if Blast and S 8+"
+  Lethal Hits: "weapons.rending if Devastating Wounds too; otherwise dropped"
+  Devastating Wounds: weapons.rending
+  Precision: "weapons.sniper on a rifle; dropped otherwise"
+  Anti-Infantry: "weapons.poisoned (Anti-Infantry 4+ -> poisoned 4+, 2+/3+ -> poisoned 2+/3+)"
+  Anti-Vehicle: "Tank Hunters on the unit, or dropped"
+  Lance: weapons.lance
+  Ignores Cover: dropped        # 4th edition cover is a save; few period weapons ignore it
+  Sustained Hits: "+1 shot only if the weapon would otherwise have 1; else dropped"
+  Heavy: "-"                     # 11th Heavy is a to-hit bonus when stationary; the 4th edition type handles it
+  Psychic: "the weapon is a psychic power or force weapon; see abilities.yaml"
+  One Shot: "One use only"
+melee:
+  rule: "Match the name to a core close combat weapon (assault.special-attacks): AP -2 or better at user strength -> power weapon; S x2 or +4 with AP -2 -> power fist; thunder hammer -> thunder hammer; lightning claws -> lightning claw; Psychic melee -> force weapon; S +2 or more with AP -1 (eviscerator, big choppa) -> two-handed, S +2, strikes last. Anything else (chainsword, choppa, combat blade) -> close combat weapon."
+  attacks: "The model's A comes from statlines.yaml; extra attacks on the weapon are not kept, except a second weapon gives +1 A as in the core rules."

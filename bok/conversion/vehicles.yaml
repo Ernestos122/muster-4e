@@ -1,0 +1,24 @@
+# Plan step D4: 11th edition vehicle Toughness and Wounds -> 4th edition Armour Values and type.
+# Fitted on 58 vehicles present in the 11th edition data (Wahapedia export, 2026-12-28)
+# and a period list under the same name. Counts in comments. Pick the row; the unit's
+# role (transport, battle tank, skimmer, walker) picks between neighbouring hulls.
+
+hulls:
+  - {T: "6-8",  W: "5-10",  armour: "10/10/10", type: [fast, skimmer], examples: "Land Speeder, Vypers, Ork buggies"}   # x5
+  - {T: "7-9",  W: "5-11",  armour: "11/11/10", type: [tank],  examples: "Rhino, Chimera, transports"}   # T9 W10 x8
+  - {T: "8-9",  W: "8-13",  armour: "12/12/10", type: [walker], examples: "Dreadnought, Sentinel 10/10/10 if open-topped"}   # T9 W8 x5, T9 W12 x2
+  - {T: "9-10", W: "10-11", armour: "12/10/10", type: [tank, skimmer], examples: "Falcon-class, light battle tanks"}   # x4
+  - {T: "10-11", W: "11-14", armour: "13/11/10", type: [tank], examples: "Predator, Leman Russ 14/12/10 if T11 W13+"}   # x6
+  - {T: "11",   W: "13-16", armour: "14/12/10", type: [tank], examples: "Leman Russ, Vindicator (13/11/10 if T10)"}   # x4
+  - {T: "12-13", W: "16-22", armour: "14/14/14", type: [tank], examples: "Land Raider, Monolith"}   # x9
+  - {T: "14+",  W: "20+",    armour: "14/14/14", type: [tank], examples: "super-heavy: out of scope for standard games; Imperial Armour style datasheet"}
+BS: "From statlines.yaml BS table (3+ -> 4)"
+walkers: "A Walker keeps WS, S, I, A from statlines.yaml (character column for named or Venerable). S is the walker's close combat weapon: 6 base, 10 with a Dreadnought close combat weapon."
+types:
+  Fly: skimmer                    # plus fast if M 12" or more
+  "M 12+": fast
+  Transport: "transport capacity = the 11th edition capacity in Infantry models; Terminator-size models count double"
+  Open-topped: open-topped
+  Deadly Demise: dropped          # the 4th edition damage table covers explosions
+  Damaged profile: dropped        # the 4th edition damage table covers it
+fliers: "Aircraft have no 4th edition rules in the base game. Convert as a fast skimmer with the period-supplement note; keep it 0-1."

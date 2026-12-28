@@ -1,0 +1,44 @@
+# Plan step D5: 11th edition abilities -> 4th edition idioms.
+# Core abilities counted across all 1,487 datasheets of the 11th edition data (Wahapedia
+# export, 2026-12-28). A unit keeps at most five special rules, aiming for four or fewer;
+# army-wide rules (And They Shall Know No Fear, synapse, the Necron rule) do not count.
+# Stratagems: no stratagem mechanic and no command points (owner decision, 2026-12-22).
+
+core:
+  Deep Strike: "May Deep Strike (organising-a-battle: mission special rules)"           # x339
+  Leader: "Independent character. The units it may lead become its retinue choices or a note; the bonus it gives is one rule of the unit at most"   # x329
+  Deadly Demise: dropped                    # x577; the vehicle damage table and Monstrous Creature rules cover it
+  Stealth: usr.stealth                       # x81
+  Infiltrators: usr.infiltrate               # x70
+  Feel No Pain: "usr.feel-no-pain (4th edition FNP is a fixed 4+ roll; an 11th 5+ or 6+ keeps the rule only on units built around it, otherwise dropped)"   # 5+ x57, 6+ x38, 4+ x6
+  Lone Operative: "Independent character that may not join units; if it already has a 4+ invulnerable save, nothing more. Otherwise usr.stealth"   # x52
+  Support: dropped                           # x50; 11th edition army-building term
+  Scouts: usr.scouts                         # x109 in all distances
+  Hover: "Skimmer (vehicles.yaml)"           # x32
+  Fights First: usr.counter-attack           # x27; or Initiative 10 on the charge for a unit built around it
+  Damaged: dropped                           # x65; the vehicle damage table covers it
+  Firing Deck: "Fire points: Firing Deck N -> N fire points, at most 2 on a light transport"   # x50
+  Super-heavy Walker: "Out of scope for standard games"
+  Psychic: "Psyker with one or two powers from the army's period psychic list"
+
+common_datasheet_effects:    # what a modern datasheet ability does -> the 4th edition rule that does it
+  re-roll hits or wounds against one kind of target: usr.preferred-enemy
+  re-roll or bonus against vehicles or monsters: usr.tank-hunters
+  +1 to wound or +1 Strength on the charge: usr.furious-charge
+  ignores penalties for moving and shooting: "Relentless-style: Slow and Purposeful without the Initiative penalty is not a 4th rule; use usr.slow-and-purposeful only for slow units, otherwise dropped"
+  fall back and still act: usr.hit-and-run
+  advance and charge, or move further: usr.fleet
+  battle-shock immunity or reroll: usr.fearless (or usr.stubborn for units that should still fall back)
+  counts as more models for objectives (OC): dropped
+  invulnerable save: "Invulnerable save, snapped to 4+, 5+ or 6+"
+  -1 to be hit: "usr.stealth for infantry in cover; dropped otherwise"
+  heal or return models: "Apothecary-style: Feel No Pain for the unit it joins (period Apothecary)"
+  aura buffs (+1 to hit, +1 Ld near the character): "One aura at most: units within 6\" use the character's Leadership, or re-roll failed morale"
+  mortal wounds on a roll: "dropped unless the unit is built around it; then one shooting attack at S 4 AP - per model"
+  deploy anywhere / redeploy: usr.scouts
+  move after shooting: usr.hit-and-run for jump and jet units
+army_rules:
+  rule: "An 11th edition army rule becomes one army-wide rule if the period army has no equivalent; if it has one (Combat Tactics, Synapse, Waaagh!), the period rule is used and the modern one dropped"
+  detachments: "A detachment becomes a trait-style option for the whole army (traits.yaml): its rule, rewritten in one 4th edition idiom, plus at most one of its stratagems as a once-per-game ability"
+  enhancements: "An enhancement is a piece of wargear in the armoury or a character upgrade, priced from the loadout table in unit-skeleton.md"
+stratagems: "Dropped, except one stratagem tied to a single unit may become that unit's ability: once per game or a paid upgrade, inside the five-rule cap"

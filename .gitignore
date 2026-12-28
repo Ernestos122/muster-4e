@@ -4,3 +4,5 @@ __pycache__/
 # source scans and OCR text stay out of the repository
 *.pdf
 text/
+# downloaded modern data (tools/modern_fit.py fetch)
+cache/
