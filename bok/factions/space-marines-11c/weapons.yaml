@@ -1,0 +1,192 @@
+# Space Marines (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+# Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.
+ranged:
+- {id: absolvor-bolt-pistol, name: Absolvor Bolt Pistol, converted: true, range: 18, S: 4, AP: 4, type: Pistol, family: family bolt pistol, from_11th: '18
+    A1 S5 AP-2 D2 [CLOSE-QUARTERS]'}
+- {id: anzuq, name: Anzuq, converted: true, range: 18, S: 4, AP: 5, type: Pistol, traits: [weapons.rending], from_11th: '18 A2 S4 AP-1 D2 [DEVASTATING
+    WOUNDS: INFANTRY, CLOSE-QUARTERS, anti-infantry 4+]'}
+- {id: archeotech-laspistol, name: Archeotech Laspistol, converted: true, range: 12, S: 9, AP: 2, type: Pistol, family: family lascannon, from_11th: '12
+    A1 S4 AP-1 D1 [CLOSE-QUARTERS]'}
+- {id: artificer-grav-gun, name: Artificer Grav-gun, converted: true, range: 18, S: 5, AP: 4, type: Assault 3, from_11th: '18 A3 S5 AP-1 D2 [Anti-Vehicle
+    2+]'}
+- {id: artisan-plasma-pistol, name: Artisan Plasma Pistol, converted: true, range: 12, S: 8, AP: 2, type: Pistol, traits: [weapons.gets-hot],
+  family: family plasma pistol, from_11th: '12 A1 S8 AP-3 D2 [CLOSE-QUARTERS]'}
+- {id: assault-bolters, name: Assault Bolters, converted: true, range: 18, S: 4, AP: 4, type: Pistol, traits: [weapons.twin-linked], family: family
+    bolt pistol, from_11th: '18 A3 S5 AP-1 D2 [ASSAULT, Twin-linked, Sustained Hits 2, CLOSE-QUARTERS]'}
+- {id: auto-boltstorm-gauntlets, name: Auto Boltstorm Gauntlets, converted: true, range: 18, S: 4, AP: 4, type: Assault 3, traits: [weapons.twin-linked],
+  family: family storm bolter, from_11th: '18 A3 S5 AP-1 D1 [Twin-linked]'}
+- {id: ballistus-lascannon, name: Ballistus Lascannon, converted: true, range: 48, S: 9, AP: 2, type: Heavy 2, family: family lascannon, from_11th: 48
+    A2 S12 AP-3 DD3+3}
+- id: ballistus-missile-launcher
+  name: Ballistus Missile Launcher
+  converted: true
+  modes:
+  - {name: Frag, range: 48, S: 4, AP: 5, type: Heavy 1, traits: [weapons.blast], family: family missile launcher frag, from_11th: '48 AD6+6 S5
+      AP-1 D1 [BLAST 2]'}
+  - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 2, family: family missile launcher krak, from_11th: 48 A2 S10 AP-2 DD3+3}
+- id: bellicatus-missile-array
+  name: Bellicatus Missile Array
+  converted: true
+  modes:
+  - {name: Frag, range: 48, S: 4, AP: 5, type: Heavy 1, traits: [weapons.blast], family: family missile launcher frag, from_11th: '48 A4 S4 AP-1
+      D1 [BLAST 1]'}
+  - {name: Icarus, range: 48, S: 8, AP: 3, type: Heavy 3, family: family missile launcher krak, from_11th: '48 A3 S6 AP-1 D2 [Anti-Fly 2+]'}
+  - {name: Krak, range: 48, S: 8, AP: 3, type: Heavy 1, family: family missile launcher krak, from_11th: 48 A1 S10 AP-2 DD3+3}
+- {id: bolt-carbine, name: Bolt Carbine, converted: true, range: 18, S: 4, AP: 4, type: Assault 3, family: family storm bolter, from_11th: '18
+    A3 S5 AP-1 D1 [Precision, ASSAULT]'}
+- id: bolt-rifle
+  name: Bolt Rifle
+  converted: true
+  modes:
+  - {name: Focused Fire, range: 24, S: 4, AP: 4, type: Rapid Fire, family: family boltgun, from_11th: '24 A1 S6 AP-1 D2 [Rapid Fire 1, Heavy]'}
+  - {name: Saturation, range: 24, S: 4, AP: 4, type: Rapid Fire, family: family boltgun, from_11th: '24 A2 S5 AP-1 D1 [ASSAULT, Rapid Fire 1]'}
+- {id: bolt-rifles, name: Bolt Rifles, converted: true, range: 24, S: 4, AP: 4, type: Assault 3, traits: [weapons.twin-linked], family: family
+    storm bolter, from_11th: '24 A4 S5 AP-1 D1 [Twin-linked]'}
+- {id: bolt-sniper-rifle, name: Bolt Sniper Rifle, converted: true, range: 36, S: X, AP: 5, type: Heavy 1, traits: [weapons.sniper, weapons.pinning],
+  family: family sniper rifle, from_11th: '36 A1 S6 AP-2 D3 [Heavy, Precision]'}
+- {id: boltstorm-gauntlet, name: Boltstorm Gauntlet, converted: true, range: 12, S: 4, AP: 4, type: Pistol, family: family bolt pistol, from_11th: '12
+    A3 S5 AP-1 D1 [CLOSE-QUARTERS]'}
+- {id: castellan-launcher, name: Castellan Launcher, converted: true, range: 24, S: 5, AP: 4, type: Heavy 2, from_11th: '24 A2 S5 AP-1 D1 [Heavy]'}
+- {id: defensive-array, name: Defensive Array, converted: true, range: 24, S: 5, AP: 4, type: Rapid Fire, from_11th: '24 A6 S5 AP-1 D1 [Rapid
+    Fire 6]'}
+- {id: drakkis, name: Drakkis, converted: true, range: Template, S: 5, AP: 4, type: Assault 1, from_11th: '12 AD6+3 S5 AP-1 D1 [Torrent, CLOSE-QUARTERS]'}
+- {id: flamestorm-cannon, name: Flamestorm Cannon, converted: true, range: Template, S: 4, AP: 4, type: Assault 1, family: family flamer, from_11th: '12
+    A4 S6 AP-2 D2 [Torrent, BLAST 2]'}
+- id: flamestorm-gauntlets
+  name: Flamestorm Gauntlets
+  converted: true
+  modes:
+  - {name: Close Quarters, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.twin-linked], family: family flamer, from_11th: '12
+      A3 S4 AP-1 D1 [CLOSE-QUARTERS, Torrent, Twin-linked]'}
+  - {name: Ranged, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.twin-linked], family: family flamer, from_11th: '12 A3 S4 AP-1
+      D1 [Twin-linked, Torrent, BLAST 2]'}
+- {id: fragstorm-grenade-launcher, name: Fragstorm Grenade Launcher, converted: true, range: 18, S: 4, AP: 5, type: Assault 1, traits: [weapons.blast],
+  from_11th: '18 A3 S4 AP-1 D1 [BLAST 1]'}
+- {id: fragstorm-grenade-launchers, name: Fragstorm Grenade Launchers, converted: true, range: 18, S: 4, AP: 5, type: Assault 1, traits: [weapons.blast],
+  from_11th: '18 A6 S4 AP-1 D1 [BLAST 2]'}
+- {id: gauntlet-of-the-forge, name: Gauntlet of the Forge, converted: true, range: Template, S: 6, AP: 4, type: Assault 1, from_11th: '12 AD6+3
+    S6 AP-1 D1 [Torrent, CLOSE-QUARTERS]'}
+- {id: gorgons-wrath, name: Gorgon’s Wrath, converted: true, range: 36, S: 6, AP: 4, type: Rapid Fire, from_11th: '36 A3 S6 AP-1 D2 [Rapid Fire
+    2, Sustained Hits 2]'}
+- id: grenade-launcher
+  name: Grenade Launcher
+  converted: true
+  modes:
+  - {name: Frag, range: 24, S: 4, AP: 5, type: Assault 1, traits: [weapons.blast], from_11th: '24 A4 S4 AP-1 D1 [BLAST 1]'}
+  - {name: Krak, range: 24, S: 8, AP: 3, type: Rapid Fire, from_11th: '24 A1 S10 AP-2 D3 [Rapid Fire 1]'}
+- {id: hammerstrike-missile-launcher, name: Hammerstrike Missile Launcher, converted: true, range: 36, S: 8, AP: 2, type: Heavy 2, family: family
+    missile launcher krak, from_11th: 36 A2 S10 AP-3 DD3+2}
+- {id: hand-flamer, name: Hand Flamer, converted: true, range: Template, S: 4, AP: 5, type: Assault 1, family: family flamer, from_11th: '9 A3
+    S4 AP0 D1 [CLOSE-QUARTERS, Torrent]'}
+- {id: heavy-bolt-pistol, name: Heavy Bolt Pistol, converted: true, range: 18, S: 4, AP: 4, type: Pistol, family: family bolt pistol, from_11th: '18
+    A1 S5 AP-1 D1 [CLOSE-QUARTERS]'}
+- {id: heavy-bolt-rifle, name: Heavy Bolt Rifle, converted: true, range: 30, S: 4, AP: 4, type: Rapid Fire, family: family boltgun, from_11th: '30
+    A2 S5 AP-1 D2 [Heavy, Rapid Fire 1]'}
+- {id: heavy-laser-destroyer, name: Heavy Laser Destroyer, converted: true, range: 72, S: 9, AP: 1, type: Heavy 2, traits: [weapons.rending],
+  family: family lascannon, from_11th: '72 A2 S16 AP-4 DD6+4 [Devastating Wounds, Heavy]'}
+- {id: heavy-onslaught-gatling-cannon, name: Heavy Onslaught Gatling Cannon, converted: true, range: 24, S: 6, AP: 4, type: Assault 4, traits: [
+    weapons.rending], from_11th: '24 A12 S6 AP-1 D1 [DEVASTATING WOUNDS: non-MONSTER/VEHICLE, SUSTAINED HITS 2: non-MONSTER/VEHICLE]'}
+- {id: hunter-slayer-missile, name: Hunter-slayer Missile, converted: true, range: 48, S: 8, AP: 2, type: Heavy 1, traits: [weapons.barrage],
+  family: family missile launcher krak, from_11th: '48 A1 S14 AP-3 DD3+3 [Indirect Fire, ONE SHOT]'}
+- {id: icarus-rocket-pod, name: Icarus Rocket Pod, converted: true, range: 24, S: 8, AP: 3, type: Assault 3, family: family missile launcher krak,
+  from_11th: '24 A3 S6 AP-1 D2 [Anti-Fly 2+]'}
+- {id: incendium-cannon, name: Incendium Cannon, converted: true, range: Template, S: 6, AP: 4, type: Assault 1, from_11th: '12 A4 S6 AP-1 D2
+    [Torrent, BLAST 2]'}
+- {id: instigator-bolt-carbine, name: Instigator Bolt Carbine, converted: true, range: 24, S: 4, AP: 4, type: Rapid Fire, family: family boltgun,
+  from_11th: '24 A2 S5 AP-2 D2 [ASSAULT, Precision, Rapid Fire 1]'}
+- {id: ironhail-heavy-stubber, name: Ironhail Heavy Stubber, converted: true, range: 36, S: 4, AP: 5, type: Rapid Fire, from_11th: '36 A3 S4 AP-1
+    D1 [Rapid Fire 3]'}
+- {id: ironhail-heavy-stubber-array, name: Ironhail Heavy Stubber Array, converted: true, range: 36, S: 4, AP: 5, type: Rapid Fire, from_11th: '36
+    A6 S4 AP-1 D1 [Rapid Fire 6, Ignores Cover]'}
+- {id: ironhail-heavy-stubbers, name: Ironhail Heavy Stubbers, converted: true, range: 36, S: 4, AP: 5, type: Rapid Fire, from_11th: '36 A6 S4
+    AP-1 D1 [Rapid Fire 6]'}
+- {id: ironhail-skytalon-array, name: Ironhail Skytalon Array, converted: true, range: 36, S: 4, AP: 5, type: Rapid Fire, from_11th: '36 A6 S4
+    AP-1 D1 [Rapid Fire 6]'}
+- {id: krakstorm-grenade-launchers, name: Krakstorm Grenade Launchers, converted: true, range: 18, S: 8, AP: 4, type: Assault 2, from_11th: 18
+    A2 S9 AP-1 D2}
+- {id: las-fusil, name: Las Fusil, converted: true, range: 36, S: 9, AP: 2, type: Heavy 1, family: family lascannon, from_11th: '36 A1 S10 AP-3
+    DD3+3 [Heavy]'}
+- {id: las-talon, name: Las-talon, converted: true, range: 36, S: 9, AP: 2, type: Heavy 2, family: family lascannon, from_11th: 36 A2 S10 AP-3
+    DD3+3}
+- {id: laser-destroyer, name: Laser Destroyer, converted: true, range: 72, S: 10, AP: 2, type: Heavy 2, family: family lascannon, from_11th: '72
+    A2 S14 AP-3 DD6+3 [Heavy]'}
+- id: macro-plasma-incinerator
+  name: Macro Plasma Incinerator
+  converted: true
+  modes:
+  - {name: Standard, range: 36, S: 8, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot], family: family plasma cannon, from_11th: '36
+      AD3+3 S9 AP-3 D2 [BLAST 1]'}
+  - {name: Supercharge, range: 36, S: 7, AP: 1, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot], family: family plasma cannon, from_11th: '36
+      AD3+3 S10 AP-4 D3 [BLAST 1, Hazardous]'}
+- {id: marksman-bolt-carbine, name: Marksman Bolt Carbine, converted: true, range: 24, S: 4, AP: 4, type: Rapid Fire, family: family boltgun,
+  from_11th: '24 A2 S5 AP-1 D1 [Rapid Fire 1, Precision]'}
+- {id: master-crafted-bolt-carbine, name: Master-crafted bolt carbine, converted: true, range: 24, S: 4, AP: 4, type: Rapid Fire, family: family
+    boltgun, from_11th: '24 A2 S5 AP-1 D2 [ASSAULT, Rapid Fire 1]'}
+- {id: master-crafted-bolter, name: Master-crafted Bolter, converted: true, range: 24, S: 4, AP: 4, type: Rapid Fire, family: family boltgun,
+  from_11th: '24 A2 S5 AP-1 D2 [ASSAULT, Rapid Fire 1, Heavy]'}
+- {id: master-crafted-heavy-bolt-rifle, name: Master-crafted Heavy Bolt Rifle, converted: true, range: 30, S: 4, AP: 4, type: Rapid Fire, family: family
+    boltgun, from_11th: '30 A2 S6 AP-1 D3 [Heavy, ASSAULT, Rapid Fire 1]'}
+- {id: melta-destroyer, name: Melta Destroyer, converted: true, range: 18, S: 8, AP: 1, type: Assault 3, traits: [weapons.melta], family: family
+    meltagun, from_11th: '18 A3 S10 AP-3 DD3+2 [Melta 3]'}
+- id: melta-rifle
+  name: Melta Rifle
+  converted: true
+  modes:
+  - {name: Standard, range: 18, S: 8, AP: 1, type: Assault 1, traits: [weapons.melta], family: family meltagun, from_11th: '18 A1 S10 AP-3 DD3+2
+      [Melta 2]'}
+  - {name: Hunter, range: 18, S: 9, AP: 1, type: Assault 1, traits: [weapons.melta], family: family meltagun, from_11th: '18 A1 S12 AP-3 DD3+2
+      [Melta 2]'}
+- {id: neo-volkite-pistol, name: Neo-volkite Pistol, converted: true, range: 12, S: 5, AP: 5, type: Pistol, traits: [weapons.rending], from_11th: '12
+    A1 S5 AP0 D2 [CLOSE-QUARTERS, Devastating Wounds]'}
+- {id: occulus-bolt-carbine, name: Occulus Bolt Carbine, converted: true, range: 24, S: 4, AP: 4, type: Assault 2, family: family storm bolter,
+  from_11th: '24 A2 S5 AP-1 D1 [Ignores Cover, ASSAULT]'}
+- {id: onslaught-gatling-cannon, name: Onslaught Gatling Cannon, converted: true, range: 24, S: 5, AP: 4, type: Assault 4, traits: [weapons.rending],
+  from_11th: '24 A8 S5 AP-1 D1 [DEVASTATING WOUNDS: non-MONSTER/VEHICLE]'}
+- id: plasma-exterminators
+  name: Plasma Exterminators
+  converted: true
+  modes:
+  - {name: Standard, range: 18, S: 7, AP: 2, type: Pistol, traits: [weapons.gets-hot, weapons.twin-linked], family: family plasma pistol, from_11th: '18
+      A2 S7 AP-2 D2 [ASSAULT, CLOSE-QUARTERS, Twin-linked]'}
+  - {name: Supercharge, range: 18, S: 8, AP: 2, type: Pistol, traits: [weapons.gets-hot, weapons.twin-linked], family: family plasma pistol, from_11th: '18
+      A2 S8 AP-3 D3 [CLOSE-QUARTERS, Hazardous, ASSAULT, Twin-linked]'}
+- id: plasma-incinerator
+  name: Plasma Incinerator
+  converted: true
+  modes:
+  - {name: Standard, range: 24, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot], family: family plasma gun, from_11th: '24 A2 S7 AP-2
+      D2 [Rapid Fire 1, ASSAULT]'}
+  - {name: Supercharge, range: 24, S: 8, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot], family: family plasma gun, from_11th: '24 A2 S8
+      AP-3 D2 [ASSAULT, Rapid Fire 1, Hazardous]'}
+- {id: pyreblaster, name: Pyreblaster, converted: true, range: Template, S: 4, AP: 4, type: Assault 1, family: family flamer, from_11th: '12 A3
+    S5 AP-1 D1 [BLAST 1, Torrent]'}
+- {id: special-issue-bolt-pistol, name: Special-issue Bolt Pistol, converted: true, range: 12, S: 4, AP: 4, type: Pistol, family: family bolt
+    pistol, from_11th: '12 A1 S5 AP-2 D2 [Precision, CLOSE-QUARTERS]'}
+- {id: stormfury-missile-launcher, name: Stormfury Missile Launcher, converted: true, range: 48, S: 8, AP: 2, type: Heavy 2, family: family missile
+    launcher krak, from_11th: 48 A2 S10 AP-3 DD3+3}
+- {id: superfrag-rocket-launcher, name: Superfrag Rocket Launcher, converted: true, range: 48, S: 4, AP: 5, type: Heavy 1, traits: [weapons.blast],
+  family: family missile launcher frag, from_11th: '48 A4 S5 AP-1 D1 [BLAST 1, Heavy]'}
+- {id: superkrak-rocket-launcher, name: Superkrak Rocket Launcher, converted: true, range: 48, S: 8, AP: 3, type: Heavy 1, family: family missile
+    launcher krak, from_11th: '48 A1 S10 AP-2 DD3+3 [Heavy]'}
+- {id: thunderstrike-icarus-rocket-pod, name: Thunderstrike Icarus Rocket Pod, converted: true, range: 24, S: 8, AP: 3, type: Assault 4, family: family
+    missile launcher krak, from_11th: '24 A6 S6 AP-1 D2 [Anti-Fly 2+]'}
+- {id: thunderstrike-las-talon, name: Thunderstrike Las-talon, converted: true, range: 36, S: 9, AP: 2, type: Heavy 2, family: family lascannon,
+  from_11th: 36 A2 S10 AP-3 DD3+3}
+- {id: twin-bolt-rifle, name: Twin Bolt Rifle, converted: true, range: 24, S: 4, AP: 4, type: Rapid Fire, traits: [weapons.twin-linked], family: family
+    boltgun, from_11th: '24 A2 S5 AP-1 D1 [Twin-linked, ASSAULT, Rapid Fire 2]'}
+- {id: twin-firestrike-autocannon, name: Twin Firestrike Autocannon, converted: true, range: 48, S: 8, AP: 4, type: Rapid Fire, traits: [weapons.twin-linked],
+  from_11th: '48 A4 S9 AP-1 D3 [Twin-linked, Rapid Fire 2]'}
+- {id: twin-firestrike-las-talon, name: Twin Firestrike Las-talon, converted: true, range: 36, S: 9, AP: 2, type: Heavy 2, traits: [weapons.twin-linked],
+  family: family lascannon, from_11th: '36 A2 S10 AP-3 DD3+3 [Twin-linked]'}
+- {id: twin-heavy-onslaught-gatling-cannon, name: Twin Heavy Onslaught Gatling Cannon, converted: true, range: 24, S: 6, AP: 4, type: Assault
+    4, traits: [weapons.twin-linked, weapons.rending], from_11th: '24 A12 S6 AP-1 D1 [SUSTAINED HITS 2: non-MONSTER/VEHICLE, Twin-linked, DEVASTATING
+    WOUNDS: non-MONSTER/VEHICLE]'}
+- {id: twin-icarus-ironhail-heavy-stubber, name: Twin Icarus Ironhail Heavy Stubber, converted: true, range: 36, S: 4, AP: 5, type: Rapid Fire,
+  traits: [weapons.twin-linked], from_11th: '36 A3 S4 AP-1 D1 [Anti-Fly 3+, Rapid Fire 3, Twin-linked]'}
+- {id: twin-ironhail-autocannon, name: Twin Ironhail Autocannon, converted: true, range: 48, S: 8, AP: 4, type: Heavy 3, traits: [weapons.twin-linked],
+  from_11th: '48 A4 S9 AP-1 D3 [Twin-linked]'}
+- {id: twin-las-talon, name: Twin Las-talon, converted: true, range: 36, S: 9, AP: 2, type: Heavy 2, traits: [weapons.twin-linked], family: family
+    lascannon, from_11th: '36 A2 S10 AP-3 DD3+3 [Twin-linked]'}
+- {id: vengor-launcher, name: Vengor Launcher, converted: true, range: 48, S: 7, AP: 4, type: Heavy 1, traits: [weapons.blast, weapons.barrage],
+  from_11th: '48 A4 S7 AP-1 D2 [BLAST 1, Indirect Fire, Heavy]'}

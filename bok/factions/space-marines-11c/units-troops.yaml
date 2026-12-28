@@ -1,0 +1,71 @@
+# Space Marines (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: assault-intercessor-squad
+  name: Assault Intercessor Squad
+  slot: Troops
+  unit_type: infantry
+  profiles:
+  - {name: Assault Intercessor, points: 16, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [14, 18]}
+  - {name: Assault Intercessor Sergeant, points: 16, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [14, 18]}
+  size: {min: 5, max: 10, text: 1 Assault Intercessor Sergeant model; 4-9 Assault Intercessor models}
+  equipment: [close-combat-weapon, heavy-bolt-pistol]
+  options_11th: ['Assault Intercessor Sergeant: Heavy Bolt Pistol -> Hand Flamer | Plasma Pistol', 'Assault Intercessor Sergeant: Chainsword ->
+      Power Fist | Power Weapon | Thunder Hammer']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Assault Intercessor Squad, edition: 11, source: Space Marines, role: Battleline}
+    method: assembled
+    class: trooper
+    weapon_matches: {Hand Flamer: hand-flamer (converted), Heavy Bolt Pistol: heavy-bolt-pistol (converted), Plasma Pistol: plasma-pistol, Chainsword: close-combat-weapon,
+      Power Fist: power-fist, Power Weapon: power-weapon, Thunder Hammer: thunder-hammer}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Targeted Intercession]
+    points_11th: {per_model: 16.0, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: heavy-intercessor-squad
+  name: Heavy Intercessor Squad
+  slot: Troops
+  unit_type: infantry
+  profiles:
+  - {name: Heavy Intercessor Sergeant, points: 23, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [20, 26]}
+  - {name: Heavy Intercessor, points: 23, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [20, 26]}
+  size: {min: 5, max: 10, text: 1 Heavy Intercessor Sergeant model; 4-9 Heavy Intercessor models}
+  equipment: [bolt-pistol, close-combat-weapon, heavy-bolt-rifle]
+  options_11th: ['per 5: Heavy Intercessor: Heavy Bolt Rifle -> Heavy Bolter']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Heavy Intercessor Squad, edition: 11, source: Space Marines, role: Battleline}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Heavy Bolt Rifle: heavy-bolt-rifle (converted), Heavy Bolter: heavy-bolter, Ceramite Fists: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Unyielding in the Face of the Foe]
+    points_11th: {per_model: 23.0, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: intercessor-squad
+  name: Intercessor Squad
+  slot: Troops
+  unit_type: infantry
+  profiles:
+  - {name: Intercessor Sergeant, points: 16, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 3+, points_range: [14, 18]}
+  - {name: Intercessor, points: 16, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 3+, points_range: [14, 18]}
+  size: {min: 5, max: 10, text: 1 Intercessor Sergeant model; 4-9 Intercessor models}
+  equipment: [bolt-pistol, bolt-rifle, close-combat-weapon]
+  options_11th: ['Intercessor Sergeant: Knives | Fists -> Chainsword | Power Fist | Power Weapon | Thunder Hammer', 'Intercessor Sergeant: Bolt
+      Rifle -> Chainsword | Hand Flamer | Plasma Pistol | Power Weapon', 'per 5: Intercessor: + Grenade Launcher']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Intercessor Squad, edition: 11, source: Space Marines, role: Battleline}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Bolt Rifle: bolt-rifle (converted), Grenade Launcher: grenade-launcher (converted), Hand Flamer: hand-flamer
+        (converted), Plasma Pistol: plasma-pistol, Chainsword: close-combat-weapon, Knives and Fists: close-combat-weapon, Power Fist: power-fist,
+      Power Weapon: power-weapon, Thunder Hammer: thunder-hammer}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Bolter Discipline, Tactical Mainstay]
+    points_11th: {per_model: 16.0, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']

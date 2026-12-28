@@ -1,0 +1,24 @@
+# Space Marines (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+faction:
+  id: space-marines-11c
+  name: Space Marines (converted from 11th edition)
+  kind: converted
+  family: space-marines
+  source_label: Converted from 11th edition
+  parent: space-marines
+  source: {book: wahapedia-11e}
+  status: draft
+list_changes: {uses_parent_units: all}
+army_rules: []
+not_converted: [Ancient (uses period entry command-squad), Apothecary (uses period entry command-squad), Captain (uses period entry commander),
+  Captain In Terminator Armour (uses period entry commander), Captain With Jump Pack (uses period entry commander), Captain on Bike (uses period
+    entry commander), Chaplain (same name in a period list), Chaplain In Terminator Armour (uses period entry chaplain), Chaplain With Jump Pack
+    (uses period entry chaplain), Chaplain on Bike (uses period entry chaplain), Chief Librarian Tigurius (uses period entry chief-librarian-tigurius),
+  Company Heroes (uses period entry command-squad), Darnath Lysander (uses period entry captain-lysander), Drop Pod (same name in a period list),
+  Kayvaan Shrike (same name in a period list), Land Raider (same name in a period list), Land Raider Crusader (same name in a period list), Land
+    Speeder (same name in a period list), Librarian (same name in a period list), Librarian In Terminator Armour (uses period entry librarian),
+  Marneus Calgar (same name in a period list), Rhino (same name in a period list), 'Roboute Guilliman (a Primarch: no 4th edition scale for him
+    (the largest period special characters are about 250 points))', Scout Squad (same name in a period list), Sternguard Veteran Squad (uses period
+    entry veteran-squad), Techmarine (same name in a period list), Terminator Assault Squad (same name in a period list), Terminator Squad (same
+    name in a period list), Victrix Honour Guard (uses period entry ultramarines-honour-guard)]

@@ -1,0 +1,500 @@
+# Space Marines (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: adrax-agatone
+  name: Adrax Agatone
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Adrax Agatone, points: 132, WS: 6, BS: 0, S: 6, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [112, 152]}
+  size: {min: 1, max: 1, text: 1 Adrax Agatone model}
+  equipment: [drakkis, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Adrax Agatone, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Drakkis: drakkis (converted), Malleus Noctum: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Lord of the Pyroclasts, Unto the Anvil]
+    points_11th: {per_model: 90.0, ratio: 1.47}
+    calls: []
+- id: aethon-shaan
+  name: Aethon Shaan
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: jump-infantry
+  profiles:
+  - {name: Aethon Shaan, points: 154, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [131, 178]}
+  size: {min: 1, max: 1, text: 1 Aethon Shaan model}
+  equipment: [power-weapon, heavy-bolt-pistol]
+  rules: [usr.and-they-shall-know-no-fear, characters.types, usr.stealth]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Aethon Shaan, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Heavy Bolt Pistol: heavy-bolt-pistol (converted), Claws of Severax: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, characters.types, usr.stealth]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Master of Shadows, 'Blackwing Mantle (Once per phase, per army)']
+    points_11th: {per_model: 105.0, ratio: 1.47}
+    calls: []
+- id: ancient-in-terminator-armour
+  name: Ancient In Terminator Armour
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Ancient in Terminator Armour, points: 115, WS: 4, BS: 4, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [
+      98, 132]}
+  size: {min: 1, max: 1, text: 1 Ancient in Terminator Armour model}
+  equipment: [power-weapon, storm-bolter]
+  rules: [usr.and-they-shall-know-no-fear]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Ancient In Terminator Armour, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Storm Bolter: storm-bolter, Master-crafted Power Weapon: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Raise the Banner, Never Shall the Standard Fall]
+    points_11th: {per_model: 95.0, ratio: 1.47}
+    calls: ['default 140 outside the class range [45, 115]: moved to its edge (points.yaml class_limits)']
+- id: apothecary-biologis
+  name: Apothecary Biologis
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Apothecary Biologis, points: 88, WS: 4, BS: 4, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 3+, points_range: [75, 101]}
+  size: {min: 1, max: 1, text: 1 Apothecary Biologis model}
+  equipment: [absolvor-bolt-pistol, close-combat-weapon]
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Apothecary Biologis, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Absolvor Bolt Pistol: absolvor-bolt-pistol (converted), Servo-armature: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Vivispectral Analysis Targeting]
+    points_11th: {per_model: 60.0, ratio: 1.47}
+    calls: []
+- id: bladeguard-ancient
+  name: Bladeguard Ancient
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Bladeguard Ancient, points: 103, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [87, 118]}
+  size: {min: 1, max: 1, text: 1 Bladeguard Ancient model}
+  equipment: [heavy-bolt-pistol, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Bladeguard Ancient, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Heavy Bolt Pistol: heavy-bolt-pistol (converted), Relics of Battle: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Raise the Banner, Deeds of Legend]
+    points_11th: {per_model: 70.0, ratio: 1.47}
+    calls: []
+- id: caanok-var
+  name: Caanok Var
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Caanok Var, points: 162, WS: 6, BS: 5, S: 5, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [137, 186]}
+  size: {min: 1, max: 1, text: 1 Caanok Var model}
+  equipment: [power-weapon, storm-bolter]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Caanok Var, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Storm Bolter: storm-bolter, Axiom: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Combat Doctrines (army rule; the period army rules apply), Transhuman
+        Strategist (army rule; the period army rules apply), Cold and Calculating, Cerebrex Logic Engine]
+    points_11th: {per_model: 110.0, ratio: 1.47}
+    calls: []
+- id: captain-in-gravis-armour
+  name: Captain In Gravis Armour
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Captain in Gravis Armour, points: 115, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [
+      98, 132]}
+  size: {min: 1, max: 1, text: 1 Captain in Gravis Armour model}
+  equipment: [master-crafted-heavy-bolt-rifle, power-weapon]
+  options_11th: ['not parsed: Boltstorm Gauntlet, Relic Blade, Relic Chainsword, Relic Power Fist']
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Captain In Gravis Armour, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Boltstorm Gauntlet: power-fist, Master-crafted Heavy Bolt Rifle: master-crafted-heavy-bolt-rifle (converted), Master-crafted Power Weapon: power-weapon,
+      Relic Blade: power-weapon, Relic Chainsword: close-combat-weapon, Relic Power Fist: power-fist}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Strategic Acumen, Refuse to Yield]
+    points_11th: {per_model: 90.0, ratio: 1.47}
+    calls: ['default 132 outside the class range [45, 115]: moved to its edge (points.yaml class_limits)', 'options not yet encoded: options_11th
+        lists them (item names only)']
+- id: captain-in-phobos-armour
+  name: Captain In Phobos Armour
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Captain in Phobos Armour, points: 110, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [
+      94, 127]}
+  size: {min: 1, max: 1, text: 1 Captain in Phobos Armour model}
+  equipment: [bolt-pistol, close-combat-weapon, instigator-bolt-carbine]
+  rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, characters.types, usr.scouts, usr.stealth]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Captain In Phobos Armour, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Instigator Bolt Carbine: instigator-bolt-carbine (converted), Bolt Pistol: bolt-pistol, Combat Knife: close-combat-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, usr.infiltrate, characters.types, usr.scouts, usr.stealth]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Strategic Acumen, 'Tactical Fluidity (Once per battle round, per unit)']
+    points_11th: {per_model: 75.0, ratio: 1.47}
+    calls: []
+- id: captain-titus
+  name: Captain Titus
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Captain Titus, points: 169, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [144, 194]}
+  size: {min: 1, max: 1, text: 1 Captain Titus model}
+  equipment: [bolt-pistol, master-crafted-bolter, close-combat-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Captain Titus, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt Pistol: bolt-pistol, Master-crafted Bolter: master-crafted-bolter (converted), Master-crafted Chainsword: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Transhuman Strategist (army rule; the period army rules apply),
+      Combat Doctrines (army rule; the period army rules apply), Press the Attack, 'Righteous Fury (Once per battle, per army)', Honour of Ultramar]
+    points_11th: {per_model: 115.0, ratio: 1.47}
+    calls: []
+- id: cato-sicarius
+  name: Cato Sicarius
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Cato Sicarius, points: 169, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [144, 194]}
+  size: {min: 1, max: 1, text: 1 Cato Sicarius model}
+  equipment: [artisan-plasma-pistol, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Cato Sicarius, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Artisan Plasma Pistol: artisan-plasma-pistol (converted), Talassarian Tempest Blade - Strike: power-weapon, Talassarian Tempest Blade - Coup de Grace: power-weapon,
+      Talassarian Tempest Blade - Sweep: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Captain of the Honour Guard, 'Knight Champion of Macragge (Once per phase, per army)', Honour or Death]
+    points_11th: {per_model: 115.0, ratio: 1.47}
+    calls: []
+- id: iron-father-feirros
+  name: Iron Father Feirros
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Iron Father Feirros, points: 154, WS: 5, BS: 5, S: 5, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, points_range: [131, 178]}
+  size: {min: 1, max: 1, text: 1 Iron Father Feirros model}
+  equipment: [bolt-pistol, gorgons-wrath, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Iron Father Feirros, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt Pistol: bolt-pistol, Gorgon’s Wrath: gorgons-wrath (converted), Harrowhand: power-weapon, Medusan Manipuli: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Combat Doctrines (army rule; the period army rules apply), Transhuman
+        Strategist (army rule; the period army rules apply), Master of the Forge, Rites of Tempering, Iron Father]
+    points_11th: {per_model: 105.0, ratio: 1.47}
+    calls: []
+- id: judiciar
+  name: Judiciar
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Judiciar, points: 74, WS: 5, BS: 4, S: 5, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [62, 85]}
+  size: {min: 1, max: 1, text: 1 Judiciar model}
+  equipment: [absolvor-bolt-pistol, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, usr.counter-attack]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Judiciar, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Absolvor Bolt Pistol: absolvor-bolt-pistol (converted), Executioner Relic Blade: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, usr.counter-attack]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Tempormortis]
+    points_11th: {per_model: 50.0, ratio: 1.47}
+    calls: []
+- id: kaius-konorius
+  name: Kaius Konorius
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Kaius Konorius, points: 147, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [125, 169]}
+  size: {min: 1, max: 1, text: 1 Kaius Konorius model}
+  equipment: [heavy-bolt-pistol, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Kaius Konorius, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Heavy Bolt Pistol: heavy-bolt-pistol (converted), Severance and Rebuke - Strike: power-weapon, Severance and Rebuke - Sweep: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Veteran Bodyguard, Calgar’s Champion]
+    points_11th: {per_model: 100.0, ratio: 1.47}
+    calls: []
+- id: korsarro-khan
+  name: Kor’sarro Khan
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Kor'sarro Khan, points: 118, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [100, 135]}
+  size: {min: 1, max: 1, text: 1 Kor’sarro Khan model}
+  equipment: [anzuq, bolt-pistol, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Kor’sarro Khan, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Anzuq: anzuq (converted), Bolt Pistol: bolt-pistol, Moonfang: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Trophy Taker, For the Khan!]
+    points_11th: {per_model: 80.0, ratio: 1.47}
+    calls: []
+- id: librarian-in-phobos-armour
+  name: Librarian In Phobos Armour
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Librarian in Phobos Armour, points: 115, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, points_range: [98, 132]}
+  size: {min: 1, max: 1, text: 1 Librarian in Phobos Armour model}
+  equipment: [bolt-pistol, force-weapon]
+  rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, characters.types, usr.scouts, usr.stealth, characters.psychic-powers]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Librarian In Phobos Armour, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt Pistol: bolt-pistol, Force Weapon: force-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, usr.infiltrate, characters.types, usr.scouts, usr.stealth, characters.psychic-powers]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Librarius (army rule; the period army rules apply), Librarian (psyker
+        level 1), Psychic Hood (Psychic)]
+    points_11th: {per_model: 85.0, ratio: 1.47}
+    calls: ['psychic attack Smite - Focused Witchfire, Smite - Witchfire: use a power from the army''s psychic list', 'item ''Smite'' has no period
+        item: not encoded', 'psyker: one or two powers from the Codex Space Marines psychic list', 'default 125 outside the class range [45, 115]:
+        moved to its edge (points.yaml class_limits)']
+- id: lieutenant
+  name: Lieutenant
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Lieutenant, points: 74, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, points_range: [62, 85]}
+  size: {min: 1, max: 1, text: 1 Lieutenant model}
+  equipment: [bolt-pistol, close-combat-weapon, master-crafted-bolter]
+  options_11th: ['not parsed: Master-crafted Power Weapon, Neo-volkite Pistol', 'not parsed: Neo-volkite Pistol, Storm Shield', 'not parsed: Heavy
+      Bolt Pistol', 'not parsed: Master-crafted Power Weapon, Plasma Pistol, Power Fist', 'not parsed: Master-crafted Power Weapon, Power Fist']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Lieutenant, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt Pistol: bolt-pistol, Heavy Bolt Pistol: heavy-bolt-pistol (converted), Master-crafted Bolter: master-crafted-bolter
+        (converted), Neo-volkite Pistol: neo-volkite-pistol (converted), Plasma Pistol: plasma-pistol, Ceramite Fists: close-combat-weapon, Master-crafted Power Weapon: power-weapon,
+      Power Fist: power-fist}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), 'Demi-company Commander (Once per turn, per unit)', Tactical Precision,
+      Storm Shield]
+    points_11th: {per_model: 50.0, ratio: 1.47}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: lieutenant-in-phobos-armour
+  name: Lieutenant In Phobos Armour
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Lieutenant in Phobos Armour, points: 59, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, points_range: [50, 68]}
+  size: {min: 1, max: 1, text: 1 Lieutenant in Phobos Armour model}
+  equipment: [close-combat-weapon, special-issue-bolt-pistol]
+  options_11th: ['not parsed: Master-crafted Bolt Carbine']
+  rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.scouts]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Lieutenant In Phobos Armour, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Master-crafted bolt carbine: master-crafted-bolt-carbine (converted), Special-issue Bolt Pistol: special-issue-bolt-pistol
+        (converted), Monomolecular Combat Blades: close-combat-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, usr.infiltrate, usr.scouts]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), 'Demi-company Commander (Once per turn, per unit)', Tactical Precision]
+    points_11th: {per_model: 40.0, ratio: 1.47}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: lieutenant-with-combi-weapon
+  name: Lieutenant with Combi-weapon
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Lieutenant with Combi-weapon, points: 115, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, points_range: [98, 132]}
+  size: {min: 1, max: 1, text: 1 Lieutenant with Combi-weapon model}
+  equipment: [combi-weapon, close-combat-weapon]
+  rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, characters.types, usr.stealth]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Lieutenant with Combi-weapon, edition: 11, source: Space Marines, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Combi-weapon: combi-weapon, Paired Combat Blades: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, usr.infiltrate, characters.types, usr.stealth]
+    rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Combat Doctrines (army rule; the period army rules apply), 'Priority
+        Target Identified (Once per battle, per unit)', 'Evade and Survive (Once per phase, per unit)']
+    points_11th: {per_model: 85.0, ratio: 1.47}
+    calls: ['default 125 outside the class range [45, 115]: moved to its edge (points.yaml class_limits)']
+- id: suboden-khan
+  name: Suboden Khan
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: bike
+  profiles:
+  - {name: Suboden Khan, points: 154, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [131, 178]}
+  size: {min: 1, max: 1, text: 1 Suboden Khan model}
+  equipment: [heavy-bolt-pistol, onslaught-gatling-cannon, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Suboden Khan, edition: 11, source: Space Marines, role: Mounted Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Onslaught gatling cannon: onslaught-gatling-cannon (converted), Heavy Bolt Pistol: heavy-bolt-pistol (converted), Stormtooth: power-weapon,
+      Power Sword: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Spear of Chogoris, Skilled Riders]
+    points_11th: {per_model: 105.0, ratio: 1.47}
+    calls: []
+- id: tor-garadon
+  name: Tor Garadon
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Tor Garadon, points: 132, WS: 6, BS: 5, S: 6, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [112, 152]}
+  size: {min: 1, max: 1, text: 1 Tor Garadon model}
+  equipment: [artificer-grav-gun, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Tor Garadon, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Artificer Grav-gun: artificer-grav-gun (converted), Hand of Defiance: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Siege Captain, Signum Array]
+    points_11th: {per_model: 90.0, ratio: 1.47}
+    calls: []
+- id: vulkan-hestan
+  name: Vulkan He’stan
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Vulkan He'stan, points: 154, WS: 6, BS: 5, S: 5, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [131, 178]}
+  size: {min: 1, max: 1, text: 1 Vulkan He’stan model}
+  equipment: [bolt-pistol, gauntlet-of-the-forge, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Vulkan He’stan, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt Pistol: bolt-pistol, Gauntlet of the Forge: gauntlet-of-the-forge (converted), Spear of Vulkan: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Feel No Pain 6+ (4th edition Feel No Pain is a fixed 4+), Combat Doctrines (army rule; the period army rules apply), Transhuman
+        Strategist (army rule; the period army rules apply), Seeker of the Unfound, Forgefather]
+    points_11th: {per_model: 105.0, ratio: 1.47}
+    calls: []
+- id: wardens-of-ultramar
+  name: Wardens of Ultramar
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Gaius Silva, points: 22, WS: 6, BS: 4, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 10, Sv: 4+, invulnerable: 5+, points_range: [19, 26]}
+  - {name: Aemelia Minervas, points: 22, WS: 6, BS: 4, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 10, Sv: 4+, points_range: [19, 26]}
+  - {name: Veteran Sergeant Metaurus, points: 22, WS: 6, BS: 4, S: 4, T: 4, W: 3, I: 4, A: 2, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [
+      19, 26]}
+  - {name: Dainal Komelius, points: 22, WS: 6, BS: 4, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 10, Sv: 4+, points_range: [19, 26]}
+  - {name: Ancient Gadriel, points: 22, WS: 6, BS: 4, S: 4, T: 4, W: 3, I: 4, A: 2, Ld: 10, Sv: 3+, points_range: [19, 26]}
+  - {name: Lucia Vestha, points: 22, WS: 6, BS: 4, S: 4, T: 3, W: 1, I: 4, A: 2, Ld: 10, Sv: 4+, points_range: [19, 26]}
+  size: {min: 6, max: 6, text: 1 Aemelia Minervas model; 1 Ancient Gadriel model; 1 Dainal Kornelius model; 1 Gaius Silva model; 1 Lucia Vestha
+      model; 1 Veteran Sergeant Metaurus model}
+  equipment: [heavy-bolt-pistol, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.psychic-powers]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Wardens of Ultramar, edition: 11, source: Space Marines, role: Infantry Epic Hero}
+    method: assembled
+    class: trooper
+    weapon_matches: {Archeotech Laspistol: archeotech-laspistol (converted), Bolt Rifle: bolt-rifle (converted), Heavy Bolt Pistol: heavy-bolt-pistol
+        (converted), Ceramite Fists: close-combat-weapon, Force Stave: force-weapon, Master-crafted Power Weapon: power-weapon, Power Weapon: power-weapon,
+      Ultramarian Combat Weapons: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.psychic-powers]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Raise the Banner, Strategium Command]
+    points_11th: {per_model: 22.5, ratio: 1.0}
+    calls: ['psychic attack Astropathic Blast: use a power from the army''s psychic list', 'loadout differs by model: Aemelia Minervas: Archeotech
+        Laspistol, Power Weapon | Ancient Gadriel: Bolt Rifle, Ceramite Fists | Dainal Kornelius: Astropathic Blast, Force Stave | Gaius Silva:
+        Archeotech Laspistol, Power Weapon | Lucia Vestha: Archeotech Laspistol, Ultramarian Combat Weapons | Veteran Sergeant Metaurus: Heavy
+        Bolt Pistol, Master-crafted Power Weapon', 'psyker: one or two powers from the Codex Space Marines psychic list']

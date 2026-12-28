@@ -1,0 +1,24 @@
+# Space Marines (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: impulsor
+  name: Impulsor
+  slot: Transport
+  unit_type: vehicle
+  vehicle: {points: 65, points_range: [55, 75], front: 11, side: 11, rear: 10, BS: 4, type: [tank], transport: 7}
+  size: {min: 1, max: 1, text: 1 Impulsor model}
+  equipment: [storm-bolter]
+  options_11th: ['model: + Bellicatus Missile Array | Orbital Comms Array | Ironhail Skytalon Array | Shield Dome', 'not parsed: Fragstorm Grenade
+      Launchers', 'model: + Ironhail Heavy Stubber']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Impulsor, edition: 11, source: Space Marines, role: Dedicated Transports}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bellicatus Missile Array: bellicatus-missile-array (converted), Fragstorm Grenade Launchers: fragstorm-grenade-launchers
+        (converted), Ironhail Heavy Stubber: ironhail-heavy-stubber (converted), Ironhail Skytalon Array: ironhail-skytalon-array (converted),
+      Storm Bolters: storm-bolter, Armoured Hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Rapid Disembarkation, Orbital Comms Array, Shield Dome]
+    points_11th: {per_model: 90.0, ratio: 0.73}
+    calls: ['hull: T9 W11 -> 11/11/10 (Rhino, Chimera, transports)', 'options not yet encoded: options_11th lists them (item names only)']

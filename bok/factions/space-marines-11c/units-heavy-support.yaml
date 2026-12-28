@@ -1,0 +1,132 @@
+# Space Marines (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: firestrike-servo-turrets
+  name: Firestrike Servo-turrets
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 60, points_range: [50, 65], front: 10, side: 10, rear: 10, BS: 4, type: [tank]}
+  size: {min: 1, max: 2, text: 1-2 Firestrike Servo-turrets models}
+  equipment: [twin-firestrike-las-talon]
+  options_11th: ['models: Twin Firestrike Las-talon -> Twin Firestrike Autocannon']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Firestrike Servo-turrets, edition: 11, source: Space Marines, role: Artillery}
+    method: assembled
+    class: trooper
+    weapon_matches: {Twin Firestrike Autocannon: twin-firestrike-autocannon (converted), Twin Firestrike Las-talon: twin-firestrike-las-talon
+        (converted), Hovering Bulk: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), 'Sentinel Protocols (Once per phase, per unit)']
+    points_11th: {per_model: 80.0, ratio: 0.73}
+    calls: ['hull: T6 W6 -> 10/10/10 (Land Speeder, Vypers, Ork buggies)', 'options not yet encoded: options_11th lists them (item names only)']
+- id: gladiator-lancer
+  name: Gladiator Lancer
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 115, points_range: [100, 135], front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+  size: {min: 1, max: 1, text: 1 Gladiator Lancer model}
+  equipment: [defensive-array, laser-destroyer]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Gladiator Lancer, edition: 11, source: Space Marines, role: Vehicle}
+    method: assembled
+    class: trooper
+    weapon_matches: {Defensive Array: defensive-array (converted), Laser Destroyer: laser-destroyer (converted), Armoured Hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Aquilon Optics]
+    points_11th: {per_model: 160.0, ratio: 0.73}
+    calls: ['hull: T10 W12 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)']
+- id: gladiator-reaper
+  name: Gladiator Reaper
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 120, points_range: [100, 140], front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+  size: {min: 1, max: 1, text: 1 Gladiator Reaper model}
+  equipment: [defensive-array, twin-heavy-onslaught-gatling-cannon]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Gladiator Reaper, edition: 11, source: Space Marines, role: Vehicle}
+    method: assembled
+    class: trooper
+    weapon_matches: {Defensive Array: defensive-array (converted), Twin Heavy Onslaught Gatling Cannon: twin-heavy-onslaught-gatling-cannon (converted),
+      Armoured Hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Reaping Tally]
+    points_11th: {per_model: 165.0, ratio: 0.73}
+    calls: ['hull: T10 W12 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)']
+- id: gladiator-valiant
+  name: Gladiator Valiant
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 120, points_range: [100, 140], front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+  size: {min: 1, max: 1, text: 1 Gladiator Valiant model}
+  equipment: [defensive-array, multi-melta, twin-las-talon]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Gladiator Valiant, edition: 11, source: Space Marines, role: Vehicle}
+    method: assembled
+    class: trooper
+    weapon_matches: {Defensive Array: defensive-array (converted), Multi-melta: multi-melta, Twin Las-talon: twin-las-talon (converted), Armoured Hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Priority Target Acquisition]
+    points_11th: {per_model: 165.0, ratio: 0.73}
+    calls: ['hull: T10 W12 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)']
+- id: land-raider-redeemer
+  name: Land Raider Redeemer
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 190, points_range: [160, 220], front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 14}
+  size: {min: 1, max: 1, text: 1 Land Raider Redeemer model}
+  equipment: [flamestorm-cannon, assault-cannon]
+  options_11th: ['model: + Hunter-killer Missile', 'model: + Multi-melta', 'model: + Storm Bolter']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Land Raider Redeemer, edition: 11, source: Space Marines, role: Transport}
+    method: assembled
+    class: trooper
+    weapon_matches: {Flamestorm Cannon: flamestorm-cannon (converted), Hunter-killer Missile: hunter-killer-missile, Multi-melta: multi-melta,
+      Storm Bolter: storm-bolter, Twin Assault Cannon: assault-cannon, Armoured Tracks: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Assault Ramp, Wrath of the Machine Spirit]
+    points_11th: {per_model: 260.0, ratio: 0.73}
+    calls: ['hull: T12 W16 -> 14/14/14 (Land Raider, Monolith)', 'options not yet encoded: options_11th lists them (item names only)']
+- id: repulsor
+  name: Repulsor
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 145, points_range: [125, 170], front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 14}
+  size: {min: 1, max: 1, text: 1 Repulsor model}
+  equipment: [defensive-array, heavy-onslaught-gatling-cannon, hunter-slayer-missile, heavy-bolter]
+  options_11th: ['not parsed: Las-talon', 'not parsed: Twin Lascannon']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Repulsor, edition: 11, source: Space Marines, role: Transport}
+    method: assembled
+    class: trooper
+    weapon_matches: {Defensive Array: defensive-array (converted), Heavy Onslaught Gatling Cannon: heavy-onslaught-gatling-cannon (converted),
+      Hunter-slayer Missile: hunter-slayer-missile (converted), Las-talon: las-talon (converted), Twin Heavy Bolter: heavy-bolter, Twin Lascannon: lascannon,
+      Armoured Hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Combat Embarkation]
+    points_11th: {per_model: 200.0, ratio: 0.73}
+    calls: ['hull: T12 W16 -> 14/14/14 (Land Raider, Monolith)', 'options not yet encoded: options_11th lists them (item names only)']
+- id: repulsor-executioner
+  name: Repulsor Executioner
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 195, points_range: [170, 225], front: 14, side: 14, rear: 14, BS: 4, type: [tank], transport: 7}
+  size: {min: 1, max: 1, text: 1 Repulsor Executioner model}
+  equipment: [defensive-array, heavy-laser-destroyer, heavy-onslaught-gatling-cannon, heavy-bolter]
+  options_11th: ['not parsed: Macro Plasma Incinerator']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Repulsor Executioner, edition: 11, source: Space Marines, role: Transport}
+    method: assembled
+    class: trooper
+    weapon_matches: {Defensive Array: defensive-array (converted), Heavy Laser Destroyer: heavy-laser-destroyer (converted), Heavy Onslaught Gatling Cannon: heavy-onslaught-gatling-cannon
+        (converted), Macro Plasma Incinerator: macro-plasma-incinerator (converted), Twin Heavy Bolter: heavy-bolter, Armoured Hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Executioner]
+    points_11th: {per_model: 270.0, ratio: 0.73}
+    calls: ['hull: T12 W16 -> 14/14/14 (Land Raider, Monolith)', 'options not yet encoded: options_11th lists them (item names only)']

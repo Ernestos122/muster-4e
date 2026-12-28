@@ -46,11 +46,19 @@ def num(v):
     m = re.match(r"(\d+)", str(v)); return int(m[1]) if m else None
 
 
+def converted(lid):
+    """lists drafted from modern data are never period anchors"""
+    f = os.path.join(ROOT, "bok", "factions", lid, "faction.yaml")
+    return os.path.exists(f) and ((yaml.safe_load(open(f, encoding="utf-8")) or {}).get("faction") or {}).get("kind") == "converted"
+
+
 def period_units():
-    fam = {lid: v["family"] for lid, v in yaml.safe_load(open(os.path.join(ROOT, "bok", "lists.yaml"), encoding="utf-8"))["lists"].items()}
+    fam = {lid: v["family"] for lid, v in yaml.safe_load(open(os.path.join(ROOT, "bok", "lists.yaml"), encoding="utf-8"))["lists"].items() if not converted(lid)}
     units = {}
     for f in glob.glob(os.path.join(ROOT, "data", "lists", "*.js")):
-        lid = os.path.basename(f)[:-3]; t = open(f, encoding="utf-8").read()
+        lid = os.path.basename(f)[:-3]
+        if lid not in fam: continue
+        t = open(f, encoding="utf-8").read()
         for u in json.loads(t[t.index(",") + 1: t.rindex(")")])["units"]: units[(lid, u["name"])] = u
     return fam, units
 
@@ -161,6 +169,7 @@ def fit():
     # weapons: same name in a period weapons table
     per = {}
     for f in glob.glob(os.path.join(ROOT, "bok", "factions", "*", "weapons.yaml")):
+        if converted(os.path.basename(os.path.dirname(f))): continue
         d = yaml.safe_load(open(f, encoding="utf-8")) or {}
         for sec in ("ranged", "ordnance"):
             for w in d.get(sec) or []:

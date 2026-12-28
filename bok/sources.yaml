@@ -548,6 +548,13 @@ sources:
     text: ocr
     status: done
     note: "Imperial Armour Volume Three: The Taros Campaign (313 PDF pages, scan). Not yet extracted"
+  - id: wahapedia-11e
+    file: "Wahapedia 11th edition data export (20 CSV tables; tools/modern_fit.py fetch puts them in cache/wahapedia-11e/, not committed)"
+    role: modern
+    text: data
+    status: done
+    note: "Input for conversion only (plan phases D and E). Export dated 2026-12-28 02:05. Never overrides a printed 3rd or 4th edition value"
+
 duplicates_ignored:
   - "24cf5815-Warhammer_40k_-_Codex_-_Errata_-_Heros__Villains_1.pdf  # byte-identical to errata-heroes-villains"
   - "688a1956-Witch_Hunters_3rd.pdf  # byte-identical to codex-witch-hunters"

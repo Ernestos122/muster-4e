@@ -67,6 +67,7 @@ MUSTER_DATA("lists",
 {"id": "chaos-daemons-4e", "name": "Chaos Daemons", "family": "chaos-daemons", "source": "Codex Chaos Daemons", "units": 34, "in_builder": 32, "parent": null, "loadable": true},
 {"id": "dark-angels-4e", "name": "Dark Angels", "family": "space-marines", "source": "Codex Dark Angels 4th ed.", "units": 27, "in_builder": 27, "parent": null, "loadable": true},
 {"id": "black-templars-4e", "name": "Black Templars", "family": "space-marines", "source": "Codex Black Templars 4th ed.", "units": 25, "in_builder": 25, "parent": null, "loadable": true},
-{"id": "blood-angels-4e", "name": "Blood Angels", "family": "space-marines", "source": "Codex Blood Angels 2007", "units": 31, "in_builder": 31, "parent": null, "loadable": true}
+{"id": "blood-angels-4e", "name": "Blood Angels", "family": "space-marines", "source": "Codex Blood Angels 2007", "units": 31, "in_builder": 31, "parent": null, "loadable": true},
+{"id": "space-marines-11c", "name": "Space Marines (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 57, "in_builder": 92, "parent": "space-marines", "loadable": true}
 ]
 );

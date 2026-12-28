@@ -1,0 +1,36 @@
+# Conversion choices for the Space Marines (11th edition datasheets with no period entry; plan step E01).
+# tools/convert_modern.py reads this file and the tables in bok/conversion/ to draft the list
+# factions/space-marines-11c/. Everything decided by judgement lives here, so a redraft keeps it.
+list: space-marines-11c
+name: "Space Marines (converted from 11th edition)"
+family: space-marines
+parent: space-marines          # Codex Space Marines 4th ed.: every period unit stays available
+army_defaults: space-marines   # statlines.yaml army_defaults
+points_army: space-marines     # points.yaml ratio
+faction: SM
+sources: ["Space Marines"]     # Wahapedia source names; chapter books (Blood Angels, Dark Angels...) are E02
+skip_roles: [Aircraft, Titanic, Fortifications]   # no base-game rules for them (vehicles.yaml)
+
+skip_units:
+  Roboute Guilliman: "a Primarch: no 4th edition scale for him (the largest period special characters are about 250 points)"
+
+# A datasheet that is a period unit under another name, or one of its options, uses the period entry.
+period_matches:
+  Captain: commander
+  Captain In Terminator Armour: commander        # Terminator armour from the armoury
+  Captain on Bike: commander                     # bike from the armoury
+  Captain With Jump Pack: commander              # jump pack from the armoury
+  Chaplain In Terminator Armour: chaplain
+  Chaplain on Bike: chaplain
+  Chaplain With Jump Pack: chaplain
+  Librarian In Terminator Armour: librarian
+  Ancient: command-squad                         # standard bearer upgrade
+  Apothecary: command-squad                      # apothecary upgrade
+  Company Heroes: command-squad
+  Sternguard Veteran Squad: veteran-squad
+  Darnath Lysander: captain-lysander
+  Chief Librarian Tigurius: chief-librarian-tigurius
+  Victrix Honour Guard: ultramarines-honour-guard
+
+# Per-unit choices made on review of the draft: slot, rules kept from the datasheet, notes.
+units: {}

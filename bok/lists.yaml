@@ -71,5 +71,6 @@ lists:
   dark-angels-4e: {family: space-marines, source_label: "Codex Dark Angels 4th ed."}
   black-templars-4e: {family: space-marines, source_label: "Codex Black Templars 4th ed."}
   blood-angels-4e: {family: space-marines, source_label: "Codex Blood Angels 2007"}
+  space-marines-11c: {family: space-marines, source_label: "Converted from 11th ed."}
 # names that mean the same unit although they are spelled differently: [family, name used in one list, name used in another]
 same_unit: []

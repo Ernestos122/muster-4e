@@ -9,6 +9,15 @@
 #      with at most one step of change from the tables below.
 #   3. Otherwise build it from these tables and mark it `converted: true`.
 
+families:            # step 2, machine-read by tools/convert_modern.py: name pattern -> the period weapon (by name) per 4th edition type
+  rule: "Start from the family weapon. Range and type come from the tables below. Of S and AP, only one may change, by one step, and only where the 11th edition profile is better (AP first). The family's traits are kept. A Blast weapon uses the family's Blast entry if it has one; a family weapon with S X keeps it."
+  sniper:  {Pistol: sniper rifle, Rapid Fire: sniper rifle, Assault: sniper rifle, Heavy: sniper rifle}
+  plasma:  {Pistol: plasma pistol, Rapid Fire: plasma gun, Assault: plasma gun, Heavy: plasma cannon}
+  melta:   {Pistol: meltagun, Rapid Fire: meltagun, Assault: meltagun, Heavy: multi-melta}
+  flame|pyre|inferno: {Pistol: flamer, Rapid Fire: flamer, Assault: flamer, Heavy: heavy flamer}
+  \blas:   {Pistol: lascannon, Rapid Fire: lascannon, Assault: lascannon, Heavy: lascannon}
+  missile|rocket: {Pistol: missile launcher krak, Rapid Fire: missile launcher krak, Assault: missile launcher krak, Heavy: missile launcher krak, Blast: missile launcher frag}
+  bolt:    {Pistol: bolt pistol, Rapid Fire: boltgun, Assault: storm bolter, Heavy: heavy bolter}
 range: "Keep the 11th edition range. 9 or 12 with Torrent becomes Template. 18 stays 18."   # 24 -> 24 x31, 36 -> 36 x20, 12 Torrent -> Template x14
 S:
   "1-3": same

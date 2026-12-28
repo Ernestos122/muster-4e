@@ -1,0 +1,347 @@
+# Space Marines (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: aggressor-squad
+  name: Aggressor Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Aggressor Sergeant, points: 32, WS: 4, BS: 4, S: 5, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [27, 36]}
+  - {name: Aggressor, points: 32, WS: 4, BS: 4, S: 5, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [27, 36]}
+  size: {min: 3, max: 6, text: 1 Aggressor Sergeant model; 2-5 Aggressor models}
+  equipment: [flamestorm-gauntlets, power-fist]
+  options_11th: ['models in this unit: Flamestorm Gauntlets -> Auto Boltstorm Gauntlets | Fragstorm Grenade Launcher']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Aggressor Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Auto Boltstorm Gauntlets: auto-boltstorm-gauntlets (converted), Flamestorm Gauntlets: flamestorm-gauntlets (converted), Fragstorm Grenade Launcher: fragstorm-grenade-launcher
+        (converted), Twin Power Fists: power-fist}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Close-quarters Firestorm]
+    points_11th: {per_model: 31.7, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: ballistus-dreadnought
+  name: Ballistus Dreadnought
+  slot: Elites
+  unit_type: vehicle
+  vehicle: {points: 110, points_range: [95, 125], front: 13, side: 11, rear: 10, BS: 4, type: [walker], WS: 4, S: 6, I: 4, A: 2}
+  size: {min: 1, max: 1, text: 1 Ballistus Dreadnought model}
+  equipment: [close-combat-weapon, ballistus-lascannon, ballistus-missile-launcher, storm-bolter]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Ballistus Dreadnought, edition: 11, source: Space Marines, role: Walker}
+    method: assembled
+    class: trooper
+    weapon_matches: {Ballistus Lascannon: ballistus-lascannon (converted), Ballistus Missile Launcher: ballistus-missile-launcher (converted),
+      Storm Bolters: storm-bolter, Armoured Feet: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Ballistus Strike]
+    points_11th: {per_model: 150.0, ratio: 0.73}
+    calls: ['hull: T10 W12 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)']
+- id: bladeguard-veteran-squad
+  name: Bladeguard Veteran Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Bladeguard Veteran Sergeant, points: 32, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, invulnerable: 4+, points_range: [
+      27, 36]}
+  - {name: Bladeguard Veteran, points: 32, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, invulnerable: 4+, points_range: [27, 36]}
+  size: {min: 3, max: 6, text: 1 Bladeguard Veteran Sergeant model; 2-5 Bladeguard Veteran models}
+  equipment: [heavy-bolt-pistol, power-weapon]
+  options_11th: ['Bladeguard Veteran Sergeant: Heavy bolt pistol -> Neo-volkite Pistol | Plasma Pistol']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Bladeguard Veteran Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Heavy Bolt Pistol: heavy-bolt-pistol (converted), Neo-volkite Pistol: neo-volkite-pistol (converted), Plasma Pistol: plasma-pistol,
+      Master-crafted Power Sword: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), 'Bladeguard (Once per turn, per unit)']
+    points_11th: {per_model: 31.7, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: brutalis-dreadnought
+  name: Brutalis Dreadnought
+  slot: Elites
+  unit_type: vehicle
+  vehicle: {points: 115, points_range: [100, 135], front: 13, side: 11, rear: 10, BS: 4, type: [walker], WS: 4, S: 10, I: 4, A: 3}
+  size: {min: 1, max: 1, text: 1 Brutalis Dreadnought model}
+  equipment: [bolt-rifles, power-weapon, heavy-bolter, twin-icarus-ironhail-heavy-stubber]
+  options_11th: ['not parsed: Brutalis Talons', 'not parsed: Twin Multi-melta']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Brutalis Dreadnought, edition: 11, source: Space Marines, role: Walker}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Rifles: bolt-rifles (converted), Twin Heavy Bolter: heavy-bolter, Twin Icarus Ironhail Heavy Stubber: twin-icarus-ironhail-heavy-stubber
+        (converted), Twin Multi-melta: multi-melta, Brutalis Fists: power-weapon, Brutalis Talons: power-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), 'Brutalis Charge (Once per phase, per unit)']
+    points_11th: {per_model: 160.0, ratio: 0.73}
+    calls: ['hull: T10 W12 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)', 'options not yet encoded: options_11th lists them (item names
+        only)']
+- id: damned-legionnaires
+  name: Damned Legionnaires
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Legionnaire Sergeant, points: 16, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 3+, invulnerable: 4+, points_range: [14, 19]}
+  - {name: Legionnaire, points: 16, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 3+, invulnerable: 4+, points_range: [14, 19]}
+  size: {min: 10, max: 10, text: 1 Legionnaire Sergeant model; 9 Legionnaire models}
+  equipment: [bolter, bolt-pistol, power-weapon]
+  options_11th: ['Legionnaire Sergeant: Chainsword -> Blazing Blade', 'Legionnaire Sergeant: Bolt Pistol -> Plasma Pistol', 'Legionnaire equipped
+      with 1 Boltgun: + Legionnaire Banner', 'Legionnaire: Boltgun -> Heavy Flamer', 'Legionnaire: Boltgun -> Meltagun | Plasma Gun']
+  rules: [usr.and-they-shall-know-no-fear]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Damned Legionnaires, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Plasma Pistol: plasma-pistol, Boltgun: bolter, Heavy Flamer: heavy-flamer, Meltagun: meltagun,
+      Plasma Gun: plasma-gun, Chainsword: power-weapon, Blazing Blade: power-weapon, Spectral Weapon: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Squads, Vengeful Spectres, Legionnaire Banner]
+    points_11th: {per_model: 16.5, ratio: 1.0}
+    calls: ['loadout differs by model: Legionnaire Sergeant: Bolt Pistol, Chainsword | Legionnaire: Boltgun, Bolt Pistol, Spectral Weapon', 'options
+        not yet encoded: options_11th lists them (item names only)']
+- id: desolation-squad
+  name: Desolation Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Desolation Marine, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [24, 32]}
+  - {name: Desolation Sergeant, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [24, 32]}
+  size: {min: 5, max: 5, text: 1 Desolation Sergeant model; 4 Desolation Marine models}
+  equipment: [bolt-pistol, castellan-launcher, close-combat-weapon, superfrag-rocket-launcher]
+  options_11th: ['Desolation Sergeant: Superfrag Rocket Launcher -> Vengor Launcher', 'Desolation Sergeant: Superkrak Rocket Launcher -> Vengor
+      Launcher', 'models in this unit: Superfrag Rocket Launcher -> Superkrak Rocket Launcher']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Desolation Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Castellan Launcher: castellan-launcher (converted), Superfrag Rocket Launcher: superfrag-rocket-launcher
+        (converted), Superkrak Rocket Launcher: superkrak-rocket-launcher (converted), Vengor Launcher: vengor-launcher (converted), Ceramite Fists: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Targeter Optics]
+    points_11th: {per_model: 28.0, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: eliminator-squad
+  name: Eliminator Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Eliminator, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [24, 33]}
+  - {name: Eliminator Sergeant, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [24, 33]}
+  size: {min: 3, max: 3, text: 1 Eliminator Sergeant model; 2 Eliminator models}
+  equipment: [bolt-pistol, bolt-sniper-rifle, close-combat-weapon]
+  options_11th: ['Eliminator Sergeant: Bolt Sniper Rifle -> Instigator Bolt Carbine | Las Fusil', 'Eliminator in this unit: Bolt Sniper Rifle
+      -> Las Fusil']
+  rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.stealth]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Eliminator Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Bolt Sniper Rifle: bolt-sniper-rifle (converted), Instigator Bolt Carbine: instigator-bolt-carbine
+        (converted), Las Fusil: las-fusil (converted), Ceramite Fists: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.stealth]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Chameleoline Cloaks, Special-issue Optics and Ammunition]
+    points_11th: {per_model: 28.3, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: eradicator-squad-with-heavy-bolters
+  name: Eradicator Squad with Heavy Bolters
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Eradicator, points: 33, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [28, 38]}
+  - {name: Eradicator Sergeant, points: 33, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [28, 38]}
+  size: {min: 3, max: 6, text: 1 Eradicator Sergeant model; 2-5 Eradicator models}
+  equipment: [bolt-pistol, close-combat-weapon, heavy-bolter]
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Eradicator Squad with Heavy Bolters, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Heavy Bolter: heavy-bolter, Ceramite Fists: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Overlapping Destruction]
+    points_11th: {per_model: 33.3, ratio: 1.0}
+    calls: []
+- id: eradicator-squad-with-melta-rifles
+  name: Eradicator Squad with Melta Rifles
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Eradicator, points: 37, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [31, 42]}
+  - {name: Eradicator Sergeant, points: 37, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [31, 42]}
+  size: {min: 3, max: 6, text: 1 Eradicator Sergeant model; 2-5 Eradicator models}
+  equipment: [bolt-pistol, close-combat-weapon, melta-rifle]
+  options_11th: ['per 3: Eradicator: Melta Rifle -> Multi-melta']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Eradicator Squad with Melta Rifles, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Melta Rifle: melta-rifle (converted), Multi-melta: multi-melta, Ceramite Fists: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Total Obliteration]
+    points_11th: {per_model: 36.7, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: hellblaster-squad
+  name: Hellblaster Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Hellblaster Sergeant, points: 23, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [20, 26]}
+  - {name: Hellblaster, points: 23, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [20, 26]}
+  size: {min: 5, max: 10, text: 1 Hellblaster Sergeant model; 4-9 Hellblaster models}
+  equipment: [bolt-pistol, close-combat-weapon, plasma-incinerator]
+  options_11th: ['Hellblaster Sergeant: Bolt Pistol -> Plasma Pistol']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Hellblaster Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Plasma Incinerator: plasma-incinerator (converted), Plasma Pistol: plasma-pistol, Ceramite Fists: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Rites of Thermal Appeasement]
+    points_11th: {per_model: 23.0, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: incursor-squad
+  name: Incursor Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Incursor, points: 19, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [16, 22]}
+  - {name: Incursor Sergeant, points: 19, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [16, 22]}
+  size: {min: 5, max: 10, text: 1 Incursor Sergeant model; 4-9 Incursor models}
+  equipment: [bolt-pistol, occulus-bolt-carbine, close-combat-weapon]
+  rules: [usr.and-they-shall-know-no-fear, usr.scouts]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Incursor Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Occulus Bolt Carbine: occulus-bolt-carbine (converted), Paired Combat Blades: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, usr.scouts]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), 'Divinator-class Auspexes (Once per phase, per unit)', 'Haywire
+        Mine (Once per battle, per unit)']
+    points_11th: {per_model: 19.0, ratio: 1.0}
+    calls: []
+- id: infernus-squad
+  name: Infernus Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Infernus Marine, points: 19, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [16, 22]}
+  - {name: Infernus Sergeant, points: 19, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [16, 22]}
+  size: {min: 5, max: 10, text: 1 Infernus Sergeant model; 4-9 Infernus Marine models}
+  equipment: [bolt-pistol, close-combat-weapon, pyreblaster]
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Infernus Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Pyreblaster: pyreblaster (converted), Ceramite Fists: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Driven from Cover]
+    points_11th: {per_model: 19.0, ratio: 1.0}
+    calls: []
+- id: infiltrator-squad
+  name: Infiltrator Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Infiltrator Sergeant, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [14, 20]}
+  - {name: Infiltrator, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [14, 20]}
+  size: {min: 5, max: 10, text: 1 Infiltrator Sergeant model; 4-9 Infiltrator models}
+  equipment: [bolt-pistol, close-combat-weapon, marksman-bolt-carbine]
+  options_11th: ['model: + Helix Gauntlet']
+  rules: [usr.and-they-shall-know-no-fear, usr.infiltrate]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Infiltrator Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Marksman Bolt Carbine: marksman-bolt-carbine (converted), Ceramite Fists: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, usr.infiltrate]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Omni-scramblers, Helix Gauntlet]
+    points_11th: {per_model: 17.0, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
+- id: invictor-tactical-warsuit
+  name: Invictor Tactical Warsuit
+  slot: Elites
+  unit_type: vehicle
+  vehicle: {points: 105, points_range: [90, 120], front: 12, side: 12, rear: 10, BS: 4, type: [walker], WS: 4, S: 10, I: 4, A: 2}
+  size: {min: 1, max: 1, text: 1 Invictor Tactical Warsuit model}
+  equipment: [fragstorm-grenade-launcher, heavy-bolter, incendium-cannon, power-weapon, ironhail-heavy-stubbers]
+  options_11th: ['not parsed: Twin Ironhail Autocannon']
+  rules: [usr.scouts]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Invictor Tactical Warsuit, edition: 11, source: Space Marines, role: Walker}
+    method: assembled
+    class: trooper
+    weapon_matches: {Fragstorm Grenade Launcher: fragstorm-grenade-launcher (converted), Heavy Bolter: heavy-bolter, Incendium Cannon: incendium-cannon
+        (converted), Ironhail Heavy Stubbers: ironhail-heavy-stubbers (converted), Twin Ironhail Autocannon: twin-ironhail-autocannon (converted),
+      Invictor Fist: power-weapon}
+    rules_kept: [usr.scouts]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Forward Assault Warsuit]
+    points_11th: {per_model: 145.0, ratio: 0.73}
+    calls: ['hull: T9 W12 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)', 'options not yet encoded: options_11th lists them (item
+        names only)']
+- id: redemptor-dreadnought
+  name: Redemptor Dreadnought
+  slot: Elites
+  unit_type: vehicle
+  vehicle: {points: 130, points_range: [110, 150], front: 13, side: 11, rear: 10, BS: 4, type: [walker], WS: 4, S: 10, I: 4, A: 2}
+  size: {min: 1, max: 1, text: 1 Redemptor Dreadnought model}
+  equipment: [fragstorm-grenade-launchers, heavy-flamer, heavy-onslaught-gatling-cannon, power-weapon]
+  options_11th: ['model: + Icarus Rocket Pod', 'not parsed: Storm Bolters', 'not parsed: Onslaught Gatling Cannon', 'not parsed: Macro Plasma
+      Incinerator']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Redemptor Dreadnought, edition: 11, source: Space Marines, role: Walker}
+    method: assembled
+    class: trooper
+    weapon_matches: {Fragstorm Grenade Launchers: fragstorm-grenade-launchers (converted), Heavy Flamer: heavy-flamer, Heavy Onslaught Gatling Cannon: heavy-onslaught-gatling-cannon
+        (converted), Icarus Rocket Pod: icarus-rocket-pod (converted), Macro Plasma Incinerator: macro-plasma-incinerator (converted), Onslaught Gatling Cannon: onslaught-gatling-cannon
+        (converted), Storm Bolters: storm-bolter, Redemptor Fist: power-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Duty Eternal]
+    points_11th: {per_model: 180.0, ratio: 0.73}
+    calls: ['hull: T10 W12 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)', 'options not yet encoded: options_11th lists them (item names
+        only)']
+- id: reiver-squad
+  name: Reiver Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Reiver Sergeant, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [14, 20]}
+  - {name: Reiver, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [14, 20]}
+  size: {min: 5, max: 10, text: 1 Reiver Sergeant model; 4-9 Reiver models}
+  equipment: [bolt-carbine, close-combat-weapon, special-issue-bolt-pistol]
+  options_11th: ['unit: + Grav-chutes', 'unit: + Grapnel Launchers']
+  rules: [usr.and-they-shall-know-no-fear, usr.scouts]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Reiver Squad, edition: 11, source: Space Marines, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Carbine: bolt-carbine (converted), Special-issue Bolt Pistol: special-issue-bolt-pistol (converted), Monomolecular Combat Knife: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, usr.scouts]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Terror Troops (Aura), Fearsome Assault, Grapnel Launchers, Grav-chutes]
+    points_11th: {per_model: 17.0, ratio: 1.0}
+    calls: ['options not yet encoded: options_11th lists them (item names only)']
