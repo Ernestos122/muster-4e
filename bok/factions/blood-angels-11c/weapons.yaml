@@ -4,5 +4,3 @@
 ranged:
 - {id: angelus-boltgun, name: Angelus Boltgun, converted: true, range: 18, S: 4, AP: 4, type: Pistol, family: family bolt pistol, from_11th: '18
     A3 S5 AP-1 D1 [ASSAULT, CLOSE-QUARTERS]'}
-- {id: inferno-pistol, name: Inferno Pistol, converted: true, range: 9, S: 4, AP: 4, type: Pistol, traits: [weapons.melta], family: family flamer,
-  from_11th: '9 A1 S8 AP-3 DD3+2 [Melta 1, CLOSE-QUARTERS]'}

@@ -135,12 +135,17 @@ units:
     choices:
     - {item: plasma-pistol, points: 15}
   - id: option-3
+    kind: add
+    who: {named: Legionnaire}
+    choices:
+    - {item: company-standard, points: 14}
+  - id: option-4
     kind: swap
     who: {named: Legionnaire}
     gives_up: [bolter]
     choices:
     - {item: heavy-flamer, points: 10}
-  - id: option-4
+  - id: option-5
     kind: swap
     who: {named: Legionnaire}
     gives_up: [bolter]
@@ -160,7 +165,7 @@ units:
     rules_dropped: [Combat Squads, Vengeful Spectres, Legionnaire Banner]
     points_11th: {per_model: 16.5, ratio: 1.0}
     calls: ['loadout differs by model: Legionnaire Sergeant: Bolt Pistol, Chainsword | Legionnaire: Boltgun, Bolt Pistol, Spectral Weapon', 'Legionnaire
-        Banner (objective secured) dropped: no 4th edition hook.']
+        Banner: the period company standard']
 - id: desolation-squad
   name: Desolation Squad
   slot: Elites
@@ -221,10 +226,11 @@ units:
     - {item: las-fusil, points: 5}
   - id: option-2
     kind: swap
-    who: {named: All Eliminator models in this unit}
+    who: all
     gives_up: [bolt-sniper-rifle]
     choices:
     - {item: las-fusil, points: 5}
+    points_basis: per_model
   rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.stealth]
   conversion:
     origin: adapted
@@ -362,6 +368,12 @@ units:
   - {name: Infiltrator, points: 17, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [14, 20]}
   size: {min: 5, max: 10, text: 1 Infiltrator Sergeant model; 4-9 Infiltrator models}
   equipment: [bolt-pistol, close-combat-weapon, marksman-bolt-carbine]
+  options:
+  - id: option-1
+    kind: add
+    who: {models: 1}
+    choices:
+    - {item: narthecium, points: 15}
   rules: [usr.and-they-shall-know-no-fear, usr.infiltrate]
   conversion:
     origin: adapted
@@ -372,7 +384,7 @@ units:
     rules_kept: [usr.and-they-shall-know-no-fear, usr.infiltrate]
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Omni-scramblers, Helix Gauntlet]
     points_11th: {per_model: 17.0, ratio: 1.0}
-    calls: ['Helix Gauntlet (healing) dropped: no 4th edition hook.']
+    calls: ['Helix Gauntlet: the period narthecium']
 - id: invictor-tactical-warsuit
   name: Invictor Tactical Warsuit
   slot: Elites
@@ -474,13 +486,15 @@ units:
   unit_rules:
   - {id: conv.grav-chutes, title: Grav-chutes, summary: A squad that bought grav-chutes may Deep Strike when the mission allows it., see_also: [
       battle.mission-special-rules]}
+  - {id: conv.terror-troops, title: Terror Troops, created: true, summary: Enemy units within 6" of the Reivers take Morale checks and Pinning
+      tests at -1 Leadership., see_also: [morale.morale-checks]}
   conversion:
     origin: adapted
     modern_source: {datasheet: Reiver Squad, edition: 11, source: Space Marines, role: Infantry}
     method: assembled
     class: trooper
     weapon_matches: {Bolt Carbine: bolt-carbine (converted), Special-issue Bolt Pistol: special-issue-bolt-pistol (converted), Monomolecular Combat Knife: close-combat-weapon}
-    rules_kept: [Grav-chutes, usr.and-they-shall-know-no-fear, usr.scouts]
+    rules_kept: [Grav-chutes, Terror Troops, usr.and-they-shall-know-no-fear, usr.scouts]
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Terror Troops (Aura), Fearsome Assault, Grapnel Launchers, Grav-chutes]
     points_11th: {per_model: 17.0, ratio: 1.0}
-    calls: [Terror Troops has no 4th edition rule; dropped. Grav-chutes and grapnels are the unit's options.]
+    calls: ['Terror Troops has no 4th edition rule: created one. Grav-chutes and grapnels are the unit''s options.']

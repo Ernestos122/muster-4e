@@ -12,9 +12,15 @@ units:
   options:
   - id: option-1
     kind: add
-    who: {named: Zephyrim Superior’s bolt pistol}
+    who: {named: Zephyrim Superior}
     choices:
-    - {item: plasma-pistol, points: 5}
+    - {item: sacred-standard, points: 5}
+  - id: option-2
+    kind: swap
+    who: {named: Zephyrim Superior}
+    gives_up: [bolt-pistol]
+    choices:
+    - {item: plasma-pistol, points: 0}
   rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
   unit_rules:
   - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
@@ -28,4 +34,4 @@ units:
     rules_kept: [Deep Strike, wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
     rules_dropped: [Acts of Faith (army rule; the period army rules apply), Embodied Prophecy, Sacred Banner]
     points_11th: {per_model: 15.0, ratio: 1.27}
-    calls: ['Sacred banner has no period item: dropped']
+    calls: ['Sacred banner: the period sacred standard']

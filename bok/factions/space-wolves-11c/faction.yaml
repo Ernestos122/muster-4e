@@ -7,15 +7,16 @@ faction:
   family: space-marines
   source_label: Converted from 11th edition
   parent: space-wolves
-  also_uses: [space-marines-11c]
+  also_uses:
+  - space-marines-11c
+  - {thirteenth-company: [wulfen-pack, fenrisian-wolf-pack]}
   source: {book: wahapedia-11e}
   status: draft
 list_changes: {uses_parent_units: all}
 army_rules: []
-not_converted: [Blood Claws (uses period entry blood-claws), 'Fenrisian Wolves (period entry in Codex Eye of Terror, list thirteenth-company (Fenrisian
-    wolf pack))', Grey Hunters (uses period entry grey-hunters), Iron Priest (same name in a period list), Logan Grimnar (same name in a period
-    list), Ragnar Blackmane (same name in a period list), Ulrik The Slayer (same name in a period list), Venerable Dreadnought (same name in a
-    period list), Wolf Guard Battle Leader (same name in a period list), Wolf Guard Headtakers (uses period entry wolf-guard-bodyguard), Wolf
-    Guard Terminators (uses period entry wolf-guard-bodyguard), Wolf Priest (same name in a period list), Wolf Scouts (same name in a period list),
-  'Wulfen (period entry in Codex Eye of Terror, list thirteenth-company (Wulfen pack))', 'Wulfen with Storm Shields (period entry in Codex Eye
-    of Terror, list thirteenth-company (Wulfen pack))']
+not_converted: [Blood Claws (uses period entry blood-claws), Fenrisian Wolves (uses period entry fenrisian-wolf-pack), Grey Hunters (uses period
+    entry grey-hunters), Iron Priest (same name in a period list), Logan Grimnar (same name in a period list), Ragnar Blackmane (same name in
+    a period list), Ulrik The Slayer (same name in a period list), Venerable Dreadnought (same name in a period list), Wolf Guard Battle Leader
+    (same name in a period list), Wolf Guard Headtakers (uses period entry wolf-guard-bodyguard), Wolf Guard Terminators (uses period entry wolf-guard-bodyguard),
+  Wolf Priest (same name in a period list), Wolf Scouts (same name in a period list), Wulfen (uses period entry wulfen-pack), Wulfen with Storm
+    Shields (uses period entry wulfen-pack)]

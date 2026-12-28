@@ -11,10 +11,11 @@ units:
   equipment: [condemnor-bolt-pistol, close-combat-weapon]
   options:
   - id: option-1
-    kind: add
-    who: {named: Celestian Insidiant Superior’s condemnor bolt pistol}
+    kind: swap
+    who: {named: Celestian Insidiant Superior}
+    gives_up: [condemnor-bolt-pistol]
     choices:
-    - {item: inferno-pistol, points: 5}
+    - {item: inferno-pistol, points: 0}
   - id: option-2
     kind: swap
     who: {named: Celestian Insidiants}
@@ -28,13 +29,14 @@ units:
     choices:
     - {item: power-weapon, points: 10}
   - id: option-4
-    kind: add
-    who: {named: One Celestian Insidiant’s condemnor bolt pistol and null mace}
+    kind: swap
+    who: {named: Celestian Insidiant}
+    gives_up: [condemnor-bolt-pistol, close-combat-weapon]
     choices:
     - {item: power-weapon, points: 10}
   - id: option-5
     kind: add
-    who: {named: One Celestian Insidiant equipped with 1 condemnor bolt pistol}
+    who: {named: Celestian Insidiant}
     choices:
     - {item: simulacrum-imperialis, points: 20}
   rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
@@ -67,15 +69,17 @@ units:
     choices:
     - {item: power-weapon, points: 10}
   - id: option-2
-    kind: add
-    who: {named: Sacresant Superior’s bolt pistol}
+    kind: swap
+    who: {named: Sacresant Superior}
+    gives_up: [bolt-pistol]
     choices:
-    - {item: inferno-pistol, points: 5}
+    - {item: inferno-pistol, points: 0}
     - {item: ministorum-hand-flamer, points: 10}
-    - {item: plasma-pistol, points: 5}
+    - {item: plasma-pistol, points: 0}
   - id: option-3
-    kind: add
-    who: {named: Sacresant Superior’s hallowed mace}
+    kind: swap
+    who: {named: Sacresant Superior}
+    gives_up: [close-combat-weapon]
     choices:
     - {item: power-weapon, points: 10}
   rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
@@ -100,6 +104,11 @@ units:
   equipment: [heavy-bolter, dreadnought-close-combat-weapon]
   options:
   - id: option-1
+    kind: add
+    who: {models: 1}
+    choices:
+    - {item: extra-armour, points: 5}
+  - id: option-2
     kind: swap
     who: any
     gives_up: [heavy-bolter]
@@ -118,8 +127,8 @@ units:
     rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Acts of Faith (army rule; the period army rules apply), Anguish
         of the Unredeemed, Anchorite Sarcophagus]
     points_11th: {per_model: 70.0, ratio: 0.71}
-    calls: ['hull: T6 W5 -> 10/10/10 (Land Speeder, Vypers, Ork buggies)', 'Anchorite sarcophagus has no period item: dropped. The flails and
-        buzz-blades are all Dreadnought close combat weapons']
+    calls: ['hull: T6 W5 -> 10/10/10 (Land Speeder, Vypers, Ork buggies)', 'Anchorite sarcophagus: the period extra armour. The flails and buzz-blades
+        are all Dreadnought close combat weapons']
 - id: paragon-warsuits
   name: Paragon Warsuits
   slot: Elites
@@ -171,7 +180,7 @@ units:
     - {item: meltagun, points: 0}
   - id: option-2
     kind: add
-    who: {named: Missionary model equipped with 1 plasma gun}
+    who: {named: Missionary}
     choices:
     - {item: holy-fire, points: 10}
   - id: option-3
@@ -213,17 +222,25 @@ units:
   equipment: [autopistol, autogun, close-combat-weapon]
   options:
   - id: option-1
-    kind: add
-    who: {named: Novitiate Superior’s bolt pistol and boltgun}
+    kind: swap
+    who: {named: Novitiate Superior}
+    gives_up: [bolt-pistol, bolter]
     choices:
     - {items: [bolt-pistol, power-weapon], points: 10}
     - {items: [plasma-pistol, power-weapon], points: 10}
   - id: option-2
-    kind: add
-    who: {named: Sister Novitiate’s autogun}
+    kind: swap
+    who: {named: Sister Novitiate}
+    gives_up: [autogun]
+    choices:
+    - {item: sacred-standard, points: 0}
+  - id: option-3
+    kind: swap
+    who: {named: Sister Novitiate}
+    gives_up: [autogun]
     choices:
     - {item: simulacrum-imperialis, points: 20}
-  - id: option-3
+  - id: option-4
     kind: swap
     who: {named: Sisters Novitiate}
     gives_up: [autogun]
@@ -241,5 +258,5 @@ units:
     rules_dropped: [Acts of Faith (army rule; the period army rules apply), Impetuous Fervour, Sacred Banner, Simulacrum Imperialis]
     points_11th: {per_model: 9.0, ratio: 1.27}
     calls: ['loadout differs by model: Novitiate Superior: bolt pistol, boltgun, close combat weapon | Each Sister Novitiate: autopistol, autogun,
-        close combat weapon', 'Sacred banner has no period item; Novitiate melee weapons are close combat weapons the squad already has: both
+        close combat weapon', 'Sacred banner: the period sacred standard. Novitiate melee weapons are close combat weapons the squad already has:
         dropped']

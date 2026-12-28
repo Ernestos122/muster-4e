@@ -342,8 +342,8 @@ units:
     points_11th: {per_model: 85.0, ratio: 1.47}
     kept: Psychic Hood
     calls: ['psychic attack Smite - Focused Witchfire, Smite - Witchfire: use a power from the army''s psychic list', 'item ''Smite.'' has no
-        period item: not encoded', 'psyker: one or two powers from the Codex Space Marines psychic list', 'default 125 outside the class range
-        [45, 115]: moved to its edge (points.yaml class_limits)']
+        period item: not encoded', 'psyker: one or two powers from the parent codex''s psychic list', 'default 125 outside the class range [45,
+        115]: moved to its edge (points.yaml class_limits)']
 - id: lieutenant
   name: Lieutenant
   slot: HQ
@@ -454,6 +454,29 @@ units:
         Target Identified (Once per battle, per unit)', 'Evade and Survive (Once per phase, per unit)']
     points_11th: {per_model: 85.0, ratio: 1.47}
     calls: ['default 125 outside the class range [45, 115]: moved to its edge (points.yaml class_limits)']
+- id: roboute-guilliman
+  name: Roboute Guilliman
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: monstrous-creature
+  profiles:
+  - {name: Roboute Guilliman, points: 345, WS: 9, BS: 6, S: 6, T: 6, W: 3, I: 7, A: 7, Ld: 10, Sv: 2+, invulnerable: 3+, points_range: [295, 395]}
+  size: {min: 1, max: 1, text: 1 Roboute Guilliman model}
+  equipment: [power-weapon]
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Roboute Guilliman, edition: 11, source: Space Marines, role: Monster Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Hand of Dominion: power-weapon, Emperor’s Sword: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Combat Doctrines (army rule; the period army rules apply), Transhuman
+        Strategist (army rule; the period army rules apply), Codex Adept, Primarch of the XIII (Aura), Author of the Codex, Leader of Astartes]
+    points_11th: {per_model: 430.0, ratio: 1.47}
+    calls: ['default 632 outside the class range [300, 350]: moved to its edge (points.yaml class_limits)', 'a primarch: profile from statlines.yaml
+        archetypes, points from tools/power_compare.py (4.3 times 5 Intercessors)']
 - id: suboden-khan
   name: Suboden Khan
   slot: HQ
@@ -546,14 +569,14 @@ units:
     modern_source: {datasheet: Wardens of Ultramar, edition: 11, source: Space Marines, role: Infantry Epic Hero}
     method: assembled
     class: trooper
-    weapon_matches: {Archeotech Laspistol: archeotech-laspistol (converted), Bolt Rifle: bolt-rifle (converted), Heavy Bolt Pistol: heavy-bolt-pistol
-        (converted), Ceramite Fists: close-combat-weapon, Force Stave: force-weapon, Master-crafted Power Weapon: power-weapon, Power Weapon: power-weapon,
-      Ultramarian Combat Weapons: close-combat-weapon}
+    weapon_matches: {Archeotech Laspistol: archeotech-laspistol (converted), Astropathic Blast: astropathic-blast (converted), Bolt Rifle: bolt-rifle
+        (converted), Heavy Bolt Pistol: heavy-bolt-pistol (converted), Ceramite Fists: close-combat-weapon, Force Stave: force-weapon, Master-crafted Power Weapon: power-weapon,
+      Power Weapon: power-weapon, Ultramarian Combat Weapons: close-combat-weapon}
     rules_kept: [usr.and-they-shall-know-no-fear, characters.psychic-powers]
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Strategium Command]
     points_11th: {per_model: 22.5, ratio: 1.0}
     kept: Raise the Banner
-    calls: ['psychic attack Astropathic Blast: use a power from the army''s psychic list', 'loadout differs by model: Aemelia Minervas: Archeotech
-        Laspistol, Power Weapon | Ancient Gadriel: Bolt Rifle, Ceramite Fists | Dainal Kornelius: Astropathic Blast, Force Stave | Gaius Silva:
-        Archeotech Laspistol, Power Weapon | Lucia Vestha: Archeotech Laspistol, Ultramarian Combat Weapons | Veteran Sergeant Metaurus: Heavy
-        Bolt Pistol, Master-crafted Power Weapon', 'psyker: one or two powers from the Codex Space Marines psychic list']
+    calls: ['loadout differs by model: Aemelia Minervas: Archeotech Laspistol, Power Weapon | Ancient Gadriel: Bolt Rifle, Ceramite Fists | Dainal
+        Kornelius: Astropathic Blast, Force Stave | Gaius Silva: Archeotech Laspistol, Power Weapon | Lucia Vestha: Archeotech Laspistol, Ultramarian
+        Combat Weapons | Veteran Sergeant Metaurus: Heavy Bolt Pistol, Master-crafted Power Weapon', 'psyker: one or two powers from the parent
+        codex''s psychic list']

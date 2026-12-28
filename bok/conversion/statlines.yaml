@@ -61,6 +61,10 @@ I: "No 11th edition value. Take the army default below; characters +1, heroes +2
 primaris: "Owner decision 2026-12-28: Intercessor-class models T4 W1 (Tactical body; the difference is in the weapons and 2-3 points); Gravis-class models (Heavy Intercessors, Aggressors, Eradicators) T4 W2. Phobos and other Primaris lines follow the Intercessor row unless they are Gravis"
 heroes: "Named characters: +1 WS over the table, Ld 10, and may keep a 3+ invulnerable save if the datasheet has one"
 
+archetypes:              # whole profiles for models no period table reaches (owner direction 2026-12-28)
+  primarch:              # fitted by tools/power_compare.py: Guilliman and the Lion against 5 Intercessors in 11th, scaled by how the
+                         # period demigods (Bloodthirster, Avatar, Nightbringer) translate; durability comes from the 3++ more than W
+    {WS: 9, BS: 6, S: 6, T: 6, W: 3, I: 7, A: 7, Ld: 10, Sv: "2+", invulnerable: "3+"}
 army_defaults:           # trooper I and Ld of the army's basic period profile; the chassis table has exact profiles
   space-marines:       {I: 4, Ld: 8, note: "Tactical Marine; veterans and characters use the period chassis"}
   chaos-space-marines: {I: 4, Ld: 9}

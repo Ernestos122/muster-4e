@@ -19,26 +19,33 @@ units:
     - {item: power-weapon, points: 0}
   - id: option-2
     kind: swap
-    who: {named: All Deathwing Knight models in this unit}
+    who: all
     gives_up: [power-weapon]
     choices:
     - {item: power-weapon, points: 0}
-  options_11th: ['unit: + Watcher in the Dark']
+    points_basis: per_model
+  - id: watcher-in-the-dark
+    kind: skill
+    who: all
+    points: 5
+    choices:
+    - {rule: conv.watcher-in-the-dark}
   rules: [usr.and-they-shall-know-no-fear]
   unit_rules:
   - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  - {id: conv.watcher-in-the-dark, title: Watcher in the Dark, created: true, summary: 'Once per game, when an enemy psychic power targets the
+      unit or catches it in its area, roll a D6: on a 4+ the power has no effect on it.'}
   conversion:
     origin: adapted
     modern_source: {datasheet: Deathwing Knights, edition: 11, source: Dark Angels, role: Infantry}
     method: assembled
     class: trooper
     weapon_matches: {Great Weapon of the Unforgiven: power-weapon, Mace of Absolution: power-weapon, Power Weapon: power-weapon, Relic Weapon: power-weapon}
-    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
+    rules_kept: [Deep Strike, Watcher in the Dark, usr.and-they-shall-know-no-fear]
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Inner Circle, 'Teleport Homer (Once per battle, per unit)', Watcher
         in the Dark]
     points_11th: {per_model: 51.0, ratio: 1.0}
-    calls: ['loadout differs by model: Knight Master: Great Weapon of the Unforgiven | Deathwing Knights: Mace of Absolution', 'options not encoded:
-        options_11th lists them (item names only)']
+    calls: ['loadout differs by model: Knight Master: Great Weapon of the Unforgiven | Deathwing Knights: Mace of Absolution']
 - id: inner-circle-companions
   name: Inner Circle Companions
   slot: Elites

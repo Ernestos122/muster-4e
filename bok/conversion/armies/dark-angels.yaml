@@ -4,16 +4,22 @@ list: dark-angels-11c
 name: "Dark Angels (converted from 11th edition)"
 family: space-marines
 parent: dark-angels-4e          # Codex Dark Angels 4th ed.
-also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
+also_uses: [space-marines-11c, {dark-angels: [asmodai]}]   # the converted Primaris units; Asmodai from Codex Dark Angels 3rd ed.
 army_defaults: space-marines
 points_army: space-marines
 faction: SM
-skip_roles: [Aircraft, Titanic, Fortifications]
+skip_roles: [Titanic, Fortifications]   # aircraft play as fast skimmers (owner direction 2026-12-28; the 5th edition Stormraven)
 sources: ["Dark Angels"]
 
-skip_units:
-  Lion El’jonson: "a Primarch: no 4th edition scale for him"
+period_matches:
+  Asmodai: asmodai                     # borrowed from Codex Dark Angels 3rd ed.
 
-period_matches: {}
+units:
+  Deathwing Knights:
+    unit_rules:
+      - {id: conv.watcher-in-the-dark, title: Watcher in the Dark, created: true, summary: "Once per game, when an enemy psychic power targets the unit or catches it in its area, roll a D6: on a 4+ the power has no effect on it."}
+    options:            # free in 11th; priced at the smallest add (5), a one-use nullifier
+      - {id: watcher-in-the-dark, kind: skill, who: all, points: 5, choices: [{rule: conv.watcher-in-the-dark}]}
+    options_done: [Watcher in the Dark]
+  Lion El’jonson: {stats: {points: 310, points_range: [265, 355]}, calls: ["a primarch: profile from statlines.yaml archetypes, points from tools/power_compare.py (3.9 times 5 Intercessors)"]}
 
-units: {}

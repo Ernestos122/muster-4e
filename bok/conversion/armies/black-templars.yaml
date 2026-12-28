@@ -8,7 +8,7 @@ also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the 
 army_defaults: space-marines
 points_army: space-marines
 faction: SM
-skip_roles: [Aircraft, Titanic, Fortifications]
+skip_roles: [Titanic, Fortifications]   # aircraft play as fast skimmers (owner direction 2026-12-28; the 5th edition Stormraven)
 sources: ["Black Templars"]
 
 skip_units: {}

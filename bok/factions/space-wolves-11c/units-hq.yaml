@@ -94,4 +94,4 @@ units:
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Wind Walker (Psychic), High Rune Priest (psyker level 3)]
     points_11th: {per_model: 100.0, ratio: 1.47}
     calls: ['psychic attack Living Lightning - Focused Witchfire, Living Lightning - Witchfire: use a power from the army''s psychic list', 'item
-        ''Living Lightning'' has no period item: not encoded', 'psyker: one or two powers from the Codex Space Marines psychic list']
+        ''Living Lightning'' has no period item: not encoded', 'psyker: one or two powers from the parent codex''s psychic list']

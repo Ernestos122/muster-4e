@@ -8,6 +8,37 @@ ranged:
     A3 S5 AP-1 D2}
 - {id: fragstorm-grenade-launcher, name: Fragstorm grenade launcher, converted: true, range: 18, S: 4, AP: 5, type: Assault 1, traits: [weapons.blast],
   from_11th: '18 AD6 S4 AP0 D1 [blast]'}
+- {id: gatling-psilencer, name: Gatling psilencer, converted: true, range: 24, S: 6, AP: 5, type: Assault 4, from_11th: '24 A12 S6 AP0 D1 [psychic,
+    sustained hits 1]'}
 - {id: grav-pistol, name: Grav-pistol, converted: true, range: 12, S: 4, AP: 5, type: Pistol, from_11th: '12 A1 S4 AP-1 D2 [anti-vehicle 2+, pistol]'}
 - {id: heavy-incinerator, name: Heavy incinerator, converted: true, range: 18, S: 6, AP: 4, type: Assault 1, from_11th: '18 A2D6 S6 AP-1 D1 [ignores
     cover, torrent]'}
+- {id: heavy-psycannon, name: Heavy psycannon, converted: true, range: 24, S: 8, AP: 3, type: Assault 4, from_11th: '24 A6 S10 AP-2 D3 [ignores
+    cover, psychic]'}
+- {id: icarus-stormcannon, name: Icarus stormcannon, converted: true, range: 48, S: 7, AP: 4, type: Heavy 4, from_11th: '48 A6 S7 AP-1 D2 [anti-fly
+    2+]'}
+- {id: las-talon, name: Las-talon, converted: true, range: 24, S: 9, AP: 2, type: Assault 2, family: family lascannon, from_11th: 24 A2 S10 AP-3
+    DD6+1}
+- {id: psilencer, name: Psilencer, converted: true, range: 24, S: 5, AP: 5, type: Assault 4, from_11th: '24 A6 S5 AP0 D1 [precision, psychic,
+    sustained hits 1]'}
+- {id: purifying-flame, name: Purifying Flame, converted: true, range: 18, S: 4, AP: 4, type: Assault 1, traits: [weapons.template], family: family
+    flamer, from_11th: '18 A1 S4 AP-2 D1 [anti-infantry 2+, ignores cover, psychic]'}
+- {id: skyhammer-missile-launcher, name: Skyhammer missile launcher, converted: true, range: 48, S: 8, AP: 3, type: Heavy 3, family: family missile
+    launcher krak, from_11th: '48 A3 S8 AP-1 DD3 [anti-fly 2+]'}
+- {id: stormstrike-missile-launcher, name: Stormstrike missile launcher, converted: true, range: 48, S: 8, AP: 2, type: Heavy 1, family: family
+    missile launcher krak, from_11th: 48 A1 S10 AP-3 DD6+2}
+- id: twin-heavy-plasma-cannon
+  name: Twin heavy plasma cannon
+  converted: true
+  modes:
+  - {name: standard, range: 36, S: 7, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot, weapons.twin-linked], family: family plasma
+      cannon, from_11th: '36 A3 S7 AP-2 D2 [blast, twin-linked]'}
+  - {name: supercharge, range: 36, S: 8, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot, weapons.twin-linked], family: family
+      plasma cannon, from_11th: '36 A3 S8 AP-3 D3 [blast, hazardous, twin-linked]'}
+- id: typhoon-missile-launcher
+  name: Typhoon missile launcher
+  converted: true
+  modes:
+  - {name: frag, range: 48, S: 4, AP: 5, type: Heavy 1, traits: [weapons.blast, weapons.large-blast], family: family missile launcher frag, from_11th: '48
+      A2D6 S4 AP0 D1 [blast]'}
+  - {name: krak, range: 48, S: 8, AP: 3, type: Heavy 2, family: family missile launcher krak, from_11th: 48 A2 S9 AP-2 DD6}

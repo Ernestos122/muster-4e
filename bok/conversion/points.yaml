@@ -27,5 +27,6 @@ options: "Option prices come from the same item in the army's period lists (medi
 class_limits:          # step 4 above, for characters (unit-skeleton.md chassis classes; the period special characters span 90-250)
   character: [45, 115]     # lower tier 45-100, upper tier 75-115
   epic hero: [90, 250]     # Calgar, Dante, Azrael, Logan Grimnar and the other period special characters
+  primarch: [300, 350]     # tools/power_compare.py prices each primarch by its 11th ratio to 5 Intercessors (Guilliman 345, the Lion 310)
 vehicle_by_front:      # the vehicle ratio grows with armour (Space Marines: Rhino 0.67, Land Raider 1.02, Crusader 1.20),
   14: 1.0                # so AV 14 hulls use the Land Raider's ratio instead of the median (E01 price check, 2026-12-28)

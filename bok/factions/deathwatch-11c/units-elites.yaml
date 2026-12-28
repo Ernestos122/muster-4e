@@ -69,30 +69,34 @@ units:
     choices:
     - {items: [close-combat-weapon, power-fist, power-weapon, thunder-hammer], points: 70}
   - id: option-2
+    kind: add
+    who: {per_models: 5, models: 1}
+    choices:
+    - {item: grenade-launcher, points: 5}
+  - id: option-3
     kind: swap
     who: {named: Kill Team Sergeant}
     gives_up: [deathwatch-bolt-rifle]
     choices:
     - {items: [close-combat-weapon, hand-flamer, plasma-pistol, power-weapon], points: 20}
-  - id: option-3
+  - id: option-4
     kind: swap
     who: {named: 'Deathwatch Intercessor with Plasma Incinerator, Bolt Pistol and Knives and Fist'}
     gives_up: [bolt-pistol]
     choices:
     - {item: plasma-pistol, points: 15}
-  - id: option-4
-    kind: swap
-    who: {named: 'Kill Team Intercessor with Castellan Launcher, Superfrag Rocket Launcher and Knives and Fist'}
-    gives_up: [superfrag-rocket-launcher]
-    choices:
-    - {item: superkrak-rocket-launcher, points: 0}
   - id: option-5
     kind: swap
     who: {named: 'Kill Team Intercessor with Castellan Launcher, Superfrag Rocket Launcher and Knives and Fist'}
     gives_up: [superfrag-rocket-launcher]
     choices:
+    - {item: superkrak-rocket-launcher, points: 0}
+  - id: option-6
+    kind: swap
+    who: {named: 'Kill Team Intercessor with Castellan Launcher, Superfrag Rocket Launcher and Knives and Fist'}
+    gives_up: [superfrag-rocket-launcher]
+    choices:
     - {item: vengor-launcher, points: 0}
-  options_11th: ['per 5: model equipped with a Deathwatch Bolt Rifle: + Astartes Grenade Launcher']
   rules: [usr.and-they-shall-know-no-fear]
   conversion:
     origin: adapted
@@ -125,7 +129,7 @@ units:
         Intercessor with Plasma Incinerator, Bolt Pistol and Knives and Fists: Bolt Pistol, Knives and Fists, Plasma Incinerator | Kill Team Intercessor
         with Deathwatch Bolt Rifle, Bolt Pistol and Knives and Fists: Bolt Pistol, Deathwatch Bolt Rifle, Knives and Fists | Kill Team Intercessor
         with Heavy Bolt Pistol and Chainsword: Chainsword, Heavy Bolt Pistol | Kill Team Intercessor with Pyreblaster, Bolt Pistol and Knives
-        and Fists: Bolt Pistol, Knives and Fists, Pyreblaster', 'options not encoded: options_11th lists them (item names only)']
+        and Fists: Bolt Pistol, Knives and Fists, Pyreblaster']
 - id: indomitor-kill-team
   name: Indomitor Kill Team
   slot: Elites
@@ -195,24 +199,28 @@ units:
   options:
   - id: option-1
     kind: swap
-    who: any
-    gives_up: [bolt-sniper-rifle]
+    who: {named: 'Kill Team Infiltrator with Deathwatch Marksman Bolt Carbine, Bolt Pistol and Ceramite Fist'}
+    gives_up: [deathwatch-marksman-bolt-carbine]
     choices:
-    - {item: las-fusil, points: 0}
+    - {item: narthecium, points: 5}
   - id: option-2
     kind: swap
     who: any
     gives_up: [bolt-sniper-rifle]
     choices:
-    - {item: instigator-bolt-carbine, points: 0}
+    - {item: las-fusil, points: 0}
   - id: option-3
+    kind: swap
+    who: any
+    gives_up: [bolt-sniper-rifle]
+    choices:
+    - {item: instigator-bolt-carbine, points: 0}
+  - id: option-4
     kind: swap
     who: any
     gives_up: [close-combat-weapon]
     choices:
     - {items: [deathwatch-bolt-carbine, close-combat-weapon], points: 0}
-  options_11th: ['Kill Team Infiltrator with Deathwatch Marksman Bolt Carbine, Bolt Pistol and Ceramite Fist: Deathwatch Marksman Bolt Carbine
-      -> Helix Gauntlet']
   rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.scouts]
   conversion:
     origin: adapted
@@ -230,4 +238,4 @@ units:
         Rifle, Ceramite Fists | Kill Team Infiltrator with Deathwatch Occulus Bolt Carbine, Bolt Pistol and Paired Combat Blades: Bolt Pistol,
         Deathwatch Occulus Bolt Carbine, Paired Combat Blades | Kill Team Infiltrator with Special-issue Bolt Pistol and Combat Knife: Combat
         Knife, Special-issue Bolt Pistol | Kill Team Infiltrator with Deathwatch Marksman Bolt Carbine, Bolt Pistol and Ceramite Fists: Bolt Pistol,
-        Ceramite Fists, Deathwatch Marksman Bolt Carbine', 'options not encoded: options_11th lists them (item names only)']
+        Ceramite Fists, Deathwatch Marksman Bolt Carbine']

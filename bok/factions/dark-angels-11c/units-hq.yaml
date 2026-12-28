@@ -23,6 +23,31 @@ units:
       Intractable Will, The Spiritshield Helm]
     points_11th: {per_model: 80.0, ratio: 1.47}
     calls: []
+- id: lion-eljonson
+  name: Lion El’jonson
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: monstrous-creature
+  profiles:
+  - {name: Lion El'Jonson, points: 310, WS: 9, BS: 6, S: 6, T: 6, W: 3, I: 7, A: 7, Ld: 10, Sv: 2+, invulnerable: 3+, points_range: [265, 355]}
+  size: {min: 1, max: 1, text: 1 Lion El'Jonson model}
+  equipment: [arma-luminis, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, usr.counter-attack]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Lion El’jonson, edition: 11, source: Dark Angels, role: Monster Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Arma Luminis: arma-luminis (converted), Fealty - Sweep: power-weapon, Fealty - Strike: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, usr.counter-attack]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Transhuman Strategist (army rule; the period army rules apply),
+      Dark Angels Bodyguard, The Emperor's Shield, Primarch of the First Legion, Master Strategist]
+    points_11th: {per_model: 385.0, ratio: 1.47}
+    calls: ['default 566 outside the class range [300, 350]: moved to its edge (points.yaml class_limits)', 'a primarch: profile from statlines.yaml
+        archetypes, points from tools/power_compare.py (3.9 times 5 Intercessors)']
 - id: ravenwing-command-squad
   name: Ravenwing Command Squad
   slot: HQ

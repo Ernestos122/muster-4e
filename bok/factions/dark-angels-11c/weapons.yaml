@@ -2,6 +2,19 @@
 # Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
 # Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.
 ranged:
+- id: arma-luminis
+  name: Arma Luminis
+  converted: true
+  modes:
+  - {name: Plasma, range: 18, S: 8, AP: 2, type: Pistol, traits: [weapons.gets-hot], family: family plasma pistol, from_11th: '18 A2 S10 AP-3
+      D3 [CLOSE-QUARTERS]'}
+  - {name: Bolt, range: 18, S: 4, AP: 4, type: Pistol, family: family bolt pistol, from_11th: '18 A4 S6 AP-2 D2 [CLOSE-QUARTERS]'}
+- {id: avenger-mega-bolter, name: Avenger Mega Bolter, converted: true, range: 36, S: 5, AP: 4, type: Heavy 4, family: family heavy bolter, from_11th: '36
+    A10 S5 AP-1 D2 [Sustained Hits 1]'}
+- {id: blacksword-missiles, name: Blacksword Missiles, converted: true, range: 36, S: 8, AP: 3, type: Heavy 2, family: family missile launcher
+    krak, from_11th: '36 A2 S8 AP-2 DD3+2 [Anti-Fly 2+]'}
+- {id: nephilim-lascannons, name: Nephilim Lascannons, converted: true, range: 48, S: 9, AP: 2, type: Heavy 2, family: family lascannon, from_11th: 48
+    A2 S12 AP-3 DD3+3}
 - id: plasma-storm-battery
   name: Plasma Storm Battery
   converted: true
@@ -18,3 +31,5 @@ ranged:
       D1 [Rapid Fire 1]'}
   - {name: Supercharge, range: 18, S: 8, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot], family: family plasma gun, from_11th: '18 A2 S8
       AP-3 D2 [Rapid Fire 1, Hazardous]'}
+- {id: rift-cannon, name: Rift Cannon, converted: true, range: 18, S: 10, AP: 1, type: Assault 1, traits: [weapons.blast, weapons.rending], from_11th: '18
+    AD3+1 S16 AP-4 D3 [Devastating Wounds, BLAST 1]'}

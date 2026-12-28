@@ -7,14 +7,15 @@ faction:
   family: space-marines
   source_label: Converted from 11th edition
   parent: blood-angels-4e
-  also_uses: [space-marines-11c]
+  also_uses:
+  - space-marines-11c
+  - {blood-angels: [sanguinary-high-priest]}
   source: {book: wahapedia-11e}
   status: draft
 list_changes: {uses_parent_units: all}
 army_rules: []
 not_converted: [Baal Predator (same name in a period list), Blood Angels Captain (uses period entry company-captain), Blood Angels Chaplain with
-    Jump Pack (uses period entry chaplain), Chief Librarian Mephiston (same name in a period list), Commander Dante (same name in a period list),
+    Jump Pack (uses period entry chaplain), Chief Librarian Mephiston (uses period entry mephiston), Commander Dante (uses period entry dante),
   Death Company Captain (uses period entry company-captain), Death Company Captain with Jump Pack (uses period entry company-captain), Death Company
     Dreadnought (uses period entry furioso-dreadnought), Death Company Marines (uses period entry death-company), Death Company Marines With Jump
-    Packs (uses period entry death-company), Lemartes (same name in a period list), 'Sanguinary Priest (period entry in Codex Blood Angels (3rd
-    ed.), list blood-angels; the 2007 codex gives Honour Guard a priest)']
+    Packs (uses period entry death-company), Lemartes (same name in a period list), Sanguinary Priest (uses period entry sanguinary-high-priest)]

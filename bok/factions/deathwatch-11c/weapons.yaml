@@ -2,6 +2,8 @@
 # Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
 # Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.
 ranged:
+- {id: blackstar-rocket-launcher, name: Blackstar Rocket Launcher, converted: true, range: 30, S: 4, AP: 5, type: Assault 1, traits: [weapons.blast],
+  family: family missile launcher frag, from_11th: '30 A4 S5 AP0 D1 [BLAST 1]'}
 - {id: deathwatch-bolt-carbine, name: Deathwatch Bolt Carbine, converted: true, range: 24, S: 4, AP: 4, type: Assault 2, family: family storm
     bolter, from_11th: '24 A2 S5 AP-1 D1 [Precision, Lethal Hits]'}
 - {id: deathwatch-bolt-rifle, name: Deathwatch Bolt Rifle, converted: true, range: 24, S: 5, AP: 4, type: Heavy 2, family: family heavy bolter,
@@ -29,4 +31,6 @@ ranged:
   - {name: Infernus, range: Template, S: 4, AP: 4, type: Assault 1, family: family storm bolter, from_11th: '12 A3 S5 AP-1 D1 [BLAST 1, Torrent]'}
 - {id: stalker-bolt-rifle, name: Stalker Bolt Rifle, converted: true, range: 30, S: 5, AP: 3, type: Heavy 2, family: family heavy bolter, from_11th: '30
     A2 S5 AP-2 D2 [Precision, Heavy, Lethal Hits]'}
+- {id: stormstrike-missile-launcher, name: Stormstrike Missile Launcher, converted: true, range: 48, S: 8, AP: 3, type: Heavy 1, family: family
+    missile launcher krak, from_11th: 48 A1 S10 AP-2 D3}
 - {id: vigil-spear, name: Vigil Spear, converted: true, range: 24, S: 5, AP: 4, type: Assault 2, from_11th: 24 A2 S5 AP-1 D2}

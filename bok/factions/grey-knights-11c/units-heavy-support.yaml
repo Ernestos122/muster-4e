@@ -40,3 +40,108 @@ units:
     points_11th: {per_model: 260.0, ratio: 0.73}
     kept: Assault Ramp (as the period Land Raider Crusader)
     calls: ['hull: T12 W16 -> 14/14/14 (Land Raider, Monolith)']
+- id: stormhawk-interceptor
+  name: Stormhawk Interceptor
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 115, points_range: [100, 135], front: 12, side: 10, rear: 10, BS: 4, type: [fast, skimmer]}
+  size: {min: 1, max: 1, text: 1 Stormhawk Interceptor}
+  equipment: [las-talon, skyhammer-missile-launcher, assault-cannon]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [las-talon]
+    choices:
+    - {item: icarus-stormcannon, points: 0}
+    points_basis: per_model
+  - id: option-2
+    kind: swap
+    who: all
+    gives_up: [skyhammer-missile-launcher]
+    choices:
+    - {item: heavy-bolter, points: 0}
+    - {item: typhoon-missile-launcher, points: 0}
+    points_basis: per_model
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Stormhawk Interceptor, edition: 11, source: Grey Knights, role: Aircraft}
+    method: assembled
+    class: trooper
+    weapon_matches: {Icarus stormcannon: icarus-stormcannon (converted), Las-talon: las-talon (converted), Skyhammer missile launcher: skyhammer-missile-launcher
+        (converted), Twin assault cannon: assault-cannon, Twin heavy bolter: heavy-bolter, Typhoon missile launcher: typhoon-missile-launcher
+        (converted), Armoured hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Interceptor]
+    points_11th: {per_model: 160.0, ratio: 0.73}
+    calls: ['hull: T9 W10 -> 12/10/10 (Falcon-class, light battle tanks)']
+- id: stormraven-gunship
+  name: Stormraven Gunship
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 205, points_range: [175, 235], front: 13, side: 11, rear: 10, BS: 4, type: [fast, skimmer], transport: 12}
+  size: {min: 1, max: 1, text: 1 Stormraven Gunship}
+  equipment: [stormstrike-missile-launcher, assault-cannon, typhoon-missile-launcher]
+  options:
+  - id: option-1
+    kind: add
+    who: all
+    choices:
+    - {item: hurricane-bolters, points: 5}
+    points_basis: per_model
+  - id: option-2
+    kind: swap
+    who: all
+    gives_up: [assault-cannon]
+    choices:
+    - {item: twin-heavy-plasma-cannon, points: 0}
+    - {item: lascannon, points: 0}
+    points_basis: per_model
+  - id: option-3
+    kind: swap
+    who: all
+    gives_up: [typhoon-missile-launcher]
+    choices:
+    - {item: heavy-bolter, points: 0}
+    - {item: multi-melta, points: 15}
+    points_basis: per_model
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Stormraven Gunship, edition: 11, source: Grey Knights, role: Transport}
+    method: assembled
+    class: trooper
+    weapon_matches: {Hurricane bolter: hurricane-bolters, Stormstrike missile launcher: stormstrike-missile-launcher (converted), Twin assault cannon: assault-cannon,
+      Twin heavy bolter: heavy-bolter, Twin heavy plasma cannon: twin-heavy-plasma-cannon (converted), Twin lascannon: lascannon, Twin multi-melta: multi-melta,
+      Typhoon missile launcher: typhoon-missile-launcher (converted), Armoured hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Armoured Resilience]
+    points_11th: {per_model: 280.0, ratio: 0.73}
+    calls: ['hull: T10 W14 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)']
+- id: stormtalon-gunship
+  name: Stormtalon Gunship
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 125, points_range: [105, 145], front: 12, side: 10, rear: 10, BS: 4, type: [fast, skimmer]}
+  size: {min: 1, max: 1, text: 1 Stormtalon Gunship}
+  equipment: [skyhammer-missile-launcher, assault-cannon]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [skyhammer-missile-launcher]
+    choices:
+    - {item: heavy-bolter, points: 0}
+    - {item: lascannon, points: 0}
+    - {item: typhoon-missile-launcher, points: 0}
+    points_basis: per_model
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Stormtalon Gunship, edition: 11, source: Grey Knights, role: Aircraft}
+    method: assembled
+    class: trooper
+    weapon_matches: {Skyhammer missile launcher: skyhammer-missile-launcher (converted), Twin assault cannon: assault-cannon, Twin heavy bolter: heavy-bolter,
+      Twin lascannon: lascannon, Typhoon missile launcher: typhoon-missile-launcher (converted), Armoured hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Strafing Run]
+    points_11th: {per_model: 170.0, ratio: 0.73}
+    calls: ['hull: T9 W10 -> 12/10/10 (Falcon-class, light battle tanks)']

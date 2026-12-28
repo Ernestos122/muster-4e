@@ -11,11 +11,13 @@ units:
   equipment: [storm-bolter, nemesis-force-weapon]
   options:
   - id: option-1
-    kind: add
+    kind: swap
     who: {per_models: 5, models: 1}
+    gives_up: [storm-bolter, nemesis-force-weapon]
     choices:
-    - {items: [incinerator, close-combat-weapon], points: 15}
-    - {items: [psycannon, close-combat-weapon], points: 25}
+    - {items: [incinerator, close-combat-weapon], points: 10}
+    - {items: [psilencer, close-combat-weapon], points: 0}
+    - {items: [psycannon, close-combat-weapon], points: 20}
   rules: [dh.grey-knights, characters.psychic-powers, dh.psychic-focus]
   unit_rules:
   - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
@@ -24,10 +26,10 @@ units:
     modern_source: {datasheet: Interceptor Squad, edition: 11, source: Grey Knights, role: Infantry}
     method: assembled
     class: trooper
-    weapon_matches: {Incinerator: incinerator, Storm bolter: storm-bolter, Close combat weapon: close-combat-weapon, Nemesis force weapon: nemesis-force-weapon}
+    weapon_matches: {Incinerator: incinerator, Psilencer: psilencer (converted), Psycannon: psycannon, Storm bolter: storm-bolter, Close combat weapon: close-combat-weapon,
+      Nemesis force weapon: nemesis-force-weapon}
     rules_kept: [Deep Strike, dh.grey-knights, characters.psychic-powers, dh.psychic-focus]
     rules_dropped: [Gate of Infinity (army rule; the period army rules apply)]
     points_11th: {per_model: 27.0, ratio: 1.0}
     kept: Personal Teleporters (as jump infantry)
-    calls: ['psychic attack Psilencer, Psycannon: use a power from the army''s psychic list', 'psyker: one or two powers from the parent codex''s
-        psychic list']
+    calls: ['psyker: one or two powers from the parent codex''s psychic list']

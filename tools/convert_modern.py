@@ -83,10 +83,12 @@ def encode_option(t, item_of, price, n):
     m = re.match(r"(?:For every (\d+) models in this unit, )?(?:up to (\d+) )?(.*?)\s*can (?:each )?(?:have (?:its|their) (.+?) replaced with|be replaced with|be equipped with) (?:one of the following:?\s*)?(.+)$", t, re.I)
     if not m: return None
     per, upto, who_t, old, new = m.groups()
-    mm = re.match(r"(?:This model(?:’s|'s) )(.+)$", who_t or "")
-    if mm and not old: old, who_t = mm[1], "This model"
+    mm = re.match(r"(.+?)(?:’s|'s) (.+)$", who_t or "")                  # "This model's X", "1 Paladin's X" can be replaced
+    if mm and not old: old, who_t = mm[2], mm[1]
+    who_t = re.sub(r"\s+(?:model\s+)?equipped with .*$", "", who_t or "")   # "1 model equipped with a bolt rifle" -> "1 model"
     w = re.sub(r"^The ", "", who_t or "").strip()
-    if re.match(r"(This model|This unit|All models in this unit|All models)$", w, re.I): w = "This model"
+    w = re.sub(r"^One ", "1 ", w)                                       # "One Celestian Insidiant" -> 1 named model
+    if re.match(r"(This model|This unit|All (?:\S+ )*models in this unit|All models)$", w, re.I): w = "This model"
     w = re.sub(r" models?$", "", w) if w != "This model" else w
     if per: who = {"per_models": int(per), "models": int(upto or re.match(r"(\d*)", w)[1] or 1)}
     elif w == "This model": who = "all"
@@ -231,12 +233,13 @@ def main(army_file, force):
     abil = {r["id"]: r["name"] for r in rd("Abilities")}
     matches = {l.split("\t")[3]: l.split("\t")[2] for l in open(os.path.join(ROOT, "cache", "wahapedia-11e", "matches.tsv"), encoding="utf-8") if l.split("\t")[0] == A["faction"]}
     fac_of = lambda l: (yaml.safe_load(open(os.path.join(ROOT, "bok", "factions", l, "faction.yaml"), encoding="utf-8")) or {}).get("faction") or {}
-    chain, todo = [], [A["parent"]] + A.get("also_uses", [])   # weapons and items come from the parent chain and the also_uses lists
+    uses = [(x, None) if isinstance(x, str) else next(iter(x.items())) for x in A.get("also_uses") or []]   # "list" or {list: [unit ids]}
+    chain, todo = [], [A.get("parent")] + [l for l, _ in uses]   # weapons and items come from the parent chain and the also_uses lists
     while todo:
         cur = todo.pop(0)
         if cur and cur not in chain: chain.append(cur); todo.append(fac_of(cur).get("parent"))
-    borrowed = {u["name"]: l for l in A.get("also_uses", []) for f in glob.glob(os.path.join(ROOT, "bok", "factions", l, "units-*.yaml"))
-                + glob.glob(os.path.join(ROOT, "bok", "factions", l, "transports.yaml")) for u in (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("units") or []}
+    borrowed = {u["name"]: l for l, only in uses for f in glob.glob(os.path.join(ROOT, "bok", "factions", l, "units-*.yaml"))
+                + glob.glob(os.path.join(ROOT, "bok", "factions", l, "transports.yaml")) for u in (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("units") or [] if only is None or u["id"] in only}
     P = Period(A["family"], A["list"], chain); SL = T["statlines"]; dfl = SL["army_defaults"][A["army_defaults"]]
     for k, v in (A.get("aliases") or {}).items(): P.weapon[norm(k, True)] = v          # 11th name -> period item (boltgun -> bolter)
     ratio = dict(T["points"]["ratio"]["all"]); ratio.update(T["points"]["ratio"].get(A["points_army"]) or {})
@@ -256,7 +259,7 @@ def main(army_file, force):
         role = "character" if "character" in kws else "monster" if "monster" in kws else "trooper"
         gear = tabs["Datasheets_wargear"][did]; mel = [g for g in gear if g["type"] == "Melee"]; rng = [g for g in gear if g["type"] == "Ranged"]
         calls, dropped, weapon_matches = [], [], {}
-        psy = [g for g in rng if "psychic" in g["description"].lower()]
+        psy = [g for g in rng if "psychic" in g["description"].lower() and "character" in kws]   # a character's psychic attack is a power; a squad's or vehicle's psychic gun stays a gun
         if psy: calls.append("psychic attack " + ", ".join(sorted({g['name'] for g in psy})) + ": use a power from the army's psychic list"); rng = [g for g in rng if g not in psy]
         # weapons -> items
         ids = {}
@@ -339,7 +342,7 @@ def main(army_file, force):
             r_ = T["points"]["vehicle_by_front"].get(front, ratio.get(pts_role)) if front else ratio.get(pts_role, ratio["character"])
             dflt = per * r_
             if ut == "vehicle": return int(round(dflt / 5) * 5), [int(round(dflt * .85 / 5) * 5), int(round(dflt * 1.15 / 5) * 5)]
-            lim = {**T["points"]["class_limits"], **(A.get("class_limits") or {})}.get("epic hero" if "epic hero" in kws else role)
+            lim = {**T["points"]["class_limits"], **(A.get("class_limits") or {})}.get("primarch" if "primarch" in kws else "epic hero" if "epic hero" in kws else role)
             if lim and size["max"] == 1 and not lim[0] <= dflt <= lim[1]:       # single characters only
                 calls.append(f"default {round(dflt)} outside the class range {lim}: moved to its edge (points.yaml class_limits)")
                 dflt = min(max(dflt, lim[0]), lim[1])
@@ -381,9 +384,10 @@ def main(army_file, force):
                 if inv: p["invulnerable"] = look(SL["Inv"], inv + "+") if inv.endswith("+") else look(SL["Inv"], inv + "++")
                 for k, v in (A.get("stat_floor") or {}).items(): p[k] = max(p[k], v)   # the period army's baseline (Grey Knights WS 5)
                 if "epic hero" in kws: p["WS"] = min(p["WS"] + 1, 7); p["Ld"] = 10
+                if "primarch" in kws: p.update(SL["archetypes"]["primarch"])   # demigods: a whole archetype profile
+                p["points"], p["points_range"] = price(per11)
                 p.update(A.get("stats", {})); p.update(o.get("stats", {}))   # the army file's stat calls, per unit last
                 if p.get("invulnerable") is None: p.pop("invulnerable", None)
-                p["points"], p["points_range"] = price(per11)
                 profs.append(p)
             u["profiles"] = profs
         u["size"] = size
@@ -428,7 +432,7 @@ def write(A, out_dir, units, new_weapons, skipped):
     os.makedirs(out_dir, exist_ok=True)
     head = f"# {A['name']}: drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.\n# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.\n"
     fac = {"faction": {"id": A["list"], "name": A["name"], "kind": "converted", "family": A["family"], "source_label": "Converted from 11th edition",
-                       "parent": A["parent"], **({"also_uses": A["also_uses"]} if A.get("also_uses") else {}), "source": {"book": "wahapedia-11e"}, "status": "draft"},
+                       "parent": A.get("parent"), **({"also_uses": A["also_uses"]} if A.get("also_uses") else {}), "source": {"book": "wahapedia-11e"}, "status": "draft"},
            "list_changes": {"uses_parent_units": "all"}, "army_rules": [],
            "not_converted": skipped}
     open(os.path.join(out_dir, "faction.yaml"), "w", encoding="utf-8").write(head + dump(fac))

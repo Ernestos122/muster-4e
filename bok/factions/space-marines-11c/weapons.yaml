@@ -14,6 +14,8 @@ ranged:
   family: family plasma pistol, from_11th: '12 A1 S8 AP-3 D2 [CLOSE-QUARTERS]'}
 - {id: assault-bolters, name: Assault Bolters, converted: true, range: 18, S: 4, AP: 4, type: Pistol, traits: [weapons.twin-linked], family: family
     bolt pistol, from_11th: '18 A3 S5 AP-1 D2 [ASSAULT, Twin-linked, Sustained Hits 2, CLOSE-QUARTERS]'}
+- {id: astropathic-blast, name: Astropathic Blast, converted: true, range: 12, S: 4, AP: 5, type: Assault 1, traits: [weapons.blast], from_11th: '12
+    A3 S4 AP-1 D1 [PSYCHIC, BLAST 1]'}
 - {id: auto-boltstorm-gauntlets, name: Auto Boltstorm Gauntlets, converted: true, range: 18, S: 4, AP: 4, type: Assault 3, traits: [weapons.twin-linked],
   family: family storm bolter, from_11th: '18 A3 S5 AP-1 D1 [Twin-linked]'}
 - {id: ballistus-lascannon, name: Ballistus Lascannon, converted: true, range: 48, S: 9, AP: 2, type: Heavy 2, family: family lascannon, from_11th: 48
@@ -79,6 +81,8 @@ ranged:
     missile launcher krak, from_11th: 36 A2 S10 AP-3 DD3+2}
 - {id: hand-flamer, name: Hand Flamer, converted: true, range: Template, S: 4, AP: 5, type: Assault 1, family: family flamer, from_11th: '9 A3
     S4 AP0 D1 [CLOSE-QUARTERS, Torrent]'}
+- {id: hand-of-dominion, name: Hand of Dominion, converted: true, range: 36, S: 6, AP: 3, type: Rapid Fire, from_11th: '36 A4 S6 AP-2 D2 [Rapid
+    Fire 2, Sustained Hits 1]'}
 - {id: heavy-bolt-pistol, name: Heavy Bolt Pistol, converted: true, range: 18, S: 4, AP: 4, type: Pistol, family: family bolt pistol, from_11th: '18
     A1 S5 AP-1 D1 [CLOSE-QUARTERS]'}
 - {id: heavy-bolt-rifle, name: Heavy Bolt Rifle, converted: true, range: 30, S: 4, AP: 4, type: Rapid Fire, family: family boltgun, from_11th: '30

@@ -13,7 +13,7 @@ list_changes: {uses_parent_units: all}
 army_rules: []
 not_converted: [Arco-flagellants (same name in a period list), Battle Sisters Squad (same name in a period list), Canoness (uses period entry
     adepta-sororitas-heroine), Canoness with Jump Pack (uses period entry adepta-sororitas-heroine), Dominion Squad (same name in a period list),
-  Exorcist (same name in a period list), Hospitaller (uses period entry inquisitorial-retinue), Imagifier (uses period entry battle-sisters-squad),
-  Immolator (same name in a period list), Ministorum Priest (uses period entry priests), Palatine (uses period entry adepta-sororitas-heroine),
-  Penitent Engines (same name in a period list), Repentia Squad (uses period entry sisters-repentia), Retributor Squad (same name in a period
-    list), Saint Celestine (same name in a period list), Seraphim Squad (same name in a period list), Sororitas Rhino (uses period entry rhino)]
+  Exorcist (same name in a period list), Imagifier (uses period entry battle-sisters-squad), Immolator (same name in a period list), Ministorum
+    Priest (uses period entry priests), Palatine (uses period entry adepta-sororitas-heroine), Penitent Engines (same name in a period list),
+  Repentia Squad (uses period entry sisters-repentia), Retributor Squad (same name in a period list), Saint Celestine (same name in a period list),
+  Seraphim Squad (same name in a period list), Sororitas Rhino (uses period entry rhino)]

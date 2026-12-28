@@ -4,19 +4,19 @@ list: space-wolves-11c
 name: "Space Wolves (converted from 11th edition)"
 family: space-marines
 parent: space-wolves            # Codex Space Wolves
-also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
+also_uses: [space-marines-11c, {thirteenth-company: [wulfen-pack, fenrisian-wolf-pack]}]   # the converted Primaris units; Wulfen and wolves from the 13th Company
 army_defaults: space-marines
 points_army: space-marines
 faction: SM
-skip_roles: [Aircraft, Titanic, Fortifications]
+skip_roles: [Titanic, Fortifications]   # aircraft play as fast skimmers (owner direction 2026-12-28; the 5th edition Stormraven)
 sources: ["Space Wolves"]
 
-skip_units:
-  Wulfen: "period entry in Codex Eye of Terror, list thirteenth-company (Wulfen pack)"
-  Wulfen with Storm Shields: "period entry in Codex Eye of Terror, list thirteenth-company (Wulfen pack)"
-  Fenrisian Wolves: "period entry in Codex Eye of Terror, list thirteenth-company (Fenrisian wolf pack)"
+aliases: {blizzard shield: storm-shield}
 
 period_matches:
+  Wulfen: wulfen-pack                              # borrowed from Codex Eye of Terror (13th Company)
+  Wulfen with Storm Shields: wulfen-pack
+  Fenrisian Wolves: fenrisian-wolf-pack
   Blood Claws: blood-claws
   Grey Hunters: grey-hunters
   Wolf Guard Terminators: wolf-guard-bodyguard      # Terminator armour from the armoury

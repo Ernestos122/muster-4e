@@ -1,0 +1,46 @@
+# Dark Angels (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: nephilim-jetfighter
+  name: Nephilim Jetfighter
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 155, points_range: [130, 175], front: 11, side: 11, rear: 10, BS: 4, type: [fast, skimmer]}
+  size: {min: 1, max: 1, text: 1 Nephilim Jetfighter model}
+  equipment: [avenger-mega-bolter, blacksword-missiles, heavy-bolter]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [heavy-bolter]
+    choices:
+    - {item: nephilim-lascannons, points: 5}
+    points_basis: per_model
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Nephilim Jetfighter, edition: 11, source: Dark Angels, role: Aircraft}
+    method: assembled
+    class: trooper
+    weapon_matches: {Avenger Mega Bolter: avenger-mega-bolter (converted), Blacksword Missiles: blacksword-missiles (converted), Nephilim Lascannons: nephilim-lascannons
+        (converted), Twin Heavy Bolter: heavy-bolter, Armoured Hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Lightning-fast Manoeuvres]
+    points_11th: {per_model: 210.0, ratio: 0.73}
+    calls: ['hull: T8 W11 -> 11/11/10 (Rhino, Chimera, transports)']
+- id: ravenwing-dark-talon
+  name: Ravenwing Dark Talon
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 140, points_range: [120, 160], front: 11, side: 11, rear: 10, BS: 4, type: [fast, skimmer]}
+  size: {min: 1, max: 1, text: 1 Ravenwing Dark Talon model}
+  equipment: [hurricane-bolters, rift-cannon]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Ravenwing Dark Talon, edition: 11, source: Dark Angels, role: Aircraft}
+    method: assembled
+    class: trooper
+    weapon_matches: {Rift Cannon: rift-cannon (converted), Hurricane Bolter: hurricane-bolters, Armoured Hull: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Stasis Bomb]
+    points_11th: {per_model: 190.0, ratio: 0.73}
+    calls: ['hull: T8 W11 -> 11/11/10 (Rhino, Chimera, transports)']

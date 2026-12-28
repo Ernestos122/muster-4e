@@ -22,6 +22,13 @@ rules and play them.
   codex corrections (C35).
 - Conversion tables fitted on units in both editions (D1-D6, `bok/conversion/`, `tools/modern_fit.py`).
   Primaris convert to T4 W1, Gravis to T4 W2 (owner decision, 2026-12-28).
+- Owner direction for converted armies (2026-12-28): bring every current model into 4th edition.
+  Borrow units, kit and rules from any list (`also_uses: [{list: [unit ids]}]`), fit each army's
+  archetype, and create a special rule where nothing fits, rather than dropping a unit or option.
+  An army with no period codex converts each unit on its nearest period archetype. Aircraft play as
+  fast skimmers (as the 5th edition Stormraven). Primarchs are demigods: one fitted profile (WS 9 S 6 T 6
+  W 3 A 7, 2+/3++) and points from their 11th edition ratio to 5 Intercessors (`tools/power_compare.py`).
+  `python3 tools/coverage_modern.py` lists the current datasheets a converted list cannot field yet.
 - Converted armies (E): `tools/convert_modern.py bok/conversion/armies/<army>.yaml` drafts
   `factions/<army>-11c/` over the period codex. Judgement calls go in the army file, not the
   draft; once reviewed the folder is the source. Space Marines, the five chapters, Grey Knights and Sisters converted (E01-E04,

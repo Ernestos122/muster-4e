@@ -4,10 +4,12 @@ list: grey-knights-11c
 name: "Grey Knights (converted from 11th edition)"
 family: inquisition             # period prices come from the Daemonhunters and Witch Hunters armouries
 parent: daemonhunters           # Codex Daemonhunters: every period unit stays available
+also_uses: [{space-marines: [razorback]}]   # the Razorback, and Codex Space Marines kit (narthecium, company standard)
+aliases: {apothecary's narthecium: narthecium, ancient's banner: company-standard}
 army_defaults: space-marines    # I 4, Ld 8, as the period Grey Knight
 points_army: space-marines
 faction: GK
-skip_roles: [Aircraft, Titanic, Fortifications]
+skip_roles: [Titanic, Fortifications]   # aircraft play as fast skimmers (owner direction 2026-12-28; the 5th edition Stormraven)
 sources: ["Grey Knights"]       # current datasheets only; Warhammer Legends (Draigo, Servitors) are left out, as in E01
 army_rules: [dh.grey-knights]   # every Grey Knight unit in the period codex has this bundle (p. 8)
 stat_floor: {WS: 5}             # every period Grey Knight is WS 5 (Codex Daemonhunters p. 29); the table gives 4 for 11th WS 3+
@@ -19,11 +21,8 @@ melee:                          # Nemesis weapons are the period Nemesis force w
   - [dreadfist, dreadnought-close-combat-weapon]
   - [dreadnought combat weapon, dreadnought-close-combat-weapon]
 
-skip_units:
-  Stormraven Gunship: "an aircraft (its 11th role is Transport, so skip_roles misses it)"
-  Razorback: "period entry in Codex Space Marines; Codex Daemonhunters gives Grey Knights no Razorback"
-
 period_matches:
+  Razorback: razorback                       # borrowed from Codex Space Marines
   Brother-captain: grey-knight-hero          # the Brother-Captain profile
   Grand Master: grey-knight-hero             # the Grand Master profile
   Strike Squad: grey-knights
@@ -41,8 +40,7 @@ units:
     rules: [dh.psychic-focus]
     add_equipment: [terminator-armour]
     stats: {A: 2, Ld: 10, invulnerable: "5+"}   # as the period Grey Knight Terminator (+1 Attack, Ld 10)
-    options_done: [narthecium, "Ancient"]
-    calls: ["Apothecary's narthecium and Ancient's banner have no period item: dropped"]
+    calls: ["Apothecary's narthecium and Ancient's banner: the Codex Space Marines narthecium and company standard"]
   Brotherhood Champion: {stats: {Sv: "3+", invulnerable: "5+"}}
   Brotherhood Chaplain:
     add_equipment: [terminator-armour]

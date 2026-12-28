@@ -12,5 +12,4 @@ faction:
   status: draft
 list_changes: {uses_parent_units: all}
 army_rules: []
-not_converted: ['Corvus Blackstar (an aircraft (its 11th role is not Aircraft, so skip_roles misses it))', Deathwatch Veterans (uses period entry
-    deathwatch-kill-team)]
+not_converted: [Deathwatch Veterans (uses period entry deathwatch-kill-team)]

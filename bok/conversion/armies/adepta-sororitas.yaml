@@ -7,7 +7,7 @@ parent: witch-hunters            # Codex Witch Hunters: every period unit stays 
 army_defaults: inquisition       # I 3, Ld 8, as the period Battle Sister
 points_army: adepta-sororitas    # points.yaml: fitted on the Witch Hunters units in both editions
 faction: AS
-skip_roles: [Aircraft, Titanic, Fortifications]
+skip_roles: [Titanic, Fortifications]   # aircraft play as fast skimmers (owner direction 2026-12-28; the 5th edition Stormraven)
 sources: ["Adepta Sororitas"]    # current datasheets only, as in E01
 army_rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith]   # on every period Sororitas unit (p. 34)
 class_limits: {character: [20, 115]}   # the period lists price minor characters below 45: Inquisitor 20, Palatine 35, Priest 40
@@ -20,9 +20,8 @@ period_matches:
   Repentia Squad: sisters-repentia
   Sororitas Rhino: rhino
   Imagifier: battle-sisters-squad               # the Imagifer upgrade in every Sororitas squad
-  Hospitaller: inquisitorial-retinue            # the Sister Hospitaller (Chirurgeon) henchman
 
-aliases: {boltgun: bolter}       # the Witch Hunters armoury calls it a bolter
+aliases: {boltgun: bolter, sacred banner: sacred-standard, anchorite sarcophagus: extra-armour}   # borrowed period kit
 melee:                           # penitent weapons are the period Penitent Engine's Dreadnought close combat weapons
   - [buzz-blade, dreadnought-close-combat-weapon]
   - [flail, dreadnought-close-combat-weapon]
@@ -36,7 +35,7 @@ stats: {S: 3, T: 3, invulnerable: null}
 # Faith: period Celestians and Seraphim add 1 Faith Point a squad and are always Faithful, a Palatine 1, a Canoness 2.
 units:
   Celestian Sacresants: {rules: [wh.faithful], stats: {I: 4}, set: {faith: {faithful: true, faith_points: 1}}}
-  Zephyrim Squad: {rules: [wh.faithful], stats: {I: 4}, set: {faith: {faithful: true, faith_points: 1}}, options_done: [sacred banner], calls: ["Sacred banner has no period item: dropped"]}
+  Zephyrim Squad: {rules: [wh.faithful], stats: {I: 4}, set: {faith: {faithful: true, faith_points: 1}}, calls: ["Sacred banner: the period sacred standard"]}
   Dialogus: {rules: [wh.faithful], set: {uses_slot: false, limit: "0-1", faith: {faithful: true, faith_points: 1}}, notes: ["Taken on top of the normal HQ allowance, as the period Priest."]}
   Dogmata: {rules: [wh.faithful], set: {uses_slot: false, limit: "0-1", faith: {faithful: true, faith_points: 1}}, notes: ["Taken on top of the normal HQ allowance, as the period Priest."]}
   Junith Eruita: {rules: [wh.faithful], stats: {WS: 5, I: 5, T: "3 (4)"}, set: {faith: {faithful: true, faith_points: 2}}}
@@ -47,19 +46,25 @@ units:
   Mortifiers:
     stats: {BS: 2, front: 11, side: 11, type: [walker, open-topped], points: 80, points_range: [70, 90]}   # as the period Penitent Engine: same 11th price (70), printed at 80
     rules: [wh.holy-rage, vehicles.open-topped, vehicles.squadrons, vehicles.dreadnought-ccw]
-    options_done: [anchorite, buzz-blades]
-    calls: ["Anchorite sarcophagus has no period item: dropped. The flails and buzz-blades are all Dreadnought close combat weapons"]
+    options_done: [buzz-blades]
+    calls: ["Anchorite sarcophagus: the period extra armour. The flails and buzz-blades are all Dreadnought close combat weapons"]
   Intranzia Fraye:
     stats: {front: 11, side: 11, type: [walker, open-topped]}         # a Penitent Engine with a pulpit; BS kept for the pilot
     rules: [wh.holy-rage, vehicles.open-topped, vehicles.dreadnought-ccw]
   Paragon Warsuits: {options_done: [war mace], rules: [vehicles.squadrons], stats: {front: 11, side: 11}}   # small walkers priced like a Killa Kan or Penitent Engine (11/11/10), not a Dreadnought
   Sisters Novitiate Squad:
-    options_done: [sacred banner, Novitiate melee weapons]
-    calls: ["Sacred banner has no period item; Novitiate melee weapons are close combat weapons the squad already has: both dropped"]
+    options_done: [Novitiate melee weapons]
+    calls: ["Sacred banner: the period sacred standard. Novitiate melee weapons are close combat weapons the squad already has: dropped"]
   Celestian Insidiants:
     rules: [wh.faithful]
     stats: {I: 4}
     set: {faith: {faithful: true, faith_points: 1}}
     options_done: [denuncia]
     calls: ["Denuncia oratory has no period item: dropped"]
+  Hospitaller:
+    rules: [wh.faithful]
+    set: {uses_slot: false, limit: "0-1", faith: {faithful: true, faith_points: 1}}
+    unit_rules:
+      - {id: conv.hospitaller, title: Hospitaller, created: true, summary: "While the Hospitaller is with a unit, that unit has Feel No Pain (borrowed from the period Space Marine Apothecary).", see_also: [usr.feel-no-pain]}
+    notes: ["Taken on top of the normal HQ allowance, as the period Priest."]
   Sanctifiers: {army_rules: false, stats: {WS: 3}, calls: ["Ecclesiarchy zealots, not Sisters: no Sororitas rules. WS from the Death Cult Assassin among them; set to the period Priest's 3"]}

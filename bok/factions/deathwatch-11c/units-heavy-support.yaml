@@ -1,0 +1,43 @@
+# Deathwatch (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: corvus-blackstar
+  name: Corvus Blackstar
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 130, points_range: [110, 150], front: 13, side: 11, rear: 10, BS: 4, type: [fast, skimmer], transport: 12}
+  size: {min: 1, max: 1, text: 1 Corvus Blackstar model}
+  equipment: [blackstar-rocket-launcher, assault-cannon]
+  options:
+  - id: option-1
+    kind: add
+    who: all
+    choices:
+    - {item: hurricane-bolters, points: 5}
+    points_basis: per_model
+  - id: option-2
+    kind: swap
+    who: all
+    gives_up: [blackstar-rocket-launcher]
+    choices:
+    - {item: stormstrike-missile-launcher, points: 15}
+    points_basis: per_model
+  - id: option-3
+    kind: swap
+    who: all
+    gives_up: [assault-cannon]
+    choices:
+    - {item: lascannon, points: 5}
+    points_basis: per_model
+  rules: [usr.stealth]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Corvus Blackstar, edition: 11, source: Deathwatch, role: Transport}
+    method: assembled
+    class: trooper
+    weapon_matches: {Blackstar Rocket Launcher: blackstar-rocket-launcher (converted), Hurricane Bolter: hurricane-bolters, Stormstrike Missile Launcher: stormstrike-missile-launcher
+        (converted), Twin Assault Cannon: assault-cannon, Twin Lascannon: lascannon, Armoured Hull: close-combat-weapon}
+    rules_kept: [usr.stealth]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Blackstar Cluster Launcher, Auspex Array]
+    points_11th: {per_model: 180.0, ratio: 0.73}
+    calls: ['item ''Auspex Array'' has no period item: not encoded', 'hull: T10 W14 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)']

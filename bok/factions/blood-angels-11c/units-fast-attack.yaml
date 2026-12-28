@@ -15,7 +15,7 @@ units:
     who: {per_models: 3, models: 1}
     gives_up: [angelus-boltgun]
     choices:
-    - {item: inferno-pistol, points: 10}
+    - {item: inferno-pistol, points: 0}
   rules: [usr.and-they-shall-know-no-fear]
   unit_rules:
   - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
@@ -24,7 +24,7 @@ units:
     modern_source: {datasheet: Sanguinary Guard, edition: 11, source: Blood Angels, role: Infantry}
     method: assembled
     class: trooper
-    weapon_matches: {Angelus Boltgun: angelus-boltgun (converted), Inferno Pistol: inferno-pistol (converted), Encarmine Weapon: power-weapon}
+    weapon_matches: {Angelus Boltgun: angelus-boltgun (converted), Inferno Pistol: inferno-pistol, Encarmine Weapon: power-weapon}
     rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Heirs of Azkaellon, Angelic Visage]
     points_11th: {per_model: 45.0, ratio: 1.0}

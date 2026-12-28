@@ -53,7 +53,7 @@ def own(lid):
                 if isinstance(p,dict) and isinstance(p.get('points'),str): p['upgrade_cost']=p.get('upgrade_cost',num(p['points'])); p['points']=None
             u.pop('title',None); units.append(u)
     wp=L(A+'weapons.yaml'); wg=L(A+'wargear.yaml'); arm=L(A+'armoury.yaml'); ps=L(A+'psychic.yaml')
-    weapons=ids_in(wp,lambda x: 'range' in x or 'S' in x or 'core' in x)
+    weapons=ids_in(wp,lambda x: 'range' in x or 'S' in x or 'core' in x or 'modes' in x)   # modes: psycannon, plasma standard/supercharge
     for t in wp.get('twin_linked_variants') or []:
         if not isinstance(t,str): continue
         b=t.replace('twin-linked-',''); base=weapons.get(b) or weapons.get(b[:-1]) or weapons.get(b.replace('bolters','bolter'))
@@ -134,8 +134,9 @@ def build_list(lid):
     """build_one, plus the own units of each also_uses list (a converted chapter list borrows the converted Space Marine units)"""
     if lid in BUILT: return BUILT[lid]
     army=build_one(lid)
-    for x in army['faction'].get('also_uses') or []:
-        X=build_list(x); xown={u['id'] for u in own(x)['units']}; have={u['id'] for u in army['units']}
+    for x in army['faction'].get('also_uses') or []:   # 'list' (all its own units) or {list: [unit ids]} (only those; [] = kit only)
+        x,only=(x,None) if isinstance(x,str) else next(iter(x.items()))
+        X=build_list(x); xown={u['id'] for u in own(x)['units'] if only is None or u['id'] in only}; have={u['id'] for u in army['units']}
         army['units']+=[dict(u,from_parent=X['faction'].get('name',x)) for u in X['units'] if u['id'] in xown and u['id'] not in have]
         army['weapons']={**X['weapons'],**army['weapons']}; army['items']={**X['items'],**army['items']}
         army['pool']={**{u['id']:u for u in X['units'] if u['id'] in xown},**army['pool']}

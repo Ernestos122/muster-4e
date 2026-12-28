@@ -5,17 +5,18 @@ list: blood-angels-11c
 name: "Blood Angels (converted from 11th edition)"
 family: space-marines
 parent: blood-angels-4e          # Codex Blood Angels 2007: every period unit stays available
-also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
+also_uses: [space-marines-11c, {blood-angels: [sanguinary-high-priest]}]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
 army_defaults: space-marines
 points_army: space-marines
 faction: SM
 sources: ["Blood Angels"]
-skip_roles: [Aircraft, Titanic, Fortifications]
+skip_roles: [Titanic, Fortifications]   # aircraft play as fast skimmers (owner direction 2026-12-28; the 5th edition Stormraven)
 
-skip_units:
-  Sanguinary Priest: "period entry in Codex Blood Angels (3rd ed.), list blood-angels; the 2007 codex gives Honour Guard a priest"
 
 period_matches:
+  Sanguinary Priest: sanguinary-high-priest       # borrowed from Codex Blood Angels 3rd ed.
+  Commander Dante: dante
+  Chief Librarian Mephiston: mephiston
   Blood Angels Captain: company-captain
   Death Company Captain: company-captain             # with the Death Company upgrade
   Death Company Captain with Jump Pack: company-captain

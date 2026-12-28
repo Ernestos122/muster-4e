@@ -16,7 +16,13 @@ units:
     choices:
     - {item: heavy-flamer, points: 5}
     points_basis: per_model
-  options_11th: ['not parsed: Blizzard Shield']
+  - id: option-2
+    kind: swap
+    who: all
+    gives_up: [power-weapon]
+    choices:
+    - {item: storm-shield, points: 0}
+    points_basis: per_model
   conversion:
     origin: adapted
     modern_source: {datasheet: Wulfen Dreadnought, edition: 11, source: Space Wolves, role: Walker}
@@ -28,5 +34,4 @@ units:
     rules_dropped: [Feel No Pain 6+ (4th edition Feel No Pain is a fixed 4+), Curse of the Wulfen (army rule; the period army rules apply), Combat
         Doctrines (army rule; the period army rules apply), Violent Fury, Bestial Rage, Blizzard Shield]
     points_11th: {per_model: 140.0, ratio: 0.73}
-    calls: ['hull: T9 W8 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)', 'options not encoded: options_11th lists them (item names
-        only)']
+    calls: ['hull: T9 W8 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)']
