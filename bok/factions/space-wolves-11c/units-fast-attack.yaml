@@ -1,0 +1,37 @@
+# Space Wolves (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: thunderwolf-cavalry
+  name: Thunderwolf Cavalry
+  slot: Fast Attack
+  unit_type: beasts-cavalry
+  profiles:
+  - {name: Thunderwolf Cavalry, points: 38, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [33, 44]}
+  - {name: Thunderwolf Cavalry Pack Leader, points: 38, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [33, 44]}
+  size: {min: 3, max: 6, text: 1 Thunderwolf Cavalry Pack Leader model; 2-5 Thunderwolf Cavalry models}
+  equipment: [bolt-pistol, close-combat-weapon, power-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: {per_models: 3, models: 1}
+    gives_up: [bolt-pistol]
+    choices:
+    - {item: plasma-pistol, points: 15}
+  - id: option-2
+    kind: swap
+    who: any
+    gives_up: [bolt-pistol]
+    choices:
+    - {items: [bolter, storm-shield], points: 10}
+  rules: [usr.and-they-shall-know-no-fear]
+  notes: ['Riders on Fenrisian thunderwolves: beasts and cavalry, not bikes.']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Thunderwolf Cavalry, edition: 11, source: Space Wolves, role: Mounted}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Plasma Pistol: plasma-pistol, Boltgun: bolter, Teeth and Claws: close-combat-weapon, Wolf Guard Weapon: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Thunderous Charge, Storm Shield]
+    points_11th: {per_model: 38.3, ratio: 1.0}
+    calls: []

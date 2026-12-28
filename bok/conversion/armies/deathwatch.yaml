@@ -1,0 +1,20 @@
+# Conversion choices for the Deathwatch (11th edition datasheets with no period entry; plan step E02).
+# tools/convert_modern.py reads this file and the tables in bok/conversion/ to draft factions/deathwatch-11c/.
+list: deathwatch-11c
+name: "Deathwatch (converted from 11th edition)"
+family: space-marines
+parent: deathwatch-ca2003       # Chapter Approved 2003 Kill Team (over Codex Space Marines 3rd ed.)
+also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
+army_defaults: space-marines
+points_army: space-marines
+faction: SM
+skip_roles: [Aircraft, Titanic, Fortifications]
+sources: ["Deathwatch"]
+
+skip_units:
+  Corvus Blackstar: "an aircraft (its 11th role is not Aircraft, so skip_roles misses it)"
+
+period_matches:
+  Deathwatch Veterans: deathwatch-kill-team
+
+units: {}

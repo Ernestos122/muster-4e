@@ -1,0 +1,20 @@
+# Blood Angels (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+faction:
+  id: blood-angels-11c
+  name: Blood Angels (converted from 11th edition)
+  kind: converted
+  family: space-marines
+  source_label: Converted from 11th edition
+  parent: blood-angels-4e
+  also_uses: [space-marines-11c]
+  source: {book: wahapedia-11e}
+  status: draft
+list_changes: {uses_parent_units: all}
+army_rules: []
+not_converted: [Baal Predator (same name in a period list), Blood Angels Captain (uses period entry company-captain), Blood Angels Chaplain with
+    Jump Pack (uses period entry chaplain), Chief Librarian Mephiston (same name in a period list), Commander Dante (same name in a period list),
+  Death Company Captain (uses period entry company-captain), Death Company Captain with Jump Pack (uses period entry company-captain), Death Company
+    Dreadnought (uses period entry furioso-dreadnought), Death Company Marines (uses period entry death-company), Death Company Marines With Jump
+    Packs (uses period entry death-company), Lemartes (same name in a period list), 'Sanguinary Priest (period entry in Codex Blood Angels (3rd
+    ed.), list blood-angels; the 2007 codex gives Honour Guard a priest)']

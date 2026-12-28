@@ -12,7 +12,7 @@ is the source like any other list, so the script refuses to overwrite an existin
 import collections, glob, html, json, os, re, statistics, sys
 import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from modern_fit import ROOT, rd, norm, num
+from modern_fit import ROOT, rd, norm, num, converted
 
 CONV = os.path.join(ROOT, "bok", "conversion")
 T = {k: yaml.safe_load(open(os.path.join(CONV, k + ".yaml"), encoding="utf-8")) for k in ("statlines", "weapons", "vehicles", "points")}
@@ -134,7 +134,7 @@ class Period:
                 if not os.path.exists(p) or lid not in chain: continue
                 for m in re.finditer(r"\{id: ([a-z0-9-]+), name: ([^,}]+)", open(p, encoding="utf-8").read()):
                     self.item.setdefault(norm(m[2], True), m[1])
-            for f in glob.glob(os.path.join(fd, "units-*.yaml")):
+            for f in glob.glob(os.path.join(fd, "units-*.yaml")) if not converted(lid) else []:   # prices from print only
                 for u in (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("units") or []:
                     for o in u.get("options") or []:
                         if not isinstance(o, dict): continue
@@ -219,9 +219,13 @@ def main(army_file, force):
         tabs[t] = d
     abil = {r["id"]: r["name"] for r in rd("Abilities")}
     matches = {l.split("\t")[3]: l.split("\t")[2] for l in open(os.path.join(ROOT, "cache", "wahapedia-11e", "matches.tsv"), encoding="utf-8") if l.split("\t")[0] == A["faction"]}
-    chain, cur = [], A["parent"]
-    while cur:
-        chain.append(cur); cur = ((yaml.safe_load(open(os.path.join(ROOT, "bok", "factions", cur, "faction.yaml"), encoding="utf-8")) or {}).get("faction") or {}).get("parent")
+    fac_of = lambda l: (yaml.safe_load(open(os.path.join(ROOT, "bok", "factions", l, "faction.yaml"), encoding="utf-8")) or {}).get("faction") or {}
+    chain, todo = [], [A["parent"]] + A.get("also_uses", [])   # weapons and items come from the parent chain and the also_uses lists
+    while todo:
+        cur = todo.pop(0)
+        if cur and cur not in chain: chain.append(cur); todo.append(fac_of(cur).get("parent"))
+    borrowed = {u["name"]: l for l in A.get("also_uses", []) for f in glob.glob(os.path.join(ROOT, "bok", "factions", l, "units-*.yaml"))
+                + glob.glob(os.path.join(ROOT, "bok", "factions", l, "transports.yaml")) for u in (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("units") or []}
     P = Period(A["family"], A["list"], chain); SL = T["statlines"]; dfl = SL["army_defaults"][A["army_defaults"]]
     ratio = dict(T["points"]["ratio"]["all"]); ratio.update(T["points"]["ratio"].get(A["points_army"]) or {})
     over = A.get("units") or {}
@@ -234,6 +238,7 @@ def main(army_file, force):
         if name in (A.get("skip_units") or {}): skipped.append(f"{name} ({A['skip_units'][name]})"); continue
         if name in A["period_matches"]: skipped.append(f"{name} (uses period entry {A['period_matches'][name]})"); continue
         if matches.get(name) == "exact": skipped.append(f"{name} (same name in a period list)"); continue
+        if name in borrowed: skipped.append(f"{name} (converted in {borrowed[name]})"); continue
         o = over.get(name) or {}
         kws = {k["keyword"].lower() for k in tabs["Datasheets_keywords"][did]}
         role = "character" if "character" in kws else "monster" if "monster" in kws else "trooper"
@@ -269,6 +274,8 @@ def main(army_file, force):
             m = re.match(r"(\d+)(?:-(\d+))?\s", c)
             if m: mn += int(m[1]); mx += int(m[2] or m[1])
         size = {"min": mn or 1, "max": mx or 1, "text": "; ".join(comp)}
+        if role == "character" and size["min"] > 1:   # a squad is never an independent character in 4th: priced and built as veterans
+            role = "trooper"; calls.append("a squad of characters: converted as troopers (period Command Squads and Honour Guard)")
         # points
         costs = sorted((int(re.match(r"(\d+)", c["description"])[1]), int(c["cost"])) for c in tabs["Datasheets_models_cost"][did] if c["cost"].strip() and re.match(r"\d+ model", c["description"]))
         per11 = costs[0][1] / costs[0][0] if costs else None
@@ -311,7 +318,7 @@ def main(army_file, force):
         ws11 = min((num(g["BS_WS"]) for g in mel if num(g["BS_WS"])), default=None)
         a11 = max((num(g["A"]) for g in mel if num(g["A"])), default=1)
         bm = min(mel, key=lambda g: (num(g["AP"].replace("-", "")) or 0, num(g["S"]) or 0), default=None)
-        BS = role_val(SL["BS"], f"{bs11}+", role) if bs11 else 0
+        BS = role_val(SL["BS"], f"{bs11 or ws11}+", role) if (bs11 or ws11) else 0   # melee-only datasheets print no BS: use the WS skill
         WS = role_val(SL["WS"], f"{ws11}+", role) if ws11 else 1
         pts_role = "vehicle" if ut == "vehicle" else role
         def price(per, front=None):
@@ -350,6 +357,8 @@ def main(army_file, force):
                 Ld = role_val(SL["Ld"], m["Ld"], "character" if role == "character" else "trooper") if role == "character" else dfl["Ld"]
                 W = role_val(SL["W"], m["W"], role)
                 if role == "trooper" and "gravis" in kws: W = 2       # owner decision primaris-toughness, 2026-12-28
+                if role == "trooper" and "terminator" in kws: W = 1   # every period Terminator is W1
+                if role == "trooper" and ut == "beasts-cavalry": W = 2   # statlines.yaml W note: 2 for beasts and cavalry
                 if role == "trooper" and ut == "bike": W = 2 if (num(m["W"]) or 1) >= 6 else 1   # period bike W1 (Outrider W4), attack bike W2 (ATV W8)
                 p = {"name": m["name"], "points": None, "WS": WS, "BS": BS, "S": look(SL["S"], bm["S"]) if bm else 3,
                      "T": look(SL["T"], m["T"]), "W": W, "I": dfl["I"] + (1 if role == "character" else 0),
@@ -399,12 +408,15 @@ def write(A, out_dir, units, new_weapons, skipped):
     os.makedirs(out_dir, exist_ok=True)
     head = f"# {A['name']}: drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.\n# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.\n"
     fac = {"faction": {"id": A["list"], "name": A["name"], "kind": "converted", "family": A["family"], "source_label": "Converted from 11th edition",
-                       "parent": A["parent"], "source": {"book": "wahapedia-11e"}, "status": "draft"},
+                       "parent": A["parent"], **({"also_uses": A["also_uses"]} if A.get("also_uses") else {}), "source": {"book": "wahapedia-11e"}, "status": "draft"},
            "list_changes": {"uses_parent_units": "all"}, "army_rules": [],
            "not_converted": skipped}
     open(os.path.join(out_dir, "faction.yaml"), "w", encoding="utf-8").write(head + dump(fac))
+    if not new_weapons and os.path.exists(os.path.join(out_dir, "weapons.yaml")): os.remove(os.path.join(out_dir, "weapons.yaml"))
     if new_weapons:
         open(os.path.join(out_dir, "weapons.yaml"), "w", encoding="utf-8").write(head + "# Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.\n" + dump({"ranged": sorted(new_weapons.values(), key=lambda w: w["id"])}))
+    for f in set(FILES.values()) - {FILES[k] for k in units}:            # a slot emptied since the last draft (the tool's own output)
+        if os.path.exists(os.path.join(out_dir, f + ".yaml")): os.remove(os.path.join(out_dir, f + ".yaml"))
     for slot, us in units.items():
         open(os.path.join(out_dir, FILES[slot] + ".yaml"), "w", encoding="utf-8").write(head + dump({"units": us}))
     print(f"{A['list']}: {sum(len(v) for v in units.values())} units drafted ({', '.join(f'{k} {len(v)}' for k, v in units.items())}), {len(new_weapons)} new weapons, {len(skipped)} not converted")

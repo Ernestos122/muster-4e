@@ -68,6 +68,11 @@ MUSTER_DATA("lists",
 {"id": "dark-angels-4e", "name": "Dark Angels", "family": "space-marines", "source": "Codex Dark Angels 4th ed.", "units": 27, "in_builder": 27, "parent": null, "loadable": true},
 {"id": "black-templars-4e", "name": "Black Templars", "family": "space-marines", "source": "Codex Black Templars 4th ed.", "units": 25, "in_builder": 25, "parent": null, "loadable": true},
 {"id": "blood-angels-4e", "name": "Blood Angels", "family": "space-marines", "source": "Codex Blood Angels 2007", "units": 31, "in_builder": 31, "parent": null, "loadable": true},
-{"id": "space-marines-11c", "name": "Space Marines (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 57, "in_builder": 92, "parent": "space-marines", "loadable": true}
+{"id": "space-marines-11c", "name": "Space Marines (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 57, "in_builder": 92, "parent": "space-marines", "loadable": true},
+{"id": "blood-angels-11c", "name": "Blood Angels (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 3, "in_builder": 91, "parent": "blood-angels-4e", "loadable": true},
+{"id": "dark-angels-11c", "name": "Dark Angels (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 7, "in_builder": 91, "parent": "dark-angels-4e", "loadable": true},
+{"id": "space-wolves-11c", "name": "Space Wolves (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 6, "in_builder": 90, "parent": "space-wolves", "loadable": true},
+{"id": "black-templars-11c", "name": "Black Templars (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 0, "in_builder": 82, "parent": "black-templars-4e", "loadable": true},
+{"id": "deathwatch-11c", "name": "Deathwatch (converted from 11th edition)", "family": "space-marines", "source": "Converted from 11th ed.", "units": 8, "in_builder": 67, "parent": "deathwatch-ca2003", "loadable": true}
 ]
 );

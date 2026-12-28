@@ -1,0 +1,32 @@
+# Deathwatch (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+# Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.
+ranged:
+- {id: deathwatch-bolt-carbine, name: Deathwatch Bolt Carbine, converted: true, range: 24, S: 4, AP: 4, type: Assault 2, family: family storm
+    bolter, from_11th: '24 A2 S5 AP-1 D1 [Precision, Lethal Hits]'}
+- {id: deathwatch-bolt-rifle, name: Deathwatch Bolt Rifle, converted: true, range: 24, S: 5, AP: 4, type: Heavy 2, family: family heavy bolter,
+  from_11th: '24 A2 S5 AP-2 D1 [ASSAULT, Lethal Hits, Heavy]'}
+- {id: deathwatch-heavy-bolt-rifle, name: Deathwatch Heavy Bolt Rifle, converted: true, range: 30, S: 5, AP: 3, type: Heavy 2, family: family
+    heavy bolter, from_11th: '30 A2 S5 AP-2 D2 [ASSAULT, Lethal Hits, Heavy]'}
+- {id: deathwatch-heavy-bolter, name: Deathwatch Heavy Bolter, converted: true, range: 36, S: 5, AP: 3, type: Heavy 3, family: family heavy bolter,
+  from_11th: '36 A3 S5 AP-2 D3 [ASSAULT, Heavy, Lethal Hits, Sustained Hits 1]'}
+- {id: deathwatch-marksman-bolt-carbine, name: Deathwatch Marksman Bolt Carbine, converted: true, range: 24, S: 5, AP: 4, type: Heavy 2, family: family
+    heavy bolter, from_11th: '24 A2 S5 AP-1 D1 [Lethal Hits, Heavy]'}
+- {id: deathwatch-occulus-bolt-carbine, name: Deathwatch Occulus Bolt Carbine, converted: true, range: 24, S: 4, AP: 4, type: Assault 2, family: family
+    storm bolter, from_11th: '24 A2 S5 AP-1 D1 [ASSAULT, Ignores Cover, Lethal Hits]'}
+- {id: frag-cannon, name: Frag Cannon, converted: true, range: 18, S: 7, AP: 3, type: Rapid Fire, traits: [weapons.blast], from_11th: '18 A2 S7
+    AP-2 D2 [Lethal Hits, BLAST 1, Heavy, Rapid Fire 1]'}
+- {id: hellfire-extremis, name: Hellfire Extremis, converted: true, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.rending],
+  from_11th: '12 A3 S4 AP-1 D1 [Torrent, Ignores Cover, Devastating Wounds, anti-infantry 4+]'}
+- {id: hellstorm-bolt-rifle, name: Hellstorm Bolt Rifle, converted: true, range: 30, S: 5, AP: 3, type: Heavy 2, family: family heavy bolter,
+  from_11th: '30 A2 S5 AP-2 D2 [Lethal Hits, ASSAULT, Heavy]'}
+- id: infernus-heavy-bolter
+  name: Infernus Heavy Bolter
+  converted: true
+  modes:
+  - {name: Bolt, range: 36, S: 4, AP: 4, type: Rapid Fire, family: family boltgun, from_11th: '36 A3 S5 AP-1 D2 [Rapid Fire 2, Heavy, Sustained
+      Hits 1]'}
+  - {name: Infernus, range: Template, S: 4, AP: 4, type: Assault 1, family: family storm bolter, from_11th: '12 A3 S5 AP-1 D1 [BLAST 1, Torrent]'}
+- {id: stalker-bolt-rifle, name: Stalker Bolt Rifle, converted: true, range: 30, S: 5, AP: 3, type: Heavy 2, family: family heavy bolter, from_11th: '30
+    A2 S5 AP-2 D2 [Precision, Heavy, Lethal Hits]'}
+- {id: vigil-spear, name: Vigil Spear, converted: true, range: 24, S: 5, AP: 4, type: Assault 2, from_11th: 24 A2 S5 AP-1 D2}

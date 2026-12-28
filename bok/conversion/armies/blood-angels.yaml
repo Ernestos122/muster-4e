@@ -1,0 +1,27 @@
+# Conversion choices for the Blood Angels (11th edition datasheets with no period entry; plan step E02).
+# tools/convert_modern.py reads this file and the tables in bok/conversion/ to draft
+# factions/blood-angels-11c/. Everything decided by judgement lives here, so a redraft keeps it.
+list: blood-angels-11c
+name: "Blood Angels (converted from 11th edition)"
+family: space-marines
+parent: blood-angels-4e          # Codex Blood Angels 2007: every period unit stays available
+also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
+army_defaults: space-marines
+points_army: space-marines
+faction: SM
+sources: ["Blood Angels"]
+skip_roles: [Aircraft, Titanic, Fortifications]
+
+skip_units:
+  Sanguinary Priest: "period entry in Codex Blood Angels (3rd ed.), list blood-angels; the 2007 codex gives Honour Guard a priest"
+
+period_matches:
+  Blood Angels Captain: company-captain
+  Death Company Captain: company-captain             # with the Death Company upgrade
+  Death Company Captain with Jump Pack: company-captain
+  Blood Angels Chaplain with Jump Pack: chaplain
+  Death Company Dreadnought: furioso-dreadnought     # Death Company Dreadnought upgrade
+  Death Company Marines: death-company
+  Death Company Marines With Jump Packs: death-company
+
+units: {}

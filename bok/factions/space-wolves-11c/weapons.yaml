@@ -1,0 +1,12 @@
+# Space Wolves (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+# Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.
+ranged:
+- {id: foehammer, name: Foehammer, converted: true, range: 9, S: 8, AP: 3, type: Assault 1, from_11th: '9 A1 S10 AP-2 D3 [ASSAULT, ANTI-MONSTER/VEHICLE
+    3+]'}
+- id: helfrost-cannon
+  name: Helfrost Cannon
+  converted: true
+  modes:
+  - {name: Dispersed, range: Template, S: 6, AP: 4, type: Assault 1, from_11th: '12 A3 S6 AP-1 D2 [Torrent]'}
+  - {name: Focused, range: 36, S: 8, AP: 2, type: Heavy 1, from_11th: 36 A1 S10 AP-3 D5}

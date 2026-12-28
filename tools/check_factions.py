@@ -31,15 +31,18 @@ for fd in sorted(glob.glob(B+'factions/*/')):
                 for pu in (yaml.safe_load(open(pf)) or {}).get('units',[]):
                     punits.add(pu['id']); rules|={r['id'] for r in pu.get('unit_rules',[])}
         # grandparents and beyond: their items and rules are also in scope (a supplement of a supplement)
-        anc=((PL('faction.yaml') or {}).get('faction') or {}).get('parent'); seen={parent}
-        while anc and anc not in seen and os.path.isdir(B+'factions/'+anc):
+        # also_uses lists (a converted chapter list borrowing the converted Space Marine units) and their chains too
+        todo=[((PL('faction.yaml') or {}).get('faction') or {}).get('parent')]+list((fac.get('faction') or {}).get('also_uses') or []); seen={parent}
+        while todo:
+            anc=todo.pop(0)
+            if not anc or anc in seen or not os.path.isdir(B+'factions/'+anc): continue
             seen.add(anc); ad=B+'factions/'+anc+'/'; AL=lambda n: yaml.safe_load(open(ad+n)) if os.path.exists(ad+n) else {}
             items|=ids_in(AL('armoury.yaml'))|ids_in(AL('wargear.yaml'))|ids_in(AL('weapons.yaml'))|set((AL('weapons.yaml') or {}).get('twin_linked_variants',[]))
             rules|={r['id'] for r in (AL('faction.yaml') or {}).get('army_rules',[])}|ids_in(AL('traits.yaml'))
             for af in sorted(glob.glob(ad+'units-*.yaml'))+[ad+'transports.yaml']:
                 if os.path.exists(af):
                     for au in (yaml.safe_load(open(af)) or {}).get('units',[]): rules|={r['id'] for r in au.get('unit_rules',[])}
-            anc=((AL('faction.yaml') or {}).get('faction') or {}).get('parent')
+            todo.append(((AL('faction.yaml') or {}).get('faction') or {}).get('parent'))
     units=[]
     for f in sorted(glob.glob(fd+'units-*.yaml'))+[fd+'transports.yaml']:
         if os.path.exists(f): units+=(yaml.safe_load(open(f)) or {}).get('units',[])

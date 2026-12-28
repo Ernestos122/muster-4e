@@ -1,0 +1,87 @@
+# Dark Angels (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: land-speeder-vengeance
+  name: Land Speeder Vengeance
+  slot: Fast Attack
+  unit_type: vehicle
+  vehicle: {points: 115, points_range: [100, 135], front: 12, side: 10, rear: 10, BS: 4, type: [fast, skimmer]}
+  size: {min: 1, max: 1, text: 1 Land Speeder Vengeance model}
+  equipment: [heavy-bolter, plasma-storm-battery]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [heavy-bolter]
+    choices:
+    - {item: assault-cannon, points: 10}
+    points_basis: per_model
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Land Speeder Vengeance, edition: 11, source: Dark Angels, role: Vehicle}
+    method: assembled
+    class: trooper
+    weapon_matches: {Assault Cannon: assault-cannon, Heavy Bolter: heavy-bolter, Plasma Storm Battery: plasma-storm-battery (converted), Armoured Hull: close-combat-weapon}
+    rules_kept: [Deep Strike]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), 'Storm of Vengeance (Once per turn, per unit)']
+    points_11th: {per_model: 160.0, ratio: 0.73}
+    calls: ['hull: T9 W11 -> 12/10/10 (Falcon-class, light battle tanks)']
+- id: ravenwing-black-knights
+  name: Ravenwing Black Knights
+  slot: Fast Attack
+  unit_type: bike
+  profiles:
+  - {name: Ravenwing Huntmaster, points: 28, WS: 4, BS: 4, S: 4, T: 4 (5), W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, invulnerable: 5+, points_range: [
+      24, 33]}
+  - {name: Ravenwing Black Knight, points: 28, WS: 4, BS: 4, S: 4, T: 4 (5), W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, invulnerable: 5+, points_range: [
+      24, 33]}
+  size: {min: 3, max: 6, text: 1 Ravenwing Huntmaster model; 2-5 Ravenwing Black Knight models}
+  equipment: [bolt-pistol, power-weapon, plasma-talon]
+  options:
+  - id: option-1
+    kind: swap
+    who: {per_models: 3, models: 1}
+    gives_up: [plasma-talon]
+    choices:
+    - {item: grenade-launcher, points: 0}
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Ravenwing Black Knights, edition: 11, source: Dark Angels, role: Mounted}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Grenade Launcher: grenade-launcher, Plasma Talon: plasma-talon (converted), Corvus Hammers: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Knights of Caliban]
+    points_11th: {per_model: 28.3, ratio: 1.0}
+    calls: []
+- id: ravenwing-darkshroud
+  name: Ravenwing Darkshroud
+  slot: Fast Attack
+  unit_type: vehicle
+  vehicle: {points: 80, points_range: [70, 90], front: 10, side: 10, rear: 10, BS: 4, type: [fast, skimmer]}
+  size: {min: 1, max: 1, text: 1 Ravenwing Darkshroud model}
+  equipment: [heavy-bolter]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [heavy-bolter]
+    choices:
+    - {item: assault-cannon, points: 10}
+    points_basis: per_model
+  rules: [characters.types]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Ravenwing Darkshroud, edition: 11, source: Dark Angels, role: Vehicle}
+    method: assembled
+    class: trooper
+    weapon_matches: {Assault Cannon: assault-cannon, Heavy Bolter: heavy-bolter, Armoured Hull: close-combat-weapon}
+    rules_kept: [Deep Strike, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Icon of Old Caliban]
+    points_11th: {per_model: 110.0, ratio: 0.73}
+    calls: ['hull: T8 W10 -> 10/10/10 (Land Speeder, Vypers, Ork buggies)']

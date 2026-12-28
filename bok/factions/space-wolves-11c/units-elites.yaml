@@ -1,0 +1,32 @@
+# Space Wolves (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: wulfen-dreadnought
+  name: Wulfen Dreadnought
+  slot: Elites
+  unit_type: vehicle
+  vehicle: {points: 100, points_range: [85, 120], front: 12, side: 12, rear: 10, BS: 4, type: [walker], WS: 4, S: 10, I: 4, A: 4}
+  size: {min: 1, max: 1, text: 1 Wulfen Dreadnought model}
+  equipment: [power-weapon, storm-bolter]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [storm-bolter]
+    choices:
+    - {item: heavy-flamer, points: 5}
+    points_basis: per_model
+  options_11th: ['not parsed: Blizzard Shield']
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Wulfen Dreadnought, edition: 11, source: Space Wolves, role: Walker}
+    method: assembled
+    class: trooper
+    weapon_matches: {Heavy Flamer: heavy-flamer, Storm Bolter: storm-bolter, Great Wolf Claw: power-weapon, Fenrisian Great Axe - Strike: power-weapon,
+      Fenrisian Great Axe - Sweep: power-weapon}
+    rules_kept: []
+    rules_dropped: [Feel No Pain 6+ (4th edition Feel No Pain is a fixed 4+), Curse of the Wulfen (army rule; the period army rules apply), Combat
+        Doctrines (army rule; the period army rules apply), Violent Fury, Bestial Rage, Blizzard Shield]
+    points_11th: {per_model: 140.0, ratio: 0.73}
+    calls: ['hull: T9 W8 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)', 'options not encoded: options_11th lists them (item names
+        only)']

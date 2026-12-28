@@ -1,0 +1,26 @@
+# Conversion choices for the Space Wolves (11th edition datasheets with no period entry; plan step E02).
+# tools/convert_modern.py reads this file and the tables in bok/conversion/ to draft factions/space-wolves-11c/.
+list: space-wolves-11c
+name: "Space Wolves (converted from 11th edition)"
+family: space-marines
+parent: space-wolves            # Codex Space Wolves
+also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
+army_defaults: space-marines
+points_army: space-marines
+faction: SM
+skip_roles: [Aircraft, Titanic, Fortifications]
+sources: ["Space Wolves"]
+
+skip_units:
+  Wulfen: "period entry in Codex Eye of Terror, list thirteenth-company (Wulfen pack)"
+  Wulfen with Storm Shields: "period entry in Codex Eye of Terror, list thirteenth-company (Wulfen pack)"
+  Fenrisian Wolves: "period entry in Codex Eye of Terror, list thirteenth-company (Fenrisian wolf pack)"
+
+period_matches:
+  Blood Claws: blood-claws
+  Grey Hunters: grey-hunters
+  Wolf Guard Terminators: wolf-guard-bodyguard      # Terminator armour from the armoury
+  Wolf Guard Headtakers: wolf-guard-bodyguard
+
+units:
+  Thunderwolf Cavalry: {unit_type: beasts-cavalry, notes: ["Riders on Fenrisian thunderwolves: beasts and cavalry, not bikes."]}

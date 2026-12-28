@@ -1,0 +1,55 @@
+# Deathwatch (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: talonstrike-kill-team
+  name: Talonstrike Kill Team
+  slot: Fast Attack
+  unit_type: jump-infantry
+  profiles:
+  - {name: Kill Team Intercessor with Jump Pack, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [24, 32]}
+  - {name: Kill Team Sergeant with Jump Pack, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [24, 32]}
+  - {name: Kill Team Heavy Intercessor with Jump Pack, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [
+      24, 32]}
+  size: {min: 10, max: 10, text: 1 Kill Team Sergeant with Jump Pack model; 4 Kill Team Heavy Intercessor with Jump Pack models; 5 Kill Team Intercessor
+      with Jump Pack models}
+  equipment: [close-combat-weapon, heavy-bolt-pistol]
+  options:
+  - id: option-1
+    kind: swap
+    who: {named: Kill Team Sergeant with Jump Pack}
+    gives_up: [close-combat-weapon]
+    choices:
+    - {items: [power-fist, power-weapon], points: 40}
+  - id: option-2
+    kind: swap
+    who: {named: Kill Team Sergeant with Jump Pack}
+    gives_up: [heavy-bolt-pistol]
+    choices:
+    - {items: [hand-flamer, plasma-pistol], points: 15}
+  - id: option-3
+    kind: swap
+    who: {per_models: 5, models: 1}
+    gives_up: [heavy-bolt-pistol]
+    choices:
+    - {item: plasma-pistol, points: 15}
+  - id: option-4
+    kind: swap
+    who: any
+    gives_up: [assault-bolters]
+    choices:
+    - {item: plasma-exterminators, points: 0}
+  rules: [usr.and-they-shall-know-no-fear]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Talonstrike Kill Team, edition: 11, source: Deathwatch, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Assault Bolters: assault-bolters, Hand Flamer: hand-flamer, Heavy Bolt Pistol: heavy-bolt-pistol, Plasma Exterminators: plasma-exterminators,
+      Plasma Pistol: plasma-pistol, Ceramite Fists: close-combat-weapon, Chainsword: close-combat-weapon, Power Fist: power-fist, Power Weapon: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Talonstrike Doctrines]
+    points_11th: {per_model: 28.0, ratio: 1.0}
+    calls: ['loadout differs by model: Kill Team Sergeant with Jump Pack: Chainsword, Heavy Bolt Pistol | Kill Team Heavy Intercessor with Jump
+        Pack: Assault Bolters, Ceramite Fists | Kill Team Intercessor with Jump Pack: Chainsword, Heavy Bolt Pistol']

@@ -1,0 +1,49 @@
+# Blood Angels (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: astorath
+  name: Astorath
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: jump-infantry
+  profiles:
+  - {name: Astorath, points: 132, WS: 6, BS: 5, S: 5, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [112, 152]}
+  size: {min: 1, max: 1, text: 1 Astorath model}
+  equipment: [power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Astorath, edition: 11, source: Blood Angels, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {The Executioner's Axe: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Redeemer of the Lost, Mass of Doom]
+    points_11th: {per_model: 90.0, ratio: 1.47}
+    calls: []
+- id: the-sanguinor
+  name: The Sanguinor
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: jump-infantry
+  profiles:
+  - {name: The Sanguinor, points: 162, WS: 6, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [137, 186]}
+  size: {min: 1, max: 1, text: 1 The Sanguinor model}
+  equipment: [power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, usr.counter-attack, characters.types]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: The Sanguinor, edition: 11, source: Blood Angels, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Encarmine Broadsword: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, usr.counter-attack, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Aura of Fervour, 'Miraculous Saviour (Once per battle, per army)']
+    points_11th: {per_model: 110.0, ratio: 1.47}
+    calls: []

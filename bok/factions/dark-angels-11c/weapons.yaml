@@ -1,0 +1,20 @@
+# Dark Angels (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+# Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.
+ranged:
+- id: plasma-storm-battery
+  name: Plasma Storm Battery
+  converted: true
+  modes:
+  - {name: Supercharge, range: 36, S: 8, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot, weapons.twin-linked], family: family
+      plasma cannon, from_11th: '36 AD3+3 S10 AP-3 D3 [Hazardous, BLAST 1, Twin-linked]'}
+  - {name: Standard, range: 36, S: 8, AP: 2, type: Heavy 1, traits: [weapons.blast, weapons.gets-hot, weapons.twin-linked], family: family plasma
+      cannon, from_11th: '36 AD3+3 S9 AP-2 D2 [Twin-linked, BLAST 1]'}
+- id: plasma-talon
+  name: Plasma Talon
+  converted: true
+  modes:
+  - {name: Standard, range: 18, S: 7, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot], family: family plasma gun, from_11th: '18 A2 S7 AP-2
+      D1 [Rapid Fire 1]'}
+  - {name: Supercharge, range: 18, S: 8, AP: 2, type: Rapid Fire, traits: [weapons.gets-hot], family: family plasma gun, from_11th: '18 A2 S8
+      AP-3 D2 [Rapid Fire 1, Hazardous]'}

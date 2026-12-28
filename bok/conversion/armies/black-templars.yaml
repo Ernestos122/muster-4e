@@ -1,0 +1,22 @@
+# Conversion choices for the Black Templars (11th edition datasheets with no period entry; plan step E02).
+# tools/convert_modern.py reads this file and the tables in bok/conversion/ to draft factions/black-templars-11c/.
+list: black-templars-11c
+name: "Black Templars (converted from 11th edition)"
+family: space-marines
+parent: black-templars-4e       # Codex Black Templars 4th ed.
+also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
+army_defaults: space-marines
+points_army: space-marines
+faction: SM
+skip_roles: [Aircraft, Titanic, Fortifications]
+sources: ["Black Templars"]
+
+skip_units: {}
+
+period_matches:
+  Marshal: commander
+  Castellan: commander
+  Crusade Ancient: command-squad                    # standard bearer
+  Execrator: chaplain
+
+units: {}

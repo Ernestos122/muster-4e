@@ -1,0 +1,233 @@
+# Deathwatch (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: deathwatch-terminator-squad
+  name: Deathwatch Terminator Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Deathwatch Terminator, points: 38, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 2+, invulnerable: 4+, points_range: [32,
+      44]}
+  - {name: Deathwatch Terminator Sergeant, points: 38, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 2+, invulnerable: 4+, points_range: [
+      32, 44]}
+  size: {min: 5, max: 10, text: 1 Deathwatch Terminator Sergeant model; 4-9 Deathwatch Terminator models}
+  equipment: [power-fist, storm-bolter]
+  options:
+  - id: option-1
+    kind: swap
+    who: any
+    gives_up: [power-fist, storm-bolter]
+    choices:
+    - {items: [storm-bolter, chainfist, storm-bolter, power-weapon, thunder-hammer, storm-shield, lightning-claw], points: 80}
+  - id: option-2
+    kind: swap
+    who: {named: Deathwatch Terminator}
+    gives_up: [storm-bolter]
+    choices:
+    - {items: [assault-cannon, cyclone-missile-launcher, storm-bolter, heavy-flamer, plasma-cannon], points: 85}
+  rules: [usr.and-they-shall-know-no-fear]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Deathwatch Terminator Squad, edition: 11, source: Deathwatch, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Assault Cannon: assault-cannon, Cyclone Missile Launcher: cyclone-missile-launcher, Heavy Flamer: heavy-flamer, Plasma Cannon: plasma-cannon,
+      Storm Bolter: storm-bolter, Chainfist - Hunter: chainfist, Chainfist - Standard: chainfist, Power Fist: power-fist, Power Weapon: power-weapon,
+      Thunder Hammer: thunder-hammer, Twin Lightning Claws: lightning-claw}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Terminatus Assault, Teleport Homer, Storm Shield]
+    points_11th: {per_model: 38.0, ratio: 1.0}
+    calls: []
+- id: fortis-kill-team
+  name: Fortis Kill Team
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: 'Kill Team Intercessor with Pyreblaster, Bolt Pistol and Knives and Fists', points: 21, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1,
+    Ld: 8, Sv: 3+, points_range: [18, 24]}
+  - {name: Kill Team Sergeant, points: 21, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [18, 24]}
+  - {name: 'Deathwatch Intercessor with Plasma Incinerator, Bolt Pistol and Knives and Fists', points: 21, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4,
+    A: 1, Ld: 8, Sv: 3+, points_range: [18, 24]}
+  - {name: 'Kill Team Intercessor with Deathwatch Bolt Rifle, Bolt Pistol and Knives and Fists', points: 21, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4,
+    A: 1, Ld: 8, Sv: 3+, points_range: [18, 24]}
+  - {name: Kill Team Intercessor with Heavy Bolt Pistol and Chainsword, points: 21, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+,
+    points_range: [18, 24]}
+  - {name: 'Kill Team Intercessor with Castellan Launcher, Superfrag Rocket Launcher and Knives and Fists', points: 21, WS: 4, BS: 4, S: 4, T: 4,
+    W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [18, 24]}
+  size: {min: 10, max: 10, text: '1 Kill Team Intercessor with Castellan Launcher, Superfrag Rocket Launcher and Knives and Fists model; 1 Kill
+      Team Sergeant model; 2 Deathwatch Intercessor with Plasma Incinerator, Bolt Pistol and Knives and Fists models; 2 Kill Team Intercessor
+      with Deathwatch Bolt Rifle, Bolt Pistol and Knives and Fists models; 2 Kill Team Intercessor with Heavy Bolt Pistol and Chainsword models;
+      2 Kill Team Intercessor with Pyreblaster, Bolt Pistol and Knives and Fists models'}
+  equipment: [bolt-pistol, close-combat-weapon, pyreblaster]
+  options:
+  - id: option-1
+    kind: swap
+    who: {named: Kill Team Sergeant}
+    gives_up: [close-combat-weapon]
+    choices:
+    - {items: [close-combat-weapon, power-fist, power-weapon, thunder-hammer], points: 70}
+  - id: option-2
+    kind: swap
+    who: {named: Kill Team Sergeant}
+    gives_up: [deathwatch-bolt-rifle]
+    choices:
+    - {items: [close-combat-weapon, hand-flamer, plasma-pistol, power-weapon], points: 20}
+  - id: option-3
+    kind: swap
+    who: {named: 'Deathwatch Intercessor with Plasma Incinerator, Bolt Pistol and Knives and Fist'}
+    gives_up: [bolt-pistol]
+    choices:
+    - {item: plasma-pistol, points: 15}
+  - id: option-4
+    kind: swap
+    who: {named: 'Kill Team Intercessor with Castellan Launcher, Superfrag Rocket Launcher and Knives and Fist'}
+    gives_up: [superfrag-rocket-launcher]
+    choices:
+    - {item: superkrak-rocket-launcher, points: 0}
+  - id: option-5
+    kind: swap
+    who: {named: 'Kill Team Intercessor with Castellan Launcher, Superfrag Rocket Launcher and Knives and Fist'}
+    gives_up: [superfrag-rocket-launcher]
+    choices:
+    - {item: vengor-launcher, points: 0}
+  options_11th: ['per 5: model equipped with a Deathwatch Bolt Rifle: + Astartes Grenade Launcher']
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Fortis Kill Team, edition: 11, source: Deathwatch, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches:
+      Bolt Pistol: bolt-pistol
+      Castellan Launcher: castellan-launcher
+      Deathwatch Bolt Rifle: deathwatch-bolt-rifle (converted)
+      Grenade Launcher: grenade-launcher
+      Hand Flamer: hand-flamer
+      Heavy Bolt Pistol: heavy-bolt-pistol
+      Plasma Incinerator: plasma-incinerator
+      Plasma Pistol: plasma-pistol
+      Pyreblaster: pyreblaster
+      Superfrag Rocket Launcher: superfrag-rocket-launcher
+      Superkrak Rocket Launcher: superkrak-rocket-launcher
+      Vengor Launcher: vengor-launcher
+      Chainsword: close-combat-weapon
+      Knives and Fists: close-combat-weapon
+      Power Fist: power-fist
+      Power Weapon: power-weapon
+      Thunder Hammer: thunder-hammer
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Fortis Doctrines]
+    points_11th: {per_model: 21.0, ratio: 1.0}
+    calls: ['loadout differs by model: Kill Team Intercessor with Castellan Launcher, Superfrag Rocket Launcher and Knives and Fists: Castellan
+        Launcher, Knives and Fists, Superfrag Rocket Launcher | Kill Team Sergeant: Bolt Pistol, Deathwatch Bolt Rifle, Knives and Fists | Deathwatch
+        Intercessor with Plasma Incinerator, Bolt Pistol and Knives and Fists: Bolt Pistol, Knives and Fists, Plasma Incinerator | Kill Team Intercessor
+        with Deathwatch Bolt Rifle, Bolt Pistol and Knives and Fists: Bolt Pistol, Deathwatch Bolt Rifle, Knives and Fists | Kill Team Intercessor
+        with Heavy Bolt Pistol and Chainsword: Chainsword, Heavy Bolt Pistol | Kill Team Intercessor with Pyreblaster, Bolt Pistol and Knives
+        and Fists: Bolt Pistol, Knives and Fists, Pyreblaster', 'options not encoded: options_11th lists them (item names only)']
+- id: indomitor-kill-team
+  name: Indomitor Kill Team
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Kill Team Heavy Intercessor with Deathwatch Heavy Bolt Rifle and Ceramite Fists., points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4,
+    A: 1, Ld: 8, Sv: 3+, points_range: [24, 32]}
+  - {name: Kill Team Heavy Intercessor with Flamestorm Gauntlets and Twin Power Fists, points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1,
+    Ld: 8, Sv: 3+, points_range: [24, 32]}
+  - {name: 'Kill Team Heavy Intercessor with Melta Rifle, Bolt Pistol and Ceramite Fists', points: 28, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1,
+    Ld: 8, Sv: 3+, points_range: [24, 32]}
+  size: {min: 10, max: 10, text: '3 Kill Team Heavy Intercessor with Flamestorm Gauntlets and Twin Power Fists models; 3 Kill Team Heavy Intercessor
+      with Melta Rifle, Bolt Pistol and Ceramite Fists models; 4 Kill Team Heavy Intercessor with Deathwatch Heavy Bolt Rifle and Ceramite Fists
+      models'}
+  equipment: [close-combat-weapon, deathwatch-heavy-bolt-rifle]
+  options:
+  - id: option-1
+    kind: swap
+    who: {per_models: 5, models: 1}
+    gives_up: [deathwatch-heavy-bolt-rifle]
+    choices:
+    - {item: deathwatch-heavy-bolter, points: 0}
+  - id: option-2
+    kind: swap
+    who: any
+    gives_up: [flamestorm-gauntlets]
+    choices:
+    - {items: [auto-boltstorm-gauntlets, fragstorm-grenade-launcher], points: 0}
+  - id: option-3
+    kind: swap
+    who: {named: 'Kill Team Heavy Intercessor with Melta Rifle, Bolt Pistol and Ceramite Fist'}
+    gives_up: [melta-rifle]
+    choices:
+    - {item: multi-melta, points: 15}
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Indomitor Kill Team, edition: 11, source: Deathwatch, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Auto Boltstorm Gauntlets: auto-boltstorm-gauntlets, Bolt Pistol: bolt-pistol, Deathwatch Heavy Bolt Rifle: deathwatch-heavy-bolt-rifle
+        (converted), Deathwatch Heavy Bolter: deathwatch-heavy-bolter (converted), Flamestorm Gauntlets: flamestorm-gauntlets, Fragstorm Grenade Launcher: fragstorm-grenade-launcher,
+      Melta Rifle: melta-rifle, Multi-melta: multi-melta, Ceramite Fists: close-combat-weapon, Twin Power Fists: power-fist}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Indomitor Doctrines]
+    points_11th: {per_model: 28.0, ratio: 1.0}
+    calls: ['loadout differs by model: Kill Team Heavy Intercessor with Flamestorm Gauntlets and Twin Power Fists: Flamestorm Gauntlets, Twin
+        Power Fists | Kill Team Heavy Intercessor with Melta Rifle, Bolt Pistol and Ceramite Fists: Bolt Pistol, Ceramite Fists, Melta Rifle |
+        Kill Team Heavy Intercessor with Deathwatch Heavy Bolt Rifle and Ceramite Fists: Ceramite Fists, Deathwatch Heavy Bolt Rifle']
+- id: spectrus-kill-team
+  name: Spectrus Kill Team
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: 'Kill Team Infiltrator with Deathwatch Occulus Bolt Carbine, Bolt Pistol and Paired Combat Blades', points: 18, WS: 4, BS: 4, S: 4,
+    T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [16, 21]}
+  - {name: 'Kill Team Infiltrator with Bolt Sniper Rifle, Bolt Pistol and Ceramite Fists', points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1,
+    Ld: 8, Sv: 3+, points_range: [16, 21]}
+  - {name: 'Kill Team Infiltrator with Deathwatch Marksman Bolt Carbine, Bolt Pistol and Ceramite Fists', points: 18, WS: 4, BS: 4, S: 4, T: 4,
+    W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [16, 21]}
+  - {name: Kill Team Infiltrator with Special-issue Bolt Pistol and Combat Knife, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8,
+    Sv: 3+, points_range: [16, 21]}
+  size: {min: 10, max: 10, text: '2 Kill Team Infiltrator with Bolt Sniper Rifle, Bolt Pistol and Ceramite Fists models; 2 Kill Team Infiltrator
+      with Deathwatch Occulus Bolt Carbine, Bolt Pistol and Paired Combat Blades models; 2 Kill Team Infiltrator with Special-issue Bolt Pistol
+      and Combat Knife models; 4 Kill Team Infiltrator with Deathwatch Marksman Bolt Carbine, Bolt Pistol and Ceramite Fists models'}
+  equipment: [bolt-pistol, close-combat-weapon, deathwatch-marksman-bolt-carbine]
+  options:
+  - id: option-1
+    kind: swap
+    who: any
+    gives_up: [bolt-sniper-rifle]
+    choices:
+    - {item: las-fusil, points: 0}
+  - id: option-2
+    kind: swap
+    who: any
+    gives_up: [bolt-sniper-rifle]
+    choices:
+    - {item: instigator-bolt-carbine, points: 0}
+  - id: option-3
+    kind: swap
+    who: any
+    gives_up: [close-combat-weapon]
+    choices:
+    - {items: [deathwatch-bolt-carbine, close-combat-weapon], points: 0}
+  options_11th: ['Kill Team Infiltrator with Deathwatch Marksman Bolt Carbine, Bolt Pistol and Ceramite Fist: Deathwatch Marksman Bolt Carbine
+      -> Helix Gauntlet']
+  rules: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.scouts]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Spectrus Kill Team, edition: 11, source: Deathwatch, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Bolt Sniper Rifle: bolt-sniper-rifle, Deathwatch Bolt Carbine: deathwatch-bolt-carbine (converted),
+      Deathwatch Marksman Bolt Carbine: deathwatch-marksman-bolt-carbine (converted), Deathwatch Occulus Bolt Carbine: deathwatch-occulus-bolt-carbine
+        (converted), Instigator Bolt Carbine: instigator-bolt-carbine, Las Fusil: las-fusil, Special-issue Bolt Pistol: special-issue-bolt-pistol,
+      Ceramite Fists: close-combat-weapon, Combat Knife: close-combat-weapon, Paired Combat Blades: close-combat-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, usr.infiltrate, usr.scouts]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Spectrus Doctrines, Helix Gauntlet, Helix Gauntlet]
+    points_11th: {per_model: 18.5, ratio: 1.0}
+    calls: ['loadout differs by model: Kill Team Infiltrator with Bolt Sniper Rifle, Bolt Pistol and Ceramite Fists: Bolt Pistol, Bolt Sniper
+        Rifle, Ceramite Fists | Kill Team Infiltrator with Deathwatch Occulus Bolt Carbine, Bolt Pistol and Paired Combat Blades: Bolt Pistol,
+        Deathwatch Occulus Bolt Carbine, Paired Combat Blades | Kill Team Infiltrator with Special-issue Bolt Pistol and Combat Knife: Combat
+        Knife, Special-issue Bolt Pistol | Kill Team Infiltrator with Deathwatch Marksman Bolt Carbine, Bolt Pistol and Ceramite Fists: Bolt Pistol,
+        Ceramite Fists, Deathwatch Marksman Bolt Carbine', 'options not encoded: options_11th lists them (item names only)']

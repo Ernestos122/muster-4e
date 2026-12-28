@@ -131,6 +131,16 @@ def inherit(u, base, log):
 
 BUILT={}
 def build_list(lid):
+    """build_one, plus the own units of each also_uses list (a converted chapter list borrows the converted Space Marine units)"""
+    if lid in BUILT: return BUILT[lid]
+    army=build_one(lid)
+    for x in army['faction'].get('also_uses') or []:
+        X=build_list(x); xown={u['id'] for u in own(x)['units']}; have={u['id'] for u in army['units']}
+        army['units']+=[dict(u,from_parent=X['faction'].get('name',x)) for u in X['units'] if u['id'] in xown and u['id'] not in have]
+        army['weapons']={**X['weapons'],**army['weapons']}; army['items']={**X['items'],**army['items']}
+        army['pool']={**{u['id']:u for u in X['units'] if u['id'] in xown},**army['pool']}
+    BUILT[lid]=army; return army
+def build_one(lid):
     """the full list as a player uses it: its own entries laid over its parent's, all the way up"""
     if lid in BUILT: return BUILT[lid]
     me=own(lid); fa=me['faction']; par=fa.get('parent'); log=[]

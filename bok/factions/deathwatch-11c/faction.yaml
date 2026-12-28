@@ -1,0 +1,16 @@
+# Deathwatch (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+faction:
+  id: deathwatch-11c
+  name: Deathwatch (converted from 11th edition)
+  kind: converted
+  family: space-marines
+  source_label: Converted from 11th edition
+  parent: deathwatch-ca2003
+  also_uses: [space-marines-11c]
+  source: {book: wahapedia-11e}
+  status: draft
+list_changes: {uses_parent_units: all}
+army_rules: []
+not_converted: ['Corvus Blackstar (an aircraft (its 11th role is not Aircraft, so skip_roles misses it))', Deathwatch Veterans (uses period entry
+    deathwatch-kill-team)]

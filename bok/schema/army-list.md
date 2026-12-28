@@ -84,6 +84,10 @@ no entry; modified ones are `{id, inherits: <parent unit id>, changes: {...}}`;
 new units are full entries. `parent_mismatches` lists references that do not line
 up with the parent list in the BOK.
 
+A converted list may also set `also_uses: [<list-id>]`: the builder adds that list's own
+units, weapons and items (not its parent's). The converted chapter lists use it to borrow the
+converted Space Marine units (`space-marines-11c`) while sitting over their own period codex.
+
 ## Versions and titles
 
 - `name` is the unit's printed name and stays the same across lists; `id` is stable within a list.

@@ -1,0 +1,19 @@
+# Conversion choices for the Dark Angels (11th edition datasheets with no period entry; plan step E02).
+# tools/convert_modern.py reads this file and the tables in bok/conversion/ to draft factions/dark-angels-11c/.
+list: dark-angels-11c
+name: "Dark Angels (converted from 11th edition)"
+family: space-marines
+parent: dark-angels-4e          # Codex Dark Angels 4th ed.
+also_uses: [space-marines-11c]   # the converted Primaris units, as in 11th the chapter uses the Space Marine datasheets
+army_defaults: space-marines
+points_army: space-marines
+faction: SM
+skip_roles: [Aircraft, Titanic, Fortifications]
+sources: ["Dark Angels"]
+
+skip_units:
+  Lion El’jonson: "a Primarch: no 4th edition scale for him"
+
+period_matches: {}
+
+units: {}

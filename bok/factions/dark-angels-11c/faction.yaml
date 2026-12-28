@@ -1,0 +1,17 @@
+# Dark Angels (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+faction:
+  id: dark-angels-11c
+  name: Dark Angels (converted from 11th edition)
+  kind: converted
+  family: space-marines
+  source_label: Converted from 11th edition
+  parent: dark-angels-4e
+  also_uses: [space-marines-11c]
+  source: {book: wahapedia-11e}
+  status: draft
+list_changes: {uses_parent_units: all}
+army_rules: []
+not_converted: [Asmodai (same name in a period list), Azrael (same name in a period list), Belial (same name in a period list), Deathwing Terminator
+    Squad (same name in a period list), Ezekiel (same name in a period list), 'Lion El’jonson (a Primarch: no 4th edition scale for him)', 'Nephilim
+    Jetfighter (Aircraft: out of scope)', 'Ravenwing Dark Talon (Aircraft: out of scope)', Sammael (same name in a period list)]

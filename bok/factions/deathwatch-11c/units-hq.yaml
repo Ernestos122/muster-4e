@@ -1,0 +1,46 @@
+# Deathwatch (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: watch-captain-artemis
+  name: Watch Captain Artemis
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Watch Captain Artemis, points: 110, WS: 6, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [94,
+      127]}
+  size: {min: 1, max: 1, text: 1 Watch Captain Artemis model}
+  equipment: [hellfire-extremis, power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Watch Captain Artemis, edition: 11, source: Deathwatch, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Hellfire Extremis: hellfire-extremis (converted), Master-crafted Power Weapon: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Feel No Pain 6+ (4th edition Feel No Pain is a fixed 4+), Combat Doctrines (army rule; the period army rules apply), Transhuman
+        Strategist (army rule; the period army rules apply), 'Unstoppable Champion (Once per battle, per army)', Tactical Instinct]
+    points_11th: {per_model: 75.0, ratio: 1.47}
+    calls: []
+- id: watch-master
+  name: Watch Master
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Watch Master, points: 115, WS: 5, BS: 5, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [98, 132]}
+  size: {min: 1, max: 1, text: 1 Watch Master model}
+  equipment: [power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Watch Master, edition: 11, source: Deathwatch, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Vigil Spear: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Transhuman Strategist (army rule; the period army rules apply), Combat Doctrines (army rule; the period army rules apply),
+      Strategic Knowledge, Watch Master, Purgatus Quarry]
+    points_11th: {per_model: 105.0, ratio: 1.47}
+    calls: ['default 154 outside the class range [45, 115]: moved to its edge (points.yaml class_limits)']

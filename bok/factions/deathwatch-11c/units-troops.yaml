@@ -1,0 +1,61 @@
+# Deathwatch (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: decimus-kill-team
+  name: Decimus Kill Team
+  slot: Troops
+  unit_type: infantry
+  profiles:
+  - {name: Gravis Veteran, points: 22, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [19, 25]}
+  - {name: 'Deathwatch Veteran with Stalker Bolt Rifle, Bolt Pistol and Knives and Fists', points: 22, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1,
+    Ld: 8, Sv: 3+, points_range: [19, 25]}
+  - {name: Kill Team Sergeant, points: 22, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [19, 25]}
+  - {name: Deathwatch Veteran with Xenophase Blade and Special-issue Bolt Pistol, points: 22, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8,
+    Sv: 3+, points_range: [19, 25]}
+  - {name: 'Deathwatch Veteran with Deathwatch Marksman Bolt Carbine, Special-issue Bolt Pistol and Knives and Fists', points: 22, WS: 4, BS: 4,
+    S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [19, 25]}
+  - {name: Deathwatch Veteran with Heavy Thunder Hammer and Bolt Pistol, points: 22, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+,
+    points_range: [19, 25]}
+  size: {min: 6, max: 10, text: '1 Deathwatch Veteran with Xenophase Blade and Special-issue Bolt Pistol model; 1 Kill Team Sergeant model; 1-2
+      Deathwatch Veteran with Deathwatch Marksman Bolt Carbine, Special-issue Bolt Pistol and Knives and Fists models; 1-2 Deathwatch Veteran
+      with Heavy Thunder Hammer and Bolt Pistol models; 1-2 Deathwatch Veteran with Stalker Bolt Rifle, Bolt Pistol and Knives and Fists models;
+      1-2 Gravis Veteran models'}
+  equipment: [bolt-pistol, infernus-heavy-bolter, close-combat-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: {per_models: 5, models: 1}
+    gives_up: [infernus-heavy-bolter]
+    choices:
+    - {items: [frag-cannon, hellstorm-bolt-rifle, grenade-launcher], points: 20}
+  - id: option-2
+    kind: swap
+    who: {per_models: 5, models: 1}
+    gives_up: [thunder-hammer]
+    choices:
+    - {items: [power-weapon, storm-shield], points: 0}
+  - id: option-3
+    kind: swap
+    who: {per_models: 5, models: 1}
+    gives_up: [stalker-bolt-rifle]
+    choices:
+    - {item: plasma-incinerator, points: 0}
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Decimus Kill Team, edition: 11, source: Deathwatch, role: Battleline}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt Pistol: bolt-pistol, Deathwatch Marksman Bolt Carbine: deathwatch-marksman-bolt-carbine (converted), Frag Cannon: frag-cannon
+        (converted), Grenade Launcher: grenade-launcher, Hellstorm Bolt Rifle: hellstorm-bolt-rifle (converted), Infernus Heavy Bolter: infernus-heavy-bolter
+        (converted), Plasma Incinerator: plasma-incinerator, Plasma Pistol: plasma-pistol, Special-issue Bolt Pistol: special-issue-bolt-pistol,
+      Stalker Bolt Rifle: stalker-bolt-rifle (converted), Heavy Thunder Hammer: thunder-hammer, Knives and Fists: close-combat-weapon, Power Weapon: power-weapon,
+      Xenophase Blade: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Death to the Alien, Storm Shield]
+    points_11th: {per_model: 22.0, ratio: 1.0}
+    calls: ['loadout differs by model: Deathwatch Veteran with Xenophase Blade and Special-issue Bolt Pistol: Special-issue Bolt Pistol, Xenophase
+        Blade | Kill Team Sergeant: Plasma Pistol, Power Weapon | Deathwatch Veteran with Deathwatch Marksman Bolt Carbine, Special-issue Bolt
+        Pistol and Knives and Fists: Deathwatch Marksman Bolt Carbine, Knives and Fists, Special-issue Bolt Pistol | Deathwatch Veteran with Heavy
+        Thunder Hammer and Bolt Pistol: Bolt Pistol, Heavy Thunder Hammer | Deathwatch Veteran with Stalker Bolt Rifle, Bolt Pistol and Knives
+        and Fists: Bolt Pistol, Knives and Fists, Stalker Bolt Rifle | Gravis Veteran: Bolt Pistol, Infernus Heavy Bolter, Knives and Fists']

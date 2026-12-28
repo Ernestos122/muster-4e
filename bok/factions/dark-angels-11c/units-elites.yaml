@@ -1,0 +1,60 @@
+# Dark Angels (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: deathwing-knights
+  name: Deathwing Knights
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Deathwing Knights, points: 51, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 2+, invulnerable: 4+, points_range: [43, 59]}
+  - {name: Knight Master, points: 51, WS: 5, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 2+, invulnerable: 4+, points_range: [43, 59]}
+  size: {min: 5, max: 5, text: 1 Knight Master model; 4 Deathwing Knights models}
+  equipment: [power-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: {named: Knight Master}
+    gives_up: [power-weapon]
+    choices:
+    - {item: power-weapon, points: 0}
+  - id: option-2
+    kind: swap
+    who: {named: All Deathwing Knight models in this unit}
+    gives_up: [power-weapon]
+    choices:
+    - {item: power-weapon, points: 0}
+  options_11th: ['unit: + Watcher in the Dark']
+  rules: [usr.and-they-shall-know-no-fear]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Deathwing Knights, edition: 11, source: Dark Angels, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Great Weapon of the Unforgiven: power-weapon, Mace of Absolution: power-weapon, Power Weapon: power-weapon, Relic Weapon: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Inner Circle, 'Teleport Homer (Once per battle, per unit)', Watcher
+        in the Dark]
+    points_11th: {per_model: 51.0, ratio: 1.0}
+    calls: ['loadout differs by model: Knight Master: Great Weapon of the Unforgiven | Deathwing Knights: Mace of Absolution', 'options not encoded:
+        options_11th lists them (item names only)']
+- id: inner-circle-companions
+  name: Inner Circle Companions
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Inner Circle Companions, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 8, Sv: 3+, points_range: [26, 34]}
+  size: {min: 3, max: 6, text: 3-6 Inner Circle Companions models}
+  equipment: [power-weapon, heavy-bolt-pistol]
+  rules: [usr.and-they-shall-know-no-fear]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Inner Circle Companions, edition: 11, source: Dark Angels, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Heavy Bolt Pistol: heavy-bolt-pistol, Calibanite Greatsword - Sweep: power-weapon, Calibanite Greatsword - Strike: power-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Braziers of Judgement, Emnity for the Unworthy]
+    points_11th: {per_model: 30.0, ratio: 1.0}
+    calls: []

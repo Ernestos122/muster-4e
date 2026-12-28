@@ -1,0 +1,21 @@
+# Space Wolves (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+faction:
+  id: space-wolves-11c
+  name: Space Wolves (converted from 11th edition)
+  kind: converted
+  family: space-marines
+  source_label: Converted from 11th edition
+  parent: space-wolves
+  also_uses: [space-marines-11c]
+  source: {book: wahapedia-11e}
+  status: draft
+list_changes: {uses_parent_units: all}
+army_rules: []
+not_converted: [Blood Claws (uses period entry blood-claws), 'Fenrisian Wolves (period entry in Codex Eye of Terror, list thirteenth-company (Fenrisian
+    wolf pack))', Grey Hunters (uses period entry grey-hunters), Iron Priest (same name in a period list), Logan Grimnar (same name in a period
+    list), Ragnar Blackmane (same name in a period list), Ulrik The Slayer (same name in a period list), Venerable Dreadnought (same name in a
+    period list), Wolf Guard Battle Leader (same name in a period list), Wolf Guard Headtakers (uses period entry wolf-guard-bodyguard), Wolf
+    Guard Terminators (uses period entry wolf-guard-bodyguard), Wolf Priest (same name in a period list), Wolf Scouts (same name in a period list),
+  'Wulfen (period entry in Codex Eye of Terror, list thirteenth-company (Wulfen pack))', 'Wulfen with Storm Shields (period entry in Codex Eye
+    of Terror, list thirteenth-company (Wulfen pack))']

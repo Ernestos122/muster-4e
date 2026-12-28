@@ -1,0 +1,19 @@
+# Black Templars (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+faction:
+  id: black-templars-11c
+  name: Black Templars (converted from 11th edition)
+  kind: converted
+  family: space-marines
+  source_label: Converted from 11th edition
+  parent: black-templars-4e
+  also_uses: [space-marines-11c]
+  source: {book: wahapedia-11e}
+  status: draft
+list_changes: {uses_parent_units: all}
+army_rules: []
+not_converted: [Castellan (uses period entry commander), Chaplain Grimaldus (same name in a period list), Crusade Ancient (uses period entry command-squad),
+  Crusader Squad (same name in a period list), Emperor’s Champion (same name in a period list), Execrator (uses period entry chaplain), Gladiator
+    Lancer (converted in space-marines-11c), Gladiator Reaper (converted in space-marines-11c), Gladiator Valiant (converted in space-marines-11c),
+  High Marshal Helbrecht (same name in a period list), Impulsor (converted in space-marines-11c), Marshal (uses period entry commander), Repulsor
+    (converted in space-marines-11c), Repulsor Executioner (converted in space-marines-11c), Sword Brethren Squad (same name in a period list)]

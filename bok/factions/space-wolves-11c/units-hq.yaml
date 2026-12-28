@@ -1,0 +1,97 @@
+# Space Wolves (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: arjac-rockfist
+  name: Arjac Rockfist
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Arjac Rockfist, points: 154, WS: 6, BS: 5, S: 6, T: 4, W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, invulnerable: 4+, points_range: [131, 178]}
+  size: {min: 1, max: 1, text: 1 Arjac Rockfist model}
+  equipment: [power-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Arjac Rockfist, edition: 11, source: Space Wolves, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Foehammer: power-weapon}
+    rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear, characters.types]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Champion of the Kingsguard, Anvil of Endurance]
+    points_11th: {per_model: 105.0, ratio: 1.47}
+    calls: []
+- id: bjorn-the-fell-handed
+  name: Bjorn The Fell-handed
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: vehicle
+  vehicle: {points: 115, points_range: [100, 135], front: 12, side: 12, rear: 10, BS: 5, type: [walker], WS: 5, S: 10, I: 4, A: 3}
+  size: {min: 1, max: 1, text: 1 Bjorn the Fell-handed model}
+  equipment: [assault-cannon, heavy-flamer, power-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [assault-cannon]
+    choices:
+    - {items: [helfrost-cannon, multi-melta], points: 5}
+    points_basis: per_model
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Bjorn The Fell-handed, edition: 11, source: Space Wolves, role: Vehicle Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Assault Cannon: assault-cannon, Heavy Flamer: heavy-flamer, Helfrost Cannon: helfrost-cannon (converted), Multi-melta: multi-melta,
+      Trueclaw: power-weapon}
+    rules_kept: []
+    rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Combat Doctrines (army rule; the period army rules apply), Legendary
+        Tenacity, 'Ancient Tactician (Once per turn, per army)']
+    points_11th: {per_model: 160.0, ratio: 0.73}
+    calls: ['hull: T10 W8 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)']
+- id: murderfang
+  name: Murderfang
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: vehicle
+  vehicle: {points: 110, points_range: [95, 125], front: 12, side: 12, rear: 10, BS: 4, type: [walker], WS: 4, S: 10, I: 4, A: 4}
+  size: {min: 1, max: 1, text: 1 Murderfang model}
+  equipment: [heavy-flamer, power-weapon, storm-bolter]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Murderfang, edition: 11, source: Space Wolves, role: Vehicle Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Heavy Flamer: heavy-flamer, Storm Bolter: storm-bolter, Murderclaws: power-weapon}
+    rules_kept: []
+    rules_dropped: [Feel No Pain 6+ (4th edition Feel No Pain is a fixed 4+), Combat Doctrines (army rule; the period army rules apply), Curse
+        of the Wulfen (army rule; the period army rules apply), Murder-maker, Bestial Fury]
+    points_11th: {per_model: 150.0, ratio: 0.73}
+    calls: ['hull: T9 W8 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)']
+- id: njal-stormcaller
+  name: Njal Stormcaller
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Njal Stormcaller, points: 147, WS: 5, BS: 4, S: 5, T: 4, W: 2, I: 5, A: 3, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [125, 169]}
+  size: {min: 1, max: 1, text: 1 Njal Stormcaller model}
+  equipment: [bolt-pistol, force-weapon]
+  rules: [usr.and-they-shall-know-no-fear, characters.types, characters.psychic-powers]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Njal Stormcaller, edition: 11, source: Space Wolves, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt Pistol: bolt-pistol, Staff of the Stormcaller: force-weapon}
+    rules_kept: [usr.and-they-shall-know-no-fear, characters.types, characters.psychic-powers]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Wind Walker (Psychic), High Rune Priest (psyker level 3)]
+    points_11th: {per_model: 100.0, ratio: 1.47}
+    calls: ['psychic attack Living Lightning - Focused Witchfire, Living Lightning - Witchfire: use a power from the army''s psychic list', 'item
+        ''Living Lightning'' has no period item: not encoded', 'psyker: one or two powers from the Codex Space Marines psychic list']
