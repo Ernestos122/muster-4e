@@ -42,6 +42,7 @@ A period army list for play under the 4th edition rules. Source: codex-armageddo
 ### Chaplain Xavier (Codex Armageddon) (p. 25)
 
 - He wears the army's one Salamander Mantle, so no other model may buy it.
+- The Chapter Approved correction to Codex Space Marines (2003 p. 88) gives the parent entry the same mantle at the same 200 points. Here it is this list's Salamander Mantle item, so the parent's copy of the rule is removed.
 - Still a special character - used exactly as printed and only with the opponent's agreement (parent rule sm3.special-characters).
 - The book does not say whether his Initiative drops for Sturdy. The rule covers "all Salamanders" except Dreadnoughts, so it is applied.
 - Profile, wargear and Vulkan's Sigil are otherwise as Codex Space Marines p. 40.

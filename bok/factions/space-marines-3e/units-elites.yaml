@@ -37,7 +37,7 @@ units:
     size: {min: 5, max: 10, text: "Sergeant and 4-9 Terminators"}
     equipment: [terminator-armour]
     equipment_exceptions:
-      - {who: Sergeant, equipment: [terminator-armour, storm-bolter, power-weapon], unclear: true, note: "The Weapons line gives the Sergeant a storm bolter and power sword, then says all models carry lightning claws or a thunder hammer and storm shield. Reading used: the Sergeant has the storm bolter and power sword; the other models choose claws or hammer and shield."}
+      - {who: Sergeant, equipment: [terminator-armour, storm-bolter, power-weapon], note: "Chapter Approved 2003 correction (p. 89, reprinted 2004): the Sergeant has a storm bolter and power sword; the other models have lightning claws or a thunder hammer and storm shield. The codex as printed says 'all models' carry claws or hammer and shield, which contradicted the Sergeant's weapons."}
     options:
       - {id: weapons, kind: choose, who: any, required: true, points: 0, choices: [{item: lightning-claws-pair}, {items: [thunder-hammer, storm-shield]}, {items: [storm-bolter, power-fist]}]}
       - {id: chainfist, kind: swap, who: any, gives_up: [power-fist], takes: [chainfist], points_per_model: 5, requires: {equipment: power-fist}}

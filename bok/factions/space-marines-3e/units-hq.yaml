@@ -83,7 +83,7 @@ units:
         kind: swap
         who: {models: 2}
         gives_up: [bolter]
-        choices: [{item: missile-launcher, points: 20}, {item: heavy-bolter, points: 15}, {item: lascannon, points: 35}, {item: flamer, points: 3}, {item: plasma-gun, points: 6}, {item: meltagun, points: 10}]
+        choices: [{item: missile-launcher, points: 20}, {item: heavy-bolter, points: 15}, {item: lascannon, points: 35}, {item: flamer, points: 6}, {item: plasma-gun, points: 6}, {item: meltagun, points: 10}]
       - {id: frag-grenades, kind: add, who: all, takes: [frag-grenades], points_per_model: 1}
       - {id: krak-grenades, kind: add, who: all, takes: [krak-grenades], points_per_model: 2}
       - {id: apothecary, kind: upgrade, who: {models: 1}, becomes: Apothecary, points: 0, unlocks: armoury, armoury_only_items: [narthecium, reductor]}
@@ -97,6 +97,7 @@ units:
       - {unit: land-raider, points: 250, requires: {size_max: 10}}
     rules: [usr.and-they-shall-know-no-fear, sm3.veteran-sergeants, sm3.squad-weapons, sm3.transporting-troops, sm3.drop-pods]
     notes:
+      - "Chapter Approved 2003 correction (p. 89, reprinted 2004): flamer +6. The codex as printed has +3."
       - The Apothecary, Techmarine and Standard Bearer upgrades cost nothing in themselves. Their kit (narthecium 25, reductor 5, servo-arm 30, signum 15, banners) is bought from the Armoury.
       - Squad-wide Terminator Honours (+10 per model) need two things - a Veteran Sergeant, and a leading Hero, Librarian or Chaplain who himself has Terminator Honours. The book says "the rest of the squad", read here as all or none.
       - The special weapons go to ordinary squad members, not the Sergeant. The book does not say whether a specialist may carry one.

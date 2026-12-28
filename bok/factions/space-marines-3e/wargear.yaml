@@ -55,6 +55,7 @@ items:
     summary: Lets a Librarian try to cancel an enemy psychic power. After the enemy passes his Psychic test and before the power takes effect, each player rolls a D6 and adds his model's Leadership; if the Librarian's total is higher the power is nullified and cannot be used that turn.
     points:
       - On a tie, or if the enemy total is higher, the power works as normal.
+      - It can be used every time an enemy model uses a psychic power (Chapter Approved 2003 correction, p. 88).
       - "Q&A: only works against powers that need a Psychic test (even one that is passed automatically); not against abilities used without a test."
     see_also: [characters.psychic-powers]
   - {id: purity-seals, name: Purity seals, page: 34, summary: "When the model's unit falls back, roll one extra D6 and choose which dice to use for the distance. One model with seals gives the benefit to its whole unit."}
@@ -103,11 +104,11 @@ items:
   - id: terminator-armour
     name: Terminator armour
     page: 35
-    summary: 2+ armour save and +1 Attack. The wearer may move and fire heavy weapons.
+    summary: 2+ armour save, 5+ invulnerable save and +1 Attack. The wearer may move and fire heavy weapons.
     points:
       - Terminators that win a close combat may only consolidate; they never advance after a beaten enemy.
       - May teleport in by Deep Strike when the mission uses that rule; otherwise deploys normally.
-      - This book gives the armour no invulnerable save.
+      - "Chapter Approved 2003 correction (p. 88, reprinted 2004) adds the 5+ invulnerable save. The codex as printed gives none."
     see_also: [assault.sweeping-advance, sm3.deep-strike]
   - {id: terminator-honours, name: Terminator Honours, page: 35, summary: "+1 Attack. Already counted in the profiles of Veteran Sergeants and of models in Terminator armour, who cannot take it again."}
   - id: thunder-hammer
@@ -124,7 +125,7 @@ vehicle_upgrades:
   - {id: hunter-killer-missile, name: Hunter-killer missile, page: 35, summary: "A single krak missile with unlimited range, fired once per battle."}
   - {id: pintle-storm-bolter, name: Pintle-mounted storm bolter, page: 35, summary: "An extra storm bolter fired in addition to the vehicle's other weapons, so a vehicle that moved fires one weapon and this storm bolter."}
   - {id: searchlight, name: Searchlight, page: 35, summary: "Only matters under night fighting. One enemy unit the vehicle has spotted is lit up and may be shot by any other Space Marines in range with a line of fire. Any enemy unit may then fire at the vehicle in its next turn."}
-  - {id: smoke-launchers, name: Smoke launchers, page: 35, summary: "Once per game, after moving (any distance), the vehicle may fire smoke instead of shooting that turn. Penetrating hits on it in the enemy's next Shooting phase count as glancing; the smoke then clears.", see_also: [vehicles.smoke-launchers]}
+  - {id: smoke-launchers, name: Smoke launchers, page: 35, summary: "Once per game, after moving (any distance), the vehicle may fire smoke instead of shooting that turn. Penetrating hits on it in the enemy's next Shooting phase count as glancing; the smoke then clears. Usable even when the crew are stunned or shaken (Chapter Approved 2003 correction, p. 89).", see_also: [vehicles.smoke-launchers]}
 notes:
   - No vehicle may take the same upgrade more than once.
 unit_equipment:        # named in unit entries; no separate wargear description in this book.

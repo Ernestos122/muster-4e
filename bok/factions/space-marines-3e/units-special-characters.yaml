@@ -129,7 +129,8 @@ units:
     page: 39
     special_character: true
     unique: true
-    restrictions: {chapter: Black Templars, opponent_consent: true, armoury_access: false}
+    uses_slot: false
+    restrictions: {opponent_consent: true, armoury_access: false}
     unit_type: infantry
     profiles:
       - {name: Emp. Champion, points: 105, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 2, Ld: 9, Sv: "2+"}
@@ -150,11 +151,12 @@ units:
         page: 39
         summary: The Champion may challenge an enemy character who is in the same close combat, even if they are not in base contact. The challenge cannot be refused. Move the two models together; they fight each other by the normal rules and no other model may attack either of them.
         points:
+          - The challenge is issued at the start of any Assault phase in which he is in combat (Chapter Approved 2003 correction, p. 89).
           - The challenge alone decides the combat the two are part of - only the wounds they inflict on each other count toward the result.
           - Other models in that combat still fight, but their wounds are left out of the result.
         see_also: [assault.results, characters.assault]
     notes:
-      - Black Templars armies only, as one of the HQ choices.
+      - "Any Space Marine army may include him. He counts as one of its HQ choices but uses no Force Organisation slot. Chapter Approved 2003 correction (p. 89, reprinted 2004); the codex as printed allowed him in Black Templars armies only."
       - Always an independent character; he may not have a Command squad.
       - The master-crafted item is his bolt pistol.
       - The entry says the Terminator Honours bonus is included in his 2 Attacks.
@@ -170,13 +172,13 @@ units:
     restrictions: {chapter: Salamanders, opponent_consent: true, armoury_access: false}
     unit_type: infantry
     profiles:
-      - {name: Xavier, points: 165, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 10, Sv: "3+"}
+      - {name: Xavier, points: 200, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 5, A: 4, Ld: 10, Sv: "3+"}
     size: {min: 1, max: 1}
     equipment: [bolt-pistol, crozius-arcanum, rosarius, terminator-honours]
-    unique_equipment: [{rule: sm3.vulkans-sigil}]
+    unique_equipment: [{rule: sm3.vulkans-sigil}, {rule: sm3.salamanders-mantle}]
     options:
       - {id: command-squad, kind: retinue, choices: [{unit: command-squad}]}
-    rules: [characters.types, sm3.characters, sm3.special-characters, sm3.vulkans-sigil]
+    rules: [characters.types, sm3.characters, sm3.special-characters, sm3.vulkans-sigil, sm3.salamanders-mantle]
     unit_rules:
       - id: sm3.vulkans-sigil
         title: Vulkan's Sigil
@@ -184,7 +186,15 @@ units:
         kind: unique_wargear
         counts_as: [holy-relic]
         summary: Counts as a holy relic, but when revealed it affects every Salamanders Space Marine within 12" instead of the usual 2D6".
+      - id: sm3.salamanders-mantle
+        title: Salamanders Mantle
+        page: 40
+        kind: unique_wargear
+        summary: He cannot suffer instant death from an attack whose Strength is double his Toughness; he loses a single wound instead. Instant death from other causes still applies.
+        source: Chapter Approved 2003 correction (p. 88, reprinted 2004); not in the codex as printed.
+        see_also: [shooting.instant-death]
     notes:
+      - "Chapter Approved 2003 correction (p. 88, reprinted 2004): 200 points and the Salamanders Mantle. The codex as printed has 165 points and no mantle."
       - Salamanders armies only, as one of the HQ choices.
       - An independent character unless he is with a Command squad, chosen as normal; together they are one HQ choice.
       - The Terminator Honours bonus Attack is already in his profile.

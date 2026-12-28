@@ -28,7 +28,7 @@ army_rules:
     points:
       - If the enemy advances into the squad it is not wiped out; the fight simply carries on as a fresh assault, handled like a sweeping advance, with the enemy gaining +1 Attack next turn.
       - If the enemy does not follow up, the squad moves, shoots and assaults as normal in its next turn.
-      - "Q&A: the automatic regroup waives only the 50% limit. A squad with enemy within 6\" or out of coherency cannot regroup, and can still leave the table."
+      - "Not if the squad is out of coherency or has enemy models within 6\" - such a squad cannot regroup and can still leave the table. Chapter Approved 2003 correction (p. 89, reprinted 2004), which writes the Q&A ruling into the rule."
     edition_note: The 4th edition universal special rule of the same name is the definitive version.
     see_also: [usr.and-they-shall-know-no-fear, morale.regroup, assault.sweeping-advance]
 

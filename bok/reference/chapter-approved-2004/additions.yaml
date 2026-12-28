@@ -6,7 +6,8 @@
 # Codex updates are the book's "reprint corrections": cut-out boxes meant to be pasted over a named page of
 # the old codex. Each is recorded as `changes:` statements against the BOK list it belongs to. `codex_page`
 # is the page of the old codex the box replaces. `bok_now` says what the BOK list holds today where that was
-# checked (matches / differs / not checked). Nothing in the faction folders was edited.
+# checked (matches / differs / not checked). An entry with `applied:` has been folded into its faction folder
+# (plan step C35); the 2003 and 2004 boxes are the same corrections, so `applied` names where it went.
 source: {book: chapter-approved-2004, pdf_page_offset: 2}
 
 additions:
@@ -181,6 +182,7 @@ additions:
 
   # ------------------------------------------------------------------ Codex updates: Codex Space Marines (pp. 104-105)
   - id: update-space-marines-emperors-champion
+    applied: "2026-12-28, factions/space-marines-3e emperors-champion (same box as CA 2003 p. 89)"
     kind: codex-update
     for_list: space-marines-3e
     also_for: [black-templars]
@@ -199,6 +201,7 @@ additions:
     bok_now: "differs - space-marines-3e restricts him to Black Templars armies and does not record that he takes no Force Organisation choice. Profile, wargear and rules match."
 
   - id: update-space-marines-chaplain-xavier
+    applied: "2026-12-28, factions/space-marines-3e chaplain-xavier (same box as CA 2003 p. 88)"
     kind: codex-update
     for_list: space-marines-3e
     also_for: [salamanders]
@@ -214,6 +217,7 @@ additions:
     bok_now: "differs - space-marines-3e has Xavier at 165 points with no Salamanders Mantle. Profile matches."
 
   - id: update-space-marines-unit-options
+    applied: "2026-12-28, factions/space-marines-3e (same boxes as CA 2003 p. 89)"
     kind: codex-update
     for_list: space-marines-3e
     page: 105
@@ -224,6 +228,7 @@ additions:
       - {codex_page: 12, applies_to: bike-squadron, text: "Up to two Space Marines may have a flamer +6, meltagun +10 or plasma gun +6. The Sergeant may exchange his bolt pistol for a close combat weapon free.", bok_now: "differs - flamer is 3, and the Sergeant adds a close combat weapon for 1 point"}
 
   - id: update-space-marines-wargear-and-rules
+    applied: "2026-12-28, factions/space-marines-3e (same boxes as CA 2003 pp. 88-89)"
     kind: codex-update
     for_list: space-marines-3e
     page: "104-105"

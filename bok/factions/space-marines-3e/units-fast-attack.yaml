@@ -41,13 +41,14 @@ units:
       - id: special-weapon
         kind: add
         who: {models: 2}
-        choices: [{item: flamer, points: 3}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
-      - {id: sergeant-ccw, kind: add, who: {named: Sergeant}, takes: [close-combat-weapon], points: 1}
+        choices: [{item: flamer, points: 6}, {item: meltagun, points: 10}, {item: plasma-gun, points: 6}]
+      - {id: sergeant-ccw, kind: swap, who: {named: Sergeant}, gives_up: [bolt-pistol], takes: [close-combat-weapon], points: 0}
       - {id: sergeant-honours, kind: upgrade, who: {named: Sergeant}, becomes: Veteran Sergeant, takes: [terminator-honours], points: 15, unlocks: armoury}
       - {id: attack-bike, kind: add_model, who: {models: 1}, profile: Attack Bike, points: 50, equipment: [heavy-bolter]}
       - {id: attack-bike-multi-melta, kind: swap, who: {named: Attack Bike}, gives_up: [heavy-bolter], takes: [multi-melta], points: 15, requires: {option: attack-bike}}
     rules: [usr.and-they-shall-know-no-fear, unit-types.bikes, sm3.veteran-sergeants, sm3.squad-weapons]
     notes:
+      - "Chapter Approved 2003 correction (p. 89, reprinted 2004): flamer +6, and the Sergeant may exchange his bolt pistol for a close combat weapon for free. The codex as printed has the flamer at +3 and adds the close combat weapon for +1."
       - The Attack Bike is printed with 1 Wound and a 2+ save, here and in the summary on p. 15 (the 4th edition list has 2 Wounds and 3+).
       - The squadron entry says the Attack Bike "is armed with a heavy bolter"; the Attack Bike Squadron entry adds twin-linked bolters and a bolt pistol for the rider.
       - The special weapons are printed as "may be armed with"; the book does not say they replace the bolt pistol.

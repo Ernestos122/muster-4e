@@ -59,7 +59,7 @@ A period army list for play under the 4th edition rules. Source: core-rulebook-3
 
 ## HQ
 
-### Avatar of the Bloody-Handed God (0-1) (p. 197)
+### Avatar of the Bloody-Handed God (3rd ed. rulebook list) (0-1) (p. 197)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -89,7 +89,7 @@ Options:
 - Swooping Hawk: the wings count as both the Jump Pack and Deep Strike abilities.
 - Dire Avenger: printed as a single twin-linked shuriken catapult.
 
-### Farseer (p. 198)
+### Farseer (3rd ed. rulebook list) (p. 198)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -105,7 +105,7 @@ Transport: wave serpent.
 - An independent character only while no Warlock accompanies him.
 - The Farseer has the one psychic power, Runesight (wargear.yaml). No other powers and no wargear can be bought.
 
-### Warlock Bodyguard (p. 198)
+### Warlock Bodyguard (3rd ed. rulebook list) (p. 198)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -128,7 +128,7 @@ Options:
 
 ## Elites
 
-### Warp Spiders (p. 198)
+### Warp Spiders (3rd ed. rulebook list) (p. 198)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -145,7 +145,7 @@ Options:
 
 - No Wave Serpent option.
 
-### Striking Scorpions (p. 199)
+### Striking Scorpions (3rd ed. rulebook list) (p. 199)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -164,7 +164,7 @@ Transport: wave serpent.
 
 - The bracketed Strength 4 is the mandiblaster's +1 Strength in close combat.
 
-### Howling Banshees (p. 199)
+### Howling Banshees (3rd ed. rulebook list) (p. 199)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -183,7 +183,7 @@ Transport: wave serpent.
 - The Weapons line names the Banshee mask only for the Exarch; read as worn by the whole squad (see judgement_calls in faction.yaml).
 - The Exarch has no weapon options.
 
-### Fire Dragons (p. 199)
+### Fire Dragons (3rd ed. rulebook list) (p. 199)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -200,7 +200,7 @@ Options:
 
 Transport: wave serpent.
 
-### Wraithguard (p. 200)
+### Wraithguard (3rd ed. rulebook list) (p. 200)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -221,7 +221,7 @@ Transport: wave serpent (squad of 5 or fewer).
 
 ## Troops
 
-### Dire Avengers (p. 200)
+### Dire Avengers (3rd ed. rulebook list) (p. 200)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -238,7 +238,7 @@ Options:
 
 Transport: wave serpent.
 
-### Guardian Defender Squad (p. 201)
+### Guardian Defender Squad (3rd ed. rulebook list) (p. 201)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -258,7 +258,7 @@ Transport: wave serpent (squad of 10 or fewer).
 - The platform price is read as including its two Guardian crew (see judgement_calls in faction.yaml).
 - Only a squad of ten models or fewer, without a platform, may take the Wave Serpent.
 
-### Guardian Storm Squad (p. 201)
+### Guardian Storm Squad (3rd ed. rulebook list) (p. 201)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -279,7 +279,7 @@ Transport: wave serpent (squad of 10 or fewer).
 - No special weapons are offered to Storm Guardians in this list.
 - Only a squad of ten models or fewer may take the Wave Serpent.
 
-### Rangers (p. 202)
+### Rangers (3rd ed. rulebook list) (p. 202)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -294,7 +294,7 @@ Equipment: ranger long rifle, shuriken pistol.
 
 ## Fast Attack
 
-### Guardian Jetbike Squadron (p. 203)
+### Guardian Jetbike Squadron (3rd ed. rulebook list) (p. 203)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -311,7 +311,7 @@ Options:
 - The twin-linked shuriken catapults are on the bike; the rider carries the shuriken pistol.
 - The summary also has a 'Guardian jetbike' row with Toughness 4; the entry's 3(4) is used.
 
-### Vyper Squadron (p. 203)
+### Vyper Squadron (3rd ed. rulebook list) (p. 203)
 
 | Pts | Front | Side | Rear | BS | Type |
 |---|---|---|---|---|---|
@@ -327,7 +327,7 @@ Options:
 
 - Points are per Vyper.
 
-### Shining Spears (p. 203)
+### Shining Spears (3rd ed. rulebook list) (p. 203)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -345,7 +345,7 @@ Options:
 - The bracketed Strength 5 is the laser lance's +2 Strength. The lance has no shooting attack in this list.
 - The twin-linked shuriken catapults are on the bike; the rider carries the laser lance.
 
-### Swooping Hawks (p. 204)
+### Swooping Hawks (3rd ed. rulebook list) (p. 204)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -366,7 +366,7 @@ Options:
 
 ## Heavy Support
 
-### Falcon (p. 204)
+### Falcon (3rd ed. rulebook list) (p. 204)
 
 | Pts | Front | Side | Rear | BS | Type |
 |---|---|---|---|---|---|
@@ -384,7 +384,7 @@ Options:
 - The pulse laser counts as a twin-linked lascannon.
 - A Heavy Support choice in its own right, not a dedicated transport.
 
-### Fire Prism (p. 205)
+### Fire Prism (3rd ed. rulebook list) (p. 205)
 
 | Pts | Front | Side | Rear | BS | Type |
 |---|---|---|---|---|---|
@@ -395,7 +395,7 @@ Equipment: twin linked shuriken catapults, prism cannon.
 Options:
 - Whole squad: replace twin linked shuriken catapults with shuriken cannon (+20 pts)
 
-### Wraithlord (p. 205)
+### Wraithlord (3rd ed. rulebook list) (p. 205)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -412,7 +412,7 @@ Options:
 - Fearless as printed here: automatically passes any Leadership test or Morale check.
 - Toughness 7 as printed in both the entry and the summary (the Codex Eldar version is 8).
 
-### War Walker Squadron (p. 205)
+### War Walker Squadron (3rd ed. rulebook list) (p. 205)
 
 | Pts | Front | Side | Rear | BS | WS | S | I | A | Type |
 |---|---|---|---|---|---|---|---|---|---|
@@ -426,7 +426,7 @@ Options:
 - Front armour 14 in both the entry and the summary. This list has no energy field rule; the Codex Eldar version is armour 10 with an energy field.
 - The id and name follow the Codex Eldar unit; this list prints a single War Walker and never mentions squadrons.
 
-### Support Weapon Battery (p. 206)
+### Support Weapon Battery (3rd ed. rulebook list) (p. 206)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -444,7 +444,7 @@ Options:
 - Each crewman carries a shuriken catapult.
 - No Wave Serpent option.
 
-### Dark Reapers (p. 206)
+### Dark Reapers (3rd ed. rulebook list) (p. 206)
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -463,7 +463,7 @@ Transport: wave serpent.
 
 ## Transport
 
-### Wave Serpent (p. 202)
+### Wave Serpent (3rd ed. rulebook list) (p. 202)
 
 | Pts | Front | Side | Rear | BS | Type |
 |---|---|---|---|---|---|

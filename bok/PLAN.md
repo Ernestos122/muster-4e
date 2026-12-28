@@ -1,7 +1,7 @@
 # Warhammer 40,000 4th edition BOK: plan and progress
 
 Baseline: 4th edition as it stood at launch (2004 rulebook plus the codexes current that year).  
-Last updated: 2026-12-22.
+Last updated: 2026-12-28.
 
 Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated from `plan.yaml`.
 
@@ -68,7 +68,8 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - [x] **C20** Codex Tau Empire (4th ed)
   - Note: Book added 2026-12-22. The Q&A was written for the older Tau codex; check each ruling still applies
 - [x] **C21** Chapter Approved 2002, 2003 and 2004: army lists, variant lists and an index of every article
-- [ ] **C35** Apply the Chapter Approved codex corrections to the lists they correct (Space Marines, Armageddon lists, Orks, Blood Angels, Catachans, Eldar, Craftworld Eldar, Necrons, Dark Eldar)
+- [~] **C35** Apply the Chapter Approved codex corrections to the lists they correct (Space Marines, Armageddon lists, Orks, Blood Angels, Catachans, Eldar, Craftworld Eldar, Necrons, Dark Eldar)
+  - Next: Done: space-marines-3e (lists that inherit from it pick the fixes up). Next, in this order: Armageddon lists (black-templars, salamanders, speed-freeks, steel-legion and imperial-guard-3e), orks, blood-angels, catachans, eldar, craftworld-eldar, necrons (CA 2004 pp. 112-113 only), dark-eldar (CA 2003 pp. 96-99, 2004 pp. 116-119). Re-read each change from the page image, note the correction on the entry with the old value, mark the entry applied in additions.yaml.
   - Note: Two known disagreements with current data: Chaplain Xavier 200 points (BOK 165); Salamanders Biker and Attack Bike 35 / 50 (BOK 40 / 55). Each correction to be read from the page image before it is applied
 - [x] **C36** 4th edition codexes uploaded 2026-12-22: Orks, Tyranids, Chaos Space Marines, Chaos Daemons, Dark Angels, Black Templars, Blood Angels (2007 PDF)
 - [~] **C37** Codex Tyranids 4th edition
@@ -213,3 +214,4 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - 2026-12-22: Wave 5 (five subagents): Combat Patrol and Kill-team, special missions and campaigns (112 new rules); Chapter Approved 2002, 2003 and 2004 (17 lists, three article indexes, 60 additions). Dark Angels Codex Update found in Chapter Approved 2004 pp. 114-115 and extracted centrally as dark-angels-update. Validator now resolves items through grandparent lists.
 - 2026-12-22: Resumed. Seven 4th edition codexes extracted (192 units) by subagents, validated and spot-checked: orks-4e, tyranids-4e, chaos-space-marines-4e, chaos-daemons-4e, dark-angels-4e, black-templars-4e, blood-angels-4e.
 - 2026-12-22: Preview site built (builder, datasheets, rules, library) for Codex Space Marines 4th ed. Owner feedback recorded as G2a: the rules section needs a learn-to-play path and a followable game sequence.
+- 2026-12-28: C35 started. Codex Space Marines corrections (Chapter Approved 2003 pp. 88-89, reprinted 2004 pp. 104-105) re-read from the page images and applied to space-marines-3e: Chaplain Xavier 200 points with the Salamanders Mantle, Emperor's Champion open to any Space Marine army and slotless, flamer +6 in the Command Squad and Bike Squadron, Terminator armour 5+ invulnerable save. Salamanders keeps its own mantle item.

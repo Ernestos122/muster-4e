@@ -7,7 +7,7 @@ A period army list for play under the 4th edition rules. Source: codex-space-mar
 **And They Shall Know No Fear** (p. 5). A falling back Space Marine squad regroups automatically, even when casualties have taken it below half strength.
 - If the enemy advances into the squad it is not wiped out; the fight simply carries on as a fresh assault, handled like a sweeping advance, with the enemy gaining +1 Attack next turn.
 - If the enemy does not follow up, the squad moves, shoots and assaults as normal in its next turn.
-- Q&A: the automatic regroup waives only the 50% limit. A squad with enemy within 6" or out of coherency cannot regroup, and can still leave the table.
+- Not if the squad is out of coherency or has enemy models within 6" - such a squad cannot regroup and can still leave the table. Chapter Approved 2003 correction (p. 89, reprinted 2004), which writes the Q&A ruling into the rule.
 
 **Drop Pods** (p. 5). In a battle that uses the Deep Strike rules, the player may declare before it starts that the Space Marines are landing by drop pod. Models that do so deploy by Deep Strike.
 - Only these may land by pod: any Space Marine model in power armour or Terminator armour, Space Marine Scouts, Dreadnoughts and Land Speeders.
@@ -99,7 +99,7 @@ Equipment: bolter.
 
 Options:
 - Sergeant: replace bolter with bolt pistol, close combat weapon (free)
-- Up to 2 models: one of: missile launcher +20; heavy bolter +15; lascannon +35; flamer +3; plasma gun +6; meltagun +10
+- Up to 2 models: one of: missile launcher +20; heavy bolter +15; lascannon +35; flamer +6; plasma gun +6; meltagun +10
 - Whole squad: add frag grenades (+1 pts per model)
 - Whole squad: add krak grenades (+2 pts per model)
 - Up to 1 model: becomes Apothecary (free)
@@ -110,6 +110,7 @@ Options:
 
 Transport: rhino (squad of 10 or fewer); razorback (squad of 6 or fewer); land raider (squad of 10 or fewer).
 
+- Chapter Approved 2003 correction (p. 89, reprinted 2004): flamer +6. The codex as printed has +3.
 - The Apothecary, Techmarine and Standard Bearer upgrades cost nothing in themselves. Their kit (narthecium 25, reductor 5, servo-arm 30, signum 15, banners) is bought from the Armoury.
 - Squad-wide Terminator Honours (+10 per model) need two things - a Veteran Sergeant, and a leading Hero, Librarian or Chaplain who himself has Terminator Honours. The book says "the rest of the squad", read here as all or none.
 - The special weapons go to ordinary squad members, not the Sergeant. The book does not say whether a specialist may carry one.
@@ -185,10 +186,11 @@ Equipment: artificer armour, terminator honours, purity seals, iron halo, bolt p
 **The Black Sword.** A power weapon used in one hand or two. One-handed it is a power weapon with +1 Strength and can be used alongside his bolt pistol. Two-handed it counts as a power fist.
 
 **Challenge.** The Champion may challenge an enemy character who is in the same close combat, even if they are not in base contact. The challenge cannot be refused. Move the two models together; they fight each other by the normal rules and no other model may attack either of them.
+- The challenge is issued at the start of any Assault phase in which he is in combat (Chapter Approved 2003 correction, p. 89).
 - The challenge alone decides the combat the two are part of - only the wounds they inflict on each other count toward the result.
 - Other models in that combat still fight, but their wounds are left out of the result.
 
-- Black Templars armies only, as one of the HQ choices.
+- Any Space Marine army may include him. He counts as one of its HQ choices but uses no Force Organisation slot. Chapter Approved 2003 correction (p. 89, reprinted 2004); the codex as printed allowed him in Black Templars armies only.
 - Always an independent character; he may not have a Command squad.
 - The master-crafted item is his bolt pistol.
 - The entry says the Terminator Honours bonus is included in his 2 Attacks.
@@ -198,7 +200,7 @@ Equipment: artificer armour, terminator honours, purity seals, iron halo, bolt p
 
 | | Pts | WS | BS | S | T | W | I | A | Ld | Sv |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Xavier | 165 | 5 | 5 | 4 | 4 | 2 | 5 | 4 | 10 | 3+ |
+| Xavier | 200 | 5 | 5 | 4 | 4 | 2 | 5 | 4 | 10 | 3+ |
 
 Equipment: bolt pistol, crozius arcanum, rosarius, terminator honours.
 
@@ -207,6 +209,9 @@ Options:
 
 **Vulkan's Sigil.** Counts as a holy relic, but when revealed it affects every Salamanders Space Marine within 12" instead of the usual 2D6".
 
+**Salamanders Mantle.** He cannot suffer instant death from an attack whose Strength is double his Toughness; he loses a single wound instead. Instant death from other causes still applies.
+
+- Chapter Approved 2003 correction (p. 88, reprinted 2004): 200 points and the Salamanders Mantle. The codex as printed has 165 points and no mantle.
 - Salamanders armies only, as one of the HQ choices.
 - An independent character unless he is with a Command squad, chosen as normal; together they are one HQ choice.
 - The Terminator Honours bonus Attack is already in his profile.
@@ -407,12 +412,13 @@ Squad: Sergeant and 2-4 Space Marines on bikes, plus an optional Attack Bike.
 Equipment: twin linked bolters, bolt pistol.
 
 Options:
-- Up to 2 models: one of: flamer +3; meltagun +10; plasma gun +6
-- Sergeant: add close combat weapon (+1 pts)
+- Up to 2 models: one of: flamer +6; meltagun +10; plasma gun +6
+- Sergeant: replace bolt pistol with close combat weapon (free)
 - Sergeant: becomes Veteran Sergeant with terminator honours (+15 pts)
 - Up to 1 model: attack bike (+50 pts)
 - Attack Bike: replace heavy bolter with multi melta (+15 pts). requires option attack-bike
 
+- Chapter Approved 2003 correction (p. 89, reprinted 2004): flamer +6, and the Sergeant may exchange his bolt pistol for a close combat weapon for free. The codex as printed has the flamer at +3 and adds the close combat weapon for +1.
 - The Attack Bike is printed with 1 Wound and a 2+ save, here and in the summary on p. 15 (the 4th edition list has 2 Wounds and 3+).
 - The squadron entry says the Attack Bike "is armed with a heavy bolter"; the Attack Bike Squadron entry adds twin-linked bolters and a bolt pistol for the rider.
 - The special weapons are printed as "may be armed with"; the book does not say they replace the bolt pistol.
@@ -708,7 +714,7 @@ Options:
 - **Space Marine bike** (p. 35): Twin-linked bolters and +1 Toughness for the rider.
 - **Storm shield** (p. 35): 4+ invulnerable save in close combat only, taken instead of the armour save.
 - **Teleport homer** (p. 35): Teleporting Terminators whose Deep Strike template is centred on the bearer do not scatter.
-- **Terminator armour** (p. 35): 2+ armour save and +1 Attack. The wearer may move and fire heavy weapons.
+- **Terminator armour** (p. 35): 2+ armour save, 5+ invulnerable save and +1 Attack. The wearer may move and fire heavy weapons.
 - **Terminator Honours** (p. 35): +1 Attack. Already counted in the profiles of Veteran Sergeants and of models in Terminator armour, who cannot take it again.
 - **Thunder hammer** (p. 35): Counts as a power fist. A model it wounds without killing may not attack again until the end of the next Assault phase; a vehicle it hits is also Crew Shaken, on top of any other result.
 
@@ -719,7 +725,7 @@ Options:
 - **Hunter-killer missile** (p. 35): A single krak missile with unlimited range, fired once per battle.
 - **Pintle-mounted storm bolter** (p. 35): An extra storm bolter fired in addition to the vehicle's other weapons, so a vehicle that moved fires one weapon and this storm bolter.
 - **Searchlight** (p. 35): Only matters under night fighting. One enemy unit the vehicle has spotted is lit up and may be shot by any other Space Marines in range with a line of fire. Any enemy unit may then fire at the vehicle in its next turn.
-- **Smoke launchers** (p. 35): Once per game, after moving (any distance), the vehicle may fire smoke instead of shooting that turn. Penetrating hits on it in the enemy's next Shooting phase count as glancing; the smoke then clears.
+- **Smoke launchers** (p. 35): Once per game, after moving (any distance), the vehicle may fire smoke instead of shooting that turn. Penetrating hits on it in the enemy's next Shooting phase count as glancing; the smoke then clears. Usable even when the crew are stunned or shaken (Chapter Approved 2003 correction, p. 89).
 
 ### Unit equipment
 

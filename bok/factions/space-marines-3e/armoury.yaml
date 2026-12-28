@@ -38,7 +38,7 @@ two_handed_weapons:
 wargear:
   - {id: artificer-armour, name: Artificer armour, points: 20, only: Independent character}
   - {id: auspex, name: Auspex, points: 2, terminator: true}
-  - {id: bionics, name: Bionics, points: 10}
+  - {id: bionics, name: Bionics, points: 10, terminator: true}
   - {id: chapter-banner, name: Chapter banner, points: 60, terminator: true, only: Standard Bearer, requires: {army_points_min: 2000}}
   - {id: frag-grenades, name: Frag grenades, points: 1}
   - {id: holy-relic, name: Holy relic, points: 40, terminator: true, only: Standard Bearer or Chaplain, army_limit: 1}
@@ -75,5 +75,6 @@ vehicle_upgrade_rules:
   - No upgrade may be taken more than once per vehicle, and every upgrade must be shown on the model.
 
 notes:
+  - "Chapter Approved 2003 correction (pp. 88-89, reprinted 2004): an independent character accompanied by a Command Squad may still choose the independent-character-only wargear, and bionics carry the Terminator star."
   - The holy relic line reads "Standard Bearer or Chaplain only, no more than one per army".
   - "Q&A: models in power armour may take lightning claws, thunder hammers and the other starred items, and may still carry the unstarred items (such as grenades) alongside them."

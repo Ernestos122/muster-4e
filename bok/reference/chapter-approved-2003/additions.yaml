@@ -5,7 +5,8 @@
 # (PDF page = printed + 2).
 # `for_list` is the BOK list an entry belongs to. The corrections were written against the 3rd edition
 # codexes; `bok_value` / `bok_note` on a change says what the BOK's folder for that book holds today,
-# where it was checked. Nothing here has been applied to any faction folder.
+# where it was checked. An entry with `applied:` has been folded into its faction folder (plan step C35),
+# after the change was re-read from the page image; entries without it have not.
 # `status_label` repeats the banner printed on the article ("Trial Rules") where there is one.
 # The Dark Angels / Ravenwing update (pp. 100-101) is handled centrally and is not in this file.
 source: {book: chapter-approved-2003, pdf_page_offset: 2}
@@ -195,6 +196,7 @@ additions:
     for_list: space-marines-3e
     page: "88-89"
     summary: Replacement text for the reprinted Codex Space Marines (3rd ed.), printed as cut-out strips keyed to the codex page they replace. Andy Chambers' introduction says such corrections are to be folded into every later printing.
+    applied: "2026-12-28, into factions/space-marines-3e: Xavier, Emperor's Champion, Command Squad and Bike Squadron flamers, Bike Sergeant's swap, Terminator Assault Sergeant, bionics star, Terminator armour 5+ invulnerable, and the ATSKNF, psychic hood, smoke launcher and armoury note texts. Scout Squad, drop pods and purity seals already matched."
     changes:
       - {codex_page: 6, what: Space Marine Armoury (note text), change: "The full wargear rules are on codex pp. 34-35; everything must be shown on the model; an independent character accompanied by a Command Squad may still choose the independent-character-only wargear. (The strip also ends a sentence about items marked with a star.)"}
       - {codex_page: 6, what: Wargear prices, change: "Artificer armour (independent characters only) 20 pts; Auspex 2 pts*; Bionics 10 pts*.", note: "Three lines of the wargear list are reprinted. The asterisk is the codex's Terminator-armour mark."}
