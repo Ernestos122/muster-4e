@@ -5,7 +5,7 @@ Last updated: 2026-12-28.
 
 Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated from `plan.yaml`.
 
-**Overall: 50 of 93 units done.** Next up: **C37** Codex Tyranids 4th edition.
+**Overall: 51 of 93 units done.** Next up: **C37** Codex Tyranids 4th edition.
 
 | Phase | What | Done |
 |---|---|---|
@@ -13,7 +13,7 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 | B | Army-list schema and Space Marines pilot | 6 / 6 |
 | C | Period army lists (one book per unit) | 29 / 43 |
 | D | Conversion guide (modern datasheet to 4th edition) | 6 / 8 |
-| E | Converted armies (units with no period entry) | 0 / 20 |
+| E | Converted armies (units with no period entry) | 1 / 20 |
 | F | Readable books | 0 / 2 |
 | G | Site and army builder (follow-on project) | 1 / 6 |
 
@@ -110,10 +110,9 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - [x] **D6** Points calibration against anchor units
 - [ ] **D7** Conversion guide v1 with worked examples
 
-## Phase E: Converted armies (units with no period entry) (0/20)
+## Phase E: Converted armies (units with no period entry) (1/20)
 
-- [~] **E01** Space Marines (Primaris and later units)
-  - Next: Encode options (now options_text only: units play their default loadout); review datasheet abilities and keep the defining ones (at most one or two per unit, in the army file); price check against the nearest period unit; Invader ATVs as bikes
+- [x] **E01** Space Marines (Primaris and later units)
 - [ ] **E02** Blood Angels, Dark Angels, Space Wolves, Black Templars, Deathwatch
 - [ ] **E03** Grey Knights
 - [ ] **E04** Adepta Sororitas
@@ -215,3 +214,4 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - 2026-12-28: A7 done. tools/crosscheck_bs.py compares 40 lists with the BattleScribe 3rd edition data (local clone, no page-by-page fetching). 87 of 692 profiles differ; every one re-read in the scan confirms BOK (Asmodai, Hellhound side armour, Salamanders Initiative, Kroot Mercenaries Ld and save, and the rest), so no list changed. The outside data often reuses a neighbouring profile or a later printing. missing_report.py reads the new results.
 - 2026-12-28: D1-D6 done. The full Wahapedia 11th edition data export (1,487 datasheets) is fetched by tools/modern_fit.py instead of page by page. Matched by name against the 68 lists: 213 current datasheets have a period entry and keep it, 757 have none, 120 are near matches to sort by hand. Statline, weapon, vehicle and points tables fitted on the units in both editions (177 model pairs, 171 weapons, 58 vehicles, 206 points pairs); the abilities table covers every core ability. Next: a converter that drafts units from these tables, piloted on Space Marines (E01).
 - 2026-12-28: Owner decision: Primaris convert to T4 W1, Gravis to T4 W2. E01 started: tools/convert_modern.py drafts a converted list from the 11th edition data and the conversion tables; Space Marines (space-marines-11c, over Codex Space Marines 4th ed.) has 57 drafted units. New weapons start from their period family (bolt rifle = boltgun with AP 4). Options and datasheet abilities still to do.
+- 2026-12-28: E01 done. Options encoded, one ability kept on 16 units, price check (AV 14 hulls now use ratio 1.0), bikes as bikes. Waiting for the owner's review.

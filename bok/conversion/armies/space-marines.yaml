@@ -32,5 +32,39 @@ period_matches:
   Chief Librarian Tigurius: chief-librarian-tigurius
   Victrix Honour Guard: ultramarines-honour-guard
 
-# Per-unit choices made on review of the draft: slot, rules kept from the datasheet, notes.
-units: {}
+# Per-unit choices made on review of the draft (2026-12-28). Keys: slot, unit_type, rules,
+# unit_rules, add_equipment, notes, calls; `kept` names the 11th edition ability each one stands for.
+# Kept only where an ability maps onto a 4th edition rule or a period item; abilities built on
+# doctrines, objective control, re-roll layers, Sustained/Lethal Hits or stratagems are dropped.
+units:
+  Assault Intercessor Squad: {rules: [usr.furious-charge], kept: Targeted Intercession (+S and AP on the charge)}
+  Outrider Squad: {rules: [usr.furious-charge], kept: Full-throttle Assault (bonus on the charge)}
+  Eradicator Squad with Melta Rifles: {rules: [usr.tank-hunters], kept: Total Obliteration (re-roll damage)}
+  Gladiator Lancer: {rules: [usr.tank-hunters], kept: Aquilon Optics (re-rolls against vehicles)}
+  Storm Speeder Thunderstrike: {rules: [usr.tank-hunters], kept: Thunderstrike (+1 to wound vehicles)}
+  Tor Garadon: {rules: [usr.tank-hunters], kept: Siege Captain (bonus against vehicles)}
+  Suboden Khan: {rules: [usr.skilled-rider], kept: Skilled Riders}
+  Bladeguard Veteran Squad: {add_equipment: [storm-shield], kept: Storm Shield (wargear carried by every model)}
+  Ancient In Terminator Armour: {add_equipment: [company-standard], kept: Raise the Banner}
+  Bladeguard Ancient: {add_equipment: [company-standard], kept: Raise the Banner}
+  Wardens of Ultramar: {add_equipment: [company-standard], kept: Raise the Banner}
+  Apothecary Biologis: {add_equipment: [narthecium], kept: none; an Apothecary carries the period narthecium}
+  Librarian In Phobos Armour: {add_equipment: [psychic-hood], kept: Psychic Hood}
+  Land Raider Redeemer: {add_equipment: [power-of-the-machine-spirit, frag-assault-launchers], rules: [vehicles.embarking], kept: Assault Ramp and Wrath of the Machine Spirit (as the period Land Raider Crusader)}
+  Iron Father Feirros: {rules: [sm.blessing-of-the-omnissiah], kept: Master of the Forge (repairs vehicles, as a period Techmarine)}
+  Reiver Squad:
+    unit_rules:
+      - {id: conv.grav-chutes, title: Grav-chutes, summary: "A squad that bought grav-chutes may Deep Strike when the mission allows it.", see_also: [battle.mission-special-rules]}
+    options:            # free in 11th; priced as the period Veterans' special skills (3 points a model)
+      - {id: grav-chutes, kind: skill, who: all, points_per_model: 3, choices: [{rule: conv.grav-chutes}]}
+      - {id: grapnel-launchers, kind: skill, who: all, points_per_model: 3, choices: [{rule: usr.move-through-cover}]}
+    options_done: [Grav-chutes, Grapnel Launchers]
+    calls: ["Terror Troops has no 4th edition rule; dropped. Grav-chutes and grapnels are the unit's options."]
+  Lieutenant:
+    options:            # period armoury price
+      - {id: storm-shield, kind: add, who: all, choices: [{item: storm-shield, points: 10}]}
+    options_done: [Storm Shield]
+    notes: ["A storm shield only with the neo-volkite pistol and power weapon loadout."]
+  Infiltrator Squad: {options_done: [Helix Gauntlet], calls: ["Helix Gauntlet (healing) dropped: no 4th edition hook."]}
+  Damned Legionnaires: {options_done: [Legionnaire Banner], calls: ["Legionnaire Banner (objective secured) dropped: no 4th edition hook."]}
+  Invader ATVs: {unit_type: bike, notes: ["A four-wheeled attack bike: plays as a bike."]}

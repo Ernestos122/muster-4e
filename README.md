@@ -65,7 +65,7 @@ titles), `missing_report.py`, `plan_status.py` and `plan_set.py`.
 
 ## Status
 
-Work in progress: 50 of 93 plan steps. See `bok/PLAN.md` for the plan and
+Work in progress: 51 of 93 plan steps. See `bok/PLAN.md` for the plan and
 `bok/MISSING.md` for gaps and judgement calls. Known limits of the builder:
 
 - Codex Space Marines (4th edition) is the list checked most closely; the others

@@ -11,8 +11,27 @@ units:
   - {name: Assault Intercessor with Jump Pack, points: 18, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [15, 21]}
   size: {min: 5, max: 10, text: 1 Assault Intercessor Sergeant with Jump Pack model; 4-9 Assault Intercessor with Jump Pack models}
   equipment: [close-combat-weapon, heavy-bolt-pistol]
-  options_11th: ['Assault Intercessor Sergeant with Jump Pack: Heavy Bolt Pistol -> Hand Flamer | Plasma Pistol', 'Assault Intercessor Sergeant
-      with Jump Pack: Chainsword -> Power Fist | Power Weapon', 'per 5: Assault Intercessor with Jump Pack: Heavy Bolt Pistol -> Plasma Pistol']
+  options:
+  - id: option-1
+    kind: swap
+    who: {named: Assault Intercessor Sergeant with Jump Pack}
+    gives_up: [heavy-bolt-pistol]
+    choices:
+    - {item: hand-flamer, points: 10}
+    - {item: plasma-pistol, points: 15}
+  - id: option-2
+    kind: swap
+    who: {named: Assault Intercessor Sergeant with Jump Pack}
+    gives_up: [close-combat-weapon]
+    choices:
+    - {item: power-fist, points: 25}
+    - {item: power-weapon, points: 15}
+  - id: option-3
+    kind: swap
+    who: {per_models: 5, models: 1}
+    gives_up: [heavy-bolt-pistol]
+    choices:
+    - {item: plasma-pistol, points: 15}
   rules: [usr.and-they-shall-know-no-fear]
   unit_rules:
   - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
@@ -26,7 +45,7 @@ units:
     rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Hammer of Wrath]
     points_11th: {per_model: 18.0, ratio: 1.0}
-    calls: ['options not yet encoded: options_11th lists them (item names only)']
+    calls: []
 - id: inceptor-squad
   name: Inceptor Squad
   slot: Fast Attack
@@ -36,7 +55,14 @@ units:
   - {name: Inceptor Sergeant, points: 43, WS: 4, BS: 4, S: 4, T: 4, W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [37, 50]}
   size: {min: 3, max: 6, text: 1 Inceptor Sergeant model; 2-5 Inceptor models}
   equipment: [assault-bolters, close-combat-weapon]
-  options_11th: ['models in this unit: Assault Bolters -> Plasma Exterminators']
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [assault-bolters]
+    choices:
+    - {item: plasma-exterminators, points: 10}
+    points_basis: per_model
   rules: [usr.and-they-shall-know-no-fear]
   unit_rules:
   - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
@@ -49,15 +75,24 @@ units:
     rules_kept: [Deep Strike, usr.and-they-shall-know-no-fear]
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Meteoric Descent, Parabolic Jetleap]
     points_11th: {per_model: 43.3, ratio: 1.0}
-    calls: ['options not yet encoded: options_11th lists them (item names only)']
+    calls: []
 - id: invader-atvs
   name: Invader ATVs
   slot: Fast Attack
-  unit_type: vehicle
-  vehicle: {points: 45, points_range: [40, 55], front: 10, side: 10, rear: 10, BS: 4, type: [tank]}
+  unit_type: bike
+  profiles:
+  - {name: Invader ATV, points: 65, WS: 4, BS: 4, S: 4, T: 4 (5), W: 2, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [55, 75]}
   size: {min: 1, max: 2, text: 1-2 Invader ATV models}
-  equipment: [bolt-pistol, onslaught-gatling-cannon, twin-bolt-rifle]
-  options_11th: ['models in this unit: Onslaught Gatling Cannon -> Multi-melta']
+  equipment: [close-combat-weapon, bolt-pistol, onslaught-gatling-cannon, twin-bolt-rifle]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [onslaught-gatling-cannon]
+    choices:
+    - {item: multi-melta, points: 15}
+    points_basis: per_model
+  notes: ['A four-wheeled attack bike: plays as a bike.']
   conversion:
     origin: adapted
     modern_source: {datasheet: Invader ATVs, edition: 11, source: Space Marines, role: Mounted}
@@ -67,19 +102,32 @@ units:
         (converted), Armoured Impact: close-combat-weapon}
     rules_kept: []
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Aggressive Reconnaissance]
-    points_11th: {per_model: 65.0, ratio: 0.73}
-    calls: ['hull: T6 W8 -> 10/10/10 (Land Speeder, Vypers, Ork buggies)', 'options not yet encoded: options_11th lists them (item names only)']
+    points_11th: {per_model: 65.0, ratio: 1.0}
+    calls: []
 - id: outrider-squad
   name: Outrider Squad
   slot: Fast Attack
   unit_type: bike
   profiles:
-  - {name: Outrider, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 3, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [26, 34]}
-  - {name: Outrider Sergeant, points: 30, WS: 4, BS: 4, S: 4, T: 4, W: 3, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [26, 34]}
+  - {name: Outrider, points: 30, WS: 4, BS: 4, S: 4, T: 4 (5), W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [26, 34]}
+  - {name: Outrider Sergeant, points: 30, WS: 4, BS: 4, S: 4, T: 4 (5), W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [26, 34]}
   size: {min: 3, max: 6, text: 1 Outrider Sergeant model; 2-5 Outrider models}
   equipment: [close-combat-weapon, heavy-bolt-pistol, twin-bolt-rifle]
-  options_11th: ['Outrider Sergeant: Chainsword -> Power Weapon | Thunder Hammer', 'per 3: model: Heavy Bolt Pistol -> Plasma Pistol']
-  rules: [usr.and-they-shall-know-no-fear]
+  options:
+  - id: option-1
+    kind: swap
+    who: {named: Outrider Sergeant}
+    gives_up: [close-combat-weapon]
+    choices:
+    - {item: power-weapon, points: 15}
+    - {item: thunder-hammer, points: 30}
+  - id: option-2
+    kind: swap
+    who: {per_models: 3, models: 1}
+    gives_up: [heavy-bolt-pistol]
+    choices:
+    - {item: plasma-pistol, points: 15}
+  rules: [usr.and-they-shall-know-no-fear, usr.furious-charge]
   conversion:
     origin: adapted
     modern_source: {datasheet: Outrider Squad, edition: 11, source: Space Marines, role: Mounted}
@@ -87,10 +135,11 @@ units:
     class: trooper
     weapon_matches: {Heavy Bolt Pistol: heavy-bolt-pistol (converted), Plasma Pistol: plasma-pistol, Twin Bolt Rifle: twin-bolt-rifle (converted),
       Chainsword: close-combat-weapon, Power Weapon: power-weapon, Thunder Hammer: thunder-hammer}
-    rules_kept: [usr.and-they-shall-know-no-fear]
-    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Full-throttle Assault]
+    rules_kept: [usr.and-they-shall-know-no-fear, usr.furious-charge]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply)]
     points_11th: {per_model: 30.0, ratio: 1.0}
-    calls: ['options not yet encoded: options_11th lists them (item names only)']
+    kept: Full-throttle Assault (bonus on the charge)
+    calls: []
 - id: storm-speeder-hailstrike
   name: Storm Speeder Hailstrike
   slot: Fast Attack
@@ -138,6 +187,7 @@ units:
   vehicle: {points: 115, points_range: [95, 130], front: 12, side: 10, rear: 10, BS: 4, type: [fast, skimmer]}
   size: {min: 1, max: 1, text: 1 Storm Speeder Thunderstrike model}
   equipment: [stormfury-missile-launcher, thunderstrike-icarus-rocket-pod, thunderstrike-las-talon]
+  rules: [usr.tank-hunters]
   unit_rules:
   - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
   conversion:
@@ -147,9 +197,10 @@ units:
     class: trooper
     weapon_matches: {Stormfury Missile Launcher: stormfury-missile-launcher (converted), Thunderstrike Icarus Rocket Pod: thunderstrike-icarus-rocket-pod
         (converted), Thunderstrike Las-talon: thunderstrike-las-talon (converted), Armoured Impact: close-combat-weapon}
-    rules_kept: [Deep Strike]
-    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Thunderstrike, Shattered Defences]
+    rules_kept: [Deep Strike, usr.tank-hunters]
+    rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Shattered Defences]
     points_11th: {per_model: 155.0, ratio: 0.73}
+    kept: Thunderstrike (+1 to wound vehicles)
     calls: ['hull: T9 W11 -> 12/10/10 (Falcon-class, light battle tanks)']
 - id: vanguard-veteran-squad-with-jump-packs
   name: Vanguard Veteran Squad With Jump Packs
@@ -160,9 +211,33 @@ units:
   - {name: Vanguard Veteran, points: 20, WS: 4, BS: 4, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [17, 23]}
   size: {min: 5, max: 10, text: 1 Vanguard Veteran Sergeant with Jump Pack model; 4-9 Vanguard Veteran with Jump Pack models}
   equipment: [heavy-bolt-pistol, power-weapon]
-  options_11th: ['Vanguard Veteran Sergeant with Jump Pack: Relic Blade -> Power Fist | Thunder Hammer', 'Vanguard Veteran Sergeant with Jump
-      Pack: Heavy Bolt Pistol -> Plasma Pistol', 'models in this unit: Heavy Bolt Pistol -> Combat Shield', 'per 5: Vanguard Veteran with Jump
-      Pack: Heavy Bolt Pistol -> Plasma Pistol']
+  options:
+  - id: option-1
+    kind: swap
+    who: {named: Vanguard Veteran Sergeant with Jump Pack}
+    gives_up: [power-weapon]
+    choices:
+    - {item: power-fist, points: 10}
+    - {item: thunder-hammer, points: 15}
+  - id: option-2
+    kind: swap
+    who: {named: Vanguard Veteran Sergeant with Jump Pack}
+    gives_up: [heavy-bolt-pistol]
+    choices:
+    - {item: plasma-pistol, points: 15}
+  - id: option-3
+    kind: swap
+    who: all
+    gives_up: [heavy-bolt-pistol]
+    choices:
+    - {item: combat-shield, points: 7}
+    points_basis: per_model
+  - id: option-4
+    kind: swap
+    who: {per_models: 5, models: 2}
+    gives_up: [heavy-bolt-pistol]
+    choices:
+    - {item: plasma-pistol, points: 15}
   rules: [usr.and-they-shall-know-no-fear]
   unit_rules:
   - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
@@ -177,4 +252,4 @@ units:
     rules_dropped: [Combat Doctrines (army rule; the period army rules apply), Vanguard Assault, Combat Shield]
     points_11th: {per_model: 20.0, ratio: 1.0}
     calls: ['loadout differs by model: Vanguard Veteran Sergeant with Jump Pack: Heavy Bolt Pistol, Relic Blade | Vanguard Veteran with Jump Pack:
-        Heavy Bolt Pistol, Master-crafted Power Weapon', 'options not yet encoded: options_11th lists them (item names only)']
+        Heavy Bolt Pistol, Master-crafted Power Weapon']
