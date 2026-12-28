@@ -78,5 +78,6 @@ lists:
   black-templars-11c: {family: space-marines, source_label: "Converted from 11th ed."}
   deathwatch-11c: {family: space-marines, source_label: "Converted from 11th ed."}
   grey-knights-11c: {family: inquisition, source_label: "Converted from 11th ed."}
+  adepta-sororitas-11c: {family: inquisition, source_label: "Converted from 11th ed."}
 # names that mean the same unit although they are spelled differently: [family, name used in one list, name used in another]
 same_unit: []

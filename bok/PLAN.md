@@ -5,7 +5,7 @@ Last updated: 2026-12-28.
 
 Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated from `plan.yaml`.
 
-**Overall: 53 of 93 units done.** Next up: **C37** Codex Tyranids 4th edition.
+**Overall: 54 of 93 units done.** Next up: **C37** Codex Tyranids 4th edition.
 
 | Phase | What | Done |
 |---|---|---|
@@ -13,7 +13,7 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 | B | Army-list schema and Space Marines pilot | 6 / 6 |
 | C | Period army lists (one book per unit) | 29 / 43 |
 | D | Conversion guide (modern datasheet to 4th edition) | 6 / 8 |
-| E | Converted armies (units with no period entry) | 3 / 20 |
+| E | Converted armies (units with no period entry) | 4 / 20 |
 | F | Readable books | 0 / 2 |
 | G | Site and army builder (follow-on project) | 1 / 6 |
 
@@ -110,12 +110,12 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - [x] **D6** Points calibration against anchor units
 - [ ] **D7** Conversion guide v1 with worked examples
 
-## Phase E: Converted armies (units with no period entry) (3/20)
+## Phase E: Converted armies (units with no period entry) (4/20)
 
 - [x] **E01** Space Marines (Primaris and later units)
 - [x] **E02** Blood Angels, Dark Angels, Space Wolves, Black Templars, Deathwatch
 - [x] **E03** Grey Knights
-- [ ] **E04** Adepta Sororitas
+- [x] **E04** Adepta Sororitas
 - [ ] **E05** Adeptus Custodes
 - [ ] **E06** Adeptus Mechanicus
 - [ ] **E07** Astra Militarum
@@ -217,3 +217,4 @@ Legend: `[x]` done, `[~]` in progress, `[ ]` to do, `[!]` blocked. Generated fro
 - 2026-12-28: E01 done. Options encoded, one ability kept on 16 units, price check (AV 14 hulls now use ratio 1.0), bikes as bikes. Waiting for the owner's review.
 - 2026-12-28: E02 done. Five converted chapter lists over their period codexes, borrowing the converted Space Marine units (new also_uses key).
 - 2026-12-28: E03 done. Grey Knights converted over Codex Daemonhunters (12 units), with the period Grey Knight baseline (WS 5, 3+ power armour, 5++) taken from the units in both editions.
+- 2026-12-28: E04 done. Adepta Sororitas converted over Codex Witch Hunters (16 units) with their own points ratio, fitted on the Witch Hunters units in both editions.

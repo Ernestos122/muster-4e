@@ -168,7 +168,7 @@ units:
     method: assembled
     class: character
     weapon_matches: {Fragstorm grenade launcher: fragstorm-grenade-launcher (converted), Heavy incinerator: heavy-incinerator (converted), Dreadfists: dreadnought-close-combat-weapon,
-      Nemesis daemon greathammer: daemonhammer, Nemesis flail: nemesis-force-weapon, Nemesis greatsword – strike: nemesis-force-weapon, Nemesis greatsword – sweep: nemesis-force-weapon,
+      Nemesis daemon greathammer: daemonhammer, Nemesis flail: nemesis-force-weapon, Nemesis greatsword - strike: nemesis-force-weapon, Nemesis greatsword - sweep: nemesis-force-weapon,
       Nemesis mace: nemesis-force-weapon}
     rules_kept: [Deep Strike, characters.psychic-powers]
     rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Strategic Commander (army rule; the period army rules apply), Surge

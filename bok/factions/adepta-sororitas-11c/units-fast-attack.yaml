@@ -1,0 +1,31 @@
+# Adepta Sororitas (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: zephyrim-squad
+  name: Zephyrim Squad
+  slot: Fast Attack
+  unit_type: jump-infantry
+  profiles:
+  - {name: Zephyrim Squad, points: 19, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [16, 22]}
+  size: {min: 5, max: 10, text: 1 Zephyrim Superior; 4-9 Zephyrim}
+  equipment: [bolt-pistol, power-weapon]
+  options:
+  - id: option-1
+    kind: add
+    who: {named: Zephyrim Superior’s bolt pistol}
+    choices:
+    - {item: plasma-pistol, points: 5}
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  faith: {faithful: true, faith_points: 1}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Zephyrim Squad, edition: 11, source: Adepta Sororitas, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt pistol: bolt-pistol, Plasma pistol: plasma-pistol, Power weapon: power-weapon}
+    rules_kept: [Deep Strike, wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Embodied Prophecy, Sacred Banner]
+    points_11th: {per_model: 15.0, ratio: 1.27}
+    calls: ['Sacred banner has no period item: dropped']

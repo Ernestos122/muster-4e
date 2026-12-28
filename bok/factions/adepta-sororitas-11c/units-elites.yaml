@@ -1,0 +1,245 @@
+# Adepta Sororitas (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: celestian-insidiants
+  name: Celestian Insidiants
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Celestian Insidiants, points: 15, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [12, 17]}
+  size: {min: 10, max: 10, text: 1 Celestian Insidiant Superior; 9 Celestian Insidiants}
+  equipment: [condemnor-bolt-pistol, close-combat-weapon]
+  options:
+  - id: option-1
+    kind: add
+    who: {named: Celestian Insidiant Superior’s condemnor bolt pistol}
+    choices:
+    - {item: inferno-pistol, points: 5}
+  - id: option-2
+    kind: swap
+    who: {named: Celestian Insidiants}
+    gives_up: [condemnor-bolt-pistol]
+    choices:
+    - {item: ministorum-hand-flamer, points: 10}
+  - id: option-3
+    kind: swap
+    who: {named: Celestian Insidiants}
+    gives_up: [condemnor-bolt-pistol, close-combat-weapon]
+    choices:
+    - {item: power-weapon, points: 10}
+  - id: option-4
+    kind: add
+    who: {named: One Celestian Insidiant’s condemnor bolt pistol and null mace}
+    choices:
+    - {item: power-weapon, points: 10}
+  - id: option-5
+    kind: add
+    who: {named: One Celestian Insidiant equipped with 1 condemnor bolt pistol}
+    choices:
+    - {item: simulacrum-imperialis, points: 20}
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+  faith: {faithful: true, faith_points: 1}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Celestian Insidiants, edition: 11, source: Adepta Sororitas, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Condemnor bolt pistol: condemnor-bolt-pistol (converted), Inferno pistol: inferno-pistol, Ministorum hand flamer: ministorum-hand-flamer
+        (converted), Blessed sword: power-weapon, Null mace: close-combat-weapon, Virge of admonition: power-weapon}
+    rules_kept: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Rituale Nullificatus, Virtue of Intolerance, Simulacrum Imperialis,
+      Denuncia Oratory]
+    points_11th: {per_model: 11.5, ratio: 1.27}
+    calls: ['Denuncia oratory has no period item: dropped']
+- id: celestian-sacresants
+  name: Celestian Sacresants
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Celestian Sacresants, points: 19, WS: 4, BS: 4, S: 3, T: 3, W: 1, I: 4, A: 1, Ld: 8, Sv: 3+, points_range: [16, 22]}
+  size: {min: 5, max: 10, text: 1 Sacresant Superior; 4-9 Celestian Sacresants}
+  equipment: [bolt-pistol, close-combat-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: any
+    gives_up: [close-combat-weapon]
+    choices:
+    - {item: power-weapon, points: 10}
+  - id: option-2
+    kind: add
+    who: {named: Sacresant Superior’s bolt pistol}
+    choices:
+    - {item: inferno-pistol, points: 5}
+    - {item: ministorum-hand-flamer, points: 10}
+    - {item: plasma-pistol, points: 5}
+  - id: option-3
+    kind: add
+    who: {named: Sacresant Superior’s hallowed mace}
+    choices:
+    - {item: power-weapon, points: 10}
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+  faith: {faithful: true, faith_points: 1}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Celestian Sacresants, edition: 11, source: Adepta Sororitas, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt pistol: bolt-pistol, Inferno pistol: inferno-pistol, Ministorum hand flamer: ministorum-hand-flamer (converted), Plasma pistol: plasma-pistol,
+      Anointed halberd: power-weapon, Hallowed mace: close-combat-weapon, Spear of the faithful: power-weapon}
+    rules_kept: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Sworn Protectors]
+    points_11th: {per_model: 15.0, ratio: 1.27}
+    calls: []
+- id: mortifiers
+  name: Mortifiers
+  slot: Elites
+  unit_type: vehicle
+  vehicle: {points: 80, points_range: [70, 90], front: 11, side: 11, rear: 10, BS: 2, type: [walker, open-topped], WS: 4, S: 10, I: 3, A: 3}
+  size: {min: 1, max: 2, text: 1-2 Mortifiers}
+  equipment: [heavy-bolter, dreadnought-close-combat-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: any
+    gives_up: [heavy-bolter]
+    choices:
+    - {items: [heavy-bolter, mortifier-flamer], points: 10}
+    - {item: mortifier-flamer, points: 0}
+  rules: [wh.holy-rage, vehicles.open-topped, vehicles.squadrons, vehicles.dreadnought-ccw]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Mortifiers, edition: 11, source: Adepta Sororitas, role: Walker}
+    method: assembled
+    class: trooper
+    weapon_matches: {Heavy bolter: heavy-bolter, Mortifier flamer: mortifier-flamer (converted), Penitent buzz-blade: dreadnought-close-combat-weapon,
+      Penitent flail: dreadnought-close-combat-weapon, Twin penitent buzz-blades: dreadnought-close-combat-weapon, Twin penitent flails: dreadnought-close-combat-weapon}
+    rules_kept: [wh.holy-rage, vehicles.open-topped, vehicles.squadrons, vehicles.dreadnought-ccw]
+    rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Acts of Faith (army rule; the period army rules apply), Anguish
+        of the Unredeemed, Anchorite Sarcophagus]
+    points_11th: {per_model: 70.0, ratio: 0.71}
+    calls: ['hull: T6 W5 -> 10/10/10 (Land Speeder, Vypers, Ork buggies)', 'Anchorite sarcophagus has no period item: dropped. The flails and
+        buzz-blades are all Dreadnought close combat weapons']
+- id: paragon-warsuits
+  name: Paragon Warsuits
+  slot: Elites
+  unit_type: vehicle
+  vehicle: {points: 45, points_range: [35, 50], front: 11, side: 11, rear: 10, BS: 4, type: [walker], WS: 4, S: 10, I: 3, A: 2}
+  size: {min: 3, max: 3, text: 1 Paragon Superior; 2 Paragons}
+  equipment: [bolt-pistol, heavy-bolter, paragon-storm-bolters, power-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: any
+    gives_up: [paragon-storm-bolters]
+    choices:
+    - {item: paragon-grenade-launchers, points: 10}
+  - id: option-2
+    kind: swap
+    who: any
+    gives_up: [heavy-bolter]
+    choices:
+    - {item: ministorum-heavy-flamer, points: 0}
+    - {item: multi-melta, points: 15}
+  rules: [vehicles.squadrons]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Paragon Warsuits, edition: 11, source: Adepta Sororitas, role: Walker}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt pistol: bolt-pistol, Heavy bolter: heavy-bolter, Ministorum heavy flamer: ministorum-heavy-flamer (converted), Multi-melta: multi-melta,
+      Paragon grenade launchers: paragon-grenade-launchers (converted), Paragon storm bolters: paragon-storm-bolters (converted), Paragon war blade: power-weapon,
+      Paragon war mace: power-weapon}
+    rules_kept: [vehicles.squadrons]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Righteous Paragons]
+    points_11th: {per_model: 61.7, ratio: 0.71}
+    calls: ['hull: T7 W4 -> 12/12/10 (Dreadnought, Sentinel 10/10/10 if open-topped)']
+- id: sanctifiers
+  name: Sanctifiers
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Sanctifiers, points: 16, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: 6+, points_range: [13, 18]}
+  size: {min: 9, max: 9, text: 1 Miraculist; 1 Salvationist; 1 Death Cult Assassin; 2 Missionaries; 4 Sanctifiers}
+  equipment: [ministorum-hand-flamer, close-combat-weapon]
+  options:
+  - id: option-1
+    kind: swap
+    who: {named: Missionary}
+    gives_up: [plasma-gun]
+    choices:
+    - {item: meltagun, points: 0}
+  - id: option-2
+    kind: add
+    who: {named: Missionary model equipped with 1 plasma gun}
+    choices:
+    - {item: holy-fire, points: 10}
+  - id: option-3
+    kind: swap
+    who: {named: Sanctifier}
+    gives_up: [close-combat-weapon]
+    choices:
+    - {items: [ministorum-hand-flamer, close-combat-weapon], points: 10}
+  - id: option-4
+    kind: swap
+    who: {named: Sanctifier}
+    gives_up: [close-combat-weapon]
+    choices:
+    - {items: [close-combat-weapon, simulacrum-imperialis], points: 20}
+  rules: [usr.scouts]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Sanctifiers, edition: 11, source: Adepta Sororitas, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Holy fire: holy-fire (converted), Meltagun: meltagun, Ministorum flamer: ministorum-flamer (converted), Ministorum hand flamer: ministorum-hand-flamer
+        (converted), Plasma gun: plasma-gun, Burning hands: power-weapon, Close combat weapon: close-combat-weapon, Death Cult blades: power-weapon,
+      Sanctifier melee weapon: close-combat-weapon}
+    rules_kept: [usr.scouts]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Ministorum Sermon, Cherub, Salvationist Medikit, Simulacrum Imperialis]
+    points_11th: {per_model: 12.2, ratio: 1.27}
+    calls: ['loadout differs by model: Miraculist: holy fire, burning hands | Salvationist: close combat weapon, Salvationist medikit | Death
+        Cult Assassin: Death Cult blades | 1 Missionary: plasma gun, Sanctifier melee weapon | 1 Missionary: Ministorum flamer, Sanctifier melee
+        weapon | Sanctifier: Ministorum hand flamer, Sanctifier melee weapon', 'Ecclesiarchy zealots, not Sisters: no Sororitas rules. WS from
+        the Death Cult Assassin among them; set to the period Priest''s 3']
+- id: sisters-novitiate-squad
+  name: Sisters Novitiate Squad
+  slot: Elites
+  unit_type: infantry
+  profiles:
+  - {name: Novitiate Superior, points: 11, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: 3+, points_range: [10, 13]}
+  - {name: Sister Novitiate, points: 11, WS: 3, BS: 4, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, Sv: 4+, points_range: [10, 13]}
+  size: {min: 10, max: 10, text: 1 Novitiate Superior; 9 Sisters Novitiate}
+  equipment: [autopistol, autogun, close-combat-weapon]
+  options:
+  - id: option-1
+    kind: add
+    who: {named: Novitiate Superior’s bolt pistol and boltgun}
+    choices:
+    - {items: [bolt-pistol, power-weapon], points: 10}
+    - {items: [plasma-pistol, power-weapon], points: 10}
+  - id: option-2
+    kind: add
+    who: {named: Sister Novitiate’s autogun}
+    choices:
+    - {item: simulacrum-imperialis, points: 20}
+  - id: option-3
+    kind: swap
+    who: {named: Sisters Novitiate}
+    gives_up: [autogun]
+    choices:
+    - {item: ministorum-flamer, points: 10}
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, usr.infiltrate]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Sisters Novitiate Squad, edition: 11, source: Adepta Sororitas, role: Infantry}
+    method: assembled
+    class: trooper
+    weapon_matches: {Autopistol: autopistol, Autogun: autogun, Bolt pistol: bolt-pistol, Boltgun: bolter, Ministorum flamer: ministorum-flamer
+        (converted), Plasma pistol: plasma-pistol, Close combat weapon: close-combat-weapon, Novitiate melee weapons: close-combat-weapon, Power weapon: power-weapon}
+    rules_kept: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, usr.infiltrate]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Impetuous Fervour, Sacred Banner, Simulacrum Imperialis]
+    points_11th: {per_model: 9.0, ratio: 1.27}
+    calls: ['loadout differs by model: Novitiate Superior: bolt pistol, boltgun, close combat weapon | Each Sister Novitiate: autopistol, autogun,
+        close combat weapon', 'Sacred banner has no period item; Novitiate melee weapons are close combat weapons the squad already has: both
+        dropped']

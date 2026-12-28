@@ -15,7 +15,7 @@ rules and play them.
 ## Where things stand
 
 - `bok/plan.yaml` is the plan; `python3 tools/plan_status.py` prints progress and
-  the next step, `python3 tools/plan_set.py <ID> done` marks one. 53 of 93 done.
+  the next step, `python3 tools/plan_set.py <ID> done` marks one. 54 of 93 done.
 - `bok/missing.yaml` lists gaps, placeholders and judgement calls.
 - Done: core rules (280 summaries), 68 army lists, Combat Patrol, Kill-team,
   missions, campaigns, the learn-to-play guide, the app, and the Chapter Approved
@@ -24,7 +24,7 @@ rules and play them.
   Primaris convert to T4 W1, Gravis to T4 W2 (owner decision, 2026-12-28).
 - Converted armies (E): `tools/convert_modern.py bok/conversion/armies/<army>.yaml` drafts
   `factions/<army>-11c/` over the period codex. Judgement calls go in the army file, not the
-  draft; once reviewed the folder is the source. Space Marines, the five chapters and the Grey Knights converted (E01-E03,
+  draft; once reviewed the folder is the source. Space Marines, the five chapters, Grey Knights and Sisters converted (E01-E04,
   waiting for the owner's review; chapter lists borrow the converted units through `also_uses`). Not started: the guide with worked examples (D7).
 - Extraction still open: Imperial Armour, Index Astartes, Cityfight, White Dwarf
   articles.

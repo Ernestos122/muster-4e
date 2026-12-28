@@ -11,8 +11,10 @@ is the source like any other list, so the script refuses to overwrite an existin
 
 Army file keys: list, name, family, parent, also_uses, army_defaults, points_army, faction, sources,
 skip_roles, skip_units, period_matches; army_rules (added to every non-vehicle unit), stat_floor (minimum
-stats), melee ([name part, item] pairs tried before the core ones); units: per datasheet slot, unit_type,
-rules, unit_rules, add_equipment, stats, options, options_done, kept, notes, calls.
+stats), stats (set on every non-vehicle profile; null removes), aliases (11th weapon name: period item),
+melee ([name part, item] pairs tried before the core ones); units: per datasheet slot, unit_type,
+rules, unit_rules, add_equipment, stats, set (unit fields), army_rules: false, options, options_done, kept,
+notes, calls. class_limits overrides points.yaml class_limits for the army.
 """
 import collections, glob, html, json, os, re, statistics, sys
 import yaml
@@ -52,7 +54,7 @@ def option_short(t):
     """an 11th edition option line reduced to who, what and the choices (item names only, no rule wording)"""
     t = text(t); items = lambda x: " | ".join(re.sub(r"^\d+\s+", "", i.strip(" .")) for i in re.split(r";|, | or | and ", re.sub(r"\(.*?\)", "", x)) if i.strip(" ."))
     m = re.match(r"(?:For every (\d+) models in this unit, )?(?:up to )?(.*?)\s+can (?:each )?(?:have (?:its|their) (.+?) replaced with|be equipped with)(?: one of the following)?:?\s*(.+)$", t, re.I)
-    if not m or t.lower().startswith("if "): return "not parsed: " + ", ".join(sorted(set(re.findall(r"\b1 ([A-Z][\w’'-]+(?: [A-Z][\w’'-]+){0,3})", t)))) or "not parsed"
+    if not m or t.lower().startswith("if "): return "not parsed: " + (", ".join(sorted(set(re.findall(r"\b1 ([A-Z][\w’'-]+(?: [A-Z][\w’'-]+){0,3})", t)))) or t[:80])
     per, who, old, new = m.groups()
     who = re.sub(r"^(?:The|This|Any number of|All|1|\d+)\s+", "", who).replace(" model's", "").replace(" models'", "").replace(" models", "").replace(" model", "")
     return (f"per {per}: " if per else "") + f"{who}: " + (f"{items(old)} -> " if old else "+ ") + items(new)
@@ -221,7 +223,10 @@ def main(army_file, force):
     tabs = {}
     for t in ("Datasheets_models", "Datasheets_wargear", "Datasheets_keywords", "Datasheets_models_cost", "Datasheets_unit_composition", "Datasheets_options", "Datasheets_abilities"):
         d = collections.defaultdict(list)
-        for r in rd(t): d[r["datasheet_id"]].append(r)
+        for r in rd(t):
+            if t == "Datasheets_wargear":   # the export has en dashes and apostrophes as U+FFFD
+                r["name"] = re.sub(r" [\u2013\ufffd] ", " - ", r["name"]).replace("\ufffd", "'")
+            d[r["datasheet_id"]].append(r)
         tabs[t] = d
     abil = {r["id"]: r["name"] for r in rd("Abilities")}
     matches = {l.split("\t")[3]: l.split("\t")[2] for l in open(os.path.join(ROOT, "cache", "wahapedia-11e", "matches.tsv"), encoding="utf-8") if l.split("\t")[0] == A["faction"]}
@@ -233,6 +238,7 @@ def main(army_file, force):
     borrowed = {u["name"]: l for l in A.get("also_uses", []) for f in glob.glob(os.path.join(ROOT, "bok", "factions", l, "units-*.yaml"))
                 + glob.glob(os.path.join(ROOT, "bok", "factions", l, "transports.yaml")) for u in (yaml.safe_load(open(f, encoding="utf-8")) or {}).get("units") or []}
     P = Period(A["family"], A["list"], chain); SL = T["statlines"]; dfl = SL["army_defaults"][A["army_defaults"]]
+    for k, v in (A.get("aliases") or {}).items(): P.weapon[norm(k, True)] = v          # 11th name -> period item (boltgun -> bolter)
     ratio = dict(T["points"]["ratio"]["all"]); ratio.update(T["points"]["ratio"].get(A["points_army"]) or {})
     over = A.get("units") or {}
     new_weapons, units, skipped, seen = {}, collections.defaultdict(list), [], set()
@@ -262,7 +268,7 @@ def main(army_file, force):
             mid = melee_id(g, A.get("melee", [])); ids[g["name"].split(" - ")[0].strip().lower()] = mid; weapon_matches[g["name"]] = mid
         def find(n):
             n = re.sub(r"^\d+\s+", "", n.strip()).strip(" .")
-            return ids.get(n.lower()) or P.weapon.get(norm(n, True)) or P.item.get(norm(n, True))
+            return ids.get(n.lower()) or ids.get(n.lower().rstrip("s")) or P.weapon.get(norm(n, True)) or P.item.get(norm(n, True))
         def item_of(n):
             i = find(n)
             if not i: calls.append(f"item '{re.sub(r'^[0-9]+ ', '', n.strip())}' has no period item: not encoded")
@@ -270,7 +276,7 @@ def main(army_file, force):
         # loadout: the clause for every model, or for the rank and file
         clauses = re.findall(r"<b>(.*?)</b>(.*?)(?=<b>|$)", r["loadout"] or "", re.S)
         main_cl = next((c for c in clauses if "every model" in c[0].lower()), None) or (clauses[-1] if clauses else ("", ""))
-        equipment = [i for i in (item_of(x) for x in text(main_cl[1]).split(";") if x.strip()) if i]
+        equipment = [i for i in (item_of(x) for x in re.split(r";|, (?=\d)", text(main_cl[1])) if x.strip()) if i]
         if len(clauses) > 1:
             calls.append("loadout differs by model: " + " | ".join(re.sub(r"(?i)^(every |the )?(.*?) (?:is|are) equipped with:?$", r"\2", text(a)) + ": " + ", ".join(re.sub(r"^\d+\s+", "", x.strip(" .")) for x in text(b).split(";") if x.strip(" .")) for a, b in clauses))
         # size
@@ -288,7 +294,7 @@ def main(army_file, force):
         # rules
         rules, unit_rules = [], []
         if "adeptus astartes" in kws and "vehicle" not in kws: rules.append("usr.and-they-shall-know-no-fear")
-        if "vehicle" not in kws: rules += A.get("army_rules", [])   # the period army's own bundle (Grey Knights: dh.grey-knights)
+        if "vehicle" not in kws and o.get("army_rules", True): rules += A.get("army_rules", [])   # the period army's own bundle (Grey Knights: dh.grey-knights)
         for a in tabs["Datasheets_abilities"][did]:
             an = abil.get(a["ability_id"]) or a["name"]; par = a["parameter"]
             if a["type"] == "Core":
@@ -333,7 +339,7 @@ def main(army_file, force):
             r_ = T["points"]["vehicle_by_front"].get(front, ratio.get(pts_role)) if front else ratio.get(pts_role, ratio["character"])
             dflt = per * r_
             if ut == "vehicle": return int(round(dflt / 5) * 5), [int(round(dflt * .85 / 5) * 5), int(round(dflt * 1.15 / 5) * 5)]
-            lim = T["points"]["class_limits"].get("epic hero" if "epic hero" in kws else role)
+            lim = {**T["points"]["class_limits"], **(A.get("class_limits") or {})}.get("epic hero" if "epic hero" in kws else role)
             if lim and size["max"] == 1 and not lim[0] <= dflt <= lim[1]:       # single characters only
                 calls.append(f"default {round(dflt)} outside the class range {lim}: moved to its edge (points.yaml class_limits)")
                 dflt = min(max(dflt, lim[0]), lim[1])
@@ -346,7 +352,7 @@ def main(army_file, force):
             h = next((h for h in hulls if ("walker" in h["type"]) == walker and ("skimmer" in h["type"]) == fly), None) \
                 or next((h for h in hulls if ("walker" in h["type"]) == walker), hulls[0])
             f, s, rr = (int(x) for x in h["armour"].split("/"))
-            pts, prange = price(per11 * costs[0][0] if costs else None, f)
+            pts, prange = price(per11, f)                                # per model, as period squadrons print it
             types = ["walker"] if walker else ["fast", "skimmer"] if fly else ["tank"]
             if not walker: equipment = [e for e in equipment if e != "close-combat-weapon"]
             v = {"points": pts, "points_range": prange, "front": f, "side": s, "rear": rr, "BS": BS or 4, "type": types}
@@ -354,6 +360,7 @@ def main(army_file, force):
                 v.update({"WS": WS, "S": 10 if any((num(g["S"]) or 0) >= 10 for g in mel) else 6, "I": dfl["I"], "A": role_val(SL["A"], a11, "character" if role == "character" else "monster")})
             cap = re.search(r"transport capacity of (\d+)", text(r["transport"]))
             if cap: v["transport"] = int(cap[1])
+            v.update(o.get("stats", {}))
             u["vehicle"] = v
             calls.append(f"hull: T{t11} W{w11} -> {h['armour']} ({h['examples']})")
         else:
@@ -367,14 +374,15 @@ def main(army_file, force):
                 if role == "trooper" and "terminator" in kws: W = 1   # every period Terminator is W1
                 if role == "trooper" and ut == "beasts-cavalry": W = 2   # statlines.yaml W note: 2 for beasts and cavalry
                 if role == "trooper" and ut == "bike": W = 2 if (num(m["W"]) or 1) >= 6 else 1   # period bike W1 (Outrider W4), attack bike W2 (ATV W8)
-                p = {"name": m["name"], "points": None, "WS": WS, "BS": BS, "S": look(SL["S"], bm["S"]) if bm else 3,
+                p = {"name": (m["name"].title() if m["name"].isupper() else m["name"]) or name, "points": None, "WS": WS, "BS": BS, "S": look(SL["S"], bm["S"]) if bm else 3,
                      "T": look(SL["T"], m["T"]), "W": W, "I": dfl["I"] + (1 if role == "character" else 0),
                      "A": role_val(SL["A"], a11, role), "Ld": Ld, "Sv": sv}
                 if ut == "bike": p["T"] = f'{p["T"]} ({p["T"] + 1})'      # period lists print the bike's +1 T
                 if inv: p["invulnerable"] = look(SL["Inv"], inv + "+") if inv.endswith("+") else look(SL["Inv"], inv + "++")
                 for k, v in (A.get("stat_floor") or {}).items(): p[k] = max(p[k], v)   # the period army's baseline (Grey Knights WS 5)
                 if "epic hero" in kws: p["WS"] = min(p["WS"] + 1, 7); p["Ld"] = 10
-                p.update(o.get("stats", {}))                          # the army file's per-unit stat calls win
+                p.update(A.get("stats", {})); p.update(o.get("stats", {}))   # the army file's stat calls, per unit last
+                if p.get("invulnerable") is None: p.pop("invulnerable", None)
                 p["points"], p["points_range"] = price(per11)
                 profs.append(p)
             u["profiles"] = profs
@@ -382,16 +390,18 @@ def main(army_file, force):
         u["equipment"] = list(dict.fromkeys(equipment + o.get("add_equipment", [])))
         options, uncoded = [], []
         for x in tabs["Datasheets_options"][did]:
-            if text(x["description"]).startswith("*"): continue        # a footnote to the line above
+            if text(x["description"]).startswith("*") or text(x["description"]) == "None": continue   # a footnote; an empty line
+            if any(k in x["description"] for k in o.get("options_done", [])): continue   # handled in the army file
             op = encode_option(x["description"], find, lambda i: item_price(i, P, new_weapons), f"option-{len(options) + 1}")
             if op: options.append(op)
-            elif not any(k in x["description"] for k in o.get("options_done", [])): uncoded.append(option_short(x["description"]))
+            else: uncoded.append(option_short(x["description"]))
         options += o.get("options", [])
         if options: u["options"] = options
         if uncoded: u["options_11th"] = uncoded; calls.append("options not encoded: options_11th lists them (item names only)")
         if rules: u["rules"] = rules
         if unit_rules: u["unit_rules"] = unit_rules
         if o.get("notes"): u["notes"] = o["notes"]
+        u.update(o.get("set", {}))                                     # unit fields set in the army file (uses_slot, faith)
         u["conversion"] = {"origin": "adapted", "modern_source": {"datasheet": name, "edition": 11, "source": src.get(r["source_id"]), "role": rl},
                            "method": "assembled", "class": role, "weapon_matches": weapon_matches,
                            "rules_kept": [x["title"] for x in unit_rules] + rules, "rules_dropped": dropped,

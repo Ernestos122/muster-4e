@@ -1,0 +1,192 @@
+# Adepta Sororitas (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: aestred-thurga-and-agathae-dolan
+  name: Aestred Thurga And Agathae Dolan
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Aestred Thurga, points: 51, WS: 5, BS: 4, S: 3, T: 3, W: 3, I: 5, A: 1, Ld: 10, Sv: 2+, points_range: [43, 58]}
+  - {name: Agathae Dolan, points: 51, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 1, Ld: 10, Sv: 6+, points_range: [43, 58]}
+  size: {min: 2, max: 2, text: 1 Aestred Thurga – EPIC HERO; 1 Agathae Dolan – EPIC HERO}
+  equipment: [bolt-pistol, close-combat-weapon]
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, characters.types, wh.faithful]
+  faith: {faithful: true, faith_points: 2}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Aestred Thurga And Agathae Dolan, edition: 11, source: Adepta Sororitas, role: Infantry Epic Hero}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt pistol: bolt-pistol, Blade of Vigil: power-weapon, Scribe’s staff: close-combat-weapon}
+    rules_kept: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, characters.types, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Auto-Tapestry of the Emperor’s Judgement, Recount the Deeds of the
+        Saints]
+    points_11th: {per_model: 40.0, ratio: 1.27}
+    calls: ['loadout differs by model: Aestred Thurga: bolt pistol, Blade of Vigil | Agathae Dolan: bolt pistol, scribe’s staff', 'a squad of
+        characters: converted as troopers (period Command Squads and Honour Guard)']
+- id: daemonifuge
+  name: Daemonifuge
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Ephrael Stern, points: 54, WS: 5, BS: 4, S: 3, T: 3, W: 2, I: 5, A: 2, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [46, 62]}
+  - {name: Kyganil Of The Bloody Tears, points: 54, WS: 5, BS: 4, S: 3, T: 3, W: 1, I: 5, A: 2, Ld: 10, Sv: 6+, invulnerable: 4+, points_range: [
+      46, 62]}
+  size: {min: 2, max: 2, text: 1 Ephrael Stern – EPIC HERO; 1 Kyganil of the Bloody Tears – EPIC HERO}
+  equipment: [power-weapon]
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, usr.counter-attack, characters.types, wh.faithful]
+  unit_rules:
+  - {id: conv.deep-strike, title: Deep Strike, summary: May Deep Strike when the mission allows it., see_also: [battle.mission-special-rules]}
+  faith: {faithful: true, faith_points: 2}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Daemonifuge, edition: 11, source: Adepta Sororitas, role: Infantry Epic Hero}
+    method: assembled
+    class: trooper
+    weapon_matches: {Bolt pistol: bolt-pistol, Sanctity: power-weapon, The Outcast’s Weapons: power-weapon}
+    rules_kept: [Deep Strike, wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, usr.counter-attack, characters.types, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Holy Judgement, Mysterious Saviours]
+    points_11th: {per_model: 42.5, ratio: 1.27}
+    calls: ['loadout differs by model: Ephrael Stern: bolt pistol, Sanctity | Kyganil of the Bloody Tears: the Outcast’s Weapons', 'a squad of
+        characters: converted as troopers (period Command Squads and Honour Guard)']
+- id: dialogus
+  name: Dialogus
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Dialogus, points: 22, WS: 3, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 10, Sv: 3+, points_range: [19, 26]}
+  size: {min: 1, max: 1, text: 1 Dialogus}
+  equipment: [bolt-pistol, close-combat-weapon]
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+  notes: ['Taken on top of the normal HQ allowance, as the period Priest.']
+  uses_slot: false
+  limit: 0-1
+  faith: {faithful: true, faith_points: 1}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Dialogus, edition: 11, source: Adepta Sororitas, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt pistol: bolt-pistol, Dialogus staff: close-combat-weapon}
+    rules_kept: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Laud Hailer, Stirring Rhetoric]
+    points_11th: {per_model: 30.0, ratio: 0.75}
+    calls: []
+- id: dogmata
+  name: Dogmata
+  slot: HQ
+  unit_type: infantry
+  profiles:
+  - {name: Dogmata, points: 26, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 10, Sv: 3+, points_range: [22, 30]}
+  size: {min: 1, max: 1, text: 1 Dogmata}
+  equipment: [bolt-pistol, power-weapon]
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+  notes: ['Taken on top of the normal HQ allowance, as the period Priest.']
+  uses_slot: false
+  limit: 0-1
+  faith: {faithful: true, faith_points: 1}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Dogmata, edition: 11, source: Adepta Sororitas, role: Infantry Character}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt pistol: bolt-pistol, Mace of the righteous: power-weapon}
+    rules_kept: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Executioner of Heretics (Aura), Unflinching Determination]
+    points_11th: {per_model: 35.0, ratio: 0.75}
+    calls: []
+- id: intranzia-fraye
+  name: Intranzia Fraye
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: vehicle
+  vehicle: {points: 110, points_range: [95, 125], front: 11, side: 11, rear: 10, BS: 5, type: [walker, open-topped], WS: 5, S: 6, I: 3, A: 3}
+  size: {min: 1, max: 1, text: 1 Intranzia Fraye – EPIC HERO}
+  equipment: [heavy-bolter, ministorum-heavy-flamer, melta-missile-array, dreadnought-close-combat-weapon, close-combat-weapon]
+  rules: [wh.holy-rage, vehicles.open-topped, vehicles.dreadnought-ccw]
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Intranzia Fraye, edition: 11, source: Adepta Sororitas, role: Vehicle Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Heavy bolter: heavy-bolter, Melta missile array: melta-missile-array (converted), Ministorum heavy flamer: ministorum-heavy-flamer
+        (converted), Mace of Saint Praxedes: dreadnought-close-combat-weapon, Throne of Blame: close-combat-weapon}
+    rules_kept: [wh.holy-rage, vehicles.open-topped, vehicles.dreadnought-ccw]
+    rules_dropped: [Feel No Pain 5+ (4th edition Feel No Pain is a fixed 4+), Acts of Faith (army rule; the period army rules apply), Strategic
+        Commander (army rule; the period army rules apply), Righteous Denunciation, Judged for Execution]
+    points_11th: {per_model: 155.0, ratio: 0.71}
+    calls: ['hull: T7 W8 -> 10/10/10 (Land Speeder, Vypers, Ork buggies)']
+- id: junith-eruita
+  name: Junith Eruita
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: bike
+  profiles:
+  - {name: Junith Eruita, points: 90, WS: 5, BS: 5, S: 3, T: 3 (4), W: 3, I: 5, A: 3, Ld: 10, Sv: 2+, points_range: [76, 103]}
+  size: {min: 1, max: 1, text: 1 Junith Eruita – EPIC HERO}
+  equipment: [twin-ministorum-heavy-flamer, power-weapon]
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, characters.types, wh.faithful]
+  faith: {faithful: true, faith_points: 2}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Junith Eruita, edition: 11, source: Adepta Sororitas, role: Mounted Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Twin Ministorum heavy flamer: twin-ministorum-heavy-flamer (converted), Mace of Castigation: power-weapon}
+    rules_kept: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, characters.types, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Strategic Commander (army rule; the period army rules apply), The
+        Pulpit of Saint Holline’s Basilica, 'Tactical Leader (Once per battle round, per army)']
+    points_11th: {per_model: 105.0, ratio: 0.75}
+    calls: ['default 79 outside the class range [90, 250]: moved to its edge (points.yaml class_limits)']
+- id: morvenn-vahl
+  name: Morvenn Vahl
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: vehicle
+  vehicle: {points: 175, points_range: [150, 200], front: 11, side: 11, rear: 10, BS: 5, type: [walker], WS: 5, S: 6, I: 3, A: 4}
+  size: {min: 1, max: 1, text: 1 Morvenn Vahl – EPIC HERO}
+  equipment: [fidelis, paragon-missile-launcher, dreadnought-close-combat-weapon]
+  rules: [characters.types]
+  faith: {faithful: true, faith_points: 2}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Morvenn Vahl, edition: 11, source: Adepta Sororitas, role: Vehicle Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Fidelis: fidelis (converted), Paragon missile launcher: paragon-missile-launcher (converted), Lance of Illumination - strike: dreadnought-close-combat-weapon,
+      Lance of Illumination - sweep: dreadnought-close-combat-weapon}
+    rules_kept: [characters.types]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Strategic Commander (army rule; the period army rules apply), Abbess
+        Sanctorum, Righteous Repugnance]
+    points_11th: {per_model: 245.0, ratio: 0.71}
+    calls: ['hull: T7 W8 -> 10/10/10 (Land Speeder, Vypers, Ork buggies)']
+- id: triumph-of-saint-katherine
+  name: Triumph Of Saint Katherine
+  slot: HQ
+  limit: 0-1
+  special_character: true
+  unit_type: infantry
+  profiles:
+  - {name: Triumph Of Saint Katherine, points: 195, WS: 5, BS: 5, S: 3, T: 3, W: 4, I: 5, A: 4, Ld: 10, Sv: 3+, invulnerable: 4+, points_range: [
+      166, 224]}
+  size: {min: 1, max: 1, text: 1 Triumph of Saint Katherine – EPIC HERO}
+  equipment: [bolt-pistol, power-weapon]
+  rules: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, characters.types, wh.faithful]
+  faith: {faithful: true, faith_points: 2}
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Triumph Of Saint Katherine, edition: 11, source: Adepta Sororitas, role: Infantry Epic Hero}
+    method: assembled
+    class: character
+    weapon_matches: {Bolt pistols: bolt-pistol, Relic weapons: power-weapon}
+    rules_kept: [wh.adepta-sororitas, wh.shield-of-faith, wh.acts-of-faith, characters.types, wh.faithful]
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Relics of the Matriarchs, Solemn Procession]
+    points_11th: {per_model: 260.0, ratio: 0.75}
+    calls: []

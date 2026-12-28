@@ -1,0 +1,36 @@
+# Adepta Sororitas (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+# Weapons with no period namesake, built from bok/conversion/weapons.yaml. from_11th keeps the source profile.
+ranged:
+- {id: castigator-autocannons, name: Castigator autocannons, converted: true, range: 48, S: 8, AP: 4, type: Rapid Fire, traits: [weapons.twin-linked],
+  from_11th: '48 A4 S9 AP-1 D3 [rapid fire 4, twin-linked]'}
+- {id: castigator-battle-cannon, name: Castigator battle cannon, converted: true, range: 48, S: 8, AP: 4, type: Heavy 1, traits: [weapons.blast],
+  from_11th: '48 AD6+3 S10 AP-1 D3 [blast, ignores cover]'}
+- {id: condemnor-bolt-pistol, name: Condemnor bolt pistol, converted: true, range: 12, S: 4, AP: 5, type: Pistol, traits: [weapons.rending], family: family
+    bolt pistol, from_11th: '12 A1 S4 AP0 D1 [anti-psyker 4+, devastating wounds, pistol]'}
+- {id: fidelis, name: Fidelis, converted: true, range: 36, S: 6, AP: 4, type: Heavy 3, from_11th: '36 A3 S6 AP-1 D2 [sustained hits 1]'}
+- {id: holy-fire, name: Holy fire, converted: true, range: Template, S: 6, AP: 4, type: Assault 1, from_11th: '12 AD6 S6 AP-1 D2 [ignores cover,
+    one shot, torrent]'}
+- {id: melta-missile-array, name: Melta missile array, converted: true, range: 24, S: 8, AP: 1, type: Assault 2, traits: [weapons.melta], family: family
+    meltagun, from_11th: '24 A2 S9 AP-2 DD3 [melta 2]'}
+- {id: ministorum-flamer, name: Ministorum flamer, converted: true, range: Template, S: 5, AP: 5, type: Assault 1, traits: [weapons.template],
+  family: family flamer, from_11th: '12 AD6 S5 AP0 D1 [ignores cover, torrent]'}
+- {id: ministorum-hand-flamer, name: Ministorum hand flamer, converted: true, range: Template, S: 4, AP: 5, type: Assault 1, traits: [weapons.template],
+  family: family flamer, from_11th: '12 AD6 S4 AP0 D1 [ignores cover, pistol, torrent]'}
+- {id: ministorum-heavy-flamer, name: Ministorum heavy flamer, converted: true, range: Template, S: 4, AP: 4, type: Assault 1, traits: [weapons.template],
+  family: family flamer, from_11th: '12 AD6 S6 AP-1 D1 [ignores cover, torrent]'}
+- {id: mortifier-flamer, name: Mortifier flamer, converted: true, range: Template, S: 5, AP: 5, type: Assault 1, traits: [weapons.template, weapons.twin-linked],
+  family: family flamer, from_11th: '12 AD6 S5 AP0 D1 [ignores cover, torrent, twin-linked]'}
+- {id: paragon-grenade-launchers, name: Paragon grenade launchers, converted: true, range: 24, S: 8, AP: 4, type: Assault 1, traits: [weapons.twin-linked],
+  from_11th: '24 A1 S9 AP-2 DD3 [twin-linked]'}
+- id: paragon-missile-launcher
+  name: Paragon missile launcher
+  converted: true
+  modes:
+  - {name: prioris, range: 36, S: 8, AP: 3, type: Heavy 2, family: family missile launcher krak, from_11th: 36 A2 S9 AP-2 DD6}
+  - {name: sanctorum, range: 36, S: 4, AP: 5, type: Heavy 1, traits: [weapons.blast, weapons.large-blast], family: family missile launcher frag,
+    from_11th: '36 A2D6 S4 AP0 D1 [blast]'}
+- {id: paragon-storm-bolters, name: Paragon storm bolters, converted: true, range: 24, S: 4, AP: 5, type: Rapid Fire, traits: [weapons.twin-linked],
+  from_11th: '24 A2 S4 AP0 D1 [rapid fire 2, twin-linked]'}
+- {id: twin-ministorum-heavy-flamer, name: Twin Ministorum heavy flamer, converted: true, range: Template, S: 4, AP: 4, type: Assault 1, traits: [
+    weapons.template, weapons.twin-linked], family: family flamer, from_11th: '12 AD6 S6 AP-1 D1 [ignores cover, torrent, twin-linked]'}

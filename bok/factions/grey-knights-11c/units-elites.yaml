@@ -15,6 +15,7 @@ units:
     gives_up: [dreadnought-close-combat-weapon]
     choices:
     - {item: daemonhammer, points: 0}
+    - {item: nemesis-force-weapon, points: 0}
     points_basis: per_model
   - id: option-2
     kind: add
@@ -31,7 +32,7 @@ units:
     method: assembled
     class: trooper
     weapon_matches: {Heavy incinerator: heavy-incinerator (converted), Dreadfists: dreadnought-close-combat-weapon, Nemesis daemon greathammer: daemonhammer,
-      Nemesis greatsword – strike: nemesis-force-weapon, Nemesis greatsword – sweep: nemesis-force-weapon}
+      Nemesis greatsword - strike: nemesis-force-weapon, Nemesis greatsword - sweep: nemesis-force-weapon}
     rules_kept: [Deep Strike, characters.psychic-powers]
     rules_dropped: [Gate of Infinity (army rule; the period army rules apply), Indomitable Spirit (Psychic)]
     points_11th: {per_model: 195.0, ratio: 0.73}

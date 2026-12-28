@@ -1,0 +1,41 @@
+# Adepta Sororitas (converted from 11th edition): drafted by tools/convert_modern.py from the Wahapedia 11th edition export and bok/conversion/.
+# Reviewed entries are the source now; judgement calls belong in bok/conversion/armies/.
+units:
+- id: castigator
+  name: Castigator
+  slot: Heavy Support
+  unit_type: vehicle
+  vehicle: {points: 125, points_range: [105, 145], front: 13, side: 11, rear: 10, BS: 4, type: [tank]}
+  size: {min: 1, max: 1, text: 1 Castigator}
+  equipment: [castigator-autocannons, heavy-bolter]
+  options:
+  - id: option-1
+    kind: swap
+    who: all
+    gives_up: [castigator-autocannons]
+    choices:
+    - {item: castigator-battle-cannon, points: 5}
+    points_basis: per_model
+  - id: option-2
+    kind: add
+    who: all
+    choices:
+    - {item: hunter-killer-missile, points: 10}
+    points_basis: per_model
+  - id: option-3
+    kind: add
+    who: all
+    choices:
+    - {item: storm-bolter, points: 5}
+    points_basis: per_model
+  conversion:
+    origin: adapted
+    modern_source: {datasheet: Castigator, edition: 11, source: Adepta Sororitas, role: Vehicle}
+    method: assembled
+    class: trooper
+    weapon_matches: {Castigator autocannons: castigator-autocannons (converted), Castigator battle cannon: castigator-battle-cannon (converted),
+      Heavy bolter: heavy-bolter, Hunter-killer missile: hunter-killer-missile, Storm bolter: storm-bolter, Armoured tracks: close-combat-weapon}
+    rules_kept: []
+    rules_dropped: [Acts of Faith (army rule; the period army rules apply), Rites of Castigation]
+    points_11th: {per_model: 175.0, ratio: 0.71}
+    calls: ['hull: T10 W11 -> 13/11/10 (Predator, Leman Russ 14/12/10 if T11 W13+)']
